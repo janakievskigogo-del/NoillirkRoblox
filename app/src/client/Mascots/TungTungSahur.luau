@@ -1,0 +1,45 @@
+--!strict
+local Pixel = require(script.Parent.Pixel)
+
+return function(parent: Instance): (Frame, Pixel.Animate)
+	local model, part = Pixel.rig(parent, "#BD8150", "#835337", "#E5B57E", "#C86D46")
+	local notes: { Frame } = {}
+	for i = 1, 3 do
+		notes[i] = part(17, 0, if i == 2 then { ".gg", ".g.", "gg." } else { ".g.", "ggg", ".g." })
+	end
+	local leg = part(-9, 19, { "sb", "sb", "sb", "sss" })
+	local foot = part(4, 19, { "sb", "sb", "sb", "sss" })
+	part(-12, -15, {
+		".llllll.",
+		"lssllssl",
+		"blbbbbbs",
+		"blbsbbbs",
+		"blbsbbbs",
+		"blbbbbbs",
+		"blbbbbbs",
+		"blbbbsbs",
+		"blbbbsbs",
+		"blbbbbbs",
+		".ssssss.",
+	})
+	local eyes = part(-11, -6, { ".ww..ww.", "wkkwwkkw", ".ww..ww." })
+	part(-5, 7, { "k..k", ".kk." })
+	local arm = part(-17, 7, { "bb", "bbb", ".bb" })
+	local mallet = part(8, 7, { ".bb...", "..ll..", "...ll.", "....ss", "....bs" })
+
+	return model,
+		Pixel.motion(function(t, energy, flinch)
+			local beat = math.sin(t * 6)
+			mallet.Rotation = -35 + beat * 38 * energy
+			arm.Rotation = -beat * 12
+			leg.Rotation = beat * 8
+			foot.Rotation = -leg.Rotation
+			eyes.Position = UDim2.fromOffset(-11 + math.sin(t), -6 + flinch)
+			for i, note in notes do
+				local age = (t * 0.65 + i / 3) % 1
+				note.Position = UDim2.fromOffset(17 + age * 11, 6 - age * 29)
+				note.Rotation = age * 16
+				note.Visible = age < 0.82
+			end
+		end)
+end

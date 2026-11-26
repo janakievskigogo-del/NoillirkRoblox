@@ -1,0 +1,33 @@
+{
+  "name": "Noillirk",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$className": "Folder",
+        "Config": { "$path": "src/shared/Config.luau" },
+        "FuzzyMatcher": { "$path": "src/shared/FuzzyMatcher.luau" },
+        "Landmarks": { "$path": "src/shared/Landmarks.luau" },
+        "Remotes": { "$path": "src/shared/Remotes.luau" },
+        "RunSettings": { "$path": "src/shared/RunSettings.luau" },
+        "Scoring": { "$path": "src/shared/Scoring.luau" },
+        "Theme": { "$path": "src/shared/Theme.luau" },
+        "Topics": { "$path": "src/shared/Topics.luau" }
+      }
+    },
+    "ServerStorage": {
+      "Prompts": { "$path": "src/shared/Prompts" }
+    },
+    "ServerScriptService": {
+      "Server": { "$path": "src/server" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": { "$path": "src/client" }
+      }
+    },
+    "Players": {
+      "$properties": { "CharacterAutoLoads": false }
+    }
+  }
+}

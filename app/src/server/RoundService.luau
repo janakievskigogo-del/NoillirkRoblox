@@ -16,15 +16,20 @@ type State = {
 	altitude: number,
 	best: number,
 	balloons: number,
+	reserveBalloon: boolean,
 	coins: number,
 	rank: number?,
+	tier: Scoring.Tier?,
+	lastTier: string?,
+	lastSubmit: number,
 	action: string?,
 	hinted: boolean,
 	reported: boolean,
 	outcomes: { [string]: number },
-	bands: { [string]: number },
+	tierCounts: { [string]: number },
 	view: { [string]: any }?,
 }
+type Standing = { rank: number, userId: number, name: string, score: number, altitude: number }
 type Room = {
 	id: number,
 	kind: "Party" | "Solo",
@@ -42,7 +47,8 @@ type Room = {
 	advance: boolean,
 	finish: boolean,
 	closed: boolean,
-	winningScore: number,
+	standings: { Standing },
+	worker: thread?,
 }
 
 local RoundService = {}
@@ -55,23 +61,27 @@ local function now(): number
 	return workspace:GetServerTimeNow()
 end
 
-local function balloonCount(player: Player): number
-	return Config.StartBalloons + (if DataService.hasPass(player, "ExtraBalloon") then 1 else 0)
-end
-
 local function newState(player: Player): State
+	local counts = {}
+	for _, tier in Scoring.Tiers do
+		counts[tier.name] = 0
+	end
 	return {
 		score = 0,
 		altitude = 0,
 		best = 0,
-		balloons = balloonCount(player),
+		balloons = Config.StartBalloons,
+		reserveBalloon = DataService.hasPass(player, "ExtraBalloon"),
 		coins = 0,
 		rank = nil,
+		tier = nil,
+		lastTier = nil,
+		lastSubmit = -math.huge,
 		action = nil,
 		hinted = false,
 		reported = false,
 		outcomes = { board = 0, top = 0, passed = 0, timeout = 0, missed = 0 },
-		bands = {},
+		tierCounts = counts,
 		view = nil,
 	}
 end
@@ -90,11 +100,15 @@ end
 
 local function homeInfo(excluding: Player?): { [string]: any }
 	local standings = {}
+	local climbing = 0
 	for _, player in Players:GetPlayers() do
 		if player == excluding then
 			continue
 		end
 		local data = DataService.get(player)
+		if rooms[player] then
+			climbing += 1
+		end
 		table.insert(standings, {
 			name = player.DisplayName,
 			userId = player.UserId,
@@ -108,7 +122,7 @@ local function homeInfo(excluding: Player?): { [string]: any }
 	while #standings > 10 do
 		table.remove(standings)
 	end
-	return { online = online, standings = standings, party = party ~= nil }
+	return { online = online, climbing = climbing, standings = standings, party = party ~= nil }
 end
 
 function RoundService.refreshHome(excluding: Player?)
@@ -136,6 +150,7 @@ local function send(room: Room, player: Player)
 		payload.text = room.prompt.text
 		payload.category = Prompts.Labels[room.prompt.category]
 		payload.answered = state.action ~= nil
+		payload.lastTier = state.lastTier
 		payload.altitude, payload.score, payload.balloons = state.altitude, state.score, state.balloons
 		Remotes.State:FireClient(player, "Round", payload)
 	elseif state.view then
@@ -194,6 +209,11 @@ end
 
 local function close(room: Room)
 	room.closed = true
+	local worker = room.worker
+	room.worker = nil
+	if worker and coroutine.status(worker) == "suspended" then
+		task.cancel(worker)
+	end
 	if party == room then
 		party = nil
 	end
@@ -220,11 +240,13 @@ end
 
 function RoundService.submit(player: Player, promptId: any, text: any)
 	local room, state = active(player, promptId, "Round")
+	local submittedAt = now()
 	if
 		not room
 		or not state
 		or state.action
-		or now() >= room.endsAt
+		or submittedAt >= room.endsAt
+		or submittedAt - state.lastSubmit < Config.SubmitDebounce
 		or type(text) ~= "string"
 		or #text > Config.MaxAnswerLength
 		or not text:find("%S")
@@ -232,8 +254,20 @@ function RoundService.submit(player: Player, promptId: any, text: any)
 	then
 		return
 	end
+	state.lastSubmit = submittedAt
+	local answers = room.prompt.answers
+	local rank, answer = FuzzyMatcher.match(text, answers)
+	if not rank or not answer then
+		Remotes.Bounce:FireClient(
+			player,
+			room.promptId,
+			"Not recognized — bounce back and try another answer!"
+		)
+		return
+	end
+	state.rank = rank
+	state.tier = Scoring.tier(room.settings.scoring, answer.share, rank, #answers)
 	state.action = "submit"
-	state.rank = FuzzyMatcher.match(text, room.prompt.answers)
 	Remotes.State:FireClient(
 		player,
 		"Locked",
@@ -333,19 +367,17 @@ end
 local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, state: State): boolean
 	local scoring: Scoring.Mode = room.settings.scoring
 	local rank, count = state.rank, #prompt.answers
-	local band = Scoring.band(scoring, rank, count)
-	local lift = Scoring.awardedLift(scoring, rank, count, state.altitude, Config.MaxAltitude)
-	local points = band.points * Scoring.multiplier(room.round)
+	local tier = state.tier
+	local lift = if tier then Scoring.awardedLift(tier, state.altitude, Config.MaxAltitude) else 0
+	local points = if tier then tier.points else 0
 	local passed = state.action == "pass" or state.action == "skip"
 	local top = rank ~= nil and rank == (if scoring == "Crowd" then 1 else count)
-	local outcome = if top
-		then "top"
-		elseif rank then "board"
-		elseif passed then "passed"
-		elseif state.action then "missed"
-		else "timeout"
+	local outcome = if top then "top" elseif rank then "board" elseif passed then "passed" else "timeout"
 	state.outcomes[outcome] += 1
-	state.bands[band.name] = (state.bands[band.name] or 0) + 1
+	if tier then
+		state.tierCounts[tier.name] += 1
+		state.lastTier = tier.name
+	end
 	state.altitude += lift
 	state.score += points
 	state.best = math.max(state.best, state.altitude)
@@ -354,17 +386,16 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 	if data then
 		data.bestAltitude = math.max(data.bestAltitude, state.best)
 	end
-	local popped = room.settings.format == "SkyClimb" and Scoring.popsBalloon(band) and state.action ~= "skip"
-	local fell, saved = false, false
+	local popped = room.settings.length == 0 and (not state.action or state.action == "pass")
+	local saved, usedReserve = false, false
 	if popped then
-		state.balloons -= 1
-		if state.balloons <= 0 then
-			if data and (data.tokens.ReInflateRevive or 0) > 0 then
-				data.tokens.ReInflateRevive -= 1
-				state.balloons, saved = 1, true
-			else
-				state.altitude, state.balloons, fell = 0, balloonCount(player), true
-			end
+		if state.balloons == 1 and state.reserveBalloon then
+			state.reserveBalloon, usedReserve = false, true
+		elseif state.balloons == 1 and data and (data.tokens.ReInflateRevive or 0) > 0 then
+			data.tokens.ReInflateRevive -= 1
+			saved = true
+		else
+			state.balloons -= 1
 		end
 	end
 	state.coins += DataService.addCoins(player, math.floor(points / 10) * Config.CoinsPerTenPoints)
@@ -372,14 +403,16 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 		text = prompt.text,
 		category = Prompts.Labels[prompt.category],
 		rank = rank,
-		band = band.name,
+		tier = if tier then tier.name else nil,
+		band = if tier then tier.name else nil,
+		lastTier = state.lastTier,
 		lift = lift,
 		gained = points,
 		altitude = state.altitude,
 		score = state.score,
 		balloons = state.balloons,
 		popped = popped,
-		fell = fell,
+		usedReserve = usedReserve,
 		saved = saved,
 		outcome = outcome,
 	}
@@ -387,7 +420,28 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 end
 
 local function finalRound(room: Room): boolean
-	return room.settings.length > 0 and room.round == room.settings.length
+	return room.finish or (room.settings.length > 0 and room.round == room.settings.length)
+end
+
+local function partyStandings(room: Room): { Standing }
+	local standings: { Standing } = {}
+	for player, state in room.states do
+		table.insert(standings, {
+			rank = 0,
+			name = player.DisplayName,
+			userId = player.UserId,
+			score = state.score,
+			altitude = state.altitude,
+		})
+	end
+	table.sort(standings, function(a, b)
+		return if a.score == b.score then a.userId < b.userId else a.score > b.score
+	end)
+	for i, row in standings do
+		local previous = standings[i - 1]
+		row.rank = if previous and previous.score == row.score then previous.rank else i
+	end
+	return standings
 end
 
 local function reveal(room: Room, prompt: Prompts.Prompt)
@@ -415,10 +469,15 @@ local function reveal(room: Room, prompt: Prompts.Prompt)
 		leaderboardChanged = settleRound(room, prompt, player, state) or leaderboardChanged
 		local view = state.view :: { [string]: any }
 		view.board, view.participants = board, count
-		if finalRound(room) then
-			room.winningScore = math.max(room.winningScore, state.score)
+		if state.balloons == 0 then
+			room.finish = true
 		end
+		view.finished = finalRound(room)
 		DataService.sendProfile(player)
+	end
+	if room.kind == "Party" and finalRound(room) then
+		-- A disconnect during the final reveal cannot change placements or winners.
+		room.standings = partyStandings(room)
 	end
 	broadcast(room)
 	altitude(room)
@@ -426,7 +485,7 @@ local function reveal(room: Room, prompt: Prompts.Prompt)
 		RoundService.refreshHome()
 	end
 	waitFor(room, function()
-		return room.advance or (room.kind == "Party" and now() >= room.endsAt)
+		return room.advance or ((room.kind == "Party" or finalRound(room)) and now() >= room.endsAt)
 	end)
 end
 
@@ -442,6 +501,7 @@ local function playRound(room: Room)
 		local state = room.states[player] or newState(player)
 		room.states[player] = state
 		state.rank, state.action, state.hinted, state.reported = nil, nil, false, false
+		state.tier = nil
 	end
 	broadcast(room)
 	altitude(room)
@@ -462,7 +522,8 @@ local function playRound(room: Room)
 end
 
 local function finishRun(room: Room, player: Player, state: State): (number, boolean)
-	local won = room.kind == "Party" and room.winningScore > 0 and state.score == room.winningScore
+	local first = room.standings[1]
+	local won = room.kind == "Party" and first ~= nil and state.score == first.score
 	local coins = state.coins + DataService.addCoins(player, Config.RunFinishCoins)
 	coins += DataService.finishRun(player, room.settings.scoring, state.score, state.best, won)
 	return coins, won
@@ -476,10 +537,14 @@ local function results(room: Room)
 			continue
 		end
 		local coins, won = finishRun(room, player, state)
+		local profile = DataService.get(player)
 		state.view = {
-			title = Scoring.titleFromCounts(room.settings.scoring, state.bands),
+			title = Scoring.titleFromCounts(room.settings.scoring, state.tierCounts),
 			score = state.score,
 			altitude = state.altitude,
+			bestAltitude = if profile then profile.bestAltitude else state.best,
+			tierCounts = state.tierCounts,
+			standings = if room.kind == "Party" then room.standings else nil,
 			outcomes = state.outcomes,
 			coins = coins,
 			won = won,
@@ -530,7 +595,13 @@ function RoundService.join(player: Player, kind: any, rawSettings: any)
 	if rooms[player] then
 		return
 	end
-	local existing = if kind == "Party" then party else nil
+	-- A Party with other scoring/topic is left running; this player opens the new open Party instead.
+	local existing = if kind == "Party"
+			and party
+			and party.settings.scoring == settings.scoring
+			and party.settings.topic == settings.topic
+		then party
+		else nil
 	if existing then
 		rooms[player], existing.members[player] = existing, true
 		if existing.phase == "Gather" then
@@ -539,10 +610,11 @@ function RoundService.join(player: Player, kind: any, rawSettings: any)
 			send(existing, player)
 		end
 		altitude(existing, player)
+		RoundService.refreshHome()
 		return
 	end
 	if kind == "Party" then
-		settings.length, settings.format = Config.SkyClimbRounds, "SkyClimb"
+		settings.length = Config.SkyClimbRounds
 	end
 	nextRoomId += 1
 	local room: Room = {
@@ -562,15 +634,18 @@ function RoundService.join(player: Player, kind: any, rawSettings: any)
 		advance = false,
 		finish = false,
 		closed = false,
-		winningScore = 0,
+		standings = {},
+		worker = nil,
 	}
 	rooms[player] = room
 	if kind == "Party" then
 		party = room
 		broadcast(room)
-		RoundService.refreshHome()
 	end
-	task.spawn(play, room)
+	RoundService.refreshHome()
+	local worker = coroutine.create(play)
+	room.worker = worker
+	task.spawn(worker, room)
 end
 
 local function leave(player: Player): boolean

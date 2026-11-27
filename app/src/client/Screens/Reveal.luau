@@ -20,11 +20,11 @@ function Reveal.create(parent: Instance, payload: { [string]: any })
 	local picked = payload.rank and payload.board[payload.rank]
 	local title = if payload.outcome == "top"
 		then (if payload.settings.scoring == "Rare" then "Rare Find!" else "Top Answer!")
-		elseif picked then (if payload.band == "Rare Find" then "Rare Find!" else "On the Board")
+		elseif picked then "On the Board"
 		elseif payload.outcome == "passed" then "Passed"
 		elseif payload.outcome == "timeout" then "Time’s Up"
 		else "Not Listed"
-	Screen.label(scroll, title, {
+	Screen.label(scroll, payload.tier or title, {
 		Font = Theme.Title,
 		TextColor3 = if picked then Theme.Gold else Theme.InkOnDark,
 		Size = UDim2.new(1, 0, 0, 34),
@@ -62,6 +62,7 @@ function Reveal.create(parent: Instance, payload: { [string]: any })
 			then `Rank {payload.rank}/{#payload.board} · +{Screen.format(payload.gained)} pts`
 			else (if payload.saved
 				then "Re-Inflate saved your climb"
+				elseif payload.usedReserve then "Reserve balloon saved your climb"
 				elseif payload.fell then "Back to Fernhollow"
 				else "0 pts"),
 		{ Size = UDim2.fromScale(1, 1), MaxTextSize = 15 }
@@ -121,7 +122,7 @@ function Reveal.create(parent: Instance, payload: { [string]: any })
 
 	local nextButton: TextButton? = nil
 	local countdown: TextLabel? = nil
-	if payload.kind == "Solo" then
+	if payload.kind == "Solo" and not payload.finished then
 		local advance = Screen.button(root, "Next", function()
 			if workspace:GetServerTimeNow() >= payload.endsAt then
 				Remotes.Next:FireServer(payload.promptId)
@@ -151,12 +152,13 @@ function Reveal.create(parent: Instance, payload: { [string]: any })
 			if nextButton then
 				nextButton.Visible = remaining <= 0
 			elseif countdown then
-				countdown.Text = `Next prompt in {math.ceil(remaining)}s`
+				local label = if payload.finished then "Results" else "Next prompt"
+				countdown.Text = `{label} in {math.ceil(remaining)}s`
 			end
 		end,
 		layout = function(width: number, height: number, top: number, bottom: number)
 			local narrow = width < 640
-			local y = top + (if narrow then 158 else 103)
+			local y = top + (if narrow then 128 else 92)
 			root.Size = UDim2.new(
 				1,
 				if narrow then -93 else -230,

@@ -1,5 +1,6 @@
 --!strict
 -- Noillirk remotes. The server creates them; clients wait for them.
+--   Settings(key, enabled) goes to the server. Bounce(promptId, message) goes to the guessing player.
 --   Server -> client: State(phase, data), Altitude(room, list), Profile(profile), Notice(text), Hint(promptId, top5)
 --   Client -> server: Join(kind, settings), Leave(), Sync(), Submit(promptId, text), Pass(promptId), Next(promptId), Finish(promptId), Report(promptId), Buy(kind, id), Equip(kind, id), Product(name)
 
@@ -12,6 +13,8 @@ local NAMES = {
 	"Profile",
 	"Notice",
 	"Hint",
+	"Bounce",
+	"Settings",
 	"Join",
 	"Leave",
 	"Sync",

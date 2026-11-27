@@ -11,19 +11,20 @@ local Setup = {}
 function Setup.open(
 	parent: Instance,
 	initial: RunSettings.Settings,
+	best: number,
 	close: () -> (),
 	play: (RunSettings.Settings) -> ()
 ): Frame
 	local settings = table.clone(initial)
-	local modal, body = Screen.modal(parent, "Solo setup", close)
-	local scroll = Screen.scroll(body, UDim2.new(1, 0, 1, -54))
+	local modal, body = Screen.modal(parent, "SOLO CLIMB", nil, Vector2.new(570, 560))
+	local scroll = Screen.scroll(body, UDim2.new(1, 0, 1, -52))
 	Screen.stack(scroll, 4, 8)
 
-	local function choices(
+	local function choices<T>(
 		label: string,
-		options: { { any } },
-		selected: any,
-		choose: (any) -> (),
+		options: { { key: T, text: string } },
+		selected: T,
+		choose: (T) -> (),
 		perRow: number
 	)
 		Screen.label(
@@ -31,62 +32,102 @@ function Setup.open(
 			label,
 			{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Theme.MutedOnDark }
 		)
-		local buttons: { [any]: TextButton } = {}
+		local buttons: { [T]: TextButton } = {}
+		local function paint(key: T)
+			for value, button in buttons do
+				Screen.buttonColors(
+					button,
+					if value == key then Theme.Gold else Theme.SlateRaised,
+					if value == key then Theme.Ink else Theme.InkOnDark
+				)
+			end
+		end
 		for i = 1, #options, perRow do
 			local row = Screen.row(scroll, 44)
 			local children: { GuiObject } = {}
 			for j = i, math.min(i + perRow - 1, #options) do
-				local key, text = options[j][1], options[j][2]
-				local button = Screen.button(row, text, function()
-					for value, control in buttons do
-						Screen.buttonColors(
-							control,
-							if value == key then Theme.Gold else Theme.PanelDeep,
-							if value == key then Theme.Ink else Theme.InkOnDark
-						)
-					end
-					choose(key)
+				local option = options[j]
+				local button = Screen.button(row, option.text, function()
+					paint(option.key)
+					choose(option.key)
 				end)
-				if key == selected then
-					Screen.accent(button, Theme.Gold)
-				end
-				buttons[key] = button
+				buttons[option.key] = button
 				table.insert(children, button)
 			end
-			Screen.columns(row, children)
+			if #children == 5 then
+				local function layout()
+					if row.AbsoluteSize.X >= 236 then
+						row.Size = UDim2.new(1, 0, 0, 44)
+						Screen.columns(row, children, 4)
+						return
+					end
+					row.Size = UDim2.new(1, 0, 0, 92)
+					for index, child in children do
+						local column = (index - 1) % 3
+						child.Size = UDim2.new(1 / 3, -3, 0, 44)
+						child.Position = UDim2.new(column / 3, column, 0, (index - 1) // 3 * 48)
+					end
+				end
+				row:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+				layout()
+			else
+				Screen.columns(row, children, 4)
+			end
 		end
+		paint(selected)
 	end
 
-	choices("Scoring", { { "Crowd", "Crowd" }, { "Rare", "Rare" } }, settings.scoring, function(value)
-		settings.scoring = value
-	end, 2)
-	choices("Length", { { 10, "10" }, { 20, "20" }, { 0, "∞" } }, settings.length, function(value)
+	local lengths = {}
+	for _, length in RunSettings.Lengths do
+		table.insert(lengths, { key = length, text = if length == 0 then "ENDLESS" else tostring(length) })
+	end
+	local function description(): string
+		return if settings.length == 0
+			then "Endless climb with 3 balloons. Running out of time pops a balloon!"
+			else `{settings.length} prompts, no balloons lost. Running out of time scores 0.`
+	end
+	local rules: TextLabel
+	choices("LENGTH", lengths, settings.length, function(value)
 		settings.length = value
-	end, 3)
+		rules.Text = description()
+	end, 5)
+	rules = Screen.label(scroll, description(), {
+		TextWrapped = true,
+		Size = UDim2.new(1, 0, 0, 48),
+		MaxTextSize = 16,
+		TextXAlignment = Enum.TextXAlignment.Left,
+	})
 	choices(
-		"Format",
-		{ { "SkyClimb", "Sky Climb · 3 Balloons" }, { "Unlimited", "Unlimited · No Balloon Loss" } },
-		settings.format,
+		"SCORING",
+		{ { key = "Crowd", text = "CROWD" }, { key = "Rare", text = "RARE" } },
+		settings.scoring,
 		function(value)
-			settings.format = value
+			settings.scoring = if value == "Rare" then "Rare" else "Crowd"
 		end,
-		1
+		2
+	)
+	Screen.label(
+		scroll,
+		`YOUR BEST: {Screen.format(best)} m`,
+		{ Font = Theme.Mono, TextColor3 = Theme.Gold, TextXAlignment = Enum.TextXAlignment.Left }
 	)
 
-	local options: { { any } } = { { "All", Topics.Labels.All } }
+	local options = { { key = "All", text = Topics.Labels.All } }
 	for _, category in Topics.Categories do
-		table.insert(options, { category, Topics.Labels[category] })
+		table.insert(options, { key = category, text = Topics.Labels[category] })
 	end
-	choices("Topic", options, settings.topic, function(value)
+	choices("TOPIC", options, settings.topic, function(value)
 		settings.topic = value
 	end, 2)
 
-	Screen.accent(
-		Screen.button(body, "Play", function()
-			play(settings)
-		end, { Position = UDim2.new(0, 0, 1, -44) }),
-		Theme.Gold
-	)
+	local footer = Screen.row(body, 44)
+	footer.Position = UDim2.new(0, 0, 1, -44)
+	local cancel = Screen.button(footer, "CANCEL", close)
+	local start = Screen.button(footer, "START CLIMB", function()
+		play(settings)
+	end)
+	Screen.accent(start, Theme.Gold)
+	Screen.columns(footer, { cancel, start })
 	return modal
 end
 

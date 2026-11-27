@@ -8,10 +8,12 @@ local Config = {
 	RoundSeconds = 18,
 	RevealSeconds = 6,
 
-	SkyClimbRounds = 10,
+	SkyClimbRounds = 7,
 	MaxAltitude = 20000,
+	LimitedDropEndsUtc = 1796947200, -- December 11, 2026 at 00:00 UTC
 
 	MaxAnswerLength = 40,
+	SubmitDebounce = 0.4,
 
 	StartBalloons = 3,
 

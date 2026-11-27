@@ -26,6 +26,7 @@ export type Data = {
 	equippedMascot: string,
 	ownedThemes: { string },
 	equippedTheme: string,
+	settings: { sfx: boolean, reduceMotion: boolean, tradeRequests: boolean },
 	tokens: { [string]: number },
 	processedReceipts: { [string]: boolean },
 	lastWriteId: string?,
@@ -106,6 +107,7 @@ local function migrate(raw: any): Data
 	end
 	local lastPlayDay = numberOr(raw.lastPlayDay, 0)
 	local streak = numberOr(raw.streak, 0)
+	local settings = if type(raw.settings) == "table" then raw.settings else {}
 	return {
 		coins = numberOr(raw.coins, 0),
 		bestAltitude = numberOr(raw.bestAltitude, 0),
@@ -121,6 +123,11 @@ local function migrate(raw: any): Data
 		equippedMascot = equipped(raw.equippedMascot, mascots),
 		ownedThemes = themes,
 		equippedTheme = equipped(raw.equippedTheme, themes),
+		settings = {
+			sfx = settings.sfx ~= false,
+			reduceMotion = settings.reduceMotion == true,
+			tradeRequests = settings.tradeRequests == true,
+		},
 		tokens = tokens,
 		processedReceipts = receipts,
 	}
@@ -214,11 +221,23 @@ function DataService.sendProfile(player: Player)
 		equippedMascot = data.equippedMascot,
 		ownedThemes = data.ownedThemes,
 		equippedTheme = data.equippedTheme,
+		settings = data.settings,
 		tokens = data.tokens,
 		passes = passes[player] or {},
 		pendingMascot = profile.pendingMascot ~= nil,
 		saving = profile.canSave,
 	})
+end
+
+function DataService.setSetting(player: Player, key: any, enabled: any)
+	if (key ~= "sfx" and key ~= "reduceMotion" and key ~= "tradeRequests") or type(enabled) ~= "boolean" then
+		return
+	end
+	local data = DataService.get(player)
+	if data and data.settings[key] ~= enabled then
+		data.settings[key] = enabled
+		DataService.sendProfile(player)
+	end
 end
 
 function DataService.pendingMascot(player: Player): string?

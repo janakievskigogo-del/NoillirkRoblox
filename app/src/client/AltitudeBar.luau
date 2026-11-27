@@ -136,6 +136,14 @@ function AltitudeBar.create(parent: Instance)
 				ticks[i].root.Visible = false
 			end
 		end,
+		applyMotionPreference = function()
+			if Screen.reduceMotion then
+				for _, marker in markers do
+					stop(marker)
+					marker.value.Value = marker.target
+				end
+			end
+		end,
 		players = function(list: { Climber })
 			local keep: { [number]: boolean } = {}
 			for _, player in list do
@@ -160,6 +168,10 @@ function AltitudeBar.create(parent: Instance)
 				if marker.target ~= player.altitude then
 					stop(marker)
 					marker.target = player.altitude
+					if Screen.reduceMotion then
+						marker.value.Value = marker.target
+						continue
+					end
 					local duration =
 						math.clamp(1.4 + math.abs(marker.target - marker.value.Value) / 600, 1.4, 2.2)
 					local tween = TweenService:Create(

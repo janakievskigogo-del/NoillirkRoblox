@@ -1,11 +1,12 @@
 --!strict
 
+local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
 local Sounds = require(script.Parent.Sounds)
 local Ui = require(script.Parent.Ui)
 
-local Screen = {}
+local Screen = { reduceMotion = false }
 local buttonColors: { [TextButton]: (Color3) -> () } = {}
 
 function Screen.frame(parent: Instance, props: { [string]: any }?): Frame
@@ -19,7 +20,7 @@ end
 function Screen.panel(parent: Instance, props: { [string]: any }?, edge: Color3?): Frame
 	local frame = Screen.frame(parent, props)
 	frame.BackgroundTransparency = 0
-	frame.BackgroundColor3 = Theme.Panel
+	frame.BackgroundColor3 = if props and props.BackgroundColor3 then props.BackgroundColor3 else Theme.Panel
 	Ui.corner(8).Parent = frame
 	Ui.stroke(edge or Theme.PanelEdge, 2).Parent = frame
 	return frame
@@ -58,6 +59,7 @@ function Screen.button(
 		BackgroundColor3 = Theme.PanelDeep,
 		TextColor3 = Theme.InkOnDark,
 		TextScaled = true,
+		TextWrapped = false,
 		Font = Theme.BodyBold,
 		AutoButtonColor = false,
 		BorderSizePixel = 0,
@@ -74,7 +76,6 @@ function Screen.button(
 	end
 	Ui.make("UISizeConstraint", { MinSize = Vector2.new(Theme.MinTouch, Theme.MinTouch), Parent = button })
 	Ui.make("UITextSizeConstraint", { MinTextSize = 9, MaxTextSize = 16, Parent = button })
-	local scale: UIScale = Ui.make("UIScale", { Parent = button })
 	local baseColor, baseTransparency = button.BackgroundColor3, button.BackgroundTransparency
 	local hovered, selected = false, false
 	local held: InputObject? = nil
@@ -91,7 +92,6 @@ function Screen.button(
 			elseif over then baseColor:Lerp(Color3.new(1, 1, 1), 0.12)
 			else baseColor
 		button.BackgroundTransparency = if over or pressed then 0 else baseTransparency
-		scale.Scale = if pressed then 0.96 else 1
 	end
 
 	local function releasePress()
@@ -229,7 +229,7 @@ function Screen.columns(row: GuiObject, children: { GuiObject }, gap: number?)
 	end
 end
 
-function Screen.modal(parent: Instance, title: string, close: () -> (), size: Vector2?): (Frame, Frame)
+function Screen.modal(parent: Instance, title: string, close: (() -> ())?, size: Vector2?): (Frame, Frame)
 	local shade = Screen.frame(parent, {
 		Name = "Modal",
 		Size = UDim2.fromScale(1, 1),
@@ -240,25 +240,36 @@ function Screen.modal(parent: Instance, title: string, close: () -> (), size: Ve
 	})
 	local dims = size or Vector2.new(570, 560)
 	local panel = Screen.panel(shade, {
-		Size = UDim2.new(1, -30, 1, -110),
-		Position = UDim2.fromScale(0.5, 0.52),
 		AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundColor3 = Theme.Slate,
 	})
 	Ui.make("UISizeConstraint", { MaxSize = dims, Parent = panel })
+	local function layout()
+		local topLeft, bottomRight = GuiService:GetGuiInset()
+		local left, top = math.max(12, topLeft.X), math.max(60, topLeft.Y) + 8
+		local right, bottom = math.max(12, bottomRight.X), math.max(12, bottomRight.Y)
+		panel.Size = UDim2.new(1, -left - right, 1, -top - bottom)
+		panel.Position = UDim2.new(0.5, (left - right) / 2, 0.5, (top - bottom) / 2)
+	end
+	layout()
+	local insetConnection = GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(layout)
+	shade.Destroying:Once(function()
+		insetConnection:Disconnect()
+	end)
 	Screen.label(panel, title, {
 		Font = Theme.Title,
 		TextColor3 = Theme.Gold,
 		MaxTextSize = 27,
 		Position = UDim2.fromOffset(12, 10),
-		Size = UDim2.new(1, -78, 0, 44),
+		Size = UDim2.new(1, if close then -78 else -24, 0, 44),
 		TextXAlignment = Enum.TextXAlignment.Left,
 	})
-	Screen.button(
-		panel,
-		"Close",
-		close,
-		{ Position = UDim2.new(1, -64, 0, 10), Size = UDim2.fromOffset(54, 44) }
-	)
+	if close then
+		Screen.button(panel, "Close", close, {
+			Position = UDim2.new(1, -64, 0, 10),
+			Size = UDim2.fromOffset(54, 44),
+		})
+	end
 	local body =
 		Screen.frame(panel, { Size = UDim2.new(1, -24, 1, -72), Position = UDim2.fromOffset(12, 60) })
 	return shade, body

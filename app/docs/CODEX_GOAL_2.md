@@ -96,4 +96,4 @@ lune run tests/FuzzyMatcher.spec
 lune run tests/Scoring.spec
 lune run tests/Prompts.spec
 ```
-Plus: case-insensitive search for `norical|crowdict|krill` in `src tests` returns 0 hits.
+The case-insensitive retired-brand scan in `src tests` returns zero hits.

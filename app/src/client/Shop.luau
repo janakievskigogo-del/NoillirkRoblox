@@ -23,7 +23,7 @@ local BOOSTS = {
 	{
 		id = "ExtraBalloon",
 		name = "Extra Balloon",
-		blurb = "Start every Sky Climb with a 4th balloon",
+		blurb = "Endless: a reserve balloon saves your last one, once per climb",
 		pass = true,
 	},
 	{ id = "DoubleCoins", name = "2x Coins", blurb = "Double every coin you earn", pass = true },
@@ -183,9 +183,10 @@ local function render()
 	end
 end
 
-function Shop.build(parent: Frame)
+function Shop.build(parent: Frame, onClose: () -> ())
 	holder, body = Screen.modal(parent, "Shop", function()
 		Shop.close()
+		onClose()
 	end, Vector2.new(540, 600))
 	holder.Name = "Shop"
 	holder.Visible = false
@@ -212,11 +213,16 @@ function Shop.open(section: string?, context: { roomId: number, promptId: string
 	render()
 end
 
+function Shop.isOpen(): boolean
+	return holder.Visible
+end
+
 function Shop.close()
 	if pages[tab] then
 		pages[tab].list.Visible = false
 	end
 	holder.Visible = false
+	round = nil
 end
 
 function Shop.refresh(p: { [string]: any })

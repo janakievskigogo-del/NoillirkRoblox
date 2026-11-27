@@ -14,6 +14,8 @@ local THICKNESS = 3
 local CHORD = 2 * RADIUS * math.sin(ANGLE / 2)
 local APOTHEM = RADIUS * math.cos(ANGLE / 2)
 
+local Sounds = require(script.Parent.Parent.Sounds)
+
 local Timer = {}
 
 function Timer.create(parent: Instance)
@@ -61,6 +63,9 @@ function Timer.create(parent: Instance)
 			local remaining = math.clamp(seconds, 0, Config.RoundSeconds)
 			local whole = math.ceil(remaining)
 			if whole ~= lastDigits then
+				if lastDigits >= 0 and whole > 0 and whole <= 5 then
+					Sounds.play("tick")
+				end
 				lastDigits = whole
 				digits.Text = tostring(whole)
 			end
@@ -74,11 +79,13 @@ function Timer.create(parent: Instance)
 				digits.TextColor3 = if remaining <= 5 then color else Theme.InkOnDark
 			end
 			local sinceTick = whole - remaining
-			pulse.Scale = if remaining > 0 and remaining <= 5
+			pulse.Scale = if not Screen.reduceMotion
+					and remaining > 0
+					and remaining <= 5
 				then 1 + 0.07 * math.max(0, 1 - sinceTick / 0.24) ^ 2
 				else 1
 
-			local active = remaining * SEGMENTS / Config.RoundSeconds
+			local active = (if Screen.reduceMotion then whole else remaining) * SEGMENTS / Config.RoundSeconds
 			for i, segment in segments do
 				local fraction = math.clamp(active - i + 1, 0, 1)
 				if fraction ~= segment.fraction then

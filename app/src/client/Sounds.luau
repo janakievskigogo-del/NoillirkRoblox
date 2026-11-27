@@ -5,6 +5,7 @@ local SoundService = game:GetService("SoundService")
 
 local IDS: { [string]: string } = {
 	click = "rbxasset://sounds/button.wav",
+	tick = "rbxasset://sounds/button.wav",
 	submit = "rbxasset://sounds/electronicpingshort.wav",
 	pop = "rbxasset://sounds/snap.mp3",
 	whoosh = "rbxasset://sounds/swoosh.wav",
@@ -24,18 +25,22 @@ for name, id in IDS do
 	sounds[name] = sound
 end
 
--- Session preferences live here so rebuilding the HUD preserves the toggles.
--- Music has no playback until a bundled looping track is available.
-local Sounds = { enabled = true, musicEnabled = true }
+local Sounds = {}
+local enabled = true
 
-function Sounds.toggleMusic()
-	Sounds.musicEnabled = not Sounds.musicEnabled
+function Sounds.setEnabled(value: boolean)
+	enabled = value
+	if not enabled then
+		for _, sound in sounds do
+			sound:Stop()
+		end
+	end
 end
 
 function Sounds.play(name: string)
 	local sound = sounds[name]
-	if sound and Sounds.enabled then
-		SoundService:PlayLocalSound(sound)
+	if sound and enabled then
+		sound:Play()
 	end
 end
 

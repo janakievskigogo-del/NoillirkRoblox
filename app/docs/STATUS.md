@@ -64,3 +64,28 @@ Starwake now leads into Stratoveil, Lunar Reach and Deep Field. Players pass an 
 
 All required gates passed, including the new scoring tests and zero retired-brand matches. Strict type checking also passed. A headless check of the built place sampled 501 altitudes and verified the summit burst, six tween cases and teardown. Live visual verification remains pending because Windows denied opening the local build and the connected Studio session had another place open.
 Tung-Tung Sahur purchases now verify pass ownership before a product prompt, block overlapping prompts, and show pending status in both menus. Altitude ruler ticks stop at 20,000 m.
+
+
+## Phase 1
+
+- The Noillirk lobby has a live mascot and forest scene, a Glitch Drop countdown, the live climbing count, a responsive rail, and entry points for Party, Solo, Shop, and wardrobe. Planned features open a shared next-update modal. Party joins use the selected scoring mode and topic with seven prompts. Solo defaults to Crowd, 10 prompts, and All Topics, and retains the latest accepted setup for the session.
+- Solo setup offers 7, 10, 15, 20, and Endless. The settings screen applies sound effects, Reduce Motion, and trade request preferences immediately and sends them through the profile-backed settings remote. How to Play includes the shared six-tier ladder.
+- The climb HUD uses the Roblox GUI inset and the server clock. An unrecognized answer shows inline feedback and refocuses the input while the prompt remains active. Pause keeps the server clock running. Leaving disconnects the climb listeners and releases controller and keyboard bindings.
+- Solo and Party results show altitude, score, tier counts, Sky Coins, and a same-settings rematch. Party results also show the standings.
+
+| Check | Result |
+| --- | --- |
+| `stylua src tests` and formatting check | Passed |
+| `selene src` | Zero errors, warnings, or parse errors using the cached Roblox standard library |
+| Scoring, FuzzyMatcher, and Prompts Lune suites | Passed, including 20 matcher cases and 270 prompts |
+| Retired-brand scan across source, tests, docs, and project file | Zero matches |
+| Strict Luau analysis with Roblox definitions | Zero diagnostics |
+| Source and project mapping check | Compiled all 66 Luau files and verified the client and server-only prompt mappings |
+| Simulated round UI | Passed focus, debounce, bounce, shake, Reduce Motion, keyboard lift, timer, lock, and teardown checks |
+| Rojo place build | Skipped under the repository's Studio MCP-only rule. Live Studio playtesting remains pending. |
+
+### Phase 1 review fixes and live Studio playtest (2026-11-27)
+
+One read-only review found 7 issues; all were fixed: Leave has its own rate bucket and the client retries until Home arrives; unconfirmed settings resend until the profile echoes them; a late bounce clears only the guess that bounced; Party matching respects scoring and topic; the prompt card shows CROWD/RARE; the Extra Balloon text and reveal explain the Endless reserve; the pause overlay has PASS PROMPT and REPORT PROMPT.
+
+Synced into Studio via the Roblox_Studio MCP only (line patches, then a checksum match on all 63 scripts). Live playtest passed: lobby, Settings (Reduce Motion saved to the server profile), How to Play, Solo Climb (ENDLESS rule text), round HUD, inline red bounce line with input kept open, valid answer locked as Supernova +100 pts / +1,000 m, Endless timeout popping a balloon, PAUSED overlay, LEAVE CLIMB teardown, and Post-Match Summary. The final playtest Output was empty. A core `rbxassetid://203785492` content warning appeared in earlier sessions; it is not in the place or the source.

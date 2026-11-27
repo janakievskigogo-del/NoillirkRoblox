@@ -78,6 +78,18 @@ function Mascot.create(parent: Instance)
 		end,
 		update = function(climb: number, dt: number, time: number, center: number)
 			elapsed = time
+			if Screen.reduceMotion then
+				popAt, launchAt, cheerUntil = -1, -1, -1
+				lastClimb = 0
+				root.Position = UDim2.new(0.5, 0, 0, center)
+				body.Position, body.Rotation = UDim2.fromOffset(0, 0), 0
+				animate(0, "idle")
+				bundle.update(0, count, 0, false, 0)
+				for _, pixel in particles do
+					pixel.Visible = false
+				end
+				return
+			end
 			local pop = time - popAt
 			local wobble = if pop < 0.43 then math.sin(pop * 42) * (1 - pop / 0.43) * 9 else 0
 			lastClimb += (math.clamp(climb / 330, 0, 1) - lastClimb) * (1 - math.exp(-dt * 8.5))

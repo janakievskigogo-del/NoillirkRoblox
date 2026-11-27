@@ -11,14 +11,18 @@ local RoundService = require(script.RoundService)
 local ShopService = require(script.ShopService)
 local MonetizationService = require(script.MonetizationService)
 
--- Token bucket per player shared by every client -> server remote.
-local buckets: { [Player]: { tokens: number, at: number } } = {}
-local function allow(player: Player): boolean
+-- Token bucket per player shared by every client -> server remote, except Leave, which has its own
+-- bucket so spamming guesses or settings can never block a player from exiting a run.
+type Bucket = { tokens: number, at: number }
+local buckets: { [Player]: Bucket } = {}
+local leaveBuckets: { [Player]: Bucket } = {}
+local function allow(player: Player, pool: { [Player]: Bucket }?): boolean
+	local store = pool or buckets
 	local t = os.clock()
-	local b: { tokens: number, at: number } = buckets[player] or { tokens = Config.RateBurst, at = t }
+	local b: Bucket = store[player] or { tokens = Config.RateBurst, at = t }
 	b.tokens = math.min(Config.RateBurst, b.tokens + (t - b.at) * Config.RateBurst / Config.RateWindow)
 	b.at = t
-	buckets[player] = b
+	store[player] = b
 	if b.tokens < 1 then
 		return false
 	end
@@ -27,11 +31,13 @@ local function allow(player: Player): boolean
 end
 Players.PlayerRemoving:Connect(function(player)
 	buckets[player] = nil
+	leaveBuckets[player] = nil
 end)
 
 local function on(name: string, handler: (Player, ...any) -> ())
+	local pool = if name == "Leave" then leaveBuckets else nil
 	Remotes[name].OnServerEvent:Connect(function(player, ...)
-		if allow(player) then
+		if allow(player, pool) then
 			handler(player, ...)
 		end
 	end)
@@ -44,6 +50,7 @@ Remotes.Redeem = redeem
 on("Join", RoundService.join)
 on("Leave", RoundService.leave)
 on("Sync", RoundService.sync)
+on("Settings", DataService.setSetting)
 on("Next", RoundService.next)
 on("Finish", RoundService.finish)
 on("Report", RoundService.report)

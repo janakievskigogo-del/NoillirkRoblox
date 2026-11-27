@@ -47,8 +47,8 @@ function World.create(parent: Instance, render: (number, number, number, number,
 	})
 	local camera = Screen.frame(world, { Size = UDim2.fromScale(1, 1) })
 	local track = Screen.frame(camera, { Name = "WorldTrack", AnchorPoint = Vector2.new(0, 1) })
-	local weather =
-		Weather.create(Screen.frame(world, { Name = "Weather", Size = UDim2.fromScale(1, 1), ZIndex = 2 }))
+	local weatherLayer = Screen.frame(world, { Name = "Weather", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
+	local weather = Weather.create(weatherLayer)
 	local currentAltitude = Instance.new("NumberValue")
 	currentAltitude.Name = "CurrentAltitude"
 	currentAltitude.Parent = world
@@ -148,6 +148,8 @@ function World.create(parent: Instance, render: (number, number, number, number,
 	local lastTile = -1
 	local shake = 0
 	local animation = WorldAnimator.connect(function(dt, time)
+		local reduced = Screen.reduceMotion
+		local motionTime = if reduced then 0 else time
 		local altitude = currentAltitude.Value
 		local pixels = Bands.altitudeToPixels(altitude)
 		local currentTile = math.max(0, math.floor((pixels - STAR_START) / STAR_TILE) - 3)
@@ -169,8 +171,14 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			bandIndex = index
 			bandLabel.Text = if summit then "Cosmic Summit" else Bands.list[index].name
 			atSummit = summit
-			if summit then
+			if summit and not reduced then
 				burstTime = 0
+			end
+		end
+		if reduced and burstTime ~= math.huge then
+			burstTime = math.huge
+			for _, spark in sparks do
+				spark.Visible = false
 			end
 		end
 		if burstTime < 2.5 then
@@ -188,13 +196,14 @@ function World.create(parent: Instance, render: (number, number, number, number,
 				spark.BackgroundTransparency = math.min(1, burstTime / 2.5)
 			end
 		end
-		center += (centerTarget - center) * (1 - math.exp(-dt * 9))
+		center += (centerTarget - center) * (if reduced then 1 else 1 - math.exp(-dt * 9))
 		local climb = (altitude - previous) / math.max(dt, 0.001)
 		previous = altitude
 		local lineStrength = if gain > 0
 			then math.clamp(gain / 600, 0, 1) * math.clamp((target - altitude) / gain * 3, 0, 1)
 			else 0
-		local flash = weather(altitude, lineStrength, dt, time)
+		weatherLayer.Visible = not reduced
+		local flash = if reduced then 0 else weather(altitude, lineStrength, dt, time)
 		for _, section in sections do
 			local top = center + pixels - section.top
 			-- Allow for branches, peaks and the parallax banks extending past a band.
@@ -202,7 +211,7 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			if section.frame.Visible then
 				local displacement = top + section.height / 2 - halfHeight
 				for _, update in section.motion do
-					update(time, displacement, halfHeight * 2, flash)
+					update(motionTime, displacement, halfHeight * 2, flash)
 				end
 			end
 		end
@@ -213,11 +222,12 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			if star.tile.Visible then
 				for j, pixel in star.pixels do
 					pixel.BackgroundTransparency = 1
-						- starFade * (0.53 + math.sin(time * (0.4 + j % 6 * 0.18) + j + i * 7) * 0.35)
+						- starFade
+							* (0.53 + math.sin(motionTime * (0.4 + j % 6 * 0.18) + j + i * 7) * 0.35)
 				end
 			end
 		end
-		shake = math.max(0, shake - dt)
+		shake = if reduced then 0 else math.max(0, shake - dt)
 		camera.Position =
 			UDim2.fromOffset(math.sin(time * 105) * shake * 32, center + math.sin(time * 133) * shake * 21)
 		render(altitude, climb, dt, time, center)
@@ -232,11 +242,26 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			target = value
 			if tween then
 				tween:Cancel()
+				tween = nil
+			end
+			if Screen.reduceMotion then
+				currentAltitude.Value = value
+				return
 			end
 			gain = value - currentAltitude.Value
 			local nextTween = TweenService:Create(currentAltitude, climbTween(gain), { Value = value })
 			tween = nextTween
 			nextTween:Play()
+		end,
+		applyMotionPreference = function()
+			if Screen.reduceMotion then
+				if tween then
+					tween:Cancel()
+					tween = nil
+				end
+				currentAltitude.Value = target
+				gain = 0
+			end
 		end,
 		shake = function()
 			shake = 0.25

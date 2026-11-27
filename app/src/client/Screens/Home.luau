@@ -35,9 +35,8 @@ function Home.create(parent: Instance, actions: Actions)
 	})
 	local sound, updateSound = Toolbar.sound(top, actions.sound)
 	local gear = Toolbar.control(top, "Settings", actions.settings)
-	local wardrobe = Toolbar.control(top, "Wardrobe", actions.cosmetics)
 	local help = Toolbar.control(top, "Help", actions.help)
-	local icons = { sound, gear, wardrobe, help }
+	local icons = { sound, gear, help }
 
 	local rail = Screen.frame(root, { Name = "LobbyRail" })
 	local cards: { TextButton } = {}
@@ -210,9 +209,10 @@ function Home.create(parent: Instance, actions: Actions)
 			local splitToolbar = usable < 351
 			local coinWidth = if splitToolbar
 				then math.min(122, usable - 82)
-				else math.clamp(usable - 264, 82, 126)
+				else math.clamp(usable - 216, 82, 126)
 			local toolbarHeight = if splitToolbar then 94 else 44
-			top.Size = UDim2.fromOffset(if splitToolbar then 194 else 258 + coinWidth, toolbarHeight)
+			top.Size =
+				UDim2.fromOffset(if splitToolbar then 64 + coinWidth else 210 + coinWidth, toolbarHeight)
 			top.Position = UDim2.new(1, -right, 0, topInset)
 			shop.Size, shop.Position = UDim2.fromOffset(58, 44), UDim2.fromOffset(0, 0)
 			pill.Size, pill.Position = UDim2.fromOffset(coinWidth, 44), UDim2.fromOffset(64, 0)

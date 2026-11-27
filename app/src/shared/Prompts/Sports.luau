@@ -93,10 +93,6 @@ return {
 		"Run:22|Go:18|Defense:12|Hustle:10|Pass:8|Faster:7|Shoot:6|Focus:5|Timeout:4|Again:3|Good job:3|Water break:2",
 	},
 	{
-		"Name something you need for a picnic",
-		"Blanket:30|Basket:20|Sandwiches/sandwich:14|Food:10|Drinks:7|Fruit:6|Napkins:4|Plates:3|Chips:2|Cups:2|Ants:1|Frisbee:1",
-	},
-	{
 		"Name something you do to warm up",
 		"Stretch/stretching:46|Jog/run:20|Jumping jacks:12|Lunges:6|Push ups:4|Squats:4|High knees:3|Arm circles:2|Skipping:2|Drink water:1",
 	},

@@ -1,24 +1,12 @@
 --!strict
 return {
 	{
-		"Name a popular Roblox game genre",
-		"Obby/obbies:30|Tycoon:18|Simulator:14|Roleplay/rp:10|Horror:8|Tower defense/td:6|Fighting:4|Shooter/fps:3|Racing:2|Survival:2|Story:1|Clicker:1",
-	},
-	{
-		"Name something you buy with in-game currency",
-		"Skins/skin:32|Pets/pet:14|Weapons/weapon/swords:10|Hats/hat:8|Emotes/emote:7|Gamepass:6|Clothes/outfit:5|Upgrades/upgrade:5|Boosts/boost:4|Crates/loot box:3|Houses/house:2|Vehicles/car:2",
-	},
-	{
 		"Name a reason you'd rage quit a game",
 		"Lag:32|Losing/lost:16|Hackers/hacker/cheaters:12|Toxic players/toxic:10|Teammates/bad teammates:8|Too hard/difficulty:7|Glitch/bug:6|Spawn killed/spawn camping:4|Kicked:2|Crash:2|Pay to win:1",
 	},
 	{
 		"Name a classic video game console",
 		"PlayStation/ps1/ps2/playstation 2:30|Nintendo 64/n64:16|Xbox:14|Game Boy/gameboy:10|Wii:8|Super Nintendo/snes:6|NES/nintendo:5|Sega Genesis/genesis/mega drive:4|GameCube:3|Atari:2|Dreamcast:1|PSP:1",
-	},
-	{
-		"Name something every obby has",
-		"Lava/kill bricks:34|Checkpoints/checkpoint:20|Jumps/jump:12|Spinning bars/spinners:8|Moving platforms/platforms:6|Ladders/truss/trusses:5|Conveyor:4|Ice:3|Skip stage/skip:3|Timer:2|Invisible blocks:2|Wall hop:1",
 	},
 	{
 		"Name a type of video game controller button",
@@ -29,32 +17,12 @@ return {
 		"Energy drink/energy drinks:38|Soda/pop/cola:22|Water:16|Coffee:8|Juice:4|Milk:3|Tea:3|Gamer fuel:2|Sports drink:2|Lemonade:1|Smoothie:1",
 	},
 	{
-		"Name a word you'd type in game chat",
-		"GG:32|LOL:18|Noob:10|EZ/easy:8|Hi/hello:7|Bruh:6|Help:5|Oof:4|Bye:3|Lag:3|Team:2|Wait:1|Trade:1",
-	},
-	{
-		"Name a popular pet type in simulator games",
-		"Dog:26|Cat:22|Dragon:14|Unicorn:8|Bunny/rabbit:6|Fox:5|Bear:4|Phoenix:4|Axolotl:3|Panda:3|Owl:2|Monkey:2|Slime:1",
-	},
-	{
 		"Name a gaming accessory",
 		"Headset/headphones:34|Controller:18|Mouse:14|Keyboard:12|Microphone/mic:6|Mousepad/mouse pad:4|Gaming chair/chair:4|Webcam:3|Monitor:2|Charging dock:1|Glasses:1|Wrist rest:1",
 	},
 	{
-		"Name something you'd find in a tycoon game",
-		"Conveyor/conveyor belt:28|Droppers/dropper:22|Money/cash:14|Upgrader/upgrades:10|Button/buttons:8|Collector:6|Rebirth:4|Base:3|Factory:2|Gate:1|Ore:1|Walls:1",
-	},
-	{
 		"Name a way to lose in a battle game",
 		"Die/dying:30|Health runs out/no health:16|Fall off/fall:12|Get shot/shot:10|Time runs out/timer:8|Zone/storm:7|Team wipe:5|Disconnect:4|Out of ammo:3|Friendly fire:2|Trap:2|Sniped:1",
-	},
-	{
-		"Name a tool a plumber uses",
-		"Wrench:40|Plunger:28|Pipe:10|Hammer:6|Toolbox:5|Pliers:4|Snake/drain snake:3|Bucket:2|Flashlight:1|Tape:1",
-	},
-	{
-		"Name something that respawns",
-		"Players/player:36|Enemies/enemy/mobs:20|Items/loot:12|Coins/coin:9|Bosses/boss:6|Chests/chest:5|Trees/tree:4|NPCs/npc:3|Ore:2|Power-ups/powerups:2|Vehicles:1",
 	},
 	{
 		"Name something you collect in platformer games",
@@ -77,16 +45,8 @@ return {
 		"Zombie/zombies:22|Ghost:18|Clown:12|Doll:10|Monster:8|Demon:7|Vampire:5|Werewolf:4|Skeleton:3|Alien:3|Spider:2|Robot/animatronic:2|Witch:1",
 	},
 	{
-		"Name a role in a roleplay game",
-		"Police/cop:24|Doctor:16|Teacher:12|Parent/mom/dad:10|Baby/kid:9|Criminal/robber:8|Chef/cook:6|Firefighter:5|Student:4|Pet:3|Mayor:2|Shopkeeper:1",
-	},
-	{
 		"Name a rarity tier in games",
 		"Legendary:36|Rare:18|Epic:14|Common:10|Mythic/mythical:9|Uncommon:6|Secret:3|Exotic:2|Divine:1|Godly:1",
-	},
-	{
-		"Name something you upgrade in a simulator",
-		"Backpack/bag:30|Speed:16|Pet:10|Tool/tools:10|Strength/power:9|Storage:7|Jump:5|Multiplier:4|Luck:4|Area/zone:3|Health:1|Rebirths:1",
 	},
 	{
 		"Name a gaming streamer activity",
@@ -95,14 +55,6 @@ return {
 	{
 		"Name a type of map in shooter games",
 		"Desert:22|City:20|Snow/winter:12|Jungle/forest:12|Warehouse:8|Island:6|Military base/base:6|Space:4|School:3|Mall:2|Factory:2|Castle:2|Farm:1",
-	},
-	{
-		"Name a thing that gives you a speed boost",
-		"Speed coil/coil:26|Potion:18|Power-up/powerup:14|Energy drink:10|Boost pad/pads:9|Mushroom:6|Coffee:5|Rocket:4|Gamepass:3|Wings:2|Sugar:2|Shoes:1",
-	},
-	{
-		"Name an emote",
-		"Dance/dancing:40|Wave:20|Laugh:10|Point:7|Cheer:6|Salute:5|Floss:4|Shrug:3|Clap:2|Sit:2|Thumbs up:1",
 	},
 	{
 		"Name a gaming achievement",
@@ -117,16 +69,8 @@ return {
 		"Combo/combos:24|Punch:20|Kick:14|Special move/special:10|Health bar/health:9|Block:7|Knockout/ko:6|Uppercut:4|Arena:2|Round:2|Character select:1|Super:1",
 	},
 	{
-		"Name a thing in a tower defense game",
-		"Towers/tower:34|Enemies/enemy:18|Waves/wave:14|Path/road:8|Upgrades/upgrade:7|Boss:6|Base:5|Money/cash:4|Sniper:2|Cannon:1|Lives:1",
-	},
-	{
 		"Name a gaming platform",
 		"PC:30|PlayStation:22|Xbox:18|Nintendo Switch/switch:12|Mobile/phone:10|Tablet:3|Mac:2|Steam Deck:1|VR:1|Browser:1",
-	},
-	{
-		"Name a reason to make a new account",
-		"Banned/ban:30|Forgot password/password:22|Hacked:14|Fresh start/start over:10|Alt:8|New name/username:7|Trolling:4|Free rewards:3|Testing:1|Privacy:1",
 	},
 	{
 		"Name a classic arcade game type",
@@ -147,5 +91,17 @@ return {
 	{
 		"Name an item in a battle royale loot crate",
 		"Gun/weapon:30|Ammo:20|Shield/armor:14|Medkit/health:12|Bandages:7|Grenade:6|Backpack:3|Scope:3|Potion:2|Glider:1|Trap:1|Coins:1",
+	},
+	{
+		"Name a Nintendo character",
+		"Mario:36|Luigi:14|Pikachu:12|Link:10|Yoshi:8|Kirby:7|Donkey Kong/dk:5|Princess Peach/peach:4|Bowser:2|Toad:1|Wario:1",
+	},
+	{
+		"Name a famous video game",
+		"Minecraft/mc:24|Fortnite/fn:20|Roblox:16|Mario/super mario:10|Grand Theft Auto/gta:8|Call of Duty/cod:7|Zelda:5|Pokemon:4|FIFA/fc:3|Among Us:2|Tetris:1",
+	},
+	{
+		"Name something you yell while gaming",
+		"Lets go/let's go:26|No:18|Help:12|Behind you:10|Gg:8|Oh my god/omg:7|Run:6|Revive me/revive:5|Lag:4|Noob:2|Yes:2",
 	},
 }

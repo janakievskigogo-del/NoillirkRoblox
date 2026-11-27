@@ -203,12 +203,197 @@ local function subset(guess: string, candidate: string): boolean
 	return n * 2 > total and #guess >= 4
 end
 
+-- Natural-phrase layer: shorthands, negation concept, filler words and light stemming, so
+-- "because he didn't charge it" and "forgot his charger" both reduce to { neg, charg }.
+local SHORTHAND: { [string]: string } = {
+	ps = "playstation",
+	ps2 = "playstation",
+	ps3 = "playstation",
+	ps4 = "playstation",
+	ps5 = "playstation",
+	pc = "computer",
+	mc = "minecraft",
+	gta = "grand theft auto",
+	yt = "youtube",
+	tt = "tiktok",
+	cr7 = "cristiano ronaldo",
+	mcd = "mcdonalds",
+	mcds = "mcdonalds",
+	maccas = "mcdonalds",
+	mcdonald = "mcdonalds",
+	kfc = "kentucky fried chicken",
+	bball = "basketball",
+	phone = "smartphone",
+	cell = "smartphone",
+	cellphone = "smartphone",
+	mobile = "smartphone",
+	tv = "television",
+	telly = "television",
+	fn = "fortnite",
+	ig = "instagram",
+	insta = "instagram",
+	vid = "video",
+	vids = "video",
+	pizzas = "pizza",
+}
+
+local NEGATION: { [string]: boolean } = {
+	no = true,
+	["not"] = true,
+	never = true,
+	forgot = true,
+	forget = true,
+	forgets = true,
+	forgetting = true,
+	forgotten = true,
+	without = true,
+	didnt = true,
+	dont = true,
+	doesnt = true,
+	cant = true,
+	cannot = true,
+	wont = true,
+	isnt = true,
+	wasnt = true,
+	arent = true,
+	werent = true,
+	couldnt = true,
+	wouldnt = true,
+	shouldnt = true,
+	havent = true,
+	hasnt = true,
+	hadnt = true,
+}
+
+local STOP: { [string]: boolean } = {}
+for _, word in
+	string.split(
+		"because cause cuz coz he she they them it its was is are were be been being the a an to my his her their "
+			.. "theirs that this these those you your youre when i im ive me we us our in on at of for with and or "
+			.. "did do does doing done have has had having got get gets just like um uh so really probably maybe "
+			.. "think guess very too then there some someone somebody person people thing stuff would could should "
+			.. "will can hes shes theyre oh yeah yes ok okay also still all up",
+		" "
+	)
+do
+	STOP[word] = true
+end
+
+local function stem(word: string): string
+	local n = #word
+	if n <= 3 or word == "neg" then
+		return word
+	end
+	local stripped = false
+	if n >= 6 and word:sub(-3) == "ing" then
+		word, stripped = word:sub(1, -4), true
+	elseif (n >= 5 and word:sub(-2) == "ed") or (n >= 6 and word:sub(-2) == "er") then
+		word, stripped = word:sub(1, -3), true
+	elseif n >= 5 and word:sub(-3) == "ies" then
+		word = word:sub(1, -4) .. "i"
+	elseif n >= 5 and word:sub(-2) == "es" and word:sub(-3) ~= "ses" then
+		word = word:sub(1, -3)
+	elseif n >= 4 and word:sub(-1) == "s" and word:sub(-2) ~= "ss" and word:sub(-2) ~= "us" then
+		word = word:sub(1, -2)
+	end
+	local last = word:sub(-1)
+	if stripped and #word >= 4 and last == word:sub(-2, -2) and not last:match("[aeiousl]") then
+		word = word:sub(1, -2) -- "running" -> "run", "swimming" -> "swim"
+	end
+	if #word >= 4 and (last == "e" or last == "y") then
+		word = word:sub(1, -2) .. (if last == "y" then "i" else "")
+	end
+	return word
+end
+
+local canonicalCache: { [string]: { string } } = {}
+
+-- Ordered canonical tokens. Forms whose every word is a filler word keep their words
+-- so a board answer like "The Who" still exists; player input never does.
+function FuzzyMatcher.canonical(input: string, keepFiller: boolean?): { string }
+	local key = (if keepFiller then "1" else "0") .. input
+	local cached = canonicalCache[key]
+	if cached then
+		return cached
+	end
+	local s = input:lower():gsub(utf8.charpattern, function(character)
+		return ACCENTS[character] or character
+	end)
+	s = s:gsub("['’`]", ""):gsub("&", " and "):gsub("[^%w%s]", " ")
+	s = s:gsub("mc%s+donald", "mcdonald"):gsub("xbox%s+one", "xbox"):gsub("xbox%s+series%s*[xs]?", "xbox")
+	local raw: { string } = {}
+	for word in s:gmatch("%S+") do
+		local expanded = SHORTHAND[word] or word
+		for part in expanded:gmatch("%S+") do
+			table.insert(raw, part)
+		end
+	end
+	local out: { string } = {}
+	for _, word in raw do
+		if NEGATION[word] then
+			if out[#out] ~= "neg" then
+				table.insert(out, "neg")
+			end
+		elseif not STOP[word] then
+			table.insert(out, stem(word))
+		end
+	end
+	if #out == 0 and keepFiller then
+		for _, word in raw do
+			table.insert(out, stem(word))
+		end
+	end
+	canonicalCache[key] = out
+	return out
+end
+
+local function tokenMatches(a: string, b: string): boolean
+	if a == b then
+		return true
+	end
+	local limit = allowed(math.min(#a, #b))
+	return limit > 0 and math.abs(#a - #b) <= limit and FuzzyMatcher.distance(a, b) <= limit
+end
+
+-- How many of `need` are found somewhere in `have`.
+local function covered(need: { string }, have: { string }): number
+	local n = 0
+	for _, word in need do
+		for _, other in have do
+			if tokenMatches(word, other) then
+				n += 1
+				break
+			end
+		end
+	end
+	return n
+end
+
+-- Lower is better; math.huge means no match.
+local function phraseScore(guess: { string }, form: { string }): number
+	if #guess == 0 or #form == 0 then
+		return math.huge
+	end
+	local formHit = covered(form, guess)
+	if formHit == #form then
+		-- The whole answer appears in the guess, e.g. "playing soccer" ~ "Soccer".
+		local extra = #guess - covered(guess, form)
+		return if extra == 0 then 0.2 else 1 + extra * 0.05
+	end
+	local guessHit = covered(guess, form)
+	if guessHit == #guess and guessHit * 2 > #form then
+		return 0.6 -- most of a longer answer, e.g. "dead phone" ~ "Dead phone battery"
+	end
+	return math.huge
+end
+
 -- Returns the 1-based rank of the best matching answer and the answer, or nil when nothing matches.
 function FuzzyMatcher.match(input: string, answers: { Answer }): (number?, Answer?)
 	local guess = FuzzyMatcher.normalize(input)
 	if guess == "" then
 		return nil, nil
 	end
+	local phrase = FuzzyMatcher.canonical(input)
 	local bestRank, bestScore = nil, math.huge
 	for rank, answer in answers do
 		local forms = { answer.text }
@@ -227,6 +412,9 @@ function FuzzyMatcher.match(input: string, answers: { Answer }): (number?, Answe
 			else
 				local dist = FuzzyMatcher.distance(guess, norm)
 				score = if dist <= allowed(math.min(#guess, #norm)) then dist else math.huge
+			end
+			if score > 0 then
+				score = math.min(score, phraseScore(phrase, FuzzyMatcher.canonical(form, true)))
 			end
 			if score < bestScore then
 				bestRank, bestScore = rank, score

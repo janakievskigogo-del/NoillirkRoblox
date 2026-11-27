@@ -148,4 +148,16 @@ return {
 		"Name a fairytale character",
 		"Cinderella:26|Snow White:18|Little Red Riding Hood/red riding hood:12|Rapunzel:10|Goldilocks:8|Sleeping Beauty:6|Pinocchio:5|Jack:4|Big Bad Wolf/wolf:3|Hansel:3|Rumpelstiltskin:2|Tinker Bell:2|Peter Pan:1",
 	},
+	{
+		"Name a tool a plumber uses",
+		"Wrench:40|Plunger:28|Pipe:10|Hammer:6|Toolbox:5|Pliers:4|Snake/drain snake:3|Bucket:2|Flashlight:1|Tape:1",
+	},
+	{
+		"Name something you need for a picnic",
+		"Blanket:30|Basket:20|Sandwiches/sandwich:14|Food:10|Drinks:7|Fruit:6|Napkins:4|Plates:3|Chips:2|Cups:2|Ants:1|Frisbee:1",
+	},
+	{
+		"Name something people buy at an airport",
+		"Water:29|Snacks/snack:22|Coffee:14|Neck pillow/pillow:10|Magazine/book:8|Gum:6|Sandwich:4|Headphones:3|Charger:2|Souvenir:1|Candy:1",
+	},
 }

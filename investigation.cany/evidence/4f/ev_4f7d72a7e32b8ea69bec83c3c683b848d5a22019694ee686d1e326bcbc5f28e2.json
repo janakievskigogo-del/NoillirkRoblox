@@ -1,0 +1,68 @@
+{
+  "id": "ev_4f7d72a7e32b8ea69bec83c3c683b848d5a22019694ee686d1e326bcbc5f28e2",
+  "subject": {
+    "kind": "website",
+    "name": "https://crowdict.com/"
+  },
+  "operation": "web_page_states_capture",
+  "params": {
+    "max_states": 4,
+    "width": 390
+  },
+  "result": {
+    "folder": "C:\\MONEY\\NoillirkRoblox\\capture\\states-390",
+    "found": 2,
+    "states": [
+      {
+        "changed": [
+          "expanded",
+          "dialog appeared"
+        ],
+        "file": "state-1.png",
+        "index": 0,
+        "kind": "dialog",
+        "label": "Mascot: Balloon krill. Switch mascot",
+        "sha256": "fedea415f8295854dbb305eea59dba277cd8188db97ed3d8d55f457352eee73e"
+      },
+      {
+        "changed": [
+          "expanded",
+          "dialog appeared"
+        ],
+        "file": "state-2.png",
+        "index": 1,
+        "kind": "dialog",
+        "label": "Stage 🌲 Sky",
+        "sha256": "317c4297a14396787ad47617121b0820b435d4918990be9562ea9083458953a4"
+      }
+    ],
+    "url": "https://crowdict.com/"
+  },
+  "summary": "Opened 2 of 2 control(s) on https://crowdict.com/; 2 pictured in C:\\MONEY\\NoillirkRoblox\\capture\\states-390.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": true,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "first_controls",
+      "message": "Only the first controls found are opened, one at a time; menus inside menus and hover-only menus are not."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 2,
+    "total": 2
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "https://crowdict.com/"
+    }
+  ],
+  "links": []
+}

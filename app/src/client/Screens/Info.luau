@@ -7,13 +7,39 @@ local Screen = require(script.Parent.Parent.Screen)
 local Toolbar = require(script.Parent.Toolbar)
 
 local Info = {}
+local RANKS: { [string]: string } = {
+	["Sky High"] = "#1",
+	["Jet Stream"] = "#2-4",
+	["Cloud Nine"] = "#5-9",
+	Kite = "next third",
+	Treetop = "next third",
+	Grounded = "last third",
+}
 local tierArt: { { pixels: { string }, color: Color3 } } = {
-	{ pixels = { "..###", ".....", "#####", ".....", ".###." }, color = Theme.Mint },
-	{ pixels = { "..##.", ".###.", "#####", "#####", ".###." }, color = Color3.fromHex("#A7CEE8") },
-	{ pixels = { "..#..", ".#.#.", "#...#", ".#.#.", "..#.." }, color = Color3.fromHex("#78A9FF") },
-	{ pixels = { "#...#", ".#.#.", ".###.", "..#..", "..#.." }, color = Color3.fromHex("#BCA9FF") },
-	{ pixels = { "..##.", ".##..", ".##..", ".###.", "..###" }, color = Color3.fromHex("#F2E4CC") },
-	{ pixels = { "#.#.#", ".###.", "#####", ".###.", "#.#.#" }, color = Theme.Gold },
+	{
+		pixels = { "...#.", "..###", "...#.", "#####", ".###." },
+		color = Color3.fromHex(Scoring.colorHex("Grounded")),
+	},
+	{
+		pixels = { "..#..", ".###.", "#####", "..#..", "..#.." },
+		color = Color3.fromHex(Scoring.colorHex("Treetop")),
+	},
+	{
+		pixels = { "..#..", ".###.", "#####", ".###.", "..#.." },
+		color = Color3.fromHex(Scoring.colorHex("Kite")),
+	},
+	{
+		pixels = { "..##.", ".####", "#####", ".###.", "....." },
+		color = Color3.fromHex(Scoring.colorHex("Cloud Nine")),
+	},
+	{
+		pixels = { "..#..", "..#..", "#####", "..#..", ".###." },
+		color = Color3.fromHex(Scoring.colorHex("Jet Stream")),
+	},
+	{
+		pixels = { "#.#.#", ".###.", "#####", ".###.", "#.#.#" },
+		color = Color3.fromHex(Scoring.colorHex("Sky High")),
+	},
 }
 
 function Info.open(parent: Instance, close: () -> ()): Frame
@@ -24,8 +50,12 @@ function Info.open(parent: Instance, close: () -> ()): Frame
 		{
 			"Answer the prompt. Submit one answer at a time.",
 			"Wrong? Try again. Your guess bounces back and you can keep guessing until time runs out.",
-			"In Rare, rarer answers lift you higher. In Crowd, the most popular answers lift you higher. Each point earns 10 m of lift.",
-			"Play Solo for 7, 10, 15 or 20 prompts, or try Endless with 3 balloons. Party is a 7-prompt free-for-all.",
+			"Crowd: the most popular answer on the board is Sky High. Rarer answers climb less.",
+			"Rare: the ladder flips. The rarest listed answer is Sky High.",
+			"Every point lifts you 20 m. A perfect 7-prompt run is 700 points, or 14,000 m.",
+			"Daily: the same 7 prompts for everyone, one attempt per UTC day. Leave and come back to resume.",
+			"Classic: 7 prompts (or 10, 15, 20), 25 seconds each, play as often as you like.",
+			"Endless: 3 balloons. A pass or timeout pops one; a Sky High answer gives one back.",
 		}
 	do
 		local row = Screen.row(scroll, 50)
@@ -51,23 +81,31 @@ function Info.open(parent: Instance, close: () -> ()): Frame
 		)
 		local art = tierArt[i]
 		Toolbar.pixel(row, art.pixels, art.color, UDim2.new(0, 16, 0.5, 0), 2)
+		local rule = RANKS[tier.name]
+		local points = `{tier.points} pts`
 		Screen.label(row, tier.name, {
 			Position = UDim2.fromOffset(30, 0),
-			Size = UDim2.new(0.52, -30, 1, 0),
+			Size = UDim2.new(0.3, -30, 1, 0),
 			TextXAlignment = Enum.TextXAlignment.Left,
-			MaxTextSize = 16,
+			MaxTextSize = 15,
 		})
-		Screen.label(row, `{tier.points} pts`, {
-			Position = UDim2.fromScale(0.52, 0),
-			Size = UDim2.fromScale(0.19, 1),
+		Screen.label(row, rule, {
+			Position = UDim2.fromScale(0.3, 0),
+			Size = UDim2.fromScale(0.26, 1),
 			Font = Theme.Mono,
-			MaxTextSize = 14,
+			MaxTextSize = 12,
+		})
+		Screen.label(row, points, {
+			Position = UDim2.fromScale(0.56, 0),
+			Size = UDim2.fromScale(0.2, 1),
+			Font = Theme.Mono,
+			MaxTextSize = 12,
 		})
 		Screen.label(row, `{Screen.format(tier.meters)} m`, {
-			Position = UDim2.fromScale(0.71, 0),
-			Size = UDim2.fromScale(0.27, 1),
+			Position = UDim2.fromScale(0.76, 0),
+			Size = UDim2.fromScale(0.23, 1),
 			Font = Theme.Mono,
-			MaxTextSize = 14,
+			MaxTextSize = 12,
 		})
 	end
 	Screen.accent(Screen.button(body, "GOT IT", close, { Position = UDim2.new(0, 0, 1, -44) }), Theme.Gold)

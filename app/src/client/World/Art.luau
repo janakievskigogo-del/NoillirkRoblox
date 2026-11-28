@@ -121,7 +121,7 @@ end
 local function leafFall(parent: Frame, motion: { Motion }, rng: Random)
 	for i = 1, 10 do
 		local x, phase, rate = rng:NextNumber(), rng:NextNumber(), rng:NextNumber(0.07, 0.13)
-		local leaf = Art.box(parent, 0, 0, 6, 3, rgb(if i % 3 == 0 then "#C59A59" else "#91A965"))
+		local leaf = Art.box(parent, 0, 0, 6, 3, rgb(if i % 3 == 0 then "#F2C94C" else "#6AD483"))
 		table.insert(motion, function(t)
 			leaf.Position = UDim2.fromScale(x + 0.035 * math.sin(t * 1.2 + i), (phase + t * rate) % 1)
 			leaf.Rotation = math.sin(t * 2 + i) * 55
@@ -130,88 +130,182 @@ local function leafFall(parent: Frame, motion: { Motion }, rng: Random)
 end
 
 local function moss(parent: Frame, x: number, y: number)
-	pixels(parent, "#466A46", { { x, y, 22, 5 }, { x + 2, y + 4, 5, 17 }, { x + 12, y + 4, 4, 26 } })
-	pixels(parent, "#91A865", { { x, y, 19, 3 }, { x + 12, y + 4, 2, 15 } })
+	pixels(parent, "#2E8B57", { { x, y, 22, 5 }, { x + 2, y + 4, 5, 17 }, { x + 12, y + 4, 4, 26 } })
+	pixels(parent, "#6AD483", { { x, y, 19, 3 }, { x + 12, y + 4, 2, 15 } })
 end
 
 local function bush(parent: Frame, motion: { Motion }, x: number, y: number, scale: number, shade: string)
 	local form = shape(parent, x, y, scale)
+	local base = rgb(shade)
+	local dark, light = base:Lerp(Color3.new(0, 0, 0), 0.18), base:Lerp(Color3.new(1, 1, 1), 0.32)
 	pixels(form, shade, { { -42, -7, 86, 17 }, { -30, -18, 63, 14 }, { -14, -28, 30, 11 } })
-	pixels(form, "#567849", { { -37, -9, 26, 7 }, { 11, -15, 22, 8 } })
-	pixels(form, "#9FB57A", { { -9, -26, 17, 4 }, { -28, -17, 12, 3 } })
-	pixels(form, "#71936A", { { -25, -11, 17, 3 }, { 6, -20, 13, 3 } })
+	pixels(form, dark:ToHex(), { { -37, -9, 26, 7 }, { 11, -15, 22, 8 } })
+	pixels(form, light:ToHex(), { { -9, -26, 17, 4 }, { -28, -17, 12, 3 } })
+	pixels(form, base:Lerp(Color3.new(1, 1, 1), 0.14):ToHex(), { { -25, -11, 17, 3 }, { 6, -20, 13, 3 } })
 	table.insert(motion, function(t)
 		form.Rotation = math.sin(t * 1.3 + x * 9) * 3
 	end)
 end
 
-local function shimmer(parent: Frame, motion: { Motion }, x: number, y: number, scale: number, color: string)
+local function shimmer(
+	parent: Frame,
+	motion: { Motion },
+	x: number,
+	y: number,
+	scale: number,
+	color: string,
+	glint: string?
+): Frame
 	local water = shape(parent, x, y, scale)
 	pixels(water, color, { { -83, 1, 166, 18 }, { -62, -8, 126, 36 }, { -45, -14, 86, 47 } })
 	for i = 1, 6 do
-		local gleam = Art.box(water, 0, i * 5 - 13, 18 + i % 3 * 7, 2, rgb("#D6EBD2"))
+		local gleam = Art.box(water, 0, i * 5 - 13, 18 + i % 3 * 7, 2, rgb(glint or "#D6EBD2"))
 		table.insert(motion, function(t)
 			gleam.Position = UDim2.fromOffset(i * 19 - 70 + math.sin(t * 1.2 + i) * 10, i * 5 - 13)
 			gleam.BackgroundTransparency = 0.51 + math.sin(t * 2.4 + i) * 0.32
 		end)
 	end
+	return water
+end
+
+-- Lily pads with pink blossoms that bob on the pond surface.
+local function lilies(motion: { Motion }, water: Frame)
+	for i, spot in { { -58, 4 }, { 34, -4 }, { 60, 12 }, { -20, 14 } } do
+		local pad = Art.box(water, spot[1], spot[2], 14, 5, rgb("#3FA45E"))
+		Art.box(pad, 9, 0, 5, 2, rgb("#68C7E8"))
+		if i % 2 == 1 then
+			Art.box(pad, 3, -4, 6, 4, rgb("#F59AC0"))
+			Art.box(pad, 5, -6, 2, 2, rgb("#FFD6E8"))
+		end
+		table.insert(motion, function(t)
+			pad.Position = UDim2.fromOffset(spot[1], spot[2] + math.round(math.sin(t * 1.3 + i)))
+		end)
+	end
+end
+
+-- Cattails and reeds that sway at the pond's edges.
+local function reeds(parent: Frame, motion: { Motion }, x: number, y: number, count: number)
+	for i = 1, count do
+		local stem = shape(parent, x, y)
+		local height = 26 + i % 3 * 9
+		pixels(stem, "#2E8B57", { { i * 7, -height, 3, height } })
+		pixels(stem, "#7A4A28", { { i * 7 - 1, -height - 1, 5, 9 } })
+		pixels(stem, "#6AD483", { { i * 7 + 3, -height + 12, 5, 2 } })
+		table.insert(motion, function(t)
+			stem.Rotation = math.sin(t * 1.4 + i * 0.7 + x * 5) * 4
+		end)
+	end
+end
+
+-- Mossy cut stump with growth rings.
+local function stump(parent: Frame, x: number, y: number, scale: number)
+	local form = shape(parent, x, y, scale)
+	pixels(form, "#6E3F24", { { -22, -26, 44, 30 }, { -28, 0, 56, 8 } })
+	pixels(form, "#4D2A17", { { -22, -26, 6, 30 }, { 12, -20, 4, 22 } })
+	pixels(form, "#E8C99A", { { -20, -32, 40, 8 } })
+	pixels(form, "#C99A62", { { -14, -31, 28, 6 } })
+	pixels(form, "#E8C99A", { { -9, -30, 18, 4 } })
+	pixels(form, "#B07A44", { { -3, -29, 6, 2 } })
+	pixels(form, "#4EC46E", { { -24, -8, 14, 5 }, { 10, -4, 16, 4 } })
+end
+
+-- A few butterflies drifting over the clearing.
+local function butterflies(parent: Frame, motion: { Motion }, rng: Random)
+	for i = 1, 3 do
+		local wingColor = ({ "#FFB84D", "#F59AC0", "#8FD3FF" })[i]
+		local fly = shape(parent, 0, 0)
+		local left = Art.box(fly, -6, -3, 5, 5, rgb(wingColor))
+		local right = Art.box(fly, 2, -3, 5, 5, rgb(wingColor))
+		Art.box(fly, -1, -3, 2, 6, rgb("#4D2A17"))
+		local x, y, speed = rng:NextNumber(0.1, 0.9), rng:NextNumber(0.05, 0.2), rng:NextNumber(0.03, 0.06)
+		table.insert(motion, function(t)
+			fly.Position = UDim2.fromScale(
+				(x + math.sin(t * speed * 9 + i) * 0.08 + t * speed * 0.2) % 1,
+				y + math.sin(t * 1.7 + i * 2) * 0.03
+			)
+			local flap = math.abs(math.sin(t * 9 + i))
+			left.Size = UDim2.fromOffset(math.max(1, math.round(5 * flap)), 5)
+			left.Position = UDim2.fromOffset(-1 - left.Size.X.Offset, -3)
+			right.Size = left.Size
+		end)
+	end
 end
 
 local function ferns(parent: Frame, motion: { Motion }, rng: Random)
-	strip(parent, 0.15, 40, "#48674A")
-	strip(parent, 0.23, 1400, "#304837")
-	strip(parent, 0.25, 8, "#61805A")
+	strip(parent, 0.15, 40, "#4EC46E")
+	strip(parent, 0.23, 1400, "#2F8A4C")
+	strip(parent, 0.25, 8, "#38A85A")
 	for i = 0, 10 do
 		local x = i / 10
-		local trunk = shape(parent, x, 0.18, rng:NextNumber(0.8, 1.5))
+		local scale = rng:NextNumber(0.8, 1.5)
+		if math.abs(x - 0.5) < 0.17 then
+			continue -- keep the pond clearing open
+		end
+		local trunk = shape(parent, x, 0.18, scale)
 		pixels(
 			trunk,
-			"#352F2D",
+			"#6E3F24",
 			{ { -24, -260, 48, 268 }, { -28, -5, 58, 10 }, { -40, 4, 29, 9 }, { 12, 8, 30, 9 } }
 		)
 		moss(trunk, -22, -29)
-		pixels(trunk, "#514334", { { 5, -144, 5, 77 }, { 12, -62, 4, 58 }, { -19, -108, 3, 86 } })
-		pixels(trunk, "#634D38", { { -12, -260, 9, 267 }, { -28, 5, 13, 4 } })
+		pixels(trunk, "#4D2A17", { { 5, -144, 5, 77 }, { 12, -62, 4, 58 }, { -19, -108, 3, 86 } })
+		pixels(trunk, "#8B5332", { { -12, -260, 9, 267 }, { -28, 5, 13, 4 } })
 	end
-	shimmer(parent, motion, 0.73, 0.31, 1.35, "#598584")
-	pixels(shape(parent, 0.76, 0.33), "#90AA64", { { -16, -3, 24, 6 }, { -10, -7, 13, 4 }, { -7, 3, 12, 3 } })
-	local path = shape(parent, 0.41, 0.28)
-	pixels(path, "#886E58", {
-		{ -33, -3, 58, 10 },
-		{ -75, 7, 102, 10 },
-		{ -102, 17, 115, 10 },
-		{ -124, 27, 120, 12 },
-		{ -142, 39, 124, 22 },
+	local path = shape(parent, 0.5, 0.36)
+	pixels(path, "#C9A574", {
+		{ -20, 6, 40, 10 },
+		{ -34, 16, 52, 10 },
+		{ -52, 26, 64, 12 },
+		{ -72, 38, 80, 22 },
 	})
+	local water = shimmer(parent, motion, 0.5, 0.3, 1.55, "#68C7E8", "#C8F4FF")
+	pixels(water, "#3E9FC4", { { -83, 17, 166, 3 } })
+	lilies(motion, water)
+	reeds(parent, motion, 0.36, 0.31, 4)
+	reeds(parent, motion, 0.61, 0.3, 3)
+	stump(parent, 0.86, 0.3, 1.2)
+	local rock = shape(parent, 0.13, 0.31, 1.3)
+	pixels(rock, "#8A9A8E", { { -18, -12, 36, 14 }, { -12, -18, 24, 6 } })
+	pixels(rock, "#B6C4B8", { { -10, -17, 14, 3 } })
+	pixels(rock, "#4EC46E", { { -18, -13, 16, 4 } })
 	for i = 1, 42 do
 		local patch = shape(parent, rng:NextNumber(), rng:NextNumber(0.24, 0.83), rng:NextNumber(0.65, 1.45))
 		if i % 4 == 0 then
-			pixels(patch, "#E0BE80", { { -2, 0, 4, 9 } })
-			pixels(patch, "#BF5147", { { -8, -5, 16, 5 }, { -4, -8, 8, 3 } })
-			pixels(patch, "#F5E6BE", { { -4, -6, 3, 2 }, { 3, -4, 2, 2 } })
+			pixels(patch, "#F3E2C0", { { -2, 0, 4, 9 } })
+			pixels(
+				patch,
+				if i % 8 == 0 then "#F06A8E" else "#E0413A",
+				{ { -8, -5, 16, 5 }, { -4, -8, 8, 3 } }
+			)
+			pixels(patch, "#FFF4E0", { { -4, -6, 3, 2 }, { 3, -4, 2, 2 } })
 		else
-			pixels(patch, "#77985D", { { -1, 0, 2, 11 }, { 1, 5, 5, 2 } })
-			pixels(patch, if i % 2 == 0 then "#EAB1AE" else "#E6CA75", { { -4, -2, 8, 4 }, { -2, -4, 4, 8 } })
+			pixels(patch, "#2E8B57", { { -1, 0, 2, 11 }, { 1, 5, 5, 2 } })
+			pixels(patch, if i % 2 == 0 then "#F59AC0" else "#FFE36E", { { -4, -2, 8, 4 }, { -2, -4, 4, 8 } })
 		end
 	end
 	for i = 1, 8 do
-		bush(parent, motion, i / 8 - 0.06, 0.22 + i % 3 * 0.026, 0.65 + i % 4 * 0.2, "#4C704F")
+		bush(parent, motion, i / 8 - 0.06, 0.22 + i % 3 * 0.026, 0.65 + i % 4 * 0.2, "#3FA45E")
 	end
+	butterflies(parent, motion, rng)
 end
 
 local function timber(parent: Frame, motion: { Motion }, rng: Random)
 	for i = 0, 12 do
 		local x = i / 12 + rng:NextNumber(-0.02, 0.02)
-		local tree = shape(parent, x, 0.7, rng:NextNumber(0.65, 1.5))
+		local scale = rng:NextNumber(0.65, 1.5)
+		if math.abs(x - 0.5) < 0.16 then
+			continue -- the clearing over the pond stays open to the sky
+		end
+		local tree = shape(parent, x, 0.7, scale)
 		pixels(
 			tree,
-			if i % 2 == 0 then "#493D32" else "#5C4F39",
+			if i % 2 == 0 then "#6E3F24" else "#8B5332",
 			{ { -22, -385, 46, 554 }, { -28, 148, 56, 23 }, { -40, 165, 83, 12 } }
 		)
-		pixels(tree, "#776247", { { -8, -388, 5, 555 }, { 7, -108, 3, 180 } })
-		pixels(tree, "#3E382F", { { -16, -168, 5, 112 }, { 14, -291, 3, 150 }, { 2, 49, 4, 87 } })
+		pixels(tree, "#A9683F", { { -8, -388, 5, 555 }, { 7, -108, 3, 180 } })
+		pixels(tree, "#4D2A17", { { -16, -168, 5, 112 }, { 14, -291, 3, 150 }, { 2, 49, 4, 87 } })
 		for branch = 1, 3 do
-			local fork = Art.box(tree, -53 + branch % 2 * 48, branch * 70 - 220, 85, 9, rgb("#594532"))
+			local fork = Art.box(tree, -53 + branch % 2 * 48, branch * 70 - 220, 85, 9, rgb("#6E3F24"))
 			fork.Rotation = if branch % 2 == 0 then -23 else 25
 			moss(fork, if branch % 2 == 0 then 54 else 4, 1)
 			local rotation = fork.Rotation
@@ -221,22 +315,22 @@ local function timber(parent: Frame, motion: { Motion }, rng: Random)
 		end
 	end
 	for i = 1, 5 do
-		local beam = Art.box(parent, 0, 0, 15 + i * 7, 420, rgb("#EADDA7"))
-		beam.Position = UDim2.new(i * 0.21 - 0.12, 0, 0, -55)
-		beam.Rotation = 28
+		local beam = Art.box(parent, 0, 0, 18 + i * 9, 460, rgb("#FFF6C2"))
+		beam.Position = UDim2.new(i * 0.21 - 0.08, 0, 0, -55)
+		beam.Rotation = -28
 		table.insert(motion, function(t)
-			beam.BackgroundTransparency = 0.87 + math.sin(t * 1.1 + i) * 0.061
+			beam.BackgroundTransparency = 0.78 + math.sin(t * 1.1 + i) * 0.07
 		end)
 	end
 	for i = 1, 23 do
-		local mote = Art.box(parent, 0, 0, i % 2 + 2, i % 2 + 2, rgb("#F5DA99"))
+		local mote = Art.box(parent, 0, 0, i % 2 + 2, i % 2 + 2, rgb("#FFF6C2"))
 		local x, y = rng:NextNumber(), rng:NextNumber()
 		table.insert(motion, function(t)
 			mote.Position = UDim2.fromScale(x + math.sin(t + i) * 0.018, (y - t * 0.023) % 1)
 			mote.BackgroundTransparency = 0.45 + math.sin(t * 1.4 + i) * 0.36
 		end)
 	end
-	birds(parent, motion, rng, "#352F30")
+	birds(parent, motion, rng, "#2E5E3E")
 end
 
 local function leaves(parent: Frame, motion: { Motion }, rng: Random)
@@ -251,12 +345,12 @@ local function leaves(parent: Frame, motion: { Motion }, rng: Random)
 					x,
 					y,
 					rng:NextNumber(0.95, 2.2),
-					({ "#8DAA72", "#739464", "#567B52", "#41694A", "#3C5E42" })[level]
+					({ "#6AD483", "#52C077", "#45B36B", "#2E8B57", "#277A4B" })[level]
 				)
 			end
 		end
 	end
-	cloud(parent, motion, 0.55, 0.15, 1.12, "#B4C8AF", 0.009)
+	cloud(parent, motion, 0.55, 0.15, 1.12, "#F2FBF3", 0.009)
 	birds(parent, motion, rng, "#3E5047")
 end
 
@@ -487,7 +581,7 @@ function Art.populate(parent: Frame, index: number): { Motion }
 	local rng = Random.new(73 + index * 41)
 	if index == 1 then
 		ferns(parent, motion, rng)
-		birds(parent, motion, rng, "#383E32")
+		birds(parent, motion, rng, "#2E5E3E")
 	elseif index == 2 then
 		timber(parent, motion, rng)
 	elseif index == 3 then

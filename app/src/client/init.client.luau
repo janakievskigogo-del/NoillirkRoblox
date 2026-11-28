@@ -2,6 +2,7 @@
 
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local Config = require(Shared.Config)
 local Remotes = require(Shared.Remotes)
@@ -16,7 +17,7 @@ local Sounds = require(script.Sounds)
 local Home = require(script.Screens.Home)
 local Hud = require(script.Screens.Hud)
 local Info = require(script.Screens.Info)
-local Inventory = require(script.Screens.Inventory)
+local Multiplayer = require(script.Screens.Multiplayer)
 local Pause = require(script.Screens.Pause)
 local Reveal = require(script.Screens.Reveal)
 local Results = require(script.Screens.Results)
@@ -26,6 +27,8 @@ local Setup = require(script.Screens.Setup)
 local Waiting = require(script.Screens.Waiting)
 local World = require(script.World)
 local Ui = require(script.Ui)
+local EmoteBar = require(script.EmoteBar)
+local RoomPanel = require(script.RoomPanel)
 
 local player = Players.LocalPlayer
 local gui = Ui.make("ScreenGui", {
@@ -50,7 +53,15 @@ local phase, room, promptId = "Home", 0, ""
 local leaving = false
 local score, targetAltitude, balloons = 0, 0, 3
 local roundNumber, roundTotal, lastTier = 0, 0, nil :: string?
+local tierHistory: { string } = {}
+local revealedHistory: { string } = {}
+local revealToken = 0
+local mascotScale = 1
 local modal: Frame? = nil
+local lastCode: string? = nil
+local applySelection: (RunSettings.Settings) -> ()
+local dailySelected = false
+local toggleSound: () -> ()
 local paused = false
 local refreshInventory: (({ [string]: any }) -> ())? = nil
 local refreshSettings: (() -> ())? = nil
@@ -72,14 +83,25 @@ local function join(kind: string, selected: RunSettings.Settings)
 	Remotes.Join:FireServer(kind, selected)
 end
 
+-- Click-again toggles: the key of the modal a trigger opened, and a see-through catcher placed
+-- over that trigger inside the modal's shade (under its panel) so pressing it again closes.
+local openKey: string? = nil
+local catcher: TextButton? = nil
+
 local function closeModal()
 	if modal then
 		modal:Destroy()
 		modal = nil
 	end
+	if catcher then
+		catcher:Destroy()
+		catcher = nil
+	end
+	openKey = nil
 	refreshInventory, refreshSettings = nil, nil
 	Shop.close()
 	phaseLayer.Interactable, hudLayer.Interactable = true, true
+	phaseLayer.Visible, mascotLayer.Visible, hudLayer.Visible = true, true, true
 end
 
 local function startOverlay()
@@ -98,10 +120,19 @@ end
 local function openSetup()
 	startOverlay()
 	modal = Setup.open(overlays, selection, profile.bestAltitude or 0, closeModal, function(selected)
-		selection = selected
+		applySelection(selected)
 		closeModal()
 		join("Solo", selected)
 	end)
+end
+
+-- BEGIN ASCENT: Daily starts (or resumes) today's run directly; Classic and Endless open the setup.
+local function beginAscent()
+	if dailySelected then
+		join("Daily", { scoring = "Crowd", length = 7, topic = "All" })
+	else
+		openSetup()
+	end
 end
 
 local function openShop(tab: string?)
@@ -112,37 +143,41 @@ local function openShop(tab: string?)
 	Shop.open(tab, if phase == "Round" then { roomId = room, promptId = promptId } else nil)
 end
 
-local function openCosmetics()
+local function openMultiplayer()
 	startOverlay()
-	modal, refreshInventory = Inventory.open(overlays, profile, closeModal)
-end
-
-local upcoming: { [string]: { title: string, detail: string } } = {
-	Limited = { title = "GLITCH DROP", detail = "Look for limited-edition skins in the Glitch Drop." },
-	Trade = { title = "TRADE", detail = "Swap skins with other climbers." },
-	Leaderboard = { title = "LEADERBOARD", detail = "See how your best altitude ranks among other climbers." },
-	Ranked = { title = "RANKED 1V1", detail = "Challenge another climber in a ranked head-to-head match." },
-	CreateParty = {
-		title = "CREATE PARTY",
-		detail = "Set up a private climb and invite friends with a party code.",
-	},
-	JoinParty = { title = "JOIN PARTY", detail = "Enter a friend’s party code to climb together." },
-	Code = { title = "CODE", detail = "Redeem Noillirk codes for in-game rewards." },
-}
-
-local function openUpcoming(key: string)
-	startOverlay()
-	local entry = upcoming[key]
-	local shade, body = Screen.modal(overlays, entry.title, closeModal, Vector2.new(420, 208))
-	modal = shade
-	local scroll = Screen.scroll(body, UDim2.fromScale(1, 1))
-	Screen.stack(scroll, 4, 6)
-	Screen.label(scroll, "Coming in the next update", { Font = Theme.Title, TextColor3 = Theme.Gold })
-	Screen.label(
-		scroll,
-		entry.detail,
-		{ TextWrapped = true, Size = UDim2.new(1, 0, 0, 53), MaxTextSize = 16 }
-	)
+	modal = Multiplayer.open(overlays, closeModal, {
+		info = info,
+		profile = profile,
+		lastCode = lastCode,
+		quickJoin = function()
+			join(
+				"Party",
+				{ scoring = selection.scoring, topic = selection.topic, length = Config.SkyClimbRounds }
+			)
+		end,
+		create = function(length: number, seconds: number, private: boolean)
+			join(if private then "Private" else "Public", {
+				scoring = selection.scoring,
+				topic = selection.topic,
+				length = length,
+				seconds = seconds,
+			})
+		end,
+		joinCode = function(code: string)
+			Remotes.JoinCode:FireServer(code)
+		end,
+		joinRoom = function(id: number)
+			Remotes.JoinRoom:FireServer(id)
+		end,
+		shop = function()
+			openShop()
+		end,
+		sound = function()
+			toggleSound()
+		end,
+	})
+	-- Full-screen view over the scenery: the lobby and mascot step aside until it closes.
+	phaseLayer.Visible, mascotLayer.Visible = false, false
 end
 
 Shop.build(overlays, function()
@@ -150,10 +185,73 @@ Shop.build(overlays, function()
 	if roundView then
 		roundView.focus()
 	end
+end, function(hidden: boolean)
+	-- The full-screen shop sits over the live scenery, so everything else steps aside.
+	phaseLayer.Visible, mascotLayer.Visible, hudLayer.Visible = not hidden, not hidden, not hidden
 end)
 
+-- Closes whatever is open the way its own close button would.
+local function dismiss()
+	if paused then
+		resume()
+		return
+	end
+	closeModal()
+	if roundView then
+		roundView.focus()
+	end
+end
+
+local function armToggle(key: string, trigger: GuiObject?)
+	local shade: GuiObject? = modal or (if Shop.isOpen() then Shop.shade() else nil)
+	if not shade or not trigger or not trigger:IsDescendantOf(gui) then
+		return
+	end
+	openKey = key
+	local button: TextButton = Ui.make("TextButton", {
+		Name = "ToggleCatcher",
+		Text = "",
+		BackgroundTransparency = 1,
+		ZIndex = 1, -- below the modal panel (ZIndex 2)
+		Parent = shade,
+	})
+	local function place()
+		local offset = trigger.AbsolutePosition - shade.AbsolutePosition
+		button.Position = UDim2.fromOffset(offset.X, offset.Y)
+		button.Size = UDim2.fromOffset(
+			math.max(trigger.AbsoluteSize.X, Theme.MinTouch),
+			math.max(trigger.AbsoluteSize.Y, Theme.MinTouch)
+		)
+	end
+	place()
+	local moved = trigger:GetPropertyChangedSignal("AbsolutePosition"):Connect(place)
+	local resized = trigger:GetPropertyChangedSignal("AbsoluteSize"):Connect(place)
+	button.Destroying:Once(function()
+		moved:Disconnect()
+		resized:Disconnect()
+	end)
+	button.Activated:Connect(function()
+		Sounds.play("click")
+		dismiss()
+	end)
+	catcher = button
+end
+
+-- Wraps an opener: pressing its trigger opens it (closing any other modal), pressing again closes it.
+local function toggle<A...>(key: string, open: (A...) -> ()): (A...) -> ()
+	return function(...: A...)
+		if openKey == key then
+			dismiss()
+			return
+		end
+		local trigger = Screen.pressed
+		open(...)
+		armToggle(key, trigger)
+	end
+end
+
 local changeSetting: (Settings.Key, boolean) -> ()
-local function toggleSound()
+toggleSound = function()
 	changeSetting("sfx", not preferences.sfx)
 end
 
@@ -168,27 +266,62 @@ local function openSettings(close: () -> ())
 end
 
 local home = Home.create(phaseLayer, {
-	party = function()
-		join(
-			"Party",
-			{ scoring = selection.scoring, topic = selection.topic, length = Config.SkyClimbRounds }
-		)
-	end,
-	solo = openSetup,
-	help = function()
+	solo = toggle("solo", beginAscent),
+	multiplayer = toggle("multiplayer", openMultiplayer),
+	help = toggle("help", function()
 		openInfo(closeModal)
-	end,
-	settings = function()
+	end),
+	settings = toggle("settings", function()
 		openSettings(closeModal)
-	end,
+	end),
 	sound = toggleSound,
-	shop = openShop,
-	cosmetics = openCosmetics,
-	upcoming = openUpcoming,
+	shop = toggle("shop", function()
+		openShop()
+	end),
+	mode = function(mode: string)
+		dailySelected = mode == "Daily"
+		local nextSelection = table.clone(selection)
+		if mode == "Endless" then
+			nextSelection.length = 0
+		elseif mode == "Classic" and nextSelection.length == 0 then
+			nextSelection.length = 7
+		end
+		applySelection(nextSelection)
+	end,
 })
+applySelection = function(selected: RunSettings.Settings)
+	selection = selected
+	home.selection(selection, dailySelected)
+end
+home.selection(selection)
 
 local ruler = AltitudeBar.create(phaseLayer)
+local emoteBar = EmoteBar.create(hudLayer)
+local emotesMuted = false
+local roomPanel: any = nil
 local mascot = Mascot.create(mascotLayer)
+-- Clean dark pill shown beneath the mascot during the post-answer ascent showing the submitted answer.
+local answerPill = Screen.panel(mascotLayer, {
+	Name = "AscentAnswerPill",
+	Visible = false,
+	AnchorPoint = Vector2.new(0.5, 0),
+	AutomaticSize = Enum.AutomaticSize.X,
+	Size = UDim2.fromOffset(0, 26),
+	BackgroundColor3 = Theme.Slate,
+	ZIndex = 4,
+}, Theme.PromptEdge)
+Ui.padding(10, 10, 2, 2).Parent = answerPill
+Ui.make(
+	"UISizeConstraint",
+	{ MinSize = Vector2.new(54, 26), MaxSize = Vector2.new(260, 30), Parent = answerPill }
+)
+local answerPillText = Screen.label(answerPill, "", {
+	AutomaticSize = Enum.AutomaticSize.X,
+	Size = UDim2.fromOffset(0, 22),
+	Font = Theme.BodyBold,
+	TextColor3 = Color3.new(1, 1, 1),
+	MaxTextSize = 14,
+})
 local notice = Screen.panel(overlays, {
 	Name = "Notice",
 	Visible = false,
@@ -204,19 +337,18 @@ local noticeText = Screen.label(notice, "", {
 	TextColor3 = Theme.Gold,
 })
 local noticeId = 0
-local nextClockUpdate = 0
 
 local world = World.create(scene, function(altitude, climb, dt, time, center)
 	if not Screen.reduceMotion then
 		Preview.update(dt)
 	end
 	mascot.update(climb, dt, time, center)
+	if answerPill.Visible then
+		answerPill.Position = UDim2.new(0.5, 0, 0, math.round(center + 44 * mascotScale))
+	end
 	if hud then
 		hud.altitude(altitude)
 		ruler.update(altitude)
-	elseif phase == "Home" and time >= nextClockUpdate then
-		nextClockUpdate = time + 1
-		home.updateTime()
 	end
 	if roundView then
 		roundView.update(center)
@@ -276,13 +408,16 @@ end
 
 local function updateStats()
 	home.update(profile, info)
+	Multiplayer.refresh(info)
 	if hud then
 		hud.stats(score)
-		hud.progress(roundNumber, roundTotal, balloons, lastTier)
+		hud.progress(roundNumber, roundTotal, balloons, lastTier, revealedHistory)
 	end
 end
 
 local function clearPrompt()
+	revealToken += 1
+	answerPill.Visible = false
 	if roundView then
 		roundView.destroy()
 		roundView = nil
@@ -329,6 +464,12 @@ local function goHome()
 	end)
 end
 
+roomPanel = RoomPanel.create(hudLayer, function()
+	goHome()
+end, function(muted: boolean)
+	emotesMuted = muted
+end)
+
 local function openPause()
 	if not hud or leaving then
 		return
@@ -363,6 +504,7 @@ local function openPause()
 			end
 			else nil
 	)
+	armToggle("pause", if hud then hud.root:FindFirstChild("Pause") :: GuiObject? else nil)
 end
 
 local function startClimb()
@@ -377,6 +519,7 @@ local function startClimb()
 				return
 			end
 			ruler.players(list)
+			roomPanel.set(list)
 			for _, entry in list do
 				if entry.userId == player.UserId then
 					if entry.altitude ~= targetAltitude or entry.balloons ~= balloons then
@@ -437,7 +580,15 @@ layout = function()
 		local rulerBottom = height - bottom - (if roundView then 100 else 0)
 		ruler.layout(width, right, stage, rulerBottom - stage)
 	end
+	mascotScale = scale
 	mascot.layout(scale)
+	local barTop = top + (if hud then 150 else 110)
+	emoteBar.layout(width, height, bottom)
+	if roomPanel then
+		local panelW = math.min(250, math.max(180, width * 0.28))
+		local panelX = math.max(left, width - right - 102 - panelW)
+		roomPanel.layout(panelX, barTop, panelW, height - barTop - bottom - 86)
+	end
 	world.layout(center, height, bandY, hud ~= nil)
 	notice.Position = UDim2.new(0.5, 0, 0, if hud then bandY + 29 else top + 50)
 end
@@ -463,6 +614,9 @@ local function show(nextPhase: string, payload: { [string]: any })
 		leaving = false
 	end
 	local newRoom = payload.room or 0
+	if payload.code then
+		lastCode = payload.code
+	end
 	local sameClimb = hud ~= nil and newRoom == room and climbing
 	if not (paused and sameClimb) then
 		paused = false
@@ -474,11 +628,13 @@ local function show(nextPhase: string, payload: { [string]: any })
 	end
 
 	phase, room, promptId = nextPhase, newRoom, payload.promptId or ""
+	-- Emotes belong to multiplayer rooms only, never the lobby or a solo climb.
+	emoteBar.root.Visible = climbing and payload.kind == "Party"
+	roomPanel.root.Visible = emoteBar.root.Visible
 	home.root.Visible = phase == "Home"
 	if phase == "Home" then
 		info, score = payload, 0
 		setClimb(0, 3, false, 0)
-		home.updateTime()
 	elseif phase == "Gather" or phase == "Queued" then
 		score = 0
 		setClimb(0, 3, false, 0)
@@ -488,29 +644,87 @@ local function show(nextPhase: string, payload: { [string]: any })
 			startClimb()
 		end
 		score, roundNumber, roundTotal = payload.score, payload.round, payload.total
-		lastTier = payload.lastTier or payload.tier
+		tierHistory = payload.tierHistory or {}
+		local ascentDuration = 0
+		if phase == "Reveal" and (payload.lift or 0) > 0 and not Screen.reduceMotion then
+			ascentDuration = payload.ascentSeconds or World.climbDuration(payload.lift or 0)
+		end
+		if phase == "Round" or ascentDuration > 0 then
+			-- Keep the active prompt square unfilled/white during Round and Ascent until climb finishes.
+			revealedHistory = {}
+			for i = 1, math.max(0, roundNumber - 1) do
+				if tierHistory[i] then
+					revealedHistory[i] = tierHistory[i]
+				end
+			end
+			lastTier = payload.lastTier
+		else
+			revealedHistory = tierHistory
+			lastTier = payload.lastTier or payload.tier
+		end
 		setClimb(payload.altitude, payload.balloons, payload.popped == true, payload.lift or 0)
 		if phase == "Round" then
-			local view = Round.create(phaseLayer, payload, function()
-				openShop("Boosts")
-			end, function()
-				return not paused and not leaving and not Shop.isOpen()
-			end)
+			local view = Round.create(
+				phaseLayer,
+				payload,
+				toggle("boosts", function()
+					openShop("Boosts")
+				end),
+				function()
+					return not paused and not leaving and not Shop.isOpen()
+				end
+			)
 			roundView = view
 			view.theme(profile.equippedTheme or "Parchment")
 		else
-			revealView = Reveal.create(phaseLayer, payload)
+			local view = Reveal.create(phaseLayer, payload, ascentDuration > 0)
+			revealView = view
+			if ascentDuration > 0 then
+				local pillLabel = payload.guess or payload.canonical or ""
+				if pillLabel ~= "" then
+					answerPillText.Text = pillLabel
+					answerPill.Visible = true
+				end
+				local token = revealToken
+				task.delay(ascentDuration, function()
+					if revealToken ~= token or phase ~= "Reveal" then
+						return
+					end
+					answerPill.Visible = false
+					revealedHistory = tierHistory
+					lastTier = payload.lastTier or payload.tier
+					if hud then
+						hud.progress(roundNumber, roundTotal, balloons, lastTier, revealedHistory)
+					end
+					view.reveal()
+				end)
+			end
 		end
 	elseif phase == "Results" then
 		local rematch = payload.settings :: RunSettings.Settings
-		Results.create(phaseLayer, payload, goHome, function()
-			join(payload.kind, rematch)
-		end)
+		Results.create(
+			phaseLayer,
+			payload,
+			goHome,
+			if payload.daily
+				then nil
+				else function()
+					join(payload.kind, rematch)
+				end
+		)
 	end
 	updateStats()
 	layout()
 end
 
+observe(UserInputService.InputBegan:Connect(function(input: InputObject)
+	if
+		(input.KeyCode == Enum.KeyCode.Escape or input.KeyCode == Enum.KeyCode.ButtonB)
+		and (modal or Shop.isOpen())
+	then
+		dismiss()
+	end
+end))
 observe(scene:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout))
 observe(GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(layout))
 observe(Remotes.State.OnClientEvent:Connect(show))
@@ -536,10 +750,19 @@ observe(Remotes.Profile.OnClientEvent:Connect(function(value: { [string]: any })
 		refreshInventory(profile)
 	end
 	mascot.colors(profile.equippedSkin or "Sunrise", profile.equippedMascot or "Capybara")
+	emoteBar.mascot(profile.equippedMascot or "Capybara")
+	emoteBar.set(profile.emoteBar)
 	if roundView then
 		roundView.theme(profile.equippedTheme or "Parchment")
 	end
 	updateStats()
+end))
+observe(Remotes.Emote.OnClientEvent:Connect(function(userId: number, id: string)
+	if userId == player.UserId then
+		mascot.emote(id)
+	elseif roomPanel and not emotesMuted then
+		roomPanel.emote(userId, id)
+	end
 end))
 observe(Remotes.Notice.OnClientEvent:Connect(function(message: string)
 	noticeId += 1

@@ -27,6 +27,10 @@ local Theme = {
 	HillLight = Color3.fromHex("#5E8C61"),
 	HillDark = Color3.fromHex("#3F6B4A"),
 	Cloud = Color3.fromHex("#FFF6EA"),
+	-- Lobby palette: navy panels, coral primary action, cyan secondary accent.
+	LobbyNavy = Color3.fromHex("#141E30"),
+	LobbyCoral = Color3.fromHex("#FF4D8D"),
+	LobbyCyan = Color3.fromHex("#5CE1E6"),
 
 	Title = Enum.Font.Arcade,
 	Body = Enum.Font.BuilderSans,

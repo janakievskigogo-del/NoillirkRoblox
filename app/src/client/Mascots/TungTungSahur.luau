@@ -28,16 +28,16 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	local mallet = part(8, 7, { ".bb...", "..ll..", "...ll.", "....ss", "....bs" })
 
 	return model,
-		Pixel.motion(function(t, energy, flinch)
-			local beat = math.sin(t * 6)
-			mallet.Rotation = -35 + beat * 38 * energy
-			arm.Rotation = -beat * 12
-			leg.Rotation = beat * 8
+		Pixel.motion(function(t, energy, flinch, lift)
+			local beat = math.sin(t * (6 + lift * 3))
+			mallet.Rotation = -35 + beat * (38 + lift * 14) * energy
+			arm.Rotation = -beat * (12 + lift * 10)
+			leg.Rotation = beat * (8 + lift * 8)
 			foot.Rotation = -leg.Rotation
 			eyes.Position = UDim2.fromOffset(-11 + math.sin(t), -6 + flinch)
 			for i, note in notes do
-				local age = (t * 0.65 + i / 3) % 1
-				note.Position = UDim2.fromOffset(17 + age * 11, 6 - age * 29)
+				local age = (t * (0.65 + lift * 0.5) + i / 3) % 1
+				note.Position = UDim2.fromOffset(17 + age * (11 + lift * 10), 6 - age * (29 + lift * 14))
 				note.Rotation = age * 16
 				note.Visible = age < 0.82
 			end

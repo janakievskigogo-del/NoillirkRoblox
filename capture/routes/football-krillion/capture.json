@@ -1,0 +1,4006 @@
+{
+  "a11y": {
+    "images_without_alt": 0,
+    "landmarks": {
+      "banner": 1,
+      "contentinfo": 1,
+      "main": 1,
+      "navigation": 7
+    },
+    "lang": "en",
+    "unnamed_controls": 0,
+    "unnamed_examples": []
+  },
+  "assets": {
+    "images": [
+      {
+        "h": 1000,
+        "w": 1500
+      },
+      {
+        "h": 640,
+        "w": 1500
+      },
+      {
+        "h": 1100,
+        "w": 1500
+      }
+    ]
+  },
+  "design": {
+    "backgrounds": [
+      {
+        "count": 18,
+        "value": "#ebe2cc"
+      },
+      {
+        "count": 8,
+        "value": "#f6f0e1"
+      },
+      {
+        "count": 4,
+        "value": "#1c1a17"
+      },
+      {
+        "count": 2,
+        "value": "#ffd34d"
+      },
+      {
+        "count": 1,
+        "value": "#3f6b45"
+      },
+      {
+        "count": 1,
+        "value": "#111111"
+      },
+      {
+        "count": 1,
+        "value": "#5fe0b5"
+      },
+      {
+        "count": 1,
+        "value": "#9fe3ff"
+      },
+      {
+        "count": 1,
+        "value": "#f6f0e1e0"
+      },
+      {
+        "count": 1,
+        "value": "#f5c94a"
+      }
+    ],
+    "font_sizes": [
+      {
+        "count": 49,
+        "value": "14px"
+      },
+      {
+        "count": 38,
+        "value": "16px"
+      },
+      {
+        "count": 32,
+        "value": "12px"
+      },
+      {
+        "count": 13,
+        "value": "17px"
+      },
+      {
+        "count": 10,
+        "value": "26px"
+      },
+      {
+        "count": 8,
+        "value": "22px"
+      },
+      {
+        "count": 8,
+        "value": "19px"
+      },
+      {
+        "count": 6,
+        "value": "44px"
+      },
+      {
+        "count": 4,
+        "value": "18px"
+      },
+      {
+        "count": 3,
+        "value": "13px"
+      },
+      {
+        "count": 3,
+        "value": "11.5px"
+      },
+      {
+        "count": 3,
+        "value": "15px"
+      },
+      {
+        "count": 2,
+        "value": "20px"
+      },
+      {
+        "count": 1,
+        "value": "85.5px"
+      },
+      {
+        "count": 1,
+        "value": "27.36px"
+      },
+      {
+        "count": 1,
+        "value": "12.5px"
+      }
+    ],
+    "font_weights": [
+      {
+        "count": 73,
+        "value": "400"
+      },
+      {
+        "count": 71,
+        "value": "500"
+      },
+      {
+        "count": 21,
+        "value": "700"
+      },
+      {
+        "count": 13,
+        "value": "800"
+      },
+      {
+        "count": 9,
+        "value": "600"
+      }
+    ],
+    "fonts": [
+      {
+        "count": 83,
+        "value": "\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback\", system-ui, sans-serif"
+      },
+      {
+        "count": 38,
+        "value": "\"Hoops Newsreader\", \"Hoops Newsreader Fallback\", Georgia, serif"
+      },
+      {
+        "count": 25,
+        "value": "\"DM Sans\", \"DM Sans Fallback\", \"Segoe UI\", system-ui, sans-serif"
+      },
+      {
+        "count": 25,
+        "value": "\"IBM Plex Mono\", \"IBM Plex Mono Fallback\", ui-monospace, \"Courier New\", monospace"
+      },
+      {
+        "count": 15,
+        "value": "\"DM Sans\", \"DM Sans Fallback\", system-ui, sans-serif"
+      },
+      {
+        "count": 1,
+        "value": "system-ui, sans-serif"
+      }
+    ],
+    "max_widths": [
+      {
+        "count": 18,
+        "value": "547.75px"
+      },
+      {
+        "count": 3,
+        "value": "900px"
+      },
+      {
+        "count": 1,
+        "value": "1376px"
+      },
+      {
+        "count": 1,
+        "value": "760px"
+      },
+      {
+        "count": 1,
+        "value": "616px"
+      },
+      {
+        "count": 1,
+        "value": "554.4px"
+      },
+      {
+        "count": 1,
+        "value": "479.281px"
+      },
+      {
+        "count": 1,
+        "value": "234.75px"
+      }
+    ],
+    "radii": [
+      {
+        "count": 8,
+        "value": "999px"
+      },
+      {
+        "count": 6,
+        "value": "10px"
+      },
+      {
+        "count": 3,
+        "value": "12px"
+      },
+      {
+        "count": 1,
+        "value": "50%"
+      },
+      {
+        "count": 1,
+        "value": "16px"
+      },
+      {
+        "count": 1,
+        "value": "9px"
+      }
+    ],
+    "shadows": [
+      {
+        "count": 8,
+        "value": "rgb(28, 26, 23) 3px 3px 0px 0px"
+      },
+      {
+        "count": 3,
+        "value": "rgb(17, 17, 17) 3px 3px 0px 0px"
+      },
+      {
+        "count": 1,
+        "value": "rgb(17, 17, 17) 2px 2px 0px 0px"
+      },
+      {
+        "count": 1,
+        "value": "rgb(17, 17, 17) 4px 4px 0px 0px"
+      }
+    ],
+    "spacing": [
+      {
+        "count": 80,
+        "value": "8px"
+      },
+      {
+        "count": 72,
+        "value": "12px"
+      },
+      {
+        "count": 42,
+        "value": "14px"
+      },
+      {
+        "count": 33,
+        "value": "16px"
+      },
+      {
+        "count": 32,
+        "value": "10px"
+      },
+      {
+        "count": 18,
+        "value": "18px"
+      },
+      {
+        "count": 17,
+        "value": "6px"
+      },
+      {
+        "count": 15,
+        "value": "48px"
+      },
+      {
+        "count": 14,
+        "value": "24px"
+      },
+      {
+        "count": 12,
+        "value": "4px"
+      },
+      {
+        "count": 12,
+        "value": "28px"
+      },
+      {
+        "count": 10,
+        "value": "32px"
+      },
+      {
+        "count": 6,
+        "value": "7px"
+      },
+      {
+        "count": 6,
+        "value": "2px"
+      },
+      {
+        "count": 6,
+        "value": "40px"
+      },
+      {
+        "count": 4,
+        "value": "15px"
+      },
+      {
+        "count": 4,
+        "value": "-1px"
+      },
+      {
+        "count": 4,
+        "value": "36px"
+      },
+      {
+        "count": 4,
+        "value": "3px"
+      },
+      {
+        "count": 3,
+        "value": "9px"
+      },
+      {
+        "count": 2,
+        "value": "-81px"
+      },
+      {
+        "count": 2,
+        "value": "20px"
+      },
+      {
+        "count": 2,
+        "value": "1px"
+      },
+      {
+        "count": 1,
+        "value": "3.2832px"
+      }
+    ],
+    "text_colors": [
+      {
+        "count": 116,
+        "value": "#1c1a17"
+      },
+      {
+        "count": 41,
+        "value": "#5e5848"
+      },
+      {
+        "count": 12,
+        "value": "#2c6e37"
+      },
+      {
+        "count": 5,
+        "value": "#111111"
+      },
+      {
+        "count": 5,
+        "value": "#f6f0e1"
+      },
+      {
+        "count": 3,
+        "value": "#fbf8ed"
+      },
+      {
+        "count": 3,
+        "value": "#7a4f00"
+      },
+      {
+        "count": 2,
+        "value": "#ffffff"
+      }
+    ]
+  },
+  "forms": [],
+  "headings": [
+    {
+      "level": 1,
+      "text": "Football Krillion on Crowdict: the name the terraces forgot."
+    },
+    {
+      "level": 2,
+      "text": "Football Krillion: the soccer answer other supporters miss"
+    },
+    {
+      "level": 3,
+      "text": "The prompt sets out a squad"
+    },
+    {
+      "level": 3,
+      "text": "Thirty seconds, one answer"
+    },
+    {
+      "level": 3,
+      "text": "Compare with the stands"
+    },
+    {
+      "level": 2,
+      "text": "Rare or Crowd: two ways Football Krillion keeps score"
+    },
+    {
+      "level": 2,
+      "text": "Nine kinds of Football Krillion prompt"
+    },
+    {
+      "level": 3,
+      "text": "WORLD CUP"
+    },
+    {
+      "level": 3,
+      "text": "INTERNATIONAL TEAMS"
+    },
+    {
+      "level": 3,
+      "text": "CLUB PLAYERS"
+    },
+    {
+      "level": 3,
+      "text": "CLUBS & LEAGUES"
+    },
+    {
+      "level": 3,
+      "text": "EUROPEAN CUPS"
+    },
+    {
+      "level": 3,
+      "text": "MANAGERS"
+    },
+    {
+      "level": 3,
+      "text": "AWARDS & RECORDS"
+    },
+    {
+      "level": 3,
+      "text": "STADIUMS"
+    },
+    {
+      "level": 2,
+      "text": "Daily Football Krillion: one ten, one table, one streak"
+    },
+    {
+      "level": 2,
+      "text": "How to score higher in Football Krillion"
+    },
+    {
+      "level": 3,
+      "text": "Let the first name go by"
+    },
+    {
+      "level": 3,
+      "text": "Walk through a league table"
+    },
+    {
+      "level": 3,
+      "text": "Mind every word"
+    },
+    {
+      "level": 3,
+      "text": "Skip the accents"
+    },
+    {
+      "level": 3,
+      "text": "Report a wrong refusal"
+    },
+    {
+      "level": 2,
+      "text": "Play party: Football Krillion for your five-a-side, your group chat or match night"
+    },
+    {
+      "level": 2,
+      "text": "Football Krillion: supporters’ questions"
+    },
+    {
+      "level": 3,
+      "text": "What is Football Krillion?"
+    },
+    {
+      "level": 3,
+      "text": "Is this soccer or American football?"
+    },
+    {
+      "level": 3,
+      "text": "Is Football Krillion made by Krillion, a league or a club?"
+    },
+    {
+      "level": 3,
+      "text": "How much soccer do I need to know?"
+    },
+    {
+      "level": 3,
+      "text": "How does a round work?"
+    },
+    {
+      "level": 3,
+      "text": "What do Rare and Crowd mean?"
+    },
+    {
+      "level": 3,
+      "text": "Do accents and spellings matter?"
+    },
+    {
+      "level": 3,
+      "text": "What happens when a player changes club?"
+    },
+    {
+      "level": 3,
+      "text": "Can my five-a-side team or group chat play together?"
+    },
+    {
+      "level": 3,
+      "text": "Are there leaderboards and streaks?"
+    },
+    {
+      "level": 3,
+      "text": "Why does each Daily have a number?"
+    },
+    {
+      "level": 3,
+      "text": "Can I keep playing after the Daily?"
+    },
+    {
+      "level": 3,
+      "text": "Is it free?"
+    }
+  ],
+  "lang": "en",
+  "layouts": [
+    {
+      "blocks": [
+        {
+          "gap": 16,
+          "h": 66,
+          "pad": [
+            0,
+            32,
+            0,
+            32
+          ],
+          "per_row": 2,
+          "tag": "header",
+          "w": 1425,
+          "y": 0
+        },
+        {
+          "h": 7361,
+          "heading": "Football Krillion on Crowdict: the name the terraces forgot.",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 5,
+          "tag": "main",
+          "w": 1425,
+          "y": 0
+        },
+        {
+          "background": "#f6f0e1",
+          "gap": 26,
+          "h": 305,
+          "heading": "Football Krillion on Crowdict: the name the terraces forgot.",
+          "pad": [
+            16,
+            20,
+            12,
+            20
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 860,
+          "y": 499
+        },
+        {
+          "gap": 28,
+          "h": 34,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 816,
+          "y": 756
+        },
+        {
+          "background": "#f6f0e1e0",
+          "gap": 10,
+          "h": 60,
+          "pad": [
+            8,
+            8,
+            8,
+            18
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 820,
+          "y": 812
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 760,
+            "x": 57
+          },
+          "h": 794,
+          "heading": "Football Krillion: the soccer answer other supporters miss",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 1312,
+          "y": 932
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 57
+          },
+          "h": 657,
+          "heading": "Rare or Crowd: two ways Football Krillion keeps score",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 1312,
+          "y": 1726
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 627
+          },
+          "h": 918,
+          "heading": "Nine kinds of Football Krillion prompt",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 2383
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 733
+          },
+          "h": 511,
+          "heading": "Daily Football Krillion: one ten, one table, one streak",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 3301
+        },
+        {
+          "column": {
+            "max_w": 554,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 554,
+            "x": 57
+          },
+          "h": 806,
+          "heading": "How to score higher in Football Krillion",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 3813
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 733
+          },
+          "h": 784,
+          "heading": "Play party: Football Krillion for your five-a-side, your group chat or match nig",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 4619
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 57
+          },
+          "h": 1526,
+          "heading": "Football Krillion: supporters’ questions",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 5403
+        },
+        {
+          "column": {
+            "max_w": 235,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 235,
+            "x": 57
+          },
+          "h": 376,
+          "pad": [
+            32,
+            0,
+            24,
+            0
+          ],
+          "per_row": 5,
+          "tag": "footer",
+          "w": 1312,
+          "y": 6985
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 225,
+          "y": 7020
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 225,
+          "y": 7020
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 225,
+          "y": 7020
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 225,
+          "y": 7020
+        }
+      ],
+      "page_h": 7361,
+      "page_w": 1425,
+      "type": {
+        "body": 13,
+        "h1": 26,
+        "h2": 44,
+        "h3": 26
+      },
+      "width": 1440
+    },
+    {
+      "blocks": [
+        {
+          "gap": 16,
+          "h": 66,
+          "pad": [
+            0,
+            32,
+            0,
+            32
+          ],
+          "per_row": 2,
+          "tag": "header",
+          "w": 753,
+          "y": 0
+        },
+        {
+          "h": 10449,
+          "heading": "Football Krillion on Crowdict: the name the terraces forgot.",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 3,
+          "tag": "main",
+          "w": 753,
+          "y": 0
+        },
+        {
+          "background": "#f6f0e1",
+          "gap": 14,
+          "h": 563,
+          "heading": "Football Krillion on Crowdict: the name the terraces forgot.",
+          "pad": [
+            24,
+            16,
+            20,
+            16
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 753,
+          "y": 300
+        },
+        {
+          "gap": 6,
+          "h": 71,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "nav",
+          "w": 721,
+          "y": 437
+        },
+        {
+          "gap": 20,
+          "h": 88,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 721,
+          "y": 755
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 689,
+            "x": 32
+          },
+          "h": 1028,
+          "heading": "Football Krillion: the soccer answer other supporters miss",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 689,
+          "y": 895
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 32
+          },
+          "h": 727,
+          "heading": "Rare or Crowd: two ways Football Krillion keeps score",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 689,
+          "y": 1923
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 32
+          },
+          "h": 1399,
+          "heading": "Nine kinds of Football Krillion prompt",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 689,
+          "y": 2649
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 32
+          },
+          "h": 896,
+          "heading": "Daily Football Krillion: one ten, one table, one streak",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 689,
+          "y": 4048
+        },
+        {
+          "column": {
+            "max_w": 400,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 400,
+            "x": 32
+          },
+          "h": 1007,
+          "heading": "How to score higher in Football Krillion",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 689,
+          "y": 4945
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 32
+          },
+          "h": 1059,
+          "heading": "Play party: Football Krillion for your five-a-side, your group chat or match nig",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 689,
+          "y": 5951
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 32
+          },
+          "h": 2599,
+          "heading": "Football Krillion: supporters’ questions",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 689,
+          "y": 7010
+        },
+        {
+          "column": {
+            "max_w": 235,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 235,
+            "x": 32
+          },
+          "h": 783,
+          "pad": [
+            32,
+            0,
+            24,
+            0
+          ],
+          "per_row": 1,
+          "tag": "footer",
+          "w": 689,
+          "y": 9665
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 333,
+          "y": 9837
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 333,
+          "y": 9837
+        },
+        {
+          "gap": 12,
+          "h": 211,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 333,
+          "y": 10111
+        },
+        {
+          "gap": 12,
+          "h": 211,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 333,
+          "y": 10111
+        }
+      ],
+      "page_h": 10449,
+      "page_w": 753,
+      "type": {
+        "body": 16,
+        "h1": 36,
+        "h2": 44,
+        "h3": 26
+      },
+      "width": 768
+    },
+    {
+      "blocks": [
+        {
+          "gap": 12,
+          "h": 56,
+          "pad": [
+            0,
+            14,
+            0,
+            14
+          ],
+          "per_row": 2,
+          "tag": "header",
+          "w": 390,
+          "y": 0
+        },
+        {
+          "h": 12274,
+          "heading": "Football Krillion on Crowdict: the name the terraces forgot.",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 4,
+          "tag": "main",
+          "w": 390,
+          "y": 0
+        },
+        {
+          "background": "#f6f0e1",
+          "gap": 9,
+          "h": 561,
+          "heading": "Football Krillion on Crowdict: the name the terraces forgot.",
+          "pad": [
+            15,
+            16,
+            15,
+            16
+          ],
+          "per_row": 4,
+          "tag": "section",
+          "w": 390,
+          "y": 300
+        },
+        {
+          "gap": 6,
+          "h": 71,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 4,
+          "tag": "nav",
+          "w": 358,
+          "y": 445
+        },
+        {
+          "gap": 20,
+          "h": 88,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 358,
+          "y": 758
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 1613,
+          "heading": "Football Krillion: the soccer answer other supporters miss",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 358,
+          "y": 885
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 981,
+          "heading": "Rare or Crowd: two ways Football Krillion keeps score",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 358,
+          "y": 2497
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 1737,
+          "heading": "Nine kinds of Football Krillion prompt",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 358,
+          "y": 3478
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 851,
+          "heading": "Daily Football Krillion: one ten, one table, one streak",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 358,
+          "y": 5215
+        },
+        {
+          "column": {
+            "max_w": 400,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 1268,
+          "heading": "How to score higher in Football Krillion",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 358,
+          "y": 6066
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 937,
+          "heading": "Play party: Football Krillion for your five-a-side, your group chat or match nig",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 358,
+          "y": 7335
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 3121,
+          "heading": "Football Krillion: supporters’ questions",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 358,
+          "y": 8272
+        },
+        {
+          "column": {
+            "max_w": 235,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 235,
+            "x": 16
+          },
+          "h": 825,
+          "pad": [
+            32,
+            0,
+            24,
+            0
+          ],
+          "per_row": 1,
+          "tag": "footer",
+          "w": 358,
+          "y": 11449
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 167,
+          "y": 11621
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 167,
+          "y": 11621
+        },
+        {
+          "gap": 12,
+          "h": 211,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 167,
+          "y": 11895
+        },
+        {
+          "gap": 12,
+          "h": 211,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 167,
+          "y": 11895
+        },
+        {
+          "gap": 18,
+          "h": 43,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 358,
+          "y": 12207
+        }
+      ],
+      "page_h": 12274,
+      "page_w": 390,
+      "type": {
+        "body": 16,
+        "h1": 31,
+        "h2": 32,
+        "h3": 26
+      },
+      "width": 390
+    }
+  ],
+  "links": [
+    {
+      "href": "https://crowdict.com/",
+      "text": "CROWDICT"
+    },
+    {
+      "href": "https://crowdict.com/auth/sign-in",
+      "text": "SIGN IN"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Classic #43"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-krillion",
+      "text": "Minecraft #1"
+    },
+    {
+      "href": "https://crowdict.com/football-krillion",
+      "text": "Football #2"
+    },
+    {
+      "href": "https://crowdict.com/nfl-krillion",
+      "text": "NFL #3"
+    },
+    {
+      "href": "https://crowdict.com/football-krillion-unlimited",
+      "text": "∞ UNLIMITED · FREE Keep playing 10, 20 or endless prompts Play →"
+    },
+    {
+      "href": "https://crowdict.com/football-krillion/archive",
+      "text": "Archive"
+    },
+    {
+      "href": "https://crowdict.com/leaderboard",
+      "text": "Leaderboard"
+    },
+    {
+      "href": "https://crowdict.com/football-krillion",
+      "text": "How to play"
+    },
+    {
+      "href": "https://crowdict.com/football-krillion",
+      "text": "Scoring"
+    },
+    {
+      "href": "https://crowdict.com/rooms",
+      "text": "Private Rooms"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Classic #43"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-krillion",
+      "text": "Minecraft #1"
+    },
+    {
+      "href": "https://crowdict.com/football-krillion",
+      "text": "Football #2"
+    },
+    {
+      "href": "https://crowdict.com/nfl-krillion",
+      "text": "NFL #3"
+    },
+    {
+      "href": "https://crowdict.com/themes",
+      "text": "Themes ›"
+    },
+    {
+      "href": "https://crowdict.com/nfl-krillion",
+      "text": "NFL Krillion"
+    },
+    {
+      "href": "https://crowdict.com/party",
+      "text": "Play party"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Today’s Daily"
+    },
+    {
+      "href": "https://crowdict.com/unlimited",
+      "text": "Unlimited"
+    },
+    {
+      "href": "https://crowdict.com/party",
+      "text": "Party"
+    },
+    {
+      "href": "https://crowdict.com/draft",
+      "text": "Draft"
+    },
+    {
+      "href": "https://crowdict.com/leaderboard",
+      "text": "Leaderboard"
+    },
+    {
+      "href": "https://crowdict.com/archive",
+      "text": "Archive"
+    },
+    {
+      "href": "https://crowdict.com/medical-krillion",
+      "text": "Medical Krillion"
+    },
+    {
+      "href": "https://crowdict.com/geography-krillion",
+      "text": "Geography Krillion"
+    },
+    {
+      "href": "https://crowdict.com/gd-krillion",
+      "text": "GD Krillion"
+    },
+    {
+      "href": "https://crowdict.com/nfl-krillion",
+      "text": "NFL Krillion"
+    },
+    {
+      "href": "https://crowdict.com/football-krillion",
+      "text": "Football Krillion"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-krillion",
+      "text": "Minecraft Krillion"
+    },
+    {
+      "href": "https://crowdict.com/themes",
+      "text": "All themed games"
+    },
+    {
+      "href": "https://crowdict.com/long-shot-hoops-game",
+      "text": "Crowdict NBA"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-trivia",
+      "text": "Crowdict Minecraft"
+    },
+    {
+      "href": "https://crowdict.com/games-like-farflung",
+      "text": "Crowdict Geo"
+    },
+    {
+      "href": "https://crowdict.com/app-download",
+      "text": "iPhone app"
+    },
+    {
+      "href": "https://crowdict.com/how-to-play",
+      "text": "How to play"
+    },
+    {
+      "href": "https://crowdict.com/scoring",
+      "text": "Scoring"
+    },
+    {
+      "href": "https://crowdict.com/krillion",
+      "text": "Krillion"
+    },
+    {
+      "href": "https://crowdict.com/krillion-unlimited",
+      "text": "Krillion Unlimited"
+    },
+    {
+      "href": "https://crowdict.com/krillion-multiplayer",
+      "text": "Krillion multiplayer"
+    },
+    {
+      "href": "https://crowdict.com/games-like-krillion",
+      "text": "Games like Krillion"
+    },
+    {
+      "href": "https://crowdict.com/about",
+      "text": "About"
+    },
+    {
+      "href": "https://crowdict.com/contact",
+      "text": "Contact"
+    },
+    {
+      "href": "https://crowdict.com/suggest",
+      "text": "Share an idea"
+    },
+    {
+      "href": "https://crowdict.com/privacy",
+      "text": "Privacy"
+    },
+    {
+      "href": "https://crowdict.com/terms",
+      "text": "Terms"
+    },
+    {
+      "href": "https://crowdict.com/llms.txt",
+      "text": "llms.txt"
+    }
+  ],
+  "outline": [
+    {
+      "box": {
+        "h": 66,
+        "w": 1425,
+        "x": 0,
+        "y": 0
+      },
+      "color": "#f6f0e1",
+      "depth": 5,
+      "display": "flex",
+      "flex": "row",
+      "font": "16px 400",
+      "tag": "header"
+    },
+    {
+      "box": {
+        "h": 44,
+        "w": 118,
+        "x": 32,
+        "y": 11
+      },
+      "color": "#fbf8ed",
+      "depth": 7,
+      "font": "22px 700",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "CROWDICT"
+    },
+    {
+      "background": "#f6f0e1",
+      "box": {
+        "h": 44,
+        "w": 44,
+        "x": 1158,
+        "y": 11
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "20px 400",
+      "tag": "button",
+      "text": "☾"
+    },
+    {
+      "background": "#ebe2cc",
+      "box": {
+        "h": 44,
+        "w": 85,
+        "x": 1210,
+        "y": 11
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "12px 600",
+      "href": "https://crowdict.com/auth/sign-in",
+      "tag": "a",
+      "text": "SIGN IN"
+    },
+    {
+      "background": "#ebe2cc",
+      "box": {
+        "h": 44,
+        "w": 89,
+        "x": 1304,
+        "y": 11
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "12px 600",
+      "tag": "button",
+      "text": "MENU ☰"
+    },
+    {
+      "box": {
+        "h": 7361,
+        "w": 1425,
+        "x": 0,
+        "y": 0
+      },
+      "color": "#1c1a17",
+      "depth": 5,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "main"
+    },
+    {
+      "box": {
+        "h": 72,
+        "w": 72,
+        "x": 677,
+        "y": 298
+      },
+      "color": "#1c1a17",
+      "depth": 11,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "background": "#f6f0e1",
+      "box": {
+        "h": 305,
+        "w": 860,
+        "x": 283,
+        "y": 499
+      },
+      "color": "#1c1a17",
+      "depth": 11,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "390px 400px",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 65,
+        "w": 390,
+        "x": 305,
+        "y": 543
+      },
+      "color": "#1c1a17",
+      "depth": 13,
+      "font": "26px 500",
+      "id": "mk-title",
+      "tag": "h1",
+      "text": "Football Krillion on Crowdict: the name the terraces forgot."
+    },
+    {
+      "box": {
+        "h": 53,
+        "w": 390,
+        "x": 305,
+        "y": 616
+      },
+      "color": "#5e5848",
+      "depth": 13,
+      "font": "13px 500",
+      "tag": "p",
+      "text": "Type a footballer, a club or a manager that few other supporters will come up with. Ten prompts, up to 30 seconds each, no sign-up."
+    },
+    {
+      "box": {
+        "h": 55,
+        "w": 400,
+        "x": 721,
+        "y": 517
+      },
+      "color": "#1c1a17",
+      "depth": 13,
+      "font": "16px 400",
+      "role": "group",
+      "tag": "div",
+      "text": "Crowd Most common answer wins Rare Rarest answer wins"
+    },
+    {
+      "background": "#ebe2cc",
+      "box": {
+        "h": 55,
+        "w": 196,
+        "x": 721,
+        "y": 517
+      },
+      "color": "#1c1a17",
+      "depth": 14,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "Crowd Most common answer wins"
+    },
+    {
+      "background": "#111111",
+      "box": {
+        "h": 55,
+        "w": 196,
+        "x": 925,
+        "y": 517
+      },
+      "color": "#ffffff",
+      "depth": 14,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "Rare Rarest answer wins"
+    },
+    {
+      "background": "#5fe0b5",
+      "box": {
+        "h": 48,
+        "w": 196,
+        "x": 721,
+        "y": 580
+      },
+      "color": "#111111",
+      "depth": 14,
+      "font": "16px 800",
+      "tag": "button",
+      "text": "Play party"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 18,
+        "x": 765,
+        "y": 597
+      },
+      "color": "#111111",
+      "depth": 15,
+      "font": "16px 800",
+      "tag": "svg"
+    },
+    {
+      "background": "#ffd34d",
+      "box": {
+        "h": 48,
+        "w": 196,
+        "x": 925,
+        "y": 580
+      },
+      "color": "#111111",
+      "depth": 14,
+      "font": "16px 800",
+      "tag": "button",
+      "text": "Play solo"
+    },
+    {
+      "box": {
+        "h": 13,
+        "w": 13,
+        "x": 977,
+        "y": 598
+      },
+      "color": "#111111",
+      "depth": 15,
+      "font": "16px 800",
+      "tag": "svg"
+    },
+    {
+      "background": "#ebe2cc",
+      "box": {
+        "h": 79,
+        "w": 400,
+        "x": 721,
+        "y": 636
+      },
+      "color": "#1c1a17",
+      "depth": 13,
+      "font": "16px 400",
+      "href": "https://crowdict.com/football-krillion-unlimited",
+      "tag": "a",
+      "text": "∞ UNLIMITED · FREE Keep playing 10, 20 or endless prompts Play →"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 816,
+        "x": 305,
+        "y": 756
+      },
+      "color": "#1c1a17",
+      "depth": 13,
+      "display": "flex",
+      "flex": "row",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 53,
+        "x": 305,
+        "y": 756
+      },
+      "color": "#1c1a17",
+      "depth": 14,
+      "font": "14px 700",
+      "href": "https://crowdict.com/football-krillion/archive",
+      "tag": "a",
+      "text": "Archive"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 88,
+        "x": 385,
+        "y": 756
+      },
+      "color": "#1c1a17",
+      "depth": 14,
+      "font": "14px 700",
+      "href": "https://crowdict.com/leaderboard",
+      "tag": "a",
+      "text": "Leaderboard"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 80,
+        "x": 501,
+        "y": 756
+      },
+      "color": "#5e5848",
+      "depth": 15,
+      "font": "14px 700",
+      "href": "https://crowdict.com/football-krillion",
+      "tag": "a",
+      "text": "How to play"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 52,
+        "x": 609,
+        "y": 756
+      },
+      "color": "#5e5848",
+      "depth": 15,
+      "font": "14px 700",
+      "href": "https://crowdict.com/football-krillion",
+      "tag": "a",
+      "text": "Scoring"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 97,
+        "x": 689,
+        "y": 756
+      },
+      "color": "#5e5848",
+      "depth": 14,
+      "font": "14px 700",
+      "href": "https://crowdict.com/rooms",
+      "tag": "a",
+      "text": "Private Rooms"
+    },
+    {
+      "background": "#f6f0e1e0",
+      "box": {
+        "h": 60,
+        "w": 820,
+        "x": 303,
+        "y": 812
+      },
+      "color": "#1c1a17",
+      "depth": 11,
+      "display": "flex",
+      "flex": "row",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 469,
+        "x": 486,
+        "y": 822
+      },
+      "color": "#1c1a17",
+      "depth": 13,
+      "display": "flex",
+      "flex": "row",
+      "font": "16px 400",
+      "tag": "ul"
+    },
+    {
+      "background": "#f6f0e1",
+      "box": {
+        "h": 36,
+        "w": 110,
+        "x": 486,
+        "y": 824
+      },
+      "color": "#1c1a17",
+      "depth": 15,
+      "font": "14px 700",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Classic #43"
+    },
+    {
+      "background": "#f6f0e1",
+      "box": {
+        "h": 36,
+        "w": 118,
+        "x": 603,
+        "y": 824
+      },
+      "color": "#1c1a17",
+      "depth": 15,
+      "font": "14px 700",
+      "href": "https://crowdict.com/minecraft-krillion",
+      "tag": "a",
+      "text": "Minecraft #1"
+    },
+    {
+      "background": "#1c1a17",
+      "box": {
+        "h": 36,
+        "w": 106,
+        "x": 727,
+        "y": 824
+      },
+      "color": "#f6f0e1",
+      "depth": 15,
+      "font": "14px 700",
+      "href": "https://crowdict.com/football-krillion",
+      "tag": "a",
+      "text": "Football #2"
+    },
+    {
+      "background": "#f6f0e1",
+      "box": {
+        "h": 36,
+        "w": 77,
+        "x": 839,
+        "y": 824
+      },
+      "color": "#1c1a17",
+      "depth": 15,
+      "font": "14px 700",
+      "href": "https://crowdict.com/nfl-krillion",
+      "tag": "a",
+      "text": "NFL #3"
+    },
+    {
+      "background": "#f5c94a",
+      "box": {
+        "h": 36,
+        "w": 56,
+        "x": 961,
+        "y": 824
+      },
+      "color": "#111111",
+      "depth": 13,
+      "font": "14px 700",
+      "tag": "button",
+      "text": "All 8"
+    },
+    {
+      "background": "#1c1a17",
+      "box": {
+        "h": 38,
+        "w": 86,
+        "x": 1027,
+        "y": 823
+      },
+      "color": "#f6f0e1",
+      "depth": 12,
+      "font": "13px 700",
+      "href": "https://crowdict.com/themes",
+      "tag": "a",
+      "text": "Themes ›"
+    },
+    {
+      "box": {
+        "h": 1,
+        "w": 1,
+        "x": -1,
+        "y": -1
+      },
+      "color": "#1c1a17",
+      "depth": 11,
+      "font": "16px 400",
+      "tag": "p"
+    },
+    {
+      "box": {
+        "h": 794,
+        "w": 1312,
+        "x": 57,
+        "y": 932
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 1046,
+        "x": 57,
+        "y": 999
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "44px 700",
+      "id": "how",
+      "tag": "h2",
+      "text": "Football Krillion: the soccer answer other supporters miss"
+    },
+    {
+      "box": {
+        "h": 128,
+        "w": 760,
+        "x": 57,
+        "y": 1075
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 400",
+      "tag": "p",
+      "text": "Football Krillion is Crowdict’s trivia game about soccer, the football played with a round ball on a pitch. A prompt describes a set, such as Champions League-winning managers or World Cup goalkeepers"
+    },
+    {
+      "box": {
+        "h": 96,
+        "w": 760,
+        "x": 57,
+        "y": 1219
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 400",
+      "tag": "p",
+      "text": "It is built for supporters who remember more than last weekend’s results: old squads, transfer sagas, cup runs and record books. Football Krillion is free, plays in any phone or computer browser, and "
+    },
+    {
+      "box": {
+        "h": 64,
+        "w": 760,
+        "x": 57,
+        "y": 1331
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 400",
+      "tag": "p",
+      "text": "Looking for quarterbacks and the Super Bowl instead? That is NFL Krillion, our separate game for American football."
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 116,
+        "x": 608,
+        "y": 1335
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "22px 400",
+      "href": "https://crowdict.com/nfl-krillion",
+      "tag": "a",
+      "text": "NFL Krillion"
+    },
+    {
+      "box": {
+        "h": 162,
+        "w": 1312,
+        "x": 57,
+        "y": 1430
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "416px 416px 416px",
+      "tag": "ol"
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 416,
+        "x": 57,
+        "y": 1477
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "The prompt sets out a squad"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 416,
+        "x": 57,
+        "y": 1515
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Every prompt wants a name from a soccer set: a scorer at a tournament, a club that went down, a manager who lifted a trophy. Most sets hold dozens of right names."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 416,
+        "x": 505,
+        "y": 1477
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Thirty seconds, one answer"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 416,
+        "x": 505,
+        "y": 1515
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Type one name before the clock runs down. Nothing to choose from, no clues: just what you have soaked up from years of matches, highlights and sticker albums."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 416,
+        "x": 953,
+        "y": 1477
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Compare with the stands"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 416,
+        "x": 953,
+        "y": 1515
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "The reveal sets your answer beside the ones other supporters typed. Ten prompts make a Daily, and those ten scores together are your result."
+    },
+    {
+      "box": {
+        "h": 58,
+        "w": 616,
+        "x": 57,
+        "y": 1620
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "20px 400",
+      "tag": "p",
+      "text": "A Football Krillion Daily lasts about five minutes, a good deal shorter than a half-time team talk feels."
+    },
+    {
+      "box": {
+        "h": 657,
+        "w": 1312,
+        "x": 57,
+        "y": 1726
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 981,
+        "x": 57,
+        "y": 1793
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "44px 700",
+      "id": "modes",
+      "tag": "h2",
+      "text": "Rare or Crowd: two ways Football Krillion keeps score"
+    },
+    {
+      "box": {
+        "h": 140,
+        "w": 548,
+        "x": 57,
+        "y": 1869
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Rare scoring, the Krillion-style game, is on from the start: we check your answer against what real supporters typed, and a correct one that few of them found scores highest. Switch to Crowd before ki"
+    },
+    {
+      "box": {
+        "h": 918,
+        "w": 1312,
+        "x": 57,
+        "y": 2383
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 708,
+        "x": 57,
+        "y": 2450
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "44px 700",
+      "id": "prompts",
+      "tag": "h2",
+      "text": "Nine kinds of Football Krillion prompt"
+    },
+    {
+      "box": {
+        "h": 354,
+        "w": 530,
+        "x": 57,
+        "y": 2527
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "picture"
+    },
+    {
+      "alt": "A round of Football Krillion on Crowdict: the Premier League clubs prompt sits over the forest pond, an answer is typed ",
+      "background": "#ebe2cc",
+      "box": {
+        "h": 354,
+        "w": 530,
+        "x": 57,
+        "y": 2527
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/football-krillion/round.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 140,
+        "w": 548,
+        "x": 627,
+        "y": 2527
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Each day mixes nine kinds of prompt, so one round can travel from World Cup finals to European nights to the laws of the game. Here are real prompts from the game, one for each kind but the rulebook o"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 357,
+        "x": 627,
+        "y": 2683
+      },
+      "color": "#2c6e37",
+      "depth": 12,
+      "font": "12px 500",
+      "tag": "h3",
+      "text": "WORLD CUP"
+    },
+    {
+      "box": {
+        "h": 75,
+        "w": 357,
+        "x": 627,
+        "y": 2709
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "357px",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 357,
+        "x": 1012,
+        "y": 2683
+      },
+      "color": "#2c6e37",
+      "depth": 12,
+      "font": "12px 500",
+      "tag": "h3",
+      "text": "INTERNATIONAL TEAMS"
+    },
+    {
+      "box": {
+        "h": 75,
+        "w": 357,
+        "x": 1012,
+        "y": 2709
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "357px",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 357,
+        "x": 627,
+        "y": 2807
+      },
+      "color": "#2c6e37",
+      "depth": 12,
+      "font": "12px 500",
+      "tag": "h3",
+      "text": "CLUB PLAYERS"
+    },
+    {
+      "box": {
+        "h": 75,
+        "w": 357,
+        "x": 627,
+        "y": 2834
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "357px",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 357,
+        "x": 1012,
+        "y": 2807
+      },
+      "color": "#2c6e37",
+      "depth": 12,
+      "font": "12px 500",
+      "tag": "h3",
+      "text": "CLUBS & LEAGUES"
+    },
+    {
+      "box": {
+        "h": 75,
+        "w": 357,
+        "x": 1012,
+        "y": 2834
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "357px",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 357,
+        "x": 627,
+        "y": 2931
+      },
+      "color": "#2c6e37",
+      "depth": 12,
+      "font": "12px 500",
+      "tag": "h3",
+      "text": "EUROPEAN CUPS"
+    },
+    {
+      "box": {
+        "h": 75,
+        "w": 357,
+        "x": 627,
+        "y": 2958
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "357px",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 357,
+        "x": 1012,
+        "y": 2931
+      },
+      "color": "#2c6e37",
+      "depth": 12,
+      "font": "12px 500",
+      "tag": "h3",
+      "text": "MANAGERS"
+    },
+    {
+      "box": {
+        "h": 75,
+        "w": 357,
+        "x": 1012,
+        "y": 2958
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "357px",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 357,
+        "x": 627,
+        "y": 3055
+      },
+      "color": "#2c6e37",
+      "depth": 12,
+      "font": "12px 500",
+      "tag": "h3",
+      "text": "AWARDS & RECORDS"
+    },
+    {
+      "box": {
+        "h": 75,
+        "w": 357,
+        "x": 627,
+        "y": 3082
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "357px",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 357,
+        "x": 1012,
+        "y": 3055
+      },
+      "color": "#2c6e37",
+      "depth": 12,
+      "font": "12px 500",
+      "tag": "h3",
+      "text": "STADIUMS"
+    },
+    {
+      "box": {
+        "h": 75,
+        "w": 357,
+        "x": 1012,
+        "y": 3082
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "357px",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 56,
+        "w": 548,
+        "x": 627,
+        "y": 3181
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Squads change every transfer window, so any prompt that depends on a season or a tournament spells it out."
+    },
+    {
+      "box": {
+        "h": 511,
+        "w": 1312,
+        "x": 57,
+        "y": 3301
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 955,
+        "x": 57,
+        "y": 3368
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "44px 700",
+      "id": "daily",
+      "tag": "h2",
+      "text": "Daily Football Krillion: one ten, one table, one streak"
+    },
+    {
+      "box": {
+        "h": 273,
+        "w": 636,
+        "x": 57,
+        "y": 3445
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "picture"
+    },
+    {
+      "alt": "The end of Football Krillion #1 on Crowdict: an 8,900 m share card, nearly every tile a Hidden Gem, with a crowdict.com ",
+      "background": "#ebe2cc",
+      "box": {
+        "h": 273,
+        "w": 636,
+        "x": 57,
+        "y": 3445
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/football-krillion/results.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 140,
+        "w": 548,
+        "x": 733,
+        "y": 3445
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Every day has one numbered set: four prompts any supporter can manage, four that ask for more, and two for the anorak. Everybody plays that same ten, which is what makes the leaderboard fair. There is"
+    },
+    {
+      "box": {
+        "h": 112,
+        "w": 548,
+        "x": 733,
+        "y": 3601
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Turn up day after day and your streak ticks up on the start card. Missed a day? The Archive has it, though a replay adds to no streak or board. Finished? Share a challenge link and a friend gets your "
+    },
+    {
+      "box": {
+        "h": 806,
+        "w": 1312,
+        "x": 57,
+        "y": 3813
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 723,
+        "x": 57,
+        "y": 3880
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "44px 700",
+      "id": "tips",
+      "tag": "h2",
+      "text": "How to score higher in Football Krillion"
+    },
+    {
+      "box": {
+        "h": 464,
+        "w": 1312,
+        "x": 57,
+        "y": 4107
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "640px 640px",
+      "tag": "ol"
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 640,
+        "x": 57,
+        "y": 4154
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Let the first name go by"
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 640,
+        "x": 57,
+        "y": 4192
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "The superstar who pops into your head instantly pops into everyone's. In Rare, use a few more seconds and think of the bench."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 640,
+        "x": 729,
+        "y": 4154
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Walk through a league table"
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 640,
+        "x": 729,
+        "y": 4192
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Pick a league and a season and go down the table club by club. Mid-table sides hide names that highlight reels have long since dropped."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 640,
+        "x": 57,
+        "y": 4318
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Mind every word"
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 640,
+        "x": 57,
+        "y": 4356
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Men's or women's, a season, a competition: each word in a prompt draws a line. A name that nearly fits is still a miss, so read it all before you type."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 640,
+        "x": 729,
+        "y": 4318
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Skip the accents"
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 640,
+        "x": 729,
+        "y": 4356
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Accents are optional, a surname is usually plenty and a small typo is let off. Use the clock to find the name rather than to spell it."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 640,
+        "x": 57,
+        "y": 4482
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Report a wrong refusal"
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 640,
+        "x": 57,
+        "y": 4520
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Certain you were right and still got refused? Tap report on the reveal screen. A person reads every one, and answers that belong are added."
+    },
+    {
+      "box": {
+        "h": 784,
+        "w": 1312,
+        "x": 57,
+        "y": 4619
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 112,
+        "w": 1312,
+        "x": 57,
+        "y": 4712
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "54px 600",
+      "id": "lobby",
+      "tag": "h2",
+      "text": "Play party: Football Krillion for your five-a-side, your group chat or match night"
+    },
+    {
+      "box": {
+        "h": 467,
+        "w": 636,
+        "x": 57,
+        "y": 4852
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "picture"
+    },
+    {
+      "alt": "A Football Krillion party lobby on Crowdict, hosted and waiting: room code PRTB with its QR, invite and Discord buttons,",
+      "background": "#ebe2cc",
+      "box": {
+        "h": 467,
+        "w": 636,
+        "x": 57,
+        "y": 4852
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/football-krillion/lobby.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 112,
+        "w": 548,
+        "x": 733,
+        "y": 4852
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Tap Play party for a live room of soccer prompts. Drop the link in the team chat or put the code on the big screen before kick-off. Everyone joins on their own phone with no sign-up, and each prompt r"
+    },
+    {
+      "box": {
+        "h": 56,
+        "w": 548,
+        "x": 733,
+        "y": 4980
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "When time is up, every answer lands at once. Cue an argument about who genuinely knew that loan signing and who just got lucky."
+    },
+    {
+      "background": "#1c1a17",
+      "box": {
+        "h": 48,
+        "w": 128,
+        "x": 733,
+        "y": 5060
+      },
+      "color": "#f6f0e1",
+      "depth": 10,
+      "font": "16px 600",
+      "href": "https://crowdict.com/party",
+      "tag": "a",
+      "text": "Play party"
+    },
+    {
+      "box": {
+        "h": 1526,
+        "w": 1312,
+        "x": 57,
+        "y": 5403
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 713,
+        "x": 57,
+        "y": 5470
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "44px 700",
+      "id": "faq",
+      "tag": "h2",
+      "text": "Football Krillion: supporters’ questions"
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 57,
+        "y": 5566
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "What is Football Krillion?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 57,
+        "y": 5603
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Football Krillion is a free soccer trivia game on Crowdict. Every prompt describes a set, like strikers, clubs or managers, and you type one name that belongs."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 737,
+        "y": 5566
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Is this soccer or American football?"
+    },
+    {
+      "box": {
+        "h": 112,
+        "w": 548,
+        "x": 737,
+        "y": 5603
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Soccer: the sport played with a round ball that most countries simply call football. Some players search for it as soccer Krillion. For quarterbacks and the Super Bowl, play NFL Krillion, our separate"
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 57,
+        "y": 5774
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Is Football Krillion made by Krillion, a league or a club?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 57,
+        "y": 5811
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "No. It is an independent fan game, built by Crowdict. Football Krillion is not affiliated with Krillion, and no league, club, federation or player endorses it."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 737,
+        "y": 5774
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "How much soccer do I need to know?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 737,
+        "y": 5811
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "If you follow a team, you can play. Four of each day's ten are open to any supporter, four need a deeper memory, and two are set for the fan who still knows the squad from a cup run twenty years ago."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 57,
+        "y": 5954
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "How does a round work?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 57,
+        "y": 5990
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "A prompt appears and you get half a minute for one answer; then the reveal places it among the answers other supporters gave. Ten prompts later, the sum of your points is your score for the day."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 737,
+        "y": 5954
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "What do Rare and Crowd mean?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 737,
+        "y": 5990
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Rare is selected when the game opens: a correct answer few supporters type earns the most, so the squad player beats the superstar. Crowd flips it, rewarding whatever supporters type most often."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 57,
+        "y": 6133
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Do accents and spellings matter?"
+    },
+    {
+      "box": {
+        "h": 56,
+        "w": 548,
+        "x": 57,
+        "y": 6170
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "No. Accents are optional, a surname usually does the job, well-known nicknames count, and a slip of one letter in a long name is let through."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 737,
+        "y": 6133
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "What happens when a player changes club?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 737,
+        "y": 6170
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Prompts that depend on a season or a squad name it in the text. The answer that was right for that season is the one that scores, whatever happened in the transfer window since."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 57,
+        "y": 6313
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Can my five-a-side team or group chat play together?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 57,
+        "y": 6350
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Yes. Open a Play party room and share its link. Everyone joins on a phone or a laptop, each prompt reaches the whole room at once, and nobody needs an account."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 737,
+        "y": 6313
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Are there leaderboards and streaks?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 737,
+        "y": 6350
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "There are. Every day's ten has a Rare board and a Crowd board, and the start card keeps count of how many days running you have played. Leaderboard and Archive links sit under that card."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 57,
+        "y": 6493
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Why does each Daily have a number?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 57,
+        "y": 6530
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "It counts the days. The first Daily was #1 and each day adds one. Every supporter gets the same ten in the same order on a given date, so scores line up fairly."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 737,
+        "y": 6493
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Can I keep playing after the Daily?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 737,
+        "y": 6530
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Yes. Football Krillion Unlimited deals a new run whenever you like: 10 prompts, 20, or an endless run. Only the numbered Daily counts toward the leaderboard and your streak."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 57,
+        "y": 6673
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Is it free?"
+    },
+    {
+      "box": {
+        "h": 56,
+        "w": 548,
+        "x": 57,
+        "y": 6710
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Yes. It costs nothing, plays in any phone or desktop browser, and never asks you to install an app or make a login."
+    },
+    {
+      "box": {
+        "h": 67,
+        "w": 479,
+        "x": 57,
+        "y": 6814
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "Football Krillion is a Crowdict fan project and is in no way affiliated with Krillion (krillion.io). No league, club, federation or player endorses it. Tournament and club names are used only to say w"
+    },
+    {
+      "box": {
+        "h": 376,
+        "w": 1312,
+        "x": 57,
+        "y": 6985
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "footer"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 235,
+        "x": 57,
+        "y": 7077
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Ten questions. Countless ways to think."
+    },
+    {
+      "box": {
+        "h": 242,
+        "w": 225,
+        "x": 396,
+        "y": 7020
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 33,
+        "x": 396,
+        "y": 7020
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "PLAY"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 86,
+        "x": 396,
+        "y": 7053
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Today’s Daily"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 63,
+        "x": 396,
+        "y": 7085
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/unlimited",
+      "tag": "a",
+      "text": "Unlimited"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 35,
+        "x": 396,
+        "y": 7117
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/party",
+      "tag": "a",
+      "text": "Party"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 33,
+        "x": 396,
+        "y": 7148
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/draft",
+      "tag": "a",
+      "text": "Draft"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 84,
+        "x": 396,
+        "y": 7180
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/leaderboard",
+      "tag": "a",
+      "text": "Leaderboard"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 51,
+        "x": 396,
+        "y": 7211
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/archive",
+      "tag": "a",
+      "text": "Archive"
+    },
+    {
+      "box": {
+        "h": 242,
+        "w": 225,
+        "x": 645,
+        "y": 7020
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 131,
+        "x": 645,
+        "y": 7020
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "KRILLION DAILIES"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 102,
+        "x": 645,
+        "y": 7053
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/medical-krillion",
+      "tag": "a",
+      "text": "Medical Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 122,
+        "x": 645,
+        "y": 7085
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/geography-krillion",
+      "tag": "a",
+      "text": "Geography Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 70,
+        "x": 645,
+        "y": 7117
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/gd-krillion",
+      "tag": "a",
+      "text": "GD Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 76,
+        "x": 645,
+        "y": 7148
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/nfl-krillion",
+      "tag": "a",
+      "text": "NFL Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 103,
+        "x": 645,
+        "y": 7180
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/football-krillion",
+      "tag": "a",
+      "text": "Football Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 113,
+        "x": 645,
+        "y": 7211
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/minecraft-krillion",
+      "tag": "a",
+      "text": "Minecraft Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 118,
+        "x": 645,
+        "y": 7243
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/themes",
+      "tag": "a",
+      "text": "All themed games"
+    },
+    {
+      "box": {
+        "h": 242,
+        "w": 225,
+        "x": 894,
+        "y": 7020
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 82,
+        "x": 894,
+        "y": 7020
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "MORE GAMES"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 93,
+        "x": 894,
+        "y": 7053
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/long-shot-hoops-game",
+      "tag": "a",
+      "text": "Crowdict NBA"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 126,
+        "x": 894,
+        "y": 7085
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/minecraft-trivia",
+      "tag": "a",
+      "text": "Crowdict Minecraft"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 90,
+        "x": 894,
+        "y": 7117
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/games-like-farflung",
+      "tag": "a",
+      "text": "Crowdict Geo"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 74,
+        "x": 894,
+        "y": 7148
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/app-download",
+      "tag": "a",
+      "text": "iPhone app"
+    },
+    {
+      "box": {
+        "h": 242,
+        "w": 225,
+        "x": 1143,
+        "y": 7020
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 122,
+        "x": 1143,
+        "y": 7020
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "KRILLION GUIDES"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 77,
+        "x": 1143,
+        "y": 7053
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/how-to-play",
+      "tag": "a",
+      "text": "How to play"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 51,
+        "x": 1143,
+        "y": 7085
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/scoring",
+      "tag": "a",
+      "text": "Scoring"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 46,
+        "x": 1143,
+        "y": 7117
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/krillion",
+      "tag": "a",
+      "text": "Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 112,
+        "x": 1143,
+        "y": 7148
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/krillion-unlimited",
+      "tag": "a",
+      "text": "Krillion Unlimited"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 124,
+        "x": 1143,
+        "y": 7180
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/krillion-multiplayer",
+      "tag": "a",
+      "text": "Krillion multiplayer"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 122,
+        "x": 1143,
+        "y": 7211
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/games-like-krillion",
+      "tag": "a",
+      "text": "Games like Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 410,
+        "x": 959,
+        "y": 7318
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "display": "flex",
+      "flex": "row",
+      "font": "12px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 40,
+        "x": 959,
+        "y": 7318
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/about",
+      "tag": "a",
+      "text": "About"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 52,
+        "x": 1017,
+        "y": 7318
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/contact",
+      "tag": "a",
+      "text": "Contact"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 89,
+        "x": 1087,
+        "y": 7318
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/suggest",
+      "tag": "a",
+      "text": "Share an idea"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 49,
+        "x": 1194,
+        "y": 7318
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/privacy",
+      "tag": "a",
+      "text": "Privacy"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 41,
+        "x": 1261,
+        "y": 7318
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/terms",
+      "tag": "a",
+      "text": "Terms"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 48,
+        "x": 1320,
+        "y": 7318
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/llms.txt",
+      "tag": "a",
+      "text": "llms.txt"
+    }
+  ],
+  "page": {
+    "h": 7361,
+    "w": 1425
+  },
+  "text": "CROWDICT Football Krillion Rare ☾ SIGN IN MENU ☰ FOOTBALL KRILLION #2 · THU 26 NOV Football Krillion on Crowdict: the name the terraces forgot. Type a footballer, a club or a manager that few other supporters will come up with. Ten prompts, up to 30 seconds each, no sign-up. 437 played #2 27/100 average score 6h 56m new prompts in Crowd Most common answer wins Rare Rarest answer wins Play party Play solo ∞ UNLIMITED · FREE Keep playing 10, 20 or endless prompts Play → Archive Leaderboard How to play Scoring Private Rooms 8 DAILIES TODAY · 0 DONE Classic #43 Minecraft #1 Football #2 NFL #3 All 8 Themes › Football Krillion: the soccer answer other supporters miss SOCCER · FREE Football Krillion is Crowdict’s trivia game about soccer, the football played with a round ball on a pitch. A prompt describes a set, such as Champions League-winning managers or World Cup goalkeepers, and you reply with a single name that fits. Plenty of names are right; picking which one is the whole game. It is built for supporters who remember more than last weekend’s results: old squads, transfer sagas, cup runs and record books. Football Krillion is free, plays in any phone or computer browser, and never asks you to sign up. Looking for quarterbacks and the Super Bowl instead? That is NFL Krillion, our separate game for American football. KICK-OFF The prompt sets out a squad Every prompt wants a name from a soccer set: a scorer at a tournament, a club that went down, a manager who lifted a trophy. Most sets hold dozens of right names. SHOT Thirty seconds, one answer Type one name before the clock runs down. Nothing to choose from, no clues: just what you have soaked up from years of matches, highlights and sticker albums. REPLAY Compare with the stands The reveal sets your answer beside the ones other supporters typed. Ten prompts make a Daily, and those ten scores together are your result. A Football Krillion Daily lasts about five minutes, a good deal shorter than a half-time team talk feels. Rare or Crowd: two ways Football Krillion keeps score RARE FIRST · CROWD AS WELL Rare scoring, the Krillion-style game, is on from the start: we check your answer against what real supporters typed, and a correct one that few of them found scores highest. Switch to Crowd before kick-off and the most common correct answer pays best instead. The prompts are the same either way; only the winning answer changes. Compare Rare Crowd REWARDS A correct name that almost no supporter types. A correct name that most supporters type. FEELS LIKE Remembering the squad player who scored once in a cup final. Guessing the name a whole pub would shout at the screen. PICK IT TO Prove how far back your soccer memory reaches. It is on when you arrive. See how well you read the average supporter. Nine kinds of Football Krillion prompt NO ANSWERS SHOWN Each day mixes nine kinds of prompt, so one round can travel from World Cup finals to European nights to the laws of the game. Here are real prompts from the game, one for each kind but the rulebook one, whose answers this page cannot help using. The answers stay off this page: finding them is your job. WORLD CUP Name a player who was top scorer at a men's World Cup INTERNATIONAL TEAMS Name a nickname of a men's national soccer team CLUB PLAYERS Name a player who has played for both Real Madrid and Barcelona CLUBS & LEAGUES Name a Major League Soccer club, past or present EUROPEAN CUPS Name a club that has won the UEFA Cup or Europa League MANAGERS Name a manager who has won the European Cup or Champions League AWARDS & RECORDS Name a Ballon d'Or winner, men's or women's STADIUMS Name a stadium that has hosted a men's World Cup final Squads change every transfer window, so any prompt that depends on a season or a tournament spells it out. Daily Football Krillion: one ten, one table, one streak ONE NUMBERED TEN EACH DAY Every day has one numbered set: four prompts any supporter can manage, four that ask for more, and two for the anorak. Everybody plays that same ten, which is what makes the leaderboard fair. There is a Rare table and a Crowd table for every day, and you appear the moment you finish. Turn up day after day and your streak ticks up on the start card. Missed a day? The Archive has it, though a replay adds to no streak or board. Finished? Share a challenge link and a friend gets your exact ten; the scoreline settles who knows their soccer. How to score higher in Football Krillion FIVE HABITS The striker you think of first is the one the whole stadium thinks of first. Let the first name go by The superstar who pops into your head instantly pops into everyone's. In Rare, use a few more seconds and think of the bench. Walk through a league table Pick a league and a season and go down the table club by club. Mid-table sides hide names that highlight reels have long since dropped. Mind every word Men's or women's, a season, a competition: each word in a prompt draws a line. A name that nearly fits is still a miss, so read it all before you type. Skip the accents Accents are optional, a surname is usually plenty and a small typo is let off. Use the clock to find the name rather than to spell it. Report a wrong refusal Certain you were right and still got refused? Tap report on the reveal screen. A person reads every one, and answers that belong are added. PLAY PARTY · LIVE ROOM Play party: Football Krillion for your five-a-side, your group chat or match night Tap Play party for a live room of soccer prompts. Drop the link in the team chat or put the code on the big screen before kick-off. Everyone joins on their own phone with no sign-up, and each prompt reaches the whole room together. When time is up, every answer lands at once. Cue an argument about who genuinely knew that loan signing and who just got lucky. Play party Football Krillion: supporters’ questions GOOD TO KNOW What is Football Krillion? Football Krillion is a free soccer trivia game on Crowdict. Every prompt describes a set, like strikers, clubs or managers, and you type one name that belongs. Is this soccer or American football? Soccer: the sport played with a round ball that most countries simply call football. Some players search for it as soccer Krillion. For quarterbacks and the Super Bowl, play NFL Krillion, our separate game for the American sport. Is Football Krillion made by Krillion, a league or a club? No. It is an independent fan game, built by Crowdict. Football Krillion is not affiliated with Krillion, and no league, club, federation or player endorses it. How much soccer do I need to know? If you follow a team, you can play. Four of each day's ten are open to any supporter, four need a deeper memory, and two are set for the fan who still knows the squad from a cup run twenty years ago. How does a round work? A prompt appears and you get half a minute for one answer; then the reveal places it among the answers other supporters gave. Ten prompts later, the sum of your points is your score for the day. What do Rare and Crowd mean? Rare is selected when the game opens: a correct answer few supporters type earns the most, so the squad player beats the superstar. Crowd flips it, rewarding whatever supporters type most often. Do accents and spellings matter? No. Accents are optional, a surname usually does the job, well-known nicknames count, and a slip of one letter in a long name is let through. What happens when a player changes club? Prompts that depend on a season or a squad name it in the text. The answer that was right for that season is the one that scores, whatever happened in the transfer window since. Can my five-a-side team or group chat play together? Yes. Open a Play party room and share its link. Everyone joins on a phone or a laptop, each prompt reaches the whole room at once, and nobody needs an account. Are there leaderboards and streaks? There are. Every day's ten has a Rare board and a Crowd board, and the start card keeps count of how many days running you have played. Leaderboard and Archive links sit under that card. Why does each Daily have a number? It counts the days. The first Daily was #1 and each day adds one. Every supporter gets the same ten in the same order on a given date, so scores line up fairly. Can I keep playing after the Daily? Yes. Football Krillion Unlimited deals a new run whenever you like: 10 prompts, 20, or an endless run. Only the numbered Daily counts toward the leaderboard and your streak. Is it free? Yes. It costs nothing, plays in any phone or desktop browser, and never asks you to install an app or make a login. Football Krillion is a Crowdict fan project and is in no way affiliated with Krillion (krillion.io). No league, club, federation or player endorses it. Tournament and club names are used only to say what a prompt asks. Crowdict Ten questions. Countless ways to think. PLAY Today’s Daily Unlimited Party Draft Leaderboard Archive KRILLION DAILIES Medical Krillion Geography Krillion GD Krillion NFL Krillion Football Krillion Minecraft Krillion All themed games MORE GAMES Crowdict NBA Crowdict Minecraft Crowdict Geo iPhone app KRILLION GUIDES How to play Scoring Krillion Krillion Unlimited Krillion multiplayer Games like Krillion A GuessPark game · © 2026 · Not affiliated with Krillion · © Crowdict. The Crowdict butterfly is a trademark of Crowdict. About Contact Share an idea Privacy Terms llms.txt",
+  "title": "Football Krillion: Daily Soccer Trivia, Rare Answers Win",
+  "url": "https://crowdict.com/football-krillion",
+  "viewport": {
+    "h": 900,
+    "w": 1440
+  }
+}

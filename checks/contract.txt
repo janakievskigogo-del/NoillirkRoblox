@@ -1,0 +1,12 @@
+| `Settings:FireServer(key, enabled)` | `key` is `"sfx"`, `"reduceMotion"`, or `"tradeRequests"`. `enabled` is boolean. `Profile.settings` carries all three, defaulting to `true`, `false`, `false`, respectively. |
+| `State("Reveal", payload)` | `tier` is the matched tier name, `gained` is points earned, and `lift` is meters actually awarded after the altitude cap. |
+| `State("Results", payload)` | Read `altitude`, `score`, `coins`, `bestAltitude`, and `tierCounts`. Party also sends `won` and sorted `standings` rows with `{rank, userId, name, score, altitude}`. |
+
+**Verification passed** for StyLua, Selene, strict Luau type checking, the Rojo build, and all three Lune suites. Selene used its cached Roblox library and reported zero warnings or errors. Simulated server checks covered retries, timeouts, ties, room cleanup, and settings persistence. The place is available at [Noillirk.rbxlx](C:/MONEY/NoillirkRoblox/app/build/Noillirk.rbxlx).
+tokens used
+72,306
+**Milestones A and B are complete.** Solo and Party use the six-tier ladder. Unrecognized guesses bounce without penalty. Party runs seven prompts and shares wins on ties. Fixed-length timeouts score zero. Endless starts with three balloons and ends at zero, with an owned ExtraBalloon providing one reserve life.
+
+Changed `Scoring`, `RunSettings`, `Config`, `Remotes`, `RoundService`, `DataService`, server bootstrap, and the scoring tests. Client changes are limited to Solo setup compatibility and displaying bounce messages through the existing notice. The limited-drop deadline is December 11, 2026 at 00:00 UTC.
+
+**UI remote contract**

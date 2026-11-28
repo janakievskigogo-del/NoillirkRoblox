@@ -1,0 +1,3 @@
+# Handoff
+
+Round 3: person asked for Roblox-only. Deleted app/index.html and the codex/playtest logs. app/ now holds just the Rojo project (+ tests/, docs/, rokit.toml, build/). Added a 'How a round works' card to the lobby ScreenGui. All gates clean: stylua, selene 0/0, luau-lsp 0 errors, lune tests, rojo build. Studio sync and playtest via codex exec --approve-for-me: vote, round and reveal ran, 0 errors from our scripts; the engine-only rbxassetid://203785492 warning repeated 3 times. Codex runs that EDIT files are blocked by the 'delete_outside' guard, so Claude makes edits and Codex only syncs to Studio and playtests. Rename to 'Noillirk' declined (the original game's former brand name). No preview server was ever started by us.

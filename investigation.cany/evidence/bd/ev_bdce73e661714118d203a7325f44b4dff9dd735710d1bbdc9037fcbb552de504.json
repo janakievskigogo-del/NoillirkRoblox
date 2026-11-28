@@ -1,0 +1,477 @@
+{
+  "id": "ev_bdce73e661714118d203a7325f44b4dff9dd735710d1bbdc9037fcbb552de504",
+  "subject": {
+    "kind": "website",
+    "name": "https://crowdict.com/"
+  },
+  "operation": "web_site_capture",
+  "params": {
+    "include_html": false,
+    "max_height": 12000,
+    "noise_pass": true,
+    "visitor_view": true,
+    "widths": [
+      1440,
+      768,
+      390
+    ]
+  },
+  "result": {
+    "counts": {
+      "forms": 0,
+      "headings": 39,
+      "images": 12,
+      "links": 74,
+      "outline": 223
+    },
+    "design": {
+      "backgrounds": [
+        {
+          "count": 9,
+          "value": "#f6f0e1"
+        },
+        {
+          "count": 7,
+          "value": "#ebe2cc"
+        },
+        {
+          "count": 5,
+          "value": "#ffffff"
+        },
+        {
+          "count": 3,
+          "value": "#1c1a17"
+        },
+        {
+          "count": 2,
+          "value": "#ffd34d"
+        },
+        {
+          "count": 1,
+          "value": "#6d4a2c"
+        },
+        {
+          "count": 1,
+          "value": "#3f6b45"
+        },
+        {
+          "count": 1,
+          "value": "#111111"
+        },
+        {
+          "count": 1,
+          "value": "#5fe0b5"
+        },
+        {
+          "count": 1,
+          "value": "#9fe3ff"
+        },
+        {
+          "count": 1,
+          "value": "#f6f0e1e0"
+        },
+        {
+          "count": 1,
+          "value": "#f5c94a"
+        }
+      ],
+      "font_sizes": [
+        {
+          "count": 145,
+          "value": "16px"
+        },
+        {
+          "count": 55,
+          "value": "14px"
+        },
+        {
+          "count": 53,
+          "value": "12px"
+        },
+        {
+          "count": 28,
+          "value": "22px"
+        },
+        {
+          "count": 23,
+          "value": "18px"
+        },
+        {
+          "count": 17,
+          "value": "13px"
+        },
+        {
+          "count": 11,
+          "value": "44px"
+        },
+        {
+          "count": 11,
+          "value": "26px"
+        },
+        {
+          "count": 10,
+          "value": "17px"
+        },
+        {
+          "count": 9,
+          "value": "15px"
+        },
+        {
+          "count": 7,
+          "value": "40px"
+        },
+        {
+          "count": 5,
+          "value": "13.5px"
+        },
+        {
+          "count": 4,
+          "value": "30px"
+        },
+        {
+          "count": 3,
+          "value": "11.5px"
+        },
+        {
+          "count": 2,
+          "value": "11px"
+        },
+        {
+          "count": 2,
+          "value": "28px"
+        }
+      ],
+      "font_weights": [
+        {
+          "count": 191,
+          "value": "400"
+        },
+        {
+          "count": 108,
+          "value": "500"
+        },
+        {
+          "count": 44,
+          "value": "600"
+        },
+        {
+          "count": 26,
+          "value": "700"
+        },
+        {
+          "count": 20,
+          "value": "800"
+        },
+        {
+          "count": 1,
+          "value": "900"
+        }
+      ],
+      "fonts": [
+        {
+          "count": 211,
+          "value": "\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback\", system-ui, sans-serif"
+        },
+        {
+          "count": 64,
+          "value": "\"IBM Plex Mono\", \"IBM Plex Mono Fallback\", ui-monospace, \"Courier New\", monospace"
+        },
+        {
+          "count": 61,
+          "value": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "count": 34,
+          "value": "\"DM Sans\", \"DM Sans Fallback\", \"Segoe UI\", system-ui, sans-serif"
+        },
+        {
+          "count": 16,
+          "value": "\"DM Sans\", \"DM Sans Fallback\", system-ui, sans-serif"
+        },
+        {
+          "count": 2,
+          "value": "\"Climb Digits\", \"Pixelify Sans\", \"Pixelify Sans Fallback\", \"DM Sans\", \"DM Sans Fallback\", system-ui, sans-serif"
+        },
+        {
+          "count": 2,
+          "value": "Newsreader, \"Newsreader Fallback\", Georgia, serif"
+        }
+      ],
+      "max_widths": [
+        {
+          "count": 22,
+          "value": "820px"
+        },
+        {
+          "count": 2,
+          "value": "1376px"
+        },
+        {
+          "count": 1,
+          "value": "426.627px"
+        },
+        {
+          "count": 1,
+          "value": "900px"
+        },
+        {
+          "count": 1,
+          "value": "234.75px"
+        }
+      ],
+      "radii": [
+        {
+          "count": 10,
+          "value": "10px"
+        },
+        {
+          "count": 10,
+          "value": "999px"
+        },
+        {
+          "count": 3,
+          "value": "12px"
+        },
+        {
+          "count": 2,
+          "value": "14px"
+        },
+        {
+          "count": 2,
+          "value": "9px"
+        },
+        {
+          "count": 1,
+          "value": "50%"
+        },
+        {
+          "count": 1,
+          "value": "4px"
+        }
+      ],
+      "shadows": [
+        {
+          "count": 4,
+          "value": "rgb(17, 17, 17) 2px 2px 0px 0px"
+        },
+        {
+          "count": 3,
+          "value": "rgb(17, 17, 17) 3px 3px 0px 0px"
+        },
+        {
+          "count": 1,
+          "value": "rgb(27, 26, 23) 3px 3px 0px 0px"
+        },
+        {
+          "count": 1,
+          "value": "rgb(17, 17, 17) 4px 4px 0px 0px"
+        }
+      ],
+      "spacing": [
+        {
+          "count": 305,
+          "value": "12px"
+        },
+        {
+          "count": 180,
+          "value": "16px"
+        },
+        {
+          "count": 84,
+          "value": "8px"
+        },
+        {
+          "count": 39,
+          "value": "4px"
+        },
+        {
+          "count": 34,
+          "value": "10px"
+        },
+        {
+          "count": 29,
+          "value": "22px"
+        },
+        {
+          "count": 27,
+          "value": "24px"
+        },
+        {
+          "count": 27,
+          "value": "18px"
+        },
+        {
+          "count": 26,
+          "value": "6px"
+        },
+        {
+          "count": 25,
+          "value": "48px"
+        },
+        {
+          "count": 22,
+          "value": "3px"
+        },
+        {
+          "count": 21,
+          "value": "14px"
+        },
+        {
+          "count": 14,
+          "value": "28px"
+        },
+        {
+          "count": 11,
+          "value": "32px"
+        },
+        {
+          "count": 4,
+          "value": "2px"
+        },
+        {
+          "count": 4,
+          "value": "1px"
+        },
+        {
+          "count": 4,
+          "value": "7px"
+        },
+        {
+          "count": 3,
+          "value": "9px"
+        },
+        {
+          "count": 3,
+          "value": "40px"
+        },
+        {
+          "count": 2,
+          "value": "-81px"
+        },
+        {
+          "count": 2,
+          "value": "42.75px"
+        },
+        {
+          "count": 2,
+          "value": "20px"
+        },
+        {
+          "count": 2,
+          "value": "-1px"
+        },
+        {
+          "count": 1,
+          "value": "26px"
+        }
+      ],
+      "text_colors": [
+        {
+          "count": 266,
+          "value": "#1c1a17"
+        },
+        {
+          "count": 101,
+          "value": "#5e5848"
+        },
+        {
+          "count": 9,
+          "value": "#111111"
+        },
+        {
+          "count": 5,
+          "value": "#f6f0e1"
+        },
+        {
+          "count": 3,
+          "value": "#ffffff"
+        },
+        {
+          "count": 3,
+          "value": "#7a4f00"
+        },
+        {
+          "count": 2,
+          "value": "#e2a414"
+        },
+        {
+          "count": 1,
+          "value": "#1b1a17"
+        }
+      ]
+    },
+    "files": [
+      "README.md",
+      "capture.json"
+    ],
+    "html_bytes": 0,
+    "output_directory": "C:\\MONEY\\NoillirkRoblox\\capture",
+    "screenshots": [
+      {
+        "css_width": 1440,
+        "cut": false,
+        "file": "screenshot-1440.png",
+        "height": 11198,
+        "noise_file": "noise-1440.png",
+        "noise_tiles": 409,
+        "sha256": "01eb8636c370beffa6d21efd63515ab7c9dea681fa04532d549bad1a42cffa9a",
+        "width": 1440
+      },
+      {
+        "css_width": 768,
+        "cut": true,
+        "file": "screenshot-768.png",
+        "height": 12000,
+        "noise_tiles": 0,
+        "sha256": "e1ca48bb288d5e504986d720ef65800314f53e4ee7d5f76a142c188533ee4012",
+        "width": 768
+      },
+      {
+        "css_width": 390,
+        "cut": true,
+        "file": "screenshot-390.png",
+        "height": 12000,
+        "noise_tiles": 0,
+        "sha256": "4709788f8a9ae32eedfb0ef126734225275fc30992891dd51ef550870e858b47",
+        "width": 390
+      }
+    ],
+    "title": "Crowdict (formerly Noillirk): Guess the Most Common Answer",
+    "url": "https://crowdict.com/"
+  },
+  "summary": "Captured https://crowdict.com/: 3 screenshot(s), 223 outline items, 39 headings, 12 images, 74 links, 0 forms → C:\\MONEY\\NoillirkRoblox\\capture.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": true,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "one_state",
+      "message": "One state of the page: menus, dialogs and content behind interactions are not opened."
+    },
+    {
+      "code": "visitor_view",
+      "message": "Clean room: only what a visitor sees was kept (screenshots, visible text, measured layout and styles); not the page's HTML, CSS rules, scripts, requests or errors."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "https://crowdict.com/"
+    },
+    {
+      "kind": "path",
+      "value": "C:\\MONEY\\NoillirkRoblox\\capture"
+    }
+  ],
+  "links": []
+}

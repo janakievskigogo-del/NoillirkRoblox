@@ -13,11 +13,11 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	local tongue = part(-1, 12, { "aa", "aa", ".a" })
 
 	return model,
-		Pixel.motion(function(t, energy, flinch)
-			tail.Rotation = math.sin(t * 5) * 18 * energy
-			tongue.Position = UDim2.fromOffset(-1, 12 + math.sin(t * 8) * 1.4)
-			ear.Rotation = math.sin(t * 2) * 5 + flinch * 12
+		Pixel.motion(function(t, energy, flinch, lift)
+			tail.Rotation = math.sin(t * (5 + lift * 3)) * (18 + lift * 10) * energy
+			tongue.Position = UDim2.fromOffset(-1, 12 + math.sin(t * 8) * (1.4 + lift))
+			ear.Rotation = math.sin(t * 2) * (5 + lift * 8) + flinch * 12
 			otherEar.Rotation = -ear.Rotation
-			eyes.Position = UDim2.fromOffset(-10 + math.sin(t), 3)
+			eyes.Position = UDim2.fromOffset(-10 + math.sin(t), 3 - lift * 1)
 		end)
 end

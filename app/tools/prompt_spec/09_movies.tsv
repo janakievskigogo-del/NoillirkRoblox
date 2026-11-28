@@ -1,0 +1,47 @@
+# Movies, cartoons & anime (V)
+K	V	Name a type of movie people watch together		Horror|Superhero movie|Christmas movie|Disney movie|Kids movie|Pixar movie|Anime movie|Dance movie
+K	V	Name a sound effect in a cartoon		Bonk|Kaboom|Swish|Honk|Zoink|Boop|Pow|Yikes
+K	V	Name a Disney princess		Pocahontas|Raya|Asha|Anna|Sofia|Vanellope|Megara|Esmeralda
+K	V	Name a Pixar movie		Toy Story 4|Finding Dory|Inside Out 2|Luca|Turning Red|Onward|Soul|A Bug's Life
+K	V	Name a cartoon character who is a dog		Brain|Droopy|Lady|Tramp|Dug|Chase|Marshall|Bolt
+K	V	Name a cartoon character who is a cat		Salem|Figaro|Toothless the cat|Pete|Stimpy|Simba|Nala|Luna
+K	V	Name a famous cartoon mouse		Fievel|Basil|Gus|Jaq|Itchy|Bernard|Bianca|Geronimo Stilton
+K	V	Name a movie with a talking animal		Kung Fu Panda 4|Charlotte's Web|Dr Dolittle|Ratatouille|Wild Robot|Puss in Boots|Spirit|Rio
+K	V	Name a Shrek character		Shrek babies|Pinocchio puppet|Three blind mice|Big Bad Wolf|Rumpelstiltskin|King Harold|Queen Lillian|Doris
+K	V	Name a Toy Story character		Zurg|Lotso|Ken|Barbie|Duke Caboom|Bullseye|Wheezy|Sid
+K	V	Name a cartoon on TV		Gravity Falls|Adventure Time|The Loud House|PJ Masks|Paw Patrol Rescue|Doraemon|Pokemon|Miraculous
+K	V	Name a SpongeBob character		Karen|Flying Dutchman|Squilliam|Bubble Bass|Mermaid Man|Barnacle Boy|King Neptune|Old Man Jenkins
+K	V	Name a snack you eat at the movies		Popcorn chicken|Pizza|Fries|Cookie|Lollipop|Jelly beans|Water|Juice
+K	V	Name a movie villain		Cruella|Mother Gothel|Lord Farquaad|Plankton|Bowser|Green Goblin|Captain Hook pirate|Syndrome
+K	V	Name a Harry Potter character		Ginny|Luna|Sirius|Hedwig|Fred|George|McGonagall|Dudley
+K	V	Name a movie about snow or winter		Frozen Fever|Arthur Christmas|Jack Frost|Snow Day|Grinch|Ice Age 2|Polar Bear|Snow Dogs
+K	V	Name a Minion or Despicable Me character		Minion|Dave|Jerry|Carl|Phil|Tim|Scarlet Overkill|Balthazar Bratt
+K	V	Name a famous cartoon duck		Darkwing|Webby|Della Duck|Ducky|Duck Tales|Count Duckula|Dewey|Louie
+K	V	Name something you need for a movie night		Pajamas|Candy|Fluffy socks|Pizza|Projector|Fort|Hot chocolate|Netflix
+K	V	Name a movie with a dragon		Dragon Ball|Wish Dragon|Kung Fu Panda|Dragon Rider|Mulan 2|Shrek Forever After|Pete's Dragon 2|Spyro
+N	V	Name a cartoon family		The Simpsons/simpsons|The Incredibles/incredibles|Bluey/heelers|The Flintstones/flintstones|Peppa Pig family/pigs|The Loud House/loud house|The Addams Family/addams|The Jetsons|The Croods|The Smurfs|The Mitchells|The Pines/gravity falls|The Casagrandes|The Proud Family|Phineas and Ferb|Kim Possible|The Owl House|We Bare Bears
+K	V	Name a Pokemon		Greninja|Lucario aura|Mimikyu|Ditto|Gyarados|Magikarp|Togepi|Piplup
+K	V	Name a superhero movie for families		Spider-Man Across the Spider-Verse|Incredibles 2|Lego Movie|Minions|Teen Titans Go|Superman|Sky High 2|Spy Kids
+K	V	Name a fairytale character		Prince Charming|Fairy Godmother|Ugly Duckling|Three Little Pigs|Gingerbread Man|Wicked Witch|Beauty|Beast
+N	V	Name a famous anime		Naruto|One Piece|Dragon Ball/dragon ball z|Demon Slayer|Pokemon|Dr Stone|My Hero Academia|Jujutsu Kaisen|Spy x Family|Solo Leveling|Bleach|Hunter x Hunter|Sailor Moon|Haikyuu|Pokemon Horizons|Doraemon|Frieren|Blue Lock|Dandadan|One Punch Man
+N	V	Name an anime superpower		Rasengan|Kamehameha|Fire breathing/fire|Super speed|Teleportation|Sharingan|Water breathing|Shadow clones/shadow clone|Ki blast|Haki|Domain expansion|Super Saiyan|Quirk|Flying|Gum gum powers|Nen|Healing|Lightning
+N	V	Name a Naruto character		Naruto|Sasuke|Sakura|Kakashi|Itachi|Hinata|Gaara|Jiraiya|Madara|Obito|Rock Lee|Shikamaru|Pain|Minato|Boruto|Orochimaru|Tsunade|Kurama
+N	V	Name a Dragon Ball character		Goku|Vegeta|Gohan|Piccolo|Frieza|Cell|Majin Buu|Trunks|Krillin|Bulma|Goten|Beerus|Broly|Jiren|Master Roshi|Whis|Android 18|Shenron
+N	V	Name a One Piece character		Luffy|Zoro|Nami|Sanji|Usopp|Chopper|Robin|Franky|Brook|Jinbe|Shanks|Ace|Blackbeard|Law|Buggy|Kaido|Whitebeard|Boa Hancock
+N	V	Name a Demon Slayer character		Tanjiro|Nezuko|Zenitsu|Inosuke|Rengoku|Giyu|Muzan|Shinobu|Tengen|Mitsuri|Akaza|Kanao|Muichiro|Gyomei|Sanemi|Obanai|Douma|Kokushibo
+N	V	Name something anime characters always do		Yell attack names|Power up|Eat ramen|Run with arms back/naruto run|Train|Fight|Cry|Blush|Transform|Make friends|Flashback|Talk mid fight|Get stronger|Never give up|Sweat drop|Big sparkly eyes|Smirk|Eat rice balls
+N	V	Name a Studio Ghibli movie		Spirited Away|My Neighbor Totoro/totoro|Howl's Moving Castle|Kiki's Delivery Service|Ponyo|Princess Mononoke|Castle in the Sky|The Boy and the Heron|Arrietty|Porco Rosso|Whisper of the Heart|Nausicaa|The Wind Rises|Earwig and the Witch|Tales from Earthsea|Pom Poko|The Cat Returns|Only Yesterday
+N	V	Name a Disney movie		Frozen|The Lion King|Moana|Encanto|Aladdin|Tangled|Zootopia|Beauty and the Beast|Cinderella|The Little Mermaid|Lilo and Stitch|Wish|Wreck-It Ralph|Big Hero 6|Mulan|Pinocchio|Bambi|Peter Pan
+N	V	Name a funny cartoon character		SpongeBob|Patrick|Homer Simpson|Scooby-Doo|Shaggy|Bugs Bunny|Donkey|Olaf|Minions|Gumball|Phineas|Stitch|Squidward|Daffy Duck|Goofy|Mr Bean|Timmy Turner|Bluey
+N	V	Name a movie that makes people cry		Up|Coco|Toy Story 3|The Lion King|Marley and Me|Inside Out|Bambi|Hachi|Wall-E|Finding Nemo|Bridge to Terabithia|Wonder|Charlotte's Web|E.T.|The Fox and the Hound|Titanic|Old Yeller|Big Hero 6
+N	V	Name a famous movie line		To infinity and beyond|Hakuna Matata|Just keep swimming|I am your father|May the force be with you|Let it go|You shall not pass|I'll be back|Why so serious|I am Groot|Ohana means family|Avengers assemble|Its a me Mario|Bazinga|Yabba dabba doo|What's up doc|Ogres are like onions|Mamma mia
+N	V	Name a movie character who is a robot		Wall-E|Baymax|R2-D2|C-3PO|Optimus Prime|Bumblebee|Iron Giant|EVE|Roz|BB-8|Megatron|Terminator|Robby|Rodney|Ultron|Vision|K-2SO|Johnny 5
+N	V	Name a cartoon you watched when you were little		Peppa Pig|Paw Patrol|Bluey|Dora|SpongeBob|Mickey Mouse Clubhouse|Thomas the Tank Engine|Barney|Teletubbies|Sesame Street|Blues Clues|PJ Masks|Cocomelon|Octonauts|Pocoyo|Bob the Builder|Fireman Sam|Doc McStuffins
+N	V	Name a Pokemon starter		Charmander|Squirtle|Bulbasaur|Pikachu|Eevee|Piplup|Froakie|Mudkip|Torchic|Treecko|Chikorita|Cyndaquil|Totodile|Sprigatito|Fuecoco|Quaxly|Rowlet|Litten
+N	V	Name a movie with a sequel		Toy Story|Frozen|Shrek|Despicable Me|Cars|Finding Nemo|Inside Out|Moana|Kung Fu Panda|Ice Age|Madagascar|Spider-Man|Avengers|Jurassic Park|Star Wars|Harry Potter|Zootopia|Sonic
+N	V	Name a Star Wars character		Darth Vader|Luke Skywalker|Yoda|Baby Yoda/grogu|Han Solo|Chewbacca|Princess Leia|R2-D2|C-3PO|Obi-Wan Kenobi|Anakin|The Mandalorian/mando|Kylo Ren|Rey|Boba Fett|Stormtrooper|Darth Maul|Palpatine
+N	V	Name something in a Pokemon battle		Pikachu|Poke ball|Attack|Gym leader|Thunderbolt|Potion|Type advantage|Critical hit|Faint|Evolution|Badge|Trainer|Health bar|Switch|Tackle|Run away|Status effect|Legendary
+N	V	Name a show on Netflix kids love		Stranger Things|Wednesday|SpongeBob|Pokemon|Bluey|Gabby's Dollhouse|One Piece|Avatar the Last Airbender|Miraculous|Cocomelon|Lego Ninjago|Spirit Riding Free|The Boss Baby|Kung Fu Panda|Jurassic World Camp Cretaceous|The Dragon Prince|Dead End|Trollhunters
+N	V	Name a Lego movie or Lego theme		The Lego Movie|Lego Batman|Lego Ninjago|Lego City|Lego Star Wars|Lego Friends|Lego Minecraft|Lego Harry Potter|Lego Technic|Lego Marvel|Lego Creator|Lego Duplo|Lego Jurassic World|Lego Disney|Lego Super Mario|Lego Speed Champions|Lego Icons|Lego Dreamzzz
+N	V	Name an animated movie from 2024 or 2025		Inside Out 2|Moana 2|The Wild Robot|Despicable Me 4|Kung Fu Panda 4|Sonic 3|Mufasa|Zootopia 2|Elio|Dog Man|KPop Demon Hunters|The Bad Guys 2|Lilo and Stitch|Smurfs|Garfield|Transformers One|Paddington in Peru|Minecraft Movie
+N	V	Name a famous cartoon villain		Dr Doofenshmirtz|Plankton|Mojo Jojo|Jafar|Scar|Ursula|Shredder|Megatron|Hades|Bowser|Dr Robotnik|Swiper|Gargamel|Team Rocket|Skeletor|Aku|Vilgax|Hopper

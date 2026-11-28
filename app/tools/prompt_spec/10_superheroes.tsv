@@ -1,0 +1,42 @@
+# Superheroes (H)
+K	H	Name a superhero		Aquaman|Green Lantern|Ant-Man|Doctor Strange|Captain Marvel|Wolverine|Hawkeye|Groot
+K	H	Name a superhero who can fly		Hawkman|Starfire|Silver Surfer|War Machine|Ms Marvel|Raven|Ghost Rider|Rocket
+K	H	Name a supervillain		Riddler|Two-Face|Kingpin|Mysterio|Red Skull|Doctor Doom|Galactus|Bane
+K	H	Name something a superhero wears		Armor|Visor|Bracelets|Hood|Emblem|Jetpack|Spandex suit|Hero boots
+K	H	Name a Marvel hero		Captain Marvel|Scarlet Witch|Vision|Falcon|Shang-Chi|Ms Marvel|Star-Lord|Gamora
+K	H	Name a DC hero		Batgirl|Nightwing|Green Arrow|Martian Manhunter|Zatanna|Blue Beetle|Hawkgirl|Starfire
+K	H	Name a superpower you wish you had		Super jump|Breathing underwater|Talking to animals|Super intelligence|Magic|Force field|Elasticity|Size changing
+K	H	Name Batman's stuff or helpers		Batwing|Batsuit|Lucius Fox|Nightwing|Bat computer|Cowl|Smoke pellets|Batcycle
+K	H	Name an Avenger		Falcon|War Machine|Captain Marvel|Doctor Strange|Winter Soldier|Wasp|Shuri
+K	H	Name something that is Superman's weakness		Green rocks|Mind control|Darkness|Red kryptonite|Gold kryptonite|Wonder Woman|Kindness|Telling lies
+K	H	Name a superhero's secret base or home		Baxter Building|Watchtower|Titans Tower|Batcave Two|Smallville|Gotham|Metropolis|Queens
+K	H	Name a superhero with a shield		Captain Carter|Shield Hero|Iron Man|Spartan|Green Lantern|Batman|Ant-Man|Black Knight
+K	H	Name a hero from a superhero team		Thor|Hulk|Aquaman|Beast|Jean Grey|Rogue|Human Torch|The Thing
+K	H	Name a hero with a cool gadget		Ant-Man suit|Hawkeye arrows|Falcon wings|Batarang|Web shooters|Iron Man suit|Lasso of Truth|Power ring
+K	H	Name a superhero who is not human		Drax|Mantis|Beast Boy|Starfire|Krypto|Kang
+K	H	Name something heroes say before a big fight		Suit up|Wakanda forever|I am Iron Man|Its clobbering time|Flame on|By the power of Grayskull|Lets do this|Never give up
+K	H	Name a reason a superhero hides their identity		Surprise villains|Keep a normal job|Go to school|Be a regular kid|Avoid paparazzi|Stay humble|Protect pets|Avoid the news
+K	H	Name a superhero animal or pet		Comet|Redwing|Throg|Cosmo|Bat cow|Jeff the land shark|Ms Lion|Hedwig
+K	H	Name a superhero movie		Spider-Man|Batman|Superman|Avengers Infinity War|Captain America|Aquaman|Wonder Woman|Thunderbolts
+K	H	Name a superhero color		Teal|Brown|Navy|Neon green|Maroon|Rainbow|Black and red|Blue and red|Green and purple
+K	H	Name a cartoon superhero		Kim Possible|Static Shock|Super Why|Mighty Mouse|Underdog|Darkwing Duck|Bolt|Megamind
+K	H	Name a superhero who uses a hammer or weapon		Black Widow|Harley|Hawkman|Ronin|Shang-Chi|Ironheart|Daredevil|Gamora
+K	H	Name a thing every superhero has		Origin story|Weakness|Team|Catchphrase|Gadgets|Home city|Fans|Training
+K	H	Name a superhero sidekick		Squirrel Girl|Aqualad|Wonder Girl|Bucky Barnes|Pepper Potts|Happy Hogan|Hawkeye|Toad
+K	H	Name a famous female superhero		Jean Grey|Rogue|Batwoman|Hawkgirl|Starfire|Wasp|Black Canary|Gwen Stacy
+K	H	Name a superhero that is a kid or teen		Spider-Gwen|Robin kid|Beast Boy|Raven|Starfire|Cyborg|Superboy|Kid Flash Wally
+K	H	Name a superhero power		Electricity|Fire powers|Ice powers|Wall crawling|Magnetism|Spider sense|Regeneration|Invulnerability
+N	H	Name something Spider-Man does		Swing on webs/swing|Shoot webs|Climb walls|Fight villains|Save people|Make jokes|Take photos|Go to school|Eat pizza|Wear a mask|Help Aunt May|Spider sense|Flip|Fix his suit|Stop bad guys|Ride trains|Hang upside down|Patrol Queens
+N	H	Name a superhero catchphrase		To infinity and beyond|Up up and away|Avengers assemble|I am Iron Man|Hulk smash|Im Batman|With great power comes great responsibility|I can do this all day|Wakanda forever|I am Groot|Flame on|Shazam|Its morphin time|Cowabunga|Its clobbering time|Excelsior|Holy moly|Let's go
+N	H	Name a reason superheroes are always tired		Saving the world|Fighting villains|No sleep|Night patrol|Secret identity|Two jobs|School|Flying all day|Too many emergencies|Training|Rescuing cats|Long battles|Cleaning up|Meetings|Paperwork|Interviews|Late nights|Dentist
+N	H	Name a superhero team		Avengers|Justice League|X-Men|Fantastic Four|Guardians of the Galaxy|Teen Titans|Power Rangers|Incredibles|Ninja Turtles|Doom Patrol|Thunderbolts|Defenders|Watchmen|PJ Masks|Young Justice|Inhumans|Eternals|Big Hero 6
+N	H	Name something a superhero has in their utility belt		Grappling hook|Batarang|Smoke bomb|Flashlight|Rope|Gadgets|Phone|Snacks|First aid kit|Map|Lock pick|Tracker|Radio|Cash|Mints|Spray|Keys|Gum
+N	H	Name a famous superhero actor		Tom Holland|Robert Downey Jr|Chris Evans|Chris Hemsworth|Scarlett Johansson|Ryan Reynolds|Zendaya|Mark Ruffalo|Henry Cavill|Gal Gadot|Chadwick Boseman|Hugh Jackman|Benedict Cumberbatch|Tom Hiddleston|Robert Pattinson|Andrew Garfield|Brie Larson|David Corenswet
+N	H	Name a superhero you could beat in a race		Hulk|Ant-Man|Groot|Thor|Batman|Captain America|Hawkeye|Black Widow|Doctor Strange|Iron Man|Aquaman|Wolverine|Shuri|Rocket|Star-Lord|Falcon|The Thing|Mr Incredible
+N	H	Name something a villain wants		World domination/rule the world|Money|Power|Revenge|Infinity Stones|Gold|Destroy the hero|Treasure|Fame|Control|Diamonds|Kryptonite|The city|Immortality|Respect|Secret formula|Robots|Snacks
+N	H	Name a superpower that would help with homework		Super intelligence|Super speed|Mind reading|Time freezing|Cloning|Photographic memory|Teleportation|Telekinesis|Time travel|Invisibility|Computer powers|Flying to school|Never sleeping|Super focus|Extra arms|Shape shifting|Magic|Talking to books
+N	H	Name a superhero symbol or logo		Bat symbol|Superman S|Spider emblem|Captain America star|Arc reactor|Flash lightning bolt|Wonder Woman W|Hulk fist|Green Lantern ring|Avengers A|X-Men X|Black Panther necklace|Thor hammer|Shield|Fantastic Four 4|Aquaman trident|Robin R|Wolverine claws
+N	H	Name a way a superhero gets their powers		Spider bite|Radiation|Born with them|Accident|Science experiment|Alien|Magic|Super soldier serum|Lightning|Mutation|Training|Rich and smart|Gods|Ring|Meteor|Gamma rays|Chemicals|Suit
+N	H	Name a place a superhero might live		New York|Gotham|Metropolis|Space|Wakanda|Asgard|Atlantis|Secret base|Tower|Mansion|Cave|Apartment|Queens|Krypton|Central City|Treehouse|Underground|Island
+N	H	Name something a superhero needs to do on a day off		Sleep|Eat|Watch TV|Play video games|Go shopping|Wash the suit|Train|Visit family|Hang out with friends|Read|Go to the beach|Do laundry|Fix gadgets|Clean the base|Walk the dog|Get a haircut|Go to the movies|Nap
+N	H	Name a superhero vehicle		Batmobile|Quinjet|Invisible jet|Batwing|Helicarrier|Spider buggy|Fantasticar|Milano|Batcycle|Iron Man suit|X-Jet|Turtle van|Incredibile|Hover board|Bus|Motorcycle|Boat|Tank

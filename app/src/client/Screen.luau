@@ -6,7 +6,8 @@ local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
 local Sounds = require(script.Parent.Sounds)
 local Ui = require(script.Parent.Ui)
 
-local Screen = { reduceMotion = false }
+-- pressed: the last Screen.button activated, so a modal can find the trigger that opened it.
+local Screen = { reduceMotion = false, pressed = nil :: TextButton? }
 local buttonColors: { [TextButton]: (Color3) -> () } = {}
 
 function Screen.frame(parent: Instance, props: { [string]: any }?): Frame
@@ -165,8 +166,14 @@ function Screen.button(
 			beginPress(input)
 		end
 	end)
+	local lastFired = 0
 	button.Activated:Connect(function()
+		if os.clock() - lastFired < 0.25 then
+			return -- per-button debounce against double taps
+		end
+		lastFired = os.clock()
 		Sounds.play("click")
+		Screen.pressed = button
 		action()
 	end)
 	button.Destroying:Once(function()
@@ -242,6 +249,8 @@ function Screen.modal(parent: Instance, title: string, close: (() -> ())?, size:
 	local panel = Screen.panel(shade, {
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		BackgroundColor3 = Theme.Slate,
+		Active = true, -- sinks clicks so a toggle catcher under the panel only fires outside it
+		ZIndex = 2,
 	})
 	Ui.make("UISizeConstraint", { MaxSize = dims, Parent = panel })
 	local function layout()

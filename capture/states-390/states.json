@@ -1,0 +1,28 @@
+{
+  "states": [
+    {
+      "changed": [
+        "expanded",
+        "dialog appeared"
+      ],
+      "file": "state-1.png",
+      "index": 0,
+      "kind": "dialog",
+      "label": "Mascot: Balloon krill. Switch mascot",
+      "sha256": "fedea415f8295854dbb305eea59dba277cd8188db97ed3d8d55f457352eee73e"
+    },
+    {
+      "changed": [
+        "expanded",
+        "dialog appeared"
+      ],
+      "file": "state-2.png",
+      "index": 1,
+      "kind": "dialog",
+      "label": "Stage 🌲 Sky",
+      "sha256": "317c4297a14396787ad47617121b0820b435d4918990be9562ea9083458953a4"
+    }
+  ],
+  "url": "https://crowdict.com/",
+  "width": 390
+}

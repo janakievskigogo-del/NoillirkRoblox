@@ -14,13 +14,19 @@ function Waiting.create(parent: Instance, phase: string, payload: { [string]: an
 		Size = UDim2.new(1, -32, 0, 160),
 	}, Theme.GoldEdge)
 	Ui.make("UISizeConstraint", { MaxSize = Vector2.new(440, 160), Parent = card })
-	Screen.label(card, if phase == "Gather" then "Party gathering" else "Match in progress", {
-		Font = Theme.Title,
-		TextColor3 = Theme.Gold,
-		MaxTextSize = 26,
-		Position = UDim2.fromOffset(8, 12),
-		Size = UDim2.new(1, -16, 0, 36),
-	})
+	Screen.label(
+		card,
+		if phase == "Gather"
+			then (if payload.code then `Party code {payload.code}` else "Party gathering")
+			else "Match in progress",
+		{
+			Font = Theme.Title,
+			TextColor3 = Theme.Gold,
+			MaxTextSize = 26,
+			Position = UDim2.fromOffset(8, 12),
+			Size = UDim2.new(1, -16, 0, 36),
+		}
+	)
 	local detail =
 		Screen.label(card, "", { Position = UDim2.fromOffset(8, 55), Size = UDim2.new(1, -16, 0, 30) })
 	Screen.button(

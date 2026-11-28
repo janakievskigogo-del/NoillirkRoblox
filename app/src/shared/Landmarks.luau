@@ -1,25 +1,13 @@
 --!strict
+-- Absolute-altitude landmarks, shared by the world, the ruler and the server. They never change the
+-- points, altitude or Feather math: 20 m per point means 20,000 m = 1,000 points, 100,000 m = 5,000.
 
 return {
-	{ name = "Fernhollow", height = 0 },
-	{ name = "Statue of Liberty torch", height = 93 },
-	{ name = "Big Ben", height = 96 },
-	{ name = "Great Pyramid", height = 139 },
-	{ name = "Eiffel Tower", height = 330 },
-	{ name = "Empire State", height = 443 },
-	{ name = "Burj Khalifa", height = 828 },
-	{ name = "Angel Falls", height = 979 },
-	{ name = "Ben Nevis", height = 1345 },
-	{ name = "Mount Fuji", height = 3776 },
-	{ name = "Mont Blanc", height = 4808 },
-	{ name = "Kilimanjaro", height = 5895 },
-	{ name = "Everest", height = 8849 },
-	{ name = "Airliner cruise", height = 10500 },
-	{ name = "Weather balloon", height = 11200 },
-	{ name = "The Moon", height = 12000 },
-	{ name = "Asteroid belt", height = 14000 },
-	{ name = "Mars", height = 15500 },
-	{ name = "Jupiter", height = 17000 },
-	{ name = "Saturn's rings", height = 18500 },
-	{ name = "Cosmic Summit", height = 20000 },
+	{ name = "Pond Clearing", height = 0 },
+	{ name = "Village Rooftops", height = 1000 },
+	{ name = "Foothills", height = 5000 },
+	{ name = "Storm Peaks", height = 8000 },
+	{ name = "High Snowfields", height = 12000 },
+	{ name = "Stratosphere", height = 20000 },
+	{ name = "Moon Gate", height = 100000 },
 }

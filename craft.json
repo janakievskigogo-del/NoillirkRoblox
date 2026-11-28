@@ -1,0 +1,228 @@
+{
+  "version": 5,
+  "name": "crowdict.com",
+  "request": "Study https://crowdict.com/ in Clean-Room mode (both the lobby/home screen and active round screen) to capture its exact 2D cozy pixel-art forest-to-sky aesthetic, parchment/cream card layout (#F6F1E3 / #FFFDF7 / #231F20), retro golden block title, Crowd (most common answer) vs. Rare (rarest answer) modes, Sky Climb 3-balloon survival, Unlimited mode, and round reveal flow.\n\nSTRICT BRANDING RULE: Name the Roblox game **Norical** everywhere (title screen, top bar, lobby cards, badges, DataStore keys, and code). NEVER use the words \"Crowdict\" or \"Noillirk\" anywhere in UI text or scripts.\n\nORCHESTRATION RULE (Boss + Worker):\n- Claude Code is the Boss/Architect/Playtester; delegate all heavy Luau coding to OpenAI Codex CLI (`--model gpt-6.2-sol -c model_reasoning_effort=\"high\"` with workspace write access) using its persistent `/goal` workflow so Codex builds all 4 milestones completely without stopping early:\n  1. Rojo project (`default.project.json`, `stylua.toml`, `selene.toml`, `src/shared/`) with typo-forgiving `FuzzyMatcher.luau` and 180+ curated prompts across Classic, Roblox & Gaming, Gen-Z / TikTok, Minecraft, and Sports (10-15 ranked answers each).\n  2. Server-authoritative services (`src/server/`) for continuous 15-20s multiplayer rounds, Crowd vs. Rare lobby voting, Sky Climb 3-balloon survival + Unlimited mode, rate limits, DataStore saving with Studio offline fallback, and a single unified `ProcessReceipt` handler with deduplication.\n  3. 2D cozy pixel-styled ScreenGui (`src/client/`) matching crowdict.com's layout under the title **Norical**, live vertical server altitude bar showing all players' avatars rising/falling in real time, mobile-first auto-focused input (`44x44px+` touch targets, single-line numeric readouts, safe-area padding), balloon inflate/pop animations, and sound effects.\n  4. Unlockable balloon skins, card themes, daily streaks, and Gamepasses/DevProducts (4th Balloon Extra Life, Re-Inflate Revive, Top-5 Hint Peek, 2x Coins).\n- Audit `git diff`, run `stylua` + `rojo build`, sync into our open Roblox Studio Baseplate (Edit mode) via `Roblox_Studio` MCP, and run a live Studio playtest verifying zero Output errors or warnings.",
+  "target": {
+    "kind": "website",
+    "url": "https://crowdict.com/"
+  },
+  "stack": "Builder's choice",
+  "status": "ready",
+  "note": "Ready: you called it done. Everything so far is kept; a new message carries on from here.",
+  "created_ms": 1795708944673,
+  "updated_ms": 1795711464205,
+  "checks": [
+    {
+      "round": 1,
+      "check": "web-visual",
+      "passed": false,
+      "similarity": null,
+      "note": "No built site found in app/ yet. Expected an index.html in its dist/, build/ or out/ folder, or an index.html straight in app/ when there is no package.json.",
+      "artifacts": [],
+      "at_ms": 1795710522756
+    },
+    {
+      "round": 2,
+      "check": "web-visual",
+      "passed": true,
+      "similarity": 27.181640085292297,
+      "note": "start page: 26% (1440 px: 23% alike (layout 29%, detail 17%; page height 11198 vs 1549 px); 768 px: 29% alike (layout 41%, detail 16%; page height 12000 vs 1562 px); 390 px: 28% alike (layout 40%, detail 15%; page height 12000 vs 1942 px); text 9% alike; missing headings: \"Crowdict, formerly Noillirk: guess the most common answer\", \"What is Crowdict?\", \"What is Noillirk? Krillion, reversed\", \"Noillirk is now Crowdict\", \"How to spell Noillirk\", \"How to play Crowdict\", \"Open today's Daily\", \"Choose Crowd or Rare\"; missing words: crowdict, is, krillion, in, for, noillirk, it, mode, daily, 10, from, now; structure 30% alike; missing parts: 31 subheadings, 11 buttons, 7 navigation bars, 7 sections, 7 images, 4 lists; colours the original uses that the build doesn't: #ebe2cc (background), #ffffff (background), #1c1a17 (background), #ffd34d (background), #6d4a2c (background), #1c1a17 (text), #5e5848 (text), #111111 (text), #f6f0e1 (text), #ffffff (text), #7a4f00 (text); main font: Schibsted Grotesk in the original, system-ui in the build; text sizes the original uses that the build doesn't: 12px, 18px, 13px, 44px, 26px; spacing the original uses that the build doesn't: 4px; at 1440 px: top heading 88 px, the original's 30 px; subheadings 28 px, the original's 44 px; body text 20 px, the original's 88 px; the \"Crowdict, formerly Noillirk: guess the most common answer\" main: padding 0 16 48 16 vs the original's 0 0 0 0, content column 960 px vs 427 px; the header: padding 24 16 0 16 vs the original's 0 43 0 43; the \"What is Crowdict?\" section: padding 40 0 0 0 vs the original's 48 0 48 0, 2 per row vs 3, no content column (the original's is 900 px); the \"What is Noillirk? Krillion, reversed\" section: padding 40 0 0 0 vs the original's 48 0 48 0, 1 per row vs 2, no content column (the original's is 820 px); at 768 px: top heading 77 px, the original's 36 px; subheadings 28 px, the original's 44 px; body text 20 px, the original's 11 px; the \"Crowdict, formerly Noillirk: guess the most common answer\" main: padding 0 16 48 16 vs the original's 0 0 0 0, 3 per row vs 4; the header: padding 24 16 0 16 vs the original's 0 18 0 18; the \"What is Crowdict?\" section: padding 40 0 0 0 vs the original's 48 0 48 0, 2 per row vs 4, no content column (the original's is 900 px); the \"What is Noillirk? Krillion, reversed\" section: padding 40 0 0 0 vs the original's 48 0 48 0, 1 per row vs 3, no content column (the original's is 820 px); at 390 px: top heading 44 px, the original's 31 px; subheadings 28 px, the original's 32 px; body text 20 px, the original's 11 px; the \"Crowdict, formerly Noillirk: guess the most common answer\" main: padding 0 16 48 16 vs the original's 0 0 0 0, 3 per row vs 4; the header: padding 24 16 0 16 vs the original's 0 18 0 18; the \"What is Crowdict?\" section: padding 40 0 0 0 vs the original's 36 0 36 0, 1 per row vs 2, no content column (the original's is 900 px); the \"What is Noillirk? Krillion, reversed\" section: padding 40 0 0 0 vs the original's 36 0 36 0, 1 per row vs 3, no content column (the original's is 820 px)) | /mascot: 33% (1440 px: 43% alike (layout 49%, detail 36%; page height 3046 vs 1549 px); 768 px: 29% alike (layout 38%, detail 19%; page height 3996 vs 1562 px); 390 px: 27% alike (layout 38%, detail 15%; page height 4293 vs 1942 px); text 27% alike; missing headings: \"Meet the butterfly\", \"From “?” to “!”\", \"Gold for Crowd, blue for Rare\", \"How it reacts\", \"Can I share it?\", \"Your fireflies\"; missing words: crowdict, krillion, butterfly, in, it, for, games, is, blue, every, game, gold; structure 41% alike; missing parts: 21 images, 5 navigation bars, 2 sections, 2 buttons, a list; colours the original uses that the build doesn't: #ebe2cc (background), #7a4f00 (background), #1c1a17 (text), #5e5848 (text), #ebe2cc (text), #7a4f00 (text); main font: Schibsted Grotesk in the original, system-ui in the build; text sizes the original uses that the build doesn't: 18px, 12px, 15px, 52px, 19px, 30px; spacing the original uses that the build doesn't: 4px, 20px, 32px, 38px; at 1440 px: subheadings 28 px, the original's 52 px; body text 20 px, the original's 12 px; the header: padding 24 16 0 16 vs the original's 0 0 0 0; the \"Meet the butterfly\" main: padding 0 16 48 16 vs the original's 0 0 0 0, 3 per row vs 4, content column 960 px vs 700 px; the \"Meet the butterfly\" section: padding 40 0 0 0 vs the original's 78 0 88 0, no content column (the original's is 700 px); the \"From “?” to “!”\" section: padding 40 0 0 0 vs the original's 38 0 48 0, 1 per row vs 2, no content column (the original's is 760 px); at 768 px: top heading 77 px, the original's 54 px; subheadings 28 px, the original's 36 px; body text 20 px, the original's 12 px; the header: padding 24 16 0 16 vs the original's 12 0 0 0; the \"Meet the butterfly\" main: padding 0 16 48 16 vs the original's 0 0 0 0, 3 per row vs 2, content column 960 px vs 700 px; the \"Meet the butterfly\" section: padding 40 0 0 0 vs the original's 78 0 88 0, no content column (the original's is 700 px); the \"From “?” to “!”\" section: padding 40 0 0 0 vs the original's 38 0 48 0, 1 per row vs 2, no content column (the original's is 760 px); at 390 px: top heading 44 px, the original's 48 px; subheadings 28 px, the original's 36 px; body text 20 px, the original's 12 px; the header: padding 24 16 0 16 vs the original's 12 0 0 0; the \"Meet the butterfly\" main: padding 0 16 48 16 vs the original's 0 0 0 0, 3 per row vs 2, content column 960 px vs 700 px; the \"Meet the butterfly\" section: padding 40 0 0 0 vs the original's 52 0 56 0, 1 per row vs 2, no content column (the original's is 700 px); the \"From “?” to “!”\" section: padding 40 0 0 0 vs the original's 28 0 36 0, no content column (the original's is 760 px)) | /minecraft-krillion: 25% (1440 px: 22% alike (layout 29%, detail 16%; page height 7277 vs 1549 px); 768 px: 24% alike (layout 32%, detail 16%; page height 10314 vs 1562 px); 390 px: 29% alike (layout 42%, detail 17%; page height 11952 vs 1942 px); text 12% alike; missing headings: \"Minecraft Krillion on Crowdict: the block nobody else mined.\", \"Minecraft Krillion: name the Minecraft thing nobody else does\", \"A prompt describes a set\", \"Half a minute to reply\", \"See what the server said\", \"Rare or Crowd: how a Minecraft reply earns points\", \"What Minecraft Krillion asks about\", \"MOBS\"; missing words: krillion, is, in, crowdict, it, with, are, for, prompts, that, daily, game; structure 32% alike; missing parts: 29 subheadings, 10 lists, 8 buttons, 6 navigation bars, 4 sections, 3 images; colours the original uses that the build doesn't: #ebe2cc (background), #1c1a17 (background), #ffd34d (background), #3f6b45 (background), #111111 (background), #1c1a17 (text), #5e5848 (text), #3f7a2a (text), #111111 (text), #f6f0e1 (text), #fbf8ed (text); main font: Schibsted Grotesk in the original, system-ui in the build; text sizes the original uses that the build doesn't: 12px, 17px, 26px, 19px, 44px; at 1440 px: top heading 88 px, the original's 26 px; subheadings 28 px, the original's 44 px; body text 20 px, the original's 13 px; the header: padding 24 16 0 16 vs the original's 0 32 0 32; the \"Minecraft Krillion on Crowdict: the block nobody else mined.\" main: padding 0 16 48 16 vs the original's 0 0 0 0, 3 per row vs 5; the \"Minecraft Krillion on Crowdict: the block nobody else mined.\" section: padding 40 0 0 0 vs the original's 16 20 12 20; the \"Minecraft Krillion: name the Minecraft thing nobody else does\" section: padding 40 0 0 0 vs the original's 48 0 48 0, 1 per row vs 3, no content column (the original's is 760 px); at 768 px: top heading 77 px, the original's 36 px; subheadings 28 px, the original's 44 px; body text 20 px, the original's 16 px; the header: padding 24 16 0 16 vs the original's 0 32 0 32; the \"Minecraft Krillion on Crowdict: the block nobody else mined.\" main: padding 0 16 48 16 vs the original's 0 0 0 0; the \"Minecraft Krillion on Crowdict: the block nobody else mined.\" section: padding 40 0 0 0 vs the original's 24 16 20 16; the \"Minecraft Krillion: name the Minecraft thing nobody else does\" section: padding 40 0 0 0 vs the original's 48 0 48 0, 1 per row vs 3, no content column (the original's is 760 px); at 390 px: top heading 44 px, the original's 31 px; subheadings 28 px, the original's 32 px; body text 20 px, the original's 16 px; the header: padding 24 16 0 16 vs the original's 0 14 0 14; the \"Minecraft Krillion on Crowdict: the block nobody else mined.\" main: padding 0 16 48 16 vs the original's 0 0 0 0, 3 per row vs 4; the \"Minecraft Krillion on Crowdict: the block nobody else mined.\" section: padding 40 0 0 0 vs the original's 15 16 15 16, 1 per row vs 4; the \"Minecraft Krillion: name the Minecraft thing nobody else does\" section: padding 40 0 0 0 vs the original's 36 0 36 0, no content column (the original's is 760 px)) | /football-krillion: 25% (1440 px: 23% alike (layout 29%, detail 17%; page height 7361 vs 1549 px); 768 px: 25% alike (layout 33%, detail 18%; page height 10449 vs 1562 px); 390 px: 27% alike (layout 37%, detail 17%; page height 12000 vs 1942 px); text 12% alike; missing headings: \"Football Krillion on Crowdict: the name the terraces forgot.\", \"Football Krillion: the soccer answer other supporters miss\", \"The prompt sets out a squad\", \"Thirty seconds, one answer\", \"Compare with the stands\", \"Rare or Crowd: two ways Football Krillion keeps score\", \"Nine kinds of Football Krillion prompt\", \"WORLD CUP\"; missing words: krillion, is, football, that, name, for, it, in, soccer, crowdict, are, club; structure 32% alike; missing parts: 29 subheadings, 10 lists, 8 buttons, 6 navigation bars, 4 sections, 3 images; colours the original uses that the build doesn't: #ebe2cc (background), #1c1a17 (background), #ffd34d (background), #3f6b45 (background), #111111 (background), #1c1a17 (text), #5e5848 (text), #2c6e37 (text), #111111 (text), #f6f0e1 (text), #fbf8ed (text); main font: Schibsted Grotesk in the original, system-ui in the build; text sizes the original uses that the build doesn't: 12px, 17px, 26px, 19px, 44px; at 1440 px: top heading 88 px, the original's 26 px; subheadings 28 px, the original's 44 px; body text 20 px, the original's 13 px; the header: padding 24 16 0 16 vs the original's 0 32 0 32; the \"Football Krillion on Crowdict: the name the terraces forgot.\" main: padding 0 16 48 16 vs the original's 0 0 0 0, 3 per row vs 5; the \"Football Krillion on Crowdict: the name the terraces forgot.\" section: padding 40 0 0 0 vs the original's 16 20 12 20; the \"Football Krillion: the soccer answer other supporters miss\" section: padding 40 0 0 0 vs the original's 48 0 48 0, 1 per row vs 3, no content column (the original's is 760 px); at 768 px: top heading 77 px, the original's 36 px; subheadings 28 px, the original's 44 px; body text 20 px, the original's 16 px; the header: padding 24 16 0 16 vs the original's 0 32 0 32; the \"Football Krillion on Crowdict: the name the terraces forgot.\" main: padding 0 16 48 16 vs the original's 0 0 0 0; the \"Football Krillion on Crowdict: the name the terraces forgot.\" section: padding 40 0 0 0 vs the original's 24 16 20 16; the \"Football Krillion: the soccer answer other supporters miss\" section: padding 40 0 0 0 vs the original's 48 0 48 0, 1 per row vs 3, no content column (the original's is 760 px); at 390 px: top heading 44 px, the original's 31 px; subheadings 28 px, the original's 32 px; body text 20 px, the original's 16 px; the header: padding 24 16 0 16 vs the original's 0 14 0 14; the \"Football Krillion on Crowdict: the name the terraces forgot.\" main: padding 0 16 48 16 vs the original's 0 0 0 0, 3 per row vs 4; the \"Football Krillion on Crowdict: the name the terraces forgot.\" section: padding 40 0 0 0 vs the original's 15 16 15 16, 1 per row vs 4; the \"Football Krillion: the soccer answer other supporters miss\" section: padding 40 0 0 0 vs the original's 36 0 36 0, no content column (the original's is 760 px)) | /nfl-krillion: 26% (1440 px: 22% alike (layout 29%, detail 15%; page height 7289 vs 1549 px); 768 px: 27% alike (layout 34%, detail 20%; page height 10229 vs 1562 px); 390 px: 30% alike (layout 44%, detail 16%; page height 12000 vs 1942 px); text 11% alike; missing headings: \"NFL Krillion on Crowdict: the name other fans forget.\", \"NFL Krillion: the football answer other fans miss\", \"The prompt names a group\", \"One name on a 30-second clock\", \"See what other fans said\", \"Rare or Crowd: two ways to keep score in NFL Krillion\", \"Nine kinds of NFL Krillion prompt\", \"QUARTERBACKS\"; missing words: krillion, nfl, is, name, in, that, fans, it, for, crowdict, football, prompt; structure 32% alike; missing parts: 29 subheadings, 11 lists, 8 buttons, 6 navigation bars, 4 sections, 3 images; colours the original uses that the build doesn't: #ebe2cc (background), #1c1a17 (background), #ffd34d (background), #3f6b45 (background), #111111 (background), #1c1a17 (text), #5e5848 (text), #94471c (text), #111111 (text), #f6f0e1 (text), #fbf8ed (text); main font: Schibsted Grotesk in the original, system-ui in the build; text sizes the original uses that the build doesn't: 12px, 17px, 26px, 19px, 44px; at 1440 px: top heading 88 px, the original's 26 px; subheadings 28 px, the original's 44 px; body text 20 px, the original's 13 px; the header: padding 24 16 0 16 vs the original's 0 32 0 32; the \"NFL Krillion on Crowdict: the name other fans forget.\" main: padding 0 16 48 16 vs the original's 0 0 0 0, 3 per row vs 5; the \"NFL Krillion on Crowdict: the name other fans forget.\" section: padding 40 0 0 0 vs the original's 16 20 12 20; the \"NFL Krillion: the football answer other fans miss\" section: padding 40 0 0 0 vs the original's 48 0 48 0, 1 per row vs 3, no content column (the original's is 760 px); at 768 px: top heading 77 px, the original's 36 px; subheadings 28 px, the original's 44 px; body text 20 px, the original's 16 px; the header: padding 24 16 0 16 vs the original's 0 32 0 32; the \"NFL Krillion on Crowdict: the name other fans forget.\" main: padding 0 16 48 16 vs the original's 0 0 0 0; the \"NFL Krillion on Crowdict: the name other fans forget.\" section: padding 40 0 0 0 vs the original's 24 16 20 16; the \"NFL Krillion: the football answer other fans miss\" section: padding 40 0 0 0 vs the original's 48 0 48 0, 1 per row vs 3, no content column (the original's is 760 px); at 390 px: top heading 44 px, the original's 31 px; subheadings 28 px, the original's 32 px; body text 20 px, the original's 16 px; the header: padding 24 16 0 16 vs the original's 0 14 0 14; the \"NFL Krillion on Crowdict: the name other fans forget.\" main: padding 0 16 48 16 vs the original's 0 0 0 0, 3 per row vs 4; the \"NFL Krillion on Crowdict: the name other fans forget.\" section: padding 40 0 0 0 vs the original's 15 16 15 16, 1 per row vs 4; the \"NFL Krillion: the football answer other fans miss\" section: padding 40 0 0 0 vs the original's 36 0 36 0, no content column (the original's is 760 px)) | opened menus and pop-ups at 1440 px: the \"Mascot: Balloon krill. Switch mascot\" dialog doesn't open in the build, the \"Sign in\" dialog doesn't open in the build, the \"Menu\" dialog doesn't open in the build | opened menus and pop-ups at 390 px: the \"Mascot: Balloon krill. Switch mascot\" dialog doesn't open in the build, the \"Stage 🌲 Sky\" dialog doesn't open in the build | 5 of 25 claims don't hold yet: the \"Mascot: Balloon krill. Switch mascot\" dialog opens in the build at 1440 px (no such control opens); the \"Sign in\" dialog opens in the build at 1440 px (no such control opens); the \"Menu\" dialog opens in the build at 1440 px (no such control opens); the \"Mascot: Balloon krill. Switch mascot\" dialog opens in the build at 390 px (no such control opens); the \"Stage 🌲 Sky\" dialog opens in the build at 390 px (no such control opens)",
+      "artifacts": [
+        "checks\\round-2\\screenshot-1440.png",
+        "checks\\round-2\\screenshot-768.png",
+        "checks\\round-2\\screenshot-390.png",
+        "checks\\round-2\\routes/mascot\\screenshot-1440.png",
+        "checks\\round-2\\routes/mascot\\screenshot-768.png",
+        "checks\\round-2\\routes/mascot\\screenshot-390.png",
+        "checks\\round-2\\routes/minecraft-krillion\\screenshot-1440.png",
+        "checks\\round-2\\routes/minecraft-krillion\\screenshot-768.png",
+        "checks\\round-2\\routes/minecraft-krillion\\screenshot-390.png",
+        "checks\\round-2\\routes/football-krillion\\screenshot-1440.png",
+        "checks\\round-2\\routes/football-krillion\\screenshot-768.png",
+        "checks\\round-2\\routes/football-krillion\\screenshot-390.png",
+        "checks\\round-2\\routes/nfl-krillion\\screenshot-1440.png",
+        "checks\\round-2\\routes/nfl-krillion\\screenshot-768.png",
+        "checks\\round-2\\routes/nfl-krillion\\screenshot-390.png"
+      ],
+      "at_ms": 1795710934639,
+      "pages": [
+        {
+          "name": "start page",
+          "dir": "",
+          "similarity": 26.475941718449388
+        },
+        {
+          "name": "/mascot",
+          "dir": "routes/mascot",
+          "similarity": 32.60890112963517
+        },
+        {
+          "name": "/minecraft-krillion",
+          "dir": "routes/minecraft-krillion",
+          "similarity": 25.28470010919356
+        },
+        {
+          "name": "/football-krillion",
+          "dir": "routes/football-krillion",
+          "similarity": 25.15843267533353
+        },
+        {
+          "name": "/nfl-krillion",
+          "dir": "routes/nfl-krillion",
+          "similarity": 26.380224793849823
+        }
+      ],
+      "claims": [
+        {
+          "title": "The start page doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "The start page doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "The start page doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "The start page has the original's landmarks",
+          "passed": true
+        },
+        {
+          "title": "/mascot doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/mascot doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/mascot doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/mascot has the original's landmarks",
+          "passed": true
+        },
+        {
+          "title": "/minecraft-krillion doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/minecraft-krillion doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/minecraft-krillion doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/minecraft-krillion has the original's landmarks",
+          "passed": true
+        },
+        {
+          "title": "/football-krillion doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/football-krillion doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/football-krillion doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/football-krillion has the original's landmarks",
+          "passed": true
+        },
+        {
+          "title": "/nfl-krillion doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/nfl-krillion doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/nfl-krillion doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/nfl-krillion has the original's landmarks",
+          "passed": true
+        },
+        {
+          "title": "the \"Mascot: Balloon krill. Switch mascot\" dialog opens in the build at 1440 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"Sign in\" dialog opens in the build at 1440 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"Menu\" dialog opens in the build at 1440 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"Mascot: Balloon krill. Switch mascot\" dialog opens in the build at 390 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"Stage 🌲 Sky\" dialog opens in the build at 390 px",
+          "passed": false,
+          "detail": "no such control opens"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "check": "web-visual",
+      "passed": false,
+      "similarity": null,
+      "note": "No built site found in app/ yet. Expected an index.html in its dist/, build/ or out/ folder, or an index.html straight in app/ when there is no package.json.",
+      "artifacts": [],
+      "at_ms": 1795711260316
+    },
+    {
+      "round": 4,
+      "check": "web-visual",
+      "passed": false,
+      "similarity": null,
+      "note": "No built site found in app/ yet. Expected an index.html in its dist/, build/ or out/ folder, or an index.html straight in app/ when there is no package.json.",
+      "artifacts": [],
+      "at_ms": 1795711269411
+    },
+    {
+      "round": 5,
+      "check": "web-visual",
+      "passed": false,
+      "similarity": null,
+      "note": "No built site found in app/ yet. Expected an index.html in its dist/, build/ or out/ folder, or an index.html straight in app/ when there is no package.json.",
+      "artifacts": [],
+      "at_ms": 1795711277419
+    }
+  ],
+  "agent_session": "26050fd8-ec8e-4e50-bfa9-5295caa490a6",
+  "agent_session_by": "claude-code",
+  "agent_session_deep": false,
+  "capture_deep": false,
+  "allowed_actions": [],
+  "last_reply": "I changed nothing again: you asked for a Roblox-only project with no web files, so I'm not adding the page this check looks for, and I didn't re-run rebuild_check because the result would be the same. The Roblox game is built and was last verified in Studio with zero errors or warnings from our scripts; this website check will keep failing until you tell me you want a page added.",
+  "asset_budget_usd": 5.0,
+  "generate_assets": false,
+  "start_files": [
+    ".claude",
+    ".git",
+    ".mcp.json",
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "questions": "decide",
+  "not_working_checks": 3
+}

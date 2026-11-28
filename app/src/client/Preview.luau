@@ -2,10 +2,12 @@
 local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
 local buildMascot = require(script.Parent.Mascots)
 local buildBalloons = require(script.Parent.Balloons)
+local Emotes = require(script.Parent.Emotes)
 local Screen = require(script.Parent.Screen)
 local Art = require(script.Parent.World.Art)
 local Ui = require(script.Parent.Ui)
-local Preview = {}
+-- The equipped mascot performs emote previews; Shop keeps this in sync with the profile.
+local Preview = { emoteMascot = "Capybara" }
 type Entry = { owner: GuiObject, root: Frame, scroll: ScrollingFrame?, tick: (number) -> () }
 local entries: { [Frame]: Entry } = {}
 
@@ -33,7 +35,27 @@ function Preview.add(parent: Instance, owner: GuiObject, kind: string, id: strin
 	local content = Screen.frame(root, { Size = UDim2.fromOffset(1, 1) })
 	local tickFrame: (number) -> ()
 	local t = 0
-	if kind == "Mascot" then
+	if kind == "Emote" then
+		local emote = Emotes.get(id)
+		local built, model, animate = "", nil :: Frame?, nil :: any
+		Ui.make("UIScale", { Scale = 0.7, Parent = content })
+		tickFrame = function(dt)
+			t += dt
+			if built ~= Preview.emoteMascot then
+				if model then
+					model:Destroy()
+				end
+				built = Preview.emoteMascot
+				model, animate = buildMascot(content, built)
+			end
+			-- Loop: perform, then rest briefly.
+			local cycle = t % (emote.duration + 0.8)
+			local dx, dy, rotation = Emotes.pose(emote.motion, cycle, emote.duration)
+			content.Position = UDim2.fromOffset(dx, dy)
+			content.Rotation = rotation
+			animate(dt, if cycle < emote.duration then "cheer" else "idle")
+		end
+	elseif kind == "Mascot" then
 		local _, animate = buildMascot(content, id)
 		Ui.make("UIScale", { Scale = 0.8, Parent = content })
 		tickFrame = function(dt)
@@ -79,12 +101,14 @@ function Preview.update(dt: number)
 	for _, entry in entries do
 		if entry.owner.Visible then
 			local scroll = entry.scroll
-			local y = entry.root.AbsolutePosition.Y
+			local at = entry.root.AbsolutePosition
 			if
 				not scroll
 				or (
-					y + 30 >= scroll.AbsolutePosition.Y
-					and y - 30 <= scroll.AbsolutePosition.Y + scroll.AbsoluteSize.Y
+					at.Y + 30 >= scroll.AbsolutePosition.Y
+					and at.Y - 30 <= scroll.AbsolutePosition.Y + scroll.AbsoluteSize.Y
+					and at.X + 40 >= scroll.AbsolutePosition.X
+					and at.X - 40 <= scroll.AbsolutePosition.X + scroll.AbsoluteSize.X
 				)
 			then
 				entry.tick(dt)

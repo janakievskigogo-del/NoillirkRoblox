@@ -1,0 +1,17 @@
+﻿{
+  "mcpServers": {
+    "craft-anything": {
+      "command": "C:\\Tools\\craft-anything\\craft-anything-cli.exe",
+      "args": [
+        "mcp"
+      ]
+    },
+    "roblox-studio": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "roblox-studio-mcp"
+      ]
+    }
+  }
+}

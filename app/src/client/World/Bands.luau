@@ -6,17 +6,17 @@ export type Band = { name: string, first: number, pixelsPerMeter: number, bottom
 -- Each segment starts at the final pixel of its predecessor, so the mapping stays continuous.
 local Bands = {}
 Bands.list = {
-	{ name = "Fernhollow", first = 0, pixelsPerMeter = 92, bottom = "#263C30", top = "#3D5943" },
-	{ name = "Timber Hall", first = 1, pixelsPerMeter = 8, bottom = "#335039", top = "#5E8459" },
-	{ name = "Leafcrown", first = 45, pixelsPerMeter = 7, bottom = "#567A53", top = "#89AEAD" },
-	{ name = "Quilted Vale", first = 95, pixelsPerMeter = 2.7, bottom = "#799F9B", top = "#B9C7C1" },
-	{ name = "Cloudharbor", first = 350, pixelsPerMeter = 0.68, bottom = "#B9C7D2", top = "#86B6D0" },
-	{ name = "Frostspire", first = 1500, pixelsPerMeter = 0.4, bottom = "#9FC0D3", top = "#566B8C" },
-	{ name = "Stormreach", first = 4000, pixelsPerMeter = 0.34, bottom = "#5B6E8C", top = "#31344D" },
-	{ name = "Starwake", first = 7500, pixelsPerMeter = 0.19, bottom = "#34354D", top = "#16192E" },
-	{ name = "Stratoveil", first = 8000, pixelsPerMeter = 0.22, bottom = "#23417D", top = "#514277" },
-	{ name = "Lunar Reach", first = 11500, pixelsPerMeter = 0.20, bottom = "#514277", top = "#262C50" },
-	{ name = "Deep Field", first = 15000, pixelsPerMeter = 0.18, bottom = "#262C50", top = "#16192E" },
+	{ name = "Fernhollow", first = 0, pixelsPerMeter = 92, bottom = "#98DFB6", top = "#D8F6DC" },
+	{ name = "Timber Hall", first = 1, pixelsPerMeter = 6, bottom = "#98DFB6", top = "#C8F0D6" },
+	{ name = "Leafcrown", first = 60, pixelsPerMeter = 1.84, bottom = "#B6E8CC", top = "#BFE6F2" },
+	{ name = "Quilted Vale", first = 250, pixelsPerMeter = 0.92, bottom = "#BFE6F2", top = "#C9DDE8" },
+	{ name = "Cloudharbor", first = 1000, pixelsPerMeter = 0.196, bottom = "#B9C7D2", top = "#86B6D0" },
+	{ name = "Frostspire", first = 5000, pixelsPerMeter = 0.333, bottom = "#9FC0D3", top = "#566B8C" },
+	{ name = "Stormreach", first = 8000, pixelsPerMeter = 0.108, bottom = "#5B6E8C", top = "#31344D" },
+	{ name = "Starwake", first = 19000, pixelsPerMeter = 0.095, bottom = "#34354D", top = "#16192E" },
+	{ name = "Stratoveil", first = 20000, pixelsPerMeter = 0.0257, bottom = "#23417D", top = "#514277" },
+	{ name = "Lunar Reach", first = 50000, pixelsPerMeter = 0.0233, bottom = "#514277", top = "#262C50" },
+	{ name = "Deep Field", first = 80000, pixelsPerMeter = 0.045, bottom = "#262C50", top = "#16192E" },
 } :: { Band }
 
 local offsets = { 0 }

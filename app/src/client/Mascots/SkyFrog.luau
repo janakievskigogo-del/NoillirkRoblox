@@ -22,11 +22,11 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	local puff = Instance.new("UIScale")
 	puff.Parent = pouch
 	return model,
-		Pixel.motion(function(t, energy, flinch)
+		Pixel.motion(function(t, energy, flinch, lift)
 			pouch.Position = UDim2.fromOffset(-10, 12 + 2 * math.sin(t * 3) + flinch * 3)
-			puff.Scale = 1 + 0.16 * math.sin(t * 3)
-			gaze.Position = UDim2.fromOffset(-15 + math.sin(t), 1)
-			left.Rotation = math.sin(t * 3) * 15 * energy
+			puff.Scale = 1 + 0.16 * math.sin(t * 3) + 0.18 * lift
+			gaze.Position = UDim2.fromOffset(-15 + math.sin(t), 1 - lift * 1.5)
+			left.Rotation = math.sin(t * (3 + lift * 2.5)) * (15 + lift * 18) * energy
 			right.Rotation = -left.Rotation
 		end)
 end

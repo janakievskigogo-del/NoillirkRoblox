@@ -1,0 +1,49 @@
+# Sports & football (P)
+N	P	Name a footballer to watch at the 2026 World Cup		Lionel Messi/messi|Cristiano Ronaldo/ronaldo/cr7|Kylian Mbappe/mbappe|Erling Haaland/haaland|Lamine Yamal/yamal|Jude Bellingham/bellingham|Vinicius Junior/vini jr|Harry Kane/kane|Mohamed Salah/salah|Christian Pulisic/pulisic|Pedri|Bukayo Saka/saka|Florian Wirtz/wirtz|Jamal Musiala/musiala|Rodri|Neymar|Kevin De Bruyne/de bruyne|Son Heung-min/son
+N	P	Name a country playing at the 2026 World Cup		USA/united states|Mexico|Canada|Brazil|Argentina|France|England|Spain|Germany|Portugal|Japan|Netherlands|Morocco|Croatia|Belgium|Uruguay|South Korea|Australia|Senegal|Colombia
+N	P	Name a famous basketball player		LeBron James/lebron|Stephen Curry/steph curry/curry|Michael Jordan/jordan|Kobe Bryant/kobe|Kevin Durant/durant|Giannis|Luka Doncic/luka|Victor Wembanyama/wemby|Shaquille O'Neal/shaq|Ja Morant|Anthony Edwards/ant man|Nikola Jokic/jokic|Jayson Tatum|Caitlin Clark|LaMelo Ball/lamelo|Kyrie Irving|Magic Johnson|Shai Gilgeous-Alexander/sga
+N	P	Name an excuse to skip gym class		Forgot my kit/forgot gym clothes|Im sick|Hurt my ankle|Tummy ache|Headache|Too tired|Doctors note|Asthma|Its raining|Broken shoe|Lost my shoes|Bad knee|Allergies|Too cold|Too hot|My leg hurts|Dentist|I have a cold
+K	P	Name a sport played with a ball		Dodgeball|Water polo|Lacrosse|Softball|Squash|Netball|Kickball|Pickleball
+K	P	Name something you wear to play sports		Wristbands|Arm band|Cap|Sunglasses|Tracksuit|Swim cap|Leotard|Bib
+K	P	Name an Olympic sport		Tennis|Judo|Surfing|Climbing|Breaking|Weightlifting|Hockey|Sailing
+K	P	Name a winter sport		Snowshoeing|Skeleton|Speed skating|Ice fishing|Cross country skiing|Snowmobiling|Freestyle skiing|Snowball fight
+K	P	Name something a referee does		Give a penalty|Check the time|Show a red card|Add stoppage time|Talk to players|Wave play on|Drop the ball|End the game
+K	P	Name a basketball move		Fadeaway|Euro step|Hook shot|Steal|Behind the back|Spin move|Pump fake|Tomahawk
+K	P	Name something at a stadium		Big screen|Goal posts|Toilets|Gift shop|Bleachers|Press box|Security|Food stands
+K	P	Name a sport with a net		Pickleball|Sepak takraw|Field hockey|Squash|Futsal|Handball|Basketball hoop|Goalball
+K	P	Name a sport you do in water		Snorkelling|Scuba diving|Wakeboarding|Bodyboarding|Jet ski|Rafting|Underwater hockey|Canoe polo
+K	P	Name a reason a game gets delayed		Hail|Fog|Wind|Heat|Ref injured|Pitch invader|Broken goal|VAR check
+K	P	Name a famous trophy or prize		FA Cup|NBA Championship|Lombardi Trophy|Olympic medal|Golden Boot|Euros trophy|Copa America|MVP
+K	P	Name something in a gym		Boxing bag|Climbing wall|Exercise ball|Jump rope|Spin bike|Cross trainer
+N	P	Name a thing fans hold at a game		Signs/sign|Foam finger|Drink/soda|Flag|Scarf|Phone|Snacks/food|Banner|Ball|Hat|Popcorn|Hot dog|Megaphone|Clapper|Pom poms|Program|Camera|Jersey
+K	P	Name a sport you play at school		Cricket|Rounders|Athletics|Swimming|Gymnastics|Capture the flag|Frisbee|Lacrosse
+K	P	Name a word you hear in American football		First down|Snap|Field|Kickoff|Safety|Overtime|Hail Mary|Two minute warning
+K	P	Name something an athlete eats		Sports drink|Peanut butter|Smoothie|Yogurt|Broccoli|Avocado|Protein bar|Spinach
+K	P	Name a martial art		Wrestling|Krav maga|Sumo|Tai chi|Wing chun|Hapkido|Sambo|Kendo
+K	P	Name a way to score in sports		Dunk|Free kick|Field goal|Slam dunk|Three pointer|Header|Bullseye|Knockout
+K	P	Name something a coach yells		Keep going|Get back|Watch the ball|Talk to each other|Spread out|Mark your man|Last lap|Line up
+K	P	Name something you do to warm up		Butt kicks|Leg swings|Side steps|Burpees|Toe touches|Passing drills|Light run|Shuffles
+K	P	Name a sport played on a court		Tennis doubles|Wheelchair basketball|Sepak takraw|Basketball 3x3|Paddle|Volleyball doubles|Korfball|Table tennis
+K	P	Name a thing in a skate park		Quarter pipe|Funbox|Kicker|Rollerblades|BMX bikes|Pool|Coping|Spectators
+K	P	Name an extreme sport		Free running|Cliff diving|Ice climbing|Kitesurfing|Wingsuit flying|Mountain biking|Big wave surfing|Zip lining
+K	P	Name something on a soccer field		Goalkeeper|Fans|Coaches|Substitutes|Ball boys|Linesman|VAR screen|Sprinklers
+K	P	Name something that happens at halftime		Orange slices|Interviews|Highlights|Fan games|Tactics change|Drinks|Toilet queue|Mascot dance
+K	P	Name a famous footballer		Lamine Yamal|Bukayo Saka|Kevin De Bruyne|Robert Lewandowski|Luka Modric|Thierry Henry|Zinedine Zidane|Ronaldinho
+K	P	Name something a football player wears		Bib|Long sleeves|Training top|Ankle tape|Cap|Smart watch|Hair band
+K	P	Name something you hear the crowd shout at a football match		Oh no|Come on you|Siu|Away|Handball ref|Push up|Man on|Encore
+K	P	Name a big football tournament		Nations League|Carabao Cup|Bundesliga|Serie A|MLS Cup|Asian Cup|Gold Cup|Europa League
+K	P	Name a reason a player gets a yellow card		Delaying restart|Dissent|Elbow|Shoving|Simulation|Late tackle|Encroaching|Kicking the ball away again
+K	P	Name something you see on a football pitch		Halfway line|Six yard box|Penalty box|Technical area|Sponsors|Advert boards|Cameras|Medics
+K	P	Name a football club from Spain		Celta Vigo|Osasuna|Getafe|Mallorca|Espanyol|Las Palmas|Rayo Vallecano|Alaves
+K	P	Name a football club from Italy		Genoa|Udinese|Sampdoria|Cagliari|Monza|Verona|Parma|Como
+K	P	Name a way to score a goal		Curler|Toe poke|Scorpion kick|Panenka|Rabona|Diving header|Back heel|Long range rocket
+K	P	Name a football celebration		Robot dance|Griddy|Baby rock|Shush|Heart sign|Corner flag dance|Thumb suck|Pointing at the badge
+K	P	Name a country with a famous football team		Belgium|Croatia|Uruguay|Mexico|USA|Morocco|Colombia|Senegal
+K	P	Name an English football club		Brighton|Fulham|Crystal Palace|Wolves|Leeds United|Nottingham Forest|Brentford|Bournemouth
+K	P	Name a famous football club outside England		Inter Miami|Napoli|Atletico Madrid|Porto|Celtic|Rangers|Sporting|Al Nassr
+K	P	Name a skill footballers practise with the ball		Step overs|Rainbow flick|Elastico|Shielding|Control|Free kicks|Penalties|Nutmegs|Bicycle kicks
+K	P	Name something a goalkeeper does in a match		Shout|Clap|Wear gloves|Penalty save|Tip over the bar|Distribute|Celebrate|Warm up
+K	P	Name a famous NFL team		Detroit Lions|Los Angeles Rams|New York Giants|Denver Broncos|Cincinnati Bengals|Minnesota Vikings|Seattle Seahawks|New Orleans Saints
+K	P	Name an NFL quarterback		Jared Goff|Kyler Murray|Trevor Lawrence|Brock Purdy|Jordan Love|Caleb Williams|Jayden Daniels|Drew Brees
+K	P	Name something people eat at a Super Bowl party		Pigs in a blanket|Queso|Cookies|Brownies|Veggie tray|Meatballs|Mac and cheese|Sandwiches
+K	P	Name something an NFL player wears		Pants|Thigh pads|Knee pads|Arm sleeve|Towel|Visor|Headband|Compression shirt

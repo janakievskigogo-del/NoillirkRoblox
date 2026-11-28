@@ -1,10 +1,14 @@
 --!strict
 
-local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
+local Shared = game:GetService("ReplicatedStorage").Shared
+local Scoring = require(Shared.Scoring)
+local Theme = require(Shared.Theme)
 local Screen = require(script.Parent.Parent.Screen)
+local Ui = require(script.Parent.Parent.Ui)
 local Toolbar = require(script.Parent.Toolbar)
 
 local Hud = {}
+local MAX_SQUARES = 20
 local balloonColors = { Color3.fromHex("#83BDEA"), Theme.Gold, Color3.fromHex("#EE9FB7") }
 
 local function readout(parent: Instance, caption: string, color: Color3)
@@ -36,21 +40,38 @@ function Hud.create(parent: Instance, pause: () -> (), toggleSound: () -> ())
 		{ Name = "Progress", AnchorPoint = Vector2.new(0.5, 0), BackgroundColor3 = Theme.Slate },
 		Theme.PromptEdge
 	)
-	local tierText = Screen.label(progress, "", {
-		Position = UDim2.fromOffset(3, 0),
-		Size = UDim2.new(1, -6, 0, 20),
-		Font = Theme.Title,
-		MaxTextSize = 15,
-		TextColor3 = Theme.Gold,
+
+	-- Row of prompt squares filled with each finished prompt's exact tier rarity color.
+	local squaresRow = Screen.frame(progress, {
+		Name = "PromptSquares",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 0, 6),
+		Size = UDim2.new(1, -16, 0, 14),
 	})
+	local squares: { { frame: Frame, stroke: UIStroke } } = {}
+	for i = 1, MAX_SQUARES do
+		local sq = Screen.frame(squaresRow, {
+			Name = "Sq" .. tostring(i),
+			AnchorPoint = Vector2.new(0, 0.5),
+			BackgroundTransparency = 0,
+			BackgroundColor3 = Color3.fromHex("#252C3D"),
+			Visible = false,
+		})
+		Ui.corner(2).Parent = sq
+		local stroke = Ui.stroke(Color3.fromHex("#434D66"), 1) :: UIStroke
+		stroke.Parent = sq
+		squares[i] = { frame = sq, stroke = stroke }
+	end
+
 	local roundText = Screen.label(progress, "", {
-		Position = UDim2.fromOffset(3, 19),
-		Size = UDim2.new(1, -6, 0, 23),
+		Position = UDim2.fromOffset(4, 22),
+		Size = UDim2.new(1, -8, 0, 18),
 		Font = Theme.Mono,
-		MaxTextSize = 15,
+		TextColor3 = Color3.fromHex("#CBD5E1"),
+		MaxTextSize = 12,
 	})
-	local lives = Screen.row(progress, 24)
-	lives.Position = UDim2.fromOffset(0, 18)
+	local lives = Screen.row(progress, 20)
+	lives.Position = UDim2.fromOffset(0, 3)
 	local lifeIcons = {}
 	for i, color in balloonColors do
 		lifeIcons[i] = Toolbar.pixel(
@@ -63,6 +84,48 @@ function Hud.create(parent: Instance, pause: () -> (), toggleSound: () -> ())
 	end
 
 	local lastMeters = -1
+	local currentTotal = 7
+	local lastWidth, lastLeft, lastTop, lastRight = 0, 0, 0, 0
+
+	local function squareMetrics(total: number): (number, number)
+		if total <= 10 then
+			return 11, 4
+		elseif total <= 15 then
+			return 9, 3
+		end
+		return 7, 2
+	end
+
+	local function applyProgressWidth(): number
+		if currentTotal <= 0 then
+			return 154
+		end
+		local sqSize, sqGap = squareMetrics(math.min(currentTotal, MAX_SQUARES))
+		local count = math.min(currentTotal, MAX_SQUARES)
+		local rowW = count * sqSize + math.max(0, count - 1) * sqGap
+		return math.max(154, rowW + 24)
+	end
+
+	local function layoutProgress(width: number, left: number, top: number, right: number): number
+		lastWidth, lastLeft, lastTop, lastRight = width, left, top, right
+		if width <= 0 then
+			return top + 44
+		end
+		local usable = width - left - right
+		local progW = applyProgressWidth()
+		local twoRows = usable < progW + 310
+		local readoutWidth = math.clamp((usable - 112) / 2, 68, 116)
+		pauseButton.Position = UDim2.fromOffset(left, top)
+		altitude.Position, altitude.Size =
+			UDim2.fromOffset(left + 49, top), UDim2.fromOffset(readoutWidth, 44)
+		sound.Position = UDim2.new(1, -right - 44, 0, top)
+		score.Position, score.Size =
+			UDim2.new(1, -right - 49 - readoutWidth, 0, top), UDim2.fromOffset(readoutWidth, 44)
+		progress.Position = UDim2.new(0.5, (left - right) / 2, 0, if twoRows then top + 50 else top)
+		progress.Size = UDim2.fromOffset(progW, 44)
+		return top + (if twoRows then 94 else 44)
+	end
+
 	return {
 		root = root,
 		sound = setSound,
@@ -76,29 +139,56 @@ function Hud.create(parent: Instance, pause: () -> (), toggleSound: () -> ())
 		stats = function(points: number)
 			scoreText.Text = Screen.format(points)
 		end,
-		progress = function(round: number, total: number, count: number, lastTier: string?)
-			tierText.Text = if lastTier then string.upper(lastTier) else "CLIMB"
+		progress = function(
+			round: number,
+			total: number,
+			count: number,
+			_lastTier: string?,
+			history: { string }?
+		)
+			currentTotal = total
 			local endless = total == 0
-			roundText.Visible, lives.Visible = not endless, endless
-			roundText.Text = `ROUND {round} / {total}`
-			for i, icon in lifeIcons do
-				icon.Visible = i <= count
+			squaresRow.Visible = not endless
+			lives.Visible = endless
+			roundText.Text = if endless then `PROMPT {round}` else `PROMPT {round} OF {total}`
+			if not endless then
+				local shown = math.min(total, MAX_SQUARES)
+				local sqSize, sqGap = squareMetrics(shown)
+				local rowW = shown * sqSize + math.max(0, shown - 1) * sqGap
+				squaresRow.Size = UDim2.fromOffset(rowW, 14)
+				local completed = history or {}
+				for i, sq in squares do
+					sq.frame.Visible = i <= shown
+					if sq.frame.Visible then
+						sq.frame.Size = UDim2.fromOffset(sqSize, sqSize)
+						sq.frame.Position = UDim2.new(0, (i - 1) * (sqSize + sqGap), 0.5, 0)
+						local tierName = completed[i]
+						if tierName then
+							local color = Color3.fromHex(Scoring.colorHex(tierName))
+							sq.frame.BackgroundColor3 = color
+							sq.stroke.Color = color:Lerp(Color3.new(1, 1, 1), 0.35)
+						elseif i == round then
+							sq.frame.BackgroundColor3 = Color3.new(1, 1, 1)
+							sq.stroke.Color = Color3.new(1, 1, 1)
+						else
+							sq.frame.BackgroundColor3 = Color3.fromHex("#252C3D")
+							sq.stroke.Color = Color3.fromHex("#434D66")
+						end
+					end
+				end
+			else
+				for _, sq in squares do
+					sq.frame.Visible = false
+				end
+				for i, icon in lifeIcons do
+					icon.Visible = i <= count
+				end
+			end
+			if lastWidth > 0 then
+				layoutProgress(lastWidth, lastLeft, lastTop, lastRight)
 			end
 		end,
-		layout = function(width: number, left: number, top: number, right: number): number
-			local usable = width - left - right
-			local twoRows = usable < 470
-			local readoutWidth = math.clamp((usable - 112) / 2, 68, 116)
-			pauseButton.Position = UDim2.fromOffset(left, top)
-			altitude.Position, altitude.Size =
-				UDim2.fromOffset(left + 49, top), UDim2.fromOffset(readoutWidth, 44)
-			sound.Position = UDim2.new(1, -right - 44, 0, top)
-			score.Position, score.Size =
-				UDim2.new(1, -right - 49 - readoutWidth, 0, top), UDim2.fromOffset(readoutWidth, 44)
-			progress.Position = UDim2.new(0.5, (left - right) / 2, 0, if twoRows then top + 50 else top)
-			progress.Size = UDim2.fromOffset(138, 44)
-			return top + (if twoRows then 94 else 44)
-		end,
+		layout = layoutProgress,
 	}
 end
 

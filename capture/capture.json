@@ -1,0 +1,5074 @@
+{
+  "a11y": {
+    "images_without_alt": 0,
+    "landmarks": {
+      "banner": 1,
+      "contentinfo": 1,
+      "main": 1,
+      "navigation": 8
+    },
+    "lang": "en",
+    "unnamed_controls": 0,
+    "unnamed_examples": []
+  },
+  "assets": {
+    "images": [
+      {
+        "h": 22,
+        "w": 15
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 424,
+        "w": 424
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 1098,
+        "w": 1280
+      },
+      {
+        "h": 1098,
+        "w": 1280
+      },
+      {
+        "h": 1098,
+        "w": 1280
+      },
+      {
+        "h": 1098,
+        "w": 1280
+      },
+      {
+        "h": 1150,
+        "w": 1500
+      },
+      {
+        "h": 1098,
+        "w": 1280
+      },
+      {
+        "h": 40,
+        "w": 120
+      }
+    ]
+  },
+  "design": {
+    "backgrounds": [
+      {
+        "count": 9,
+        "value": "#f6f0e1"
+      },
+      {
+        "count": 7,
+        "value": "#ebe2cc"
+      },
+      {
+        "count": 5,
+        "value": "#ffffff"
+      },
+      {
+        "count": 3,
+        "value": "#1c1a17"
+      },
+      {
+        "count": 2,
+        "value": "#ffd34d"
+      },
+      {
+        "count": 1,
+        "value": "#6d4a2c"
+      },
+      {
+        "count": 1,
+        "value": "#3f6b45"
+      },
+      {
+        "count": 1,
+        "value": "#111111"
+      },
+      {
+        "count": 1,
+        "value": "#5fe0b5"
+      },
+      {
+        "count": 1,
+        "value": "#9fe3ff"
+      },
+      {
+        "count": 1,
+        "value": "#f6f0e1e0"
+      },
+      {
+        "count": 1,
+        "value": "#f5c94a"
+      }
+    ],
+    "font_sizes": [
+      {
+        "count": 145,
+        "value": "16px"
+      },
+      {
+        "count": 55,
+        "value": "14px"
+      },
+      {
+        "count": 53,
+        "value": "12px"
+      },
+      {
+        "count": 28,
+        "value": "22px"
+      },
+      {
+        "count": 23,
+        "value": "18px"
+      },
+      {
+        "count": 17,
+        "value": "13px"
+      },
+      {
+        "count": 11,
+        "value": "44px"
+      },
+      {
+        "count": 11,
+        "value": "26px"
+      },
+      {
+        "count": 10,
+        "value": "17px"
+      },
+      {
+        "count": 9,
+        "value": "15px"
+      },
+      {
+        "count": 7,
+        "value": "40px"
+      },
+      {
+        "count": 5,
+        "value": "13.5px"
+      },
+      {
+        "count": 4,
+        "value": "30px"
+      },
+      {
+        "count": 3,
+        "value": "11.5px"
+      },
+      {
+        "count": 2,
+        "value": "11px"
+      },
+      {
+        "count": 2,
+        "value": "28px"
+      }
+    ],
+    "font_weights": [
+      {
+        "count": 191,
+        "value": "400"
+      },
+      {
+        "count": 108,
+        "value": "500"
+      },
+      {
+        "count": 44,
+        "value": "600"
+      },
+      {
+        "count": 26,
+        "value": "700"
+      },
+      {
+        "count": 20,
+        "value": "800"
+      },
+      {
+        "count": 1,
+        "value": "900"
+      }
+    ],
+    "fonts": [
+      {
+        "count": 211,
+        "value": "\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback\", system-ui, sans-serif"
+      },
+      {
+        "count": 64,
+        "value": "\"IBM Plex Mono\", \"IBM Plex Mono Fallback\", ui-monospace, \"Courier New\", monospace"
+      },
+      {
+        "count": 61,
+        "value": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+      },
+      {
+        "count": 34,
+        "value": "\"DM Sans\", \"DM Sans Fallback\", \"Segoe UI\", system-ui, sans-serif"
+      },
+      {
+        "count": 16,
+        "value": "\"DM Sans\", \"DM Sans Fallback\", system-ui, sans-serif"
+      },
+      {
+        "count": 2,
+        "value": "\"Climb Digits\", \"Pixelify Sans\", \"Pixelify Sans Fallback\", \"DM Sans\", \"DM Sans Fallback\", system-ui, sans-serif"
+      },
+      {
+        "count": 2,
+        "value": "Newsreader, \"Newsreader Fallback\", Georgia, serif"
+      }
+    ],
+    "max_widths": [
+      {
+        "count": 22,
+        "value": "820px"
+      },
+      {
+        "count": 2,
+        "value": "1376px"
+      },
+      {
+        "count": 1,
+        "value": "426.627px"
+      },
+      {
+        "count": 1,
+        "value": "900px"
+      },
+      {
+        "count": 1,
+        "value": "234.75px"
+      }
+    ],
+    "radii": [
+      {
+        "count": 10,
+        "value": "10px"
+      },
+      {
+        "count": 10,
+        "value": "999px"
+      },
+      {
+        "count": 3,
+        "value": "12px"
+      },
+      {
+        "count": 2,
+        "value": "14px"
+      },
+      {
+        "count": 2,
+        "value": "9px"
+      },
+      {
+        "count": 1,
+        "value": "50%"
+      },
+      {
+        "count": 1,
+        "value": "4px"
+      }
+    ],
+    "shadows": [
+      {
+        "count": 4,
+        "value": "rgb(17, 17, 17) 2px 2px 0px 0px"
+      },
+      {
+        "count": 3,
+        "value": "rgb(17, 17, 17) 3px 3px 0px 0px"
+      },
+      {
+        "count": 1,
+        "value": "rgb(27, 26, 23) 3px 3px 0px 0px"
+      },
+      {
+        "count": 1,
+        "value": "rgb(17, 17, 17) 4px 4px 0px 0px"
+      }
+    ],
+    "spacing": [
+      {
+        "count": 305,
+        "value": "12px"
+      },
+      {
+        "count": 180,
+        "value": "16px"
+      },
+      {
+        "count": 84,
+        "value": "8px"
+      },
+      {
+        "count": 39,
+        "value": "4px"
+      },
+      {
+        "count": 34,
+        "value": "10px"
+      },
+      {
+        "count": 29,
+        "value": "22px"
+      },
+      {
+        "count": 27,
+        "value": "24px"
+      },
+      {
+        "count": 27,
+        "value": "18px"
+      },
+      {
+        "count": 26,
+        "value": "6px"
+      },
+      {
+        "count": 25,
+        "value": "48px"
+      },
+      {
+        "count": 22,
+        "value": "3px"
+      },
+      {
+        "count": 21,
+        "value": "14px"
+      },
+      {
+        "count": 14,
+        "value": "28px"
+      },
+      {
+        "count": 11,
+        "value": "32px"
+      },
+      {
+        "count": 4,
+        "value": "2px"
+      },
+      {
+        "count": 4,
+        "value": "1px"
+      },
+      {
+        "count": 4,
+        "value": "7px"
+      },
+      {
+        "count": 3,
+        "value": "9px"
+      },
+      {
+        "count": 3,
+        "value": "40px"
+      },
+      {
+        "count": 2,
+        "value": "-81px"
+      },
+      {
+        "count": 2,
+        "value": "42.75px"
+      },
+      {
+        "count": 2,
+        "value": "20px"
+      },
+      {
+        "count": 2,
+        "value": "-1px"
+      },
+      {
+        "count": 1,
+        "value": "26px"
+      }
+    ],
+    "text_colors": [
+      {
+        "count": 266,
+        "value": "#1c1a17"
+      },
+      {
+        "count": 101,
+        "value": "#5e5848"
+      },
+      {
+        "count": 9,
+        "value": "#111111"
+      },
+      {
+        "count": 5,
+        "value": "#f6f0e1"
+      },
+      {
+        "count": 3,
+        "value": "#ffffff"
+      },
+      {
+        "count": 3,
+        "value": "#7a4f00"
+      },
+      {
+        "count": 2,
+        "value": "#e2a414"
+      },
+      {
+        "count": 1,
+        "value": "#1b1a17"
+      }
+    ]
+  },
+  "forms": [],
+  "headings": [
+    {
+      "level": 1,
+      "text": "Crowdict, formerly Noillirk: guess the most common answer"
+    },
+    {
+      "level": 2,
+      "text": "What is Crowdict?"
+    },
+    {
+      "level": 2,
+      "text": "What is Noillirk? Krillion, reversed"
+    },
+    {
+      "level": 2,
+      "text": "Noillirk is now Crowdict"
+    },
+    {
+      "level": 3,
+      "text": "How to spell Noillirk"
+    },
+    {
+      "level": 2,
+      "text": "How to play Crowdict"
+    },
+    {
+      "level": 3,
+      "text": "Open today's Daily"
+    },
+    {
+      "level": 3,
+      "text": "Choose Crowd or Rare"
+    },
+    {
+      "level": 3,
+      "text": "Type one answer"
+    },
+    {
+      "level": 3,
+      "text": "Read the reveal"
+    },
+    {
+      "level": 3,
+      "text": "In Rare, aim for the long tail"
+    },
+    {
+      "level": 3,
+      "text": "Finish the ten and share"
+    },
+    {
+      "level": 2,
+      "text": "How Crowdict scores your answers"
+    },
+    {
+      "level": 3,
+      "text": "Run titles"
+    },
+    {
+      "level": 2,
+      "text": "Example questions from past Dailies"
+    },
+    {
+      "level": 2,
+      "text": "Tips for a higher score"
+    },
+    {
+      "level": 3,
+      "text": "Trust your first thought"
+    },
+    {
+      "level": 3,
+      "text": "Plain beats clever"
+    },
+    {
+      "level": 3,
+      "text": "Picture a hundred strangers"
+    },
+    {
+      "level": 3,
+      "text": "Save focus for the end"
+    },
+    {
+      "level": 3,
+      "text": "Warm up in Unlimited"
+    },
+    {
+      "level": 2,
+      "text": "Crowdict terms"
+    },
+    {
+      "level": 2,
+      "text": "Crowdict FAQ"
+    },
+    {
+      "level": 3,
+      "text": "What is Crowdict?"
+    },
+    {
+      "level": 3,
+      "text": "What is Noillirk's new name?"
+    },
+    {
+      "level": 3,
+      "text": "Is Noillirk the opposite of Krillion?"
+    },
+    {
+      "level": 3,
+      "text": "Is Crowdict affiliated with Krillion?"
+    },
+    {
+      "level": 3,
+      "text": "Where did my streak go?"
+    },
+    {
+      "level": 3,
+      "text": "How do you spell Noillirk?"
+    },
+    {
+      "level": 3,
+      "text": "How do you play Crowdict?"
+    },
+    {
+      "level": 3,
+      "text": "How is a Crowdict score calculated?"
+    },
+    {
+      "level": 3,
+      "text": "What is a good Crowdict score?"
+    },
+    {
+      "level": 3,
+      "text": "What's the difference between Crowd mode and Rare mode?"
+    },
+    {
+      "level": 3,
+      "text": "Can I play more than one Daily a day?"
+    },
+    {
+      "level": 3,
+      "text": "Why was my answer not accepted?"
+    },
+    {
+      "level": 3,
+      "text": "Is Crowdict free, and do I need an account?"
+    },
+    {
+      "level": 3,
+      "text": "Can I play Crowdict on my phone?"
+    },
+    {
+      "level": 2,
+      "text": "More games on Crowdict"
+    },
+    {
+      "level": 2,
+      "text": "Ten questions. One crowd. Where will you land?"
+    }
+  ],
+  "lang": "en",
+  "layouts": [
+    {
+      "blocks": [
+        {
+          "column": {
+            "max_w": 427,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 390,
+            "x": 305
+          },
+          "h": 10767,
+          "heading": "Crowdict, formerly Noillirk: guess the most common answer",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 3,
+          "tag": "main",
+          "w": 1425,
+          "y": 0
+        },
+        {
+          "gap": 24,
+          "h": 64,
+          "pad": [
+            0,
+            43,
+            0,
+            43
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 1425,
+          "y": 0
+        },
+        {
+          "gap": 16,
+          "h": 34,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 3,
+          "tag": "nav",
+          "w": 494,
+          "y": 756
+        },
+        {
+          "background": "#f6f0e1e0",
+          "gap": 10,
+          "h": 60,
+          "pad": [
+            8,
+            8,
+            8,
+            18
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 820,
+          "y": 812
+        },
+        {
+          "column": {
+            "max_w": 900,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 900,
+            "x": 57
+          },
+          "h": 784,
+          "heading": "What is Crowdict?",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 1312,
+          "y": 932
+        },
+        {
+          "h": 123,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 3,
+          "tag": "nav",
+          "w": 1312,
+          "y": 1546
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 820,
+            "x": 57
+          },
+          "h": 886,
+          "heading": "What is Noillirk? Krillion, reversed",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 1716
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 820,
+            "x": 57
+          },
+          "h": 1118,
+          "heading": "Noillirk is now Crowdict",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 1312,
+          "y": 2603
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 820,
+            "x": 57
+          },
+          "h": 1376,
+          "heading": "How to play Crowdict",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 1312,
+          "y": 3720
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 820,
+            "x": 57
+          },
+          "h": 960,
+          "heading": "How Crowdict scores your answers",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 5096
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 820,
+            "x": 57
+          },
+          "h": 868,
+          "heading": "Example questions from past Dailies",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 1312,
+          "y": 6056
+        },
+        {
+          "h": 659,
+          "heading": "Tips for a higher score",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 6925
+        },
+        {
+          "h": 944,
+          "heading": "Crowdict terms",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 7584
+        },
+        {
+          "h": 1251,
+          "heading": "Crowdict FAQ",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 8528
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 820,
+            "x": 57
+          },
+          "h": 727,
+          "heading": "More games on Crowdict",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 1312,
+          "y": 9779
+        },
+        {
+          "h": 261,
+          "heading": "Ten questions. One crowd. Where will you land?",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 1312,
+          "y": 10506
+        },
+        {
+          "column": {
+            "max_w": 235,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 235,
+            "x": 57
+          },
+          "h": 376,
+          "pad": [
+            32,
+            0,
+            24,
+            0
+          ],
+          "per_row": 5,
+          "tag": "footer",
+          "w": 1312,
+          "y": 10823
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 225,
+          "y": 10858
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 225,
+          "y": 10858
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 225,
+          "y": 10858
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 225,
+          "y": 10858
+        }
+      ],
+      "page_h": 11198,
+      "page_w": 1425,
+      "type": {
+        "body": 88,
+        "h1": 30,
+        "h2": 44,
+        "h3": 28
+      },
+      "width": 1440
+    },
+    {
+      "blocks": [
+        {
+          "h": 16995,
+          "heading": "Crowdict, formerly Noillirk: guess the most common answer",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 4,
+          "tag": "main",
+          "w": 753,
+          "y": 0
+        },
+        {
+          "gap": 24,
+          "h": 58,
+          "pad": [
+            0,
+            18,
+            0,
+            18
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 697,
+          "y": 0
+        },
+        {
+          "gap": 6,
+          "h": 71,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "nav",
+          "w": 721,
+          "y": 471
+        },
+        {
+          "gap": 20,
+          "h": 90,
+          "pad": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 721,
+          "y": 877
+        },
+        {
+          "column": {
+            "max_w": 900,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 689,
+            "x": 32
+          },
+          "h": 983,
+          "heading": "What is Crowdict?",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 4,
+          "tag": "section",
+          "w": 689,
+          "y": 1023
+        },
+        {
+          "h": 186,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "nav",
+          "w": 689,
+          "y": 1772
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 689,
+            "x": 32
+          },
+          "h": 1024,
+          "heading": "What is Noillirk? Krillion, reversed",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 689,
+          "y": 2006
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 689,
+            "x": 32
+          },
+          "h": 1139,
+          "heading": "Noillirk is now Crowdict",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 689,
+          "y": 3029
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 689,
+            "x": 32
+          },
+          "h": 4807,
+          "heading": "How to play Crowdict",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 689,
+          "y": 4168
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 689,
+            "x": 32
+          },
+          "h": 1371,
+          "heading": "How Crowdict scores your answers",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 689,
+          "y": 8975
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 689,
+            "x": 32
+          },
+          "h": 1032,
+          "heading": "Example questions from past Dailies",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 689,
+          "y": 10346
+        },
+        {
+          "h": 990,
+          "heading": "Tips for a higher score",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 689,
+          "y": 11378
+        },
+        {
+          "h": 990,
+          "heading": "Crowdict terms",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 689,
+          "y": 12367
+        },
+        {
+          "h": 2547,
+          "heading": "Crowdict FAQ",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 689,
+          "y": 13358
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 689,
+            "x": 32
+          },
+          "h": 757,
+          "heading": "More games on Crowdict",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 689,
+          "y": 15905
+        },
+        {
+          "h": 333,
+          "heading": "Ten questions. One crowd. Where will you land?",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 689,
+          "y": 16662
+        },
+        {
+          "column": {
+            "max_w": 235,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 235,
+            "x": 32
+          },
+          "h": 852,
+          "pad": [
+            32,
+            0,
+            24,
+            0
+          ],
+          "per_row": 1,
+          "tag": "footer",
+          "w": 689,
+          "y": 17051
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 333,
+          "y": 17292
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 333,
+          "y": 17292
+        },
+        {
+          "gap": 12,
+          "h": 211,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 333,
+          "y": 17566
+        },
+        {
+          "gap": 12,
+          "h": 211,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 333,
+          "y": 17566
+        }
+      ],
+      "page_h": 17903,
+      "page_w": 753,
+      "type": {
+        "body": 11,
+        "h1": 36,
+        "h2": 44,
+        "h3": 28
+      },
+      "width": 768
+    },
+    {
+      "blocks": [
+        {
+          "h": 19280,
+          "heading": "Crowdict, formerly Noillirk: guess the most common answer",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 4,
+          "tag": "main",
+          "w": 390,
+          "y": 0
+        },
+        {
+          "gap": 24,
+          "h": 58,
+          "pad": [
+            0,
+            18,
+            0,
+            18
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 334,
+          "y": 0
+        },
+        {
+          "gap": 6,
+          "h": 71,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 4,
+          "tag": "nav",
+          "w": 358,
+          "y": 493
+        },
+        {
+          "gap": 20,
+          "h": 90,
+          "pad": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "per_row": 3,
+          "tag": "nav",
+          "w": 358,
+          "y": 899
+        },
+        {
+          "column": {
+            "max_w": 900,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 1403,
+          "heading": "What is Crowdict?",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 358,
+          "y": 1037
+        },
+        {
+          "h": 312,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 358,
+          "y": 2092
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 1404,
+          "heading": "What is Noillirk? Krillion, reversed",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 358,
+          "y": 2440
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 1478,
+          "heading": "Noillirk is now Crowdict",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 358,
+          "y": 3844
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 4320,
+          "heading": "How to play Crowdict",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 358,
+          "y": 5322
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 1594,
+          "heading": "How Crowdict scores your answers",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 358,
+          "y": 9641
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 1175,
+          "heading": "Example questions from past Dailies",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 358,
+          "y": 11235
+        },
+        {
+          "h": 1137,
+          "heading": "Tips for a higher score",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 358,
+          "y": 12410
+        },
+        {
+          "h": 1217,
+          "heading": "Crowdict terms",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 358,
+          "y": 13547
+        },
+        {
+          "h": 3303,
+          "heading": "Crowdict FAQ",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 358,
+          "y": 14764
+        },
+        {
+          "column": {
+            "max_w": 820,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 848,
+          "heading": "More games on Crowdict",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 358,
+          "y": 18067
+        },
+        {
+          "h": 366,
+          "heading": "Ten questions. One crowd. Where will you land?",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 358,
+          "y": 18915
+        },
+        {
+          "column": {
+            "max_w": 235,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 235,
+            "x": 20
+          },
+          "h": 894,
+          "pad": [
+            32,
+            0,
+            24,
+            0
+          ],
+          "per_row": 1,
+          "tag": "footer",
+          "w": 350,
+          "y": 19336
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 163,
+          "y": 19577
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 163,
+          "y": 19577
+        },
+        {
+          "gap": 12,
+          "h": 211,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 163,
+          "y": 19852
+        },
+        {
+          "gap": 12,
+          "h": 211,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 163,
+          "y": 19852
+        },
+        {
+          "gap": 18,
+          "h": 43,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 350,
+          "y": 20163
+        }
+      ],
+      "page_h": 20230,
+      "page_w": 390,
+      "type": {
+        "body": 11,
+        "h1": 31,
+        "h2": 32,
+        "h3": 28
+      },
+      "width": 390
+    }
+  ],
+  "links": [
+    {
+      "href": "https://crowdict.com/",
+      "text": "Crowdict"
+    },
+    {
+      "href": "https://crowdict.com/mascot",
+      "text": "About the butterfly"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Classic #43"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-krillion",
+      "text": "Minecraft #1"
+    },
+    {
+      "href": "https://crowdict.com/football-krillion",
+      "text": "Football #2"
+    },
+    {
+      "href": "https://crowdict.com/nfl-krillion",
+      "text": "NFL #3"
+    },
+    {
+      "href": "https://crowdict.com/party",
+      "text": "Play party ● 137 playing now"
+    },
+    {
+      "href": "https://crowdict.com/unlimited",
+      "text": "∞ UNLIMITED · FREE Keep playing 10, 20 or endless questions Play →"
+    },
+    {
+      "href": "https://crowdict.com/archive",
+      "text": "Archive"
+    },
+    {
+      "href": "https://crowdict.com/leaderboard",
+      "text": "Leaderboard"
+    },
+    {
+      "href": "https://crowdict.com/how-to-play",
+      "text": "How to play"
+    },
+    {
+      "href": "https://crowdict.com/scoring",
+      "text": "Scoring"
+    },
+    {
+      "href": "https://crowdict.com/rooms",
+      "text": "Private Rooms"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Classic #43"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-krillion",
+      "text": "Minecraft #1"
+    },
+    {
+      "href": "https://crowdict.com/football-krillion",
+      "text": "Football #2"
+    },
+    {
+      "href": "https://crowdict.com/nfl-krillion",
+      "text": "NFL #3"
+    },
+    {
+      "href": "https://crowdict.com/themes",
+      "text": "Themes ›"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "What is Noillirk? Krillion, reversed"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Noillirk is now Crowdict"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "How to play Crowdict"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "How Crowdict scores your answers"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Example questions from past Dailies"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Tips for a higher score"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Crowdict terms"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Crowdict FAQ"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "More games on Crowdict"
+    },
+    {
+      "href": "https://crowdict.com/opposite-of-krillion",
+      "text": "More on the opposite of Krillion"
+    },
+    {
+      "href": "https://crowdict.com/scoring",
+      "text": "The full rules are on the scoring page"
+    },
+    {
+      "href": "https://crowdict.com/archive/4",
+      "text": "#4"
+    },
+    {
+      "href": "https://crowdict.com/archive/6",
+      "text": "#6"
+    },
+    {
+      "href": "https://crowdict.com/archive/7",
+      "text": "#7"
+    },
+    {
+      "href": "https://crowdict.com/archive/9",
+      "text": "#9"
+    },
+    {
+      "href": "https://crowdict.com/archive/10",
+      "text": "#10"
+    },
+    {
+      "href": "https://crowdict.com/archive",
+      "text": "Browse every past Daily in the archive"
+    },
+    {
+      "href": "https://crowdict.com/medical-krillion",
+      "text": "Medical Krillion →"
+    },
+    {
+      "href": "https://crowdict.com/geography-krillion",
+      "text": "Geography Krillion →"
+    },
+    {
+      "href": "https://crowdict.com/gd-krillion",
+      "text": "GD Krillion →"
+    },
+    {
+      "href": "https://crowdict.com/nfl-krillion",
+      "text": "NFL Krillion →"
+    },
+    {
+      "href": "https://crowdict.com/football-krillion",
+      "text": "Football Krillion →"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-krillion",
+      "text": "Minecraft Krillion →"
+    },
+    {
+      "href": "https://crowdict.com/long-shot-hoops-game",
+      "text": "Long Shot Hoops, the NBA guessing game →"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Play today's Daily"
+    },
+    {
+      "href": "https://crowdict.com/unlimited",
+      "text": "Play Unlimited"
+    },
+    {
+      "href": "https://apps.apple.com/app/apple-store/id6835454743",
+      "text": ""
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Today’s Daily"
+    },
+    {
+      "href": "https://crowdict.com/unlimited",
+      "text": "Unlimited"
+    },
+    {
+      "href": "https://crowdict.com/party",
+      "text": "Party"
+    },
+    {
+      "href": "https://crowdict.com/draft",
+      "text": "Draft"
+    },
+    {
+      "href": "https://crowdict.com/leaderboard",
+      "text": "Leaderboard"
+    },
+    {
+      "href": "https://crowdict.com/archive",
+      "text": "Archive"
+    },
+    {
+      "href": "https://crowdict.com/medical-krillion",
+      "text": "Medical Krillion"
+    },
+    {
+      "href": "https://crowdict.com/geography-krillion",
+      "text": "Geography Krillion"
+    },
+    {
+      "href": "https://crowdict.com/gd-krillion",
+      "text": "GD Krillion"
+    },
+    {
+      "href": "https://crowdict.com/nfl-krillion",
+      "text": "NFL Krillion"
+    },
+    {
+      "href": "https://crowdict.com/football-krillion",
+      "text": "Football Krillion"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-krillion",
+      "text": "Minecraft Krillion"
+    },
+    {
+      "href": "https://crowdict.com/themes",
+      "text": "All themed games"
+    },
+    {
+      "href": "https://crowdict.com/long-shot-hoops-game",
+      "text": "Crowdict NBA"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-trivia",
+      "text": "Crowdict Minecraft"
+    },
+    {
+      "href": "https://crowdict.com/games-like-farflung",
+      "text": "Crowdict Geo"
+    },
+    {
+      "href": "https://crowdict.com/app-download",
+      "text": "iPhone app"
+    },
+    {
+      "href": "https://crowdict.com/how-to-play",
+      "text": "How to play"
+    },
+    {
+      "href": "https://crowdict.com/scoring",
+      "text": "Scoring"
+    },
+    {
+      "href": "https://crowdict.com/krillion",
+      "text": "Krillion"
+    },
+    {
+      "href": "https://crowdict.com/krillion-unlimited",
+      "text": "Krillion Unlimited"
+    },
+    {
+      "href": "https://crowdict.com/krillion-multiplayer",
+      "text": "Krillion multiplayer"
+    },
+    {
+      "href": "https://crowdict.com/games-like-krillion",
+      "text": "Games like Krillion"
+    },
+    {
+      "href": "https://crowdict.com/about",
+      "text": "About"
+    },
+    {
+      "href": "https://crowdict.com/contact",
+      "text": "Contact"
+    },
+    {
+      "href": "https://crowdict.com/suggest",
+      "text": "Share an idea"
+    },
+    {
+      "href": "https://crowdict.com/privacy",
+      "text": "Privacy"
+    },
+    {
+      "href": "https://crowdict.com/terms",
+      "text": "Terms"
+    },
+    {
+      "href": "https://crowdict.com/llms.txt",
+      "text": "llms.txt"
+    }
+  ],
+  "outline": [
+    {
+      "box": {
+        "h": 10767,
+        "w": 1425,
+        "x": 0,
+        "y": 0
+      },
+      "color": "#1c1a17",
+      "depth": 4,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "main"
+    },
+    {
+      "box": {
+        "h": 72,
+        "w": 72,
+        "x": 673,
+        "y": 283
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "background": "#ffffff",
+      "box": {
+        "h": 35,
+        "w": 109,
+        "x": 759,
+        "y": 302
+      },
+      "color": "#1b1a17",
+      "depth": 8,
+      "font": "15px 700",
+      "tag": "button",
+      "text": "Switch me"
+    },
+    {
+      "background": "#ffffff",
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 1153,
+        "y": 14
+      },
+      "color": "#111111",
+      "depth": 9,
+      "font": "18px 800",
+      "tag": "button",
+      "text": "☾"
+    },
+    {
+      "background": "#ffffff",
+      "box": {
+        "h": 40,
+        "w": 88,
+        "x": 1203,
+        "y": 14
+      },
+      "color": "#111111",
+      "depth": 9,
+      "font": "15px 800",
+      "tag": "button",
+      "text": "Sign in"
+    },
+    {
+      "background": "#ffffff",
+      "box": {
+        "h": 40,
+        "w": 108,
+        "x": 1301,
+        "y": 14
+      },
+      "color": "#111111",
+      "depth": 8,
+      "font": "16px 800",
+      "tag": "button",
+      "text": "Menu"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 18,
+        "x": 1319,
+        "y": 27
+      },
+      "color": "#111111",
+      "depth": 9,
+      "font": "16px 800",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 88,
+        "w": 1425,
+        "x": 0,
+        "y": 76
+      },
+      "color": "#e2a414",
+      "depth": 8,
+      "font": "88px 700",
+      "tag": "p",
+      "text": "Crowdict"
+    },
+    {
+      "box": {
+        "h": 29,
+        "w": 1425,
+        "x": 0,
+        "y": 178
+      },
+      "color": "#e2a414",
+      "depth": 8,
+      "font": "29px 700",
+      "tag": "p",
+      "text": "Crowd"
+    },
+    {
+      "box": {
+        "h": 64,
+        "w": 1425,
+        "x": 0,
+        "y": 0
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "display": "flex",
+      "flex": "row",
+      "font": "16px 400",
+      "tag": "header"
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 107,
+        "x": 43,
+        "y": 20
+      },
+      "color": "#ffffff",
+      "depth": 10,
+      "font": "16px 400",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Crowdict"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 390,
+        "x": 305,
+        "y": 535
+      },
+      "color": "#7a4f00",
+      "depth": 9,
+      "font": "14px 600",
+      "tag": "p",
+      "text": "CLASSIC #43 · 10 QUESTIONS · FREE"
+    },
+    {
+      "box": {
+        "h": 63,
+        "w": 390,
+        "x": 305,
+        "y": 561
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "30px 500",
+      "tag": "h1",
+      "text": "Crowdict, formerly Noillirk: guess the most common answer"
+    },
+    {
+      "box": {
+        "h": 35,
+        "w": 390,
+        "x": 305,
+        "y": 633
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "13.5px 500",
+      "tag": "p",
+      "text": "Think like everyone. Name what most people would say and pull the crowd your way."
+    },
+    {
+      "background": "#ffffff",
+      "box": {
+        "h": 34,
+        "w": 34,
+        "x": 1087,
+        "y": 755
+      },
+      "color": "#111111",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 22,
+        "x": 1093,
+        "y": 761
+      },
+      "color": "#111111",
+      "depth": 11,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 55,
+        "w": 400,
+        "x": 721,
+        "y": 535
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "16px 400",
+      "role": "group",
+      "tag": "div",
+      "text": "Crowd Most common answer wins Rare Rarest answer wins"
+    },
+    {
+      "background": "#111111",
+      "box": {
+        "h": 55,
+        "w": 196,
+        "x": 721,
+        "y": 535
+      },
+      "color": "#ffffff",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "Crowd Most common answer wins"
+    },
+    {
+      "background": "#ebe2cc",
+      "box": {
+        "h": 55,
+        "w": 196,
+        "x": 925,
+        "y": 535
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "Rare Rarest answer wins"
+    },
+    {
+      "background": "#5fe0b5",
+      "box": {
+        "h": 48,
+        "w": 196,
+        "x": 721,
+        "y": 598
+      },
+      "color": "#111111",
+      "depth": 10,
+      "font": "16px 800",
+      "href": "https://crowdict.com/party",
+      "tag": "a",
+      "text": "Play party ● 137 playing now"
+    },
+    {
+      "background": "#ffd34d",
+      "box": {
+        "h": 48,
+        "w": 196,
+        "x": 925,
+        "y": 598
+      },
+      "color": "#111111",
+      "depth": 10,
+      "font": "17px 800",
+      "tag": "button",
+      "text": "Play solo"
+    },
+    {
+      "box": {
+        "h": 13,
+        "w": 13,
+        "x": 975,
+        "y": 615
+      },
+      "color": "#111111",
+      "depth": 11,
+      "font": "17px 800",
+      "tag": "svg"
+    },
+    {
+      "background": "#ebe2cc",
+      "box": {
+        "h": 79,
+        "w": 400,
+        "x": 721,
+        "y": 654
+      },
+      "color": "#7a4f00",
+      "depth": 10,
+      "font": "16px 400",
+      "href": "https://crowdict.com/unlimited",
+      "tag": "a",
+      "text": "∞ UNLIMITED · FREE Keep playing 10, 20 or endless questions Play →"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 494,
+        "x": 305,
+        "y": 756
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "display": "flex",
+      "flex": "row",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 65,
+        "x": 305,
+        "y": 756
+      },
+      "color": "#1c1a17",
+      "depth": 11,
+      "font": "14px 700",
+      "href": "https://crowdict.com/archive",
+      "tag": "a",
+      "text": "Archive"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 100,
+        "x": 385,
+        "y": 756
+      },
+      "color": "#1c1a17",
+      "depth": 11,
+      "font": "14px 700",
+      "href": "https://crowdict.com/leaderboard",
+      "tag": "a",
+      "text": "Leaderboard"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 92,
+        "x": 501,
+        "y": 756
+      },
+      "color": "#5e5848",
+      "depth": 11,
+      "font": "14px 700",
+      "href": "https://crowdict.com/how-to-play",
+      "tag": "a",
+      "text": "How to play"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 64,
+        "x": 609,
+        "y": 756
+      },
+      "color": "#5e5848",
+      "depth": 11,
+      "font": "14px 700",
+      "href": "https://crowdict.com/scoring",
+      "tag": "a",
+      "text": "Scoring"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 109,
+        "x": 689,
+        "y": 756
+      },
+      "color": "#5e5848",
+      "depth": 11,
+      "font": "14px 700",
+      "href": "https://crowdict.com/rooms",
+      "tag": "a",
+      "text": "Private Rooms"
+    },
+    {
+      "background": "#ebe2cc",
+      "box": {
+        "h": 34,
+        "w": 178,
+        "x": 901,
+        "y": 756
+      },
+      "color": "#1c1a17",
+      "depth": 11,
+      "font": "13.5px 800",
+      "tag": "button",
+      "text": "Stage 🌲 Sky climb"
+    },
+    {
+      "box": {
+        "h": 6,
+        "w": 10,
+        "x": 1055,
+        "y": 770
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "13.5px 800",
+      "tag": "svg"
+    },
+    {
+      "background": "#f6f0e1e0",
+      "box": {
+        "h": 60,
+        "w": 820,
+        "x": 303,
+        "y": 812
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "display": "flex",
+      "flex": "row",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 469,
+        "x": 486,
+        "y": 822
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "display": "flex",
+      "flex": "row",
+      "font": "16px 400",
+      "tag": "ul"
+    },
+    {
+      "background": "#1c1a17",
+      "box": {
+        "h": 36,
+        "w": 110,
+        "x": 486,
+        "y": 824
+      },
+      "color": "#f6f0e1",
+      "depth": 12,
+      "font": "14px 700",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Classic #43"
+    },
+    {
+      "background": "#f6f0e1",
+      "box": {
+        "h": 36,
+        "w": 118,
+        "x": 603,
+        "y": 824
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "14px 700",
+      "href": "https://crowdict.com/minecraft-krillion",
+      "tag": "a",
+      "text": "Minecraft #1"
+    },
+    {
+      "background": "#f6f0e1",
+      "box": {
+        "h": 36,
+        "w": 106,
+        "x": 727,
+        "y": 824
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "14px 700",
+      "href": "https://crowdict.com/football-krillion",
+      "tag": "a",
+      "text": "Football #2"
+    },
+    {
+      "background": "#f6f0e1",
+      "box": {
+        "h": 36,
+        "w": 77,
+        "x": 839,
+        "y": 824
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "14px 700",
+      "href": "https://crowdict.com/nfl-krillion",
+      "tag": "a",
+      "text": "NFL #3"
+    },
+    {
+      "background": "#f5c94a",
+      "box": {
+        "h": 36,
+        "w": 56,
+        "x": 961,
+        "y": 824
+      },
+      "color": "#111111",
+      "depth": 10,
+      "font": "14px 700",
+      "tag": "button",
+      "text": "All 8"
+    },
+    {
+      "background": "#1c1a17",
+      "box": {
+        "h": 38,
+        "w": 86,
+        "x": 1027,
+        "y": 823
+      },
+      "color": "#f6f0e1",
+      "depth": 9,
+      "font": "13px 700",
+      "href": "https://crowdict.com/themes",
+      "tag": "a",
+      "text": "Themes ›"
+    },
+    {
+      "box": {
+        "h": 1,
+        "w": 1,
+        "x": -1,
+        "y": -1
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "16px 400",
+      "tag": "p"
+    },
+    {
+      "box": {
+        "h": 784,
+        "w": 1312,
+        "x": 57,
+        "y": 932
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 360,
+        "x": 57,
+        "y": 999
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "44px 700",
+      "id": "what-is-crowdict",
+      "tag": "h2",
+      "text": "What is Crowdict?"
+    },
+    {
+      "box": {
+        "h": 81,
+        "w": 900,
+        "x": 57,
+        "y": 1075
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "30px 400",
+      "tag": "p",
+      "text": "Crowdict is a free daily game where you guess the most common answer: the one most people would say first. It used to be called Noillirk."
+    },
+    {
+      "box": {
+        "h": 119,
+        "w": 820,
+        "x": 57,
+        "y": 1174
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "Every day brings ten questions that have many correct answers, such as a famous bridge, a kind of cheese or an animal native to Australia. In Crowd mode the answer the most players reach for scores hi"
+    },
+    {
+      "box": {
+        "h": 59,
+        "w": 820,
+        "x": 57,
+        "y": 1309
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "You can play on a phone, a tablet or a computer in any browser, with nothing to install and no account to make."
+    },
+    {
+      "box": {
+        "h": 123,
+        "w": 1312,
+        "x": 57,
+        "y": 1546
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 1312,
+        "x": 57,
+        "y": 1546
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "ON THIS PAGE"
+    },
+    {
+      "box": {
+        "h": 95,
+        "w": 1312,
+        "x": 57,
+        "y": 1574
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "display": "block",
+      "font": "17px 400",
+      "tag": "ol"
+    },
+    {
+      "box": {
+        "h": 21,
+        "w": 264,
+        "x": 79,
+        "y": 1579
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 400",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "What is Noillirk? Krillion, reversed"
+    },
+    {
+      "box": {
+        "h": 21,
+        "w": 186,
+        "x": 79,
+        "y": 1610
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 400",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Noillirk is now Crowdict"
+    },
+    {
+      "box": {
+        "h": 21,
+        "w": 168,
+        "x": 79,
+        "y": 1642
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 400",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "How to play Crowdict"
+    },
+    {
+      "box": {
+        "h": 21,
+        "w": 280,
+        "x": 522,
+        "y": 1579
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 400",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "How Crowdict scores your answers"
+    },
+    {
+      "box": {
+        "h": 21,
+        "w": 285,
+        "x": 522,
+        "y": 1610
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 400",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Example questions from past Dailies"
+    },
+    {
+      "box": {
+        "h": 21,
+        "w": 177,
+        "x": 522,
+        "y": 1642
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 400",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Tips for a higher score"
+    },
+    {
+      "box": {
+        "h": 21,
+        "w": 121,
+        "x": 965,
+        "y": 1579
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 400",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Crowdict terms"
+    },
+    {
+      "box": {
+        "h": 21,
+        "w": 108,
+        "x": 965,
+        "y": 1610
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 400",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Crowdict FAQ"
+    },
+    {
+      "box": {
+        "h": 21,
+        "w": 197,
+        "x": 965,
+        "y": 1642
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 400",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "More games on Crowdict"
+    },
+    {
+      "box": {
+        "h": 886,
+        "w": 1312,
+        "x": 57,
+        "y": 1716
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 675,
+        "x": 57,
+        "y": 1783
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "44px 700",
+      "id": "what-is-noillirk",
+      "tag": "h2",
+      "text": "What is Noillirk? Krillion, reversed"
+    },
+    {
+      "box": {
+        "h": 89,
+        "w": 820,
+        "x": 57,
+        "y": 1860
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "Noillirk is Krillion spelled backwards. Read the eight letters K, R, I, L, L, I, O, N in reverse order and you land on N, O, I, L, L, I, R, K. The game took the reversed name because it reverses the g"
+    },
+    {
+      "box": {
+        "h": 119,
+        "w": 820,
+        "x": 57,
+        "y": 1965
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "Krillion rewards the rarest answer: a correct one few other players will think of. Noillirk asked for the opposite, the answer everyone else is likely to give, and that is still how Crowdict's Crowd m"
+    },
+    {
+      "box": {
+        "h": 89,
+        "w": 820,
+        "x": 57,
+        "y": 2099
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "Crowdict kept both directions. Crowd mode is the Noillirk game. Rare mode plays the Krillion way, so the same ten questions can be played for the popular answer or for the rare one, with separate scor"
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 820,
+        "x": 57,
+        "y": 2483
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "More on the opposite of Krillion"
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 262,
+        "x": 57,
+        "y": 2486
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "18px 400",
+      "href": "https://crowdict.com/opposite-of-krillion",
+      "tag": "a",
+      "text": "More on the opposite of Krillion"
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 820,
+        "x": 57,
+        "y": 2531
+      },
+      "color": "#5e5848",
+      "depth": 7,
+      "font": "15px 400",
+      "tag": "p",
+      "text": "We make Crowdict on our own, and it is not affiliated with Krillion (krillion.io) in any way."
+    },
+    {
+      "box": {
+        "h": 1118,
+        "w": 1312,
+        "x": 57,
+        "y": 2603
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 471,
+        "x": 57,
+        "y": 2670
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "44px 700",
+      "id": "noillirk-is-now-crowdict",
+      "tag": "h2",
+      "text": "Noillirk is now Crowdict"
+    },
+    {
+      "box": {
+        "h": 59,
+        "w": 820,
+        "x": 57,
+        "y": 2746
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "Noillirk is now called Crowdict. Noillirk is only the former name: the game you play here is the same one. Some players also know an early version of it as Outrivia."
+    },
+    {
+      "box": {
+        "h": 89,
+        "w": 820,
+        "x": 57,
+        "y": 2821
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "What stayed the same: the question bank, the boards, the five bands and the scoring are the ones you played on Noillirk, and Crowd mode is that game. Crowdict adds new ways to play on top, such as Dra"
+    },
+    {
+      "box": {
+        "h": 89,
+        "w": 820,
+        "x": 57,
+        "y": 2927
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "Your streak and your history are saved in the browser where you play. Start the Daily here on Crowdict and your streak builds from today, one finished Daily after another, in Crowd and Rare apiece."
+    },
+    {
+      "box": {
+        "h": 32,
+        "w": 1312,
+        "x": 57,
+        "y": 3048
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "28px 500",
+      "tag": "h3",
+      "text": "How to spell Noillirk"
+    },
+    {
+      "box": {
+        "h": 59,
+        "w": 820,
+        "x": 57,
+        "y": 3092
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "It is N-O-I-L-L-I-R-K: two Ls in the middle, then I, R, K. These are the spellings players type most often when they look for it."
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 820,
+        "x": 57,
+        "y": 3648
+      },
+      "color": "#5e5848",
+      "depth": 7,
+      "font": "15px 400",
+      "tag": "p",
+      "text": "A quick way to remember it: write Krillion, then read it from the last letter to the first."
+    },
+    {
+      "box": {
+        "h": 1376,
+        "w": 1312,
+        "x": 57,
+        "y": 3720
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 421,
+        "x": 57,
+        "y": 3787
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "44px 700",
+      "id": "how-to-play",
+      "tag": "h2",
+      "text": "How to play Crowdict"
+    },
+    {
+      "box": {
+        "h": 1115,
+        "w": 1312,
+        "x": 57,
+        "y": 3868
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "416px 416px 416px",
+      "tag": "ol"
+    },
+    {
+      "box": {
+        "h": 357,
+        "w": 416,
+        "x": 57,
+        "y": 3885
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "picture"
+    },
+    {
+      "alt": "Crowdict's start card for the Classic Daily with Crowd selected, the Play party and Play solo buttons, and today's playe",
+      "box": {
+        "h": 357,
+        "w": 416,
+        "x": 57,
+        "y": 3885
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/edition/home-start-crowd.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 416,
+        "x": 57,
+        "y": 4280
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Open today's Daily"
+    },
+    {
+      "box": {
+        "h": 102,
+        "w": 416,
+        "x": 57,
+        "y": 4320
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "The card at the top of this page is today's Classic Daily. Everyone gets the same ten questions for their local date, and a run you leave halfway waits for you to resume it."
+    },
+    {
+      "box": {
+        "h": 357,
+        "w": 416,
+        "x": 505,
+        "y": 3885
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "picture"
+    },
+    {
+      "alt": "The same start card switched to Rare, where the rarest correct answer wins, with its own count of players for the day",
+      "box": {
+        "h": 357,
+        "w": 416,
+        "x": 505,
+        "y": 3885
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/edition/home-start-rare.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 416,
+        "x": 505,
+        "y": 4280
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Choose Crowd or Rare"
+    },
+    {
+      "box": {
+        "h": 102,
+        "w": 416,
+        "x": 505,
+        "y": 4320
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "The switch on the card sets the goal before you press Play solo. Crowd pays for the popular answer, Rare for a correct one few people give. Each keeps its own score and streak."
+    },
+    {
+      "box": {
+        "h": 357,
+        "w": 416,
+        "x": 953,
+        "y": 3885
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "picture"
+    },
+    {
+      "alt": "A Crowdict question reading Name a piece of playground equipment, with an answer half typed and the timer running",
+      "box": {
+        "h": 357,
+        "w": 416,
+        "x": 953,
+        "y": 3885
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/edition/play-question.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 416,
+        "x": 953,
+        "y": 4280
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Type one answer"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 416,
+        "x": 953,
+        "y": 4320
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "A question names a category with many right answers. You have 30 seconds to type one and press Enter, or pass when nothing comes."
+    },
+    {
+      "box": {
+        "h": 357,
+        "w": 416,
+        "x": 57,
+        "y": 4471
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "picture"
+    },
+    {
+      "alt": "The reveal after an answer: Swing is the #1 Answer, shown on the five-band scale with the points it scored",
+      "box": {
+        "h": 357,
+        "w": 416,
+        "x": 57,
+        "y": 4471
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/edition/play-reveal.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 416,
+        "x": 57,
+        "y": 4866
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Read the reveal"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 416,
+        "x": 57,
+        "y": 4906
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Your answer lands in a band, from #1 Answer down to Off the Board, and the reveal lists the top of the board so you see what the crowd said."
+    },
+    {
+      "box": {
+        "h": 357,
+        "w": 416,
+        "x": 505,
+        "y": 4471
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "picture"
+    },
+    {
+      "alt": "A Lone Wolf in Rare mode: Combin de Grafeneire for a mountain in the Alps scores 300, while Matterhorn and Mont Blanc ar",
+      "box": {
+        "h": 357,
+        "w": 416,
+        "x": 505,
+        "y": 4471
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/krillion/rare-lone-wolf.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 416,
+        "x": 505,
+        "y": 4866
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "In Rare, aim for the long tail"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 416,
+        "x": 505,
+        "y": 4906
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Rare uses the same questions with its bands turned around: a Lone Wolf (the rarest answer a question's list holds) scores 100, and a Too Popular one scores 10."
+    },
+    {
+      "box": {
+        "h": 357,
+        "w": 416,
+        "x": 953,
+        "y": 4471
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "picture"
+    },
+    {
+      "alt": "The end of a ten-question run with the height reached, the run's title, a Share and challenge button and the other stage",
+      "box": {
+        "h": 357,
+        "w": 416,
+        "x": 953,
+        "y": 4471
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/edition/play-finished.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 416,
+        "x": 953,
+        "y": 4866
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Finish the ten and share"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 416,
+        "x": 953,
+        "y": 4906
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "The end screen gives your total, a title for how you played and a Share & challenge button that sends friends the same questions."
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 820,
+        "x": 57,
+        "y": 5000
+      },
+      "color": "#5e5848",
+      "depth": 7,
+      "font": "15px 400",
+      "tag": "p",
+      "text": "If an answer is not accepted, it is not on that question's list yet: try another while the clock runs. Common misspellings and short forms are matched to the right answer, and you can report a missed "
+    },
+    {
+      "box": {
+        "h": 960,
+        "w": 1312,
+        "x": 57,
+        "y": 5096
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 673,
+        "x": 57,
+        "y": 5163
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "44px 700",
+      "id": "scoring",
+      "tag": "h2",
+      "text": "How Crowdict scores your answers"
+    },
+    {
+      "box": {
+        "h": 59,
+        "w": 820,
+        "x": 57,
+        "y": 5240
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "Each accepted answer earns base points from its band, and the question's weight multiplies them. A pass or a timeout earns nothing."
+    },
+    {
+      "box": {
+        "h": 32,
+        "w": 1312,
+        "x": 57,
+        "y": 5738
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "28px 500",
+      "tag": "h3",
+      "text": "Run titles"
+    },
+    {
+      "box": {
+        "h": 89,
+        "w": 820,
+        "x": 57,
+        "y": 5782
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "Crowd mode, best first: Mind Reader for three or more #1 Answers, Hit or Miss for two #1 Answers alongside three Off the Board ones, then Crowd Whisperer, Close Call, Own Lane and Free Thinker as your"
+    },
+    {
+      "box": {
+        "h": 59,
+        "w": 820,
+        "x": 57,
+        "y": 5887
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "Rare mode has its own set: Needle Finder for three or more Lone Wolves, then Wild Swing, Trailblazer, Side Trail, Middle Road and Crowd Follower."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 820,
+        "x": 57,
+        "y": 5963
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "The full rules are on the scoring page"
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 309,
+        "x": 57,
+        "y": 5966
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "18px 400",
+      "href": "https://crowdict.com/scoring",
+      "tag": "a",
+      "text": "The full rules are on the scoring page"
+    },
+    {
+      "box": {
+        "h": 868,
+        "w": 1312,
+        "x": 57,
+        "y": 6056
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 704,
+        "x": 57,
+        "y": 6123
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "44px 700",
+      "id": "examples",
+      "tag": "h2",
+      "text": "Example questions from past Dailies"
+    },
+    {
+      "box": {
+        "h": 89,
+        "w": 820,
+        "x": 57,
+        "y": 6200
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "These five questions come from early Dailies, with the #1 Answer and Runner-up on boards rebuilt from players' own answers. Each Daily number opens that day in the archive, where you can replay all te"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 20,
+        "x": 57,
+        "y": 6396
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "href": "https://crowdict.com/archive/4",
+      "tag": "a",
+      "text": "#4"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 20,
+        "x": 57,
+        "y": 6463
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "href": "https://crowdict.com/archive/6",
+      "tag": "a",
+      "text": "#6"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 18,
+        "x": 57,
+        "y": 6530
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "href": "https://crowdict.com/archive/7",
+      "tag": "a",
+      "text": "#7"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 20,
+        "x": 57,
+        "y": 6597
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "href": "https://crowdict.com/archive/9",
+      "tag": "a",
+      "text": "#9"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 26,
+        "x": 57,
+        "y": 6664
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "href": "https://crowdict.com/archive/10",
+      "tag": "a",
+      "text": "#10"
+    },
+    {
+      "box": {
+        "h": 89,
+        "w": 820,
+        "x": 57,
+        "y": 6726
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "Notice how lopsided some boards are. Kangaroo took 86% on its question, while the cell question was nearly a tie between Mitochondria and Nucleus. When one answer dominates, take it; when two are clos"
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 820,
+        "x": 57,
+        "y": 6831
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "Browse every past Daily in the archive"
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 318,
+        "x": 57,
+        "y": 6834
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "18px 400",
+      "href": "https://crowdict.com/archive",
+      "tag": "a",
+      "text": "Browse every past Daily in the archive"
+    },
+    {
+      "box": {
+        "h": 659,
+        "w": 1312,
+        "x": 57,
+        "y": 6925
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 427,
+        "x": 57,
+        "y": 6992
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "44px 700",
+      "id": "tips",
+      "tag": "h2",
+      "text": "Tips for a higher score"
+    },
+    {
+      "box": {
+        "h": 468,
+        "w": 1312,
+        "x": 57,
+        "y": 7068
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "632px 632px",
+      "tag": "ol"
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 632,
+        "x": 57,
+        "y": 7111
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Trust your first thought"
+    },
+    {
+      "box": {
+        "h": 54,
+        "w": 632,
+        "x": 57,
+        "y": 7151
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "In Crowd mode the answer that pops up first for you is usually the one that pops up first for most people. Second-guessing it tends to cost points."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 632,
+        "x": 737,
+        "y": 7111
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Plain beats clever"
+    },
+    {
+      "box": {
+        "h": 54,
+        "w": 632,
+        "x": 737,
+        "y": 7151
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Asked for a fruit, say Apple, not Rambutan. The crowd's #1 Answer is almost always the plain, everyday word."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 632,
+        "x": 57,
+        "y": 7276
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Picture a hundred strangers"
+    },
+    {
+      "box": {
+        "h": 54,
+        "w": 632,
+        "x": 57,
+        "y": 7316
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Your own favourite may not be theirs. Imagine a busy street of people from everywhere and ask what most of them would blurt out."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 632,
+        "x": 737,
+        "y": 7276
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Save focus for the end"
+    },
+    {
+      "box": {
+        "h": 54,
+        "w": 632,
+        "x": 737,
+        "y": 7316
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Questions 9 and 10 count four times as much as the first two. A #1 Answer there is worth 400, so a slow start can still turn into a big day."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 632,
+        "x": 57,
+        "y": 7441
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Warm up in Unlimited"
+    },
+    {
+      "box": {
+        "h": 54,
+        "w": 632,
+        "x": 57,
+        "y": 7481
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Unlimited deals runs of 10, 20 or endless questions without touching your streak, and every reveal teaches you how the crowd tends to think."
+    },
+    {
+      "box": {
+        "h": 944,
+        "w": 1312,
+        "x": 57,
+        "y": 7584
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 303,
+        "x": 57,
+        "y": 7651
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "44px 700",
+      "id": "glossary",
+      "tag": "h2",
+      "text": "Crowdict terms"
+    },
+    {
+      "box": {
+        "h": 1251,
+        "w": 1312,
+        "x": 57,
+        "y": 8528
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 280,
+        "x": 57,
+        "y": 8595
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "44px 700",
+      "id": "faq",
+      "tag": "h2",
+      "text": "Crowdict FAQ"
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 632,
+        "x": 57,
+        "y": 8694
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "tag": "h3",
+      "text": "What is Crowdict?"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 632,
+        "x": 57,
+        "y": 8727
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Crowdict is a free daily game where you guess the most common answer to ten questions. Each question has many correct answers; the more people would give yours, the more it scores. Rare mode flips tha"
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 632,
+        "x": 737,
+        "y": 8694
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "tag": "h3",
+      "text": "What is Noillirk's new name?"
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 632,
+        "x": 737,
+        "y": 8727
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Noillirk is now called Crowdict. It is the same game, with the same questions, the same boards and the same scoring; only the name changed."
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 632,
+        "x": 57,
+        "y": 8849
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "tag": "h3",
+      "text": "Is Noillirk the opposite of Krillion?"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 632,
+        "x": 57,
+        "y": 8882
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Yes. Noillirk is Krillion spelled backwards, and it plays the reverse way: Krillion rewards the rarest correct answer, Noillirk rewards the most common one. On Crowdict that is Crowd mode, while Rare "
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 632,
+        "x": 737,
+        "y": 8849
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "tag": "h3",
+      "text": "Is Crowdict affiliated with Krillion?"
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 632,
+        "x": 737,
+        "y": 8882
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "No. We build Crowdict independently, and it is not affiliated with Krillion (krillion.io). Every question, answer list, band and score here is our own work."
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 632,
+        "x": 57,
+        "y": 9004
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "tag": "h3",
+      "text": "Where did my streak go?"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 632,
+        "x": 57,
+        "y": 9037
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Streaks and history live in the browser where you played, so a different browser, a private window or cleared site data shows none. Start on Crowdict and your streak builds here from now on, one Daily"
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 632,
+        "x": 737,
+        "y": 9004
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "tag": "h3",
+      "text": "How do you spell Noillirk?"
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 632,
+        "x": 737,
+        "y": 9037
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "N-O-I-L-L-I-R-K, which is Krillion written backwards. People often type noilirk, noillerk or nillork; all of them mean the game now called Crowdict."
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 632,
+        "x": 57,
+        "y": 9159
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "tag": "h3",
+      "text": "How do you play Crowdict?"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 632,
+        "x": 57,
+        "y": 9192
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Pick Crowd or Rare on the card at the top, press Play solo and answer ten questions, 30 seconds each, by typing one answer per question. After each one the reveal shows your band and the top of the bo"
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 632,
+        "x": 737,
+        "y": 9159
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "tag": "h3",
+      "text": "How is a Crowdict score calculated?"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 632,
+        "x": 737,
+        "y": 9192
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Your answer's band sets its base points: 100, 75, 50, 25 or 10. The question's weight multiplies them, from ×1 on questions 1 and 2 to ×4 on questions 9 and 10. Ten #1 Answers make a perfect 2,500."
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 632,
+        "x": 57,
+        "y": 9314
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "tag": "h3",
+      "text": "What is a good Crowdict score?"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 632,
+        "x": 57,
+        "y": 9348
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "It depends on the day, since some boards are lopsided and others are close. The start card shows how many played and the average, and the end screen says how many players you beat. A few #1 Answers la"
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 632,
+        "x": 737,
+        "y": 9314
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "tag": "h3",
+      "text": "What's the difference between Crowd mode and Rare mode?"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 632,
+        "x": 737,
+        "y": 9348
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Both use the same ten questions. Crowd mode pays most for the most common answer; Rare mode pays most for a correct answer few people give. They keep separate scores, streaks and leaderboards, so you "
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 632,
+        "x": 57,
+        "y": 9469
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "tag": "h3",
+      "text": "Can I play more than one Daily a day?"
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 632,
+        "x": 57,
+        "y": 9503
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Yes. Besides the Classic Daily there are five category Dailies, and the archive replays any earlier day. Unlimited has no cap at all, with runs of 10, 20 or endless questions."
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 632,
+        "x": 737,
+        "y": 9469
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "tag": "h3",
+      "text": "Why was my answer not accepted?"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 632,
+        "x": 737,
+        "y": 9503
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Either it is not on that question's list yet or it does not fit the question as written. Try another before the clock runs out. If you are sure it is right, report it after the run and it can be added"
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 632,
+        "x": 57,
+        "y": 9624
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "tag": "h3",
+      "text": "Is Crowdict free, and do I need an account?"
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 632,
+        "x": 57,
+        "y": 9658
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "It is free and needs no account. Your progress is saved in your browser; signing in with Google is optional and lets you pick a public name for the leaderboard."
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 632,
+        "x": 737,
+        "y": 9624
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "tag": "h3",
+      "text": "Can I play Crowdict on my phone?"
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 632,
+        "x": 737,
+        "y": 9658
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Yes. Any up-to-date phone browser plays it, and there is also an iPhone app. The answer box stays above the keyboard for the whole run."
+    },
+    {
+      "box": {
+        "h": 727,
+        "w": 1312,
+        "x": 57,
+        "y": 9779
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 485,
+        "x": 57,
+        "y": 9846
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "44px 700",
+      "id": "more-games",
+      "tag": "h2",
+      "text": "More games on Crowdict"
+    },
+    {
+      "box": {
+        "h": 59,
+        "w": 820,
+        "x": 57,
+        "y": 9922
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "One Daily is only the start. Each category Daily deals ten questions from a single subject with Rare scoring, a streak of its own and its own archive. For basketball fans there is one more."
+    },
+    {
+      "box": {
+        "h": 461,
+        "w": 820,
+        "x": 57,
+        "y": 9998
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 33,
+        "w": 820,
+        "x": 57,
+        "y": 10013
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "href": "https://crowdict.com/medical-krillion",
+      "tag": "a",
+      "text": "Medical Krillion →"
+    },
+    {
+      "box": {
+        "h": 33,
+        "w": 820,
+        "x": 57,
+        "y": 10075
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "href": "https://crowdict.com/geography-krillion",
+      "tag": "a",
+      "text": "Geography Krillion →"
+    },
+    {
+      "box": {
+        "h": 33,
+        "w": 820,
+        "x": 57,
+        "y": 10137
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "href": "https://crowdict.com/gd-krillion",
+      "tag": "a",
+      "text": "GD Krillion →"
+    },
+    {
+      "box": {
+        "h": 33,
+        "w": 820,
+        "x": 57,
+        "y": 10199
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "href": "https://crowdict.com/nfl-krillion",
+      "tag": "a",
+      "text": "NFL Krillion →"
+    },
+    {
+      "box": {
+        "h": 33,
+        "w": 820,
+        "x": 57,
+        "y": 10261
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "href": "https://crowdict.com/football-krillion",
+      "tag": "a",
+      "text": "Football Krillion →"
+    },
+    {
+      "box": {
+        "h": 33,
+        "w": 820,
+        "x": 57,
+        "y": 10323
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "href": "https://crowdict.com/minecraft-krillion",
+      "tag": "a",
+      "text": "Minecraft Krillion →"
+    },
+    {
+      "box": {
+        "h": 33,
+        "w": 820,
+        "x": 57,
+        "y": 10385
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 500",
+      "href": "https://crowdict.com/long-shot-hoops-game",
+      "tag": "a",
+      "text": "Long Shot Hoops, the NBA guessing game →"
+    },
+    {
+      "box": {
+        "h": 261,
+        "w": 1312,
+        "x": 57,
+        "y": 10506
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 921,
+        "x": 57,
+        "y": 10573
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "44px 700",
+      "id": "play-today",
+      "tag": "h2",
+      "text": "Ten questions. One crowd. Where will you land?"
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 1312,
+        "x": 57,
+        "y": 10650
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Play today's Daily in your browser, free and with no account, or warm up in Unlimited first. Go with the crowd, or go Rare and find what they missed."
+    },
+    {
+      "background": "#1c1a17",
+      "box": {
+        "h": 45,
+        "w": 183,
+        "x": 57,
+        "y": 10674
+      },
+      "color": "#f6f0e1",
+      "depth": 8,
+      "font": "16px 600",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Play today's Daily"
+    },
+    {
+      "background": "#ebe2cc",
+      "box": {
+        "h": 45,
+        "w": 160,
+        "x": 252,
+        "y": 10674
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "16px 600",
+      "href": "https://crowdict.com/unlimited",
+      "tag": "a",
+      "text": "Play Unlimited"
+    },
+    {
+      "box": {
+        "h": 376,
+        "w": 1312,
+        "x": 57,
+        "y": 10823
+      },
+      "color": "#1c1a17",
+      "depth": 5,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "footer"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 235,
+        "x": 57,
+        "y": 10915
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Ten questions. Countless ways to think."
+    },
+    {
+      "box": {
+        "h": 45,
+        "w": 135,
+        "x": 57,
+        "y": 10981
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://apps.apple.com/app/apple-store/id6835454743",
+      "tag": "a"
+    },
+    {
+      "alt": "Download on the App Store",
+      "box": {
+        "h": 45,
+        "w": 135,
+        "x": 57,
+        "y": 10981
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "14px 500",
+      "src": "https://crowdict.com/images/app/download-on-the-app-store.svg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 242,
+        "w": 225,
+        "x": 396,
+        "y": 10858
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 33,
+        "x": 396,
+        "y": 10858
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "PLAY"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 86,
+        "x": 396,
+        "y": 10891
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Today’s Daily"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 63,
+        "x": 396,
+        "y": 10922
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/unlimited",
+      "tag": "a",
+      "text": "Unlimited"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 35,
+        "x": 396,
+        "y": 10954
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/party",
+      "tag": "a",
+      "text": "Party"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 33,
+        "x": 396,
+        "y": 10986
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/draft",
+      "tag": "a",
+      "text": "Draft"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 84,
+        "x": 396,
+        "y": 11017
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/leaderboard",
+      "tag": "a",
+      "text": "Leaderboard"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 51,
+        "x": 396,
+        "y": 11049
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/archive",
+      "tag": "a",
+      "text": "Archive"
+    },
+    {
+      "box": {
+        "h": 242,
+        "w": 225,
+        "x": 645,
+        "y": 10858
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 131,
+        "x": 645,
+        "y": 10858
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "KRILLION DAILIES"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 102,
+        "x": 645,
+        "y": 10891
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/medical-krillion",
+      "tag": "a",
+      "text": "Medical Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 122,
+        "x": 645,
+        "y": 10922
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/geography-krillion",
+      "tag": "a",
+      "text": "Geography Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 70,
+        "x": 645,
+        "y": 10954
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/gd-krillion",
+      "tag": "a",
+      "text": "GD Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 76,
+        "x": 645,
+        "y": 10986
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/nfl-krillion",
+      "tag": "a",
+      "text": "NFL Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 103,
+        "x": 645,
+        "y": 11017
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/football-krillion",
+      "tag": "a",
+      "text": "Football Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 113,
+        "x": 645,
+        "y": 11049
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/minecraft-krillion",
+      "tag": "a",
+      "text": "Minecraft Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 118,
+        "x": 645,
+        "y": 11080
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/themes",
+      "tag": "a",
+      "text": "All themed games"
+    },
+    {
+      "box": {
+        "h": 242,
+        "w": 225,
+        "x": 894,
+        "y": 10858
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 82,
+        "x": 894,
+        "y": 10858
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "MORE GAMES"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 93,
+        "x": 894,
+        "y": 10891
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/long-shot-hoops-game",
+      "tag": "a",
+      "text": "Crowdict NBA"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 126,
+        "x": 894,
+        "y": 10922
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/minecraft-trivia",
+      "tag": "a",
+      "text": "Crowdict Minecraft"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 90,
+        "x": 894,
+        "y": 10954
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/games-like-farflung",
+      "tag": "a",
+      "text": "Crowdict Geo"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 74,
+        "x": 894,
+        "y": 10986
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/app-download",
+      "tag": "a",
+      "text": "iPhone app"
+    },
+    {
+      "box": {
+        "h": 242,
+        "w": 225,
+        "x": 1143,
+        "y": 10858
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 122,
+        "x": 1143,
+        "y": 10858
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "KRILLION GUIDES"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 77,
+        "x": 1143,
+        "y": 10891
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/how-to-play",
+      "tag": "a",
+      "text": "How to play"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 51,
+        "x": 1143,
+        "y": 10922
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/scoring",
+      "tag": "a",
+      "text": "Scoring"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 46,
+        "x": 1143,
+        "y": 10954
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/krillion",
+      "tag": "a",
+      "text": "Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 112,
+        "x": 1143,
+        "y": 10986
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/krillion-unlimited",
+      "tag": "a",
+      "text": "Krillion Unlimited"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 124,
+        "x": 1143,
+        "y": 11017
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/krillion-multiplayer",
+      "tag": "a",
+      "text": "Krillion multiplayer"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 122,
+        "x": 1143,
+        "y": 11049
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/games-like-krillion",
+      "tag": "a",
+      "text": "Games like Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 410,
+        "x": 959,
+        "y": 11155
+      },
+      "color": "#5e5848",
+      "depth": 7,
+      "display": "flex",
+      "flex": "row",
+      "font": "12px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 40,
+        "x": 959,
+        "y": 11155
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/about",
+      "tag": "a",
+      "text": "About"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 52,
+        "x": 1017,
+        "y": 11155
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/contact",
+      "tag": "a",
+      "text": "Contact"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 89,
+        "x": 1087,
+        "y": 11155
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/suggest",
+      "tag": "a",
+      "text": "Share an idea"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 49,
+        "x": 1194,
+        "y": 11155
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/privacy",
+      "tag": "a",
+      "text": "Privacy"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 41,
+        "x": 1261,
+        "y": 11155
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/terms",
+      "tag": "a",
+      "text": "Terms"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 48,
+        "x": 1320,
+        "y": 11155
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/llms.txt",
+      "tag": "a",
+      "text": "llms.txt"
+    }
+  ],
+  "page": {
+    "h": 11198,
+    "w": 1425
+  },
+  "text": "Switch me ☾ Sign in Menu Crowdict Crowd Crowdict CLASSIC #43 · 10 QUESTIONS · FREE Crowdict, formerly Noillirk: guess the most common answer Think like everyone. Name what most people would say and pull the crowd your way. 80,482 played #43 78/100 average score 6h 57m new questions in Crowd Most common answer wins Rare Rarest answer wins Play party ● 137 playing now Play solo ∞ UNLIMITED · FREE Keep playing 10, 20 or endless questions Play → Archive Leaderboard How to play Scoring Private Rooms Stage 🌲 Sky climb 8 DAILIES TODAY · 0 DONE Classic #43 Minecraft #1 Football #2 NFL #3 All 8 Themes › What is Crowdict? THE SHORT ANSWER Crowdict is a free daily game where you guess the most common answer: the one most people would say first. It used to be called Noillirk. Every day brings ten questions that have many correct answers, such as a famous bridge, a kind of cheese or an animal native to Australia. In Crowd mode the answer the most players reach for scores highest. Flip the switch to Rare and the goal turns around: a correct answer few people give is worth the most. You can play on a phone, a tablet or a computer in any browser, with nothing to install and no account to make. questions in each Daily 10 to answer each one 30 s scoring bands 5 points for a perfect Daily 2,500 new questions, in your local time Midnight players since Oct 15, 2026 2,086,631 questions in the bank 1,589 ON THIS PAGE What is Noillirk? Krillion, reversed Noillirk is now Crowdict How to play Crowdict How Crowdict scores your answers Example questions from past Dailies Tips for a higher score Crowdict terms Crowdict FAQ More games on Crowdict What is Noillirk? Krillion, reversed WHERE THE NAME COMES FROM Noillirk is Krillion spelled backwards. Read the eight letters K, R, I, L, L, I, O, N in reverse order and you land on N, O, I, L, L, I, R, K. The game took the reversed name because it reverses the goal too. Krillion rewards the rarest answer: a correct one few other players will think of. Noillirk asked for the opposite, the answer everyone else is likely to give, and that is still how Crowdict's Crowd mode plays. Players searching for the opposite of Krillion, or for reverse Krillion, usually mean exactly this. Crowdict kept both directions. Crowd mode is the Noillirk game. Rare mode plays the Krillion way, so the same ten questions can be played for the popular answer or for the rare one, with separate scores and streaks. KRILLION COMPARED WITH NOILLIRK, NOW CROWDICT KRILLION NOILLIRK → CROWDICT Which answer wins A correct answer few other players think of Crowd mode: the most common answer. Rare mode: a correct answer few people give Questions per day Not covered on our pages; see krillion.io 10 in the Classic Daily and 10 in each category Daily; Unlimited has no cap Scoring The rarer a correct answer, the more it earns Five bands from 100 down to 10 base points, weighted ×1 to ×4 by question; 2,500 is perfect Modes Not covered on our pages; see krillion.io Crowd, Rare, Party, Unlimited and five category Dailies More on the opposite of Krillion We make Crowdict on our own, and it is not affiliated with Krillion (krillion.io) in any way. Noillirk is now Crowdict THE NAME CHANGED, THE GAME DID NOT Noillirk is now called Crowdict. Noillirk is only the former name: the game you play here is the same one. Some players also know an early version of it as Outrivia. What stayed the same: the question bank, the boards, the five bands and the scoring are the ones you played on Noillirk, and Crowd mode is that game. Crowdict adds new ways to play on top, such as Draft and the category Dailies. Your streak and your history are saved in the browser where you play. Start the Daily here on Crowdict and your streak builds from today, one finished Daily after another, in Crowd and Rare apiece. How to spell Noillirk It is N-O-I-L-L-I-R-K: two Ls in the middle, then I, R, K. These are the spellings players type most often when they look for it. COMMON MISSPELLINGS OF NOILLIRK WHAT PEOPLE TYPE WHAT WENT WRONG WHAT THEY MEAN noilirk one L instead of two Noillirk, now Crowdict noillerk E in place of the second I Noillirk, now Crowdict nillork letters dropped and swapped Noillirk, now Crowdict noillurk U in place of the second I Noillirk, now Crowdict noillrik R and I swapped Noillirk, now Crowdict niollirk O and I swapped Noillirk, now Crowdict norliik L and R mixed up Noillirk, now Crowdict noilik the R and an L left out Noillirk, now Crowdict A quick way to remember it: write Krillion, then read it from the last letter to the first. How to play Crowdict SIX STEPS, ABOUT FIVE MINUTES STEP 1 Open today's Daily The card at the top of this page is today's Classic Daily. Everyone gets the same ten questions for their local date, and a run you leave halfway waits for you to resume it. STEP 2 Choose Crowd or Rare The switch on the card sets the goal before you press Play solo. Crowd pays for the popular answer, Rare for a correct one few people give. Each keeps its own score and streak. STEP 3 Type one answer A question names a category with many right answers. You have 30 seconds to type one and press Enter, or pass when nothing comes. STEP 4 Read the reveal Your answer lands in a band, from #1 Answer down to Off the Board, and the reveal lists the top of the board so you see what the crowd said. STEP 5 In Rare, aim for the long tail Rare uses the same questions with its bands turned around: a Lone Wolf (the rarest answer a question's list holds) scores 100, and a Too Popular one scores 10. STEP 6 Finish the ten and share The end screen gives your total, a title for how you played and a Share & challenge button that sends friends the same questions. If an answer is not accepted, it is not on that question's list yet: try another while the clock runs. Common misspellings and short forms are matched to the right answer, and you can report a missed answer after the run. How Crowdict scores your answers BANDS × WEIGHTS = YOUR SCORE Each accepted answer earns base points from its band, and the question's weight multiplies them. A pass or a timeout earns nothing. SCORING BANDS IN CROWD AND RARE MODE BASE POINTS CROWD MODE BAND RARE MODE BAND 100 #1 Answer: first on the board Lone Wolf: the rarest answer the list holds 75 Runner-up: second or third Hidden Gem: the long tail 50 Top 5: fourth or fifth Uncommon: a smaller share of players 25 Top 10: sixth to tenth Common: just after the top five 10 Off the Board: correct, but not in the top ten Too Popular: among the top five 0 Pass or timeout Pass or timeout QUESTION WEIGHTS IN A DAILY QUESTIONS WEIGHT MOST A QUESTION CAN EARN 1 and 2 ×1 100 3 to 5 ×2 200 6 to 8 ×3 300 9 and 10 ×4 400 Run titles Crowd mode, best first: Mind Reader for three or more #1 Answers, Hit or Miss for two #1 Answers alongside three Off the Board ones, then Crowd Whisperer, Close Call, Own Lane and Free Thinker as your answers sit further from the top. Rare mode has its own set: Needle Finder for three or more Lone Wolves, then Wild Swing, Trailblazer, Side Trail, Middle Road and Crowd Follower. The full rules are on the scoring page Example questions from past Dailies REAL BOARDS FROM EARLIER DAILIES These five questions come from early Dailies, with the #1 Answer and Runner-up on boards rebuilt from players' own answers. Each Daily number opens that day in the archive, where you can replay all ten. FIVE QUESTIONS FROM PAST DAILIES AND THEIR TOP ANSWERS DAILY QUESTION #1 ANSWER RUNNER-UP #4 Oct 18 Name an animal native to Australia Kangaroo 86% Koala 9% #6 Oct 20 Name a city that has hosted the Summer Olympics Paris 38% Los Angeles 15% #7 Oct 21 Name a famous bridge Golden Gate 57% London Bridge 25% #9 Oct 23 Name a part of a cell Mitochondria 43% Nucleus 39% #10 Oct 24 Name a term used in tennis Serve 35% Love 23% Notice how lopsided some boards are. Kangaroo took 86% on its question, while the cell question was nearly a tie between Mitochondria and Nucleus. When one answer dominates, take it; when two are close, either one still scores well. Browse every past Daily in the archive Tips for a higher score FIVE HABITS OF HIGH SCORERS 01 Trust your first thought In Crowd mode the answer that pops up first for you is usually the one that pops up first for most people. Second-guessing it tends to cost points. 02 Plain beats clever Asked for a fruit, say Apple, not Rambutan. The crowd's #1 Answer is almost always the plain, everyday word. 03 Picture a hundred strangers Your own favourite may not be theirs. Imagine a busy street of people from everywhere and ask what most of them would blurt out. 04 Save focus for the end Questions 9 and 10 count four times as much as the first two. A #1 Answer there is worth 400, so a slow start can still turn into a big day. 05 Warm up in Unlimited Unlimited deals runs of 10, 20 or endless questions without touching your streak, and every reveal teaches you how the crowd tends to think. Crowdict terms WORDS YOU WILL SEE IN THE GAME CROWDICT TERMS AND WHAT THEY MEAN TERM MEANING Board A question's ranked list of answers, from most to least common. #1 Answer The top of the board, worth 100 base points in Crowd mode. Runner-up Second or third place on the board, worth 75. Top 5 / Top 10 Places four and five (50 points) and six to ten (25 points). Off the Board A correct answer the top ten does not list, worth 10. Weight The multiplier on a question, ×1 for the first two up to ×4 for the last two. Crowd mode The Noillirk way to play: the most popular correct answer scores most. Rare mode The Krillion way to play: the rarer a correct answer, the more it scores. Lone Wolf Rare mode's top band, the rarest answer on a question's list. Too Popular Rare mode's lowest band, an answer among the top five. Daily Ten questions shared by every player, new at local midnight. Streak Days in a row you finished the Daily, counted for Crowd and Rare apiece. Stage The scene you play in: Sky Climb, Tabletop, Frozen Peak or Haunted Manor. Challenge link A link that hands a friend your exact questions and shows your picks. Crowdict FAQ 14 QUESTIONS What is Crowdict? Crowdict is a free daily game where you guess the most common answer to ten questions. Each question has many correct answers; the more people would give yours, the more it scores. Rare mode flips that and rewards answers few people give. What is Noillirk's new name? Noillirk is now called Crowdict. It is the same game, with the same questions, the same boards and the same scoring; only the name changed. Is Noillirk the opposite of Krillion? Yes. Noillirk is Krillion spelled backwards, and it plays the reverse way: Krillion rewards the rarest correct answer, Noillirk rewards the most common one. On Crowdict that is Crowd mode, while Rare mode plays the Krillion way. Is Crowdict affiliated with Krillion? No. We build Crowdict independently, and it is not affiliated with Krillion (krillion.io). Every question, answer list, band and score here is our own work. Where did my streak go? Streaks and history live in the browser where you played, so a different browser, a private window or cleared site data shows none. Start on Crowdict and your streak builds here from now on, one Daily at a time. How do you spell Noillirk? N-O-I-L-L-I-R-K, which is Krillion written backwards. People often type noilirk, noillerk or nillork; all of them mean the game now called Crowdict. How do you play Crowdict? Pick Crowd or Rare on the card at the top, press Play solo and answer ten questions, 30 seconds each, by typing one answer per question. After each one the reveal shows your band and the top of the board. How is a Crowdict score calculated? Your answer's band sets its base points: 100, 75, 50, 25 or 10. The question's weight multiplies them, from ×1 on questions 1 and 2 to ×4 on questions 9 and 10. Ten #1 Answers make a perfect 2,500. What is a good Crowdict score? It depends on the day, since some boards are lopsided and others are close. The start card shows how many played and the average, and the end screen says how many players you beat. A few #1 Answers late in the run make any day strong. What's the difference between Crowd mode and Rare mode? Both use the same ten questions. Crowd mode pays most for the most common answer; Rare mode pays most for a correct answer few people give. They keep separate scores, streaks and leaderboards, so you can play both. Can I play more than one Daily a day? Yes. Besides the Classic Daily there are five category Dailies, and the archive replays any earlier day. Unlimited has no cap at all, with runs of 10, 20 or endless questions. Why was my answer not accepted? Either it is not on that question's list yet or it does not fit the question as written. Try another before the clock runs out. If you are sure it is right, report it after the run and it can be added. Is Crowdict free, and do I need an account? It is free and needs no account. Your progress is saved in your browser; signing in with Google is optional and lets you pick a public name for the leaderboard. Can I play Crowdict on my phone? Yes. Any up-to-date phone browser plays it, and there is also an iPhone app. The answer box stays above the keyboard for the whole run. More games on Crowdict KEEP PLAYING One Daily is only the start. Each category Daily deals ten questions from a single subject with Rare scoring, a streak of its own and its own archive. For basketball fans there is one more. Medical Krillion → Geography Krillion → GD Krillion → NFL Krillion → Football Krillion → Minecraft Krillion → Long Shot Hoops, the NBA guessing game → Name players and turn each answer into a shot at the hoop. Ten questions. One crowd. Where will you land? Play today's Daily in your browser, free and with no account, or warm up in Unlimited first. Go with the crowd, or go Rare and find what they missed. Play today's Daily Play Unlimited Crowdict Ten questions. Countless ways to think. PLAY Today’s Daily Unlimited Party Draft Leaderboard Archive KRILLION DAILIES Medical Krillion Geography Krillion GD Krillion NFL Krillion Football Krillion Minecraft Krillion All themed games MORE GAMES Crowdict NBA Crowdict Minecraft Crowdict Geo iPhone app KRILLION GUIDES How to play Scoring Krillion Krillion Unlimited Krillion multiplayer Games like Krillion A GuessPark game · © 2026 · Not affiliated with Krillion · © Crowdict. The Crowdict butterfly is a trademark of Crowdict. About Contact Share an idea Privacy Terms llms.txt",
+  "title": "Crowdict (formerly Noillirk): Guess the Most Common Answer",
+  "url": "https://crowdict.com/",
+  "viewport": {
+    "h": 900,
+    "w": 1440
+  }
+}

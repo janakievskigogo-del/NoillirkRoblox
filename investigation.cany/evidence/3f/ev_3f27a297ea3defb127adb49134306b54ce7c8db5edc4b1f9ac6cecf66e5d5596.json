@@ -1,0 +1,471 @@
+{
+  "id": "ev_3f27a297ea3defb127adb49134306b54ce7c8db5edc4b1f9ac6cecf66e5d5596",
+  "subject": {
+    "kind": "website",
+    "name": "https://crowdict.com/nfl-krillion"
+  },
+  "operation": "web_site_capture",
+  "params": {
+    "include_html": false,
+    "max_height": 12000,
+    "noise_pass": true,
+    "visitor_view": true,
+    "widths": [
+      1440,
+      768,
+      390
+    ]
+  },
+  "result": {
+    "counts": {
+      "forms": 0,
+      "headings": 37,
+      "images": 3,
+      "links": 47,
+      "outline": 165
+    },
+    "design": {
+      "backgrounds": [
+        {
+          "count": 20,
+          "value": "#ebe2cc"
+        },
+        {
+          "count": 8,
+          "value": "#f6f0e1"
+        },
+        {
+          "count": 4,
+          "value": "#1c1a17"
+        },
+        {
+          "count": 2,
+          "value": "#ffd34d"
+        },
+        {
+          "count": 1,
+          "value": "#3f6b45"
+        },
+        {
+          "count": 1,
+          "value": "#111111"
+        },
+        {
+          "count": 1,
+          "value": "#5fe0b5"
+        },
+        {
+          "count": 1,
+          "value": "#9fe3ff"
+        },
+        {
+          "count": 1,
+          "value": "#f6f0e1e0"
+        },
+        {
+          "count": 1,
+          "value": "#f5c94a"
+        }
+      ],
+      "font_sizes": [
+        {
+          "count": 49,
+          "value": "14px"
+        },
+        {
+          "count": 37,
+          "value": "16px"
+        },
+        {
+          "count": 33,
+          "value": "12px"
+        },
+        {
+          "count": 12,
+          "value": "17px"
+        },
+        {
+          "count": 10,
+          "value": "26px"
+        },
+        {
+          "count": 10,
+          "value": "19px"
+        },
+        {
+          "count": 6,
+          "value": "22px"
+        },
+        {
+          "count": 6,
+          "value": "44px"
+        },
+        {
+          "count": 4,
+          "value": "18px"
+        },
+        {
+          "count": 3,
+          "value": "13px"
+        },
+        {
+          "count": 3,
+          "value": "11.5px"
+        },
+        {
+          "count": 3,
+          "value": "15px"
+        },
+        {
+          "count": 2,
+          "value": "20px"
+        },
+        {
+          "count": 1,
+          "value": "85.5px"
+        },
+        {
+          "count": 1,
+          "value": "27.36px"
+        },
+        {
+          "count": 1,
+          "value": "12.5px"
+        }
+      ],
+      "font_weights": [
+        {
+          "count": 72,
+          "value": "400"
+        },
+        {
+          "count": 71,
+          "value": "500"
+        },
+        {
+          "count": 21,
+          "value": "700"
+        },
+        {
+          "count": 13,
+          "value": "800"
+        },
+        {
+          "count": 9,
+          "value": "600"
+        }
+      ],
+      "fonts": [
+        {
+          "count": 81,
+          "value": "\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback\", system-ui, sans-serif"
+        },
+        {
+          "count": 38,
+          "value": "\"Hoops Newsreader\", \"Hoops Newsreader Fallback\", Georgia, serif"
+        },
+        {
+          "count": 26,
+          "value": "\"IBM Plex Mono\", \"IBM Plex Mono Fallback\", ui-monospace, \"Courier New\", monospace"
+        },
+        {
+          "count": 25,
+          "value": "\"DM Sans\", \"DM Sans Fallback\", \"Segoe UI\", system-ui, sans-serif"
+        },
+        {
+          "count": 15,
+          "value": "\"DM Sans\", \"DM Sans Fallback\", system-ui, sans-serif"
+        },
+        {
+          "count": 1,
+          "value": "system-ui, sans-serif"
+        }
+      ],
+      "max_widths": [
+        {
+          "count": 17,
+          "value": "547.75px"
+        },
+        {
+          "count": 2,
+          "value": "900px"
+        },
+        {
+          "count": 1,
+          "value": "1376px"
+        },
+        {
+          "count": 1,
+          "value": "760px"
+        },
+        {
+          "count": 1,
+          "value": "616px"
+        },
+        {
+          "count": 1,
+          "value": "554.4px"
+        },
+        {
+          "count": 1,
+          "value": "479.281px"
+        },
+        {
+          "count": 1,
+          "value": "234.75px"
+        }
+      ],
+      "radii": [
+        {
+          "count": 8,
+          "value": "999px"
+        },
+        {
+          "count": 6,
+          "value": "10px"
+        },
+        {
+          "count": 3,
+          "value": "12px"
+        },
+        {
+          "count": 1,
+          "value": "50%"
+        },
+        {
+          "count": 1,
+          "value": "16px"
+        },
+        {
+          "count": 1,
+          "value": "9px"
+        }
+      ],
+      "shadows": [
+        {
+          "count": 10,
+          "value": "rgb(28, 26, 23) 3px 3px 0px 0px"
+        },
+        {
+          "count": 3,
+          "value": "rgb(17, 17, 17) 3px 3px 0px 0px"
+        },
+        {
+          "count": 1,
+          "value": "rgb(17, 17, 17) 2px 2px 0px 0px"
+        },
+        {
+          "count": 1,
+          "value": "rgb(17, 17, 17) 4px 4px 0px 0px"
+        }
+      ],
+      "spacing": [
+        {
+          "count": 82,
+          "value": "8px"
+        },
+        {
+          "count": 76,
+          "value": "12px"
+        },
+        {
+          "count": 45,
+          "value": "14px"
+        },
+        {
+          "count": 33,
+          "value": "10px"
+        },
+        {
+          "count": 31,
+          "value": "16px"
+        },
+        {
+          "count": 17,
+          "value": "6px"
+        },
+        {
+          "count": 17,
+          "value": "18px"
+        },
+        {
+          "count": 15,
+          "value": "48px"
+        },
+        {
+          "count": 14,
+          "value": "24px"
+        },
+        {
+          "count": 12,
+          "value": "4px"
+        },
+        {
+          "count": 12,
+          "value": "28px"
+        },
+        {
+          "count": 10,
+          "value": "32px"
+        },
+        {
+          "count": 6,
+          "value": "7px"
+        },
+        {
+          "count": 6,
+          "value": "2px"
+        },
+        {
+          "count": 6,
+          "value": "40px"
+        },
+        {
+          "count": 4,
+          "value": "15px"
+        },
+        {
+          "count": 4,
+          "value": "-1px"
+        },
+        {
+          "count": 4,
+          "value": "36px"
+        },
+        {
+          "count": 4,
+          "value": "3px"
+        },
+        {
+          "count": 3,
+          "value": "9px"
+        },
+        {
+          "count": 2,
+          "value": "-81px"
+        },
+        {
+          "count": 2,
+          "value": "20px"
+        },
+        {
+          "count": 2,
+          "value": "1px"
+        },
+        {
+          "count": 1,
+          "value": "3.2832px"
+        }
+      ],
+      "text_colors": [
+        {
+          "count": 114,
+          "value": "#1c1a17"
+        },
+        {
+          "count": 41,
+          "value": "#5e5848"
+        },
+        {
+          "count": 13,
+          "value": "#94471c"
+        },
+        {
+          "count": 5,
+          "value": "#111111"
+        },
+        {
+          "count": 5,
+          "value": "#f6f0e1"
+        },
+        {
+          "count": 3,
+          "value": "#fbf8ed"
+        },
+        {
+          "count": 3,
+          "value": "#7a4f00"
+        },
+        {
+          "count": 2,
+          "value": "#ffffff"
+        }
+      ]
+    },
+    "files": [
+      "README.md",
+      "capture.json"
+    ],
+    "html_bytes": 0,
+    "output_directory": "C:\\MONEY\\NoillirkRoblox\\capture\\routes\\nfl-krillion",
+    "screenshots": [
+      {
+        "css_width": 1440,
+        "cut": false,
+        "file": "screenshot-1440.png",
+        "height": 7289,
+        "noise_file": "noise-1440.png",
+        "noise_tiles": 425,
+        "sha256": "5e558fcdfe12d9846c8251a5ce22db11247a508eacd50064d1b466978144d42f",
+        "width": 1440
+      },
+      {
+        "css_width": 768,
+        "cut": false,
+        "file": "screenshot-768.png",
+        "height": 10229,
+        "noise_file": "noise-768.png",
+        "noise_tiles": 137,
+        "sha256": "4a5a9b4914ff7a52dfc01a3ab093eb696dcc571df21bb4b63cd535503d01542b",
+        "width": 768
+      },
+      {
+        "css_width": 390,
+        "cut": true,
+        "file": "screenshot-390.png",
+        "height": 12000,
+        "noise_file": "noise-390.png",
+        "noise_tiles": 439,
+        "sha256": "83ba9d6dc69d8436401acc204f97d256cc21988a6d026cc2b8f598ee1e0f6331",
+        "width": 390
+      }
+    ],
+    "title": "NFL Krillion: Daily NFL Trivia Where Rare Answers Win",
+    "url": "https://crowdict.com/nfl-krillion"
+  },
+  "summary": "Captured https://crowdict.com/nfl-krillion: 3 screenshot(s), 165 outline items, 37 headings, 3 images, 47 links, 0 forms → C:\\MONEY\\NoillirkRoblox\\capture\\routes\\nfl-krillion.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": true,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "one_state",
+      "message": "One state of the page: menus, dialogs and content behind interactions are not opened."
+    },
+    {
+      "code": "visitor_view",
+      "message": "Clean room: only what a visitor sees was kept (screenshots, visible text, measured layout and styles); not the page's HTML, CSS rules, scripts, requests or errors."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "https://crowdict.com/nfl-krillion"
+    },
+    {
+      "kind": "path",
+      "value": "C:\\MONEY\\NoillirkRoblox\\capture\\routes\\nfl-krillion"
+    }
+  ],
+  "links": []
+}

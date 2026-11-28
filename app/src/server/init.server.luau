@@ -10,6 +10,7 @@ local DataService = require(script.DataService)
 local RoundService = require(script.RoundService)
 local ShopService = require(script.ShopService)
 local MonetizationService = require(script.MonetizationService)
+local EmoteService = require(script.EmoteService)
 
 -- Token bucket per player shared by every client -> server remote, except Leave, which has its own
 -- bucket so spamming guesses or settings can never block a player from exiting a run.
@@ -48,6 +49,8 @@ redeem.Name = "Redeem"
 Remotes.Redeem = redeem
 
 on("Join", RoundService.join)
+on("JoinCode", RoundService.joinCode)
+on("JoinRoom", RoundService.joinRoom)
 on("Leave", RoundService.leave)
 on("Sync", RoundService.sync)
 on("Settings", DataService.setSetting)
@@ -58,6 +61,7 @@ on("Submit", RoundService.submit)
 on("Pass", RoundService.pass)
 on("Buy", ShopService.buy)
 on("Equip", ShopService.equip)
+on("Emote", EmoteService.play)
 on("Product", MonetizationService.request)
 on("Redeem", RoundService.redeem)
 redeem.Parent = Remotes.Product.Parent

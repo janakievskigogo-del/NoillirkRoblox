@@ -18,7 +18,7 @@ local Sounds = require(script.Parent.Parent.Sounds)
 
 local Timer = {}
 
-function Timer.create(parent: Instance)
+function Timer.create(parent: Instance, total: number?)
 	local shell = Screen.frame(
 		parent,
 		{ Name = "Timer", Size = UDim2.fromOffset(DIAMETER, DIAMETER), AnchorPoint = Vector2.new(0, 0.5) }
@@ -60,7 +60,7 @@ function Timer.create(parent: Instance)
 	local lastColor = Theme.Gold
 	return shell,
 		function(seconds: number)
-			local remaining = math.clamp(seconds, 0, Config.RoundSeconds)
+			local remaining = math.clamp(seconds, 0, total or Config.RoundSeconds)
 			local whole = math.ceil(remaining)
 			if whole ~= lastDigits then
 				if lastDigits >= 0 and whole > 0 and whole <= 5 then
@@ -85,7 +85,9 @@ function Timer.create(parent: Instance)
 				then 1 + 0.07 * math.max(0, 1 - sinceTick / 0.24) ^ 2
 				else 1
 
-			local active = (if Screen.reduceMotion then whole else remaining) * SEGMENTS / Config.RoundSeconds
+			local active = (if Screen.reduceMotion then whole else remaining)
+				* SEGMENTS
+				/ (total or Config.RoundSeconds)
 			for i, segment in segments do
 				local fraction = math.clamp(active - i + 1, 0, 1)
 				if fraction ~= segment.fraction then

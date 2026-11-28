@@ -1,0 +1,4006 @@
+{
+  "a11y": {
+    "images_without_alt": 0,
+    "landmarks": {
+      "banner": 1,
+      "contentinfo": 1,
+      "main": 1,
+      "navigation": 7
+    },
+    "lang": "en",
+    "unnamed_controls": 0,
+    "unnamed_examples": []
+  },
+  "assets": {
+    "images": [
+      {
+        "h": 1000,
+        "w": 1500
+      },
+      {
+        "h": 640,
+        "w": 1500
+      },
+      {
+        "h": 1000,
+        "w": 1500
+      }
+    ]
+  },
+  "design": {
+    "backgrounds": [
+      {
+        "count": 18,
+        "value": "#ebe2cc"
+      },
+      {
+        "count": 8,
+        "value": "#f6f0e1"
+      },
+      {
+        "count": 4,
+        "value": "#1c1a17"
+      },
+      {
+        "count": 2,
+        "value": "#ffd34d"
+      },
+      {
+        "count": 1,
+        "value": "#3f6b45"
+      },
+      {
+        "count": 1,
+        "value": "#111111"
+      },
+      {
+        "count": 1,
+        "value": "#5fe0b5"
+      },
+      {
+        "count": 1,
+        "value": "#9fe3ff"
+      },
+      {
+        "count": 1,
+        "value": "#f6f0e1e0"
+      },
+      {
+        "count": 1,
+        "value": "#f5c94a"
+      }
+    ],
+    "font_sizes": [
+      {
+        "count": 49,
+        "value": "14px"
+      },
+      {
+        "count": 38,
+        "value": "16px"
+      },
+      {
+        "count": 32,
+        "value": "12px"
+      },
+      {
+        "count": 13,
+        "value": "17px"
+      },
+      {
+        "count": 10,
+        "value": "26px"
+      },
+      {
+        "count": 8,
+        "value": "22px"
+      },
+      {
+        "count": 8,
+        "value": "19px"
+      },
+      {
+        "count": 6,
+        "value": "44px"
+      },
+      {
+        "count": 4,
+        "value": "18px"
+      },
+      {
+        "count": 3,
+        "value": "13px"
+      },
+      {
+        "count": 3,
+        "value": "11.5px"
+      },
+      {
+        "count": 3,
+        "value": "15px"
+      },
+      {
+        "count": 2,
+        "value": "20px"
+      },
+      {
+        "count": 1,
+        "value": "85.5px"
+      },
+      {
+        "count": 1,
+        "value": "27.36px"
+      },
+      {
+        "count": 1,
+        "value": "12.5px"
+      }
+    ],
+    "font_weights": [
+      {
+        "count": 73,
+        "value": "400"
+      },
+      {
+        "count": 71,
+        "value": "500"
+      },
+      {
+        "count": 21,
+        "value": "700"
+      },
+      {
+        "count": 13,
+        "value": "800"
+      },
+      {
+        "count": 9,
+        "value": "600"
+      }
+    ],
+    "fonts": [
+      {
+        "count": 83,
+        "value": "\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback\", system-ui, sans-serif"
+      },
+      {
+        "count": 38,
+        "value": "\"Hoops Newsreader\", \"Hoops Newsreader Fallback\", Georgia, serif"
+      },
+      {
+        "count": 25,
+        "value": "\"DM Sans\", \"DM Sans Fallback\", \"Segoe UI\", system-ui, sans-serif"
+      },
+      {
+        "count": 25,
+        "value": "\"IBM Plex Mono\", \"IBM Plex Mono Fallback\", ui-monospace, \"Courier New\", monospace"
+      },
+      {
+        "count": 15,
+        "value": "\"DM Sans\", \"DM Sans Fallback\", system-ui, sans-serif"
+      },
+      {
+        "count": 1,
+        "value": "system-ui, sans-serif"
+      }
+    ],
+    "max_widths": [
+      {
+        "count": 18,
+        "value": "547.75px"
+      },
+      {
+        "count": 3,
+        "value": "900px"
+      },
+      {
+        "count": 1,
+        "value": "1376px"
+      },
+      {
+        "count": 1,
+        "value": "760px"
+      },
+      {
+        "count": 1,
+        "value": "616px"
+      },
+      {
+        "count": 1,
+        "value": "554.4px"
+      },
+      {
+        "count": 1,
+        "value": "479.281px"
+      },
+      {
+        "count": 1,
+        "value": "234.75px"
+      }
+    ],
+    "radii": [
+      {
+        "count": 8,
+        "value": "999px"
+      },
+      {
+        "count": 6,
+        "value": "10px"
+      },
+      {
+        "count": 3,
+        "value": "12px"
+      },
+      {
+        "count": 1,
+        "value": "50%"
+      },
+      {
+        "count": 1,
+        "value": "16px"
+      },
+      {
+        "count": 1,
+        "value": "9px"
+      }
+    ],
+    "shadows": [
+      {
+        "count": 8,
+        "value": "rgb(28, 26, 23) 3px 3px 0px 0px"
+      },
+      {
+        "count": 3,
+        "value": "rgb(17, 17, 17) 3px 3px 0px 0px"
+      },
+      {
+        "count": 1,
+        "value": "rgb(17, 17, 17) 2px 2px 0px 0px"
+      },
+      {
+        "count": 1,
+        "value": "rgb(17, 17, 17) 4px 4px 0px 0px"
+      }
+    ],
+    "spacing": [
+      {
+        "count": 80,
+        "value": "8px"
+      },
+      {
+        "count": 72,
+        "value": "12px"
+      },
+      {
+        "count": 42,
+        "value": "14px"
+      },
+      {
+        "count": 33,
+        "value": "16px"
+      },
+      {
+        "count": 32,
+        "value": "10px"
+      },
+      {
+        "count": 18,
+        "value": "18px"
+      },
+      {
+        "count": 17,
+        "value": "6px"
+      },
+      {
+        "count": 15,
+        "value": "48px"
+      },
+      {
+        "count": 14,
+        "value": "24px"
+      },
+      {
+        "count": 12,
+        "value": "4px"
+      },
+      {
+        "count": 12,
+        "value": "28px"
+      },
+      {
+        "count": 10,
+        "value": "32px"
+      },
+      {
+        "count": 6,
+        "value": "7px"
+      },
+      {
+        "count": 6,
+        "value": "2px"
+      },
+      {
+        "count": 6,
+        "value": "40px"
+      },
+      {
+        "count": 4,
+        "value": "15px"
+      },
+      {
+        "count": 4,
+        "value": "-1px"
+      },
+      {
+        "count": 4,
+        "value": "36px"
+      },
+      {
+        "count": 4,
+        "value": "3px"
+      },
+      {
+        "count": 3,
+        "value": "9px"
+      },
+      {
+        "count": 2,
+        "value": "-81px"
+      },
+      {
+        "count": 2,
+        "value": "20px"
+      },
+      {
+        "count": 2,
+        "value": "1px"
+      },
+      {
+        "count": 1,
+        "value": "3.2832px"
+      }
+    ],
+    "text_colors": [
+      {
+        "count": 116,
+        "value": "#1c1a17"
+      },
+      {
+        "count": 41,
+        "value": "#5e5848"
+      },
+      {
+        "count": 12,
+        "value": "#3f7a2a"
+      },
+      {
+        "count": 5,
+        "value": "#111111"
+      },
+      {
+        "count": 5,
+        "value": "#f6f0e1"
+      },
+      {
+        "count": 3,
+        "value": "#fbf8ed"
+      },
+      {
+        "count": 3,
+        "value": "#7a4f00"
+      },
+      {
+        "count": 2,
+        "value": "#ffffff"
+      }
+    ]
+  },
+  "forms": [],
+  "headings": [
+    {
+      "level": 1,
+      "text": "Minecraft Krillion on Crowdict: the block nobody else mined."
+    },
+    {
+      "level": 2,
+      "text": "Minecraft Krillion: name the Minecraft thing nobody else does"
+    },
+    {
+      "level": 3,
+      "text": "A prompt describes a set"
+    },
+    {
+      "level": 3,
+      "text": "Half a minute to reply"
+    },
+    {
+      "level": 3,
+      "text": "See what the server said"
+    },
+    {
+      "level": 2,
+      "text": "Rare or Crowd: how a Minecraft reply earns points"
+    },
+    {
+      "level": 2,
+      "text": "What Minecraft Krillion asks about"
+    },
+    {
+      "level": 3,
+      "text": "MOBS"
+    },
+    {
+      "level": 3,
+      "text": "BLOCKS"
+    },
+    {
+      "level": 3,
+      "text": "ITEMS & GEAR"
+    },
+    {
+      "level": 3,
+      "text": "BIOMES & STRUCTURES"
+    },
+    {
+      "level": 3,
+      "text": "CRAFTING & SMELTING"
+    },
+    {
+      "level": 3,
+      "text": "ENCHANTING & BREWING"
+    },
+    {
+      "level": 3,
+      "text": "MECHANICS"
+    },
+    {
+      "level": 3,
+      "text": "VERSIONS & HISTORY"
+    },
+    {
+      "level": 2,
+      "text": "The daily ten: leaderboard, streak and archive"
+    },
+    {
+      "level": 2,
+      "text": "Tips for a higher Minecraft Krillion score"
+    },
+    {
+      "level": 3,
+      "text": "Let the obvious one pass"
+    },
+    {
+      "level": 3,
+      "text": "Scroll creative mode in your head"
+    },
+    {
+      "level": 3,
+      "text": "Mind each qualifier"
+    },
+    {
+      "level": 3,
+      "text": "Spelling can be loose"
+    },
+    {
+      "level": 3,
+      "text": "Flag a wrong rejection"
+    },
+    {
+      "level": 2,
+      "text": "Play party: Minecraft Krillion for your server crew, your class or your group chat"
+    },
+    {
+      "level": 2,
+      "text": "Minecraft Krillion and Mineillion: players’ questions"
+    },
+    {
+      "level": 3,
+      "text": "What is Minecraft Krillion?"
+    },
+    {
+      "level": 3,
+      "text": "Is Minecraft Krillion the same as Mineillion?"
+    },
+    {
+      "level": 3,
+      "text": "Is Minecraft Krillion made by Krillion, Mojang or Microsoft?"
+    },
+    {
+      "level": 3,
+      "text": "How much Minecraft do I need to know?"
+    },
+    {
+      "level": 3,
+      "text": "How does a round work?"
+    },
+    {
+      "level": 3,
+      "text": "What do Rare and Crowd mean?"
+    },
+    {
+      "level": 3,
+      "text": "Java or Bedrock?"
+    },
+    {
+      "level": 3,
+      "text": "Do spellings and plurals matter?"
+    },
+    {
+      "level": 3,
+      "text": "Is there a Minecraft trivia game with levels too?"
+    },
+    {
+      "level": 3,
+      "text": "Can my server crew or class play together?"
+    },
+    {
+      "level": 3,
+      "text": "Are there leaderboards and streaks?"
+    },
+    {
+      "level": 3,
+      "text": "Is there more to play once the Daily is done?"
+    },
+    {
+      "level": 3,
+      "text": "Is it free?"
+    }
+  ],
+  "lang": "en",
+  "layouts": [
+    {
+      "blocks": [
+        {
+          "gap": 16,
+          "h": 66,
+          "pad": [
+            0,
+            32,
+            0,
+            32
+          ],
+          "per_row": 2,
+          "tag": "header",
+          "w": 1425,
+          "y": 0
+        },
+        {
+          "h": 7277,
+          "heading": "Minecraft Krillion on Crowdict: the block nobody else mined.",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 5,
+          "tag": "main",
+          "w": 1425,
+          "y": 0
+        },
+        {
+          "background": "#f6f0e1",
+          "gap": 26,
+          "h": 287,
+          "heading": "Minecraft Krillion on Crowdict: the block nobody else mined.",
+          "pad": [
+            16,
+            20,
+            12,
+            20
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 860,
+          "y": 517
+        },
+        {
+          "gap": 28,
+          "h": 34,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 816,
+          "y": 756
+        },
+        {
+          "background": "#f6f0e1e0",
+          "gap": 10,
+          "h": 60,
+          "pad": [
+            8,
+            8,
+            8,
+            18
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 820,
+          "y": 812
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 760,
+            "x": 57
+          },
+          "h": 791,
+          "heading": "Minecraft Krillion: name the Minecraft thing nobody else does",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 1312,
+          "y": 932
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 57
+          },
+          "h": 680,
+          "heading": "Rare or Crowd: how a Minecraft reply earns points",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 1312,
+          "y": 1723
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 627
+          },
+          "h": 890,
+          "heading": "What Minecraft Krillion asks about",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 2403
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 733
+          },
+          "h": 511,
+          "heading": "The daily ten: leaderboard, streak and archive",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 3293
+        },
+        {
+          "column": {
+            "max_w": 554,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 554,
+            "x": 57
+          },
+          "h": 806,
+          "heading": "Tips for a higher Minecraft Krillion score",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 3804
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 733
+          },
+          "h": 742,
+          "heading": "Play party: Minecraft Krillion for your server crew, your class or your group ch",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 4611
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 57
+          },
+          "h": 1493,
+          "heading": "Minecraft Krillion and Mineillion: players’ questions",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 5353
+        },
+        {
+          "column": {
+            "max_w": 235,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 235,
+            "x": 57
+          },
+          "h": 376,
+          "pad": [
+            32,
+            0,
+            24,
+            0
+          ],
+          "per_row": 5,
+          "tag": "footer",
+          "w": 1312,
+          "y": 6901
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 225,
+          "y": 6936
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 225,
+          "y": 6936
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 225,
+          "y": 6936
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 225,
+          "y": 6936
+        }
+      ],
+      "page_h": 7277,
+      "page_w": 1425,
+      "type": {
+        "body": 13,
+        "h1": 26,
+        "h2": 44,
+        "h3": 26
+      },
+      "width": 1440
+    },
+    {
+      "blocks": [
+        {
+          "gap": 16,
+          "h": 66,
+          "pad": [
+            0,
+            32,
+            0,
+            32
+          ],
+          "per_row": 2,
+          "tag": "header",
+          "w": 753,
+          "y": 0
+        },
+        {
+          "h": 10314,
+          "heading": "Minecraft Krillion on Crowdict: the block nobody else mined.",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 3,
+          "tag": "main",
+          "w": 753,
+          "y": 0
+        },
+        {
+          "background": "#f6f0e1",
+          "gap": 14,
+          "h": 563,
+          "heading": "Minecraft Krillion on Crowdict: the block nobody else mined.",
+          "pad": [
+            24,
+            16,
+            20,
+            16
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 753,
+          "y": 300
+        },
+        {
+          "gap": 6,
+          "h": 71,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "nav",
+          "w": 721,
+          "y": 437
+        },
+        {
+          "gap": 20,
+          "h": 88,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 721,
+          "y": 755
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 689,
+            "x": 32
+          },
+          "h": 999,
+          "heading": "Minecraft Krillion: name the Minecraft thing nobody else does",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 689,
+          "y": 895
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 32
+          },
+          "h": 750,
+          "heading": "Rare or Crowd: how a Minecraft reply earns points",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 689,
+          "y": 1894
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 32
+          },
+          "h": 1348,
+          "heading": "What Minecraft Krillion asks about",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 689,
+          "y": 2643
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 32
+          },
+          "h": 896,
+          "heading": "The daily ten: leaderboard, streak and archive",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 689,
+          "y": 3991
+        },
+        {
+          "column": {
+            "max_w": 400,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 400,
+            "x": 32
+          },
+          "h": 1036,
+          "heading": "Tips for a higher Minecraft Krillion score",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 689,
+          "y": 4887
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 32
+          },
+          "h": 1013,
+          "heading": "Play party: Minecraft Krillion for your server crew, your class or your group ch",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 689,
+          "y": 5923
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 548,
+            "x": 32
+          },
+          "h": 2538,
+          "heading": "Minecraft Krillion and Mineillion: players’ questions",
+          "pad": [
+            48,
+            0,
+            48,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 689,
+          "y": 6937
+        },
+        {
+          "column": {
+            "max_w": 235,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 235,
+            "x": 32
+          },
+          "h": 783,
+          "pad": [
+            32,
+            0,
+            24,
+            0
+          ],
+          "per_row": 1,
+          "tag": "footer",
+          "w": 689,
+          "y": 9530
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 333,
+          "y": 9702
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 333,
+          "y": 9702
+        },
+        {
+          "gap": 12,
+          "h": 211,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 333,
+          "y": 9976
+        },
+        {
+          "gap": 12,
+          "h": 211,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 333,
+          "y": 9976
+        }
+      ],
+      "page_h": 10314,
+      "page_w": 753,
+      "type": {
+        "body": 16,
+        "h1": 36,
+        "h2": 44,
+        "h3": 26
+      },
+      "width": 768
+    },
+    {
+      "blocks": [
+        {
+          "gap": 12,
+          "h": 56,
+          "pad": [
+            0,
+            14,
+            0,
+            14
+          ],
+          "per_row": 2,
+          "tag": "header",
+          "w": 390,
+          "y": 0
+        },
+        {
+          "h": 11952,
+          "heading": "Minecraft Krillion on Crowdict: the block nobody else mined.",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 4,
+          "tag": "main",
+          "w": 390,
+          "y": 0
+        },
+        {
+          "background": "#f6f0e1",
+          "gap": 9,
+          "h": 561,
+          "heading": "Minecraft Krillion on Crowdict: the block nobody else mined.",
+          "pad": [
+            15,
+            16,
+            15,
+            16
+          ],
+          "per_row": 4,
+          "tag": "section",
+          "w": 390,
+          "y": 300
+        },
+        {
+          "gap": 6,
+          "h": 71,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 4,
+          "tag": "nav",
+          "w": 358,
+          "y": 445
+        },
+        {
+          "gap": 20,
+          "h": 88,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 358,
+          "y": 758
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 1590,
+          "heading": "Minecraft Krillion: name the Minecraft thing nobody else does",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 358,
+          "y": 885
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 907,
+          "heading": "Rare or Crowd: how a Minecraft reply earns points",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 358,
+          "y": 2475
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 1709,
+          "heading": "What Minecraft Krillion asks about",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 358,
+          "y": 3381
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 817,
+          "heading": "The daily ten: leaderboard, streak and archive",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 358,
+          "y": 5090
+        },
+        {
+          "column": {
+            "max_w": 400,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 1268,
+          "heading": "Tips for a higher Minecraft Krillion score",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 358,
+          "y": 5907
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 914,
+          "heading": "Play party: Minecraft Krillion for your server crew, your class or your group ch",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 358,
+          "y": 7175
+        },
+        {
+          "column": {
+            "max_w": 548,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 358,
+            "x": 16
+          },
+          "h": 2983,
+          "heading": "Minecraft Krillion and Mineillion: players’ questions",
+          "pad": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 358,
+          "y": 8089
+        },
+        {
+          "column": {
+            "max_w": 235,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 235,
+            "x": 16
+          },
+          "h": 825,
+          "pad": [
+            32,
+            0,
+            24,
+            0
+          ],
+          "per_row": 1,
+          "tag": "footer",
+          "w": 358,
+          "y": 11127
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 167,
+          "y": 11299
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 167,
+          "y": 11299
+        },
+        {
+          "gap": 12,
+          "h": 211,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 167,
+          "y": 11573
+        },
+        {
+          "gap": 12,
+          "h": 211,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 167,
+          "y": 11573
+        },
+        {
+          "gap": 18,
+          "h": 43,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 358,
+          "y": 11885
+        }
+      ],
+      "page_h": 11952,
+      "page_w": 390,
+      "type": {
+        "body": 16,
+        "h1": 31,
+        "h2": 32,
+        "h3": 26
+      },
+      "width": 390
+    }
+  ],
+  "links": [
+    {
+      "href": "https://crowdict.com/",
+      "text": "CROWDICT"
+    },
+    {
+      "href": "https://crowdict.com/auth/sign-in",
+      "text": "SIGN IN"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Classic #43"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-krillion",
+      "text": "Minecraft #1"
+    },
+    {
+      "href": "https://crowdict.com/football-krillion",
+      "text": "Football #2"
+    },
+    {
+      "href": "https://crowdict.com/nfl-krillion",
+      "text": "NFL #3"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-krillion-unlimited",
+      "text": "∞ UNLIMITED · FREE Keep playing 10, 20 or endless prompts Play →"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-krillion/archive",
+      "text": "Archive"
+    },
+    {
+      "href": "https://crowdict.com/leaderboard",
+      "text": "Leaderboard"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-krillion",
+      "text": "How to play"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-krillion",
+      "text": "Scoring"
+    },
+    {
+      "href": "https://crowdict.com/rooms",
+      "text": "Private Rooms"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Classic #43"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-krillion",
+      "text": "Minecraft #1"
+    },
+    {
+      "href": "https://crowdict.com/football-krillion",
+      "text": "Football #2"
+    },
+    {
+      "href": "https://crowdict.com/nfl-krillion",
+      "text": "NFL #3"
+    },
+    {
+      "href": "https://crowdict.com/themes",
+      "text": "Themes ›"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-trivia",
+      "text": "Crowdict Minecraft"
+    },
+    {
+      "href": "https://crowdict.com/party",
+      "text": "Play party"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Today’s Daily"
+    },
+    {
+      "href": "https://crowdict.com/unlimited",
+      "text": "Unlimited"
+    },
+    {
+      "href": "https://crowdict.com/party",
+      "text": "Party"
+    },
+    {
+      "href": "https://crowdict.com/draft",
+      "text": "Draft"
+    },
+    {
+      "href": "https://crowdict.com/leaderboard",
+      "text": "Leaderboard"
+    },
+    {
+      "href": "https://crowdict.com/archive",
+      "text": "Archive"
+    },
+    {
+      "href": "https://crowdict.com/medical-krillion",
+      "text": "Medical Krillion"
+    },
+    {
+      "href": "https://crowdict.com/geography-krillion",
+      "text": "Geography Krillion"
+    },
+    {
+      "href": "https://crowdict.com/gd-krillion",
+      "text": "GD Krillion"
+    },
+    {
+      "href": "https://crowdict.com/nfl-krillion",
+      "text": "NFL Krillion"
+    },
+    {
+      "href": "https://crowdict.com/football-krillion",
+      "text": "Football Krillion"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-krillion",
+      "text": "Minecraft Krillion"
+    },
+    {
+      "href": "https://crowdict.com/themes",
+      "text": "All themed games"
+    },
+    {
+      "href": "https://crowdict.com/long-shot-hoops-game",
+      "text": "Crowdict NBA"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-trivia",
+      "text": "Crowdict Minecraft"
+    },
+    {
+      "href": "https://crowdict.com/games-like-farflung",
+      "text": "Crowdict Geo"
+    },
+    {
+      "href": "https://crowdict.com/app-download",
+      "text": "iPhone app"
+    },
+    {
+      "href": "https://crowdict.com/how-to-play",
+      "text": "How to play"
+    },
+    {
+      "href": "https://crowdict.com/scoring",
+      "text": "Scoring"
+    },
+    {
+      "href": "https://crowdict.com/krillion",
+      "text": "Krillion"
+    },
+    {
+      "href": "https://crowdict.com/krillion-unlimited",
+      "text": "Krillion Unlimited"
+    },
+    {
+      "href": "https://crowdict.com/krillion-multiplayer",
+      "text": "Krillion multiplayer"
+    },
+    {
+      "href": "https://crowdict.com/games-like-krillion",
+      "text": "Games like Krillion"
+    },
+    {
+      "href": "https://crowdict.com/about",
+      "text": "About"
+    },
+    {
+      "href": "https://crowdict.com/contact",
+      "text": "Contact"
+    },
+    {
+      "href": "https://crowdict.com/suggest",
+      "text": "Share an idea"
+    },
+    {
+      "href": "https://crowdict.com/privacy",
+      "text": "Privacy"
+    },
+    {
+      "href": "https://crowdict.com/terms",
+      "text": "Terms"
+    },
+    {
+      "href": "https://crowdict.com/llms.txt",
+      "text": "llms.txt"
+    }
+  ],
+  "outline": [
+    {
+      "box": {
+        "h": 66,
+        "w": 1425,
+        "x": 0,
+        "y": 0
+      },
+      "color": "#f6f0e1",
+      "depth": 5,
+      "display": "flex",
+      "flex": "row",
+      "font": "16px 400",
+      "tag": "header"
+    },
+    {
+      "box": {
+        "h": 44,
+        "w": 118,
+        "x": 32,
+        "y": 11
+      },
+      "color": "#fbf8ed",
+      "depth": 7,
+      "font": "22px 700",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "CROWDICT"
+    },
+    {
+      "background": "#f6f0e1",
+      "box": {
+        "h": 44,
+        "w": 44,
+        "x": 1158,
+        "y": 11
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "20px 400",
+      "tag": "button",
+      "text": "☾"
+    },
+    {
+      "background": "#ebe2cc",
+      "box": {
+        "h": 44,
+        "w": 85,
+        "x": 1210,
+        "y": 11
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "12px 600",
+      "href": "https://crowdict.com/auth/sign-in",
+      "tag": "a",
+      "text": "SIGN IN"
+    },
+    {
+      "background": "#ebe2cc",
+      "box": {
+        "h": 44,
+        "w": 89,
+        "x": 1304,
+        "y": 11
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "12px 600",
+      "tag": "button",
+      "text": "MENU ☰"
+    },
+    {
+      "box": {
+        "h": 7277,
+        "w": 1425,
+        "x": 0,
+        "y": 0
+      },
+      "color": "#1c1a17",
+      "depth": 5,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "main"
+    },
+    {
+      "box": {
+        "h": 72,
+        "w": 72,
+        "x": 677,
+        "y": 306
+      },
+      "color": "#1c1a17",
+      "depth": 11,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "background": "#f6f0e1",
+      "box": {
+        "h": 287,
+        "w": 860,
+        "x": 283,
+        "y": 517
+      },
+      "color": "#1c1a17",
+      "depth": 11,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "390px 400px",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 65,
+        "w": 390,
+        "x": 305,
+        "y": 561
+      },
+      "color": "#1c1a17",
+      "depth": 13,
+      "font": "26px 500",
+      "id": "mk-title",
+      "tag": "h1",
+      "text": "Minecraft Krillion on Crowdict: the block nobody else mined."
+    },
+    {
+      "box": {
+        "h": 35,
+        "w": 390,
+        "x": 305,
+        "y": 633
+      },
+      "color": "#5e5848",
+      "depth": 13,
+      "font": "13px 500",
+      "tag": "p",
+      "text": "Type a mob, a block or an item that few other players will come up with. Ten prompts, up to 30 seconds each, no sign-up."
+    },
+    {
+      "box": {
+        "h": 55,
+        "w": 400,
+        "x": 721,
+        "y": 535
+      },
+      "color": "#1c1a17",
+      "depth": 13,
+      "font": "16px 400",
+      "role": "group",
+      "tag": "div",
+      "text": "Crowd Most common answer wins Rare Rarest answer wins"
+    },
+    {
+      "background": "#ebe2cc",
+      "box": {
+        "h": 55,
+        "w": 196,
+        "x": 721,
+        "y": 535
+      },
+      "color": "#1c1a17",
+      "depth": 14,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "Crowd Most common answer wins"
+    },
+    {
+      "background": "#111111",
+      "box": {
+        "h": 55,
+        "w": 196,
+        "x": 925,
+        "y": 535
+      },
+      "color": "#ffffff",
+      "depth": 14,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "Rare Rarest answer wins"
+    },
+    {
+      "background": "#5fe0b5",
+      "box": {
+        "h": 48,
+        "w": 196,
+        "x": 721,
+        "y": 598
+      },
+      "color": "#111111",
+      "depth": 14,
+      "font": "16px 800",
+      "tag": "button",
+      "text": "Play party"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 18,
+        "x": 765,
+        "y": 615
+      },
+      "color": "#111111",
+      "depth": 15,
+      "font": "16px 800",
+      "tag": "svg"
+    },
+    {
+      "background": "#ffd34d",
+      "box": {
+        "h": 48,
+        "w": 196,
+        "x": 925,
+        "y": 598
+      },
+      "color": "#111111",
+      "depth": 14,
+      "font": "16px 800",
+      "tag": "button",
+      "text": "Play solo"
+    },
+    {
+      "box": {
+        "h": 13,
+        "w": 13,
+        "x": 977,
+        "y": 615
+      },
+      "color": "#111111",
+      "depth": 15,
+      "font": "16px 800",
+      "tag": "svg"
+    },
+    {
+      "background": "#ebe2cc",
+      "box": {
+        "h": 79,
+        "w": 400,
+        "x": 721,
+        "y": 654
+      },
+      "color": "#1c1a17",
+      "depth": 13,
+      "font": "16px 400",
+      "href": "https://crowdict.com/minecraft-krillion-unlimited",
+      "tag": "a",
+      "text": "∞ UNLIMITED · FREE Keep playing 10, 20 or endless prompts Play →"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 816,
+        "x": 305,
+        "y": 756
+      },
+      "color": "#1c1a17",
+      "depth": 13,
+      "display": "flex",
+      "flex": "row",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 53,
+        "x": 305,
+        "y": 756
+      },
+      "color": "#1c1a17",
+      "depth": 14,
+      "font": "14px 700",
+      "href": "https://crowdict.com/minecraft-krillion/archive",
+      "tag": "a",
+      "text": "Archive"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 88,
+        "x": 385,
+        "y": 756
+      },
+      "color": "#1c1a17",
+      "depth": 14,
+      "font": "14px 700",
+      "href": "https://crowdict.com/leaderboard",
+      "tag": "a",
+      "text": "Leaderboard"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 80,
+        "x": 501,
+        "y": 756
+      },
+      "color": "#5e5848",
+      "depth": 15,
+      "font": "14px 700",
+      "href": "https://crowdict.com/minecraft-krillion",
+      "tag": "a",
+      "text": "How to play"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 52,
+        "x": 609,
+        "y": 756
+      },
+      "color": "#5e5848",
+      "depth": 15,
+      "font": "14px 700",
+      "href": "https://crowdict.com/minecraft-krillion",
+      "tag": "a",
+      "text": "Scoring"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 97,
+        "x": 689,
+        "y": 756
+      },
+      "color": "#5e5848",
+      "depth": 14,
+      "font": "14px 700",
+      "href": "https://crowdict.com/rooms",
+      "tag": "a",
+      "text": "Private Rooms"
+    },
+    {
+      "background": "#f6f0e1e0",
+      "box": {
+        "h": 60,
+        "w": 820,
+        "x": 303,
+        "y": 812
+      },
+      "color": "#1c1a17",
+      "depth": 11,
+      "display": "flex",
+      "flex": "row",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 469,
+        "x": 486,
+        "y": 822
+      },
+      "color": "#1c1a17",
+      "depth": 13,
+      "display": "flex",
+      "flex": "row",
+      "font": "16px 400",
+      "tag": "ul"
+    },
+    {
+      "background": "#f6f0e1",
+      "box": {
+        "h": 36,
+        "w": 110,
+        "x": 486,
+        "y": 824
+      },
+      "color": "#1c1a17",
+      "depth": 15,
+      "font": "14px 700",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Classic #43"
+    },
+    {
+      "background": "#1c1a17",
+      "box": {
+        "h": 36,
+        "w": 118,
+        "x": 603,
+        "y": 824
+      },
+      "color": "#f6f0e1",
+      "depth": 15,
+      "font": "14px 700",
+      "href": "https://crowdict.com/minecraft-krillion",
+      "tag": "a",
+      "text": "Minecraft #1"
+    },
+    {
+      "background": "#f6f0e1",
+      "box": {
+        "h": 36,
+        "w": 106,
+        "x": 727,
+        "y": 824
+      },
+      "color": "#1c1a17",
+      "depth": 15,
+      "font": "14px 700",
+      "href": "https://crowdict.com/football-krillion",
+      "tag": "a",
+      "text": "Football #2"
+    },
+    {
+      "background": "#f6f0e1",
+      "box": {
+        "h": 36,
+        "w": 77,
+        "x": 839,
+        "y": 824
+      },
+      "color": "#1c1a17",
+      "depth": 15,
+      "font": "14px 700",
+      "href": "https://crowdict.com/nfl-krillion",
+      "tag": "a",
+      "text": "NFL #3"
+    },
+    {
+      "background": "#f5c94a",
+      "box": {
+        "h": 36,
+        "w": 56,
+        "x": 961,
+        "y": 824
+      },
+      "color": "#111111",
+      "depth": 13,
+      "font": "14px 700",
+      "tag": "button",
+      "text": "All 8"
+    },
+    {
+      "background": "#1c1a17",
+      "box": {
+        "h": 38,
+        "w": 86,
+        "x": 1027,
+        "y": 823
+      },
+      "color": "#f6f0e1",
+      "depth": 12,
+      "font": "13px 700",
+      "href": "https://crowdict.com/themes",
+      "tag": "a",
+      "text": "Themes ›"
+    },
+    {
+      "box": {
+        "h": 1,
+        "w": 1,
+        "x": -1,
+        "y": -1
+      },
+      "color": "#1c1a17",
+      "depth": 11,
+      "font": "16px 400",
+      "tag": "p"
+    },
+    {
+      "box": {
+        "h": 791,
+        "w": 1312,
+        "x": 57,
+        "y": 932
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 1147,
+        "x": 57,
+        "y": 999
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "44px 700",
+      "id": "how",
+      "tag": "h2",
+      "text": "Minecraft Krillion: name the Minecraft thing nobody else does"
+    },
+    {
+      "box": {
+        "h": 128,
+        "w": 760,
+        "x": 57,
+        "y": 1075
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 400",
+      "tag": "p",
+      "text": "Minecraft Krillion, which some players call Mineillion, is Crowdict’s daily Minecraft trivia. Each prompt sketches a set, say mobs that drop bones or blocks found only in the End, and you reply with o"
+    },
+    {
+      "box": {
+        "h": 96,
+        "w": 760,
+        "x": 57,
+        "y": 1219
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 400",
+      "tag": "p",
+      "text": "It suits people who know Minecraft past the first night: mob drops, biome oddities, brewing recipes, names of old updates. There is nothing to pay or download, it runs in any browser, phone or desktop"
+    },
+    {
+      "box": {
+        "h": 64,
+        "w": 760,
+        "x": 57,
+        "y": 1331
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "22px 400",
+      "tag": "p",
+      "text": "Rather go level by level? Crowdict Minecraft offers ten levels of Minecraft questions, while this page gives one shared set daily."
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 177,
+        "x": 273,
+        "y": 1335
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "22px 400",
+      "href": "https://crowdict.com/minecraft-trivia",
+      "tag": "a",
+      "text": "Crowdict Minecraft"
+    },
+    {
+      "box": {
+        "h": 187,
+        "w": 1312,
+        "x": 57,
+        "y": 1430
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "416px 416px 416px",
+      "tag": "ol"
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 416,
+        "x": 57,
+        "y": 1477
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "A prompt describes a set"
+    },
+    {
+      "box": {
+        "h": 102,
+        "w": 416,
+        "x": 57,
+        "y": 1515
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Each prompt wants one member of a Minecraft set: a mob with a certain drop, a block from one dimension, an enchantment for one tool. Most sets hold dozens of correct replies."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 416,
+        "x": 505,
+        "y": 1477
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Half a minute to reply"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 416,
+        "x": 505,
+        "y": 1515
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Get one reply in before the bar empties. No options, no hints: just what stuck with you from survival worlds, creative builds and late nights on the wiki."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 416,
+        "x": 953,
+        "y": 1477
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "See what the server said"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 416,
+        "x": 953,
+        "y": 1515
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Your reply then lands among everything other players entered. Ten prompts form a Daily, and their points summed are your day's result."
+    },
+    {
+      "box": {
+        "h": 29,
+        "w": 616,
+        "x": 57,
+        "y": 1646
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "20px 400",
+      "tag": "p",
+      "text": "A whole Daily takes around five minutes, less than one in-game day."
+    },
+    {
+      "box": {
+        "h": 680,
+        "w": 1312,
+        "x": 57,
+        "y": 1723
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 922,
+        "x": 57,
+        "y": 1790
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "44px 700",
+      "id": "modes",
+      "tag": "h2",
+      "text": "Rare or Crowd: how a Minecraft reply earns points"
+    },
+    {
+      "box": {
+        "h": 140,
+        "w": 548,
+        "x": 57,
+        "y": 1866
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Rare, the Krillion-style scoring, is selected when you land: your reply is measured against what real players entered, and a correct reply few of them thought of earns the most. Pick Crowd before you "
+    },
+    {
+      "box": {
+        "h": 890,
+        "w": 1312,
+        "x": 57,
+        "y": 2403
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 654,
+        "x": 57,
+        "y": 2470
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "44px 700",
+      "id": "prompts",
+      "tag": "h2",
+      "text": "What Minecraft Krillion asks about"
+    },
+    {
+      "box": {
+        "h": 354,
+        "w": 530,
+        "x": 57,
+        "y": 2546
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "picture"
+    },
+    {
+      "alt": "Minecraft Krillion's start card on Crowdict over the pixel forest: Daily #1 counting down, Rare selected, Play party and",
+      "background": "#ebe2cc",
+      "box": {
+        "h": 354,
+        "w": 530,
+        "x": 57,
+        "y": 2546
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/minecraft-krillion/start.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 112,
+        "w": 548,
+        "x": 627,
+        "y": 2546
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "A day blends several kinds of prompt, so a single round may hop from mob drops to the End to update names. Below are prompts in the style of the game, grouped by kind. Their solutions are left out on "
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 357,
+        "x": 627,
+        "y": 2674
+      },
+      "color": "#3f7a2a",
+      "depth": 12,
+      "font": "12px 500",
+      "tag": "h3",
+      "text": "MOBS"
+    },
+    {
+      "box": {
+        "h": 75,
+        "w": 357,
+        "x": 627,
+        "y": 2701
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "357px",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 357,
+        "x": 1012,
+        "y": 2674
+      },
+      "color": "#3f7a2a",
+      "depth": 12,
+      "font": "12px 500",
+      "tag": "h3",
+      "text": "BLOCKS"
+    },
+    {
+      "box": {
+        "h": 75,
+        "w": 357,
+        "x": 1012,
+        "y": 2701
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "357px",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 357,
+        "x": 627,
+        "y": 2799
+      },
+      "color": "#3f7a2a",
+      "depth": 12,
+      "font": "12px 500",
+      "tag": "h3",
+      "text": "ITEMS & GEAR"
+    },
+    {
+      "box": {
+        "h": 75,
+        "w": 357,
+        "x": 627,
+        "y": 2825
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "357px",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 357,
+        "x": 1012,
+        "y": 2799
+      },
+      "color": "#3f7a2a",
+      "depth": 12,
+      "font": "12px 500",
+      "tag": "h3",
+      "text": "BIOMES & STRUCTURES"
+    },
+    {
+      "box": {
+        "h": 75,
+        "w": 357,
+        "x": 1012,
+        "y": 2825
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "357px",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 357,
+        "x": 627,
+        "y": 2923
+      },
+      "color": "#3f7a2a",
+      "depth": 12,
+      "font": "12px 500",
+      "tag": "h3",
+      "text": "CRAFTING & SMELTING"
+    },
+    {
+      "box": {
+        "h": 75,
+        "w": 357,
+        "x": 627,
+        "y": 2949
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "357px",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 357,
+        "x": 1012,
+        "y": 2923
+      },
+      "color": "#3f7a2a",
+      "depth": 12,
+      "font": "12px 500",
+      "tag": "h3",
+      "text": "ENCHANTING & BREWING"
+    },
+    {
+      "box": {
+        "h": 75,
+        "w": 357,
+        "x": 1012,
+        "y": 2949
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "357px",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 357,
+        "x": 627,
+        "y": 3047
+      },
+      "color": "#3f7a2a",
+      "depth": 12,
+      "font": "12px 500",
+      "tag": "h3",
+      "text": "MECHANICS"
+    },
+    {
+      "box": {
+        "h": 75,
+        "w": 357,
+        "x": 627,
+        "y": 3074
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "357px",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 357,
+        "x": 1012,
+        "y": 3047
+      },
+      "color": "#3f7a2a",
+      "depth": 12,
+      "font": "12px 500",
+      "tag": "h3",
+      "text": "VERSIONS & HISTORY"
+    },
+    {
+      "box": {
+        "h": 75,
+        "w": 357,
+        "x": 1012,
+        "y": 3074
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "357px",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 56,
+        "w": 548,
+        "x": 627,
+        "y": 3173
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Minecraft shifts with each update, so when a prompt hinges on a version or an edition, its wording names it."
+    },
+    {
+      "box": {
+        "h": 511,
+        "w": 1312,
+        "x": 57,
+        "y": 3293
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 828,
+        "x": 57,
+        "y": 3360
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "44px 700",
+      "id": "daily",
+      "tag": "h2",
+      "text": "The daily ten: leaderboard, streak and archive"
+    },
+    {
+      "box": {
+        "h": 273,
+        "w": 636,
+        "x": 57,
+        "y": 3436
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "picture"
+    },
+    {
+      "alt": "The Minecraft Krillion Archive on Crowdict, where every earlier numbered Daily waits to be replayed in Rare or Crowd",
+      "background": "#ebe2cc",
+      "box": {
+        "h": 273,
+        "w": 636,
+        "x": 57,
+        "y": 3436
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/minecraft-krillion/archive.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 140,
+        "w": 548,
+        "x": 733,
+        "y": 3436
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Each date carries one numbered set: four prompts for anyone who plays, four that dig deeper, two for the redstone engineers. All players get the identical ten, so the rankings compare like with like. "
+    },
+    {
+      "box": {
+        "h": 112,
+        "w": 548,
+        "x": 733,
+        "y": 3592
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Keep coming back and your run of days grows on the start card. Skipped a day? The Archive still holds it, but replays never touch streaks or rankings. When you are done, send a challenge link: your fr"
+    },
+    {
+      "box": {
+        "h": 806,
+        "w": 1312,
+        "x": 57,
+        "y": 3804
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 752,
+        "x": 57,
+        "y": 3871
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "44px 700",
+      "id": "tips",
+      "tag": "h2",
+      "text": "Tips for a higher Minecraft Krillion score"
+    },
+    {
+      "box": {
+        "h": 464,
+        "w": 1312,
+        "x": 57,
+        "y": 4099
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "640px 640px",
+      "tag": "ol"
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 640,
+        "x": 57,
+        "y": 4146
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Let the obvious one pass"
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 640,
+        "x": 57,
+        "y": 4183
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Whatever mob or block jumps out first jumps out for everybody. In Rare, give it a couple more seconds and go one layer down."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 640,
+        "x": 729,
+        "y": 4146
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Scroll creative mode in your head"
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 640,
+        "x": 729,
+        "y": 4183
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Picture the creative tabs one by one: building blocks, redstone, food, combat. The tabs you seldom open are where uncommon replies sit."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 640,
+        "x": 57,
+        "y": 4310
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Mind each qualifier"
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 640,
+        "x": 57,
+        "y": 4348
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Hostile or neutral, Overworld or End, crafted or found: every qualifier narrows the set. A near miss still misses, so take in the whole line before typing."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 640,
+        "x": 729,
+        "y": 4310
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Spelling can be loose"
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 640,
+        "x": 729,
+        "y": 4348
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Plurals, shortened names and small slips are accepted. Use the timer for remembering, not for perfect spelling."
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 640,
+        "x": 57,
+        "y": 4474
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "26px 500",
+      "tag": "h3",
+      "text": "Flag a wrong rejection"
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 640,
+        "x": 57,
+        "y": 4512
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Certain your reply fits but it was rejected? Use report on the reveal. Every report is read by a person, and fitting replies get added."
+    },
+    {
+      "box": {
+        "h": 742,
+        "w": 1312,
+        "x": 57,
+        "y": 4611
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 112,
+        "w": 1312,
+        "x": 57,
+        "y": 4704
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "54px 600",
+      "id": "lobby",
+      "tag": "h2",
+      "text": "Play party: Minecraft Krillion for your server crew, your class or your group chat"
+    },
+    {
+      "box": {
+        "h": 425,
+        "w": 636,
+        "x": 57,
+        "y": 4844
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "picture"
+    },
+    {
+      "alt": "Minecraft Krillion Unlimited's start card on Crowdict: Rare picked, the 10, 20 and Endless lengths, and the Play party b",
+      "background": "#ebe2cc",
+      "box": {
+        "h": 425,
+        "w": 636,
+        "x": 57,
+        "y": 4844
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/minecraft-krillion/unlimited.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 112,
+        "w": 548,
+        "x": 733,
+        "y": 4844
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Play party opens a live room of Minecraft prompts. Paste its link into your server’s Discord or show the code on a classroom screen. People hop in from their own phones, no account needed,, and every "
+    },
+    {
+      "box": {
+        "h": 56,
+        "w": 548,
+        "x": 733,
+        "y": 4972
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "When the timer ends, all replies appear together, and the debate begins over who truly knew that drop and who guessed."
+    },
+    {
+      "background": "#1c1a17",
+      "box": {
+        "h": 48,
+        "w": 128,
+        "x": 733,
+        "y": 5052
+      },
+      "color": "#f6f0e1",
+      "depth": 10,
+      "font": "16px 600",
+      "href": "https://crowdict.com/party",
+      "tag": "a",
+      "text": "Play party"
+    },
+    {
+      "box": {
+        "h": 1493,
+        "w": 1312,
+        "x": 57,
+        "y": 5353
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 963,
+        "x": 57,
+        "y": 5420
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "44px 700",
+      "id": "faq",
+      "tag": "h2",
+      "text": "Minecraft Krillion and Mineillion: players’ questions"
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 57,
+        "y": 5515
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "What is Minecraft Krillion?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 57,
+        "y": 5552
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "A free daily Minecraft trivia game on Crowdict. Every prompt sketches a set, like hostile mobs, ores or Nether blocks, and you type one thing that is in it."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 737,
+        "y": 5515
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Is Minecraft Krillion the same as Mineillion?"
+    },
+    {
+      "box": {
+        "h": 56,
+        "w": 548,
+        "x": 737,
+        "y": 5552
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Yes. Mineillion, Minecraft plus Krillion squeezed into one word, is another name players use when they look for this game. Both mean this daily."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 57,
+        "y": 5695
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Is Minecraft Krillion made by Krillion, Mojang or Microsoft?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 57,
+        "y": 5732
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "No. Crowdict built this fan game on its own, so the game is not affiliated with Krillion, and not affiliated with Mojang or Microsoft, the makers of Minecraft."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 737,
+        "y": 5695
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "How much Minecraft do I need to know?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 737,
+        "y": 5732
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "A few evenings of survival is enough to start. Each day four prompts suit anyone, four go further into the game, and two are for people who read changelogs for fun."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 57,
+        "y": 5875
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "How does a round work?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 57,
+        "y": 5912
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "You see a prompt, you have thirty seconds to enter a single reply, then the reveal shows it next to what others entered. Points from all ten prompts make your daily total."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 737,
+        "y": 5875
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "What do Rare and Crowd mean?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 737,
+        "y": 5912
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Rare comes on by default and favours correct replies that few people give, so a forgotten block outscores a famous one. Crowd favours the replies people give most."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 57,
+        "y": 6055
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Java or Bedrock?"
+    },
+    {
+      "box": {
+        "h": 56,
+        "w": 548,
+        "x": 57,
+        "y": 6092
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Both are fine. Prompts are about what is in the game, and if something only exists in one edition the prompt's wording says which."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 737,
+        "y": 6055
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Do spellings and plurals matter?"
+    },
+    {
+      "box": {
+        "h": 56,
+        "w": 548,
+        "x": 737,
+        "y": 6092
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Hardly. Singular or plural is fine, well-known short names count, and one wrong letter in a longer name is forgiven."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 57,
+        "y": 6207
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Is there a Minecraft trivia game with levels too?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 57,
+        "y": 6244
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Yes. Crowdict Minecraft on /minecraft-trivia has ten levels to play whenever you like. Minecraft Krillion is the daily one, a single set shared each day."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 737,
+        "y": 6207
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Can my server crew or class play together?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 737,
+        "y": 6244
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Sure. Start a Play party room and send the link round. People join from phones or laptops, all of them get each prompt simultaneously, and no one signs up."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 57,
+        "y": 6387
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Are there leaderboards and streaks?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 57,
+        "y": 6424
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Yes. Every date has separate Rare and Crowd rankings, and your streak of consecutive days shows on the start card, with links to the Leaderboard and the Archive beneath it."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 737,
+        "y": 6387
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Is there more to play once the Daily is done?"
+    },
+    {
+      "box": {
+        "h": 84,
+        "w": 548,
+        "x": 737,
+        "y": 6424
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "There is. Minecraft Krillion Unlimited deals fresh runs on demand, of 10, 20 or endless prompts. Only the numbered Daily feeds the rankings and your streak."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 632,
+        "x": 57,
+        "y": 6567
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "17px 500",
+      "tag": "h3",
+      "text": "Is it free?"
+    },
+    {
+      "box": {
+        "h": 56,
+        "w": 548,
+        "x": 57,
+        "y": 6604
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Completely. It works in the browser on phones and computers, with nothing to install and no login to make."
+    },
+    {
+      "box": {
+        "h": 90,
+        "w": 479,
+        "x": 57,
+        "y": 6708
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "Minecraft Krillion is a fan-made Crowdict game, not affiliated with Krillion (krillion.io), and not affiliated with Mojang or Microsoft. Minecraft belongs to Mojang; its terms appear here only to desc"
+    },
+    {
+      "box": {
+        "h": 376,
+        "w": 1312,
+        "x": 57,
+        "y": 6901
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "footer"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 235,
+        "x": 57,
+        "y": 6993
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Ten questions. Countless ways to think."
+    },
+    {
+      "box": {
+        "h": 242,
+        "w": 225,
+        "x": 396,
+        "y": 6936
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 33,
+        "x": 396,
+        "y": 6936
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "PLAY"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 86,
+        "x": 396,
+        "y": 6969
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Today’s Daily"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 63,
+        "x": 396,
+        "y": 7001
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/unlimited",
+      "tag": "a",
+      "text": "Unlimited"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 35,
+        "x": 396,
+        "y": 7032
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/party",
+      "tag": "a",
+      "text": "Party"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 33,
+        "x": 396,
+        "y": 7064
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/draft",
+      "tag": "a",
+      "text": "Draft"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 84,
+        "x": 396,
+        "y": 7096
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/leaderboard",
+      "tag": "a",
+      "text": "Leaderboard"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 51,
+        "x": 396,
+        "y": 7127
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/archive",
+      "tag": "a",
+      "text": "Archive"
+    },
+    {
+      "box": {
+        "h": 242,
+        "w": 225,
+        "x": 645,
+        "y": 6936
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 131,
+        "x": 645,
+        "y": 6936
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "KRILLION DAILIES"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 102,
+        "x": 645,
+        "y": 6969
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/medical-krillion",
+      "tag": "a",
+      "text": "Medical Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 122,
+        "x": 645,
+        "y": 7001
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/geography-krillion",
+      "tag": "a",
+      "text": "Geography Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 70,
+        "x": 645,
+        "y": 7032
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/gd-krillion",
+      "tag": "a",
+      "text": "GD Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 76,
+        "x": 645,
+        "y": 7064
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/nfl-krillion",
+      "tag": "a",
+      "text": "NFL Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 103,
+        "x": 645,
+        "y": 7096
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/football-krillion",
+      "tag": "a",
+      "text": "Football Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 113,
+        "x": 645,
+        "y": 7127
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/minecraft-krillion",
+      "tag": "a",
+      "text": "Minecraft Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 118,
+        "x": 645,
+        "y": 7159
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/themes",
+      "tag": "a",
+      "text": "All themed games"
+    },
+    {
+      "box": {
+        "h": 242,
+        "w": 225,
+        "x": 894,
+        "y": 6936
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 82,
+        "x": 894,
+        "y": 6936
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "MORE GAMES"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 93,
+        "x": 894,
+        "y": 6969
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/long-shot-hoops-game",
+      "tag": "a",
+      "text": "Crowdict NBA"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 126,
+        "x": 894,
+        "y": 7001
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/minecraft-trivia",
+      "tag": "a",
+      "text": "Crowdict Minecraft"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 90,
+        "x": 894,
+        "y": 7032
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/games-like-farflung",
+      "tag": "a",
+      "text": "Crowdict Geo"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 74,
+        "x": 894,
+        "y": 7064
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/app-download",
+      "tag": "a",
+      "text": "iPhone app"
+    },
+    {
+      "box": {
+        "h": 242,
+        "w": 225,
+        "x": 1143,
+        "y": 6936
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 122,
+        "x": 1143,
+        "y": 6936
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "KRILLION GUIDES"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 77,
+        "x": 1143,
+        "y": 6969
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/how-to-play",
+      "tag": "a",
+      "text": "How to play"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 51,
+        "x": 1143,
+        "y": 7001
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/scoring",
+      "tag": "a",
+      "text": "Scoring"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 46,
+        "x": 1143,
+        "y": 7032
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/krillion",
+      "tag": "a",
+      "text": "Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 112,
+        "x": 1143,
+        "y": 7064
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/krillion-unlimited",
+      "tag": "a",
+      "text": "Krillion Unlimited"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 124,
+        "x": 1143,
+        "y": 7096
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/krillion-multiplayer",
+      "tag": "a",
+      "text": "Krillion multiplayer"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 122,
+        "x": 1143,
+        "y": 7127
+      },
+      "color": "#1c1a17",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/games-like-krillion",
+      "tag": "a",
+      "text": "Games like Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 410,
+        "x": 959,
+        "y": 7233
+      },
+      "color": "#5e5848",
+      "depth": 9,
+      "display": "flex",
+      "flex": "row",
+      "font": "12px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 40,
+        "x": 959,
+        "y": 7233
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/about",
+      "tag": "a",
+      "text": "About"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 52,
+        "x": 1017,
+        "y": 7233
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/contact",
+      "tag": "a",
+      "text": "Contact"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 89,
+        "x": 1087,
+        "y": 7233
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/suggest",
+      "tag": "a",
+      "text": "Share an idea"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 49,
+        "x": 1194,
+        "y": 7233
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/privacy",
+      "tag": "a",
+      "text": "Privacy"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 41,
+        "x": 1261,
+        "y": 7233
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/terms",
+      "tag": "a",
+      "text": "Terms"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 48,
+        "x": 1320,
+        "y": 7233
+      },
+      "color": "#5e5848",
+      "depth": 10,
+      "font": "14px 500",
+      "href": "https://crowdict.com/llms.txt",
+      "tag": "a",
+      "text": "llms.txt"
+    }
+  ],
+  "page": {
+    "h": 7277,
+    "w": 1425
+  },
+  "text": "CROWDICT Minecraft Krillion Rare ☾ SIGN IN MENU ☰ MINECRAFT KRILLION #1 · THU 26 NOV Minecraft Krillion on Crowdict: the block nobody else mined. Type a mob, a block or an item that few other players will come up with. Ten prompts, up to 30 seconds each, no sign-up. 879 played #1 35/100 average score 6h 56m new prompts in Crowd Most common answer wins Rare Rarest answer wins Play party Play solo ∞ UNLIMITED · FREE Keep playing 10, 20 or endless prompts Play → Archive Leaderboard How to play Scoring Private Rooms 8 DAILIES TODAY · 0 DONE Classic #43 Minecraft #1 Football #2 NFL #3 All 8 Themes › Minecraft Krillion: name the Minecraft thing nobody else does MINECRAFT · FREE Minecraft Krillion, which some players call Mineillion, is Crowdict’s daily Minecraft trivia. Each prompt sketches a set, say mobs that drop bones or blocks found only in the End, and you reply with one thing inside it. Many replies are correct; deciding which to give is where the game lives. It suits people who know Minecraft past the first night: mob drops, biome oddities, brewing recipes, names of old updates. There is nothing to pay or download, it runs in any browser, phone or desktop, and you never create an account. Rather go level by level? Crowdict Minecraft offers ten levels of Minecraft questions, while this page gives one shared set daily. SPAWN A prompt describes a set Each prompt wants one member of a Minecraft set: a mob with a certain drop, a block from one dimension, an enchantment for one tool. Most sets hold dozens of correct replies. MINE Half a minute to reply Get one reply in before the bar empties. No options, no hints: just what stuck with you from survival worlds, creative builds and late nights on the wiki. DROP See what the server said Your reply then lands among everything other players entered. Ten prompts form a Daily, and their points summed are your day's result. A whole Daily takes around five minutes, less than one in-game day. Rare or Crowd: how a Minecraft reply earns points TWO WAYS TO SCORE Rare, the Krillion-style scoring, is selected when you land: your reply is measured against what real players entered, and a correct reply few of them thought of earns the most. Pick Crowd before you begin and the most popular correct reply wins instead. Same prompts in both; only the reply that pays best moves. Side by side Rare Crowd PAYS FOR Something correct that hardly anyone enters. Something correct that lots of people enter. PLAYS LIKE Digging up the block you used once in a build years back. Guessing what a full lobby would spam in chat. CHOOSE IT TO Show how far your Minecraft knowledge reaches. Selected by default. Test how well you can read a typical player. What Minecraft Krillion asks about PROMPTS ONLY, NO SOLUTIONS A day blends several kinds of prompt, so a single round may hop from mob drops to the End to update names. Below are prompts in the style of the game, grouped by kind. Their solutions are left out on purpose: those are for you to find. MOBS Name a Minecraft mob that is hostile to players (as of November 2026) BLOCKS Name a Minecraft block that falls when nothing holds it up ITEMS & GEAR Name something a player can eat or drink in Minecraft BIOMES & STRUCTURES Name a structure that can generate in a Minecraft world (as of November 2026) CRAFTING & SMELTING Name something crafted with iron ingots in Minecraft ENCHANTING & BREWING Name a Minecraft status effect (as of November 2026) MECHANICS Name a way a Minecraft player can lose health VERSIONS & HISTORY Name a mob that was on the ballot in a Minecraft Mob Vote Minecraft shifts with each update, so when a prompt hinges on a version or an edition, its wording names it. The daily ten: leaderboard, streak and archive A NEW NUMBERED SET EVERY DAY Each date carries one numbered set: four prompts for anyone who plays, four that dig deeper, two for the redstone engineers. All players get the identical ten, so the rankings compare like with like. Rare and Crowd each keep a separate ranking per day, and your name is on it the moment you are through. Keep coming back and your run of days grows on the start card. Skipped a day? The Archive still holds it, but replays never touch streaks or rankings. When you are done, send a challenge link: your friend plays your exact ten and the totals settle who knows Minecraft better. Tips for a higher Minecraft Krillion score FIVE HABITS The first mob to cross your mind crosses every player’s mind. Let the obvious one pass Whatever mob or block jumps out first jumps out for everybody. In Rare, give it a couple more seconds and go one layer down. Scroll creative mode in your head Picture the creative tabs one by one: building blocks, redstone, food, combat. The tabs you seldom open are where uncommon replies sit. Mind each qualifier Hostile or neutral, Overworld or End, crafted or found: every qualifier narrows the set. A near miss still misses, so take in the whole line before typing. Spelling can be loose Plurals, shortened names and small slips are accepted. Use the timer for remembering, not for perfect spelling. Flag a wrong rejection Certain your reply fits but it was rejected? Use report on the reveal. Every report is read by a person, and fitting replies get added. GROUP PLAY · ONE ROOM Play party: Minecraft Krillion for your server crew, your class or your group chat Play party opens a live room of Minecraft prompts. Paste its link into your server’s Discord or show the code on a classroom screen. People hop in from their own phones, no account needed,, and every prompt hits the room at the same moment. When the timer ends, all replies appear together, and the debate begins over who truly knew that drop and who guessed. Play party Minecraft Krillion and Mineillion: players’ questions BEFORE YOU START What is Minecraft Krillion? A free daily Minecraft trivia game on Crowdict. Every prompt sketches a set, like hostile mobs, ores or Nether blocks, and you type one thing that is in it. Is Minecraft Krillion the same as Mineillion? Yes. Mineillion, Minecraft plus Krillion squeezed into one word, is another name players use when they look for this game. Both mean this daily. Is Minecraft Krillion made by Krillion, Mojang or Microsoft? No. Crowdict built this fan game on its own, so the game is not affiliated with Krillion, and not affiliated with Mojang or Microsoft, the makers of Minecraft. How much Minecraft do I need to know? A few evenings of survival is enough to start. Each day four prompts suit anyone, four go further into the game, and two are for people who read changelogs for fun. How does a round work? You see a prompt, you have thirty seconds to enter a single reply, then the reveal shows it next to what others entered. Points from all ten prompts make your daily total. What do Rare and Crowd mean? Rare comes on by default and favours correct replies that few people give, so a forgotten block outscores a famous one. Crowd favours the replies people give most. Java or Bedrock? Both are fine. Prompts are about what is in the game, and if something only exists in one edition the prompt's wording says which. Do spellings and plurals matter? Hardly. Singular or plural is fine, well-known short names count, and one wrong letter in a longer name is forgiven. Is there a Minecraft trivia game with levels too? Yes. Crowdict Minecraft on /minecraft-trivia has ten levels to play whenever you like. Minecraft Krillion is the daily one, a single set shared each day. Can my server crew or class play together? Sure. Start a Play party room and send the link round. People join from phones or laptops, all of them get each prompt simultaneously, and no one signs up. Are there leaderboards and streaks? Yes. Every date has separate Rare and Crowd rankings, and your streak of consecutive days shows on the start card, with links to the Leaderboard and the Archive beneath it. Is there more to play once the Daily is done? There is. Minecraft Krillion Unlimited deals fresh runs on demand, of 10, 20 or endless prompts. Only the numbered Daily feeds the rankings and your streak. Is it free? Completely. It works in the browser on phones and computers, with nothing to install and no login to make. Minecraft Krillion is a fan-made Crowdict game, not affiliated with Krillion (krillion.io), and not affiliated with Mojang or Microsoft. Minecraft belongs to Mojang; its terms appear here only to describe what each prompt wants. Crowdict Ten questions. Countless ways to think. PLAY Today’s Daily Unlimited Party Draft Leaderboard Archive KRILLION DAILIES Medical Krillion Geography Krillion GD Krillion NFL Krillion Football Krillion Minecraft Krillion All themed games MORE GAMES Crowdict NBA Crowdict Minecraft Crowdict Geo iPhone app KRILLION GUIDES How to play Scoring Krillion Krillion Unlimited Krillion multiplayer Games like Krillion A GuessPark game · © 2026 · Not affiliated with Krillion · © Crowdict. The Crowdict butterfly is a trademark of Crowdict. About Contact Share an idea Privacy Terms llms.txt",
+  "title": "Minecraft Krillion (Mineillion): Daily Minecraft Trivia",
+  "url": "https://crowdict.com/minecraft-krillion",
+  "viewport": {
+    "h": 900,
+    "w": 1440
+  }
+}

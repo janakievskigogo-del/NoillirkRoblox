@@ -1,0 +1,22 @@
+[
+  {
+    "path": "/mascot",
+    "slug": "mascot",
+    "url": "https://crowdict.com/mascot"
+  },
+  {
+    "path": "/minecraft-krillion",
+    "slug": "minecraft-krillion",
+    "url": "https://crowdict.com/minecraft-krillion"
+  },
+  {
+    "path": "/football-krillion",
+    "slug": "football-krillion",
+    "url": "https://crowdict.com/football-krillion"
+  },
+  {
+    "path": "/nfl-krillion",
+    "slug": "nfl-krillion",
+    "url": "https://crowdict.com/nfl-krillion"
+  }
+]

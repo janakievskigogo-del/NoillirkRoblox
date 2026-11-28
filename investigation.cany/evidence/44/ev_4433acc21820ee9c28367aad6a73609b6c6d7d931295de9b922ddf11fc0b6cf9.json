@@ -1,0 +1,261 @@
+{
+  "id": "ev_4433acc21820ee9c28367aad6a73609b6c6d7d931295de9b922ddf11fc0b6cf9",
+  "subject": {
+    "kind": "website",
+    "name": "http://127.0.0.1:61220/minecraft-krillion"
+  },
+  "operation": "web_site_capture",
+  "params": {
+    "include_html": false,
+    "max_height": 12000,
+    "noise_pass": false,
+    "visitor_view": true,
+    "widths": [
+      1440,
+      768,
+      390
+    ]
+  },
+  "result": {
+    "counts": {
+      "forms": 0,
+      "headings": 8,
+      "images": 0,
+      "links": 4,
+      "outline": 26
+    },
+    "design": {
+      "backgrounds": [
+        {
+          "count": 9,
+          "value": "#fffdf7"
+        },
+        {
+          "count": 4,
+          "value": "#f2b134"
+        },
+        {
+          "count": 1,
+          "value": "#f6f1e3"
+        },
+        {
+          "count": 1,
+          "value": "#2e2a4f"
+        }
+      ],
+      "font_sizes": [
+        {
+          "count": 24,
+          "value": "16px"
+        },
+        {
+          "count": 5,
+          "value": "22px"
+        },
+        {
+          "count": 4,
+          "value": "14px"
+        },
+        {
+          "count": 3,
+          "value": "28px"
+        },
+        {
+          "count": 1,
+          "value": "88px"
+        },
+        {
+          "count": 1,
+          "value": "20px"
+        }
+      ],
+      "font_weights": [
+        {
+          "count": 22,
+          "value": "400"
+        },
+        {
+          "count": 13,
+          "value": "700"
+        },
+        {
+          "count": 3,
+          "value": "600"
+        }
+      ],
+      "fonts": [
+        {
+          "count": 29,
+          "value": "system-ui, \"Segoe UI\", sans-serif"
+        },
+        {
+          "count": 7,
+          "value": "ui-monospace, monospace"
+        },
+        {
+          "count": 2,
+          "value": "ui-monospace, \"Courier New\", monospace"
+        }
+      ],
+      "max_widths": [
+        {
+          "count": 3,
+          "value": "960px"
+        }
+      ],
+      "radii": [
+        {
+          "count": 6,
+          "value": "6px"
+        },
+        {
+          "count": 3,
+          "value": "999px"
+        }
+      ],
+      "shadows": [
+        {
+          "count": 6,
+          "value": "rgb(35, 31, 32) 4px 4px 0px 0px"
+        }
+      ],
+      "spacing": [
+        {
+          "count": 32,
+          "value": "12px"
+        },
+        {
+          "count": 32,
+          "value": "10px"
+        },
+        {
+          "count": 20,
+          "value": "18px"
+        },
+        {
+          "count": 12,
+          "value": "16px"
+        },
+        {
+          "count": 10,
+          "value": "6px"
+        },
+        {
+          "count": 6,
+          "value": "14px"
+        },
+        {
+          "count": 3,
+          "value": "24px"
+        },
+        {
+          "count": 3,
+          "value": "48px"
+        },
+        {
+          "count": 3,
+          "value": "40px"
+        },
+        {
+          "count": 3,
+          "value": "22px"
+        },
+        {
+          "count": 2,
+          "value": "8px"
+        },
+        {
+          "count": 1,
+          "value": "96px"
+        }
+      ],
+      "text_colors": [
+        {
+          "count": 30,
+          "value": "#231f20"
+        },
+        {
+          "count": 4,
+          "value": "#6b6253"
+        },
+        {
+          "count": 2,
+          "value": "#f2b134"
+        },
+        {
+          "count": 2,
+          "value": "#fffdf7"
+        }
+      ]
+    },
+    "files": [
+      "README.md",
+      "capture.json"
+    ],
+    "html_bytes": 0,
+    "output_directory": "C:\\MONEY\\NoillirkRoblox\\checks\\round-2\\routes/minecraft-krillion",
+    "screenshots": [
+      {
+        "css_width": 1440,
+        "cut": false,
+        "file": "screenshot-1440.png",
+        "height": 1549,
+        "sha256": "0e3280d3a16f1b2407fcd88409f1f5c351b562c03b9ddb6519eec654f5d4c7e1",
+        "width": 1440
+      },
+      {
+        "css_width": 768,
+        "cut": false,
+        "file": "screenshot-768.png",
+        "height": 1562,
+        "sha256": "a409c528a18c2ee234672e5b3dc59d6b6d37519973868d3deac34a3120ab1268",
+        "width": 768
+      },
+      {
+        "css_width": 390,
+        "cut": false,
+        "file": "screenshot-390.png",
+        "height": 1942,
+        "sha256": "86525c70e5a70743c6ad3d390e82a0609e2a21f8d2e109195c6b746f2aedbedc",
+        "width": 390
+      }
+    ],
+    "title": "Norical: guess what the crowd says",
+    "url": "http://127.0.0.1:61220/minecraft-krillion"
+  },
+  "summary": "Captured http://127.0.0.1:61220/minecraft-krillion: 3 screenshot(s), 26 outline items, 8 headings, 0 images, 4 links, 0 forms → C:\\MONEY\\NoillirkRoblox\\checks\\round-2\\routes/minecraft-krillion.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": true,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "one_state",
+      "message": "One state of the page: menus, dialogs and content behind interactions are not opened."
+    },
+    {
+      "code": "visitor_view",
+      "message": "Clean room: only what a visitor sees was kept (screenshots, visible text, measured layout and styles); not the page's HTML, CSS rules, scripts, requests or errors."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "http://127.0.0.1:61220/minecraft-krillion"
+    },
+    {
+      "kind": "path",
+      "value": "C:\\MONEY\\NoillirkRoblox\\checks\\round-2\\routes/minecraft-krillion"
+    }
+  ],
+  "links": []
+}

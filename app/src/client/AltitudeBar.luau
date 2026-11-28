@@ -5,8 +5,10 @@ local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local Shared = game:GetService("ReplicatedStorage").Shared
 local Config = require(Shared.Config)
+local Landmarks = require(Shared.Landmarks)
 local Theme = require(Shared.Theme)
 local Screen = require(script.Parent.Screen)
+local buildMascot = require(script.Parent.Mascots)
 local Ui = require(script.Parent.Ui)
 
 local STEM_X = 25
@@ -17,7 +19,14 @@ for _, mascot in Config.Mascots do
 	mascotColors[mascot.id] = mascot.color
 end
 
-type Marker = { frame: Frame, value: NumberValue, target: number, lane: number, tween: Tween? }
+type Marker = {
+	frame: Frame,
+	value: NumberValue,
+	target: number,
+	lane: number,
+	tween: Tween?,
+	mascot: string?,
+}
 type Tick = { root: Frame, label: TextLabel, meters: number }
 type Climber = { userId: number, altitude: number, mascot: string? }
 local AltitudeBar = {}
@@ -60,6 +69,51 @@ function AltitudeBar.create(parent: Instance)
 		Size = UDim2.new(1, -5, 1, 0),
 	})
 
+	-- NEXT landmark readout pinned to the top of the ruler.
+	local nextPanel = Screen.frame(root, {
+		Name = "NextLandmark",
+		Size = UDim2.new(1, -4, 0, 30),
+		Position = UDim2.fromOffset(2, 2),
+		BackgroundTransparency = 0.1,
+		BackgroundColor3 = Theme.PanelDeep,
+		ZIndex = 6,
+	})
+	local nextName = Screen.label(nextPanel, "", {
+		Size = UDim2.new(1, -4, 0, 15),
+		Position = UDim2.fromOffset(2, 0),
+		TextColor3 = Theme.Gold,
+		MaxTextSize = 11,
+		ZIndex = 7,
+	})
+	local nextDistance = Screen.label(nextPanel, "", {
+		Size = UDim2.new(1, -4, 0, 14),
+		Position = UDim2.fromOffset(2, 15),
+		Font = Theme.Mono,
+		TextColor3 = Theme.InkOnDark,
+		MaxTextSize = 10,
+		ZIndex = 7,
+	})
+	local notches = {}
+	for i, landmark in Landmarks do
+		local notch = Screen.frame(
+			root,
+			{ Name = "Landmark", Size = UDim2.new(1, -4, 0, 12), Visible = false, ZIndex = 3 }
+		)
+		Screen.frame(notch, {
+			Position = UDim2.fromOffset(STEM_X - 4, 3),
+			Size = UDim2.fromOffset(9, 6),
+			BackgroundTransparency = 0,
+			BackgroundColor3 = Theme.Gold,
+		})
+		local label = Screen.label(notch, landmark.name, {
+			Position = UDim2.fromOffset(STEM_X + 8, 0),
+			Size = UDim2.new(1, -STEM_X - 10, 1, 0),
+			TextColor3 = Theme.Gold,
+			TextXAlignment = Enum.TextXAlignment.Right,
+			MaxTextSize = 10,
+		})
+		notches[i] = { root = notch, label = label, height = landmark.height }
+	end
 	local ticks: { Tick } = {}
 	local markers: { [number]: Marker } = {}
 	local spare: { Marker } = {}
@@ -109,7 +163,7 @@ function AltitudeBar.create(parent: Instance)
 		value.Parent = dot
 		local lane = created % 3
 		created += 1
-		return { frame = dot, value = value, target = altitude, lane = lane, tween = nil }
+		return { frame = dot, value = value, target = altitude, lane = lane, tween = nil, mascot = nil }
 	end
 
 	local function drawMarker(marker: Marker, altitude: number, step: number)
@@ -165,6 +219,23 @@ function AltitudeBar.create(parent: Instance)
 				local marker = markers[userId] or acquireMarker(player.altitude)
 				markers[userId] = marker
 				marker.frame.BackgroundColor3 = mascotColors[player.mascot or ""] or Config.Mascots[1].color
+				-- Each climber is drawn as their own tiny mascot riding the ruler.
+				local mascotId = player.mascot or Config.Mascots[1].id
+				if marker.mascot ~= mascotId then
+					marker.mascot = mascotId
+					local old = marker.frame:FindFirstChild("Sprite")
+					if old then
+						old:Destroy()
+					end
+					local sprite = Screen.frame(marker.frame, {
+						Name = "Sprite",
+						Position = UDim2.fromScale(0.5, 0.5),
+						Size = UDim2.fromOffset(1, 1),
+					})
+					Ui.make("UIScale", { Scale = 0.26, Parent = sprite })
+					local _, animate = buildMascot(sprite, mascotId)
+					animate(0, "idle")
+				end
 				if marker.target ~= player.altitude then
 					stop(marker)
 					marker.target = player.altitude
@@ -185,8 +256,10 @@ function AltitudeBar.create(parent: Instance)
 			end
 		end,
 		update = function(altitude: number)
-			local step = if altitude >= 7500
-				then 500
+			local step = if altitude >= 50000
+				then 5000
+				elseif altitude >= 19000 then 2500
+				elseif altitude >= 7500 then 500
 				elseif altitude >= 4000 then 250
 				elseif altitude >= 1500 then 100
 				elseif altitude >= 350 then 50
@@ -202,12 +275,46 @@ function AltitudeBar.create(parent: Instance)
 					and y >= TICK_HEIGHT / 2
 					and y <= height - TICK_HEIGHT / 2
 				if tick.root.Visible then
+					tick.label.Visible = true
 					tick.root.Position = UDim2.fromOffset(0, y - TICK_HEIGHT / 2)
 					if tick.meters ~= meters then
 						tick.meters = meters
 						tick.label.Text = Screen.format(meters) .. "m"
 					end
 				end
+			end
+			-- Landmark notches sit at their true heights; a label that would collide with the one
+			-- above it is dropped (the notch stays), and tick labels under a landmark are hidden.
+			local lastLabelY = -math.huge
+			local nextLandmark = nil
+			for _, notch in notches do
+				local y = half + (altitude - notch.height) * pixelsPerTick / step
+				notch.root.Visible = y >= 32 and y <= height - 6
+				if notch.root.Visible then
+					notch.root.Position = UDim2.fromOffset(2, y - 6)
+					notch.label.Visible = math.abs(y - lastLabelY) >= 13
+					if notch.label.Visible then
+						lastLabelY = y
+					end
+					for i = 1, tickCount do
+						local tick = ticks[i]
+						if
+							tick.root.Visible
+							and math.abs(tick.root.Position.Y.Offset + TICK_HEIGHT / 2 - y) < 12
+						then
+							tick.label.Visible = false
+						end
+					end
+				end
+				if not nextLandmark and notch.height > altitude + 0.5 then
+					nextLandmark = notch
+				end
+			end
+			if nextLandmark then
+				nextName.Text = string.upper(Landmarks[table.find(notches, nextLandmark) or 1].name)
+				nextDistance.Text = `{Screen.format(nextLandmark.height - altitude)}m to go`
+			else
+				nextName.Text, nextDistance.Text = "MOON GATE", "reached"
 			end
 			local rounded = math.round(altitude)
 			if rounded ~= drawnAltitude then

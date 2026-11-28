@@ -1,276 +1,201 @@
 --!strict
+-- Noillirk lobby: one idle screen over the pond clearing. Nothing here starts a round by itself; the
+-- player picks a mode and presses BEGIN ASCENT (solo) or PLAY MULTIPLAYER (rooms).
 
 local Shared = game:GetService("ReplicatedStorage").Shared
-local Config = require(Shared.Config)
+local RunSettings = require(Shared.RunSettings)
 local Theme = require(Shared.Theme)
+local Topics = require(Shared.Topics)
 local Screen = require(script.Parent.Parent.Screen)
 local Ui = require(script.Parent.Parent.Ui)
 local Toolbar = require(script.Parent.Toolbar)
 
 type Actions = {
-	party: () -> (),
 	solo: () -> (),
+	multiplayer: () -> (),
 	help: () -> (),
 	settings: () -> (),
 	sound: () -> (),
 	shop: () -> (),
-	cosmetics: () -> (),
-	upcoming: (string) -> (),
+	mode: (string) -> (),
 }
 
 local Home = {}
 
+local function shadowed(label: TextLabel)
+	label.TextStrokeTransparency = 0.35
+	label.TextStrokeColor3 = Theme.LobbyNavy
+end
+
 function Home.create(parent: Instance, actions: Actions)
 	local root = Screen.frame(parent, { Name = "Home", Size = UDim2.fromScale(1, 1) })
-	local top = Screen.frame(root, { Name = "LobbyToolbar", AnchorPoint = Vector2.new(1, 0) })
-	local shop = Screen.button(top, "SHOP", actions.shop)
-	Screen.accent(shop, Theme.Gold)
-	local pill = Screen.panel(top, { BackgroundColor3 = Theme.Slate }, Theme.GoldEdge)
+
+	-- Top-left: balance + SHOP. Top-right: one audio toggle.
+	local left = Screen.frame(root, { Name = "LobbyShop" })
+	local pill = Screen.panel(left, { BackgroundColor3 = Theme.LobbyNavy }, Theme.LobbyCyan)
 	Ui.corner(20).Parent = pill
-	local coins = Screen.label(pill, "", {
-		Size = UDim2.new(1, -10, 1, 0),
-		Position = UDim2.fromOffset(5, 0),
+	Toolbar.symbol(pill, "Feather", Theme.Gold, UDim2.new(0, 18, 0.5, 0))
+	local balance = Screen.label(pill, "", {
+		Size = UDim2.new(1, -38, 1, 0),
+		Position = UDim2.fromOffset(32, 0),
 		Font = Theme.Mono,
 		MaxTextSize = 14,
 	})
-	local sound, updateSound = Toolbar.sound(top, actions.sound)
-	local gear = Toolbar.control(top, "Settings", actions.settings)
-	local help = Toolbar.control(top, "Help", actions.help)
-	local icons = { sound, gear, help }
+	local shop = Screen.button(left, "SHOP", actions.shop, { Name = "Shop" })
+	Screen.buttonColors(shop, Theme.LobbyCoral, Color3.new(1, 1, 1))
+	local sound, updateSound = Toolbar.sound(root, actions.sound)
+	sound.AnchorPoint = Vector2.new(1, 0)
 
-	local rail = Screen.frame(root, { Name = "LobbyRail" })
-	local cards: { TextButton } = {}
-	local cardText: { Frame } = {}
-	local limitedTime: TextLabel? = nil
-	for i, entry in
-		{
-			{ "Limited", "LIMITED", "GLITCH DROP" },
-			{ "Trade", "TRADE", "SWAP SKINS" },
-			{ "Inventory", "INVENTORY", "YOUR SKINS" },
-			{ "Leaderboard", "LEADERBOARD", "TOP CLIMBERS" },
-		}
-	do
-		local key = entry[1]
-		local button = Screen.button(
-			rail,
-			"",
-			if key == "Inventory"
-				then actions.cosmetics
-				else function()
-					actions.upcoming(key)
-				end,
-			{ Name = key, BackgroundColor3 = Theme.Slate }
-		)
-		cards[i] = button
-		Toolbar.symbol(button, key, Theme.Gold, UDim2.new(0, 22, 0.5, 0))
-		local copy =
-			Screen.frame(button, { Position = UDim2.fromOffset(42, 8), Size = UDim2.new(1, -47, 1, -16) })
-		cardText[i] = copy
-		Screen.label(
-			copy,
-			entry[2],
-			{ TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(1, 0, 0, 17), MaxTextSize = 15 }
-		)
-		Screen.label(copy, entry[3], {
-			Position = UDim2.fromOffset(0, 18),
-			TextXAlignment = Enum.TextXAlignment.Left,
-			Size = UDim2.new(1, 0, 0, 15),
-			MaxTextSize = 12,
-			TextColor3 = Theme.Gold,
-		})
-		if i == 1 then
-			local badge = Screen.label(copy, "NEW!", {
-				AnchorPoint = Vector2.new(1, 0),
-				Position = UDim2.fromScale(1, 0),
-				Size = UDim2.fromOffset(36, 16),
-				BackgroundTransparency = 0,
-				BackgroundColor3 = Theme.Orange,
-				TextColor3 = Theme.Ink,
-				MaxTextSize = 11,
-			})
-			Ui.corner(3).Parent = badge
-			limitedTime = Screen.label(copy, "", {
-				Position = UDim2.fromOffset(0, 37),
-				Size = UDim2.new(1, 0, 0, 17),
-				TextXAlignment = Enum.TextXAlignment.Left,
-				Font = Theme.Mono,
-				MaxTextSize = 13,
-			})
-		end
-	end
-
-	local compactClock = Screen.label(rail, "", {
-		Name = "GlitchDropCountdown",
-		Position = UDim2.new(0, 0, 1, 1),
-		Size = UDim2.new(1, 0, 0, 17),
-		Font = Theme.Mono,
-		TextColor3 = Theme.Ink,
-		MaxTextSize = 12,
-	})
 	local logo = Screen.frame(root, { Name = "Logo", AnchorPoint = Vector2.new(0.5, 0) })
 	Screen.label(logo, "NOILLIRK", {
 		Font = Theme.Title,
-		Position = UDim2.fromOffset(3, 4),
+		Position = UDim2.fromOffset(4, 5),
 		Size = UDim2.fromScale(1, 1),
 		MaxTextSize = 84,
-		TextColor3 = Theme.Slate,
+		TextColor3 = Theme.LobbyNavy,
 	})
-	Screen.label(
-		logo,
-		"NOILLIRK",
-		{ Font = Theme.Title, Size = UDim2.fromScale(1, 1), MaxTextSize = 84, TextColor3 = Theme.Gold }
-	)
-
-	local dock = Screen.scroll(root, UDim2.new(1, -24, 0, 204))
-	dock.Name = "LobbyActions"
-	dock.AnchorPoint = Vector2.new(0.5, 1)
-	Ui.make("UISizeConstraint", { MaxSize = Vector2.new(690, 271), Parent = dock })
-	local party =
-		Screen.button(dock, "", actions.party, { Name = "PlayOnline", BackgroundColor3 = Theme.SlateRaised })
-	Screen.label(party, "PLAY ONLINE", {
+	Screen.label(logo, "NOILLIRK", {
 		Font = Theme.Title,
-		Position = UDim2.fromScale(0, 0.13),
-		Size = UDim2.fromScale(1, 0.48),
-		TextColor3 = Theme.Mint,
+		Size = UDim2.fromScale(1, 1),
+		MaxTextSize = 84,
+		TextColor3 = Color3.new(1, 1, 1),
 	})
-	local climbing = Screen.label(party, "", {
-		Position = UDim2.fromScale(0, 0.61),
-		Size = UDim2.fromScale(1, 0.28),
+	local subtitle = Screen.label(root, "", {
+		Name = "ModeSubtitle",
+		AnchorPoint = Vector2.new(0.5, 0),
 		Font = Theme.Mono,
 		MaxTextSize = 14,
+		TextColor3 = Color3.new(1, 1, 1),
 	})
-	local ranked = Screen.button(dock, "RANKED 1V1", function()
-		actions.upcoming("Ranked")
-	end, { Font = Theme.Title, BackgroundColor3 = Theme.SlateRaised })
-	local solo = Screen.button(dock, "▲ BEGIN ASCENT ▲", actions.solo, { Font = Theme.Title })
-	Screen.accent(solo, Theme.Gold)
-	local strip = Screen.row(dock, 44)
-	local stats = Screen.label(dock, "", { Font = Theme.Mono, MaxTextSize = 14 })
-	local stripButtons: { GuiObject } = {}
-	for _, item in
-		{
-			{ "CREATE PARTY", "CreateParty" },
-			{ "JOIN PARTY", "JoinParty" },
-			{ "CODE", "Code" },
-			{ "SHOP", "Shop" },
-		}
-	do
-		local key = item[2]
-		table.insert(
-			stripButtons,
-			Screen.button(
-				strip,
-				item[1],
-				if key == "Shop"
-					then actions.shop
-					else function()
-						actions.upcoming(key)
-					end
-			)
-		)
-	end
-	Screen.columns(strip, stripButtons)
+	shadowed(subtitle)
 
-	local previousMinute = -1
-	local clock = limitedTime :: TextLabel
-	local function updateTime()
-		local minutes =
-			math.max(0, math.ceil((Config.LimitedDropEndsUtc - workspace:GetServerTimeNow()) / 60))
-		if minutes ~= previousMinute then
-			previousMinute = minutes
-			clock.Text = `{minutes // 1440}D {minutes // 60 % 24}H {minutes % 60}M`
-			compactClock.Text = "GLITCH DROP · " .. clock.Text
-		end
+	local dock = Screen.frame(root, { Name = "LobbyActions", AnchorPoint = Vector2.new(0.5, 1) })
+	local pills = Screen.row(dock, 44)
+	local pillButtons: { [string]: TextButton } = {}
+	local pillList: { GuiObject } = {}
+	for _, mode in { "Daily", "Classic", "Endless" } do
+		local button = Screen.button(pills, string.upper(mode), function()
+			actions.mode(mode)
+		end, { Name = mode })
+		pillButtons[mode] = button
+		table.insert(pillList, button)
 	end
-	updateTime()
+	Screen.columns(pills, pillList)
+	local solo = Screen.button(
+		dock,
+		"▲ BEGIN ASCENT ▲",
+		actions.solo,
+		{ Name = "BeginAscent", Font = Theme.Title }
+	)
+	Screen.buttonColors(solo, Theme.LobbyCoral, Color3.new(1, 1, 1))
+	local multi = Screen.button(dock, "PLAY MULTIPLAYER", actions.multiplayer, {
+		Name = "PlayMultiplayer",
+		Font = Theme.Title,
+		BackgroundColor3 = Theme.LobbyNavy,
+	})
+	local stats =
+		Screen.label(dock, "", { Font = Theme.Mono, MaxTextSize = 13, TextColor3 = Color3.new(1, 1, 1) })
+	shadowed(stats)
+	-- Kept reachable for accessibility (reduced motion, sound) and rules, as quiet text links.
+	local links = Screen.row(dock, 44)
+	local help = Screen.button(links, "HOW TO PLAY", actions.help, { Name = "HowToPlay", Outlined = false })
+	local settings =
+		Screen.button(links, "SETTINGS", actions.settings, { Name = "Settings", Outlined = false })
+	for _, link in { help, settings } do
+		link.BackgroundTransparency = 1
+		link.TextColor3 = Color3.new(1, 1, 1)
+		link.TextStrokeTransparency = 0.4
+	end
+	Screen.columns(links, { help, settings })
+
+	local current: RunSettings.Settings = RunSettings.defaults()
+	local dailyOn = false
+	local daily: { [string]: any } = {}
+	local function paintMode(selection: RunSettings.Settings?, dailySelected: boolean?)
+		current = selection or current
+		if dailySelected ~= nil then
+			dailyOn = dailySelected
+		end
+		local active = if dailyOn then "Daily" elseif current.length == 0 then "Endless" else "Classic"
+		for mode, button in pillButtons do
+			local on = mode == active
+			Screen.buttonColors(
+				button,
+				if on then Theme.LobbyCyan else Theme.LobbyNavy,
+				if on then Theme.LobbyNavy else Theme.InkOnDark
+			)
+		end
+		if dailyOn then
+			local status = if daily.done
+				then "DONE · NEXT AT 00:00 UTC"
+				elseif (daily.round or 0) > 0 then `RESUME AT {math.min(daily.round + 1, 7)}/7`
+				else "SAME 7 PROMPTS FOR EVERYONE"
+			subtitle.Text = `DAILY · {status}`
+			return
+		end
+		local length = if current.length == 0 then "3 BALLOONS" else `{current.length} PROMPTS`
+		local topic = string.upper(Topics.Labels[current.topic] or "All Topics")
+		subtitle.Text = `{string.upper(active)} · {string.upper(current.scoring)} · {length} · {topic}`
+	end
 
 	return {
 		root = root,
 		sound = updateSound,
-		updateTime = updateTime,
-		update = function(profile: { [string]: any }, info: { [string]: any })
-			coins.Text = `{Screen.format(profile.coins or 0)} Sky Coins`
+		selection = paintMode,
+		update = function(profile: { [string]: any }, _info: { [string]: any })
+			balance.Text = Screen.format(profile.feathers or 0)
+			daily = profile.daily or {}
+			paintMode()
 			stats.Text = `BEST {Screen.format(profile.bestAltitude or 0)}m · WINS {Screen.format(
 				profile.totalWins or 0
 			)}`
-			climbing.Text = `{Screen.format(info.climbing or 0)} climbing`
 		end,
 		layout = function(
 			width: number,
 			height: number,
-			left: number,
+			leftInset: number,
 			topInset: number,
-			right: number,
+			rightInset: number,
 			bottom: number
 		): (number, number)
-			local usable = width - left - right
-			local narrow = width < 700
+			local usable = width - leftInset - rightInset
 			local compact = height < 520
-			local splitToolbar = usable < 351
-			local coinWidth = if splitToolbar
-				then math.min(122, usable - 82)
-				else math.clamp(usable - 216, 82, 126)
-			local toolbarHeight = if splitToolbar then 94 else 44
-			top.Size =
-				UDim2.fromOffset(if splitToolbar then 64 + coinWidth else 210 + coinWidth, toolbarHeight)
-			top.Position = UDim2.new(1, -right, 0, topInset)
-			shop.Size, shop.Position = UDim2.fromOffset(58, 44), UDim2.fromOffset(0, 0)
-			pill.Size, pill.Position = UDim2.fromOffset(coinWidth, 44), UDim2.fromOffset(64, 0)
-			for i, icon in icons do
-				icon.Position = UDim2.fromOffset(
-					(if splitToolbar then 0 else 70 + coinWidth) + (i - 1) * 48,
-					if splitToolbar then 50 else 0
-				)
-			end
+			local pillWidth = math.clamp(usable * 0.22, 92, 130)
+			left.Size = UDim2.fromOffset(pillWidth + 6 + 70, 44)
+			left.Position = UDim2.fromOffset(leftInset, topInset)
+			pill.Size, pill.Position = UDim2.fromOffset(pillWidth, 44), UDim2.fromOffset(0, 0)
+			shop.Size, shop.Position = UDim2.fromOffset(70, 44), UDim2.fromOffset(pillWidth + 6, 0)
+			sound.Position = UDim2.new(1, -rightInset, 0, topInset)
 
-			local railY = topInset + (if narrow then toolbarHeight + 8 else 8)
-			rail.Size = UDim2.fromOffset(if narrow then 194 else 156, if narrow then 44 else 262)
-			rail.AnchorPoint = Vector2.new(if narrow then 0.5 else 0, 0)
-			rail.Position = if narrow
-				then UDim2.new(0.5, (left - right) / 2, 0, railY)
-				else UDim2.fromOffset(left, railY)
-			for i, button in cards do
-				button.Position = if narrow
-					then UDim2.fromOffset((i - 1) * 50, 0)
-					else UDim2.fromOffset(0, if i == 1 then 0 else 83 + (i - 2) * 61)
-				button.Size = if narrow
-					then UDim2.fromOffset(44, 44)
-					else UDim2.fromOffset(156, if i == 1 then 75 else 53)
-				cardText[i].Visible = not narrow
-			end
-
-			local contentOffset = if narrow then (left - right) / 2 else (left - right + 166) / 2
-			compactClock.Visible = narrow
-			local logoTop = if narrow then railY + 63 else topInset + 48
-			local logoHeight = if compact then 50 elseif narrow then 65 else 94
-			logo.Position = UDim2.new(0.5, contentOffset, 0, logoTop)
-			logo.Size = UDim2.fromOffset(math.min(if narrow then usable else usable - 166, 610), logoHeight)
-			local cardHeight = if narrow then 52 else 65
-			local ascentY = if narrow then 2 * (cardHeight + 6) else cardHeight + 6
-			local totalHeight = ascentY + 127
-			local dockHeight = math.min(
-				totalHeight,
-				math.max(92, height - bottom - logoTop - logoHeight - (if compact then 4 else 75))
+			local centerX = (leftInset - rightInset) / 2
+			local narrow = usable < 640
+			-- On narrow screens the title drops below the corner controls.
+			local logoTop = topInset + (if narrow then 50 else 0)
+			local logoHeight = if compact then 44 elseif narrow then 58 else 84
+			logo.Position = UDim2.new(0.5, centerX, 0, logoTop)
+			logo.Size = UDim2.fromOffset(
+				math.min(usable - (if narrow then 0 else 2 * (pillWidth + 90)), 520),
+				logoHeight
 			)
-			dock.Size = UDim2.fromOffset(math.min(if narrow then usable else usable - 166, 690), dockHeight)
-			dock.Position = UDim2.new(0.5, contentOffset, 1, -bottom)
-			dock.AutomaticCanvasSize = Enum.AutomaticSize.None
-			dock.CanvasSize = UDim2.fromOffset(0, totalHeight)
-			dock.ScrollingEnabled = dockHeight < totalHeight
-			party.Position, ranked.Position =
-				UDim2.fromOffset(0, 0),
-				if narrow then UDim2.fromOffset(0, cardHeight + 6) else UDim2.new(0.5, 3, 0, 0)
-			party.Size = if narrow then UDim2.new(1, -5, 0, cardHeight) else UDim2.new(0.5, -6, 0, cardHeight)
-			ranked.Size = party.Size
-			solo.Position, solo.Size = UDim2.fromOffset(0, ascentY), UDim2.new(1, -5, 0, 51)
-			stats.Position, stats.Size = UDim2.fromOffset(0, ascentY + 54), UDim2.new(1, -5, 0, 22)
-			strip.Position, strip.Size = UDim2.fromOffset(0, ascentY + 79), UDim2.new(1, -5, 0, 44)
+			subtitle.Position = UDim2.new(0.5, centerX, 0, logoTop + logoHeight)
+			subtitle.Size = UDim2.fromOffset(math.min(usable, 440), 20)
 
-			local mascotTop = logoTop + logoHeight
-			local mascotBottom = height - bottom - dockHeight
+			local dockHeight = if compact then 200 else 230
+			local dockWidth = math.min(usable, 420)
+			dock.Size = UDim2.fromOffset(dockWidth, dockHeight)
+			dock.Position = UDim2.new(0.5, centerX, 1, -bottom)
+			local pillHeight = if compact then 38 else 44
+			pills.Position, pills.Size = UDim2.fromOffset(0, 0), UDim2.new(1, 0, 0, pillHeight)
+			solo.Position, solo.Size = UDim2.fromOffset(0, pillHeight + 6), UDim2.new(1, 0, 0, 50)
+			multi.Position, multi.Size = UDim2.fromOffset(0, pillHeight + 62), UDim2.new(1, 0, 0, 44)
+			stats.Position, stats.Size = UDim2.fromOffset(0, pillHeight + 110), UDim2.new(1, 0, 0, 20)
+			links.Position, links.Size = UDim2.fromOffset(0, dockHeight - 44), UDim2.new(1, 0, 0, 44)
+
+			local mascotTop = logoTop + logoHeight + 24
+			local mascotBottom = height - bottom - dockHeight - 10
 			local space = mascotBottom - mascotTop
-			return math.max(mascotTop + 18, mascotBottom - math.max(20, space * 0.2)),
-				math.clamp(space / 150, 0.28, 1)
+			return math.max(mascotTop + 30, mascotBottom - math.max(24, space * 0.25)),
+				math.clamp(space / 150, 0.32, 1.2)
 		end,
 	}
 end

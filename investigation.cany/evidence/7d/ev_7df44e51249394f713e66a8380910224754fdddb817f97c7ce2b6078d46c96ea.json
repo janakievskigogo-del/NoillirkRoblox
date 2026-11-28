@@ -1,0 +1,471 @@
+{
+  "id": "ev_7df44e51249394f713e66a8380910224754fdddb817f97c7ce2b6078d46c96ea",
+  "subject": {
+    "kind": "website",
+    "name": "https://crowdict.com/minecraft-krillion"
+  },
+  "operation": "web_site_capture",
+  "params": {
+    "include_html": false,
+    "max_height": 12000,
+    "noise_pass": true,
+    "visitor_view": true,
+    "widths": [
+      1440,
+      768,
+      390
+    ]
+  },
+  "result": {
+    "counts": {
+      "forms": 0,
+      "headings": 37,
+      "images": 3,
+      "links": 48,
+      "outline": 167
+    },
+    "design": {
+      "backgrounds": [
+        {
+          "count": 18,
+          "value": "#ebe2cc"
+        },
+        {
+          "count": 8,
+          "value": "#f6f0e1"
+        },
+        {
+          "count": 4,
+          "value": "#1c1a17"
+        },
+        {
+          "count": 2,
+          "value": "#ffd34d"
+        },
+        {
+          "count": 1,
+          "value": "#3f6b45"
+        },
+        {
+          "count": 1,
+          "value": "#111111"
+        },
+        {
+          "count": 1,
+          "value": "#5fe0b5"
+        },
+        {
+          "count": 1,
+          "value": "#9fe3ff"
+        },
+        {
+          "count": 1,
+          "value": "#f6f0e1e0"
+        },
+        {
+          "count": 1,
+          "value": "#f5c94a"
+        }
+      ],
+      "font_sizes": [
+        {
+          "count": 49,
+          "value": "14px"
+        },
+        {
+          "count": 38,
+          "value": "16px"
+        },
+        {
+          "count": 32,
+          "value": "12px"
+        },
+        {
+          "count": 13,
+          "value": "17px"
+        },
+        {
+          "count": 10,
+          "value": "26px"
+        },
+        {
+          "count": 8,
+          "value": "22px"
+        },
+        {
+          "count": 8,
+          "value": "19px"
+        },
+        {
+          "count": 6,
+          "value": "44px"
+        },
+        {
+          "count": 4,
+          "value": "18px"
+        },
+        {
+          "count": 3,
+          "value": "13px"
+        },
+        {
+          "count": 3,
+          "value": "11.5px"
+        },
+        {
+          "count": 3,
+          "value": "15px"
+        },
+        {
+          "count": 2,
+          "value": "20px"
+        },
+        {
+          "count": 1,
+          "value": "85.5px"
+        },
+        {
+          "count": 1,
+          "value": "27.36px"
+        },
+        {
+          "count": 1,
+          "value": "12.5px"
+        }
+      ],
+      "font_weights": [
+        {
+          "count": 73,
+          "value": "400"
+        },
+        {
+          "count": 71,
+          "value": "500"
+        },
+        {
+          "count": 21,
+          "value": "700"
+        },
+        {
+          "count": 13,
+          "value": "800"
+        },
+        {
+          "count": 9,
+          "value": "600"
+        }
+      ],
+      "fonts": [
+        {
+          "count": 83,
+          "value": "\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback\", system-ui, sans-serif"
+        },
+        {
+          "count": 38,
+          "value": "\"Hoops Newsreader\", \"Hoops Newsreader Fallback\", Georgia, serif"
+        },
+        {
+          "count": 25,
+          "value": "\"DM Sans\", \"DM Sans Fallback\", \"Segoe UI\", system-ui, sans-serif"
+        },
+        {
+          "count": 25,
+          "value": "\"IBM Plex Mono\", \"IBM Plex Mono Fallback\", ui-monospace, \"Courier New\", monospace"
+        },
+        {
+          "count": 15,
+          "value": "\"DM Sans\", \"DM Sans Fallback\", system-ui, sans-serif"
+        },
+        {
+          "count": 1,
+          "value": "system-ui, sans-serif"
+        }
+      ],
+      "max_widths": [
+        {
+          "count": 18,
+          "value": "547.75px"
+        },
+        {
+          "count": 3,
+          "value": "900px"
+        },
+        {
+          "count": 1,
+          "value": "1376px"
+        },
+        {
+          "count": 1,
+          "value": "760px"
+        },
+        {
+          "count": 1,
+          "value": "616px"
+        },
+        {
+          "count": 1,
+          "value": "554.4px"
+        },
+        {
+          "count": 1,
+          "value": "479.281px"
+        },
+        {
+          "count": 1,
+          "value": "234.75px"
+        }
+      ],
+      "radii": [
+        {
+          "count": 8,
+          "value": "999px"
+        },
+        {
+          "count": 6,
+          "value": "10px"
+        },
+        {
+          "count": 3,
+          "value": "12px"
+        },
+        {
+          "count": 1,
+          "value": "50%"
+        },
+        {
+          "count": 1,
+          "value": "16px"
+        },
+        {
+          "count": 1,
+          "value": "9px"
+        }
+      ],
+      "shadows": [
+        {
+          "count": 8,
+          "value": "rgb(28, 26, 23) 3px 3px 0px 0px"
+        },
+        {
+          "count": 3,
+          "value": "rgb(17, 17, 17) 3px 3px 0px 0px"
+        },
+        {
+          "count": 1,
+          "value": "rgb(17, 17, 17) 2px 2px 0px 0px"
+        },
+        {
+          "count": 1,
+          "value": "rgb(17, 17, 17) 4px 4px 0px 0px"
+        }
+      ],
+      "spacing": [
+        {
+          "count": 80,
+          "value": "8px"
+        },
+        {
+          "count": 72,
+          "value": "12px"
+        },
+        {
+          "count": 42,
+          "value": "14px"
+        },
+        {
+          "count": 33,
+          "value": "16px"
+        },
+        {
+          "count": 32,
+          "value": "10px"
+        },
+        {
+          "count": 18,
+          "value": "18px"
+        },
+        {
+          "count": 17,
+          "value": "6px"
+        },
+        {
+          "count": 15,
+          "value": "48px"
+        },
+        {
+          "count": 14,
+          "value": "24px"
+        },
+        {
+          "count": 12,
+          "value": "4px"
+        },
+        {
+          "count": 12,
+          "value": "28px"
+        },
+        {
+          "count": 10,
+          "value": "32px"
+        },
+        {
+          "count": 6,
+          "value": "7px"
+        },
+        {
+          "count": 6,
+          "value": "2px"
+        },
+        {
+          "count": 6,
+          "value": "40px"
+        },
+        {
+          "count": 4,
+          "value": "15px"
+        },
+        {
+          "count": 4,
+          "value": "-1px"
+        },
+        {
+          "count": 4,
+          "value": "36px"
+        },
+        {
+          "count": 4,
+          "value": "3px"
+        },
+        {
+          "count": 3,
+          "value": "9px"
+        },
+        {
+          "count": 2,
+          "value": "-81px"
+        },
+        {
+          "count": 2,
+          "value": "20px"
+        },
+        {
+          "count": 2,
+          "value": "1px"
+        },
+        {
+          "count": 1,
+          "value": "3.2832px"
+        }
+      ],
+      "text_colors": [
+        {
+          "count": 116,
+          "value": "#1c1a17"
+        },
+        {
+          "count": 41,
+          "value": "#5e5848"
+        },
+        {
+          "count": 12,
+          "value": "#3f7a2a"
+        },
+        {
+          "count": 5,
+          "value": "#111111"
+        },
+        {
+          "count": 5,
+          "value": "#f6f0e1"
+        },
+        {
+          "count": 3,
+          "value": "#fbf8ed"
+        },
+        {
+          "count": 3,
+          "value": "#7a4f00"
+        },
+        {
+          "count": 2,
+          "value": "#ffffff"
+        }
+      ]
+    },
+    "files": [
+      "README.md",
+      "capture.json"
+    ],
+    "html_bytes": 0,
+    "output_directory": "C:\\MONEY\\NoillirkRoblox\\capture\\routes\\minecraft-krillion",
+    "screenshots": [
+      {
+        "css_width": 1440,
+        "cut": false,
+        "file": "screenshot-1440.png",
+        "height": 7277,
+        "noise_file": "noise-1440.png",
+        "noise_tiles": 415,
+        "sha256": "7b87d0b17ab88102ee2131592bffaee3958276e0f31f54e8bb7da8082b209c0b",
+        "width": 1440
+      },
+      {
+        "css_width": 768,
+        "cut": false,
+        "file": "screenshot-768.png",
+        "height": 10314,
+        "noise_file": "noise-768.png",
+        "noise_tiles": 125,
+        "sha256": "d2b7ccab6dea88d136eb3d92a0867e94407b0cfcfc4a55b0dc27e6fe6b5b0759",
+        "width": 768
+      },
+      {
+        "css_width": 390,
+        "cut": false,
+        "file": "screenshot-390.png",
+        "height": 11952,
+        "noise_file": "noise-390.png",
+        "noise_tiles": 883,
+        "sha256": "9bd9db76d2a5cd97d48fe7e1d1281e098f2602ff8f6decdced4b860a630a43fa",
+        "width": 390
+      }
+    ],
+    "title": "Minecraft Krillion (Mineillion): Daily Minecraft Trivia",
+    "url": "https://crowdict.com/minecraft-krillion"
+  },
+  "summary": "Captured https://crowdict.com/minecraft-krillion: 3 screenshot(s), 167 outline items, 37 headings, 3 images, 48 links, 0 forms → C:\\MONEY\\NoillirkRoblox\\capture\\routes\\minecraft-krillion.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": true,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "one_state",
+      "message": "One state of the page: menus, dialogs and content behind interactions are not opened."
+    },
+    {
+      "code": "visitor_view",
+      "message": "Clean room: only what a visitor sees was kept (screenshots, visible text, measured layout and styles); not the page's HTML, CSS rules, scripts, requests or errors."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "https://crowdict.com/minecraft-krillion"
+    },
+    {
+      "kind": "path",
+      "value": "C:\\MONEY\\NoillirkRoblox\\capture\\routes\\minecraft-krillion"
+    }
+  ],
+  "links": []
+}

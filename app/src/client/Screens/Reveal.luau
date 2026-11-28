@@ -1,171 +1,524 @@
 --!strict
 
+local TweenService = game:GetService("TweenService")
 local Shared = game:GetService("ReplicatedStorage").Shared
+local Scoring = require(Shared.Scoring)
 local Theme = require(Shared.Theme)
 local Remotes = require(Shared.Remotes)
 local Screen = require(script.Parent.Parent.Screen)
 local Ui = require(script.Parent.Parent.Ui)
+local Toolbar = require(script.Parent.Toolbar)
+local buildMascot = require(script.Parent.Parent.Mascots)
 
 local Reveal = {}
 
-function Reveal.create(parent: Instance, payload: { [string]: any })
-	local root = Screen.panel(
-		parent,
-		{ Name = "Reveal", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.new(1, -110, 0, 430) },
-		Theme.GoldEdge
-	)
-	Ui.make("UISizeConstraint", { MaxSize = Vector2.new(675, 490), Parent = root })
-	local scroll = Screen.scroll(root, UDim2.new(1, -12, 1, -62), UDim2.fromOffset(6, 7))
-	Screen.stack(scroll, 5, 7)
-	local picked = payload.rank and payload.board[payload.rank]
-	local title = if payload.outcome == "top"
-		then (if payload.settings.scoring == "Rare" then "Rare Find!" else "Top Answer!")
-		elseif picked then "On the Board"
-		elseif payload.outcome == "passed" then "Passed"
-		elseif payload.outcome == "timeout" then "Time’s Up"
-		else "Not Listed"
-	Screen.label(scroll, payload.tier or title, {
-		Font = Theme.Title,
-		TextColor3 = if picked then Theme.Gold else Theme.InkOnDark,
-		Size = UDim2.new(1, 0, 0, 34),
-		MaxTextSize = 29,
-	})
-	Screen.label(
-		scroll,
-		payload.text,
-		{ TextWrapped = true, Size = UDim2.new(1, 0, 0, 39), MaxTextSize = 17 }
-	)
-	local delta = Screen.row(scroll, 28)
-	Screen.columns(delta, {
-		Screen.label(
-			delta,
-			"+" .. Screen.format(payload.lift) .. "m",
-			{ Font = Theme.Mono, TextColor3 = Theme.Gold }
-		),
-		Screen.label(
-			delta,
-			"Now at " .. Screen.format(payload.altitude) .. "m",
-			{ Font = Theme.Mono, TextColor3 = Theme.Mint }
-		),
-	})
-	local rankBar =
-		Screen.panel(scroll, { Size = UDim2.new(1, -6, 0, 27), ClipsDescendants = true }, Theme.PanelDeep)
-	rankBar.BackgroundColor3 = Theme.PanelDeep
-	Screen.frame(rankBar, {
-		Size = UDim2.fromScale(if picked then 1 - (payload.rank - 1) / #payload.board else 0, 1),
-		BackgroundTransparency = 0.73,
-		BackgroundColor3 = Theme.Mint,
-	})
-	Screen.label(
-		rankBar,
-		if picked
-			then `Rank {payload.rank}/{#payload.board} · +{Screen.format(payload.gained)} pts`
-			else (if payload.saved
-				then "Re-Inflate saved your climb"
-				elseif payload.usedReserve then "Reserve balloon saved your climb"
-				elseif payload.fell then "Back to Fernhollow"
-				else "0 pts"),
-		{ Size = UDim2.fromScale(1, 1), MaxTextSize = 15 }
-	)
+local SPECTRUM_ORDER = { "Sky High", "Jet Stream", "Cloud Nine", "Kite", "Treetop", "Grounded" }
 
-	if picked then
-		local names = picked.names :: { string }
-		Screen.label(
-			scroll,
-			`{#names} of {payload.participants} players said {picked.text}`,
-			{ MaxTextSize = 16, TextColor3 = Theme.Mint }
-		)
-		if #names > 0 then
-			local row = Screen.row(scroll, 23)
-			local chips: { GuiObject } = {}
-			for i = 1, math.min(4, #names) do
-				local chip = Screen.panel(row, {}, Theme.PanelDeep)
-				chip.BackgroundColor3 = Theme.PanelDeep
-				Screen.label(chip, names[i], { MaxTextSize = 12, Size = UDim2.fromScale(1, 1) })
-				table.insert(chips, chip)
-			end
-			if #names > 4 then
-				table.insert(chips, Screen.label(row, "+" .. tostring(#names - 4), { MaxTextSize = 12 }))
-			end
-			Screen.columns(row, chips, 4)
+local TIER_ICONS: { [string]: { string } } = {
+	["Sky High"] = {
+		"..#.#..",
+		".#####.",
+		"#######",
+		".#####.",
+		"..###..",
+		".#...#.",
+	},
+	["Jet Stream"] = {
+		"...#...",
+		"...#...",
+		".#####.",
+		"#######",
+		"...#...",
+		"..###..",
+	},
+	["Cloud Nine"] = {
+		"..###..",
+		".#####.",
+		"#######",
+		"#######",
+		".#####.",
+	},
+	Kite = {
+		"...#...",
+		"..###..",
+		".#####.",
+		"..###..",
+		"...#...",
+		"....#..",
+	},
+	Treetop = {
+		"...#...",
+		"..###..",
+		".#####.",
+		"#######",
+		"...#...",
+		"...#...",
+	},
+	Grounded = {
+		"...#...",
+		"..###..",
+		"...#...",
+		"#######",
+		".#####.",
+	},
+	Miss = {
+		"#.....#",
+		".#...#.",
+		"..#.#..",
+		"...#...",
+		"..#.#..",
+		".#...#.",
+		"#.....#",
+	},
+}
+
+local function flavorFor(tierName: string?, scoring: string?, outcome: string?): string
+	local rare = scoring == "Rare"
+	if tierName == "Sky High" then
+		return if rare
+			then "Rarest gem on the board! Pure instinct."
+			else "#1 on the board! Peak sky-high answer."
+	elseif tierName == "Jet Stream" then
+		return if rare then "Ultra-rare pick. Riding the jet stream!" else "Top four. Riding the jet stream!"
+	elseif tierName == "Cloud Nine" then
+		return "Top nine. Cruising high above the clouds."
+	elseif tierName == "Kite" then
+		return "Caught a clean updraft. Steady lift!"
+	elseif tierName == "Treetop" then
+		return "Cleared the forest canopy. Keep rising!"
+	elseif tierName == "Grounded" then
+		return "Just made the board — every metre counts."
+	elseif outcome == "passed" then
+		return "Saved your energy for the next prompt."
+	elseif outcome == "timeout" then
+		return "Clock ran out before an answer locked in."
+	end
+	return "Not on the board this time — keep climbing!"
+end
+
+local function makeFloatingText(parent: Instance, text: string, props: { [string]: any }?): TextLabel
+	local label = Screen.label(parent, text, props)
+	label.TextStrokeTransparency = 0.14
+	label.TextStrokeColor3 = Color3.fromHex("#070B14")
+	return label
+end
+
+function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden: boolean?)
+	local root = Screen.frame(parent, {
+		Name = "Reveal",
+		Size = UDim2.fromScale(1, 1),
+		Visible = not startHidden,
+	})
+
+	-- Subtle full-screen dim over the world so floating text reads crisply with zero modal box.
+	local shade = Screen.frame(root, {
+		Name = "DimShade",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundTransparency = if startHidden then 1 else 0.44,
+		BackgroundColor3 = Color3.fromHex("#080D18"),
+		ZIndex = 1,
+	})
+
+	local picked = payload.rank and payload.board and payload.board[payload.rank]
+	local tierName: string? = payload.tier
+	local tierColor = Color3.fromHex(Scoring.colorHex(tierName))
+	local titleText = if tierName
+		then string.upper(tierName)
+		elseif payload.outcome == "passed" then "PASSED"
+		elseif payload.outcome == "timeout" then "TIME'S UP"
+		else "NOT LISTED"
+
+	-- Center floating reveal stack (no opaque card or border).
+	local centerGroup = Screen.frame(root, {
+		Name = "FloatingReveal",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.46),
+		Size = UDim2.new(1, -40, 0, 290),
+		ZIndex = 2,
+	})
+	Ui.make("UISizeConstraint", { MaxSize = Vector2.new(540, 320), Parent = centerGroup })
+	local stack = Screen.stack(centerGroup, 0, 8)
+	stack.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+	-- 1. Rarity icon.
+	local iconWrap = Screen.frame(centerGroup, { Size = UDim2.fromOffset(36, 32), LayoutOrder = 1 })
+	local iconPattern = TIER_ICONS[tierName or "Miss"] or TIER_ICONS.Miss
+	Toolbar.pixel(iconWrap, iconPattern, tierColor, UDim2.fromScale(0.5, 0.5), 4)
+
+	-- 2. Bold rarity-colored tier title.
+	makeFloatingText(centerGroup, titleText, {
+		Name = "TierTitle",
+		LayoutOrder = 2,
+		Font = Theme.Title,
+		TextColor3 = if tierName then tierColor else Theme.InkOnDark,
+		Size = UDim2.new(1, 0, 0, 40),
+		MaxTextSize = 38,
+	})
+
+	-- 3. Horizontal rarity spectrum bar (RARE [segments] COMMON).
+	local spectrumRow = Screen.frame(centerGroup, {
+		Name = "RaritySpectrum",
+		Size = UDim2.fromOffset(250, 18),
+		LayoutOrder = 3,
+	})
+	makeFloatingText(spectrumRow, "RARE", {
+		Position = UDim2.fromOffset(0, 0),
+		Size = UDim2.fromOffset(40, 18),
+		Font = Theme.Mono,
+		TextColor3 = Color3.fromHex("#94A3B8"),
+		MaxTextSize = 11,
+		TextXAlignment = Enum.TextXAlignment.Right,
+	})
+	local segmentsWrap = Screen.frame(spectrumRow, {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(146, 12),
+	})
+	for idx, name in SPECTRUM_ORDER do
+		local active = tierName == name
+		local segColor = Color3.fromHex(Scoring.colorHex(name))
+		local seg = Screen.frame(segmentsWrap, {
+			AnchorPoint = Vector2.new(0, 0.5),
+			Position = UDim2.new(0, (idx - 1) * 25, 0.5, 0),
+			Size = UDim2.fromOffset(21, if active then 10 else 6),
+			BackgroundColor3 = segColor,
+			BackgroundTransparency = if active then 0 else 0.55,
+		})
+		Ui.corner(2).Parent = seg
+		if active then
+			Ui.stroke(Color3.new(1, 1, 1), 1.5).Parent = seg
 		end
 	end
-	for _, answer in payload.board :: { any } do
+	makeFloatingText(spectrumRow, "COMMON", {
+		Position = UDim2.new(1, -50, 0, 0),
+		Size = UDim2.fromOffset(50, 18),
+		Font = Theme.Mono,
+		TextColor3 = Color3.fromHex("#94A3B8"),
+		MaxTextSize = 11,
+		TextXAlignment = Enum.TextXAlignment.Left,
+	})
+
+	-- 4. Quoted canonical answer (or prompt/outcome note).
+	local answerDisplay = if picked
+		then `"{picked.text}"`
+		elseif payload.saved then "Re-Inflate saved your climb!"
+		elseif payload.usedReserve then "Reserve balloon saved your climb!"
+		elseif payload.fell then "Out of balloons — back to Fernhollow"
+		else (payload.text or "")
+	makeFloatingText(centerGroup, answerDisplay, {
+		Name = "CanonicalAnswer",
+		LayoutOrder = 4,
+		Font = Theme.BodyBold,
+		TextColor3 = Color3.new(1, 1, 1),
+		TextWrapped = true,
+		Size = UDim2.new(1, 0, 0, 32),
+		MaxTextSize = 24,
+	})
+
+	if picked and payload.kind == "Party" and picked.names and #picked.names > 0 then
+		makeFloatingText(centerGroup, `{#picked.names} of {payload.participants} climbers matched`, {
+			LayoutOrder = 5,
+			Font = Theme.Mono,
+			TextColor3 = Theme.Mint,
+			Size = UDim2.new(1, 0, 0, 18),
+			MaxTextSize = 13,
+		})
+	end
+
+	-- 5. Rarity-colored +points, altitude gain, and +Feathers readout.
+	local readoutRow = Screen.frame(centerGroup, {
+		Name = "StatsReadout",
+		Size = UDim2.fromOffset(420, 24),
+		LayoutOrder = 6,
+	})
+	local readoutList = Ui.list(Enum.FillDirection.Horizontal, 8) :: UIListLayout
+	readoutList.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	readoutList.VerticalAlignment = Enum.VerticalAlignment.Center
+	readoutList.Parent = readoutRow
+
+	local gainedPts = payload.gained or 0
+	local feathersGained = if payload.feathersGained ~= nil
+		then payload.feathersGained
+		else (payload.lift or 0)
+	local ptsLabel = makeFloatingText(readoutRow, `+{Screen.format(gainedPts)} pts`, {
+		AutomaticSize = Enum.AutomaticSize.X,
+		Size = UDim2.fromOffset(0, 22),
+		Font = Theme.Mono,
+		TextColor3 = if tierName then tierColor else Theme.MutedOnDark,
+		MaxTextSize = 16,
+	})
+	ptsLabel.LayoutOrder = 1
+
+	local altLabel = makeFloatingText(readoutRow, `•  up to {Screen.format(payload.altitude or 0)}m`, {
+		AutomaticSize = Enum.AutomaticSize.X,
+		Size = UDim2.fromOffset(0, 22),
+		Font = Theme.Mono,
+		TextColor3 = Theme.InkOnDark,
+		MaxTextSize = 16,
+	})
+	altLabel.LayoutOrder = 2
+
+	local featherWrap = Screen.frame(readoutRow, {
+		AutomaticSize = Enum.AutomaticSize.X,
+		Size = UDim2.fromOffset(0, 22),
+		LayoutOrder = 3,
+	})
+	local featherList = Ui.list(Enum.FillDirection.Horizontal, 4) :: UIListLayout
+	featherList.VerticalAlignment = Enum.VerticalAlignment.Center
+	featherList.Parent = featherWrap
+	makeFloatingText(featherWrap, `•  +{Screen.format(feathersGained)}`, {
+		AutomaticSize = Enum.AutomaticSize.X,
+		Size = UDim2.fromOffset(0, 22),
+		Font = Theme.Mono,
+		TextColor3 = Theme.Gold,
+		MaxTextSize = 16,
+	})
+	local featherIcon = Screen.frame(featherWrap, { Size = UDim2.fromOffset(18, 18) })
+	Toolbar.pixel(
+		featherIcon,
+		{ ".....##", "....###", "...###.", "..###..", ".###...", ".#.....", "#......" },
+		Theme.Gold,
+		UDim2.fromScale(0.5, 0.5),
+		2
+	)
+
+	if payload.restored then
+		local restoredLabel = makeFloatingText(readoutRow, "•  +1 balloon", {
+			AutomaticSize = Enum.AutomaticSize.X,
+			Size = UDim2.fromOffset(0, 22),
+			Font = Theme.Mono,
+			TextColor3 = Theme.Mint,
+			MaxTextSize = 15,
+		})
+		restoredLabel.LayoutOrder = 4
+	end
+
+	-- 6. Short flavor line.
+	local flavor = flavorFor(tierName, payload.settings and payload.settings.scoring, payload.outcome)
+	makeFloatingText(centerGroup, flavor, {
+		Name = "Flavor",
+		LayoutOrder = 7,
+		Font = Theme.Body,
+		TextColor3 = Color3.fromHex("#CBD5E1"),
+		TextWrapped = true,
+		Size = UDim2.new(1, 0, 0, 22),
+		MaxTextSize = 15,
+	})
+
+	-- Compact expandable board drawer (open by default in multiplayer so all climbers' results show).
+	local boardOpen = payload.players ~= nil and #payload.players > 1
+	local boardDrawer = Screen.panel(root, {
+		Name = "BoardDrawer",
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.new(0.5, 0, 1, -112),
+		Size = UDim2.fromOffset(390, 200),
+		BackgroundColor3 = Theme.LobbyNavy,
+		Visible = boardOpen,
+		ZIndex = 4,
+	}, Theme.PromptEdge)
+	boardDrawer.BackgroundTransparency = 0.16
+	local drawerScroll = Screen.scroll(boardDrawer, UDim2.new(1, -12, 1, -12), UDim2.fromOffset(6, 6))
+	Screen.stack(drawerScroll, 4, 4)
+
+	if payload.players then
+		Screen.label(drawerScroll, "THIS ROUND", {
+			Font = Theme.Title,
+			TextColor3 = Theme.Gold,
+			MaxTextSize = 14,
+			Size = UDim2.new(1, 0, 0, 20),
+		})
+		for _, entry in payload.players :: { any } do
+			local row = Screen.panel(
+				drawerScroll,
+				{ Size = UDim2.new(1, -6, 0, 28), BackgroundColor3 = Theme.SlateRaised },
+				Theme.PanelDeep
+			)
+			local badge =
+				Screen.frame(row, { Position = UDim2.fromOffset(14, 17), Size = UDim2.fromOffset(1, 1) })
+			Ui.make("UIScale", { Scale = 0.32, Parent = badge })
+			local _, animate = buildMascot(badge, entry.mascot or "Capybara")
+			animate(0, "idle")
+			Screen.label(row, entry.name, {
+				Position = UDim2.fromOffset(30, 0),
+				Size = UDim2.new(0.32, -30, 1, 0),
+				TextXAlignment = Enum.TextXAlignment.Left,
+				MaxTextSize = 13,
+			})
+			Screen.label(row, entry.answer, {
+				Position = UDim2.fromScale(0.32, 0),
+				Size = UDim2.fromScale(0.36, 1),
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextTruncate = Enum.TextTruncate.AtEnd,
+				MaxTextSize = 13,
+			})
+			Screen.label(row, entry.tier or "-", {
+				Position = UDim2.fromScale(0.68, 0),
+				Size = UDim2.fromScale(0.18, 1),
+				Font = Theme.Mono,
+				TextColor3 = if entry.tier
+					then Color3.fromHex(Scoring.colorHex(entry.tier))
+					else Theme.MutedOnDark,
+				MaxTextSize = 11,
+			})
+			Screen.label(row, `+{entry.points}`, {
+				Position = UDim2.fromScale(0.86, 0),
+				Size = UDim2.fromScale(0.13, 1),
+				Font = Theme.Mono,
+				MaxTextSize = 12,
+			})
+		end
+	end
+
+	local boardList = (payload.board or {}) :: { any }
+	local topShare = if boardList[1] then math.max(1, boardList[1].share) else 1
+	for _, answer in boardList do
 		local match = answer.rank == payload.rank
+		local rowColor = if match then tierColor else Theme.PanelEdge
 		local row = Screen.panel(
-			scroll,
-			{ Size = UDim2.new(1, -6, 0, 26) },
-			if match then Theme.GoldEdge else Theme.PanelDeep
+			drawerScroll,
+			{ Size = UDim2.new(1, -6, 0, 24) },
+			if match then rowColor else Theme.PanelDeep
 		)
 		row.BackgroundColor3 = Theme.PanelDeep
 		local bar = Screen.frame(row, {
-			Size = UDim2.fromScale(answer.share / math.max(1, payload.board[1].share), 1),
-			BackgroundTransparency = if match then 0.65 else 0.87,
-			BackgroundColor3 = if match then Theme.Gold else Theme.PanelEdge,
+			Size = UDim2.fromScale(answer.share / topShare, 1),
+			BackgroundTransparency = if match then 0.62 else 0.87,
+			BackgroundColor3 = rowColor,
 		})
 		Ui.corner(5).Parent = bar
-		Screen.label(row, `{if match then "◆" else " "}  {answer.rank}. {answer.text}`, {
+		Screen.label(row, `{if match then "◆" else " "} {answer.rank}. {answer.text}`, {
 			Position = UDim2.fromOffset(6, 0),
-			Size = UDim2.new(1, -70, 1, 0),
+			Size = UDim2.new(1, -58, 1, 0),
 			TextXAlignment = Enum.TextXAlignment.Left,
-			TextColor3 = if match then Theme.Gold else Theme.InkOnDark,
-			MaxTextSize = 15,
+			TextColor3 = if match then rowColor else Theme.InkOnDark,
+			MaxTextSize = 13,
 		})
 		Screen.label(row, tostring(answer.share) .. "%", {
 			Font = Theme.Mono,
-			MaxTextSize = 13,
-			Position = UDim2.new(1, -51, 0, 0),
-			Size = UDim2.fromOffset(44, 26),
+			MaxTextSize = 12,
+			Position = UDim2.new(1, -48, 0, 0),
+			Size = UDim2.fromOffset(42, 24),
 			TextXAlignment = Enum.TextXAlignment.Right,
 		})
 	end
 
+	-- Bottom controls: compact board toggle + sleek coral-pink NEXT button.
+	local footer = Screen.frame(root, {
+		Name = "Footer",
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.new(0.5, 0, 1, -18),
+		Size = UDim2.new(1, -32, 0, 96),
+		ZIndex = 3,
+	})
+	local boardToggle = Screen.button(
+		footer,
+		if boardOpen then "HIDE ANSWERS ▴" else `TOP ANSWERS ({#boardList}) ▾`,
+		function()
+			boardOpen = not boardOpen
+			boardDrawer.Visible = boardOpen
+		end,
+		{
+			Name = "ToggleBoard",
+			AnchorPoint = Vector2.new(0.5, 0),
+			Position = UDim2.fromScale(0.5, 0),
+			Size = UDim2.fromOffset(172, 34),
+			BackgroundColor3 = Theme.LobbyNavy,
+			Font = Theme.Mono,
+		}
+	)
+	boardToggle.Activated:Connect(function()
+		boardToggle.Text = if boardOpen then "HIDE ANSWERS ▴" else `TOP ANSWERS ({#boardList}) ▾`
+	end)
+	local toggleSize = boardToggle:FindFirstChildOfClass("UISizeConstraint")
+	if toggleSize then
+		toggleSize.MinSize = Vector2.new(140, 34)
+	end
+
 	local nextButton: TextButton? = nil
+	local finishButton: TextButton? = nil
 	local countdown: TextLabel? = nil
 	if payload.kind == "Solo" and not payload.finished then
-		local advance = Screen.button(root, "Next", function()
-			if workspace:GetServerTimeNow() >= payload.endsAt then
+		local endless = payload.total == 0
+		local advance = Screen.button(footer, "NEXT ▸", function()
+			if workspace:GetServerTimeNow() >= payload.endsAt - 0.15 then
 				Remotes.Next:FireServer(payload.promptId)
 			end
-		end, { Position = UDim2.new(0, 9, 1, -51), Size = UDim2.new(1, -18, 0, 44), Visible = false })
+		end, {
+			Name = "NextButton",
+			AnchorPoint = Vector2.new(0.5, 1),
+			Position = UDim2.new(0.5, if endless then -76 else 0, 1, 0),
+			Size = UDim2.fromOffset(if endless then 142 else 188, 46),
+			Font = Theme.Title,
+			Visible = false,
+		})
 		nextButton = advance
-		Screen.accent(advance, Theme.Gold)
-		if payload.total == 0 then
-			advance.Size = UDim2.new(0.5, -13, 0, 44)
-			Screen.button(root, "Finish run", function()
+		Screen.buttonColors(advance, Theme.LobbyCoral, Color3.new(1, 1, 1))
+		if endless then
+			local finish = Screen.button(footer, "FINISH", function()
 				Remotes.Finish:FireServer(payload.promptId)
-			end, { Position = UDim2.new(0.5, 4, 1, -51), Size = UDim2.new(0.5, -13, 0, 44) })
+			end, {
+				Name = "FinishButton",
+				AnchorPoint = Vector2.new(0.5, 1),
+				Position = UDim2.new(0.5, 76, 1, 0),
+				Size = UDim2.fromOffset(132, 46),
+				Font = Theme.Title,
+				BackgroundColor3 = Theme.LobbyNavy,
+				Visible = false,
+			})
+			finishButton = finish
 		end
 	else
-		countdown = Screen.label(root, "", {
-			Position = UDim2.new(0, 8, 1, -49),
-			Size = UDim2.new(1, -16, 0, 44),
+		countdown = makeFloatingText(footer, "", {
+			AnchorPoint = Vector2.new(0.5, 1),
+			Position = UDim2.new(0.5, 0, 1, -4),
+			Size = UDim2.fromOffset(260, 36),
 			Font = Theme.Mono,
-			TextColor3 = Theme.MutedOnDark,
+			TextColor3 = Theme.InkOnDark,
+			MaxTextSize = 15,
 		})
 	end
 
 	return {
 		root = root,
+		reveal = function()
+			if root.Visible then
+				return
+			end
+			root.Visible = true
+			if Screen.reduceMotion then
+				shade.BackgroundTransparency = 0.44
+			else
+				shade.BackgroundTransparency = 1
+				TweenService:Create(
+					shade,
+					TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+					{ BackgroundTransparency = 0.44 }
+				):Play()
+			end
+		end,
 		update = function()
+			if not root.Visible then
+				return
+			end
 			local remaining = math.max(0, payload.endsAt - workspace:GetServerTimeNow())
 			if nextButton then
-				nextButton.Visible = remaining <= 0
+				nextButton.Visible = remaining <= 0.15
+				if finishButton then
+					finishButton.Visible = nextButton.Visible
+				end
 			elseif countdown then
 				local label = if payload.finished then "Results" else "Next prompt"
-				countdown.Text = `{label} in {math.ceil(remaining)}s`
+				countdown.Text = `{label} in {math.max(1, math.ceil(remaining))}s`
 			end
 		end,
 		layout = function(width: number, height: number, top: number, bottom: number)
 			local narrow = width < 640
-			local y = top + (if narrow then 128 else 92)
-			root.Size = UDim2.new(
-				1,
-				if narrow then -93 else -230,
-				0,
-				math.max(110, height - y - math.max(15, bottom))
-			)
-			root.Position = UDim2.new(0.5, if narrow then -32 else -45, 0, y)
+			local drawerW = math.clamp(width - 40, 260, 420)
+			local drawerH = math.clamp(height - top - bottom - 180, 130, 220)
+			boardDrawer.Size = UDim2.fromOffset(drawerW, drawerH)
+			boardDrawer.Position = UDim2.new(0.5, 0, 1, -math.max(18, bottom) - 98)
+			footer.Position = UDim2.new(0.5, 0, 1, -math.max(14, bottom))
+			centerGroup.Position = UDim2.new(0.5, if narrow then -16 else 0, 0.45, 0)
 		end,
 	}
 end

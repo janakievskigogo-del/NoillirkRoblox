@@ -1,4 +1,5 @@
 --!strict
+-- Server-only prompt registry: 12 category packs (children of this module) live in ServerStorage.
 -- Each board uses "Answer/alias:share|..." in most-to-least common order.
 
 local Shared = game:GetService("ReplicatedStorage").Shared
@@ -8,22 +9,18 @@ local Topics = require(Shared.Topics)
 export type Prompt = { id: string, category: string, text: string, answers: { FuzzyMatcher.Answer } }
 
 local catalog: { [string]: { { string } } } = {
-	Classic = require(script.Classic),
+	GenZAndTikTokMemes = require(script.GenZAndTikTokMemes),
+	BrainrotAndViralInternet = require(script.BrainrotAndViralInternet),
 	Roblox = require(script.Roblox),
-	Gaming = require(script.Gaming),
-	Minecraft = require(script.Minecraft),
-	GenZ = require(script.GenZ),
-	Animals = require(script.Animals),
-	FoodDrink = require(script.FoodDrink),
-	School = require(script.School),
-	MoviesCartoons = require(script.MoviesCartoons),
-	Football = require(script.Football),
-	NFL = require(script.NFL),
-	Music = require(script.Music),
-	Sports = require(script.Sports),
+	GamingAndMinecraft = require(script.GamingAndMinecraft),
+	FunnyAndImaginative = require(script.FunnyAndImaginative),
+	SchoolAndEverydayLife = require(script.SchoolAndEverydayLife),
+	FoodAndSnacks = require(script.FoodAndSnacks),
+	AnimalsAndNature = require(script.AnimalsAndNature),
+	MoviesCartoonsAndAnime = require(script.MoviesCartoonsAndAnime),
 	Superheroes = require(script.Superheroes),
-	ScienceNature = require(script.ScienceNature),
-	Geography = require(script.Geography),
+	SportsAndFootball = require(script.SportsAndFootball),
+	MusicAndPopCulture = require(script.MusicAndPopCulture),
 }
 
 local Prompts =

@@ -2,7 +2,8 @@
 -- Noillirk remotes. The server creates them; clients wait for them.
 --   Settings(key, enabled) goes to the server. Bounce(promptId, message) goes to the guessing player.
 --   Server -> client: State(phase, data), Altitude(room, list), Profile(profile), Notice(text), Hint(promptId, top5)
---   Client -> server: Join(kind, settings), Leave(), Sync(), Submit(promptId, text), Pass(promptId), Next(promptId), Finish(promptId), Report(promptId), Buy(kind, id), Equip(kind, id), Product(name)
+--   Client -> server: Join(kind, settings) with kind Solo | Daily | Party | Private, JoinCode(code), JoinRoom(roomId), Leave(), Sync(), Submit(promptId, text), Pass(promptId), Next(promptId), Finish(promptId), Report(promptId), Buy(kind, id), Equip(kind, id), Product(name), Emote(id)
+--   Emote(userId, emoteId) goes back to the player and their room. Equip("Emote", id) toggles a bar slot.
 
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -16,6 +17,8 @@ local NAMES = {
 	"Bounce",
 	"Settings",
 	"Join",
+	"JoinCode",
+	"JoinRoom",
 	"Leave",
 	"Sync",
 	"Next",
@@ -25,6 +28,7 @@ local NAMES = {
 	"Pass",
 	"Buy",
 	"Equip",
+	"Emote",
 	"Product",
 }
 

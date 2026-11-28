@@ -1,7 +1,10 @@
 --!strict
 -- Noillirk runs are started by the first opt-in and scoped to their room.
 
+local MemoryStoreService = game:GetService("MemoryStoreService")
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local TeleportService = game:GetService("TeleportService")
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local Config = require(Shared.Config)
 local Remotes = require(Shared.Remotes)
@@ -9,6 +12,7 @@ local Prompts = require(game:GetService("ServerStorage").Prompts)
 local Scoring = require(Shared.Scoring)
 local FuzzyMatcher = require(Shared.FuzzyMatcher)
 local RunSettings = require(Shared.RunSettings)
+local Daily = require(Shared.Daily)
 local DataService = require(script.Parent.DataService)
 
 type State = {
@@ -17,10 +21,12 @@ type State = {
 	best: number,
 	balloons: number,
 	reserveBalloon: boolean,
-	coins: number,
+	feathers: number,
 	rank: number?,
 	tier: Scoring.Tier?,
 	lastTier: string?,
+	tierHistory: { string },
+	guess: string?,
 	lastSubmit: number,
 	action: string?,
 	hinted: boolean,
@@ -29,10 +35,14 @@ type State = {
 	tierCounts: { [string]: number },
 	view: { [string]: any }?,
 }
-type Standing = { rank: number, userId: number, name: string, score: number, altitude: number }
+type Standing =
+	{ rank: number, userId: number, name: string, score: number, altitude: number, mascot: string }
 type Room = {
 	id: number,
 	kind: "Party" | "Solo",
+	code: string?,
+	host: string,
+	daily: { day: number, prompts: { Prompts.Prompt } }?,
 	settings: RunSettings.Settings,
 	members: { [Player]: boolean },
 	states: { [Player]: State },
@@ -54,6 +64,62 @@ type Room = {
 local RoundService = {}
 local rooms: { [Player]: Room } = {}
 local party: Room?
+local privateRooms: { [string]: Room } = {}
+local publicRooms: { [number]: Room } = {}
+local codeRooms: { [string]: Room } = {}
+local pendingTeleportCodes: { [Player]: string } = {}
+local roomMap: MemoryStoreHashMap? = nil
+do
+	local ok, map = pcall(function()
+		return MemoryStoreService:GetHashMap("NoillirkRooms_v1")
+	end)
+	if ok then
+		roomMap = map
+	end
+end
+
+local function memberCount(room: Room): number
+	local count = 0
+	for _ in room.members do
+		count += 1
+	end
+	return count
+end
+
+local function syncRoomDirectory(room: Room)
+	local map = roomMap
+	local code = room.code
+	if not map or not code or room.closed then
+		return
+	end
+	local payload = {
+		jobId = game.JobId,
+		placeId = game.PlaceId,
+		code = code,
+		host = room.host,
+		settings = room.settings,
+		players = memberCount(room),
+		private = privateRooms[code] ~= nil,
+	}
+	task.spawn(function()
+		pcall(function()
+			map:SetAsync(code, payload, 1800)
+		end)
+	end)
+end
+
+local function removeRoomDirectory(room: Room)
+	local map = roomMap
+	local code = room.code
+	if not map or not code then
+		return
+	end
+	task.spawn(function()
+		pcall(function()
+			map:RemoveAsync(code)
+		end)
+	end)
+end
 local nextRoomId = 0
 local reports: { [string]: { [number]: boolean } } = {}
 
@@ -72,10 +138,12 @@ local function newState(player: Player): State
 		best = 0,
 		balloons = Config.StartBalloons,
 		reserveBalloon = DataService.hasPass(player, "ExtraBalloon"),
-		coins = 0,
+		feathers = 0,
 		rank = nil,
 		tier = nil,
 		lastTier = nil,
+		tierHistory = {},
+		guess = nil,
 		lastSubmit = -math.huge,
 		action = nil,
 		hinted = false,
@@ -95,6 +163,7 @@ local function publicRoom(room: Room): { [string]: any }
 		total = room.settings.length,
 		endsAt = room.endsAt,
 		promptId = room.promptId,
+		code = room.code,
 	}
 end
 
@@ -122,7 +191,33 @@ local function homeInfo(excluding: Player?): { [string]: any }
 	while #standings > 10 do
 		table.remove(standings)
 	end
-	return { online = online, climbing = climbing, standings = standings, party = party ~= nil }
+	-- Open public rooms, busiest first.
+	local list = {}
+	for id, room in publicRooms do
+		local count = 0
+		for _ in room.members do
+			count += 1
+		end
+		table.insert(list, {
+			id = id,
+			host = room.host,
+			players = count,
+			capacity = Config.PartyCapacity,
+			length = room.settings.length,
+			seconds = room.settings.seconds or Config.RoundSeconds,
+			phase = room.phase,
+		})
+	end
+	table.sort(list, function(a, b)
+		return if a.players == b.players then a.id < b.id else a.players > b.players
+	end)
+	return {
+		online = online,
+		climbing = climbing,
+		standings = standings,
+		party = party ~= nil,
+		rooms = list,
+	}
 end
 
 function RoundService.refreshHome(excluding: Player?)
@@ -151,6 +246,7 @@ local function send(room: Room, player: Player)
 		payload.category = Prompts.Labels[room.prompt.category]
 		payload.answered = state.action ~= nil
 		payload.lastTier = state.lastTier
+		payload.tierHistory = table.clone(state.tierHistory)
 		payload.altitude, payload.score, payload.balloons = state.altitude, state.score, state.balloons
 		Remotes.State:FireClient(player, "Round", payload)
 	elseif state.view then
@@ -189,7 +285,24 @@ local function altitude(room: Room, only: Player?)
 	end
 end
 
+local dailyCache: { day: number, prompts: { Prompts.Prompt } }? = nil
+local function dailyPrompts(day: number): { Prompts.Prompt }
+	if not dailyCache or dailyCache.day ~= day then
+		local all = {}
+		for _, category in Prompts.Categories do
+			for _, prompt in Prompts.ByCategory[category] do
+				table.insert(all, prompt)
+			end
+		end
+		dailyCache = { day = day, prompts = Daily.pick(all, day) }
+	end
+	return (dailyCache :: any).prompts
+end
+
 local function nextPrompt(room: Room): Prompts.Prompt
+	if room.daily then
+		return room.daily.prompts[room.round]
+	end
 	local category = room.settings.topic
 	if category == "All" then
 		room.categoryTurn = room.categoryTurn % #Prompts.Categories + 1
@@ -217,6 +330,12 @@ local function close(room: Room)
 	if party == room then
 		party = nil
 	end
+	if room.code then
+		privateRooms[room.code] = nil
+		codeRooms[room.code] = nil
+		removeRoomDirectory(room)
+	end
+	publicRooms[room.id] = nil
 	for player in room.members do
 		rooms[player] = nil
 	end
@@ -267,6 +386,7 @@ function RoundService.submit(player: Player, promptId: any, text: any)
 	end
 	state.rank = rank
 	state.tier = Scoring.tier(room.settings.scoring, answer.share, rank, #answers)
+	state.guess = text
 	state.action = "submit"
 	Remotes.State:FireClient(
 		player,
@@ -289,7 +409,7 @@ end
 
 function RoundService.next(player: Player, promptId: any)
 	local room, state = active(player, promptId, "Reveal")
-	if room and state and room.kind == "Solo" and now() >= room.endsAt then
+	if room and state and room.kind == "Solo" and now() >= room.endsAt - 0.25 then
 		room.advance = true
 	end
 end
@@ -378,6 +498,7 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 		state.tierCounts[tier.name] += 1
 		state.lastTier = tier.name
 	end
+	table.insert(state.tierHistory, if tier then tier.name else "Miss")
 	state.altitude += lift
 	state.score += points
 	state.best = math.max(state.best, state.altitude)
@@ -385,6 +506,10 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 	local leaderboardChanged = data ~= nil and state.best > data.bestAltitude
 	if data then
 		data.bestAltitude = math.max(data.bestAltitude, state.best)
+	end
+	if data and room.daily and data.daily.day == room.daily.day then
+		data.daily.score, data.daily.altitude = state.score, state.altitude
+		data.daily.tierCounts = table.clone(state.tierCounts)
 	end
 	local popped = room.settings.length == 0 and (not state.action or state.action == "pass")
 	local saved, usedReserve = false, false
@@ -398,7 +523,20 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 			state.balloons -= 1
 		end
 	end
-	state.coins += DataService.addCoins(player, math.floor(points / 10) * Config.CoinsPerTenPoints)
+	-- Endless: a Sky High answer gives back one lost balloon.
+	local restored = room.settings.length == 0
+		and tier ~= nil
+		and tier.points == Scoring.Tiers[#Scoring.Tiers].points
+		and state.balloons < Config.StartBalloons
+	if restored then
+		state.balloons += 1
+	end
+	local feathersGained = DataService.addFeathers(player, lift)
+	state.feathers += feathersGained
+	local reduceMotion = data ~= nil and data.settings ~= nil and data.settings.reduceMotion == true
+	local ascentSeconds = if lift > 0 and not reduceMotion
+		then (if lift >= 192 then 4.0 elseif lift >= 48 then 2.5 else 1.8)
+		else 0
 	state.view = {
 		text = prompt.text,
 		category = Prompts.Labels[prompt.category],
@@ -406,12 +544,18 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 		tier = if tier then tier.name else nil,
 		band = if tier then tier.name else nil,
 		lastTier = state.lastTier,
+		tierHistory = table.clone(state.tierHistory),
+		guess = state.guess,
+		canonical = if rank then prompt.answers[rank].text else nil,
 		lift = lift,
+		ascentSeconds = ascentSeconds,
 		gained = points,
+		feathersGained = feathersGained,
 		altitude = state.altitude,
 		score = state.score,
 		balloons = state.balloons,
 		popped = popped,
+		restored = restored,
 		usedReserve = usedReserve,
 		saved = saved,
 		outcome = outcome,
@@ -432,6 +576,7 @@ local function partyStandings(room: Room): { Standing }
 			userId = player.UserId,
 			score = state.score,
 			altitude = state.altitude,
+			mascot = (DataService.get(player) or {} :: any).equippedMascot or Config.Mascots[1].id,
 		})
 	end
 	table.sort(standings, function(a, b)
@@ -446,7 +591,6 @@ end
 
 local function reveal(room: Room, prompt: Prompts.Prompt)
 	room.phase = "Reveal"
-	room.endsAt = now() + (if room.kind == "Party" then Config.RevealSeconds else 0.8)
 	room.advance = false
 	local board = {}
 	for rank, answer in prompt.answers do
@@ -465,15 +609,44 @@ local function reveal(room: Room, prompt: Prompts.Prompt)
 		end
 	end
 	local leaderboardChanged = false
+	local maxAscent = 0
 	for player, state in room.states do
 		leaderboardChanged = settleRound(room, prompt, player, state) or leaderboardChanged
 		local view = state.view :: { [string]: any }
+		maxAscent = math.max(maxAscent, view.ascentSeconds or 0)
 		view.board, view.participants = board, count
 		if state.balloons == 0 then
 			room.finish = true
 		end
 		view.finished = finalRound(room)
 		DataService.sendProfile(player)
+	end
+	local soloWait = if maxAscent > 0 then maxAscent else 0.4
+	room.endsAt = now() + (if room.kind == "Party" then Config.RevealSeconds else soloWait)
+	if room.kind == "Party" then
+		-- Reveal table: every climber's answer, tier and points for this prompt, best first.
+		local table_ = {}
+		for player, state in room.states do
+			local data = DataService.get(player)
+			table.insert(table_, {
+				name = player.DisplayName,
+				mascot = if data then data.equippedMascot else Config.Mascots[1].id,
+				answer = if state.rank
+					then prompt.answers[state.rank].text
+					elseif state.action == "pass" or state.action == "skip" then "Passed"
+					else "No answer",
+				tier = if state.tier then state.tier.name else nil,
+				points = if state.tier then state.tier.points else 0,
+			})
+		end
+		table.sort(table_, function(a, b)
+			return if a.points == b.points then a.name < b.name else a.points > b.points
+		end)
+		for _, state in room.states do
+			if state.view then
+				state.view.players = table_
+			end
+		end
 	end
 	if room.kind == "Party" and finalRound(room) then
 		-- A disconnect during the final reveal cannot change placements or winners.
@@ -493,15 +666,25 @@ local function playRound(room: Room)
 	room.round += 1
 	table.clear(room.departed)
 	room.phase = "Round"
-	room.endsAt = now() + Config.RoundSeconds
+	room.endsAt = now() + (room.settings.seconds or Config.RoundSeconds)
 	local prompt = nextPrompt(room)
 	room.prompt = prompt
 	room.promptId = tostring(room.id) .. "/" .. tostring(room.round) .. "/" .. prompt.id
+	if room.daily then
+		-- Record the prompt as shown before anyone sees it, and save, so leaving cannot reroll it.
+		for player in room.members do
+			local data = DataService.get(player)
+			if data and data.daily.day == room.daily.day then
+				data.daily.round = math.max(data.daily.round, room.round)
+				task.defer(DataService.save, player)
+			end
+		end
+	end
 	for player in room.members do
 		local state = room.states[player] or newState(player)
 		room.states[player] = state
 		state.rank, state.action, state.hinted, state.reported = nil, nil, false, false
-		state.tier = nil
+		state.tier, state.guess = nil, nil
 	end
 	broadcast(room)
 	altitude(room)
@@ -524,9 +707,13 @@ end
 local function finishRun(room: Room, player: Player, state: State): (number, boolean)
 	local first = room.standings[1]
 	local won = room.kind == "Party" and first ~= nil and state.score == first.score
-	local coins = state.coins + DataService.addCoins(player, Config.RunFinishCoins)
-	coins += DataService.finishRun(player, room.settings.scoring, state.score, state.best, won)
-	return coins, won
+	local data = DataService.get(player)
+	if data and room.daily and data.daily.day == room.daily.day then
+		data.daily.done = true
+	end
+	local feathers = state.feathers + DataService.addFeathers(player, Config.RunFinishFeathers)
+	feathers += DataService.finishRun(player, room.settings.scoring, state.score, state.best, won)
+	return feathers, won
 end
 
 local function results(room: Room)
@@ -536,7 +723,7 @@ local function results(room: Room)
 		if not state then
 			continue
 		end
-		local coins, won = finishRun(room, player, state)
+		local feathers, won = finishRun(room, player, state)
 		local profile = DataService.get(player)
 		state.view = {
 			title = Scoring.titleFromCounts(room.settings.scoring, state.tierCounts),
@@ -546,8 +733,9 @@ local function results(room: Room)
 			tierCounts = state.tierCounts,
 			standings = if room.kind == "Party" then room.standings else nil,
 			outcomes = state.outcomes,
-			coins = coins,
+			feathers = feathers,
 			won = won,
+			daily = room.daily ~= nil,
 		}
 		send(room, player)
 		DataService.sendProfile(player)
@@ -585,8 +773,17 @@ end
 
 function RoundService.join(player: Player, kind: any, rawSettings: any)
 	local settings = RunSettings.read(rawSettings)
-	if not settings or (kind ~= "Party" and kind ~= "Solo") then
+	if
+		not settings
+		or (kind ~= "Party" and kind ~= "Solo" and kind ~= "Private" and kind ~= "Public" and kind ~= "Daily")
+	then
 		return
+	end
+	-- Private and Public are custom rooms (their own prompt count and timer); Party is quick-join.
+	local isPrivate = kind == "Private"
+	local isCustom = isPrivate or kind == "Public"
+	if isCustom then
+		kind = "Party"
 	end
 	if not DataService.get(player) then
 		Remotes.Notice:FireClient(player, "Your profile is still loading. Try again in a moment.")
@@ -595,15 +792,27 @@ function RoundService.join(player: Player, kind: any, rawSettings: any)
 	if rooms[player] then
 		return
 	end
-	-- A Party with other scoring/topic is left running; this player opens the new open Party instead.
-	local existing = if kind == "Party"
-			and party
-			and party.settings.scoring == settings.scoring
-			and party.settings.topic == settings.topic
-		then party
-		else nil
+	if kind == "Daily" then
+		RoundService.joinDaily(player)
+		return
+	end
+	-- Quick-join: pick the highest-population open public room (under capacity), or create one.
+	local existing: Room? = nil
+	if kind == "Party" and not isCustom then
+		local bestCount = -1
+		for _, candidate in publicRooms do
+			if not candidate.closed then
+				local count = memberCount(candidate)
+				if count < Config.PartyCapacity and count > bestCount then
+					bestCount = count
+					existing = candidate
+				end
+			end
+		end
+	end
 	if existing then
 		rooms[player], existing.members[player] = existing, true
+		syncRoomDirectory(existing)
 		if existing.phase == "Gather" then
 			broadcast(existing)
 		else
@@ -613,13 +822,26 @@ function RoundService.join(player: Player, kind: any, rawSettings: any)
 		RoundService.refreshHome()
 		return
 	end
-	if kind == "Party" then
+	if kind == "Party" and not isCustom then
 		settings.length = Config.SkyClimbRounds
+		settings.seconds = nil
+	end
+	if kind == "Solo" then
+		settings.seconds = nil
 	end
 	nextRoomId += 1
+	local code: string? = nil
+	if kind == "Party" then
+		-- Six digits, unique among open rooms; registered in MemoryStoreService for cross-server joins.
+		repeat
+			code = string.format("%06d", math.random(0, 999999))
+		until not codeRooms[code :: string]
+	end
 	local room: Room = {
 		id = nextRoomId,
 		kind = kind,
+		code = code,
+		host = player.DisplayName,
 		settings = settings,
 		members = { [player] = true },
 		states = {},
@@ -627,7 +849,10 @@ function RoundService.join(player: Player, kind: any, rawSettings: any)
 		decks = {},
 		categoryTurn = math.random(#Prompts.Categories),
 		phase = if kind == "Party" then "Gather" else "Starting",
-		endsAt = now() + Config.GatherSeconds,
+		endsAt = now() + (if isPrivate
+			then Config.PrivateGatherSeconds
+			elseif isCustom then Config.RoomGatherSeconds
+			else Config.GatherSeconds),
 		round = 0,
 		prompt = nil,
 		promptId = "",
@@ -638,14 +863,188 @@ function RoundService.join(player: Player, kind: any, rawSettings: any)
 		worker = nil,
 	}
 	rooms[player] = room
+	if code then
+		codeRooms[code] = room
+		if isPrivate then
+			privateRooms[code] = room
+		elseif kind == "Party" then
+			publicRooms[room.id] = room
+			if not isCustom then
+				party = room
+			end
+		end
+		syncRoomDirectory(room)
+	elseif kind == "Party" then
+		publicRooms[room.id] = room
+		if not isCustom then
+			party = room
+		end
+	end
 	if kind == "Party" then
-		party = room
 		broadcast(room)
 	end
 	RoundService.refreshHome()
 	local worker = coroutine.create(play)
 	room.worker = worker
 	task.spawn(worker, room)
+end
+
+-- Daily: fixed seven prompts for the UTC day, one attempt, resumable after leaving.
+function RoundService.joinDaily(player: Player)
+	local data = DataService.get(player)
+	if not data or rooms[player] then
+		return
+	end
+	local day = Daily.today()
+	if data.daily.day ~= day then
+		data.daily = { day = day, round = 0, score = 0, altitude = 0, done = false, tierCounts = {} }
+	end
+	local progress = data.daily
+	if progress.done then
+		Remotes.Notice:FireClient(player, "You've climbed today's Daily. A new one starts at 00:00 UTC.")
+		return
+	end
+	nextRoomId += 1
+	local room: Room = {
+		id = nextRoomId,
+		kind = "Solo",
+		code = nil,
+		host = player.DisplayName,
+		daily = { day = day, prompts = dailyPrompts(day) },
+		settings = { scoring = "Crowd", length = Daily.Count, topic = "All" },
+		members = { [player] = true },
+		states = {},
+		departed = {},
+		decks = {},
+		categoryTurn = 1,
+		phase = "Starting",
+		endsAt = now(),
+		round = progress.round,
+		prompt = nil,
+		promptId = "",
+		advance = false,
+		finish = false,
+		closed = false,
+		standings = {},
+		worker = nil,
+	}
+	if progress.round > 0 then
+		local state = newState(player)
+		state.score, state.altitude, state.best = progress.score, progress.altitude, progress.altitude
+		for name, count in progress.tierCounts do
+			if state.tierCounts[name] then
+				state.tierCounts[name] = count
+			end
+		end
+		room.states[player] = state
+	end
+	rooms[player] = room
+	RoundService.refreshHome()
+	local worker = coroutine.create(play)
+	room.worker = worker
+	task.spawn(worker, room)
+end
+
+-- Joins an open public room picked from the room list.
+function RoundService.joinRoom(player: Player, id: any)
+	if type(id) ~= "number" or not DataService.get(player) or rooms[player] then
+		return
+	end
+	local room = publicRooms[id]
+	if not room or room.closed then
+		Remotes.Notice:FireClient(player, "That room has closed.")
+		return
+	end
+	local count = 0
+	for _ in room.members do
+		count += 1
+	end
+	if count >= Config.PartyCapacity then
+		Remotes.Notice:FireClient(player, "That room is full.")
+		return
+	end
+	rooms[player], room.members[player] = room, true
+	syncRoomDirectory(room)
+	if room.phase == "Gather" then
+		broadcast(room)
+	else
+		send(room, player)
+	end
+	altitude(room, player)
+	RoundService.refreshHome()
+end
+
+function RoundService.joinCode(player: Player, rawCode: any)
+	if type(rawCode) ~= "string" then
+		Remotes.Notice:FireClient(player, "Party codes have six digits.")
+		return
+	end
+	local code = rawCode:gsub("%s+", "")
+	if not code:match("^%d%d%d%d%d%d$") then
+		Remotes.Notice:FireClient(player, "Party codes have six digits.")
+		return
+	end
+	if not DataService.get(player) then
+		Remotes.Notice:FireClient(player, "Your profile is still loading. Try again in a moment.")
+		return
+	end
+	if rooms[player] then
+		return
+	end
+	local room = codeRooms[code] or privateRooms[code]
+	if room and not room.closed then
+		if memberCount(room) >= Config.PartyCapacity then
+			Remotes.Notice:FireClient(player, "That party is full.")
+			return
+		end
+		rooms[player], room.members[player] = room, true
+		syncRoomDirectory(room)
+		if room.phase == "Gather" then
+			broadcast(room)
+		else
+			send(room, player)
+		end
+		altitude(room, player)
+		RoundService.refreshHome()
+		return
+	end
+
+	-- Not on this server: check MemoryStoreService for another server instance hosting this code.
+	local map = roomMap
+	if map then
+		local ok, entry = pcall(function()
+			return map:GetAsync(code)
+		end)
+		if ok and type(entry) == "table" and type(entry.jobId) == "string" and entry.jobId ~= "" then
+			if entry.jobId == game.JobId then
+				Remotes.Notice:FireClient(player, "That room has closed.")
+				return
+			end
+			if (entry.players or 0) >= Config.PartyCapacity then
+				Remotes.Notice:FireClient(player, "That party is full.")
+				return
+			end
+			if RunService:IsStudio() then
+				Remotes.Notice:FireClient(
+					player,
+					"Room found on another server; cross-server teleport is disabled in Studio."
+				)
+				return
+			end
+			local options = Instance.new("TeleportOptions")
+			options.ServerInstanceId = entry.jobId
+			options:SetTeleportData({ joinRoomCode = code })
+			local tpOk, tpErr = pcall(function()
+				TeleportService:TeleportAsync(entry.placeId or game.PlaceId, { player }, options)
+			end)
+			if not tpOk then
+				warn("[Noillirk] Cross-server join teleport failed:", tpErr)
+				Remotes.Notice:FireClient(player, "Could not teleport to that room. Try again.")
+			end
+			return
+		end
+	end
+	Remotes.Notice:FireClient(player, "No open party has that code.")
 end
 
 local function leave(player: Player): boolean
@@ -670,19 +1069,22 @@ local function leave(player: Player): boolean
 	room.members[player], room.states[player] = nil, nil
 	if next(room.members) == nil then
 		close(room)
-	elseif room.phase == "Gather" then
-		broadcast(room)
 	else
-		altitude(room)
+		syncRoomDirectory(room)
+		if room.phase == "Gather" then
+			broadcast(room)
+		else
+			altitude(room)
+		end
 	end
 	return settled
 end
 
 function RoundService.leave(player: Player)
 	if leave(player) then
-		DataService.sendProfile(player)
 		task.defer(DataService.save, player)
 	end
+	DataService.sendProfile(player) -- also refreshes the lobby's Daily resume status
 	Remotes.State:FireClient(player, "Home", homeInfo())
 	RoundService.refreshHome()
 end
@@ -692,7 +1094,29 @@ function RoundService.playerRemoving(player: Player)
 	RoundService.refreshHome(player)
 end
 
+-- Who sees this player's emotes: everyone in their room, or just themselves in the lobby.
+function RoundService.audience(player: Player): { Player }
+	local room = rooms[player]
+	if not room then
+		return { player }
+	end
+	local list = {}
+	for member in room.members do
+		table.insert(list, member)
+	end
+	return list
+end
+
 function RoundService.sync(player: Player)
+	DataService.sendProfile(player)
+	local pendingCode = pendingTeleportCodes[player]
+	if pendingCode and not rooms[player] and DataService.get(player) then
+		pendingTeleportCodes[player] = nil
+		RoundService.joinCode(player, pendingCode)
+		if rooms[player] then
+			return
+		end
+	end
 	local room = rooms[player]
 	if room then
 		send(room, player)
@@ -700,12 +1124,19 @@ function RoundService.sync(player: Player)
 	else
 		Remotes.State:FireClient(player, "Home", homeInfo())
 	end
-	DataService.sendProfile(player)
 end
 
 function RoundService.start()
-	Players.PlayerAdded:Connect(function()
+	Players.PlayerAdded:Connect(function(player)
+		local joinData = player:GetJoinData()
+		local tpData = if joinData then joinData.TeleportData else nil
+		if type(tpData) == "table" and type(tpData.joinRoomCode) == "string" then
+			pendingTeleportCodes[player] = tpData.joinRoomCode
+		end
 		task.defer(RoundService.refreshHome)
+	end)
+	Players.PlayerRemoving:Connect(function(player)
+		pendingTeleportCodes[player] = nil
 	end)
 end
 

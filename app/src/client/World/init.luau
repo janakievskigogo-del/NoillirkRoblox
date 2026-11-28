@@ -13,29 +13,39 @@ local WorldAnimator = require(script.WorldAnimator)
 local FLOOR_PADDING = 920
 local STAR_TILE = 440
 local STAR_TILES = 8
-local STAR_START = Bands.altitudeToPixels(7500)
+local STAR_START = Bands.altitudeToPixels(19000)
+
+-- climbDuration: total ascent time in seconds based on metres gained.
+-- Low (<48m): 1.8s steady Quad InOut
+-- Mid (48m–191m): 2.5s smooth Quad InOut
+-- High (192m+ = Jet Stream / Sky High): 4.0s Quart InOut (slow-start -> surge -> soft-stop)
+local function climbDuration(gain: number): number
+	if gain <= 0 then
+		return if gain < 0 then math.clamp(1.4 + -gain / 600, 1.4, 2.2) else 0
+	elseif gain >= 192 then
+		return 4.0 -- Jet Stream / Sky High: full suspense curve
+	elseif gain >= 48 then
+		return 2.5 -- Cloud Nine / Kite: smooth mid
+	else
+		return 1.8 -- Grounded / Treetop: brisk but readable
+	end
+end
 
 local function climbTween(gain: number): TweenInfo
+	local duration = climbDuration(gain)
 	if gain < 0 then
-		return TweenInfo.new(
-			math.clamp(1.4 - gain / 600, 1.4, 2.2),
-			Enum.EasingStyle.Quad,
-			Enum.EasingDirection.InOut
-		)
-	elseif gain < 150 then
-		return TweenInfo.new(1.6 + gain / 500, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
-	elseif gain < 300 then
-		return TweenInfo.new(1.6 + gain / 750, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out)
+		return TweenInfo.new(duration, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+	elseif gain >= 192 then
+		-- Slow-start -> surge -> soft-stop: Quart InOut gives natural suspense
+		return TweenInfo.new(duration, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut)
+	else
+		return TweenInfo.new(duration, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
 	end
-	return TweenInfo.new(
-		1.6 + math.clamp((gain - 300) / 300, 0, 1) * 0.6,
-		Enum.EasingStyle.Quart,
-		Enum.EasingDirection.Out
-	)
 end
 
 local World = {}
 World.altitudeToPixels = Bands.altitudeToPixels
+World.climbDuration = climbDuration
 
 function World.create(parent: Instance, render: (number, number, number, number, number) -> ())
 	local world = Screen.frame(parent, {
@@ -115,7 +125,7 @@ function World.create(parent: Instance, render: (number, number, number, number,
 				frame = section,
 				top = finish,
 				height = height,
-				motion = if band.first >= 8000 then Space.populate(art, band.name) else Art.populate(art, i),
+				motion = if band.first >= 20000 then Space.populate(art, band.name) else Art.populate(art, i),
 			}
 		end
 	end
@@ -169,7 +179,7 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		local summit = altitude >= Config.MaxAltitude
 		if summit ~= atSummit or index ~= bandIndex then
 			bandIndex = index
-			bandLabel.Text = if summit then "Cosmic Summit" else Bands.list[index].name
+			bandLabel.Text = if summit then "Moon Gate" else Bands.list[index].name
 			atSummit = summit
 			if summit and not reduced then
 				burstTime = 0
@@ -199,8 +209,12 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		center += (centerTarget - center) * (if reduced then 1 else 1 - math.exp(-dt * 9))
 		local climb = (altitude - previous) / math.max(dt, 0.001)
 		previous = altitude
-		local lineStrength = if gain > 0
-			then math.clamp(gain / 600, 0, 1) * math.clamp((target - altitude) / gain * 3, 0, 1)
+		local lineStrength = if gain > 0 and target > altitude
+			then math.clamp(0.28 + climb / 130, 0.28, 1) * math.clamp(
+				(target - altitude) / math.max(gain, 1) * 2.5,
+				0,
+				1
+			)
 			else 0
 		weatherLayer.Visible = not reduced
 		local flash = if reduced then 0 else weather(altitude, lineStrength, dt, time)

@@ -1,0 +1,14 @@
+{
+  "id": "unk_666a56bd3a7a36c6",
+  "revision": 2,
+  "question": "Real Roblox Gamepass / DevProduct IDs for Extra Balloon, Re-Inflate, Hint Peek and 2x Coins.",
+  "severity": "medium",
+  "domain": "monetisation",
+  "status": "resolved",
+  "probes": [
+    "Person creates them on the Creator Hub and pastes the IDs"
+  ],
+  "evidence_for": [],
+  "evidence_against": [],
+  "resolution": "Person chose placeholder IDs of 0 for now, plus pcall handling and a Studio test switch. Done: Config IDs are 0, purchase prompts are pcall-wrapped, Config.StudioFreePurchases grants free in Studio; real IDs get pasted in after publishing."
+}

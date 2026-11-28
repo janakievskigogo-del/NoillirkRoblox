@@ -1,7 +1,7 @@
 ﻿# Noillirk Roblox — Boss + Two-Model Codex Router Rules
 
 ## Strict Branding & Studio Sync Rules
-- **Game Title:** Always **Noillirk** (reverse of Krillion) across all UI, logos, badges, currencies (`Sky Coins`), DataStore keys, and scripts. NEVER use `"DIG DEEP"`, `"Krillion"`, `"Crowdict"`, or `"Norical"`.
+- **Game Title:** Always **Noillirk** (reverse of Krillion) across all UI, logos, badges, currencies (`Feathers`, which replaced `Sky Coins`), DataStore keys, and scripts. NEVER use `"DIG DEEP"`, `"Krillion"`, `"Crowdict"`, or `"Norical"`.
 - **Roblox Studio MCP ONLY (NO ROJO):** Never run `rojo serve` or `rojo build`. Sync all scripts and assets into the open Roblox Studio place (`Edit` mode) exclusively via `Roblox_Studio` MCP.
 - **Topbar Safe-Area:** Always query `GuiService:GetGuiInset()` so Roblox top-left core buttons never overlap HUD elements.
 

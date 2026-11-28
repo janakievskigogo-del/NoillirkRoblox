@@ -34,12 +34,12 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	local rightZoom = Instance.new("UIScale")
 	rightZoom.Parent = right
 	return model,
-		Pixel.motion(function(t, energy, flinch)
-			local spread = 0.72 + 0.28 * math.sin(t * 2.6)
+		Pixel.motion(function(t, energy, flinch, lift)
+			local spread = 0.72 + 0.28 * math.sin(t * (2.6 + lift * 2.2)) + 0.16 * lift
 			leftZoom.Scale = spread
 			rightZoom.Scale = spread
 			left.Position = UDim2.fromOffset(-22 * spread, -11 + flinch * 3)
-			left.Rotation = math.sin(t * 2.6) * 8 * energy
+			left.Rotation = math.sin(t * (2.6 + lift * 2.2)) * (8 + lift * 12) * energy
 			right.Rotation = -left.Rotation
 		end)
 end

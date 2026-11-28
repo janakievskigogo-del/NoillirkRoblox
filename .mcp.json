@@ -1,0 +1,10 @@
+﻿{
+  "mcpServers": {
+    "craft-anything": {
+      "command": "C:\\Tools\\craft-anything\\craft-anything-cli.exe",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

@@ -235,7 +235,120 @@ local SHORTHAND: { [string]: string } = {
 	vid = "video",
 	vids = "video",
 	pizzas = "pizza",
+	switch = "nintendo switch",
 }
+
+-- Number words -> values: units/teens 0-19, tens 20-90 and ordinals; "forty one" sums to 41.
+local NUMBER_WORDS: { [string]: number } = {}
+for i, word in
+	string.split(
+		"zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+			.. "sixteen seventeen eighteen nineteen",
+		" "
+	)
+do
+	NUMBER_WORDS[word] = i - 1
+end
+for i, word in string.split("twenty thirty forty fifty sixty seventy eighty ninety", " ") do
+	NUMBER_WORDS[word] = (i + 1) * 10
+end
+for i, word in
+	string.split("first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth", " ")
+do
+	NUMBER_WORDS[word] = i
+end
+NUMBER_WORDS.twentieth = 20
+
+-- Rewrites spelled-out numbers as digits: "forty one" -> "41", "one hundred" -> "100", "3rd" -> "3",
+-- "three am" -> "3am", "ten out of ten" -> "10 10" (digit groups join later, so it equals "10/10").
+local function numberize(s: string): string
+	local out: { string } = {}
+	local value: number? = nil -- value of the number just read
+	local canAdd = false -- that number was a round tens/hundreds, so a smaller word adds on
+	for word in s:gmatch("%S+") do
+		local n = NUMBER_WORDS[word]
+		local digits = word:match("^(%d+)[snrt][tdh]$")
+		if digits then
+			word, n = digits, nil
+		end
+		if word == "hundred" or word == "thousand" then
+			local scale = if word == "hundred" then 100 else 1000
+			if value and value > 0 and value < scale then
+				value *= scale
+				out[#out] = tostring(value)
+			else
+				value = scale
+				table.insert(out, tostring(scale))
+			end
+			canAdd = true
+		elseif n and value and canAdd and n > 0 and n < 10 ^ (#tostring(value) - 1) then
+			value += n
+			out[#out] = tostring(value)
+			canAdd = n >= 20 and n % 10 == 0
+		elseif n then
+			value = n
+			canAdd = n >= 20 and n % 10 == 0
+			table.insert(out, tostring(n))
+		else
+			value = if word:match("^%d+$") then tonumber(word) else nil
+			canAdd = false
+			table.insert(out, word)
+		end
+	end
+	s = table.concat(out, " ")
+	s = s:gsub("(%d) out of (%d)", "%1 %2"):gsub("(%d) ([ap]m)%f[%W]", "%1%2")
+	return s
+end
+
+-- Phrase intents: whole phrases that mean one thing collapse to one concept, on both the
+-- guess and the board form, so "destroy the earth" ~ "World domination".
+local INTENTS: { { string } } = {}
+local function intent(concept: string, phrases: { string })
+	table.sort(phrases, function(a, b)
+		return #a > #b
+	end)
+	for _, phrase in phrases do
+		table.insert(INTENTS, { phrase, concept })
+	end
+end
+do
+	local phrases = { "world domination", "global domination", "world conquest" }
+	local objects = { "earth", "the earth", "world", "the world", "planet", "the planet" }
+	for _, verb in
+		string.split(
+			"destroy destroying destroyed rule ruling rules conquer conquering dominate dominating "
+				.. "take_over taking_over took_over takes_over",
+			" "
+		)
+	do
+		for _, object in objects do
+			table.insert(phrases, verb:gsub("_", " ") .. " " .. object)
+		end
+	end
+	intent("worlddomination", phrases)
+	intent("didnt charge", {
+		"forgot to charge",
+		"dead battery",
+		"battery dead",
+		"battery died",
+		"battery ran out",
+		"no battery",
+		"low battery",
+		"forgot charger",
+		"forgot the charger",
+		"forgot his charger",
+		"forgot her charger",
+		"forgot my charger",
+	})
+	intent("trip", { "wipe out", "wiped out", "wiping out", "wipeout", "wipes out" })
+end
+
+local function applyIntents(s: string): string
+	for _, rule in INTENTS do
+		s = s:gsub("%f[%w]" .. rule[1] .. "%f[%W]", rule[2])
+	end
+	return s
+end
 
 local NEGATION: { [string]: boolean } = {
 	no = true,
@@ -270,7 +383,7 @@ for _, word in
 	string.split(
 		"because cause cuz coz he she they them it its was is are were be been being the a an to my his her their "
 			.. "theirs that this these those you your youre when i im ive me we us our in on at of for with and or "
-			.. "did do does doing done have has had having got get gets just like um uh so really probably maybe "
+			.. "did do does doing done have has had having got get gets getting just like um uh so really probably maybe "
 			.. "think guess very too then there some someone somebody person people thing stuff would could should "
 			.. "will can hes shes theyre oh yeah yes ok okay also still all up",
 		" "
@@ -279,9 +392,78 @@ do
 	STOP[word] = true
 end
 
+-- Irregular verb and noun forms -> their base word, before stemming.
+local IRREGULAR: { [string]: string } = {
+	fell = "fall",
+	fallen = "fall",
+	lost = "lose",
+	ran = "run",
+	ate = "eat",
+	eaten = "eat",
+	broke = "break",
+	broken = "break",
+	caught = "catch",
+	threw = "throw",
+	thrown = "throw",
+	went = "go",
+	gone = "go",
+	won = "win",
+	sang = "sing",
+	sung = "sing",
+	swam = "swim",
+	drove = "drive",
+	driven = "drive",
+	wrote = "write",
+	written = "write",
+	flew = "fly",
+	flown = "fly",
+	slept = "sleep",
+	cried = "cry",
+	cries = "cry",
+	died = "die",
+	dying = "die",
+	spent = "spend",
+	stole = "steal",
+	stolen = "steal",
+	sat = "sit",
+	made = "make",
+	took = "take",
+	taken = "take",
+	saw = "see",
+	seen = "see",
+	began = "begin",
+	begun = "begin",
+	bought = "buy",
+	brought = "bring",
+	fought = "fight",
+	felt = "feel",
+	hid = "hide",
+	hidden = "hide",
+	slid = "slide",
+	children = "child",
+	mice = "mouse",
+	teeth = "tooth",
+	feet = "foot",
+	geese = "goose",
+	men = "man",
+	women = "woman",
+}
+
+-- Stemmed words that share one meaning: "tripping", "fall down" and "slipped" all read "trip".
+-- shortcut: global, so a "Fall" (autumn) answer also matches "trip"; move to per-board aliases if that bites.
+local CONCEPTS: { [string]: string } = {
+	fall = "trip",
+	stumbl = "trip",
+	slip = "trip",
+	tumbl = "trip",
+	faceplant = "trip",
+}
+-- Direction words dropped right after a "trip" concept ("falling down", "tripping over").
+local PARTICLES: { [string]: boolean } = { down = true, over = true, out = true }
+
 local function stem(word: string): string
 	local n = #word
-	if n <= 3 or word == "neg" then
+	if n < 3 or word == "neg" then
 		return word
 	end
 	local stripped = false
@@ -299,9 +481,12 @@ local function stem(word: string): string
 	local last = word:sub(-1)
 	if stripped and #word >= 4 and last == word:sub(-2, -2) and not last:match("[aeiousl]") then
 		word = word:sub(1, -2) -- "running" -> "run", "swimming" -> "swim"
+		last = word:sub(-1)
 	end
-	if #word >= 4 and (last == "e" or last == "y") then
-		word = word:sub(1, -2) .. (if last == "y" then "i" else "")
+	if #word >= 4 and last == "e" then
+		word = word:sub(1, -2)
+	elseif #word >= 3 and last == "y" then
+		word = word:sub(1, -2) .. "i" -- "cry", "crying" and "cries" all read "cri"
 	end
 	return word
 end
@@ -321,11 +506,19 @@ function FuzzyMatcher.canonical(input: string, keepFiller: boolean?): { string }
 	end)
 	s = s:gsub("['’`]", ""):gsub("&", " and "):gsub("[^%w%s]", " ")
 	s = s:gsub("mc%s+donald", "mcdonald"):gsub("xbox%s+one", "xbox"):gsub("xbox%s+series%s*[xs]?", "xbox")
+	s = s:gsub("nintendo%s+switch", "switch")
+	s = applyIntents(numberize(s))
 	local raw: { string } = {}
 	for word in s:gmatch("%S+") do
 		local expanded = SHORTHAND[word] or word
 		for part in expanded:gmatch("%S+") do
-			table.insert(raw, part)
+			-- Neighbouring digit groups join, so "6 7", "6-7", "6/7" and "six seven" all read "67".
+			local previous = raw[#raw]
+			if part:match("^%d+$") and previous and previous:match("^%d+$") then
+				raw[#raw] = previous .. part
+			else
+				table.insert(raw, part)
+			end
 		end
 	end
 	local out: { string } = {}
@@ -335,12 +528,16 @@ function FuzzyMatcher.canonical(input: string, keepFiller: boolean?): { string }
 				table.insert(out, "neg")
 			end
 		elseif not STOP[word] then
-			table.insert(out, stem(word))
+			local root = stem(IRREGULAR[word] or word)
+			root = CONCEPTS[root] or root
+			if not (PARTICLES[root] and out[#out] == "trip") then
+				table.insert(out, root)
+			end
 		end
 	end
 	if #out == 0 and keepFiller then
 		for _, word in raw do
-			table.insert(out, stem(word))
+			table.insert(out, stem(IRREGULAR[word] or word))
 		end
 	end
 	canonicalCache[key] = out

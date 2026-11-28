@@ -1,0 +1,2879 @@
+{
+  "a11y": {
+    "images_without_alt": 0,
+    "landmarks": {
+      "banner": 1,
+      "contentinfo": 1,
+      "main": 1,
+      "navigation": 6
+    },
+    "lang": "en",
+    "unnamed_controls": 0,
+    "unnamed_examples": []
+  },
+  "assets": {
+    "images": [
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 512,
+        "w": 512
+      },
+      {
+        "h": 40,
+        "w": 120
+      }
+    ]
+  },
+  "design": {
+    "backgrounds": [
+      {
+        "count": 3,
+        "value": "#f6f0e1"
+      },
+      {
+        "count": 3,
+        "value": "#ebe2cc"
+      },
+      {
+        "count": 1,
+        "value": "#7a4f00"
+      }
+    ],
+    "font_sizes": [
+      {
+        "count": 42,
+        "value": "14px"
+      },
+      {
+        "count": 13,
+        "value": "18px"
+      },
+      {
+        "count": 12,
+        "value": "12px"
+      },
+      {
+        "count": 7,
+        "value": "15px"
+      },
+      {
+        "count": 5,
+        "value": "52px"
+      },
+      {
+        "count": 3,
+        "value": "19px"
+      },
+      {
+        "count": 3,
+        "value": "16px"
+      },
+      {
+        "count": 2,
+        "value": "30px"
+      },
+      {
+        "count": 2,
+        "value": "89.775px"
+      },
+      {
+        "count": 1,
+        "value": "13px"
+      }
+    ],
+    "font_weights": [
+      {
+        "count": 36,
+        "value": "500"
+      },
+      {
+        "count": 33,
+        "value": "400"
+      },
+      {
+        "count": 15,
+        "value": "700"
+      },
+      {
+        "count": 3,
+        "value": "600"
+      },
+      {
+        "count": 3,
+        "value": "800"
+      }
+    ],
+    "fonts": [
+      {
+        "count": 59,
+        "value": "\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback\", system-ui, sans-serif"
+      },
+      {
+        "count": 11,
+        "value": "\"IBM Plex Mono\", \"IBM Plex Mono Fallback\", ui-monospace, \"Courier New\", monospace"
+      },
+      {
+        "count": 9,
+        "value": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+      },
+      {
+        "count": 9,
+        "value": "\"DM Sans\", \"DM Sans Fallback\", system-ui, sans-serif"
+      },
+      {
+        "count": 1,
+        "value": "system-ui, sans-serif"
+      },
+      {
+        "count": 1,
+        "value": "\"Schibsted Grotesk\", sans-serif"
+      }
+    ],
+    "max_widths": [
+      {
+        "count": 8,
+        "value": "760px"
+      },
+      {
+        "count": 1,
+        "value": "1376px"
+      },
+      {
+        "count": 1,
+        "value": "700px"
+      },
+      {
+        "count": 1,
+        "value": "570px"
+      },
+      {
+        "count": 1,
+        "value": "520px"
+      },
+      {
+        "count": 1,
+        "value": "234.75px"
+      }
+    ],
+    "radii": [
+      {
+        "count": 1,
+        "value": "9px"
+      }
+    ],
+    "shadows": [
+      {
+        "count": 1,
+        "value": "rgb(17, 17, 17) 2px 2px 0px 0px"
+      }
+    ],
+    "spacing": [
+      {
+        "count": 19,
+        "value": "4px"
+      },
+      {
+        "count": 12,
+        "value": "12px"
+      },
+      {
+        "count": 11,
+        "value": "20px"
+      },
+      {
+        "count": 11,
+        "value": "6px"
+      },
+      {
+        "count": 10,
+        "value": "40px"
+      },
+      {
+        "count": 6,
+        "value": "14px"
+      },
+      {
+        "count": 5,
+        "value": "32px"
+      },
+      {
+        "count": 5,
+        "value": "38px"
+      },
+      {
+        "count": 5,
+        "value": "48px"
+      },
+      {
+        "count": 4,
+        "value": "22px"
+      },
+      {
+        "count": 4,
+        "value": "8px"
+      },
+      {
+        "count": 4,
+        "value": "24px"
+      },
+      {
+        "count": 4,
+        "value": "3px"
+      },
+      {
+        "count": 3,
+        "value": "10px"
+      },
+      {
+        "count": 3,
+        "value": "18px"
+      },
+      {
+        "count": 2,
+        "value": "36px"
+      },
+      {
+        "count": 2,
+        "value": "85.5px"
+      },
+      {
+        "count": 2,
+        "value": "16px"
+      },
+      {
+        "count": 2,
+        "value": "28px"
+      },
+      {
+        "count": 1,
+        "value": "78px"
+      },
+      {
+        "count": 1,
+        "value": "88px"
+      },
+      {
+        "count": 1,
+        "value": "30px"
+      },
+      {
+        "count": 1,
+        "value": "56px"
+      }
+    ],
+    "text_colors": [
+      {
+        "count": 45,
+        "value": "#1c1a17"
+      },
+      {
+        "count": 42,
+        "value": "#5e5848"
+      },
+      {
+        "count": 2,
+        "value": "#ebe2cc"
+      },
+      {
+        "count": 1,
+        "value": "#7a4f00"
+      }
+    ]
+  },
+  "forms": [],
+  "headings": [
+    {
+      "level": 1,
+      "text": "Meet the butterfly"
+    },
+    {
+      "level": 2,
+      "text": "From “?” to “!”"
+    },
+    {
+      "level": 2,
+      "text": "Gold for Crowd, blue for Rare"
+    },
+    {
+      "level": 2,
+      "text": "How it reacts"
+    },
+    {
+      "level": 2,
+      "text": "Can I share it?"
+    },
+    {
+      "level": 2,
+      "text": "Your fireflies"
+    }
+  ],
+  "lang": "en",
+  "layouts": [
+    {
+      "blocks": [
+        {
+          "gap": 20,
+          "h": 72,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 1312,
+          "y": 0
+        },
+        {
+          "column": {
+            "max_w": 700,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 628,
+            "x": 57
+          },
+          "h": 2506,
+          "heading": "Meet the butterfly",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 4,
+          "tag": "main",
+          "w": 1312,
+          "y": 72
+        },
+        {
+          "column": {
+            "max_w": 700,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 628,
+            "x": 57
+          },
+          "gap": 86,
+          "h": 580,
+          "heading": "Meet the butterfly",
+          "pad": [
+            78,
+            0,
+            88,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 72
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 760,
+            "x": 426
+          },
+          "gap": 40,
+          "h": 253,
+          "heading": "From “?” to “!”",
+          "pad": [
+            38,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 652
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 760,
+            "x": 426
+          },
+          "gap": 40,
+          "h": 390,
+          "heading": "Gold for Crowd, blue for Rare",
+          "pad": [
+            38,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 905
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 760,
+            "x": 426
+          },
+          "gap": 40,
+          "h": 701,
+          "heading": "How it reacts",
+          "pad": [
+            38,
+            0,
+            48,
+            0
+          ],
+          "per_row": 4,
+          "tag": "section",
+          "w": 1312,
+          "y": 1295
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              20,
+              0
+            ],
+            "w": 760,
+            "x": 426
+          },
+          "gap": 40,
+          "h": 284,
+          "heading": "Can I share it?",
+          "pad": [
+            38,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 1996
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 760,
+            "x": 426
+          },
+          "gap": 40,
+          "h": 298,
+          "heading": "Your fireflies",
+          "pad": [
+            38,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1312,
+          "y": 2280
+        },
+        {
+          "column": {
+            "max_w": 235,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 235,
+            "x": 57
+          },
+          "h": 376,
+          "pad": [
+            32,
+            0,
+            24,
+            0
+          ],
+          "per_row": 5,
+          "tag": "footer",
+          "w": 1312,
+          "y": 2634
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 225,
+          "y": 2669
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 225,
+          "y": 2669
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 225,
+          "y": 2669
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 225,
+          "y": 2669
+        }
+      ],
+      "page_h": 3046,
+      "page_w": 1425,
+      "type": {
+        "body": 12,
+        "h1": 90,
+        "h2": 52,
+        "h3": 0
+      },
+      "width": 1440
+    },
+    {
+      "blocks": [
+        {
+          "gap": 24,
+          "h": 65,
+          "pad": [
+            12,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "header",
+          "w": 689,
+          "y": 0
+        },
+        {
+          "column": {
+            "max_w": 700,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 330,
+            "x": 32
+          },
+          "h": 2986,
+          "heading": "Meet the butterfly",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "main",
+          "w": 689,
+          "y": 65
+        },
+        {
+          "column": {
+            "max_w": 700,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 330,
+            "x": 32
+          },
+          "gap": 45,
+          "h": 541,
+          "heading": "Meet the butterfly",
+          "pad": [
+            78,
+            0,
+            88,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 689,
+          "y": 65
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 481,
+            "x": 240
+          },
+          "gap": 40,
+          "h": 298,
+          "heading": "From “?” to “!”",
+          "pad": [
+            38,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 689,
+          "y": 606
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 481,
+            "x": 240
+          },
+          "gap": 40,
+          "h": 434,
+          "heading": "Gold for Crowd, blue for Rare",
+          "pad": [
+            38,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 689,
+          "y": 904
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 481,
+            "x": 240
+          },
+          "gap": 40,
+          "h": 1012,
+          "heading": "How it reacts",
+          "pad": [
+            38,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 689,
+          "y": 1338
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              20,
+              0
+            ],
+            "w": 481,
+            "x": 240
+          },
+          "gap": 40,
+          "h": 390,
+          "heading": "Can I share it?",
+          "pad": [
+            38,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 689,
+          "y": 2350
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 481,
+            "x": 240
+          },
+          "gap": 40,
+          "h": 312,
+          "heading": "Your fireflies",
+          "pad": [
+            38,
+            0,
+            48,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 689,
+          "y": 2740
+        },
+        {
+          "column": {
+            "max_w": 235,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 235,
+            "x": 32
+          },
+          "h": 852,
+          "pad": [
+            32,
+            0,
+            24,
+            0
+          ],
+          "per_row": 1,
+          "tag": "footer",
+          "w": 689,
+          "y": 3107
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 333,
+          "y": 3348
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 333,
+          "y": 3348
+        },
+        {
+          "gap": 12,
+          "h": 211,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 333,
+          "y": 3622
+        },
+        {
+          "gap": 12,
+          "h": 211,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 333,
+          "y": 3622
+        }
+      ],
+      "page_h": 3996,
+      "page_w": 753,
+      "type": {
+        "body": 12,
+        "h1": 54,
+        "h2": 36,
+        "h3": 0
+      },
+      "width": 768
+    },
+    {
+      "blocks": [
+        {
+          "gap": 8,
+          "h": 60,
+          "pad": [
+            12,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "header",
+          "w": 350,
+          "y": 0
+        },
+        {
+          "column": {
+            "max_w": 700,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 350,
+            "x": 20
+          },
+          "h": 3255,
+          "heading": "Meet the butterfly",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "main",
+          "w": 350,
+          "y": 60
+        },
+        {
+          "column": {
+            "max_w": 700,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 350,
+            "x": 20
+          },
+          "gap": 36,
+          "h": 656,
+          "heading": "Meet the butterfly",
+          "pad": [
+            52,
+            0,
+            56,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 350,
+          "y": 60
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 350,
+            "x": 20
+          },
+          "gap": 12,
+          "h": 367,
+          "heading": "From “?” to “!”",
+          "pad": [
+            28,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 350,
+          "y": 716
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 350,
+            "x": 20
+          },
+          "gap": 12,
+          "h": 572,
+          "heading": "Gold for Crowd, blue for Rare",
+          "pad": [
+            28,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 350,
+          "y": 1083
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 350,
+            "x": 20
+          },
+          "gap": 12,
+          "h": 913,
+          "heading": "How it reacts",
+          "pad": [
+            28,
+            0,
+            36,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 350,
+          "y": 1655
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              20,
+              0
+            ],
+            "w": 350,
+            "x": 20
+          },
+          "gap": 12,
+          "h": 398,
+          "heading": "Can I share it?",
+          "pad": [
+            28,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 350,
+          "y": 2567
+        },
+        {
+          "column": {
+            "max_w": 760,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 350,
+            "x": 20
+          },
+          "gap": 12,
+          "h": 350,
+          "heading": "Your fireflies",
+          "pad": [
+            28,
+            0,
+            36,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 350,
+          "y": 2965
+        },
+        {
+          "column": {
+            "max_w": 235,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 235,
+            "x": 20
+          },
+          "h": 894,
+          "pad": [
+            32,
+            0,
+            24,
+            0
+          ],
+          "per_row": 1,
+          "tag": "footer",
+          "w": 350,
+          "y": 3371
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 163,
+          "y": 3612
+        },
+        {
+          "gap": 12,
+          "h": 242,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 163,
+          "y": 3612
+        },
+        {
+          "gap": 12,
+          "h": 211,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 163,
+          "y": 3887
+        },
+        {
+          "gap": 12,
+          "h": 211,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 163,
+          "y": 3887
+        },
+        {
+          "gap": 18,
+          "h": 43,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "nav",
+          "w": 350,
+          "y": 4198
+        }
+      ],
+      "page_h": 4293,
+      "page_w": 390,
+      "type": {
+        "body": 12,
+        "h1": 48,
+        "h2": 36,
+        "h3": 0
+      },
+      "width": 390
+    }
+  ],
+  "links": [
+    {
+      "href": "https://crowdict.com/",
+      "text": "Crowdict"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Play Crowdict"
+    },
+    {
+      "href": "https://crowdict.com/party",
+      "text": "Party"
+    },
+    {
+      "href": "https://crowdict.com/themes",
+      "text": "Themes"
+    },
+    {
+      "href": "https://crowdict.com/how-to-play",
+      "text": "How to play"
+    },
+    {
+      "href": "https://crowdict.com/scoring",
+      "text": "Scoring"
+    },
+    {
+      "href": "https://crowdict.com/leaderboard",
+      "text": "Leaderboard"
+    },
+    {
+      "href": "https://crowdict.com/archive",
+      "text": "Archive"
+    },
+    {
+      "href": "https://crowdict.com/unlimited",
+      "text": "Unlimited ↗"
+    },
+    {
+      "href": "https://crowdict.com/auth/sign-in",
+      "text": "Sign in"
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Play today’s game ↗"
+    },
+    {
+      "href": "https://crowdict.com/streak",
+      "text": "See all levels →"
+    },
+    {
+      "href": "https://apps.apple.com/app/apple-store/id6835454743",
+      "text": ""
+    },
+    {
+      "href": "https://crowdict.com/",
+      "text": "Today’s Daily"
+    },
+    {
+      "href": "https://crowdict.com/unlimited",
+      "text": "Unlimited"
+    },
+    {
+      "href": "https://crowdict.com/party",
+      "text": "Party"
+    },
+    {
+      "href": "https://crowdict.com/draft",
+      "text": "Draft"
+    },
+    {
+      "href": "https://crowdict.com/leaderboard",
+      "text": "Leaderboard"
+    },
+    {
+      "href": "https://crowdict.com/archive",
+      "text": "Archive"
+    },
+    {
+      "href": "https://crowdict.com/medical-krillion",
+      "text": "Medical Krillion"
+    },
+    {
+      "href": "https://crowdict.com/geography-krillion",
+      "text": "Geography Krillion"
+    },
+    {
+      "href": "https://crowdict.com/gd-krillion",
+      "text": "GD Krillion"
+    },
+    {
+      "href": "https://crowdict.com/nfl-krillion",
+      "text": "NFL Krillion"
+    },
+    {
+      "href": "https://crowdict.com/football-krillion",
+      "text": "Football Krillion"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-krillion",
+      "text": "Minecraft Krillion"
+    },
+    {
+      "href": "https://crowdict.com/themes",
+      "text": "All themed games"
+    },
+    {
+      "href": "https://crowdict.com/long-shot-hoops-game",
+      "text": "Crowdict NBA"
+    },
+    {
+      "href": "https://crowdict.com/minecraft-trivia",
+      "text": "Crowdict Minecraft"
+    },
+    {
+      "href": "https://crowdict.com/games-like-farflung",
+      "text": "Crowdict Geo"
+    },
+    {
+      "href": "https://crowdict.com/app-download",
+      "text": "iPhone app"
+    },
+    {
+      "href": "https://crowdict.com/how-to-play",
+      "text": "How to play"
+    },
+    {
+      "href": "https://crowdict.com/scoring",
+      "text": "Scoring"
+    },
+    {
+      "href": "https://crowdict.com/krillion",
+      "text": "Krillion"
+    },
+    {
+      "href": "https://crowdict.com/krillion-unlimited",
+      "text": "Krillion Unlimited"
+    },
+    {
+      "href": "https://crowdict.com/krillion-multiplayer",
+      "text": "Krillion multiplayer"
+    },
+    {
+      "href": "https://crowdict.com/games-like-krillion",
+      "text": "Games like Krillion"
+    },
+    {
+      "href": "https://crowdict.com/about",
+      "text": "About"
+    },
+    {
+      "href": "https://crowdict.com/contact",
+      "text": "Contact"
+    },
+    {
+      "href": "https://crowdict.com/suggest",
+      "text": "Share an idea"
+    },
+    {
+      "href": "https://crowdict.com/privacy",
+      "text": "Privacy"
+    },
+    {
+      "href": "https://crowdict.com/terms",
+      "text": "Terms"
+    },
+    {
+      "href": "https://crowdict.com/llms.txt",
+      "text": "llms.txt"
+    }
+  ],
+  "outline": [
+    {
+      "box": {
+        "h": 72,
+        "w": 1312,
+        "x": 57,
+        "y": 0
+      },
+      "color": "#1c1a17",
+      "depth": 5,
+      "display": "flex",
+      "flex": "row",
+      "font": "16px 400",
+      "tag": "header"
+    },
+    {
+      "box": {
+        "h": 45,
+        "w": 115,
+        "x": 57,
+        "y": 13
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "font": "30px 700",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Crowdict"
+    },
+    {
+      "box": {
+        "h": 15,
+        "w": 807,
+        "x": 192,
+        "y": 28
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "flex",
+      "flex": "row",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 15,
+        "w": 102,
+        "x": 192,
+        "y": 28
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "15px 700",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Play Crowdict"
+    },
+    {
+      "box": {
+        "h": 15,
+        "w": 39,
+        "x": 316,
+        "y": 28
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "15px 700",
+      "href": "https://crowdict.com/party",
+      "tag": "a",
+      "text": "Party"
+    },
+    {
+      "box": {
+        "h": 15,
+        "w": 58,
+        "x": 377,
+        "y": 28
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "15px 700",
+      "href": "https://crowdict.com/themes",
+      "tag": "a",
+      "text": "Themes"
+    },
+    {
+      "box": {
+        "h": 15,
+        "w": 86,
+        "x": 457,
+        "y": 28
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "15px 700",
+      "href": "https://crowdict.com/how-to-play",
+      "tag": "a",
+      "text": "How to play"
+    },
+    {
+      "box": {
+        "h": 15,
+        "w": 56,
+        "x": 565,
+        "y": 28
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "15px 700",
+      "href": "https://crowdict.com/scoring",
+      "tag": "a",
+      "text": "Scoring"
+    },
+    {
+      "box": {
+        "h": 15,
+        "w": 94,
+        "x": 643,
+        "y": 28
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "15px 700",
+      "href": "https://crowdict.com/leaderboard",
+      "tag": "a",
+      "text": "Leaderboard"
+    },
+    {
+      "box": {
+        "h": 15,
+        "w": 56,
+        "x": 759,
+        "y": 28
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "15px 700",
+      "href": "https://crowdict.com/archive",
+      "tag": "a",
+      "text": "Archive"
+    },
+    {
+      "background": "#ebe2cc",
+      "box": {
+        "h": 40,
+        "w": 115,
+        "x": 1019,
+        "y": 15
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "14px 800",
+      "href": "https://crowdict.com/unlimited",
+      "tag": "a",
+      "text": "Unlimited ↗"
+    },
+    {
+      "background": "#ebe2cc",
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 1144,
+        "y": 15
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "18px 400",
+      "tag": "button",
+      "text": "☾"
+    },
+    {
+      "background": "#ebe2cc",
+      "box": {
+        "h": 44,
+        "w": 71,
+        "x": 1194,
+        "y": 13
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "13px 600",
+      "href": "https://crowdict.com/auth/sign-in",
+      "tag": "a",
+      "text": "Sign in"
+    },
+    {
+      "box": {
+        "h": 44,
+        "w": 94,
+        "x": 1275,
+        "y": 13
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "font": "14px 600",
+      "tag": "button",
+      "text": "MENU ☰"
+    },
+    {
+      "box": {
+        "h": 2506,
+        "w": 1312,
+        "x": 57,
+        "y": 72
+      },
+      "color": "#1c1a17",
+      "depth": 5,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "main"
+    },
+    {
+      "box": {
+        "h": 580,
+        "w": 1312,
+        "x": 57,
+        "y": 72
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "628.203px 598.297px",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 628,
+        "x": 57,
+        "y": 150
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "OUR MASCOT"
+    },
+    {
+      "box": {
+        "h": 176,
+        "w": 628,
+        "x": 57,
+        "y": 190
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "89.775px 500",
+      "id": "mascot-title",
+      "tag": "h1",
+      "text": "Meet the butterfly"
+    },
+    {
+      "box": {
+        "h": 94,
+        "w": 570,
+        "x": 57,
+        "y": 388
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "19px 400",
+      "tag": "p",
+      "text": "Every Crowdict game has a small butterfly beside you. Its colour tells you how you are scoring: honey-gold for Crowd, blue for Rare."
+    },
+    {
+      "background": "#7a4f00",
+      "box": {
+        "h": 52,
+        "w": 224,
+        "x": 57,
+        "y": 512
+      },
+      "color": "#ebe2cc",
+      "depth": 8,
+      "font": "16px 700",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Play today’s game ↗"
+    },
+    {
+      "alt": "The Crowd butterfly: honey-gold wings and antennae shaped like question marks",
+      "box": {
+        "h": 256,
+        "w": 256,
+        "x": 809,
+        "y": 210
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/idle.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The Rare butterfly: glowing blue wings and exclamation-mark antennae",
+      "box": {
+        "h": 256,
+        "w": 256,
+        "x": 1073,
+        "y": 210
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/rare.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 253,
+        "w": 1312,
+        "x": 57,
+        "y": 652
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "329.766px 942.234px",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 166,
+        "w": 330,
+        "x": 57,
+        "y": 691
+      },
+      "color": "#5e5848",
+      "depth": 7,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "01 / STORY"
+    },
+    {
+      "box": {
+        "h": 55,
+        "w": 942,
+        "x": 426,
+        "y": 691
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "52px 500",
+      "id": "story-title",
+      "tag": "h2",
+      "text": "From “?” to “!”"
+    },
+    {
+      "box": {
+        "h": 92,
+        "w": 760,
+        "x": 426,
+        "y": 766
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "The butterfly follows every question with you. It watches you type, thinks while your answer is checked, and when you guess the crowd’s top answer its “?” antennae spring into “!”. A miss droops them "
+    },
+    {
+      "box": {
+        "h": 390,
+        "w": 1312,
+        "x": 57,
+        "y": 905
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "329.766px 942.234px",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 303,
+        "w": 330,
+        "x": 57,
+        "y": 944
+      },
+      "color": "#5e5848",
+      "depth": 7,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "02 / COLOURS"
+    },
+    {
+      "box": {
+        "h": 55,
+        "w": 942,
+        "x": 426,
+        "y": 944
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "52px 500",
+      "id": "colours-title",
+      "tag": "h2",
+      "text": "Gold for Crowd, blue for Rare"
+    },
+    {
+      "box": {
+        "h": 122,
+        "w": 760,
+        "x": 426,
+        "y": 1019
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "Crowd rewards the answer most people give, and the honey-gold butterfly plays it with you. Rare rewards answers few people give: the butterfly turns blue, with glowing wings and “!” antennae, and stay"
+    },
+    {
+      "box": {
+        "h": 92,
+        "w": 760,
+        "x": 426,
+        "y": 1155
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "In a party, every butterfly in the room takes the room’s colour. On a result card, the small gold figures are the other players; yours is the one in the frame, and it glows when you find a rare answer"
+    },
+    {
+      "box": {
+        "h": 701,
+        "w": 1312,
+        "x": 57,
+        "y": 1295
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "329.766px 942.234px",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 614,
+        "w": 330,
+        "x": 57,
+        "y": 1334
+      },
+      "color": "#5e5848",
+      "depth": 7,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "03 / POSES"
+    },
+    {
+      "box": {
+        "h": 55,
+        "w": 942,
+        "x": 426,
+        "y": 1334
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "52px 500",
+      "id": "poses-title",
+      "tag": "h2",
+      "text": "How it reacts"
+    },
+    {
+      "box": {
+        "h": 442,
+        "w": 942,
+        "x": 426,
+        "y": 1417
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "223.547px 223.562px 223.562px 223.562px",
+      "tag": "ul"
+    },
+    {
+      "alt": "The gold Crowd butterfly hovering with wings open",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 426,
+        "y": 1417
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/idle.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The blue Rare butterfly hovering with wings open",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 540,
+        "y": 1417
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/rare.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The gold Crowd butterfly looking up, thinking",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 666,
+        "y": 1417
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/think.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The blue Rare butterfly looking up, thinking",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 780,
+        "y": 1417
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/rare-think.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The gold Crowd butterfly looking down with its head tipped",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 905,
+        "y": 1417
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/look.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The blue Rare butterfly looking down with its head tipped",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 1019,
+        "y": 1417
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/rare-look.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The gold Crowd butterfly cheering with raised wings",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 1145,
+        "y": 1417
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/happy.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The blue Rare butterfly cheering with raised wings",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 1259,
+        "y": 1417
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/rare-happy.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The gold Crowd butterfly smiling with a small nod",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 426,
+        "y": 1570
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/nod.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The blue Rare butterfly smiling with a small nod",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 540,
+        "y": 1570
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/rare-nod.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The gold Crowd butterfly with lowered wings and a sad face",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 666,
+        "y": 1570
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/sad.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The blue Rare butterfly with lowered wings and a sad face",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 780,
+        "y": 1570
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/rare-sad.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The gold Crowd butterfly holding up a small blank sign",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 905,
+        "y": 1570
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/sign.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The blue Rare butterfly holding up a small blank sign",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 1019,
+        "y": 1570
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/rare-sign.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The gold Crowd butterfly waving one little arm",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 1145,
+        "y": 1570
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/wave.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The blue Rare butterfly waving one little arm",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 1259,
+        "y": 1570
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/rare-wave.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The gold Crowd butterfly in a red bobble hat and scarf",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 426,
+        "y": 1722
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/frozen.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "The blue Rare butterfly in a red bobble hat and scarf",
+      "box": {
+        "h": 110,
+        "w": 110,
+        "x": 540,
+        "y": 1722
+      },
+      "color": "#1c1a17",
+      "depth": 12,
+      "font": "16px 400",
+      "src": "https://crowdict.com/images/butterfly/rare-frozen.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 61,
+        "w": 760,
+        "x": 426,
+        "y": 1887
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "Prefer another? Choose the Bubble shrimp, the Krill or the Classic krill under Mascot in the game’s settings."
+    },
+    {
+      "box": {
+        "h": 284,
+        "w": 1312,
+        "x": 57,
+        "y": 1996
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "329.766px 942.234px",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 197,
+        "w": 330,
+        "x": 57,
+        "y": 2035
+      },
+      "color": "#5e5848",
+      "depth": 7,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "04 / USING THE BUTTERFLY"
+    },
+    {
+      "box": {
+        "h": 55,
+        "w": 942,
+        "x": 426,
+        "y": 2035
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "52px 500",
+      "id": "rules-title",
+      "tag": "h2",
+      "text": "Can I share it?"
+    },
+    {
+      "box": {
+        "h": 92,
+        "w": 760,
+        "x": 426,
+        "y": 2110
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "display": "block",
+      "font": "18px 400",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 31,
+        "w": 760,
+        "x": 426,
+        "y": 2202
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "© Crowdict. The Crowdict butterfly is a trademark of Crowdict."
+    },
+    {
+      "box": {
+        "h": 298,
+        "w": 1312,
+        "x": 57,
+        "y": 2280
+      },
+      "color": "#1c1a17",
+      "depth": 6,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "329.766px 942.234px",
+      "id": "fireflies",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 211,
+        "w": 330,
+        "x": 57,
+        "y": 2319
+      },
+      "color": "#5e5848",
+      "depth": 7,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "05 / FIREFLIES"
+    },
+    {
+      "box": {
+        "h": 55,
+        "w": 942,
+        "x": 426,
+        "y": 2319
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "52px 500",
+      "id": "fireflies-title",
+      "tag": "h2",
+      "text": "Your fireflies"
+    },
+    {
+      "box": {
+        "h": 92,
+        "w": 760,
+        "x": 426,
+        "y": 2394
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "Play the Daily and a firefly starts following your mascot on your first day; keep the streak going and more join, up to six at 100. Miss a day and they fly off until you build the streak again."
+    },
+    {
+      "box": {
+        "h": 31,
+        "w": 760,
+        "x": 426,
+        "y": 2500
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "See all levels →"
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 134,
+        "x": 426,
+        "y": 2503
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "18px 700",
+      "href": "https://crowdict.com/streak",
+      "tag": "a",
+      "text": "See all levels →"
+    },
+    {
+      "box": {
+        "h": 376,
+        "w": 1312,
+        "x": 57,
+        "y": 2634
+      },
+      "color": "#1c1a17",
+      "depth": 5,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "footer"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 235,
+        "x": 57,
+        "y": 2726
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Ten questions. Countless ways to think."
+    },
+    {
+      "box": {
+        "h": 45,
+        "w": 135,
+        "x": 57,
+        "y": 2792
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://apps.apple.com/app/apple-store/id6835454743",
+      "tag": "a"
+    },
+    {
+      "alt": "Download on the App Store",
+      "box": {
+        "h": 45,
+        "w": 135,
+        "x": 57,
+        "y": 2792
+      },
+      "color": "#1c1a17",
+      "depth": 9,
+      "font": "14px 500",
+      "src": "https://crowdict.com/images/app/download-on-the-app-store.svg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 242,
+        "w": 225,
+        "x": 396,
+        "y": 2669
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 33,
+        "x": 396,
+        "y": 2669
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "PLAY"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 86,
+        "x": 396,
+        "y": 2702
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/",
+      "tag": "a",
+      "text": "Today’s Daily"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 63,
+        "x": 396,
+        "y": 2734
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/unlimited",
+      "tag": "a",
+      "text": "Unlimited"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 35,
+        "x": 396,
+        "y": 2765
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/party",
+      "tag": "a",
+      "text": "Party"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 33,
+        "x": 396,
+        "y": 2797
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/draft",
+      "tag": "a",
+      "text": "Draft"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 84,
+        "x": 396,
+        "y": 2829
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/leaderboard",
+      "tag": "a",
+      "text": "Leaderboard"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 51,
+        "x": 396,
+        "y": 2860
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/archive",
+      "tag": "a",
+      "text": "Archive"
+    },
+    {
+      "box": {
+        "h": 242,
+        "w": 225,
+        "x": 645,
+        "y": 2669
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 131,
+        "x": 645,
+        "y": 2669
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "KRILLION DAILIES"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 102,
+        "x": 645,
+        "y": 2702
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/medical-krillion",
+      "tag": "a",
+      "text": "Medical Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 122,
+        "x": 645,
+        "y": 2734
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/geography-krillion",
+      "tag": "a",
+      "text": "Geography Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 70,
+        "x": 645,
+        "y": 2765
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/gd-krillion",
+      "tag": "a",
+      "text": "GD Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 76,
+        "x": 645,
+        "y": 2797
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/nfl-krillion",
+      "tag": "a",
+      "text": "NFL Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 103,
+        "x": 645,
+        "y": 2829
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/football-krillion",
+      "tag": "a",
+      "text": "Football Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 113,
+        "x": 645,
+        "y": 2860
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/minecraft-krillion",
+      "tag": "a",
+      "text": "Minecraft Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 118,
+        "x": 645,
+        "y": 2892
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/themes",
+      "tag": "a",
+      "text": "All themed games"
+    },
+    {
+      "box": {
+        "h": 242,
+        "w": 225,
+        "x": 894,
+        "y": 2669
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 82,
+        "x": 894,
+        "y": 2669
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "MORE GAMES"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 93,
+        "x": 894,
+        "y": 2702
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/long-shot-hoops-game",
+      "tag": "a",
+      "text": "Crowdict NBA"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 126,
+        "x": 894,
+        "y": 2734
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/minecraft-trivia",
+      "tag": "a",
+      "text": "Crowdict Minecraft"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 90,
+        "x": 894,
+        "y": 2765
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/games-like-farflung",
+      "tag": "a",
+      "text": "Crowdict Geo"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 74,
+        "x": 894,
+        "y": 2797
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/app-download",
+      "tag": "a",
+      "text": "iPhone app"
+    },
+    {
+      "box": {
+        "h": 242,
+        "w": 225,
+        "x": 1143,
+        "y": 2669
+      },
+      "color": "#1c1a17",
+      "depth": 7,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 122,
+        "x": 1143,
+        "y": 2669
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "KRILLION GUIDES"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 77,
+        "x": 1143,
+        "y": 2702
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/how-to-play",
+      "tag": "a",
+      "text": "How to play"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 51,
+        "x": 1143,
+        "y": 2734
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/scoring",
+      "tag": "a",
+      "text": "Scoring"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 46,
+        "x": 1143,
+        "y": 2765
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/krillion",
+      "tag": "a",
+      "text": "Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 112,
+        "x": 1143,
+        "y": 2797
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/krillion-unlimited",
+      "tag": "a",
+      "text": "Krillion Unlimited"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 124,
+        "x": 1143,
+        "y": 2829
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/krillion-multiplayer",
+      "tag": "a",
+      "text": "Krillion multiplayer"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 122,
+        "x": 1143,
+        "y": 2860
+      },
+      "color": "#1c1a17",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/games-like-krillion",
+      "tag": "a",
+      "text": "Games like Krillion"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 410,
+        "x": 959,
+        "y": 2966
+      },
+      "color": "#5e5848",
+      "depth": 7,
+      "display": "flex",
+      "flex": "row",
+      "font": "12px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 40,
+        "x": 959,
+        "y": 2966
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/about",
+      "tag": "a",
+      "text": "About"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 52,
+        "x": 1017,
+        "y": 2966
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/contact",
+      "tag": "a",
+      "text": "Contact"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 89,
+        "x": 1087,
+        "y": 2966
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/suggest",
+      "tag": "a",
+      "text": "Share an idea"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 49,
+        "x": 1194,
+        "y": 2966
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/privacy",
+      "tag": "a",
+      "text": "Privacy"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 41,
+        "x": 1261,
+        "y": 2966
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/terms",
+      "tag": "a",
+      "text": "Terms"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 48,
+        "x": 1320,
+        "y": 2966
+      },
+      "color": "#5e5848",
+      "depth": 8,
+      "font": "14px 500",
+      "href": "https://crowdict.com/llms.txt",
+      "tag": "a",
+      "text": "llms.txt"
+    }
+  ],
+  "page": {
+    "h": 3046,
+    "w": 1425
+  },
+  "text": "Crowdict Play Crowdict Party Themes How to play Scoring Leaderboard Archive Unlimited ↗ ☾ Sign in MENU ☰ OUR MASCOT Meet the butterfly Every Crowdict game has a small butterfly beside you. Its colour tells you how you are scoring: honey-gold for Crowd, blue for Rare. Play today’s game ↗ CROWD · RARE 01 / STORY From “?” to “!” The butterfly follows every question with you. It watches you type, thinks while your answer is checked, and when you guess the crowd’s top answer its “?” antennae spring into “!”. A miss droops them for a moment, then it is ready for the next one. 02 / COLOURS Gold for Crowd, blue for Rare Crowd rewards the answer most people give, and the honey-gold butterfly plays it with you. Rare rewards answers few people give: the butterfly turns blue, with glowing wings and “!” antennae, and stays blue through every reaction, from thinking to cheering to a miss. In a party, every butterfly in the room takes the room’s colour. On a result card, the small gold figures are the other players; yours is the one in the frame, and it glows when you find a rare answer. 03 / POSES How it reacts Waiting for your answer Thinking it over Watching you type A #1 Answer, or a Rare find A good answer Not this time Holding up the crowd’s answer Saying hello in a party On Frozen Peak Prefer another? Choose the Bubble shrimp, the Krill or the Classic krill under Mascot in the game’s settings. 04 / USING THE BUTTERFLY Can I share it? Yes: share screenshots of your games and make fan art of the butterfly. No commercial use, such as merchandise or advertising. Don’t use it in other games, apps or products, or in a logo. © Crowdict. The Crowdict butterfly is a trademark of Crowdict. 05 / FIREFLIES Your fireflies Play the Daily and a firefly starts following your mascot on your first day; keep the streak going and more join, up to six at 100. Miss a day and they fly off until you build the streak again. See all levels → Crowdict Ten questions. Countless ways to think. PLAY Today’s Daily Unlimited Party Draft Leaderboard Archive KRILLION DAILIES Medical Krillion Geography Krillion GD Krillion NFL Krillion Football Krillion Minecraft Krillion All themed games MORE GAMES Crowdict NBA Crowdict Minecraft Crowdict Geo iPhone app KRILLION GUIDES How to play Scoring Krillion Krillion Unlimited Krillion multiplayer Games like Krillion A GuessPark game · © 2026 · Not affiliated with Krillion · © Crowdict. The Crowdict butterfly is a trademark of Crowdict. About Contact Share an idea Privacy Terms llms.txt",
+  "title": "Meet the Crowdict Butterfly",
+  "url": "https://crowdict.com/mascot",
+  "viewport": {
+    "h": 900,
+    "w": 1440
+  }
+}

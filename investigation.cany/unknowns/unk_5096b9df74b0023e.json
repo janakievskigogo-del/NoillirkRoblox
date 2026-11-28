@@ -1,0 +1,15 @@
+{
+  "id": "unk_5096b9df74b0023e",
+  "revision": 3,
+  "question": "Exact Sky Climb rules: what loses a balloon and how altitude is earned (capture shows only the stage picker, not a round).",
+  "severity": "medium",
+  "domain": "gameplay",
+  "status": "resolved",
+  "probes": [
+    "Capture an active Sky Climb round in a new checks/ folder",
+    "Ask the person how strict balloon loss should be"
+  ],
+  "evidence_for": [],
+  "evidence_against": [],
+  "resolution": "Person specified: 3 balloons; Crowd lift +500 m (#1) to +150 m (bottom); Rare lift +200 m (most picked) to +600 m (least picked); an unlisted answer or timeout pops 1 balloon; losing all of them drops you to the forest floor (best altitude saved) to climb again; Unlimited never pops. Implemented in Scoring.lift/popsBalloon and RoundService."
+}

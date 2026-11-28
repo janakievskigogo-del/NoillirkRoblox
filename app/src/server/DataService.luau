@@ -10,9 +10,20 @@ local Config = require(Shared.Config)
 local Remotes = require(Shared.Remotes)
 
 type Lock = { jobId: string, time: number }
+-- Today's Daily climb. `round` counts prompts already shown, so leaving never rerolls one.
+export type DailyProgress = {
+	day: number,
+	round: number,
+	score: number,
+	altitude: number,
+	done: boolean,
+	tierCounts: { [string]: number },
+}
 
 export type Data = {
-	coins: number,
+	feathers: number,
+	legacyCoins: number, -- the pre-Feathers balance, kept so the migration can be audited or reversed
+	schema: number,
 	bestAltitude: number,
 	bestCrowd: number,
 	bestRare: number,
@@ -26,9 +37,12 @@ export type Data = {
 	equippedMascot: string,
 	ownedThemes: { string },
 	equippedTheme: string,
+	ownedEmotes: { string },
+	emoteBar: { string },
 	settings: { sfx: boolean, reduceMotion: boolean, tradeRequests: boolean },
 	tokens: { [string]: number },
 	processedReceipts: { [string]: boolean },
+	daily: DailyProgress,
 	lastWriteId: string?,
 	lock: Lock?,
 }
@@ -92,6 +106,26 @@ local function migrate(raw: any): Data
 		end
 	end
 	local skins, themes = owned(raw.ownedSkins, "Sunrise"), owned(raw.ownedThemes, "Parchment")
+	-- Emotes: free ones always owned; others only if they still exist in the catalog.
+	local emotes, bar = {}, {}
+	for _, emote in Config.Emotes do
+		if
+			emote.price == 0 or (type(raw.ownedEmotes) == "table" and table.find(raw.ownedEmotes, emote.id))
+		then
+			table.insert(emotes, emote.id)
+		end
+	end
+	if type(raw.emoteBar) == "table" then
+		for _, id in raw.emoteBar do
+			if #bar < Config.EmoteBarSize and table.find(emotes, id) and not table.find(bar, id) then
+				table.insert(bar, id)
+			end
+		end
+	else
+		for i = 1, math.min(Config.EmoteBarSize, #emotes) do
+			bar[i] = emotes[i]
+		end
+	end
 	local tokens, receipts = {}, {}
 	for product in Config.Products do
 		tokens[product] = if type(raw.tokens) == "table" then numberOr(raw.tokens[product], 0) else 0
@@ -108,8 +142,27 @@ local function migrate(raw: any): Data
 	local lastPlayDay = numberOr(raw.lastPlayDay, 0)
 	local streak = numberOr(raw.streak, 0)
 	local settings = if type(raw.settings) == "table" then raw.settings else {}
+	local rawDaily = if type(raw.daily) == "table" then raw.daily else {}
+	local dailyCounts = {}
+	if type(rawDaily.tierCounts) == "table" then
+		for name, count in rawDaily.tierCounts do
+			if type(name) == "string" and #name <= 20 then
+				dailyCounts[name] = numberOr(count, 0)
+			end
+		end
+	end
+	-- Schema 2 replaced Sky Coins with Feathers. A pre-2 balance converts once, then stays in legacyCoins.
+	local legacyCoins, feathers
+	if numberOr(raw.schema, 1) >= 2 then
+		legacyCoins, feathers = numberOr(raw.legacyCoins, 0), numberOr(raw.feathers, 0)
+	else
+		legacyCoins = numberOr(raw.coins, 0)
+		feathers = legacyCoins * Config.FeathersPerCoin
+	end
 	return {
-		coins = numberOr(raw.coins, 0),
+		feathers = feathers,
+		legacyCoins = legacyCoins,
+		schema = 2,
 		bestAltitude = numberOr(raw.bestAltitude, 0),
 		bestCrowd = numberOr(raw.bestCrowd, 0),
 		bestRare = numberOr(raw.bestRare, 0),
@@ -123,6 +176,8 @@ local function migrate(raw: any): Data
 		equippedMascot = equipped(raw.equippedMascot, mascots),
 		ownedThemes = themes,
 		equippedTheme = equipped(raw.equippedTheme, themes),
+		ownedEmotes = emotes,
+		emoteBar = bar,
 		settings = {
 			sfx = settings.sfx ~= false,
 			reduceMotion = settings.reduceMotion == true,
@@ -130,8 +185,18 @@ local function migrate(raw: any): Data
 		},
 		tokens = tokens,
 		processedReceipts = receipts,
+		daily = {
+			day = numberOr(rawDaily.day, 0),
+			round = math.min(numberOr(rawDaily.round, 0), 100),
+			score = numberOr(rawDaily.score, 0),
+			altitude = numberOr(rawDaily.altitude, 0),
+			done = rawDaily.done == true,
+			tierCounts = dailyCounts,
+		},
 	}
 end
+
+DataService.migrate = migrate
 
 local function retry(fn: () -> any): (boolean, any)
 	local ok, result
@@ -204,13 +269,13 @@ function DataService.sendProfile(player: Player)
 	local data = profile.data
 	local stats = player:FindFirstChild("leaderstats")
 	if stats then
-		local coins = stats:FindFirstChild("Coins") :: IntValue
+		local feathers = stats:FindFirstChild("Feathers") :: IntValue
 		local best = stats:FindFirstChild("Best") :: IntValue
-		coins.Value, best.Value = data.coins, data.bestAltitude
+		feathers.Value, best.Value = data.feathers, data.bestAltitude
 	end
 	local today = math.floor(os.time() / 86400)
 	Remotes.Profile:FireClient(player, {
-		coins = data.coins,
+		feathers = data.feathers,
 		streak = if data.lastPlayDay >= today - 1 then data.streak else 0,
 		bestAltitude = data.bestAltitude,
 		totalWins = data.totalWins,
@@ -221,8 +286,15 @@ function DataService.sendProfile(player: Player)
 		equippedMascot = data.equippedMascot,
 		ownedThemes = data.ownedThemes,
 		equippedTheme = data.equippedTheme,
+		ownedEmotes = data.ownedEmotes,
+		emoteBar = data.emoteBar,
 		settings = data.settings,
 		tokens = data.tokens,
+		-- Status only: never the prompts or answers, so nothing leaks before the day closes.
+		daily = {
+			round = if data.daily.day == today then data.daily.round else 0,
+			done = data.daily.day == today and data.daily.done,
+		},
 		passes = passes[player] or {},
 		pendingMascot = profile.pendingMascot ~= nil,
 		saving = profile.canSave,
@@ -456,6 +528,9 @@ local function load(player: Player)
 	end
 	loading[player] = nil
 	local data = migrate(raw)
+	if studioOffline then
+		data.feathers = 1000000
+	end
 	profiles[player] = { data = data, canSave = raw ~= nil, busy = false, closing = false }
 	if not ready then
 		closeProfile(player)
@@ -466,7 +541,7 @@ local function load(player: Player)
 	end
 	local folder = Instance.new("Folder")
 	folder.Name = "leaderstats"
-	for _, name in { "Coins", "Best" } do
+	for _, name in { "Feathers", "Best" } do
 		local stat = Instance.new("IntValue")
 		stat.Name, stat.Parent = name, folder
 	end
@@ -475,7 +550,7 @@ local function load(player: Player)
 	DataService.onLoad()
 end
 
-function DataService.addCoins(player: Player, amount: number): number
+function DataService.addFeathers(player: Player, amount: number): number
 	local data = DataService.get(player)
 	if not data or amount <= 0 then
 		return 0
@@ -483,7 +558,7 @@ function DataService.addCoins(player: Player, amount: number): number
 	if DataService.hasPass(player, "DoubleCoins") then
 		amount *= 2
 	end
-	data.coins += amount
+	data.feathers += amount
 	return amount
 end
 
@@ -514,7 +589,7 @@ function DataService.finishRun(
 	data.streak = if data.lastPlayDay == today - 1 then data.streak + 1 else 1
 	data.lastPlayDay = today
 	data.daysPlayed += 1
-	return DataService.addCoins(player, Config.StreakCoins * math.min(data.streak, Config.StreakCap))
+	return DataService.addFeathers(player, Config.StreakFeathers * math.min(data.streak, Config.StreakCap))
 end
 
 function DataService.start()

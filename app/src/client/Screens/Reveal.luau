@@ -12,9 +12,28 @@ local buildMascot = require(script.Parent.Parent.Mascots)
 
 local Reveal = {}
 
-local SPECTRUM_ORDER = { "Sky High", "Jet Stream", "Cloud Nine", "Kite", "Treetop", "Grounded" }
+-- Rarest (left) to most common (right) in Crowd scoring; Rare scoring flips it.
+local SPECTRUM_ORDER =
+	{ "Grounded", "Treetop", "Kite", "Cloud Nine", "Jet Stream", "Sky High", "True Noillirk" }
+local PRISM = {
+	Color3.fromHex("#FFD86B"),
+	Color3.fromHex("#FFF6D0"),
+	Color3.fromHex("#FF9BE3"),
+	Color3.fromHex("#9FEFFF"),
+}
+local TRUE_NAME = "True Noillirk"
 
 local TIER_ICONS: { [string]: { string } } = {
+	-- Prismatic Gold Crown with a shooting star on top.
+	[TRUE_NAME] = {
+		"...#...",
+		"..###..",
+		"#..#..#",
+		"##.#.##",
+		"#######",
+		"#######",
+		".#####.",
+	},
 	["Sky High"] = {
 		"..#.#..",
 		".#####.",
@@ -74,7 +93,9 @@ local TIER_ICONS: { [string]: { string } } = {
 
 local function flavorFor(tierName: string?, scoring: string?, outcome: string?): string
 	local rare = scoring == "Rare"
-	if tierName == "Sky High" then
+	if tierName == TRUE_NAME then
+		return "#1 answer with 60%+ of the crowd. Ultra-rare — clip it!"
+	elseif tierName == "Sky High" then
 		return if rare
 			then "Rarest gem on the board! Pure instinct."
 			else "#1 on the board! Peak sky-high answer."
@@ -114,7 +135,7 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 	local shade = Screen.frame(root, {
 		Name = "DimShade",
 		Size = UDim2.fromScale(1, 1),
-		BackgroundTransparency = if startHidden then 1 else 0.44,
+		BackgroundTransparency = if startHidden then 1 else 0.65,
 		BackgroundColor3 = Color3.fromHex("#080D18"),
 		ZIndex = 1,
 	})
@@ -140,13 +161,37 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 	local stack = Screen.stack(centerGroup, 0, 8)
 	stack.HorizontalAlignment = Enum.HorizontalAlignment.Center
 
-	-- 1. Rarity icon.
-	local iconWrap = Screen.frame(centerGroup, { Size = UDim2.fromOffset(36, 32), LayoutOrder = 1 })
+	-- 1. Rarity icon (True Noillirk: a bigger prismatic crown with orbiting starlight sparkles).
+	local isTrue = tierName == TRUE_NAME
+	local iconWrap = Screen.frame(
+		centerGroup,
+		{ Size = UDim2.fromOffset(if isTrue then 56 else 36, if isTrue then 46 else 32), LayoutOrder = 1 }
+	)
 	local iconPattern = TIER_ICONS[tierName or "Miss"] or TIER_ICONS.Miss
-	Toolbar.pixel(iconWrap, iconPattern, tierColor, UDim2.fromScale(0.5, 0.5), 4)
+	local icon =
+		Toolbar.pixel(iconWrap, iconPattern, tierColor, UDim2.fromScale(0.5, 0.5), if isTrue then 6 else 4)
+	local sparkles: { Frame } = {}
+	if isTrue then
+		for _, pixel in icon:GetChildren() do
+			if pixel:IsA("Frame") then
+				local band = math.clamp(pixel.Position.X.Offset / 42, 0, 0.999)
+				pixel.BackgroundColor3 = PRISM[math.floor(band * #PRISM) + 1]
+			end
+		end
+		for i = 1, 6 do
+			local spark = Screen.frame(iconWrap, {
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Size = UDim2.fromOffset(if i % 2 == 0 then 4 else 3, if i % 2 == 0 then 4 else 3),
+				Rotation = 45,
+				BackgroundTransparency = 0,
+				BackgroundColor3 = PRISM[i % #PRISM + 1],
+			})
+			sparkles[i] = spark
+		end
+	end
 
 	-- 2. Bold rarity-colored tier title.
-	makeFloatingText(centerGroup, titleText, {
+	local title = makeFloatingText(centerGroup, titleText, {
 		Name = "TierTitle",
 		LayoutOrder = 2,
 		Font = Theme.Title,
@@ -154,40 +199,53 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 		Size = UDim2.new(1, 0, 0, 40),
 		MaxTextSize = 38,
 	})
+	if isTrue then
+		title.TextColor3 = Color3.new(1, 1, 1)
+		Ui.make("UIGradient", {
+			Color = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, PRISM[1]),
+				ColorSequenceKeypoint.new(0.35, PRISM[2]),
+				ColorSequenceKeypoint.new(0.65, PRISM[3]),
+				ColorSequenceKeypoint.new(1, PRISM[4]),
+			}),
+			Parent = title,
+		})
+	end
 
-	-- 3. Horizontal rarity spectrum bar (RARE [segments] COMMON).
+	-- 3. Thin RARE ━━●━━ COMMON spectrum bar with a marker at this answer's tier.
 	local spectrumRow = Screen.frame(centerGroup, {
 		Name = "RaritySpectrum",
 		Size = UDim2.fromOffset(250, 18),
 		LayoutOrder = 3,
 	})
 	makeFloatingText(spectrumRow, "RARE", {
-		Position = UDim2.fromOffset(0, 0),
-		Size = UDim2.fromOffset(40, 18),
+		Size = UDim2.fromOffset(44, 18),
 		Font = Theme.Mono,
 		TextColor3 = Color3.fromHex("#94A3B8"),
 		MaxTextSize = 11,
 		TextXAlignment = Enum.TextXAlignment.Right,
 	})
-	local segmentsWrap = Screen.frame(spectrumRow, {
+	local line = Screen.frame(spectrumRow, {
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
-		Size = UDim2.fromOffset(146, 12),
+		Size = UDim2.fromOffset(140, 2),
+		BackgroundTransparency = 0.3,
+		BackgroundColor3 = Color3.fromHex("#94A3B8"),
 	})
-	for idx, name in SPECTRUM_ORDER do
-		local active = tierName == name
-		local segColor = Color3.fromHex(Scoring.colorHex(name))
-		local seg = Screen.frame(segmentsWrap, {
-			AnchorPoint = Vector2.new(0, 0.5),
-			Position = UDim2.new(0, (idx - 1) * 25, 0.5, 0),
-			Size = UDim2.fromOffset(21, if active then 10 else 6),
-			BackgroundColor3 = segColor,
-			BackgroundTransparency = if active then 0 else 0.55,
+	local spot = table.find(SPECTRUM_ORDER, tierName or "")
+	if spot then
+		local slot = if payload.settings and payload.settings.scoring == "Rare"
+			then #SPECTRUM_ORDER - spot
+			else spot - 1
+		local marker = Screen.frame(line, {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(slot / (#SPECTRUM_ORDER - 1), 0.5),
+			Size = UDim2.fromOffset(10, 10),
+			BackgroundTransparency = 0,
+			BackgroundColor3 = tierColor,
 		})
-		Ui.corner(2).Parent = seg
-		if active then
-			Ui.stroke(Color3.new(1, 1, 1), 1.5).Parent = seg
-		end
+		Ui.corner(5).Parent = marker
+		Ui.stroke(Color3.new(1, 1, 1), 1.5).Parent = marker
 	end
 	makeFloatingText(spectrumRow, "COMMON", {
 		Position = UDim2.new(1, -50, 0, 0),
@@ -240,7 +298,7 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 	local feathersGained = if payload.feathersGained ~= nil
 		then payload.feathersGained
 		else (payload.lift or 0)
-	local ptsLabel = makeFloatingText(readoutRow, `+{Screen.format(gainedPts)} pts`, {
+	local ptsLabel = makeFloatingText(readoutRow, `+{Screen.format(gainedPts)} PTS`, {
 		AutomaticSize = Enum.AutomaticSize.X,
 		Size = UDim2.fromOffset(0, 22),
 		Font = Theme.Mono,
@@ -249,7 +307,7 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 	})
 	ptsLabel.LayoutOrder = 1
 
-	local altLabel = makeFloatingText(readoutRow, `•  up to {Screen.format(payload.altitude or 0)}m`, {
+	local altLabel = makeFloatingText(readoutRow, `•  +{Screen.format(payload.lift or 0)}m`, {
 		AutomaticSize = Enum.AutomaticSize.X,
 		Size = UDim2.fromOffset(0, 22),
 		Font = Theme.Mono,
@@ -305,7 +363,7 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 		MaxTextSize = 15,
 	})
 
-	-- Compact expandable board drawer (open by default in multiplayer so all climbers' results show).
+	-- Multiplayer-only drawer listing every climber's answer this round (no full answer board).
 	local boardOpen = payload.players ~= nil and #payload.players > 1
 	local boardDrawer = Screen.panel(root, {
 		Name = "BoardDrawer",
@@ -369,40 +427,7 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 		end
 	end
 
-	local boardList = (payload.board or {}) :: { any }
-	local topShare = if boardList[1] then math.max(1, boardList[1].share) else 1
-	for _, answer in boardList do
-		local match = answer.rank == payload.rank
-		local rowColor = if match then tierColor else Theme.PanelEdge
-		local row = Screen.panel(
-			drawerScroll,
-			{ Size = UDim2.new(1, -6, 0, 24) },
-			if match then rowColor else Theme.PanelDeep
-		)
-		row.BackgroundColor3 = Theme.PanelDeep
-		local bar = Screen.frame(row, {
-			Size = UDim2.fromScale(answer.share / topShare, 1),
-			BackgroundTransparency = if match then 0.62 else 0.87,
-			BackgroundColor3 = rowColor,
-		})
-		Ui.corner(5).Parent = bar
-		Screen.label(row, `{if match then "◆" else " "} {answer.rank}. {answer.text}`, {
-			Position = UDim2.fromOffset(6, 0),
-			Size = UDim2.new(1, -58, 1, 0),
-			TextXAlignment = Enum.TextXAlignment.Left,
-			TextColor3 = if match then rowColor else Theme.InkOnDark,
-			MaxTextSize = 13,
-		})
-		Screen.label(row, tostring(answer.share) .. "%", {
-			Font = Theme.Mono,
-			MaxTextSize = 12,
-			Position = UDim2.new(1, -48, 0, 0),
-			Size = UDim2.fromOffset(42, 24),
-			TextXAlignment = Enum.TextXAlignment.Right,
-		})
-	end
-
-	-- Bottom controls: compact board toggle + sleek coral-pink NEXT button.
+	-- Bottom controls: the single coral-pink NEXT button (no answers/ranks button).
 	local footer = Screen.frame(root, {
 		Name = "Footer",
 		AnchorPoint = Vector2.new(0.5, 1),
@@ -410,36 +435,12 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 		Size = UDim2.new(1, -32, 0, 96),
 		ZIndex = 3,
 	})
-	local boardToggle = Screen.button(
-		footer,
-		if boardOpen then "HIDE ANSWERS ▴" else `TOP ANSWERS ({#boardList}) ▾`,
-		function()
-			boardOpen = not boardOpen
-			boardDrawer.Visible = boardOpen
-		end,
-		{
-			Name = "ToggleBoard",
-			AnchorPoint = Vector2.new(0.5, 0),
-			Position = UDim2.fromScale(0.5, 0),
-			Size = UDim2.fromOffset(172, 34),
-			BackgroundColor3 = Theme.LobbyNavy,
-			Font = Theme.Mono,
-		}
-	)
-	boardToggle.Activated:Connect(function()
-		boardToggle.Text = if boardOpen then "HIDE ANSWERS ▴" else `TOP ANSWERS ({#boardList}) ▾`
-	end)
-	local toggleSize = boardToggle:FindFirstChildOfClass("UISizeConstraint")
-	if toggleSize then
-		toggleSize.MinSize = Vector2.new(140, 34)
-	end
-
 	local nextButton: TextButton? = nil
 	local finishButton: TextButton? = nil
 	local countdown: TextLabel? = nil
 	if payload.kind == "Solo" and not payload.finished then
 		local endless = payload.total == 0
-		local advance = Screen.button(footer, "NEXT ▸", function()
+		local advance = Screen.button(footer, "NEXT  >", function()
 			if workspace:GetServerTimeNow() >= payload.endsAt - 0.15 then
 				Remotes.Next:FireServer(payload.promptId)
 			end
@@ -486,19 +487,27 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 			end
 			root.Visible = true
 			if Screen.reduceMotion then
-				shade.BackgroundTransparency = 0.44
+				shade.BackgroundTransparency = 0.65
 			else
 				shade.BackgroundTransparency = 1
 				TweenService:Create(
 					shade,
 					TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-					{ BackgroundTransparency = 0.44 }
+					{ BackgroundTransparency = 0.65 }
 				):Play()
 			end
 		end,
 		update = function()
 			if not root.Visible then
 				return
+			end
+			if #sparkles > 0 then
+				local t = os.clock()
+				for i, spark in sparkles do
+					local angle = t * 1.6 + i * math.pi / 3
+					spark.Position = UDim2.new(0.5, math.cos(angle) * 40, 0.5, math.sin(angle) * 22)
+					spark.BackgroundTransparency = 0.2 + 0.4 * (0.5 + 0.5 * math.sin(t * 5 + i))
+				end
 			end
 			local remaining = math.max(0, payload.endsAt - workspace:GetServerTimeNow())
 			if nextButton then

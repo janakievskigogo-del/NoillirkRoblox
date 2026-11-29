@@ -1,35 +1,32 @@
 --!strict
 
 local Topics = {
+	-- Keys are pack module names (<= 24 chars for saved settings). TikTok / Gen Z is the featured first pill.
 	Categories = {
-		"GenZAndTikTokMemes",
-		"BrainrotAndViralInternet",
+		"TikTokGenZ",
+		"BrainrotMemes",
 		"Roblox",
-		"GamingAndMinecraft",
-		"FunnyAndImaginative",
-		"SchoolAndEverydayLife",
-		"FoodAndSnacks",
-		"AnimalsAndNature",
-		"MoviesCartoonsAndAnime",
-		"Superheroes",
-		"SportsAndFootball",
-		"MusicAndPopCulture",
+		"GamingStreamers",
+		"EverydaySchool",
+		"FoodSnacks",
+		"Animals",
+		"MoviesCartoons",
+		"Sports",
 	},
 	Labels = {
 		All = "All Topics",
-		GenZAndTikTokMemes = "Gen-Z & TikTok",
-		BrainrotAndViralInternet = "Brainrot & Viral",
+		TikTokGenZ = "TikTok / Gen Z",
+		BrainrotMemes = "Brainrot & Viral Memes",
 		Roblox = "Roblox",
-		GamingAndMinecraft = "Gaming & Minecraft",
-		FunnyAndImaginative = "Funny & Imaginative",
-		SchoolAndEverydayLife = "School & Life",
-		FoodAndSnacks = "Food & Snacks",
-		AnimalsAndNature = "Animals & Nature",
-		MoviesCartoonsAndAnime = "Movies & Anime",
-		Superheroes = "Superheroes",
-		SportsAndFootball = "Sports & Football",
-		MusicAndPopCulture = "Music & Pop Culture",
+		GamingStreamers = "Gaming & Streamers",
+		EverydaySchool = "Everyday & School",
+		FoodSnacks = "Food & Snacks",
+		Animals = "Animals",
+		MoviesCartoons = "Movies & Cartoons",
+		Sports = "Sports",
 	} :: { [string]: string },
+	-- How often "All Topics" picks each topic (default 1): viral boards come up first and most.
+	Weights = { TikTokGenZ = 3, BrainrotMemes = 1.5 } :: { [string]: number },
 }
 
 function Topics.featured(): string

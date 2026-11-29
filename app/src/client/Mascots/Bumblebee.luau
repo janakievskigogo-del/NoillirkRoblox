@@ -29,6 +29,9 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			local beat = math.sin(t * (7 + 5 * lift)) * (10 + 10 * lift)
 			back.Rotation = beat
 			front.Rotation = -beat
+			-- Climb: the spectacle's soft wing-blur replaces the pixel wings.
+			back.Visible = lift < 0.3
+			front.Visible = lift < 0.3
 			body.Rotation = -lift * 8 + flinch * 6
 		end)
 end

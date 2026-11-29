@@ -322,18 +322,45 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	local strip = Ui.make("ScrollingFrame", {
 		Name = "Strip",
 		Parent = shelf,
-		Position = UDim2.fromOffset(8, 56),
-		Size = UDim2.new(1, -16, 1, -62),
+		Position = UDim2.fromOffset(58, 56),
+		Size = UDim2.new(1, -116, 1, -62),
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		CanvasSize = UDim2.fromOffset(0, 0),
-		AutomaticCanvasSize = Enum.AutomaticSize.X,
 		ScrollingDirection = Enum.ScrollingDirection.X,
 		ScrollBarThickness = 4,
 		ScrollBarImageColor3 = Theme.LobbyCyan,
 	}) :: ScrollingFrame
 	local listLayout = Ui.list(Enum.FillDirection.Horizontal, 6) :: UIListLayout
 	listLayout.Parent = strip
+	-- Canvas tracks the real card row width, so the far end has no dead space.
+	listLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+		strip.CanvasSize = UDim2.fromOffset(listLayout.AbsoluteContentSize.X + 8, 0)
+	end)
+	-- Edge padding so the first and last cards sit fully inside the window at either end.
+	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 4), PaddingRight = UDim.new(0, 4), Parent = strip })
+	local function scrollBy(dx: number)
+		local limit = math.max(0, strip.AbsoluteCanvasSize.X - strip.AbsoluteWindowSize.X)
+		strip.CanvasPosition = Vector2.new(math.clamp(strip.CanvasPosition.X + dx, 0, limit), 0)
+	end
+	for _, side in { -1, 1 } do
+		Screen.button(shelf, if side < 0 then "<" else ">", function()
+			scrollBy(side * math.max(98, strip.AbsoluteWindowSize.X * 0.8))
+		end, {
+			Name = if side < 0 then "ScrollLeft" else "ScrollRight",
+			AnchorPoint = Vector2.new(if side < 0 then 0 else 1, 0.5),
+			Position = UDim2.new(if side < 0 then 0 else 1, if side < 0 then 8 else -8, 0, 56 + 47),
+			Size = UDim2.fromOffset(44, 88),
+			BackgroundColor3 = Theme.SlateRaised,
+			Font = Theme.Title,
+		})
+	end
+	-- Mouse wheels only scroll vertically; turn them into horizontal shelf scrolling.
+	strip.InputChanged:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseWheel then
+			scrollBy(-input.Position.Z * 120)
+		end
+	end)
 
 	-- Stage state.
 	local stageMascot: any = nil
@@ -697,7 +724,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 				local climbing = stageMode == "climb" and not Screen.reduceMotion
 				local cycle = stageClock % 3.2
 				if climbing and cycle < dt then
-					stageMascot.setCount(3, false, 400)
+					stageMascot.setCount(3, false, 4)
 				end
 				-- Keep stage scale balanced so wide spectacles (Phoenix wings, Void Core disk) fill the sky cleanly.
 				stageMascot.layout(math.clamp(stageSize.Y / 270, 0.9, 1.85))

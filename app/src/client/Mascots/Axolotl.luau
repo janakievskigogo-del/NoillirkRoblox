@@ -26,11 +26,12 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	local face = part(-14, 2, { "kk......kk", "aa.k..k.aa", "....kk...." })
 
 	return model,
-		Pixel.motion(function(t, energy, flinch)
-			tail.Rotation = math.sin(t * 3) * 22 * energy
+		Pixel.motion(function(t, energy, flinch, lift)
+			-- Climb: fast swim kicks of the tail and fluttering gill fronds.
+			tail.Rotation = math.sin(t * (3 + lift * 3)) * (22 + lift * 14) * energy
 			face.Position = UDim2.fromOffset(-14 + math.sin(t), 2 + flinch)
 			for i, gill in gills do
-				gill.Rotation = math.sin(t * 2 + i) * 7 * energy
+				gill.Rotation = math.sin(t * (2 + lift * 4) + i) * (7 + lift * 12) * energy
 			end
 		end)
 end

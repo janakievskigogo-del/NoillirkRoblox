@@ -1,42 +1,76 @@
 --!strict
--- Server-only prompt registry: 12 category packs (children of this module) live in ServerStorage.
--- Each board uses "Answer/alias:share|..." in most-to-least common order.
+-- Noillirk survey bank (server-only, lives in ServerStorage): 9 topic packs, 650 boards with 12+
+-- ranked answers each. Packs store compact rows; this loader expands them into full records
+-- ({ rank, text, pct, aliases }) and indexes them by id, topic and board type.
 
 local Shared = game:GetService("ReplicatedStorage").Shared
 local FuzzyMatcher = require(Shared.FuzzyMatcher)
 local Topics = require(Shared.Topics)
 
-export type Prompt = { id: string, category: string, text: string, answers: { FuzzyMatcher.Answer } }
-
-local catalog: { [string]: { { string } } } = {
-	GenZAndTikTokMemes = require(script.GenZAndTikTokMemes),
-	BrainrotAndViralInternet = require(script.BrainrotAndViralInternet),
-	Roblox = require(script.Roblox),
-	GamingAndMinecraft = require(script.GamingAndMinecraft),
-	FunnyAndImaginative = require(script.FunnyAndImaginative),
-	SchoolAndEverydayLife = require(script.SchoolAndEverydayLife),
-	FoodAndSnacks = require(script.FoodAndSnacks),
-	AnimalsAndNature = require(script.AnimalsAndNature),
-	MoviesCartoonsAndAnime = require(script.MoviesCartoonsAndAnime),
-	Superheroes = require(script.Superheroes),
-	SportsAndFootball = require(script.SportsAndFootball),
-	MusicAndPopCulture = require(script.MusicAndPopCulture),
+export type BoardType = "UniversalConsensus" | "CompetitiveSpread"
+export type Answer = FuzzyMatcher.Answer & { rank: number, pct: number }
+export type Prompt = {
+	id: number,
+	question: string,
+	text: string, -- same as question; kept for the round/reveal code that reads `text`
+	category: string, -- topic label, e.g. "TikTok / Gen Z"
+	topic: string, -- Topics key used by settings, decks and labels
+	boardType: BoardType,
+	answers: { Answer },
 }
 
-local Prompts =
-	{ Categories = Topics.Categories, Labels = Topics.Labels, ByCategory = {} :: { [string]: { Prompt } } }
+local Prompts = {
+	Categories = Topics.Categories,
+	Labels = Topics.Labels,
+	Weights = Topics.Weights,
+	ByCategory = {} :: { [string]: { Prompt } },
+	ById = {} :: { [number]: Prompt },
+	ByBoardType = { UniversalConsensus = {}, CompetitiveSpread = {} } :: { [BoardType]: { Prompt } },
+}
 
-for _, category in Prompts.Categories do
-	local list: { Prompt } = {}
-	for i, row in catalog[category] do
-		table.insert(list, {
-			id = string.format("%s_%03d", category, i),
-			category = category,
-			text = row[1],
-			answers = FuzzyMatcher.parseBoard(row[2]),
-		})
+local function splitAliases(list: string): { string }
+	local aliases = {}
+	for alias in (list .. ","):gmatch("%s*(.-)%s*,") do
+		if alias ~= "" then
+			table.insert(aliases, alias)
+		end
 	end
-	Prompts.ByCategory[category] = list
+	return aliases
+end
+
+for _, topic in Topics.Categories do
+	local rows = require(script:FindFirstChild(topic) :: ModuleScript) :: { { any } }
+	local list: { Prompt } = {}
+	for _, row in rows do
+		local answers: { Answer } = {}
+		for rank, entry in row[4] do
+			answers[rank] = {
+				rank = rank,
+				text = entry[1],
+				pct = entry[2],
+				share = entry[2],
+				aliases = splitAliases(entry[3]),
+			}
+		end
+		local prompt: Prompt = {
+			id = row[1],
+			question = row[2],
+			text = row[2],
+			category = Topics.Labels[topic],
+			topic = topic,
+			boardType = if row[3] == "U" then "UniversalConsensus" else "CompetitiveSpread",
+			answers = answers,
+		}
+		assert(not Prompts.ById[prompt.id], `duplicate prompt id {prompt.id}`)
+		Prompts.ById[prompt.id] = prompt
+		table.insert(list, prompt)
+		table.insert(Prompts.ByBoardType[prompt.boardType], prompt)
+	end
+	Prompts.ByCategory[topic] = list
+end
+
+function Prompts.get(id: number): Prompt?
+	return Prompts.ById[id]
 end
 
 return Prompts

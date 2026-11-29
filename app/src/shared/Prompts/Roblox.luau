@@ -1,215 +1,66 @@
 --!strict
+-- Roblox boards. Row: { id, question, boardType ("U" universal / "C" competitive), answers }.
+-- Answer: { text, pct, "alias, alias, ..." } in rank order; pcts sum to 100.
 return {
-	{
-		"Name a popular Roblox game",
-		"Brookhaven RP/brookhaven:16|Blox Fruits:11|Steal a Brainrot:8|Adopt Me!/adopt me:6|Grow a Garden:5|Murder Mystery 2/mm2:4|99 Nights in the Forest/99 nights:4|Tower of Hell/toh:3|RIVALS:3|The Strongest Battlegrounds/strongest battlegrounds/tsb:2|Dress To Impress/dti:2|Pet Simulator 99/pet sim 99/ps99:2|Jujutsu Shenanigans:2|Fish It!/fish it:2|Doors:2|Blade Ball:1|BedWars:1|Piggy:1|Bee Swarm Simulator/bee swarm:1|Arsenal:1|Jailbreak:1|Dandy's World/dandys world:1|Fisch:1|Natural Disaster Survival:1|Work at a Pizza Place:1|Build A Boat For Treasure/build a boat:1|Hide and Seek Extreme:1|Theme Park Tycoon 2:1|Phantom Forces:1|Speed Run 4:1",
-	},
-	{
-		"Name a popular Roblox game genre",
-		"Obby/obbies:23|Tycoon:18|Simulator:14|Roleplay/rp:10|Horror:8|Tower defense/td:6|Fighting:4|Shooter/fps:3|Racing:2|Survival:2|Story:1|Clicker:1|Anime:1|Brainrot:1|Gardening:1|Fashion:1|Escape:1|Hangout:1|Parkour:1|RNG:1",
-	},
-	{
-		"Name something you buy with in-game currency",
-		"Skins/skin:26|Pets/pet:14|Weapons/weapon/swords:10|Hats/hat:8|Emotes/emote:7|Gamepass:6|Clothes/outfit:5|Upgrades/upgrade:5|Boosts/boost:4|Crates/loot box:3|Houses/house:2|Vehicles/car:2|Seeds:1|Gems:1|Spins:1|Lucky blocks:1|Eggs:1|Trails:1|Auras:1|Titles:1",
-	},
-	{
-		"Name something every obby has",
-		"Lava/kill bricks:27|Checkpoints/checkpoint:20|Jumps/jump:12|Spinning bars/spinners:8|Moving platforms/platforms:6|Ladders/truss/trusses:5|Conveyor:4|Ice:3|Skip stage/skip:3|Timer:2|Invisible blocks:2|Wall hop:1|Finish line:1|Spawn:1|Stages:1|Lasers:1|Trampolines:1|Wrap around:1|Win pad:1",
-	},
-	{
-		"Name a word you'd type in game chat",
-		"GG:24|LOL:18|Noob:10|EZ/easy:8|Hi/hello:7|Bruh:6|Help:5|Oof:4|Bye:3|Lag:3|Team:2|Wait:1|Trade:1|Brb:1|Sorry:1|Follow:1|Ty/thanks:1|Pls/please:1|Wanna trade:1|Teamer:1|Afk:1",
-	},
-	{
-		"Name a popular pet type in simulator games",
-		"Dog:20|Cat:20|Dragon:14|Unicorn:8|Bunny/rabbit:6|Fox:5|Bear:4|Phoenix:4|Axolotl:3|Panda:3|Owl:2|Monkey:2|Slime:1|Cow:1|Bee:1|Penguin:1|Shark:1|Wolf:1|Octopus:1|Kitsune:1|Capybara:1",
-	},
-	{
-		"Name something you'd find in a tycoon game",
-		"Conveyor/conveyor belt:21|Droppers/dropper:21|Money/cash:14|Upgrader/upgrades:10|Button/buttons:8|Collector:6|Rebirth:4|Base:3|Factory:2|Gate:1|Ore:1|Walls:1|Conveyor upgrades:1|Doors:1|Lasers:1|Cash register:1|Workers:1|Elevator:1|Second floor:1|Teleporter:1",
-	},
-	{
-		"Name something that respawns",
-		"Players/player:28|Enemies/enemy/mobs:20|Items/loot:12|Coins/coin:9|Bosses/boss:6|Chests/chest:5|Trees/tree:4|NPCs/npc:3|Ore:2|Power-ups/powerups:2|Vehicles:1|Fruits:1|Weapons:1|Pets:1|Crates:1|Plants:1|Cars:1|Fish:1|Seeds:1",
-	},
-	{
-		"Name a role in a roleplay game",
-		"Police/cop:16|Doctor:16|Teacher:12|Parent/mom/dad:10|Baby/kid:9|Criminal/robber:8|Chef/cook:6|Firefighter:5|Student:4|Pet:3|Mayor:2|Shopkeeper:1|Nurse:1|Pilot:1|Farmer:1|Superhero:1|Teenager:1|Grandma:1|Cashier:1|Bus driver:1",
-	},
-	{
-		"Name something you upgrade in a simulator",
-		"Backpack/bag:22|Speed:16|Pet:10|Tool/tools:10|Strength/power:9|Storage:7|Jump:5|Multiplier:4|Luck:4|Area/zone:3|Health:1|Rebirths:1|Walk speed:1|Clicks:1|Damage:1|Gems:1|Capacity:1|Pets slots:1|Fuel:1|Magnet:1",
-	},
-	{
-		"Name an emote",
-		"Dance/dancing:32|Wave:20|Laugh:10|Point:7|Cheer:6|Salute:5|Floss:4|Shrug:3|Clap:2|Sit:2|Thumbs up:1|Spin:1|Bow:1|Robot:1|Jump:1|Hype:1|Shuffle:1|Griddy:1|Tilt:1",
-	},
-	{
-		"Name a thing in a tower defense game",
-		"Towers/tower:26|Enemies/enemy:18|Waves/wave:14|Path/road:8|Upgrades/upgrade:7|Boss:6|Base:5|Money/cash:4|Sniper:2|Cannon:1|Lives:1|Units:1|Placement:1|Spawn:1|Tanks:1|Healer:1|Farm:1|Ability:1|Speed up:1",
-	},
-	{
-		"Name a reason to make a new account",
-		"Banned/ban:22|Forgot password/password:22|Hacked:14|Fresh start/start over:10|Alt:8|New name/username:7|Trolling:4|Free rewards:3|Testing:1|Privacy:1|Lost account:1|Want a new avatar:1|For a game:1|Got bored:1|For a friend:1|Two player:1|Grind again:1|Prank:1",
-	},
-	{
-		"Name something you can change on your Roblox avatar",
-		"Hair:16|Face:16|Shirt:16|Pants/trousers:12|Hat:10|Shoes:6|Skin colour/skin color/skin tone:5|Accessories/accessory:4|Body/body type:3|Animations/animation:2|Backpack/back accessory:1|Emotes:1|Head:1|Clothes:1|Eyes:1|Mouth:1|Height:1|Glasses:1|Wings:1|Hair colour:1",
-	},
-	{
-		"Name a reason to buy Robux",
-		"Skins/avatar items/clothes:23|Gamepasses/gamepass:20|Pets/pet:14|Limiteds/limited:8|Private server/vip server:7|Boosts:6|Emotes:5|Weapons:4|Crates:3|Gifts for friends/gifts:2|Hats:1|Avatar:1|Dress to impress items:1|Seeds:1|Brainrots:1|Pass:1|Headless:1|Korblox:1",
-	},
-	{
-		"Name something players say in a Roblox server",
-		"Hi/hello:17|Oof:16|Noob:12|Follow me/follow:10|Lol:9|Gg:8|Trade:7|Bye:5|Help:4|Lag:3|Free robux:1|Can I have that:1|Pls donate:1|Who wants to trade:1|Bacon:1|Ez:1|Join me:1|Sus:1|Wait for me:1",
-	},
-	{
-		"Name a thing that happens in Brookhaven",
-		"Roleplay/rp:18|Get a house/house:17|Drive a car/cars:14|Go to school/school:10|Change outfit/outfit:8|Go to the bank/bank:7|Hide and seek:6|Be a family/family:5|Go to the hospital/hospital:4|Camping:2|Get a job:1|Fly a plane:1|Rob the bank:1|Adopt a baby:1|Buy a car:1|Go to the pool:1|Haunted house:1|Hide in the attic:1|Make a club:1",
-	},
-	{
-		"Name a pet from a Roblox pet game",
-		"Dog:21|Cat:20|Dragon:14|Unicorn:10|Bunny/rabbit:8|Owl:6|Shadow dragon:5|Frost dragon:4|Giraffe:2|Parrot:1|Axolotl:1|Bee:1|Cow:1|Fox:1|Turtle:1|Kangaroo:1|Penguin:1|Ladybug:1|Raccoon:1",
-	},
-	{
-		"Name a Roblox horror game",
-		"Doors:27|Piggy:20|The Mimic/mimic:10|Apeirophobia:8|Rainbow Friends:7|Dead Silence:5|The Rake/rake:5|Evade:4|Granny:3|Bear:2|Forsaken:1|Dandy's World:1|Fears to Fathom:1|Pressure:1|Nico's Nextbots:1|The Mimic 2:1|Granny 2:1|Break In:1|Bear Alpha:1",
-	},
-	{
-		"Name something in a Roblox obby",
-		"Lava/kill bricks/kill parts:25|Checkpoints/checkpoint:18|Jumps/jump:14|Spinning parts/spinners:10|Ladders/ladder:6|Trusses:5|Moving platforms:5|Wraparounds:4|Skip stage:3|Conveyor:2|Ice:1|Lasers:1|Trampoline:1|Finish:1|Win pad:1|Speed pad:1|Teleporter:1|Disappearing blocks:1",
-	},
-	{
-		"Name a thing you can do with friends on Roblox",
-		"Play games/games:20|Trade:18|Chat/talk:14|Roleplay/rp:10|Build:8|Hide and seek:6|Obby:5|Party/join party:4|Battle/fight:3|Voice chat/vc:2|Dance:2|Hide and seek game:1|Race:1|Make a group:1|Play horror games:1|Tower of hell:1|Bedwars:1|Steal a Brainrot:1|Dress to impress:1",
-	},
-	{
-		"Name something new players do on Roblox",
-		"Make an avatar/avatar:20|Play an obby/obby:18|Ask for robux:12|Join a friend:10|Fall off/die:8|Get scammed:6|Play adopt me:6|Read the rules:4|Look at the shop:4|Get lost:2|Chat:2|Walk into walls:1|Click everything:1|Buy nothing:1|Wear default clothes:1|Join brookhaven:1|Ask how to jump:1|Chat in all caps:1|Get lost in a lobby:1",
-	},
-	{
-		"Name a Roblox game where you fight",
-		"Arsenal:18|Blox Fruits:17|Combat Warriors:12|The Strongest Battlegrounds/battlegrounds:12|Bedwars:10|Murder Mystery 2/mm2:8|Da Hood:6|Jailbreak:4|Phantom Forces:3|Evade:2|Bee Swarm:1|Rivals:1|Blade Ball:1|Jujutsu Shenanigans:1|Untitled Boxing Game:1|Combat Initiation:1|Anime Fighting Simulator:1|Sols RNG:1",
-	},
-	{
-		"Name a type of Roblox simulator",
-		"Pet simulator/pet:25|Mining simulator/mining:16|Lifting simulator/lifting:12|Clicker simulator/clicker:10|Bee simulator/bee swarm:8|Speed simulator/speed:7|Restaurant simulator/restaurant:5|Fishing simulator/fishing:4|Pizza simulator/pizza:3|Car simulator:2|Magnet simulator:1|Gardening simulator:1|Brainrot simulator:1|Tapping simulator:1|Weight lifting:1|Ninja simulator:1|Coin simulator:1|Rebirth simulator:1",
-	},
-	{
-		"Name something that makes a Roblox game popular",
-		"Fun gameplay/fun:18|Friends:18|Updates/update:14|Codes/free codes:10|Youtubers/youtube:9|Good graphics/graphics:7|Pets:6|Free rewards/rewards:4|Trading:3|Events/event:2|Badges:1|Admin abuse:1|Free stuff:1|Limited events:1|Good music:1|Easy to play:1|Friends playing:1|Leaderboards:1|Secrets:1",
-	},
-	{
-		"Name a Roblox badge or reward you can earn",
-		"Welcome badge/welcome:20|Win badge/win:18|Secret badge/secret:14|Gamepass:10|Free item:8|Event badge/event:7|Level up/level:6|Coins:4|Title:3|Pet:1|Skin:1|Join badge:1|Meet the owner:1|Secret ending:1|Daily reward:1|Streak:1|Hidden badge:1|Beat the game:1|Rare drop:1",
-	},
-	{
-		"Name a job you can do in a Roblox roleplay game",
-		"Police officer/police/cop:19|Doctor/nurse:18|Firefighter:14|Teacher:10|Chef/cook:8|Shop worker/cashier:7|Taxi driver/driver:6|Mayor:4|Pizza delivery:3|Builder:2|Criminal:2|Farmer:1|Pilot:1|Bus driver:1|Mail carrier:1|Lifeguard:1|DJ:1|Security guard:1",
-	},
-	{
-		"Name a word that means bad at the game",
-		"Noob/newbie/n00b:44|Bad:14|Bot:10|Trash:8|Rookie:5|Beginner:4|Laggy:3|Clueless:2|Slow:1|Potato:1|Bacon hair:1|Lagger:1|L:1|Dummy:1|Weak:1|Npc:1|Free kill:1|Clown:1",
-	},
-	{
-		"Name a seed or plant in Grow a Garden",
-		"Carrot:18|Strawberry:12|Blueberry:9|Tomato:7|Corn:6|Apple:5|Watermelon:4|Pumpkin:4|Bamboo:3|Coconut:3|Cactus:3|Dragon fruit:2|Mango:2|Grape:2|Mushroom:2|Pepper:2|Cacao:2|Beanstalk:1|Candy blossom:1|Moon blossom:1",
-	},
-	{
-		"Name something you do in Grow a Garden",
-		"Plant seeds/plant:19|Water plants/water:13|Harvest:9|Sell crops/sell:7|Buy seeds:6|Grow fruit:5|Get pets:4|Steal from gardens/steal:4|Wait:3|Trade:3|Use sprinklers:3|Get mutations:3|Make money:2|Expand garden:2|Hatch eggs:2|Collect gear:2|Join events:2|Visit friends:2",
-	},
-	{
-		"Name something you do in Steal a Brainrot",
-		"Steal brainrots/steal:19|Buy brainrots:13|Lock your base/lock base:9|Collect money:7|Run away:6|Defend base:5|Rebirth:4|Trade:4|Use gear:3|Hide:3|Upgrade base:3|Get rare brainrots:3|Slap people:2|Wait for event:2|Get lucky blocks:2|Make money:2|Team up:2|Jump:2",
-	},
-	{
-		"Name something scary in 99 Nights in the Forest",
-		"The deer/deer:19|Wolves:13|Darkness/the dark:9|Cultists:7|Bears:6|Night:5|Getting lost:4|Fog:4|Monsters:3|Running out of food:3|Fire going out:3|Owl:3|Alpha wolf:2|Noises:2|Sounds in the trees:2|Mimic:2|Storm:2|Being alone:2",
-	},
-	{
-		"Name an item in 99 Nights in the Forest",
-		"Campfire:19|Axe:13|Flashlight:9|Logs/wood:7|Bandage:6|Food:5|Carrot:4|Map:4|Sack:3|Gun:3|Bed:3|Workbench:3|Medkit:2|Coins:2|Armor:2|Tent:2|Fuel:2|Rope:2",
-	},
-	{
-		"Name something you do in Adopt Me!",
-		"Adopt pets:19|Hatch eggs:13|Trade:9|Feed pets:7|Raise pets:6|Make a neon:5|Buy a house:4|Decorate:4|Do tasks:3|Go to school:3|Camp:3|Play with friends:3|Get potions:2|Ride pets:2|Fly pets:2|Get a stroller:2|Open gifts:2|Buy furniture:2",
-	},
-	{
-		"Name a role in Murder Mystery 2",
-		"Murderer:19|Sheriff:13|Innocent:9|Hero:7|Detective:6|Spectator:5|Coin collector:4|Survivor:4|Last person:3|Imposter:3|Lobby:3|Gun dropper:3|Knife thrower:2|Runner:2|Hider:2|Victim:2|Teamer:2|Camper:2",
-	},
-	{
-		"Name an outfit theme in Dress To Impress",
-		"Princess:19|Pop star:13|Beach:9|Fairy:7|Goth:6|Y2K:5|Sporty:4|Royalty:4|Vampire:3|Model:3|Cowgirl:3|Mermaid:3|Anime:2|Superhero:2|Rockstar:2|Halloween:2|Winter:2|Space:2",
-	},
-	{
-		"Name a Blox Fruits fruit",
-		"Dragon:18|Leopard:12|Kitsune:9|Dough:7|Buddha:6|Light:5|Flame:4|Ice:4|Magma:3|Venom:3|Spirit:3|Gravity:2|Shadow:2|Portal:2|Rumble:2|Phoenix:2|Quake:2|Bomb:1|Spin:1|Rocket:1",
-	},
-	{
-		"Name something you do in Blox Fruits",
-		"Grind levels/grind:19|Eat fruits:13|Fight bosses:9|Raid:7|Sail:6|Find fruits:5|Fight players:4|Trade fruits:4|Get swords:3|Do quests:3|Awaken fruits:3|Unlock seas:3|Use haki:2|Farm:2|Join a crew:2|Fish:2|Get races:2|Hunt bounty:2",
-	},
-	{
-		"Name a reason you fail an obby",
-		"Fell in lava:19|Missed a jump:13|Lag:9|Wrap around:7|Shift lock:6|Slipped:5|Kill brick:4|Got pushed:4|Bad timing:3|Jumped too early:3|Spinner hit you:3|Disappearing block:3|Ladder flick:2|Truss:2|Ice:2|Rage quit:2|Wrong way:2|Camera:2",
-	},
-	{
-		"Name something rare in a Roblox game",
-		"Secret pet:19|Mythic:13|Shiny:9|Rainbow:7|Admin item:6|Huge pet:5|Limited:4|Golden:4|Godly:3|Divine:3|Exclusive:3|Event item:3|Glitch:2|Hidden badge:2|Easter egg:2|Dev product:2|Hat:2|Diamond:2",
-	},
-	{
-		"Name something people trade on Roblox",
-		"Pets:19|Fruits:13|Brainrots:9|Knives:7|Guns:6|Seeds:5|Limiteds:4|Skins:4|Cards:3|Gems:3|Items:3|Cars:3|Swords:2|Neon pets:2|Eggs:2|Potions:2|Codes:2|Accessories:2",
-	},
-	{
-		"Name something you see in a Roblox lobby",
-		"Players:19|Portals:13|Shop:9|Leaderboard:7|Daily reward:6|Spawn:5|Codes:4|Signs:4|Queue pads:3|NPCs:3|Gamepasses:3|Music:3|Trees:2|Chat:2|Teleporters:2|Statues:2|Fountain:2|Map vote:2",
-	},
-	{
-		"Name a Roblox event",
-		"The Hunt:19|Egg hunt:13|Halloween event:9|Christmas event:7|Admin abuse:6|Summer event:5|Ready Player Two:4|Metaverse champions:4|Bloxy awards:3|Classic event:3|Concert:3|Update day:3|Weekly event:2|Brainrot event:2|Live event:2|Lunar event:2|Spring event:2|Easter event:2",
-	},
-	{
-		"Name a reason a Roblox game shuts down",
-		"Updates:19|Maintenance:13|Too much lag:9|Bugs:7|Hackers:6|Owner quit:5|Too expensive:4|Broke rules:4|Bad reviews:3|No players:3|Moved game:3|Copyright:3|Server crash:2|Remake:2|Roblox down:2|Data loss:2|Banned:2|Old engine:2",
-	},
-	{
-		"Name something you see in an anime Roblox game",
-		"Swords:19|Powers:13|Bosses:9|Quests:7|Ranks:6|Auras:5|Transformations:4|Raids:4|Stands:3|Codes:3|Spins:3|Clans:3|Shops:2|Islands:2|Dungeons:2|Pets:2|Breathing styles:2|Haki:2",
-	},
-	{
-		"Name something in a Roblox fishing game",
-		"Rods:19|Bait:13|Fish:9|Boat:7|Lake:6|Ocean:5|Shark:4|Legendary fish:4|Treasure:3|Mutations:3|Reel:3|Pier:3|Shop:2|Weather:2|Night:2|Crab:2|Island:2|Event:2",
-	},
-	{
-		"Name a Roblox hat or accessory people want",
-		"Valkyrie:19|Dominus:13|Headless:9|Korblox:7|Sparkle time fedora:6|Crown:5|Halo:4|Wings:4|Bunny ears:3|Horns:3|Cat ears:3|Bag:3|Cape:2|Scarf:2|Glasses:2|Backpack:2|Sword pack:2|Bandana:2",
-	},
-	{
-		"Name something you do while waiting in a Roblox lobby",
-		"Jump:19|Dance:13|Chat:9|Emote:7|Walk around:6|Buy stuff:5|Check codes:4|Sit:4|Afk:3|Spam jump:3|Trade:3|Look at leaderboard:3|Change avatar:2|Read signs:2|Climb stuff:2|Find secrets:2|Spin:2|Follow people:2",
-	},
-	{
-		"Name a Roblox game you play with your family",
-		"Brookhaven:19|Adopt Me:13|Work at a Pizza Place:9|Natural Disaster Survival:7|Build a Boat:6|Theme Park Tycoon:5|Tower of Hell:4|Murder Mystery 2:4|Grow a Garden:3|Hide and Seek:3|Bee Swarm:3|Flee the Facility:3|Epic Minigames:2|Restaurant Tycoon:2|Bloxburg:2|Speed Run:2|Doors:2|Obby:2",
-	},
-	{
-		"Name a thing kids beg parents to buy on Roblox",
-		"Robux:19|Premium:13|Gamepass:9|Headless:7|Korblox:6|Pets:5|Skins:4|Private server:4|Limiteds:3|Brainrots:3|Fruits:3|Seeds:3|Outfits:2|Emotes:2|VIP:2|Gift cards:2|Bundles:2|Crates:2",
-	},
-	{
-		"Name a sound you hear on Roblox",
-		"Oof:19|Jump sound:13|Click:9|Chat ding:7|Explosion:6|Coin sound:5|Footsteps:4|Win sound:4|Level up:3|Error sound:3|Rocket:3|Bloxy cola:3|Doors closing:2|Car horn:2|Music:2|Water splash:2|Notification:2|Reset:2",
-	},
-	{
-		"Name a Roblox YouTuber",
-		"KreekCraft:19|Flamingo:13|DenisDaily/denis:9|LankyBox:7|Thinknoodles:6|Sketch:5|Jelly:4|Aphmau:4|InquisitorMaster:3|Poke:3|ItsFunneh:3|MeganPlays:3|Gamer Chad:2|Russo:2|Linkmon99:2|Tanqr:2|Bandites:2|Leah Ashe:2",
-	},
-	{
-		"Name a Roblox simulator reward",
-		"Pets:19|Coins:13|Gems:9|Boosts:7|Rebirths:6|Eggs:5|Titles:4|Trails:4|Auras:3|Areas:3|Tools:3|Speed:3|Badges:2|Codes:2|Chests:2|Spins:2|Huge pets:2|Event pass:2",
-	},
+	{ 21, "Name a currency used in Roblox", "U", { { "Robux", 72, "r$, robucks, boblux, robox, bobux, free robux" }, { "Tickets / Tix", 7, "tix, old roblox tickets, yellow tickets, free tix, roblox tix, ticket currency" }, { "Coins", 5, "gold coins, game coins, simulator coins, shiny coins, pet coins, lobby coins" }, { "Cash / Money", 4, "cash, bucks, dollars, in-game money, tycoon cash" }, { "Gems", 3, "diamonds, crystals, purple gems, blue gems, simulator gems" }, { "Adopt Me Bucks", 2, "bucks, adopt me money, green bucks, adopt me cash" }, { "Beli", 2, "blox fruits money, berry, blox fruits cash, belly" }, { "Tokens", 1, "trade tokens, event tokens, pet sim tokens, game tokens" }, { "Stars", 1, "star points, golden stars, obby stars" }, { "Credits", 1, "game credits, shop credits, store credits" }, { "Honey", 1, "bee swarm honey, golden honey, bss honey" }, { "Sheckles", 1, "grow a garden coins, garden sheckles, garden money" } } },
+	{ 22, "Name a classic Roblox sound effect or meme noise", "U", { { "Oof", 66, "roblox oof, death sound, uuhhh, classic death noise, oof sound, noob oof" }, { "Gravity Coil boing", 9, "boing, spring jump sound, gravity coil sound, coil boing, blue coil sound, bouncy spring" }, { "Speed Coil whoosh", 6, "speed coil, zap sound, speed boost noise, red coil sound, speed gear noise, fast coil" }, { "Pizza eating (\"Yum!\")", 5, "yum, pizza sound, pepperoni pizza noise, nom nom, roblox eating sound" }, { "Bloxy Cola slurp", 4, "bloxy cola, soda sip, drinking sound, ah sound, can opening sound" }, { "Classic Sword slash", 3, "linked sword, sword swing, lunge sound, swish sound" }, { "Cheezburger (\"Mmm cheezburger\")", 2, "cheeseburger sound, mmm chezburger, burger bite, can i haz cheezburger" }, { "Bomb / Rocket explosion", 1, "kaboom, explosion sound, boom, rocket sound" }, { "Teleport chime", 1, "portal sound, warp noise, teleport ding" }, { "Button click", 1, "gui click, menu pop, ui click" }, { "Footsteps", 1, "walking sound, plastic steps, running footsteps" }, { "Level up ding", 1, "chime, cash register ding, coin pickup" } } },
+	{ 23, "Name one of the most popular Roblox games in 2026", "C", { { "Brookhaven", 23, "brookhaven rp, brook haven, rp house game, brookhaven roblox, roleplay town, brook" }, { "Blox Fruits", 16, "bloxfruits, blox fruit, one piece roblox game, block fruits, fruit game, pirate roblox" }, { "Steal a Brainrot", 13, "steal brainrot, brainrot steal, brainrot game, sab, stealing brainrots, brainrot base" }, { "Adopt Me", 11, "adopt me!, pet trading game, adoptme, hatching pets, rp pets" }, { "99 Nights in the Forest", 8, "99 nights, ninety nine nights, forest survival roblox, 99 nights forest, camping deer game" }, { "RIVALS", 7, "roblox rivals, rivals fps, rivals 1v1, duel shooter" }, { "Grow a Garden", 6, "garden game, grow garden, farming roblox, gag" }, { "Murder Mystery 2", 5, "mm2, murder mystery, sheriff murderer, knife game" }, { "Dress to Impress", 3, "dti, fashion game, runway roblox" }, { "Doors", 3, "roblox doors, hotel horror game, doors hotel" }, { "Steal An Egg", 3, "steal egg, egg stealing game, steal eggs" }, { "Pet Simulator 99", 2, "ps99, pet sim, pet sim 99, pet simulator" } } },
+	{ 24, "Name a famous Roblox YouTuber", "C", { { "KreekCraft", 24, "kreek, kreek craft, forrest waldron, starcode realkreek, kreekraft, roblox news guy" }, { "Flamingo", 16, "albert, albertsstuff, mrflimflam, flamingo roblox, albert roblox, flimflam" }, { "LankyBox", 13, "lanky box, justin and adam, foxy boxy, milky, rocky, lankybox roblox" }, { "Foltyn", 11, "foltyn family, foltyn plays, foltin, foltyn roblox, foltyn rivals" }, { "Sketch", 8, "sketch roblox, the pals sketch, sub to sketch, sk3tch, thepals" }, { "Steak", 7, "steak roblox, bald steak, egg head youtuber, steak yt" }, { "CookieSwirlC", 6, "cookie swirl c, cookie swirl, cookieswirl, cookie roblox" }, { "DanTDM", 5, "dan tdm, diamond minecart, dan middleton, dantdm" }, { "ItsFunneh", 3, "funneh, krew, its funneh" }, { "FGTeeV", 3, "fgteev duddy, fgteev family, funnel vision" }, { "Thinknoodles", 3, "think noodles, noodles, noodle guy" }, { "Caylus", 1, "caylusblox, infinite, caylus blox" } } },
+	{ 25, "Name an iconic Roblox avatar item or character look", "C", { { "Bacon Hair", 25, "bacon, pal hair, bacon avatar, default boy hair, bacon noob, brown wavy hair" }, { "Noob", 16, "roblox noob, yellow blue green avatar, classic noob, blocky noob, oof noob, default noob" }, { "Headless", 13, "headless horseman, invisible head, no head, headless bundle, missing head, 31k robux head" }, { "Korblox", 11, "korblox deathspeaker, toothpick leg, one leg, blue skeleton leg, korblox leg" }, { "Dominus", 8, "dominus hood, dominus empyreus, rich hood, dominus hat, rare hood" }, { "Valkyrie Helm", 7, "valk, violet valkyrie, emerald valk, winged crown" }, { "Acorn Hair", 5, "default girl hair, chestnut bun, acorn girl, girl bacon" }, { "Guest", 5, "guest 666, old guest avatar, black roblox cap, classic guest" }, { "Slender", 3, "roblox slender, tall spiky hair avatar, stitchface" }, { "Preppy", 3, "preppy avatar, pastel aesthetic avatar, preppy outfit" }, { "Builderman Hard Hat", 2, "builders club hat, orange hard hat, turbo builders hat" }, { "Bloxy Cola", 2, "soda can gear, brown roblox soda, cola gear" } } },
+	{ 26, "Name a Roblox game where you fight or battle other players", "C", { { "Blox Fruits", 23, "bloxfruits, bounty hunting, fruit pvp, blox fruit, devil fruit game, sea battle" }, { "RIVALS", 16, "roblox rivals, 1v1 shooter, rivals fps, sniper duels, arena shooter, rivals game" }, { "The Strongest Battlegrounds", 13, "tsb, strongest battlegrounds, saitama battlegrounds, garou game, anime battlegrounds, strongest bg" }, { "BedWars", 12, "roblox bedwars, bed wars, protect the bed, bed battles, islands bedwars" }, { "Arsenal", 8, "roblox arsenal, rolve arsenal, gun game, fps arsenal, golden knife game" }, { "Murder Mystery 2", 7, "mm2, sheriff vs murderer, knife game, murder mystery" }, { "Blade Ball", 6, "parry ball game, sword ball, bladeball, dodgeball sword" }, { "Jujutsu Shenanigans", 5, "jjs, jujutsu battlegrounds, gojo fighting game, sukuna roblox" }, { "Jailbreak", 3, "cops vs robbers, roblox jailbreak, prison heist" }, { "Murderers vs Sheriffs", 3, "mvs, mvs duels, dueling game" }, { "Slap Battles", 3, "slap game, glove fighting, slap battle" }, { "Phantom Forces", 1, "pf, stylis fps, phantom force" } } },
+	{ 27, "Name a scary or horror Roblox game", "C", { { "Doors", 26, "roblox doors, hotel horror, seek figure, door 100, rush screech, scary hotel" }, { "99 Nights in the Forest", 15, "99 nights, forest monster game, 99 nights forest, ninety nine nights, deer monster game, campfire horror" }, { "Piggy", 13, "roblox piggy, peppa horror game, piggy book 2, piggy chapters, infected pig, minitoon piggy" }, { "Evade", 10, "nextbots game, running from pngs, evade roblox, chase game, bobo nextbot" }, { "Dandy's World", 8, "dandys world, twisted toons, dandy horror, extracting machines, blushcrunch" }, { "The Mimic", 7, "mimic, japanese horror roblox, control chapters, jealousy chapter" }, { "Apeirophobia", 6, "backrooms roblox, poolrooms, level 0, yellow hallways" }, { "Rainbow Friends", 5, "blue monster, rainbow friends chapter 2, odd world, green blue orange" }, { "Flee the Facility", 3, "ftf, beast freeze computer, hacking computers" }, { "Forsaken", 3, "forsaken roblox, asymmetrical survival, killer survivor game" }, { "Pressure", 2, "underwater doors, hadal blacksite, sebastian solace" }, { "Dead Rails", 2, "zombie train game, western train survival, dead rails roblox" } } },
+	{ 28, "Name a chill, farming, or roleplay Roblox game", "C", { { "Brookhaven", 28, "brookhaven rp, house roleplay, brook haven, rp city, free houses game, wolfpaq brookhaven" }, { "Adopt Me", 15, "adopt me!, pet hatching, trading pets, adoptme, neon pets, mega neon" }, { "Grow a Garden", 13, "garden simulator, planting seeds, grow garden, farming crops, gag, garden roblox" }, { "Dress to Impress", 10, "dti, fashion show, styling game, lana lore, runway game" }, { "Welcome to Bloxburg", 8, "bloxburg, house building game, pizza delivery game, coeptus, building mansions" }, { "Bee Swarm Simulator", 7, "bss, bee swarm, pollen simulator, onett bees" }, { "Fisch", 5, "fisch roblox, fishing game, ocean fishing, catching fish" }, { "Royale High", 4, "royal high, fairy princess school, halo game, royale high campus" }, { "Berry Avenue", 3, "berry avenue rp, town roleplay, high school rp" }, { "Livetopia", 3, "livetopia rp, city roleplay, topia town" }, { "Work at a Pizza Place", 3, "pizza place, builder brothers pizza, cooking pizzas" }, { "Fish It", 1, "fish it!, relaxing fishing game, catching rare fish" } } },
+	{ 29, "Name something annoying that happens in a Roblox lobby", "C", { { "Lag / High ping", 24, "lagging, laggy server, freezing, high ping, fps drop, potato wifi" }, { "Begging for Robux", 15, "pls robux, beggars, asking for free pets, donate me, give me robux, pls donate beggars" }, { "Hackers / Exploiters", 13, "hackers, cheaters, script kiddies, flying players, exploiters, speed hacks" }, { "Scammers", 10, "scamming, trust trade scam, fake free robux links, scam links, pet scammer" }, { "Campers", 8, "spawn camping, gun camping, exit camping, camping door, hiding in corner" }, { "Teamers", 7, "teaming, friends ganging up, 2v1 teaming, unfair teams" }, { "Boombox / Sound spammers", 6, "loud music, annoying audio, mic screaming, blasting music" }, { "AFK players", 5, "afk teammates, standing still, not playing, afk farm" }, { "Chat spam", 3, "spamming, annoying chat, flooding chat" }, { "Disconnecting (Error 277)", 3, "kicked, lost connection, server crash, error 267" }, { "Getting stolen from", 3, "stealing my brainrot, griefers, stealing kills" }, { "Toxic trash talk", 3, "toxic players, saying ez, rude chat" } } },
+	{ 30, "Name a classic Roblox gear or obstacle you find in an Obby", "C", { { "Kill brick / Laser", 23, "red laser, kill part, lava block, instakill brick, neon laser, lava jump" }, { "Speed coil", 15, "red coil, fast coil, speed boost, turbo coil, running coil, speed gear" }, { "Gravity coil", 13, "blue coil, jump coil, high jump spring, low gravity coil, moon jump, gravity gear" }, { "Checkpoints", 12, "spawn pads, stage pads, save point, flags, checkpoint pad" }, { "Disappearing blocks", 8, "fading platforms, invisible tiles, glass bridge, vanishing stairs, fake paths" }, { "Trampoline / Bounce pad", 7, "jump pad, bounce block, trampoline, spring pad" }, { "Conveyor belt", 6, "moving floor, arrow belt, speed conveyor, push belt" }, { "Wall hop", 5, "wall flick, ladder flick, tiny studs, wrap around" }, { "Spinning bar", 3, "sweeper, rotating beam, spinning laser" }, { "Ladder", 3, "truss, climbing ladder, climbable wall" }, { "Moving platform", 3, "sliding block, floating platform, elevator" }, { "Flying carpet", 2, "magic carpet, rainbow carpet, vip gear" } } },
+	{ 203, "Name a popular Roblox game genre", "C", { { "Obby", 23, "obbies" }, { "Tycoon", 18, "" }, { "Simulator", 14, "" }, { "Roleplay", 10, "rp" }, { "Horror", 8, "" }, { "Tower defense", 6, "td" }, { "Fighting", 4, "" }, { "Shooter", 3, "fps" }, { "Racing", 2, "" }, { "Survival", 2, "" }, { "Story", 1, "" }, { "Clicker", 1, "" }, { "Anime", 1, "" }, { "Brainrot", 1, "" }, { "Gardening", 1, "" }, { "Fashion", 1, "" }, { "Escape", 1, "" }, { "Hangout", 1, "" }, { "Parkour", 1, "" }, { "RNG", 1, "" } } },
+	{ 204, "Name something you buy with in-game currency", "C", { { "Skins", 26, "skin" }, { "Pets", 14, "pet" }, { "Weapons", 10, "weapon, swords" }, { "Hats", 8, "hat" }, { "Emotes", 7, "emote" }, { "Gamepass", 6, "" }, { "Clothes", 5, "outfit" }, { "Upgrades", 5, "upgrade" }, { "Boosts", 4, "boost" }, { "Crates", 3, "loot box" }, { "Houses", 2, "house" }, { "Vehicles", 2, "car" }, { "Seeds", 1, "" }, { "Gems", 1, "" }, { "Spins", 1, "" }, { "Lucky blocks", 1, "" }, { "Eggs", 1, "" }, { "Trails", 1, "" }, { "Auras", 1, "" }, { "Titles", 1, "" } } },
+	{ 207, "Name something every obby has", "C", { { "Lava", 27, "kill bricks" }, { "Checkpoints", 20, "checkpoint" }, { "Jumps", 12, "jump" }, { "Spinning bars", 8, "spinners" }, { "Moving platforms", 6, "platforms" }, { "Ladders", 5, "truss, trusses" }, { "Conveyor", 4, "" }, { "Ice", 3, "" }, { "Skip stage", 3, "skip" }, { "Timer", 2, "" }, { "Invisible blocks", 2, "" }, { "Wall hop", 1, "" }, { "Finish line", 1, "" }, { "Spawn", 1, "" }, { "Stages", 1, "" }, { "Lasers", 1, "" }, { "Trampolines", 1, "" }, { "Wrap around", 1, "" }, { "Win pad", 1, "" } } },
+	{ 210, "Name a word you'd type in game chat", "C", { { "GG", 24, "" }, { "LOL", 18, "" }, { "Noob", 10, "" }, { "EZ", 8, "easy" }, { "Hi", 7, "hello" }, { "Bruh", 6, "" }, { "Help", 5, "" }, { "Oof", 4, "" }, { "Bye", 3, "" }, { "Lag", 3, "" }, { "Team", 2, "" }, { "Wait", 1, "" }, { "Trade", 1, "" }, { "Brb", 1, "" }, { "Sorry", 1, "" }, { "Follow", 1, "" }, { "Ty", 1, "thanks" }, { "Pls", 1, "please" }, { "Wanna trade", 1, "" }, { "Teamer", 1, "" }, { "Afk", 1, "" } } },
+	{ 211, "Name a popular pet type in simulator games", "C", { { "Dog", 20, "" }, { "Cat", 20, "" }, { "Dragon", 14, "" }, { "Unicorn", 8, "" }, { "Bunny", 6, "rabbit" }, { "Fox", 5, "" }, { "Bear", 4, "" }, { "Phoenix", 4, "" }, { "Axolotl", 3, "" }, { "Panda", 3, "" }, { "Owl", 2, "" }, { "Monkey", 2, "" }, { "Slime", 1, "" }, { "Cow", 1, "" }, { "Bee", 1, "" }, { "Penguin", 1, "" }, { "Shark", 1, "" }, { "Wolf", 1, "" }, { "Octopus", 1, "" }, { "Kitsune", 1, "" }, { "Capybara", 1, "" } } },
+	{ 213, "Name something you'd find in a tycoon game", "C", { { "Conveyor", 21, "conveyor belt" }, { "Droppers", 21, "dropper" }, { "Money", 14, "cash" }, { "Upgrader", 10, "upgrades" }, { "Button", 8, "buttons" }, { "Collector", 6, "" }, { "Rebirth", 4, "" }, { "Base", 3, "" }, { "Factory", 2, "" }, { "Gate", 1, "" }, { "Ore", 1, "" }, { "Walls", 1, "" }, { "Conveyor upgrades", 1, "" }, { "Doors", 1, "" }, { "Lasers", 1, "" }, { "Cash register", 1, "" }, { "Workers", 1, "" }, { "Elevator", 1, "" }, { "Second floor", 1, "" }, { "Teleporter", 1, "" } } },
+	{ 216, "Name something that respawns", "C", { { "Players", 28, "player" }, { "Enemies", 20, "enemy, mobs" }, { "Items", 12, "loot" }, { "Coins", 9, "coin" }, { "Bosses", 6, "boss" }, { "Chests", 5, "chest" }, { "Trees", 4, "tree" }, { "NPCs", 3, "npc" }, { "Ore", 2, "" }, { "Power-ups", 2, "powerups" }, { "Vehicles", 1, "" }, { "Fruits", 1, "" }, { "Weapons", 1, "" }, { "Pets", 1, "" }, { "Crates", 1, "" }, { "Plants", 1, "" }, { "Cars", 1, "" }, { "Fish", 1, "" }, { "Seeds", 1, "" } } },
+	{ 222, "Name a role in a roleplay game", "C", { { "Police", 16, "cop" }, { "Doctor", 16, "" }, { "Teacher", 12, "" }, { "Parent", 10, "mom, dad" }, { "Baby", 9, "kid" }, { "Criminal", 8, "robber" }, { "Chef", 6, "cook" }, { "Firefighter", 5, "" }, { "Student", 4, "" }, { "Pet", 3, "" }, { "Mayor", 2, "" }, { "Shopkeeper", 1, "" }, { "Nurse", 1, "" }, { "Pilot", 1, "" }, { "Farmer", 1, "" }, { "Superhero", 1, "" }, { "Teenager", 1, "" }, { "Grandma", 1, "" }, { "Cashier", 1, "" }, { "Bus driver", 1, "" } } },
+	{ 224, "Name something you upgrade in a simulator", "C", { { "Backpack", 22, "bag" }, { "Speed", 16, "" }, { "Pet", 10, "" }, { "Tool", 10, "tools" }, { "Strength", 9, "power" }, { "Storage", 7, "" }, { "Jump", 5, "" }, { "Multiplier", 4, "" }, { "Luck", 4, "" }, { "Area", 3, "zone" }, { "Health", 1, "" }, { "Rebirths", 1, "" }, { "Walk speed", 1, "" }, { "Clicks", 1, "" }, { "Damage", 1, "" }, { "Gems", 1, "" }, { "Capacity", 1, "" }, { "Pets slots", 1, "" }, { "Fuel", 1, "" }, { "Magnet", 1, "" } } },
+	{ 227, "Name a thing that gives you a speed boost", "C", { { "Speed coil", 26, "coil" }, { "Potion", 18, "" }, { "Power-up", 14, "powerup" }, { "Energy drink", 10, "" }, { "Boost pad", 9, "pads" }, { "Mushroom", 6, "" }, { "Coffee", 5, "" }, { "Rocket", 4, "" }, { "Gamepass", 3, "" }, { "Wings", 2, "" }, { "Sugar", 2, "" }, { "Shoes", 1, "" } } },
+	{ 228, "Name an emote", "C", { { "Dance", 32, "dancing" }, { "Wave", 20, "" }, { "Laugh", 10, "" }, { "Point", 7, "" }, { "Cheer", 6, "" }, { "Salute", 5, "" }, { "Floss", 4, "" }, { "Shrug", 3, "" }, { "Clap", 2, "" }, { "Sit", 2, "" }, { "Thumbs up", 1, "" }, { "Spin", 1, "" }, { "Bow", 1, "" }, { "Robot", 1, "" }, { "Jump", 1, "" }, { "Hype", 1, "" }, { "Shuffle", 1, "" }, { "Griddy", 1, "" }, { "Tilt", 1, "" } } },
+	{ 232, "Name a thing in a tower defense game", "C", { { "Towers", 26, "tower" }, { "Enemies", 18, "enemy" }, { "Waves", 14, "wave" }, { "Path", 8, "road" }, { "Upgrades", 7, "upgrade" }, { "Boss", 6, "" }, { "Base", 5, "" }, { "Money", 4, "cash" }, { "Sniper", 2, "" }, { "Cannon", 1, "" }, { "Lives", 1, "" }, { "Units", 1, "" }, { "Placement", 1, "" }, { "Spawn", 1, "" }, { "Tanks", 1, "" }, { "Healer", 1, "" }, { "Farm", 1, "" }, { "Ability", 1, "" }, { "Speed up", 1, "" } } },
+	{ 234, "Name a reason to make a new account", "C", { { "Banned", 22, "ban" }, { "Forgot password", 22, "password" }, { "Hacked", 14, "" }, { "Fresh start", 10, "start over" }, { "Alt", 8, "" }, { "New name", 7, "username" }, { "Trolling", 4, "" }, { "Free rewards", 3, "" }, { "Testing", 1, "" }, { "Privacy", 1, "" }, { "Lost account", 1, "" }, { "Want a new avatar", 1, "" }, { "For a game", 1, "" }, { "Got bored", 1, "" }, { "For a friend", 1, "" }, { "Two player", 1, "" }, { "Grind again", 1, "" }, { "Prank", 1, "" } } },
+	{ 374, "Name a famous Roblox game", "C", { { "Adopt Me", 27, "adopt me!" }, { "Brookhaven", 20, "" }, { "Blox Fruits", 14, "" }, { "Pet Simulator", 9, "pet sim" }, { "Tower of Hell", 7, "toh" }, { "Murder Mystery 2", 6, "mm2" }, { "Doors", 5, "" }, { "Arsenal", 4, "" }, { "Jailbreak", 3, "" }, { "Bee Swarm Simulator", 2, "bee swarm" }, { "Piggy", 2, "" }, { "Natural Disaster Survival", 1, "" } } },
+	{ 375, "Name something you can change on your Roblox avatar", "C", { { "Hair", 16, "" }, { "Face", 16, "" }, { "Shirt", 16, "" }, { "Pants", 12, "trousers" }, { "Hat", 10, "" }, { "Shoes", 6, "" }, { "Skin colour", 5, "skin color, skin tone" }, { "Accessories", 4, "accessory" }, { "Body", 3, "body type" }, { "Animations", 2, "animation" }, { "Backpack", 1, "back accessory" }, { "Emotes", 1, "" }, { "Head", 1, "" }, { "Clothes", 1, "" }, { "Eyes", 1, "" }, { "Mouth", 1, "" }, { "Height", 1, "" }, { "Glasses", 1, "" }, { "Wings", 1, "" }, { "Hair colour", 1, "" } } },
+	{ 376, "Name a reason to buy Robux", "C", { { "Skins", 23, "avatar items, clothes" }, { "Gamepasses", 20, "gamepass" }, { "Pets", 14, "pet" }, { "Limiteds", 8, "limited" }, { "Private server", 7, "vip server" }, { "Boosts", 6, "" }, { "Emotes", 5, "" }, { "Weapons", 4, "" }, { "Crates", 3, "" }, { "Gifts for friends", 2, "gifts" }, { "Hats", 1, "" }, { "Avatar", 1, "" }, { "Dress to impress items", 1, "" }, { "Seeds", 1, "" }, { "Brainrots", 1, "" }, { "Pass", 1, "" }, { "Headless", 1, "" }, { "Korblox", 1, "" } } },
+	{ 377, "Name something players say in a Roblox server", "C", { { "Hi", 17, "hello" }, { "Oof", 16, "" }, { "Noob", 12, "" }, { "Follow me", 10, "follow" }, { "Lol", 9, "" }, { "Gg", 8, "" }, { "Trade", 7, "" }, { "Bye", 5, "" }, { "Help", 4, "" }, { "Lag", 3, "" }, { "Free robux", 1, "" }, { "Can I have that", 1, "" }, { "Pls donate", 1, "" }, { "Who wants to trade", 1, "" }, { "Bacon", 1, "" }, { "Ez", 1, "" }, { "Join me", 1, "" }, { "Sus", 1, "" }, { "Wait for me", 1, "" } } },
+	{ 378, "Name a thing that happens in Brookhaven", "C", { { "Roleplay", 18, "rp" }, { "Get a house", 17, "house" }, { "Drive a car", 14, "cars" }, { "Go to school", 10, "school" }, { "Change outfit", 8, "outfit" }, { "Go to the bank", 7, "bank" }, { "Hide and seek", 6, "" }, { "Be a family", 5, "family" }, { "Go to the hospital", 4, "hospital" }, { "Camping", 2, "" }, { "Get a job", 1, "" }, { "Fly a plane", 1, "" }, { "Rob the bank", 1, "" }, { "Adopt a baby", 1, "" }, { "Buy a car", 1, "" }, { "Go to the pool", 1, "" }, { "Haunted house", 1, "" }, { "Hide in the attic", 1, "" }, { "Make a club", 1, "" } } },
+	{ 379, "Name a pet from a Roblox pet game", "C", { { "Dog", 21, "" }, { "Cat", 20, "" }, { "Dragon", 14, "" }, { "Unicorn", 10, "" }, { "Bunny", 8, "rabbit" }, { "Owl", 6, "" }, { "Shadow dragon", 5, "" }, { "Frost dragon", 4, "" }, { "Giraffe", 2, "" }, { "Parrot", 1, "" }, { "Axolotl", 1, "" }, { "Bee", 1, "" }, { "Cow", 1, "" }, { "Fox", 1, "" }, { "Turtle", 1, "" }, { "Kangaroo", 1, "" }, { "Penguin", 1, "" }, { "Ladybug", 1, "" }, { "Raccoon", 1, "" } } },
+	{ 380, "Name a thing you can do with friends on Roblox", "C", { { "Play games", 20, "games" }, { "Trade", 18, "" }, { "Chat", 14, "talk" }, { "Roleplay", 10, "rp" }, { "Build", 8, "" }, { "Hide and seek", 6, "" }, { "Obby", 5, "" }, { "Party", 4, "join party" }, { "Battle", 3, "fight" }, { "Voice chat", 2, "vc" }, { "Dance", 2, "" }, { "Hide and seek game", 1, "" }, { "Race", 1, "" }, { "Make a group", 1, "" }, { "Play horror games", 1, "" }, { "Tower of hell", 1, "" }, { "Bedwars", 1, "" }, { "Steal a Brainrot", 1, "" }, { "Dress to impress", 1, "" } } },
+	{ 381, "Name something new players do on Roblox", "C", { { "Make an avatar", 20, "avatar" }, { "Play an obby", 18, "obby" }, { "Ask for robux", 12, "" }, { "Join a friend", 10, "" }, { "Fall off", 8, "die" }, { "Get scammed", 6, "" }, { "Play adopt me", 6, "" }, { "Read the rules", 4, "" }, { "Look at the shop", 4, "" }, { "Get lost", 2, "" }, { "Chat", 2, "" }, { "Walk into walls", 1, "" }, { "Click everything", 1, "" }, { "Buy nothing", 1, "" }, { "Wear default clothes", 1, "" }, { "Join brookhaven", 1, "" }, { "Ask how to jump", 1, "" }, { "Chat in all caps", 1, "" }, { "Get lost in a lobby", 1, "" } } },
+	{ 382, "Name a type of Roblox simulator", "C", { { "Pet simulator", 25, "pet" }, { "Mining simulator", 16, "mining" }, { "Lifting simulator", 12, "lifting" }, { "Clicker simulator", 10, "clicker" }, { "Bee simulator", 8, "bee swarm" }, { "Speed simulator", 7, "speed" }, { "Restaurant simulator", 5, "restaurant" }, { "Fishing simulator", 4, "fishing" }, { "Pizza simulator", 3, "pizza" }, { "Car simulator", 2, "" }, { "Magnet simulator", 1, "" }, { "Gardening simulator", 1, "" }, { "Brainrot simulator", 1, "" }, { "Tapping simulator", 1, "" }, { "Weight lifting", 1, "" }, { "Ninja simulator", 1, "" }, { "Coin simulator", 1, "" }, { "Rebirth simulator", 1, "" } } },
+	{ 383, "Name something that makes a Roblox game popular", "C", { { "Fun gameplay", 18, "fun" }, { "Friends", 18, "" }, { "Updates", 14, "update" }, { "Codes", 10, "free codes" }, { "Youtubers", 9, "youtube" }, { "Good graphics", 7, "graphics" }, { "Pets", 6, "" }, { "Free rewards", 4, "rewards" }, { "Trading", 3, "" }, { "Events", 2, "event" }, { "Badges", 1, "" }, { "Admin abuse", 1, "" }, { "Free stuff", 1, "" }, { "Limited events", 1, "" }, { "Good music", 1, "" }, { "Easy to play", 1, "" }, { "Friends playing", 1, "" }, { "Leaderboards", 1, "" }, { "Secrets", 1, "" } } },
+	{ 384, "Name a Roblox badge or reward you can earn", "C", { { "Welcome badge", 20, "welcome" }, { "Win badge", 18, "win" }, { "Secret badge", 14, "secret" }, { "Gamepass", 10, "" }, { "Free item", 8, "" }, { "Event badge", 7, "event" }, { "Level up", 6, "level" }, { "Coins", 4, "" }, { "Title", 3, "" }, { "Pet", 1, "" }, { "Skin", 1, "" }, { "Join badge", 1, "" }, { "Meet the owner", 1, "" }, { "Secret ending", 1, "" }, { "Daily reward", 1, "" }, { "Streak", 1, "" }, { "Hidden badge", 1, "" }, { "Beat the game", 1, "" }, { "Rare drop", 1, "" } } },
+	{ 385, "Name a job you can do in a Roblox roleplay game", "C", { { "Police officer", 19, "police, cop" }, { "Doctor", 18, "nurse" }, { "Firefighter", 14, "" }, { "Teacher", 10, "" }, { "Chef", 8, "cook" }, { "Shop worker", 7, "cashier" }, { "Taxi driver", 6, "driver" }, { "Mayor", 4, "" }, { "Pizza delivery", 3, "" }, { "Builder", 2, "" }, { "Criminal", 2, "" }, { "Farmer", 1, "" }, { "Pilot", 1, "" }, { "Bus driver", 1, "" }, { "Mail carrier", 1, "" }, { "Lifeguard", 1, "" }, { "DJ", 1, "" }, { "Security guard", 1, "" } } },
+	{ 386, "Name a word that means bad at the game", "C", { { "Noob", 44, "newbie, n00b" }, { "Bad", 14, "" }, { "Bot", 10, "" }, { "Trash", 8, "" }, { "Rookie", 5, "" }, { "Beginner", 4, "" }, { "Laggy", 3, "" }, { "Clueless", 2, "" }, { "Slow", 1, "" }, { "Potato", 1, "" }, { "Bacon hair", 1, "" }, { "Lagger", 1, "" }, { "L", 1, "" }, { "Dummy", 1, "" }, { "Weak", 1, "" }, { "Npc", 1, "" }, { "Free kill", 1, "" }, { "Clown", 1, "" } } },
+	{ 605, "Name a seed or plant in Grow a Garden", "C", { { "Carrot", 20, "" }, { "Strawberry", 14, "" }, { "Blueberry", 10, "" }, { "Tomato", 8, "" }, { "Corn", 7, "" }, { "Apple", 6, "" }, { "Watermelon", 5, "" }, { "Pumpkin", 5, "" }, { "Bamboo", 4, "" }, { "Coconut", 3, "" }, { "Cactus", 3, "" }, { "Dragon fruit", 2, "" }, { "Mango", 2, "" }, { "Grape", 2, "" }, { "Mushroom", 2, "" }, { "Pepper", 2, "" }, { "Cacao", 2, "" }, { "Beanstalk", 1, "" }, { "Candy blossom", 1, "" }, { "Moon blossom", 1, "" } } },
+	{ 606, "Name something you do in Grow a Garden", "C", { { "Plant seeds", 21, "plant" }, { "Water plants", 14, "water" }, { "Harvest", 10, "" }, { "Sell crops", 8, "sell" }, { "Buy seeds", 7, "" }, { "Grow fruit", 6, "" }, { "Get pets", 5, "" }, { "Steal from gardens", 5, "steal" }, { "Wait", 3, "" }, { "Trade", 3, "" }, { "Use sprinklers", 3, "" }, { "Get mutations", 3, "" }, { "Make money", 2, "" }, { "Expand garden", 2, "" }, { "Hatch eggs", 2, "" }, { "Collect gear", 2, "" }, { "Join events", 2, "" }, { "Visit friends", 2, "" } } },
+	{ 607, "Name something you do in Steal a Brainrot", "C", { { "Steal brainrots", 21, "steal" }, { "Buy brainrots", 14, "" }, { "Lock your base", 10, "lock base" }, { "Collect money", 8, "" }, { "Run away", 7, "" }, { "Defend base", 6, "" }, { "Rebirth", 5, "" }, { "Trade", 5, "" }, { "Use gear", 3, "" }, { "Hide", 3, "" }, { "Upgrade base", 3, "" }, { "Get rare brainrots", 3, "" }, { "Slap people", 2, "" }, { "Wait for event", 2, "" }, { "Get lucky blocks", 2, "" }, { "Make money", 2, "" }, { "Team up", 2, "" }, { "Jump", 2, "" } } },
+	{ 608, "Name something scary in 99 Nights in the Forest", "C", { { "The deer", 21, "deer" }, { "Wolves", 14, "" }, { "Darkness", 10, "the dark" }, { "Cultists", 8, "" }, { "Bears", 7, "" }, { "Night", 6, "" }, { "Getting lost", 5, "" }, { "Fog", 5, "" }, { "Monsters", 3, "" }, { "Running out of food", 3, "" }, { "Fire going out", 3, "" }, { "Owl", 3, "" }, { "Alpha wolf", 2, "" }, { "Noises", 2, "" }, { "Sounds in the trees", 2, "" }, { "Mimic", 2, "" }, { "Storm", 2, "" }, { "Being alone", 2, "" } } },
+	{ 609, "Name an item in 99 Nights in the Forest", "C", { { "Campfire", 21, "" }, { "Axe", 14, "" }, { "Flashlight", 10, "" }, { "Logs", 8, "wood" }, { "Bandage", 7, "" }, { "Food", 6, "" }, { "Carrot", 5, "" }, { "Map", 5, "" }, { "Sack", 3, "" }, { "Gun", 3, "" }, { "Bed", 3, "" }, { "Workbench", 3, "" }, { "Medkit", 2, "" }, { "Coins", 2, "" }, { "Armor", 2, "" }, { "Tent", 2, "" }, { "Fuel", 2, "" }, { "Rope", 2, "" } } },
+	{ 610, "Name something you do in Adopt Me!", "C", { { "Adopt pets", 21, "" }, { "Hatch eggs", 14, "" }, { "Trade", 10, "" }, { "Feed pets", 8, "" }, { "Raise pets", 7, "" }, { "Make a neon", 6, "" }, { "Buy a house", 5, "" }, { "Decorate", 5, "" }, { "Do tasks", 3, "" }, { "Go to school", 3, "" }, { "Camp", 3, "" }, { "Play with friends", 3, "" }, { "Get potions", 2, "" }, { "Ride pets", 2, "" }, { "Fly pets", 2, "" }, { "Get a stroller", 2, "" }, { "Open gifts", 2, "" }, { "Buy furniture", 2, "" } } },
+	{ 611, "Name a role in Murder Mystery 2", "C", { { "Murderer", 21, "" }, { "Sheriff", 14, "" }, { "Innocent", 10, "" }, { "Hero", 8, "" }, { "Detective", 7, "" }, { "Spectator", 6, "" }, { "Coin collector", 5, "" }, { "Survivor", 5, "" }, { "Last person", 3, "" }, { "Imposter", 3, "" }, { "Lobby", 3, "" }, { "Gun dropper", 3, "" }, { "Knife thrower", 2, "" }, { "Runner", 2, "" }, { "Hider", 2, "" }, { "Victim", 2, "" }, { "Teamer", 2, "" }, { "Camper", 2, "" } } },
+	{ 612, "Name an outfit theme in Dress To Impress", "C", { { "Princess", 21, "" }, { "Pop star", 14, "" }, { "Beach", 10, "" }, { "Fairy", 8, "" }, { "Goth", 7, "" }, { "Y2K", 6, "" }, { "Sporty", 5, "" }, { "Royalty", 5, "" }, { "Vampire", 3, "" }, { "Model", 3, "" }, { "Cowgirl", 3, "" }, { "Mermaid", 3, "" }, { "Anime", 2, "" }, { "Superhero", 2, "" }, { "Rockstar", 2, "" }, { "Halloween", 2, "" }, { "Winter", 2, "" }, { "Space", 2, "" } } },
+	{ 613, "Name a Blox Fruits fruit", "C", { { "Dragon", 20, "" }, { "Leopard", 14, "" }, { "Kitsune", 10, "" }, { "Dough", 8, "" }, { "Buddha", 7, "" }, { "Light", 6, "" }, { "Flame", 5, "" }, { "Ice", 5, "" }, { "Magma", 4, "" }, { "Venom", 3, "" }, { "Spirit", 3, "" }, { "Gravity", 2, "" }, { "Shadow", 2, "" }, { "Portal", 2, "" }, { "Rumble", 2, "" }, { "Phoenix", 2, "" }, { "Quake", 2, "" }, { "Bomb", 1, "" }, { "Spin", 1, "" }, { "Rocket", 1, "" } } },
+	{ 614, "Name something you do in Blox Fruits", "C", { { "Grind levels", 21, "grind" }, { "Eat fruits", 14, "" }, { "Fight bosses", 10, "" }, { "Raid", 8, "" }, { "Sail", 7, "" }, { "Find fruits", 6, "" }, { "Fight players", 5, "" }, { "Trade fruits", 5, "" }, { "Get swords", 3, "" }, { "Do quests", 3, "" }, { "Awaken fruits", 3, "" }, { "Unlock seas", 3, "" }, { "Use haki", 2, "" }, { "Farm", 2, "" }, { "Join a crew", 2, "" }, { "Fish", 2, "" }, { "Get races", 2, "" }, { "Hunt bounty", 2, "" } } },
+	{ 615, "Name a reason you fail an obby", "C", { { "Fell in lava", 21, "" }, { "Missed a jump", 14, "" }, { "Lag", 10, "" }, { "Wrap around", 8, "" }, { "Shift lock", 7, "" }, { "Slipped", 6, "" }, { "Kill brick", 5, "" }, { "Got pushed", 5, "" }, { "Bad timing", 3, "" }, { "Jumped too early", 3, "" }, { "Spinner hit you", 3, "" }, { "Disappearing block", 3, "" }, { "Ladder flick", 2, "" }, { "Truss", 2, "" }, { "Ice", 2, "" }, { "Rage quit", 2, "" }, { "Wrong way", 2, "" }, { "Camera", 2, "" } } },
+	{ 616, "Name something rare in a Roblox game", "C", { { "Secret pet", 21, "" }, { "Mythic", 14, "" }, { "Shiny", 10, "" }, { "Rainbow", 8, "" }, { "Admin item", 7, "" }, { "Huge pet", 6, "" }, { "Limited", 5, "" }, { "Golden", 5, "" }, { "Godly", 3, "" }, { "Divine", 3, "" }, { "Exclusive", 3, "" }, { "Event item", 3, "" }, { "Glitch", 2, "" }, { "Hidden badge", 2, "" }, { "Easter egg", 2, "" }, { "Dev product", 2, "" }, { "Hat", 2, "" }, { "Diamond", 2, "" } } },
+	{ 617, "Name something people trade on Roblox", "C", { { "Pets", 21, "" }, { "Fruits", 14, "" }, { "Brainrots", 10, "" }, { "Knives", 8, "" }, { "Guns", 7, "" }, { "Seeds", 6, "" }, { "Limiteds", 5, "" }, { "Skins", 5, "" }, { "Cards", 3, "" }, { "Gems", 3, "" }, { "Items", 3, "" }, { "Cars", 3, "" }, { "Swords", 2, "" }, { "Neon pets", 2, "" }, { "Eggs", 2, "" }, { "Potions", 2, "" }, { "Codes", 2, "" }, { "Accessories", 2, "" } } },
+	{ 618, "Name something you see in a Roblox lobby", "C", { { "Players", 21, "" }, { "Portals", 14, "" }, { "Shop", 10, "" }, { "Leaderboard", 8, "" }, { "Daily reward", 7, "" }, { "Spawn", 6, "" }, { "Codes", 5, "" }, { "Signs", 5, "" }, { "Queue pads", 3, "" }, { "NPCs", 3, "" }, { "Gamepasses", 3, "" }, { "Music", 3, "" }, { "Trees", 2, "" }, { "Chat", 2, "" }, { "Teleporters", 2, "" }, { "Statues", 2, "" }, { "Fountain", 2, "" }, { "Map vote", 2, "" } } },
+	{ 619, "Name a Roblox event", "C", { { "The Hunt", 21, "" }, { "Egg hunt", 14, "" }, { "Halloween event", 10, "" }, { "Christmas event", 8, "" }, { "Admin abuse", 7, "" }, { "Summer event", 6, "" }, { "Ready Player Two", 5, "" }, { "Metaverse champions", 5, "" }, { "Bloxy awards", 3, "" }, { "Classic event", 3, "" }, { "Concert", 3, "" }, { "Update day", 3, "" }, { "Weekly event", 2, "" }, { "Brainrot event", 2, "" }, { "Live event", 2, "" }, { "Lunar event", 2, "" }, { "Spring event", 2, "" }, { "Easter event", 2, "" } } },
+	{ 620, "Name a reason a Roblox game shuts down", "C", { { "Updates", 21, "" }, { "Maintenance", 14, "" }, { "Too much lag", 10, "" }, { "Bugs", 8, "" }, { "Hackers", 7, "" }, { "Owner quit", 6, "" }, { "Too expensive", 5, "" }, { "Broke rules", 5, "" }, { "Bad reviews", 3, "" }, { "No players", 3, "" }, { "Moved game", 3, "" }, { "Copyright", 3, "" }, { "Server crash", 2, "" }, { "Remake", 2, "" }, { "Roblox down", 2, "" }, { "Data loss", 2, "" }, { "Banned", 2, "" }, { "Old engine", 2, "" } } },
+	{ 621, "Name something you see in an anime Roblox game", "C", { { "Swords", 21, "" }, { "Powers", 14, "" }, { "Bosses", 10, "" }, { "Quests", 8, "" }, { "Ranks", 7, "" }, { "Auras", 6, "" }, { "Transformations", 5, "" }, { "Raids", 5, "" }, { "Stands", 3, "" }, { "Codes", 3, "" }, { "Spins", 3, "" }, { "Clans", 3, "" }, { "Shops", 2, "" }, { "Islands", 2, "" }, { "Dungeons", 2, "" }, { "Pets", 2, "" }, { "Breathing styles", 2, "" }, { "Haki", 2, "" } } },
+	{ 622, "Name something in a Roblox fishing game", "C", { { "Rods", 21, "" }, { "Bait", 14, "" }, { "Fish", 10, "" }, { "Boat", 8, "" }, { "Lake", 7, "" }, { "Ocean", 6, "" }, { "Shark", 5, "" }, { "Legendary fish", 5, "" }, { "Treasure", 3, "" }, { "Mutations", 3, "" }, { "Reel", 3, "" }, { "Pier", 3, "" }, { "Shop", 2, "" }, { "Weather", 2, "" }, { "Night", 2, "" }, { "Crab", 2, "" }, { "Island", 2, "" }, { "Event", 2, "" } } },
+	{ 623, "Name a Roblox hat or accessory people want", "C", { { "Valkyrie", 21, "" }, { "Dominus", 14, "" }, { "Headless", 10, "" }, { "Korblox", 8, "" }, { "Sparkle time fedora", 7, "" }, { "Crown", 6, "" }, { "Halo", 5, "" }, { "Wings", 5, "" }, { "Bunny ears", 3, "" }, { "Horns", 3, "" }, { "Cat ears", 3, "" }, { "Bag", 3, "" }, { "Cape", 2, "" }, { "Scarf", 2, "" }, { "Glasses", 2, "" }, { "Backpack", 2, "" }, { "Sword pack", 2, "" }, { "Bandana", 2, "" } } },
+	{ 624, "Name something you do while waiting in a Roblox lobby", "C", { { "Jump", 21, "" }, { "Dance", 14, "" }, { "Chat", 10, "" }, { "Emote", 8, "" }, { "Walk around", 7, "" }, { "Buy stuff", 6, "" }, { "Check codes", 5, "" }, { "Sit", 5, "" }, { "Afk", 3, "" }, { "Spam jump", 3, "" }, { "Trade", 3, "" }, { "Look at leaderboard", 3, "" }, { "Change avatar", 2, "" }, { "Read signs", 2, "" }, { "Climb stuff", 2, "" }, { "Find secrets", 2, "" }, { "Spin", 2, "" }, { "Follow people", 2, "" } } },
+	{ 625, "Name a Roblox game you play with your family", "C", { { "Brookhaven", 21, "" }, { "Adopt Me", 14, "" }, { "Work at a Pizza Place", 10, "" }, { "Natural Disaster Survival", 8, "" }, { "Build a Boat", 7, "" }, { "Theme Park Tycoon", 6, "" }, { "Tower of Hell", 5, "" }, { "Murder Mystery 2", 5, "" }, { "Grow a Garden", 3, "" }, { "Hide and Seek", 3, "" }, { "Bee Swarm", 3, "" }, { "Flee the Facility", 3, "" }, { "Epic Minigames", 2, "" }, { "Restaurant Tycoon", 2, "" }, { "Bloxburg", 2, "" }, { "Speed Run", 2, "" }, { "Doors", 2, "" }, { "Obby", 2, "" } } },
+	{ 626, "Name a thing kids beg parents to buy on Roblox", "C", { { "Robux", 21, "" }, { "Premium", 14, "" }, { "Gamepass", 10, "" }, { "Headless", 8, "" }, { "Korblox", 7, "" }, { "Pets", 6, "" }, { "Skins", 5, "" }, { "Private server", 5, "" }, { "Limiteds", 3, "" }, { "Brainrots", 3, "" }, { "Fruits", 3, "" }, { "Seeds", 3, "" }, { "Outfits", 2, "" }, { "Emotes", 2, "" }, { "VIP", 2, "" }, { "Gift cards", 2, "" }, { "Bundles", 2, "" }, { "Crates", 2, "" } } },
+	{ 627, "Name a sound you hear on Roblox", "C", { { "Oof", 21, "" }, { "Jump sound", 14, "" }, { "Click", 10, "" }, { "Chat ding", 8, "" }, { "Explosion", 7, "" }, { "Coin sound", 6, "" }, { "Footsteps", 5, "" }, { "Win sound", 5, "" }, { "Level up", 3, "" }, { "Error sound", 3, "" }, { "Rocket", 3, "" }, { "Bloxy cola", 3, "" }, { "Doors closing", 2, "" }, { "Car horn", 2, "" }, { "Music", 2, "" }, { "Water splash", 2, "" }, { "Notification", 2, "" }, { "Reset", 2, "" } } },
+	{ 628, "Name a Roblox YouTuber", "C", { { "KreekCraft", 21, "" }, { "Flamingo", 14, "" }, { "DenisDaily", 10, "denis" }, { "LankyBox", 8, "" }, { "Thinknoodles", 7, "" }, { "Sketch", 6, "" }, { "Jelly", 5, "" }, { "Aphmau", 5, "" }, { "InquisitorMaster", 3, "" }, { "Poke", 3, "" }, { "ItsFunneh", 3, "" }, { "MeganPlays", 3, "" }, { "Gamer Chad", 2, "" }, { "Russo", 2, "" }, { "Linkmon99", 2, "" }, { "Tanqr", 2, "" }, { "Bandites", 2, "" }, { "Leah Ashe", 2, "" } } },
+	{ 629, "Name a Roblox simulator reward", "C", { { "Pets", 21, "" }, { "Coins", 14, "" }, { "Gems", 10, "" }, { "Boosts", 8, "" }, { "Rebirths", 7, "" }, { "Eggs", 6, "" }, { "Titles", 5, "" }, { "Trails", 5, "" }, { "Auras", 3, "" }, { "Areas", 3, "" }, { "Tools", 3, "" }, { "Speed", 3, "" }, { "Badges", 2, "" }, { "Codes", 2, "" }, { "Chests", 2, "" }, { "Spins", 2, "" }, { "Huge pets", 2, "" }, { "Event pass", 2, "" } } },
 }

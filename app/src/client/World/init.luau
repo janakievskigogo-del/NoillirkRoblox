@@ -1,10 +1,10 @@
 --!strict
 
-local TweenService = game:GetService("TweenService")
 local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
 local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
 local Space = require(script.Space)
 local Screen = require(script.Parent.Screen)
+local AirRush = require(script.AirRush)
 local Art = require(script.Art)
 local Bands = require(script.Bands)
 local Weather = require(script.Weather)
@@ -14,38 +14,61 @@ local FLOOR_PADDING = 920
 local STAR_TILE = 440
 local STAR_TILES = 8
 local STAR_START = Bands.altitudeToPixels(19000)
+-- Tall cloud bands are drawn in slices of about this many pixels, each with its own cloud scatter.
+local SKY_SLICE = 1000
 
--- climbDuration: total ascent time in seconds based on metres gained.
--- Low (<48m): 1.8s steady Quad InOut
--- Mid (48m–191m): 2.5s smooth Quad InOut
--- High (192m+ = Jet Stream / Sky High): 4.0s Quart InOut (slow-start -> surge -> soft-stop)
+-- Fallback ascent length when the server did not send ascentSeconds (it always does for answers).
 local function climbDuration(gain: number): number
 	if gain <= 0 then
 		return if gain < 0 then math.clamp(1.4 + -gain / 600, 1.4, 2.2) else 0
-	elseif gain >= 192 then
-		return 4.0 -- Jet Stream / Sky High: full suspense curve
-	elseif gain >= 48 then
-		return 2.5 -- Cloud Nine / Kite: smooth mid
-	else
-		return 1.8 -- Grounded / Treetop: brisk but readable
 	end
+	return 2.5
 end
 
-local function climbTween(gain: number): TweenInfo
-	local duration = climbDuration(gain)
-	if gain < 0 then
-		return TweenInfo.new(duration, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
-	elseif gain >= 192 then
-		-- Slow-start -> surge -> soft-stop: Quart InOut gives natural suspense
-		return TweenInfo.new(duration, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut)
-	else
-		return TweenInfo.new(duration, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+-- Continuous glide: a brief soft lift-off, one long steady cruise, then a soft feather-settle at the
+-- stop. Velocity is continuous everywhere (no slow -> surge -> slow EaseInOut), so the climb reads
+-- as one fluid upward flow on every tier.
+local LIFT_OFF, SETTLE = 0.08, 0.22
+local AREA = LIFT_OFF / 2 + (1 - LIFT_OFF - SETTLE) + SETTLE / 2
+local function glide(u: number): number
+	if u <= 0 then
+		return 0
+	elseif u >= 1 then
+		return 1
 	end
+	local distance
+	if u < LIFT_OFF then
+		local s = u / LIFT_OFF
+		distance = LIFT_OFF * (s ^ 3 - s ^ 4 / 2)
+	elseif u < 1 - SETTLE then
+		distance = LIFT_OFF / 2 + (u - LIFT_OFF)
+	else
+		local s = (u - (1 - SETTLE)) / SETTLE
+		distance = LIFT_OFF / 2
+			+ (1 - LIFT_OFF - SETTLE)
+			+ SETTLE * (s / 2 + math.sin(math.pi * s) / (2 * math.pi))
+	end
+	return distance / AREA
 end
+
+-- Air-rush level from the pixels scrolled when no tier was given (other climbers' updates).
+local function rushLevel(pixels: number): number
+	return if pixels >= 660
+		then 4
+		elseif pixels >= 400 then 3
+		elseif pixels >= 200 then 2
+		elseif pixels > 0 then 1
+		else 0
+end
+-- Climb strength reported to the mascot per air-rush level, so its climb pose follows the tier.
+local CLIMB_FOR_LEVEL = { 20, 45, 80, 150, 170 }
 
 local World = {}
 World.altitudeToPixels = Bands.altitudeToPixels
 World.climbDuration = climbDuration
+World.glide = glide
+
+type Section = { frame: Frame, top: number, height: number, motion: { Art.Motion } }
 
 function World.create(parent: Instance, render: (number, number, number, number, number) -> ())
 	local world = Screen.frame(parent, {
@@ -59,6 +82,8 @@ function World.create(parent: Instance, render: (number, number, number, number,
 	local track = Screen.frame(camera, { Name = "WorldTrack", AnchorPoint = Vector2.new(0, 1) })
 	local weatherLayer = Screen.frame(world, { Name = "Weather", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
 	local weather = Weather.create(weatherLayer)
+	local rushLayer = Screen.frame(world, { Name = "AirRush", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
+	local rush = AirRush.create(rushLayer)
 	local currentAltitude = Instance.new("NumberValue")
 	currentAltitude.Name = "CurrentAltitude"
 	currentAltitude.Parent = world
@@ -88,7 +113,7 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		sparks[i] = spark
 	end
 	local burstTime = math.huge
-	local sections: { { frame: Frame, top: number, height: number, motion: { Art.Motion } } } = {}
+	local sections: { Section } = {}
 	for i, band in Bands.list do
 		local start = Bands.altitudeToPixels(band.first)
 		local nextBand = Bands.list[i + 1]
@@ -116,18 +141,44 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			})
 		end
 		gradient.Parent = section
-		if band.name ~= "Starwake" then
-			local art = Screen.frame(
-				section,
-				{ Size = UDim2.new(1, 0, if i == 1 then 0 else 1, if i == 1 then 375 else 0) }
-			)
-			sections[i] = {
-				frame = section,
-				top = finish,
-				height = height,
-				motion = if band.first >= 20000 then Space.populate(art, band.name) else Art.populate(art, i),
-			}
+		if band.name == "Starwake" then
+			continue
 		end
+		if i >= 5 and band.first < 20000 then
+			-- Cloud bands: slices from the top down, each culled on its own, so a band that spans
+			-- thousands of pixels stays as full of clouds as the original layout.
+			local slices = math.max(1, math.round(height / SKY_SLICE))
+			local sliceHeight = height / slices
+			for k = 0, slices - 1 do
+				local top = finish - k * sliceHeight
+				local slice = Screen.frame(track, {
+					Name = `{band.name}{k}`,
+					AnchorPoint = Vector2.new(0, 1),
+					Size = UDim2.new(1, 0, 0, sliceHeight),
+					Position = UDim2.new(0, 0, 1, -FLOOR_PADDING - top + sliceHeight),
+				})
+				table.insert(sections, {
+					frame = slice,
+					top = top,
+					height = sliceHeight,
+					motion = Art.populate(slice, i, top, sliceHeight, k),
+				})
+			end
+			table.insert(sections, { frame = section, top = finish, height = height, motion = {} })
+			continue
+		end
+		local art = Screen.frame(
+			section,
+			{ Size = UDim2.new(1, 0, if i == 1 then 0 else 1, if i == 1 then 375 else 0) }
+		)
+		table.insert(sections, {
+			frame = section,
+			top = finish,
+			height = height,
+			motion = if band.first >= 20000
+				then Space.populate(art, band.name)
+				else Art.populate(art, i, finish, height),
+		})
 	end
 
 	local stars = {}
@@ -145,9 +196,13 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		stars[i] = { tile = tile, pixels = pixels }
 	end
 
-	local tween: Tween? = nil
+	-- Ascent state: one delta-time glide per climb in track-pixel space (so the scroll speed is exactly
+	-- the glide profile at every altitude), advanced inside the single RenderStepped loop.
 	local target = 0
-	local gain = 0
+	local fromPixels, toPixels, climbElapsed, climbTime = 0, 0, 0, 0
+	local climbing = false
+	local level = 0
+	local intensity = 0
 	local atSummit = false
 	local previous = 0
 	local bandIndex = 1
@@ -157,11 +212,31 @@ function World.create(parent: Instance, render: (number, number, number, number,
 	local halfHeight = 450
 	local lastTile = -1
 	local shake = 0
+	local shimmer = 0
 	local animation = WorldAnimator.connect(function(dt, time)
 		local reduced = Screen.reduceMotion
 		local motionTime = if reduced then 0 else time
+		local envelope = 0
+		local pixels
+		if climbing then
+			climbElapsed += dt
+			-- Negative elapsed = beat 1 (mascot gliding to center): the world holds perfectly still.
+			local u = math.clamp(climbElapsed / math.max(climbTime, 0.001), 0, 1)
+			local rising = toPixels >= fromPixels
+			pixels = fromPixels + (toPixels - fromPixels) * (if rising then glide(u) else u * u * (3 - 2 * u))
+			currentAltitude.Value = Bands.pixelsToAltitude(pixels)
+			if rising and climbElapsed > 0 then
+				envelope = if u < 0.06 then u / 0.06 elseif u > 0.82 then (1 - u) / 0.18 else 1
+			end
+			if u >= 1 then
+				climbing = false
+				currentAltitude.Value = target
+				pixels = Bands.altitudeToPixels(target)
+			end
+		end
+		intensity += (envelope - intensity) * (1 - math.exp(-dt * 10))
 		local altitude = currentAltitude.Value
-		local pixels = Bands.altitudeToPixels(altitude)
+		pixels = pixels or Bands.altitudeToPixels(altitude)
 		local currentTile = math.max(0, math.floor((pixels - STAR_START) / STAR_TILE) - 3)
 		if currentTile ~= lastTile then
 			lastTile = currentTile
@@ -207,17 +282,17 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			end
 		end
 		center += (centerTarget - center) * (if reduced then 1 else 1 - math.exp(-dt * 9))
-		local climb = (altitude - previous) / math.max(dt, 0.001)
+		-- The mascot's climb pose follows the tier's rush, not metres per second (which grow with height).
+		local climb = if altitude < previous - 0.01
+			then (altitude - previous) / math.max(dt, 0.001)
+			else intensity * (CLIMB_FOR_LEVEL[level] or 0)
 		previous = altitude
-		local lineStrength = if gain > 0 and target > altitude
-			then math.clamp(0.28 + climb / 130, 0.28, 1) * math.clamp(
-				(target - altitude) / math.max(gain, 1) * 2.5,
-				0,
-				1
-			)
-			else 0
 		weatherLayer.Visible = not reduced
-		local flash = if reduced then 0 else weather(altitude, lineStrength, dt, time)
+		rushLayer.Visible = not reduced
+		local flash = if reduced then 0 else weather(altitude, dt, time)
+		if not reduced then
+			rush(dt, time, level, intensity, center)
+		end
 		for _, section in sections do
 			local top = center + pixels - section.top
 			-- Allow for branches, peaks and the parallax banks extending past a band.
@@ -242,43 +317,58 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			end
 		end
 		shake = if reduced then 0 else math.max(0, shake - dt)
-		camera.Position =
-			UDim2.fromOffset(math.sin(time * 105) * shake * 32, center + math.sin(time * 133) * shake * 21)
+		shimmer = if reduced then 0 else math.max(0, shimmer - dt)
+		-- Micro-shimmer stays within 3px (True Noillirk arrival); shake is the bigger balloon-pop jolt.
+		local glint = shimmer / 0.35 * 3
+		camera.Position = UDim2.fromOffset(
+			math.sin(time * 105) * shake * 32 + math.sin(time * 90) * glint,
+			center + math.sin(time * 133) * shake * 21 + math.cos(time * 77) * glint
+		)
 		render(altitude, climb, dt, time, center)
 	end)
 
+	local function settle()
+		climbing = false
+		currentAltitude.Value = target
+		intensity = 0
+	end
+
 	return {
 		currentAltitude = currentAltitude,
-		setAltitude = function(value: number)
+		-- Presentation only: the server already owns the altitude; this just glides the camera to it.
+		-- `seconds` and `tierLevel` (1 Grounded-Kite .. 4 Sky High, 5 True Noillirk) come from the settled
+		-- answer; `delay` holds the world still while the mascot glides to center first.
+		setAltitude = function(value: number, seconds: number?, tierLevel: number?, delay: number?)
 			if value == target then
 				return
 			end
 			target = value
-			if tween then
-				tween:Cancel()
-				tween = nil
-			end
 			if Screen.reduceMotion then
-				currentAltitude.Value = value
+				settle()
 				return
 			end
-			gain = value - currentAltitude.Value
-			local nextTween = TweenService:Create(currentAltitude, climbTween(gain), { Value = value })
-			tween = nextTween
-			nextTween:Play()
+			local gain = value - currentAltitude.Value
+			climbTime = if seconds and seconds > 0 and gain > 0 then seconds else climbDuration(gain)
+			if climbTime <= 0 then
+				settle()
+				return
+			end
+			fromPixels = Bands.altitudeToPixels(currentAltitude.Value)
+			toPixels = Bands.altitudeToPixels(value)
+			climbElapsed = if gain > 0 then -(delay or 0) else 0
+			level = if gain > 0 then (tierLevel or rushLevel(toPixels - fromPixels)) else 0
+			climbing = true
 		end,
 		applyMotionPreference = function()
 			if Screen.reduceMotion then
-				if tween then
-					tween:Cancel()
-					tween = nil
-				end
-				currentAltitude.Value = target
-				gain = 0
+				settle()
 			end
 		end,
 		shake = function()
 			shake = 0.25
+		end,
+		shimmer = function()
+			shimmer = 0.35
 		end,
 		layout = function(centerY: number, height: number, topInset: number, showBanner: boolean)
 			centerTarget, halfHeight = centerY, height / 2
@@ -291,9 +381,6 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		end,
 		destroy = function()
 			animation:Disconnect()
-			if tween then
-				tween:Cancel()
-			end
 			world:Destroy()
 		end,
 	}

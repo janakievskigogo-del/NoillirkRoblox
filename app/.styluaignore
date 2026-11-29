@@ -1,0 +1,2 @@
+src/shared/Prompts/*.luau
+!src/shared/Prompts/init.luau

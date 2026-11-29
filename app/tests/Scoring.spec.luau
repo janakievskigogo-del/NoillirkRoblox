@@ -1,6 +1,7 @@
 --!strict
 -- lune run tests/Scoring.spec
 local Scoring = require("../src/shared/Scoring")
+local AltitudeCurve = require("../src/shared/AltitudeCurve")
 
 local expected = {
 	{ "Grounded", "Common", 4 },
@@ -9,15 +10,13 @@ local expected = {
 	{ "Cloud Nine", "Epic", 32 },
 	{ "Jet Stream", "Legendary", 64 },
 	{ "Sky High", "Mythic", 100 },
+	{ "True Noillirk", "Prismatic", 150 },
 }
 assert(#Scoring.Tiers == #expected)
 for i, t in Scoring.Tiers do
 	local e = expected[i]
 	assert(t.name == e[1] and t.rarity == e[2] and t.points == e[3], t.name)
-	assert(t.meters == t.points * 20, t.name)
-	assert(Scoring.awardedLift(t, 0, 20000) == t.meters)
-	assert(Scoring.awardedLift(t, 19990, 20000) == 10)
-	assert(Scoring.awardedLift(t, 20000, 20000) == 0)
+	assert(AltitudeCurve.gain(0, t.points) >= 1, t.name)
 end
 
 local function name(mode, rank, count)
@@ -40,9 +39,14 @@ end
 for rank = 18, 20 do
 	assert(name("Crowd", rank, 20) == "Grounded", rank)
 end
--- Share never matters.
+-- Share only matters at #1: >= 60% consensus upgrades Sky High to True Noillirk (Crowd only).
 assert(Scoring.tier("Crowd", 1, 1, 20).name == "Sky High")
+assert(Scoring.tier("Crowd", 59, 1, 20).name == "Sky High")
+assert(Scoring.tier("Crowd", 60, 1, 20).name == "True Noillirk")
+assert(Scoring.tier("Crowd", 60, 1, 20).surge == 1.5)
+assert(Scoring.tier("Crowd", 99, 2, 20).name == "Jet Stream")
 assert(Scoring.tier("Crowd", 99, 20, 20).name == "Grounded")
+assert(Scoring.tier("Rare", 70, 20, 20).name == "Sky High")
 -- Rare mirrors the board.
 assert(name("Rare", 20, 20) == "Sky High")
 assert(name("Rare", 1, 20) == "Grounded")
@@ -53,15 +57,45 @@ for count = 18, 30 do
 	for rank = 1, count do
 		seen[name("Crowd", rank, count)] = true
 	end
-	for _, e in expected do
-		assert(seen[e[1]], `{count}-answer board misses {e[1]}`)
+	for i = 1, 6 do
+		assert(seen[expected[i][1]], `{count}-answer board misses {expected[i][1]}`)
 	end
 end
--- A perfect 7-prompt run is 700 points = 14,000 m.
+-- A perfect 7-prompt run is 700 points = 14,000 m on the progressive curve.
 local top = Scoring.tier("Crowd", 0, 1, 20)
-assert(top.points * 7 == 700 and top.meters * 7 == 14000)
--- 20,000 m (landmark) is 1,000 cumulative points; 100,000 m is 5,000.
-assert(1000 * Scoring.MetersPerPoint == 20000 and 5000 * Scoring.MetersPerPoint == 100000)
+assert(top.points * 7 == 700 and AltitudeCurve.altitude(700) == 14000)
+-- Calibration anchors and pacing.
+local function near(a, b, tolerance)
+	return math.abs(a - b) <= tolerance
+end
+assert(near(AltitudeCurve.altitude(64), 18, 0.01) and near(AltitudeCurve.altitude(150), 250, 0.01))
+assert(near(AltitudeCurve.altitude(250), 1100, 0.01) and near(AltitudeCurve.altitude(400), 5200, 0.01))
+assert(near(AltitudeCurve.altitude(500), 8600, 0.01))
+local previous = -1
+for p = 0, 3000, 0.25 do
+	local a = AltitudeCurve.altitude(p)
+	assert(a >= previous, `curve dips at {p}`)
+	previous = a
+	assert(near(AltitudeCurve.points(a), p, 0.01), `inverse drifts at {p}`)
+end
+-- Endless keeps climbing 38-45 m per point past 700 points.
+local slope = AltitudeCurve.altitude(1000) - AltitudeCurve.altitude(999)
+assert(slope >= 38 and slope <= 45)
+assert(AltitudeCurve.gain(AltitudeCurve.altitude(400), 100) >= 3000) -- high-altitude Sky High
+assert(AltitudeCurve.gain(0, 4) == 1) -- every matched answer lifts at least 1 m
+-- Consensus weight stays within 0.85x-1.25x and favours the better spot inside a tier.
+for count = 12, 30 do
+	for rank = 1, count do
+		for _, share in { 0, 1, 5, 20, 70 } do
+			for _, mode in { "Crowd", "Rare" } do
+				local w = Scoring.weight(mode :: any, share, rank, count)
+				assert(w >= 0.85 and w <= 1.25, `{mode} {rank}/{count} {share}: {w}`)
+			end
+		end
+	end
+end
+assert(Scoring.weight("Crowd", 10, 2, 20) > Scoring.weight("Crowd", 10, 4, 20))
+assert(Scoring.weight("Crowd", 60, 1, 20) > Scoring.weight("Crowd", 15, 1, 20))
 
 assert(Scoring.titleFromCounts("Crowd", { ["Sky High"] = 3 }) == "Hive Mind")
 assert(Scoring.titleFromCounts("Rare", { ["Sky High"] = 2, ["Jet Stream"] = 1 }) == "Trailblazer")

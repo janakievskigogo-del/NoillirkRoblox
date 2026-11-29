@@ -1,6 +1,6 @@
 --!strict
 -- Absolute-altitude landmarks, shared by the world, the ruler and the server. They never change the
--- points, altitude or Feather math: 20 m per point means 20,000 m = 1,000 points, 100,000 m = 5,000.
+-- points, altitude or Feather math, which follow AltitudeCurve (700 pts = 14,000 m).
 
 return {
 	{ name = "Pond Clearing", height = 0 },

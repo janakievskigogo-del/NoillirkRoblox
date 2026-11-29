@@ -35,6 +35,8 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			local sweep = math.sin(t * (2 + lift * 2.2))
 			wing.Rotation = math.sin(t * 0.8) * 4 + lift * (sweep * 34 - 8)
 			wingScale.Scale = 1 + lift * 0.25
+			-- Climb: the spectacle's giant spectral dragon carries the wings; the pixel wing steps aside.
+			wing.Visible = lift < 0.3
 			flames.Position = UDim2.fromOffset(-18, 6 - (t * 14 % 14) * lift)
 			flames.Visible = lift > 0.05
 		end)

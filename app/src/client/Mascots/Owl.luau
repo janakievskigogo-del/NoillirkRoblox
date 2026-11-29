@@ -1,6 +1,6 @@
 --!strict
 -- Owl (Rare): upright teardrop body, ear tufts, large forward eyes, layered cream chest.
--- Ascent: wings open wide in measured two-beat flaps.
+-- Ascent: wings stay tucked for a silent moonlit glide.
 local Pixel = require(script.Parent.Pixel)
 
 return function(parent: Instance): (Frame, Pixel.Animate)
@@ -25,8 +25,9 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 
 	return model,
 		Pixel.motion(function(t, _energy, flinch, lift)
+			-- Climb: wings stay tucked (silent glide); the spectacle carries feathers, eyes and wind.
 			local beat = math.abs(math.sin(t * 2.2))
-			local flap = 4 * math.sin(t) + lift * beat * 38
+			local flap = 4 * math.sin(t) + lift * beat * 5
 			left.Rotation = flap
 			right.Rotation = -flap
 			lids.Visible = t % 4.2 < 0.16 or flinch > 0

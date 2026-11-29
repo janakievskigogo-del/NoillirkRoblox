@@ -22,6 +22,8 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			for i, wing in wings do
 				local side = if i % 2 == 1 then 1 else -1
 				wing.Rotation = side * math.sin(t * speed + i) * (8 + 10 * lift)
+				-- Climb: the spectacle's iridescent shimmer blur replaces the pixel wings.
+				wing.Visible = lift < 0.3
 			end
 			tail.Rotation = math.sin(t * 1.4) * 4 - flinch * 8
 			eyes.Position = UDim2.fromOffset(15, -3 + math.sin(t * 2))

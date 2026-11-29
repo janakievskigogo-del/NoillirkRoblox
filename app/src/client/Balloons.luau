@@ -83,10 +83,12 @@ return function(root: Frame)
 			local visible = i <= count and not hiddenByPop
 			balloon.form.Visible, balloon.line.Visible = visible, visible
 			if visible then
-				local x = (i - (count + 1) / 2) * 31 + math.sin(time * 1.4 + i) * 4
+				-- Lift tilt: on a fast climb the cluster fans out and leans with the rush.
+				local side = i - (count + 1) / 2
+				local x = side * (31 + climb * 8) + math.sin(time * 1.4 + i) * 4
 				local y = -69 - (if i == 2 then 15 else 0) - math.sin(time * 1.9 + i) * 5 - climb * 13
 				balloon.form.Position = UDim2.fromOffset(x, y)
-				balloon.form.Rotation = math.sin(time * 1.8 + i) * 7
+				balloon.form.Rotation = math.sin(time * 1.8 + i) * 7 * (1 - climb * 0.5) + side * climb * 14
 				local dx, dy = x, y + 23
 				balloon.line.Position = UDim2.fromOffset(dx / 2, dy / 2)
 				balloon.line.Size = UDim2.fromOffset(1, math.sqrt(dx * dx + dy * dy))

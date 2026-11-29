@@ -57,6 +57,8 @@ local tierHistory: { string } = {}
 local revealedHistory: { string } = {}
 local revealToken = 0
 local mascotScale = 1
+-- Vertical stage line the mascot holds from the prompt card through the reveal (no jump between beats).
+local stageCenter: number? = nil
 local modal: Frame? = nil
 local lastCode: string? = nil
 local applySelection: (RunSettings.Settings) -> ()
@@ -305,23 +307,30 @@ local answerPill = Screen.panel(mascotLayer, {
 	Name = "AscentAnswerPill",
 	Visible = false,
 	AnchorPoint = Vector2.new(0.5, 0),
-	AutomaticSize = Enum.AutomaticSize.X,
-	Size = UDim2.fromOffset(0, 26),
+	Size = UDim2.fromOffset(54, 26),
 	BackgroundColor3 = Theme.Slate,
 	ZIndex = 4,
 }, Theme.PromptEdge)
-Ui.padding(10, 10, 2, 2).Parent = answerPill
-Ui.make(
-	"UISizeConstraint",
-	{ MinSize = Vector2.new(54, 26), MaxSize = Vector2.new(260, 30), Parent = answerPill }
-)
+-- Text is dead-centre at every length; the pill width is measured from the text instead of AutomaticSize.
 local answerPillText = Screen.label(answerPill, "", {
-	AutomaticSize = Enum.AutomaticSize.X,
-	Size = UDim2.fromOffset(0, 22),
+	AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.5),
+	Size = UDim2.new(1, -16, 1, -6),
+	TextXAlignment = Enum.TextXAlignment.Center,
+	TextYAlignment = Enum.TextYAlignment.Center,
+	TextTruncate = Enum.TextTruncate.AtEnd,
+	TextScaled = false,
+	TextSize = 14,
 	Font = Theme.BodyBold,
 	TextColor3 = Color3.new(1, 1, 1),
 	MaxTextSize = 14,
 })
+local function setAnswerPill(text: string)
+	answerPillText.Text = text
+	local width = game:GetService("TextService")
+		:GetTextSize(text, 14, answerPillText.Font, Vector2.new(1000, 30)).X
+	answerPill.Size = UDim2.fromOffset(math.clamp(width + 28, 54, 260), 26)
+end
 local notice = Screen.panel(overlays, {
 	Name = "Notice",
 	Visible = false,
@@ -344,7 +353,8 @@ local world = World.create(scene, function(altitude, climb, dt, time, center)
 	end
 	mascot.update(climb, dt, time, center)
 	if answerPill.Visible then
-		answerPill.Position = UDim2.new(0.5, 0, 0, math.round(center + 44 * mascotScale))
+		answerPill.Position =
+			UDim2.new(0.5, math.round(mascot.offset()), 0, math.round(center + 44 * mascotScale))
 	end
 	if hud then
 		hud.altitude(altitude)
@@ -397,13 +407,24 @@ changeSetting = function(key, value)
 	end)
 end
 
-local function setClimb(altitude: number, count: number, popped: boolean, lift: number)
+-- Air-rush level per tier: 1 calm breeze .. 4 Sky High torrents, 5 True Noillirk prismatic.
+local TIER_LEVEL = { ["True Noillirk"] = 5, ["Sky High"] = 4, ["Jet Stream"] = 3, ["Cloud Nine"] = 2 }
+local function setClimb(
+	altitude: number,
+	count: number,
+	popped: boolean,
+	lift: number,
+	seconds: number?,
+	tier: string?,
+	delay: number?
+)
 	targetAltitude, balloons = altitude, count
-	world.setAltitude(altitude)
+	local level = if lift > 0 then TIER_LEVEL[tier or ""] or 1 else 0
+	world.setAltitude(altitude, seconds, if level > 0 then level else nil, delay)
 	if popped then
 		world.shake()
 	end
-	mascot.setCount(count, popped, lift)
+	mascot.setCount(count, popped, level)
 end
 
 local function updateStats()
@@ -415,9 +436,39 @@ local function updateStats()
 	end
 end
 
+-- True Noillirk arrival: a brief golden light-burst (never blinding) over the whole screen.
+local burst = Screen.frame(overlays, {
+	Name = "TrueNoillirkBurst",
+	Size = UDim2.fromScale(1, 1),
+	BackgroundTransparency = 1,
+	BackgroundColor3 = Color3.fromHex("#FFE7A0"),
+	Visible = false,
+	ZIndex = 40,
+})
+local function trueNoillirkBurst()
+	Sounds.play("sting")
+	mascot.crown(true)
+	if Screen.reduceMotion then
+		return
+	end
+	world.shimmer()
+	burst.Visible = true
+	burst.BackgroundTransparency = 0.45
+	local tween = game:GetService("TweenService"):Create(
+		burst,
+		TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ BackgroundTransparency = 1 }
+	)
+	tween.Completed:Once(function()
+		burst.Visible = false
+	end)
+	tween:Play()
+end
+
 local function clearPrompt()
 	revealToken += 1
 	answerPill.Visible = false
+	mascot.crown(false)
 	if roundView then
 		roundView.destroy()
 		roundView = nil
@@ -574,14 +625,23 @@ layout = function()
 		local stage = bandY + 31
 		if roundView then
 			center, scale = roundView.layout(width, height, left, bottom, right, stage)
+			stageCenter = center
 		elseif revealView then
 			revealView.layout(width, height, top, bottom)
+			-- Hold the prompt's stage line so the world stays still while the mascot glides to center.
+			center = stageCenter or height * 0.42
 		end
 		local rulerBottom = height - bottom - (if roundView then 100 else 0)
 		ruler.layout(width, right, stage, rulerBottom - stage)
 	end
 	mascotScale = scale
 	mascot.layout(scale)
+	-- Left resting perch (~14%) while the prompt card is open; center stage for the ascent and reveal.
+	-- Beat 1 glides to center in CenterGlideSeconds; NEXT glides back to the perch a touch slower.
+	mascot.perch(
+		if roundView then math.max(width * 0.14, left + 64 * scale) - width / 2 else 0,
+		if roundView then 0.4 else Config.CenterGlideSeconds
+	)
 	local barTop = top + (if hud then 150 else 110)
 	emoteBar.layout(width, height, bottom)
 	if roomPanel then
@@ -662,7 +722,17 @@ local function show(nextPhase: string, payload: { [string]: any })
 			revealedHistory = tierHistory
 			lastTier = payload.lastTier or payload.tier
 		end
-		setClimb(payload.altitude, payload.balloons, payload.popped == true, payload.lift or 0)
+		-- Two beats: the mascot glides to center first, then the world scrolls beneath it.
+		local glide = if ascentDuration > 0 then Config.CenterGlideSeconds else 0
+		setClimb(
+			payload.altitude,
+			payload.balloons,
+			payload.popped == true,
+			payload.lift or 0,
+			ascentDuration,
+			payload.tier,
+			glide
+		)
 		if phase == "Round" then
 			local view = Round.create(
 				phaseLayer,
@@ -682,11 +752,11 @@ local function show(nextPhase: string, payload: { [string]: any })
 			if ascentDuration > 0 then
 				local pillLabel = payload.guess or payload.canonical or ""
 				if pillLabel ~= "" then
-					answerPillText.Text = pillLabel
+					setAnswerPill(pillLabel)
 					answerPill.Visible = true
 				end
 				local token = revealToken
-				task.delay(ascentDuration, function()
+				task.delay(glide + ascentDuration, function()
 					if revealToken ~= token or phase ~= "Reveal" then
 						return
 					end
@@ -696,8 +766,13 @@ local function show(nextPhase: string, payload: { [string]: any })
 					if hud then
 						hud.progress(roundNumber, roundTotal, balloons, lastTier, revealedHistory)
 					end
+					if payload.tier == "True Noillirk" then
+						trueNoillirkBurst()
+					end
 					view.reveal()
 				end)
+			elseif payload.tier == "True Noillirk" then
+				trueNoillirkBurst()
 			end
 		end
 	elseif phase == "Results" then

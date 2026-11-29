@@ -2,12 +2,24 @@
 
 local Shared = game:GetService("ReplicatedStorage").Shared
 local Scoring = require(Shared.Scoring)
+local AltitudeCurve = require(Shared.AltitudeCurve)
+
+-- Largest single-answer lift a tier can give inside a 7-round Classic climb (the curve is steepest
+-- around the snow mountains), shown as "up to" on the ladder.
+local function classicPeak(points: number): number
+	local best = 0
+	for from = 0, 700 - points, 5 do
+		best = math.max(best, AltitudeCurve.altitude(from + points) - AltitudeCurve.altitude(from))
+	end
+	return math.floor(best / 10 + 0.5) * 10
+end
 local Theme = require(Shared.Theme)
 local Screen = require(script.Parent.Parent.Screen)
 local Toolbar = require(script.Parent.Toolbar)
 
 local Info = {}
 local RANKS: { [string]: string } = {
+	["True Noillirk"] = "#1, 60%+",
 	["Sky High"] = "#1",
 	["Jet Stream"] = "#2-4",
 	["Cloud Nine"] = "#5-9",
@@ -39,6 +51,10 @@ local tierArt: { { pixels: { string }, color: Color3 } } = {
 	{
 		pixels = { "#.#.#", ".###.", "#####", ".###.", "#.#.#" },
 		color = Color3.fromHex(Scoring.colorHex("Sky High")),
+	},
+	{
+		pixels = { "..#..", "#.#.#", "#####", "#####", ".###." },
+		color = Color3.fromHex(Scoring.colorHex("True Noillirk")),
 	},
 }
 
@@ -101,7 +117,7 @@ function Info.open(parent: Instance, close: () -> ()): Frame
 			Font = Theme.Mono,
 			MaxTextSize = 12,
 		})
-		Screen.label(row, `{Screen.format(tier.meters)} m`, {
+		Screen.label(row, `up to {Screen.format(classicPeak(tier.points))} m`, {
 			Position = UDim2.fromScale(0.76, 0),
 			Size = UDim2.fromScale(0.23, 1),
 			Font = Theme.Mono,

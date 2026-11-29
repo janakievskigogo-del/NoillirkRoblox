@@ -28,22 +28,15 @@ function Mascot.create(parent: Instance)
 	local bundle = buildBalloons(root)
 	local model, animate = buildMascot(body, Config.Mascots[1].id)
 	local spectacle = MascotSpectacle.create(root, Config.Mascots[1].id)
-	-- Pooled burst pixels and wind rings: created once, recoloured per mascot, never per frame.
+	-- Pooled burst pixels: created once, recoloured per mascot, never per frame.
 	local particles = {}
 	for i = 1, 32 do
 		local pixel = Art.box(root, 0, 0, 3 + i % 3, 3 + i % 3, DEFAULT_BALLOONS[i % 4 + 1])
 		pixel.Visible, pixel.ZIndex = false, 5
 		particles[i] = pixel
 	end
-	local rings = {}
-	for i = 1, 2 do
-		local ring = Screen.frame(root, { AnchorPoint = Vector2.new(0.5, 0.5), Visible = false, ZIndex = 2 })
-		Ui.make("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = ring })
-		rings[i] = { frame = ring, stroke = Ui.stroke(Color3.new(1, 1, 1), 3) :: UIStroke }
-		rings[i].stroke.Parent = ring
-	end
-	-- Spectacle grows with rarity: more and bigger trail pixels, then wind rings from Legendary up.
-	local burstCount, burstSize, ringCount, mascotRank = #particles, 1, 0, 1
+	-- Spectacle grows with rarity: more and bigger trail pixels.
+	local burstCount, burstSize = #particles, 1
 	local trail: { Color3 } = DEFAULT_BALLOONS
 	local function paint(colors: { Color3 })
 		for i, pixel in particles do
@@ -53,14 +46,9 @@ function Mascot.create(parent: Instance)
 	local function style(id: string)
 		local def = Catalog.mascot(id)
 		local rank = Catalog.rank(def.rarity)
-		mascotRank = rank
 		trail = def.trail or DEFAULT_BALLOONS
 		burstCount = math.min(#particles, 8 + rank * 3)
 		burstSize = 0.8 + rank * 0.1
-		ringCount = if rank >= 6 then 2 elseif rank >= 5 then 1 else 0
-		for i, ring in rings do
-			ring.stroke.Color = trail[(i - 1) % #trail + 1]
-		end
 	end
 
 	local count = 3
@@ -75,6 +63,10 @@ function Mascot.create(parent: Instance)
 	local popAt = -1
 	local launchAt = -1
 	local elapsed = 0
+	-- Timed horizontal glide between the left perch and center stage (beat 1 of every ascent).
+	local perchX, perchFrom, perchTarget, perchStart, perchSeconds = 0, 0, 0, 0, 0.28
+	local tilt = 0
+	local crowned = false
 	local burstX, burstY = 0, -66
 	local poppedBalloon = 0
 	local refill = false
@@ -119,7 +111,24 @@ function Mascot.create(parent: Instance)
 				counter.Scale = 1 / math.max(scale, 0.25)
 			end
 		end,
-		setCount = function(value: number, popped: boolean, lift: number)
+		-- Horizontal resting offset (pixels from screen center): the left perch while the prompt card is
+		-- open, 0 (center stage) for the ascent and reveal. The mascot glides there smoothly.
+		perch = function(x: number, seconds: number?)
+			if x ~= perchTarget then
+				perchFrom, perchTarget, perchStart = perchX, x, elapsed
+				perchSeconds = seconds or 0.28
+			end
+		end,
+		-- Current horizontal offset from screen center, so the answer pill can sit right under the mascot.
+		offset = function(): number
+			return perchX
+		end,
+		-- True Noillirk: the balloons morph into the prismatic crown emblem shown by the reveal.
+		crown = function(on: boolean)
+			crowned = on
+		end,
+		-- `level`: the answer's air-rush tier (4 = Sky High cheers on arrival).
+		setCount = function(value: number, popped: boolean, level: number)
 			if popped then
 				poppedBalloon = math.clamp(count, 1, 4)
 				refill = value > count
@@ -128,11 +137,11 @@ function Mascot.create(parent: Instance)
 				popAt = elapsed
 				paint(DEFAULT_BALLOONS)
 				Sounds.play("pop")
-			elseif lift > 0 then
+			elseif level > 0 then
 				burstX, burstY = 0, 10
 				launchAt = elapsed
 				paint(trail)
-				if lift >= 300 then
+				if level >= 4 then
 					cheerUntil = elapsed + 1.5
 				end
 				Sounds.play("whoosh")
@@ -151,16 +160,14 @@ function Mascot.create(parent: Instance)
 			if Screen.reduceMotion then
 				popAt, launchAt, cheerUntil = -1, -1, -1
 				lastClimb = 0
-				root.Position = UDim2.new(0.5, 0, 0, center)
+				perchX = perchTarget
+				root.Position = UDim2.new(0.5, perchX, 0, center)
 				body.Position, body.Rotation = UDim2.fromOffset(0, 0), 0
 				animate(0, "idle")
 				spectacle.update(0, time, 0)
 				bundle.update(0, count, 0, false, 0)
 				for _, pixel in particles do
 					pixel.Visible = false
-				end
-				for _, ring in rings do
-					ring.frame.Visible = false
 				end
 				return
 			end
@@ -169,9 +176,17 @@ function Mascot.create(parent: Instance)
 			local climbTarget = if climb > 3 then math.clamp(0.45 + climb / 150, 0.45, 1) else 0
 			lastClimb += (climbTarget - lastClimb) * (1 - math.exp(-dt * 7.5))
 			spectacle.update(dt, time, lastClimb)
-			root.Position =
-				UDim2.new(0.5, math.sin(time * 1.22) * 6 + wobble, 0, center + math.sin(time * 2.1) * 7)
-			body.Rotation = math.sin(time * 1.45) * 4 + wobble
+			local glideU = math.clamp((time - perchStart) / math.max(perchSeconds, 0.001), 0, 1)
+			perchX = perchFrom + (perchTarget - perchFrom) * glideU * glideU * (3 - 2 * glideU)
+			-- Lift tilt: the whole rig leans into the climb, harder on faster tiers.
+			tilt += (lastClimb * 9 - tilt) * (1 - math.exp(-dt * 6))
+			root.Position = UDim2.new(
+				0.5,
+				perchX + math.sin(time * 1.22) * 6 + wobble,
+				0,
+				center + math.sin(time * 2.1) * 7
+			)
+			body.Rotation = math.sin(time * 1.45) * 4 + wobble - tilt
 			animate(
 				dt,
 				if pop < 0.43
@@ -187,8 +202,8 @@ function Mascot.create(parent: Instance)
 				body.Rotation += rotation
 				emoteScale.Scale = scale
 			end
-			-- Hide the default 3 balloons during climb for Legendary+ mascots so their spectacle owns the sky.
-			local visibleBalloons = if mascotRank >= 5 and lastClimb > 0.05 then 0 else count
+			-- Hide the default balloons during climb for Epic+ mascots so their spectacle owns the sky.
+			local visibleBalloons = if crowned or (spectacle.ownsSky and lastClimb > 0.05) then 0 else count
 			bundle.update(
 				time,
 				visibleBalloons,
@@ -203,7 +218,10 @@ function Mascot.create(parent: Instance)
 			for i, pixel in particles do
 				pixel.Visible = age < 0.59 and i <= shown
 				if pixel.Visible then
-					local angle = i * math.pi * 2 / shown
+					-- Launch sprays down like exhaust (no expanding circle); a pop bursts all around.
+					local angle = if launching
+						then math.pi / 2 + (i / shown - 0.5) * 1.6
+						else i * math.pi * 2 / shown
 					local distance = (48 + i % 5 * 18) * age * spread
 					pixel.Position = UDim2.fromOffset(
 						burstX + math.cos(angle) * distance,
@@ -211,16 +229,6 @@ function Mascot.create(parent: Instance)
 					)
 					pixel.BackgroundTransparency = math.clamp(age / 0.59, 0, 1)
 					pixel.Rotation = i * 20 + age * 120
-				end
-			end
-			for i, ring in rings do
-				local ringAge = age - (i - 1) * 0.18
-				ring.frame.Visible = launching and i <= ringCount and ringAge >= 0 and ringAge < 0.7
-				if ring.frame.Visible then
-					local size = 40 + ringAge * 220
-					ring.frame.Position = UDim2.fromOffset(0, 10)
-					ring.frame.Size = UDim2.fromOffset(size, size * 0.55)
-					ring.stroke.Transparency = math.clamp(ringAge / 0.7, 0, 1)
 				end
 			end
 		end,

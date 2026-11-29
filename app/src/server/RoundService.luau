@@ -10,10 +10,12 @@ local Config = require(Shared.Config)
 local Remotes = require(Shared.Remotes)
 local Prompts = require(game:GetService("ServerStorage").Prompts)
 local Scoring = require(Shared.Scoring)
+local AltitudeCurve = require(Shared.AltitudeCurve)
 local FuzzyMatcher = require(Shared.FuzzyMatcher)
 local RunSettings = require(Shared.RunSettings)
 local Daily = require(Shared.Daily)
 local DataService = require(script.Parent.DataService)
+local PromptDeck = require(script.Parent.PromptDeck)
 
 type State = {
 	score: number,
@@ -47,8 +49,7 @@ type Room = {
 	members: { [Player]: boolean },
 	states: { [Player]: State },
 	departed: { { name: string, rank: number? } },
-	decks: { [string]: { Prompts.Prompt } },
-	categoryTurn: number,
+	deck: PromptDeck.Deck,
 	phase: string,
 	endsAt: number,
 	round: number,
@@ -243,7 +244,7 @@ local function send(room: Room, player: Player)
 		Remotes.State:FireClient(player, "Queued", payload)
 	elseif room.phase == "Round" and room.prompt then
 		payload.text = room.prompt.text
-		payload.category = Prompts.Labels[room.prompt.category]
+		payload.category = Prompts.Labels[room.prompt.topic]
 		payload.answered = state.action ~= nil
 		payload.lastTier = state.lastTier
 		payload.tierHistory = table.clone(state.tierHistory)
@@ -285,6 +286,17 @@ local function altitude(room: Room, only: Player?)
 	end
 end
 
+-- One non-repeating deck per Solo player for the whole server session (cleared when they leave).
+local soloDecks: { [Player]: PromptDeck.Deck } = {}
+local function soloDeck(player: Player): PromptDeck.Deck
+	local deck = soloDecks[player]
+	if not deck then
+		deck = PromptDeck.new(Prompts)
+		soloDecks[player] = deck
+	end
+	return deck
+end
+
 local dailyCache: { day: number, prompts: { Prompts.Prompt } }? = nil
 local function dailyPrompts(day: number): { Prompts.Prompt }
 	if not dailyCache or dailyCache.day ~= day then
@@ -303,21 +315,7 @@ local function nextPrompt(room: Room): Prompts.Prompt
 	if room.daily then
 		return room.daily.prompts[room.round]
 	end
-	local category = room.settings.topic
-	if category == "All" then
-		room.categoryTurn = room.categoryTurn % #Prompts.Categories + 1
-		category = Prompts.Categories[room.categoryTurn]
-	end
-	local deck: { Prompts.Prompt } = room.decks[category] or {}
-	if #deck == 0 then
-		deck = table.clone(Prompts.ByCategory[category])
-		for i = #deck, 2, -1 do
-			local j = math.random(i)
-			deck[i], deck[j] = deck[j], deck[i]
-		end
-		room.decks[category] = deck
-	end
-	return table.remove(deck) :: Prompts.Prompt
+	return room.deck:draw(room.settings.topic) :: Prompts.Prompt
 end
 
 local function close(room: Room)
@@ -488,8 +486,19 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 	local scoring: Scoring.Mode = room.settings.scoring
 	local rank, count = state.rank, #prompt.answers
 	local tier = state.tier
-	local lift = if tier then Scoring.awardedLift(tier, state.altitude, Config.MaxAltitude) else 0
 	local points = if tier then tier.points else 0
+	-- Progressive curve: effective points (tier points x consensus weight) move the climber along
+	-- AltitudeCurve from the effective points their current altitude already represents.
+	local weight = if tier and rank
+		then Scoring.weight(scoring, prompt.answers[rank].share, rank, count)
+		else 1
+	local lift = if tier
+		then math.min(
+			-- True Noillirk's surge multiplies the metres gained on top of its 150 points.
+			math.floor(AltitudeCurve.gain(state.altitude, points * weight) * tier.surge + 0.5),
+			math.max(0, Config.MaxAltitude - state.altitude)
+		)
+		else 0
 	local passed = state.action == "pass" or state.action == "skip"
 	local top = rank ~= nil and rank == (if scoring == "Crowd" then 1 else count)
 	local outcome = if top then "top" elseif rank then "board" elseif passed then "passed" else "timeout"
@@ -523,10 +532,10 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 			state.balloons -= 1
 		end
 	end
-	-- Endless: a Sky High answer gives back one lost balloon.
+	-- Endless: a Sky High (or True Noillirk) answer gives back one lost balloon.
 	local restored = room.settings.length == 0
 		and tier ~= nil
-		and tier.points == Scoring.Tiers[#Scoring.Tiers].points
+		and tier.points >= 100
 		and state.balloons < Config.StartBalloons
 	if restored then
 		state.balloons += 1
@@ -534,12 +543,13 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 	local feathersGained = DataService.addFeathers(player, lift)
 	state.feathers += feathersGained
 	local reduceMotion = data ~= nil and data.settings ~= nil and data.settings.reduceMotion == true
+	-- Glide length follows the tier, not the metres, so a high-altitude Sky High is no slower to watch.
 	local ascentSeconds = if lift > 0 and not reduceMotion
-		then (if lift >= 192 then 4.0 elseif lift >= 48 then 2.5 else 1.8)
+		then (if points >= 150 then 4.6 elseif points >= 64 then 4.0 elseif points >= 16 then 2.5 else 1.8)
 		else 0
 	state.view = {
 		text = prompt.text,
-		category = Prompts.Labels[prompt.category],
+		category = Prompts.Labels[prompt.topic],
 		rank = rank,
 		tier = if tier then tier.name else nil,
 		band = if tier then tier.name else nil,
@@ -621,7 +631,7 @@ local function reveal(room: Room, prompt: Prompts.Prompt)
 		view.finished = finalRound(room)
 		DataService.sendProfile(player)
 	end
-	local soloWait = if maxAscent > 0 then maxAscent else 0.4
+	local soloWait = if maxAscent > 0 then Config.CenterGlideSeconds + maxAscent else 0.4
 	room.endsAt = now() + (if room.kind == "Party" then Config.RevealSeconds else soloWait)
 	if room.kind == "Party" then
 		-- Reveal table: every climber's answer, tier and points for this prompt, best first.
@@ -846,8 +856,8 @@ function RoundService.join(player: Player, kind: any, rawSettings: any)
 		members = { [player] = true },
 		states = {},
 		departed = {},
-		decks = {},
-		categoryTurn = math.random(#Prompts.Categories),
+		-- Solo players keep their deck across runs this session; Party rooms get a fresh one.
+		deck = if kind == "Solo" then soloDeck(player) else PromptDeck.new(Prompts),
 		phase = if kind == "Party" then "Gather" else "Starting",
 		endsAt = now() + (if isPrivate
 			then Config.PrivateGatherSeconds
@@ -915,8 +925,7 @@ function RoundService.joinDaily(player: Player)
 		members = { [player] = true },
 		states = {},
 		departed = {},
-		decks = {},
-		categoryTurn = 1,
+		deck = soloDeck(player), -- Daily prompts are fixed; the deck stays shared with the player's runs
 		phase = "Starting",
 		endsAt = now(),
 		round = progress.round,
@@ -1137,6 +1146,7 @@ function RoundService.start()
 	end)
 	Players.PlayerRemoving:Connect(function(player)
 		pendingTeleportCodes[player] = nil
+		soloDecks[player] = nil
 	end)
 end
 

@@ -48,7 +48,7 @@ function Hud.create(parent: Instance, pause: () -> (), toggleSound: () -> ())
 		Position = UDim2.new(0.5, 0, 0, 6),
 		Size = UDim2.new(1, -16, 0, 14),
 	})
-	local squares: { { frame: Frame, stroke: UIStroke } } = {}
+	local squares: { { frame: Frame, stroke: UIStroke, prism: UIGradient } } = {}
 	for i = 1, MAX_SQUARES do
 		local sq = Screen.frame(squaresRow, {
 			Name = "Sq" .. tostring(i),
@@ -60,7 +60,27 @@ function Hud.create(parent: Instance, pause: () -> (), toggleSound: () -> ())
 		Ui.corner(2).Parent = sq
 		local stroke = Ui.stroke(Color3.fromHex("#434D66"), 1) :: UIStroke
 		stroke.Parent = sq
-		squares[i] = { frame = sq, stroke = stroke }
+		-- Shimmering prismatic gold, switched on only for a True Noillirk prompt.
+		local prism = Ui.make("UIGradient", {
+			Enabled = false,
+			Rotation = 35,
+			Offset = Vector2.new(-0.5, 0),
+			Color = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, Color3.fromHex("#FFD86B")),
+				ColorSequenceKeypoint.new(0.4, Color3.fromHex("#FFF6D0")),
+				ColorSequenceKeypoint.new(0.6, Color3.fromHex("#FF9BE3")),
+				ColorSequenceKeypoint.new(1, Color3.fromHex("#9FEFFF")),
+			}),
+			Parent = sq,
+		}) :: UIGradient
+		game:GetService("TweenService")
+			:Create(
+				prism,
+				TweenInfo.new(1.4, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+				{ Offset = Vector2.new(0.5, 0) }
+			)
+			:Play()
+		squares[i] = { frame = sq, stroke = stroke, prism = prism }
 	end
 
 	local roundText = Screen.label(progress, "", {
@@ -163,7 +183,11 @@ function Hud.create(parent: Instance, pause: () -> (), toggleSound: () -> ())
 						sq.frame.Size = UDim2.fromOffset(sqSize, sqSize)
 						sq.frame.Position = UDim2.new(0, (i - 1) * (sqSize + sqGap), 0.5, 0)
 						local tierName = completed[i]
-						if tierName then
+						sq.prism.Enabled = tierName == "True Noillirk"
+						if tierName == "True Noillirk" then
+							sq.frame.BackgroundColor3 = Color3.new(1, 1, 1)
+							sq.stroke.Color = Color3.fromHex("#FFE680")
+						elseif tierName then
 							local color = Color3.fromHex(Scoring.colorHex(tierName))
 							sq.frame.BackgroundColor3 = color
 							sq.stroke.Color = color:Lerp(Color3.new(1, 1, 1), 0.35)

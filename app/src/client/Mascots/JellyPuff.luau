@@ -23,10 +23,13 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	local eyes = part(-10, 3, { "kk....kk", ".a.kk.a." })
 
 	return model,
-		Pixel.motion(function(t, energy, flinch)
+		Pixel.motion(function(t, energy, flinch, lift)
 			eyes.Position = UDim2.fromOffset(-10 + math.sin(t), 3 + flinch)
+			-- Climb: tentacles pulse together in jet strokes and trail longer below the bell.
+			local pulse = math.max(0, math.sin(t * 4)) * lift
 			for i, tentacle in tails do
-				tentacle.Rotation = math.sin(t * 3 + i) * 14 * energy
+				tentacle.Rotation = math.sin(t * 3 + i) * (14 + lift * 10) * energy
+				tentacle.Position = UDim2.fromOffset(-17 + (i - 1) * 8, 8 + math.round(pulse * 4))
 			end
 			for i, bubble in bubbles do
 				local rise = (t * 0.38 + i / 3) % 1

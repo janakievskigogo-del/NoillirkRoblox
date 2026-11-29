@@ -1,9 +1,14 @@
 --!strict
 
+local AltitudeCurve = require(game:GetService("ReplicatedStorage").Shared.AltitudeCurve)
+
 export type Band = { name: string, first: number, pixelsPerMeter: number, bottom: string, top: string }
 
--- Lower bands use more pixels per meter to give nearby scenery room.
--- Each segment starts at the final pixel of its predecessor, so the mapping stays continuous.
+-- Track pixels = the original hand-tuned band layout (lower bands use more pixels per meter to give
+-- nearby scenery room; each segment starts at the final pixel of its predecessor) PLUS a fixed number
+-- of pixels per point on the shared AltitudeCurve. Every answer therefore scrolls the world by at
+-- least its tier's points x PIXELS_PER_POINT, at 0 m, in the village, or past 20,000 m.
+local PIXELS_PER_POINT = 8
 local Bands = {}
 Bands.list = {
 	{ name = "Fernhollow", first = 0, pixelsPerMeter = 92, bottom = "#98DFB6", top = "#D8F6DC" },
@@ -37,7 +42,26 @@ end
 function Bands.altitudeToPixels(altitude: number): number
 	local i = Bands.index(altitude)
 	local band = Bands.list[i]
-	return offsets[i] + (math.max(0, altitude) - band.first) * band.pixelsPerMeter
+	return offsets[i]
+		+ (math.max(0, altitude) - band.first) * band.pixelsPerMeter
+		+ AltitudeCurve.points(altitude) * PIXELS_PER_POINT
+end
+
+-- Inverse of altitudeToPixels (monotone), so the camera can glide in pixel space.
+function Bands.pixelsToAltitude(pixels: number): number
+	if pixels <= 0 then
+		return 0
+	end
+	local low, high = 0, 110000
+	for _ = 1, 48 do
+		local mid = (low + high) / 2
+		if Bands.altitudeToPixels(mid) < pixels then
+			low = mid
+		else
+			high = mid
+		end
+	end
+	return (low + high) / 2
 end
 
 return Bands

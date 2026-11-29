@@ -1,9 +1,12 @@
 --!strict
--- The same animated altitude drives the world, ruler ticks and local readout.
+-- The same animated altitude drives the world, ruler ticks and local readout. The ruler is laid out
+-- on the shared AltitudeCurve (a fixed number of pixels per effective point), so every answer scrolls
+-- it by its tier's share whether the climb starts at 0 m, in the village, or past 20,000 m.
 
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local Shared = game:GetService("ReplicatedStorage").Shared
+local AltitudeCurve = require(Shared.AltitudeCurve)
 local Config = require(Shared.Config)
 local Landmarks = require(Shared.Landmarks)
 local Theme = require(Shared.Theme)
@@ -14,6 +17,32 @@ local Ui = require(script.Parent.Ui)
 local STEM_X = 25
 local DOT_SIZE = 7
 local TICK_HEIGHT = 14
+local PIXELS_PER_POINT = 2
+local TICK_POINTS = 14 -- about one labelled tick per 28 px of ruler
+local NICE = { 1, 2, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000 }
+
+-- Fixed tick values, evenly spread along the curve and rounded to a step that suits each height.
+local TICKS: { { meters: number, points: number } } = {}
+do
+	local last = -1
+	local topPoints = AltitudeCurve.points(Config.MaxAltitude)
+	for p = 0, topPoints + TICK_POINTS, TICK_POINTS do
+		local meters = AltitudeCurve.altitude(p)
+		local span = AltitudeCurve.altitude(p + TICK_POINTS) - meters
+		local step = NICE[#NICE]
+		for _, nice in NICE do
+			if nice >= span * 0.75 then
+				step = nice
+				break
+			end
+		end
+		local rounded = math.min(Config.MaxAltitude, math.floor(meters / step + 0.5) * step)
+		if rounded > last then
+			last = rounded
+			table.insert(TICKS, { meters = rounded, points = AltitudeCurve.points(rounded) })
+		end
+	end
+end
 local mascotColors: { [string]: Color3 } = {}
 for _, mascot in Config.Mascots do
 	mascotColors[mascot.id] = mascot.color
@@ -119,7 +148,7 @@ function AltitudeBar.create(parent: Instance)
 	local spare: { Marker } = {}
 	local created = 0
 	local localId = Players.LocalPlayer.UserId
-	local pixelsPerTick, tickCount, height = 27, 0, 0
+	local pixelsPerPoint, tickCount, height = PIXELS_PER_POINT, 0, 0
 	local drawnAltitude = -1
 
 	local function addTick()
@@ -166,8 +195,8 @@ function AltitudeBar.create(parent: Instance)
 		return { frame = dot, value = value, target = altitude, lane = lane, tween = nil, mascot = nil }
 	end
 
-	local function drawMarker(marker: Marker, altitude: number, step: number)
-		local y = height / 2 + (altitude - marker.value.Value) * pixelsPerTick / step
+	local function drawMarker(marker: Marker, points: number)
+		local y = height / 2 + (points - AltitudeCurve.points(marker.value.Value)) * pixelsPerPoint
 		marker.frame.Position = UDim2.fromOffset(
 			5 + marker.lane * 7,
 			math.clamp(y, DOT_SIZE / 2 + 2, math.max(DOT_SIZE / 2 + 2, height - DOT_SIZE / 2 - 2))
@@ -181,8 +210,8 @@ function AltitudeBar.create(parent: Instance)
 			height = math.max(0, availableHeight)
 			root.Position = UDim2.new(1, -right, 0, top)
 			root.Size = UDim2.fromOffset(if narrow then 78 else 98, height)
-			pixelsPerTick = if narrow then 24 else 29
-			tickCount = math.ceil(height / pixelsPerTick) + 2
+			pixelsPerPoint = if narrow then PIXELS_PER_POINT * 0.85 else PIXELS_PER_POINT
+			tickCount = math.ceil(height / (TICK_POINTS * pixelsPerPoint * 0.5)) + 2
 			for _ = #ticks + 1, tickCount do
 				addTick()
 			end
@@ -256,39 +285,32 @@ function AltitudeBar.create(parent: Instance)
 			end
 		end,
 		update = function(altitude: number)
-			local step = if altitude >= 50000
-				then 5000
-				elseif altitude >= 19000 then 2500
-				elseif altitude >= 7500 then 500
-				elseif altitude >= 4000 then 250
-				elseif altitude >= 1500 then 100
-				elseif altitude >= 350 then 50
-				else 25
 			local half = height / 2
-			local first = math.floor((altitude - half * step / pixelsPerTick) / step)
-			for i = 1, tickCount do
-				local tick = ticks[i]
-				local meters = (first + i - 1) * step
-				local y = half + (altitude - meters) * pixelsPerTick / step
-				tick.root.Visible = meters >= 0
-					and meters <= Config.MaxAltitude
-					and y >= TICK_HEIGHT / 2
-					and y <= height - TICK_HEIGHT / 2
-				if tick.root.Visible then
+			local points = AltitudeCurve.points(altitude)
+			local used = 0
+			for _, mark in TICKS do
+				local y = half + (points - mark.points) * pixelsPerPoint
+				if y >= TICK_HEIGHT / 2 and y <= height - TICK_HEIGHT / 2 and used < tickCount then
+					used += 1
+					local tick = ticks[used]
+					tick.root.Visible = true
 					tick.label.Visible = true
 					tick.root.Position = UDim2.fromOffset(0, y - TICK_HEIGHT / 2)
-					if tick.meters ~= meters then
-						tick.meters = meters
-						tick.label.Text = Screen.format(meters) .. "m"
+					if tick.meters ~= mark.meters then
+						tick.meters = mark.meters
+						tick.label.Text = Screen.format(mark.meters) .. "m"
 					end
 				end
+			end
+			for i = used + 1, tickCount do
+				ticks[i].root.Visible = false
 			end
 			-- Landmark notches sit at their true heights; a label that would collide with the one
 			-- above it is dropped (the notch stays), and tick labels under a landmark are hidden.
 			local lastLabelY = -math.huge
 			local nextLandmark = nil
 			for _, notch in notches do
-				local y = half + (altitude - notch.height) * pixelsPerTick / step
+				local y = half + (points - AltitudeCurve.points(notch.height)) * pixelsPerPoint
 				notch.root.Visible = y >= 32 and y <= height - 6
 				if notch.root.Visible then
 					notch.root.Position = UDim2.fromOffset(2, y - 6)
@@ -322,7 +344,7 @@ function AltitudeBar.create(parent: Instance)
 				readout.Text = Screen.format(rounded) .. "m"
 			end
 			for _, marker in markers do
-				drawMarker(marker, altitude, step)
+				drawMarker(marker, points)
 				marker.frame.Visible = height >= DOT_SIZE
 			end
 		end,

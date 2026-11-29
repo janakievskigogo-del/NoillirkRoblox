@@ -3,6 +3,7 @@ local Art = require(script.Parent.Parent.World.Art)
 local Screen = require(script.Parent.Parent.Screen)
 
 local Pixel = {}
+local OUTLINE = Color3.fromHex("#0B0B12")
 export type State = "idle" | "climb" | "pop" | "cheer"
 export type Animate = (number, State) -> ()
 export type Builder = (Instance) -> (Frame, Animate)
@@ -23,19 +24,52 @@ function Pixel.rig(parent: Instance, body: string, shade: string, light: string,
 	local function part(x: number, y: number, rows: { string }, alpha: number?): Frame
 		local layer =
 			Screen.frame(model, { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(1, 1) })
-		for row, pattern in rows do
-			local col = 1
-			while col <= #pattern do
-				local key = pattern:sub(col, col)
-				local stop = col + 1
-				while stop <= #pattern and pattern:sub(stop, stop) == key do
-					stop += 1
+		-- Opaque parts get a 1 px black silhouette: every run's outline is drawn first so neighbouring
+		-- rows never cut lines through the fill. Translucent parts (flames, glows) stay soft.
+		for pass = if alpha then 2 else 1, 2 do
+			for row, pattern in rows do
+				local col = 1
+				while col <= #pattern do
+					local key = pattern:sub(col, col)
+					local stop = col + 1
+					-- Advance over a whole solid span (or a whole gap of dots).
+					while stop <= #pattern and (pattern:sub(stop, stop) == ".") == (key == ".") do
+						stop += 1
+					end
+					if key ~= "." then
+						if pass == 1 then
+							Art.box(
+								layer,
+								(col - 1) * 3 - 1,
+								(row - 1) * 3 - 1,
+								(stop - col) * 3 + 2,
+								5,
+								OUTLINE
+							)
+						else
+							-- Colour runs split per key inside the solid span.
+							local run = col
+							while run < stop do
+								local tint = pattern:sub(run, run)
+								local finish = run + 1
+								while finish < stop and pattern:sub(finish, finish) == tint do
+									finish += 1
+								end
+								Art.box(
+									layer,
+									(run - 1) * 3,
+									(row - 1) * 3,
+									(finish - run) * 3,
+									3,
+									palette[tint]
+								).BackgroundTransparency = alpha
+									or 0
+								run = finish
+							end
+						end
+					end
+					col = stop
 				end
-				if key ~= "." then
-					Art.box(layer, (col - 1) * 3, (row - 1) * 3, (stop - col) * 3, 3, palette[key]).BackgroundTransparency = alpha
-						or 0
-				end
-				col = stop
 			end
 		end
 		return layer

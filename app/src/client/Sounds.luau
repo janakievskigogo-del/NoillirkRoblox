@@ -9,6 +9,7 @@ local IDS: { [string]: string } = {
 	submit = "rbxasset://sounds/electronicpingshort.wav",
 	pop = "rbxasset://sounds/snap.mp3",
 	whoosh = "rbxasset://sounds/swoosh.wav",
+	sting = "rbxasset://sounds/electronicpingshort.wav",
 }
 
 local folder = Instance.new("Folder")
@@ -21,6 +22,10 @@ for name, id in IDS do
 	sound.Name = name
 	sound.SoundId = id
 	sound.Volume = 0.5
+	if name == "sting" then
+		-- True Noillirk celebration: a brighter, louder ping than the submit chime.
+		sound.PlaybackSpeed, sound.Volume = 1.5, 0.8
+	end
 	sound.Parent = folder
 	sounds[name] = sound
 end

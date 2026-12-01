@@ -8,6 +8,22 @@ export type State = "idle" | "climb" | "pop" | "cheer"
 export type Animate = (number, State) -> ()
 export type Builder = (Instance) -> (Frame, Animate)
 
+type FadePixel = { frame: Frame, base: number }
+type FadeLayer = { pixels: { FadePixel }, used: boolean }
+local fadeLayers: { [Instance]: FadeLayer } = setmetatable({}, { __mode = "k" })
+
+local function cacheLayer(layer: Instance): FadeLayer
+	local pixels: { FadePixel } = {}
+	for _, child in layer:GetDescendants() do
+		if child:IsA("Frame") then
+			table.insert(pixels, { frame = child, base = child.BackgroundTransparency })
+		end
+	end
+	local cached = { pixels = pixels, used = false }
+	fadeLayers[layer] = cached
+	return cached
+end
+
 function Pixel.rig(parent: Instance, body: string, shade: string, light: string, accent: string)
 	local model = Screen.frame(parent, { Size = UDim2.fromOffset(1, 1) })
 	local palette = {
@@ -72,6 +88,7 @@ function Pixel.rig(parent: Instance, body: string, shade: string, light: string,
 				end
 			end
 		end
+		cacheLayer(layer)
 		return layer
 	end
 	return model, part
@@ -84,6 +101,33 @@ function Pixel.hinge(layer: Frame, x: number, y: number): Frame
 	layer.Position = UDim2.fromOffset(layer.Position.X.Offset - x, layer.Position.Y.Offset - y)
 	layer.Parent = pivot
 	return pivot
+end
+
+-- Cross-fades a static pixel layer (e.g. folded wings) out while the organic spectacle wings fade in.
+-- amount 0 = as drawn, 1 = hidden.
+function Pixel.fade(layer: Instance, amount: number)
+	local cached = fadeLayers[layer] or cacheLayer(layer)
+	cached.used = true
+	local alpha = math.clamp(amount, 0, 1)
+	for _, pixel in cached.pixels do
+		pixel.frame.BackgroundTransparency = pixel.base + (1 - pixel.base) * alpha
+	end
+end
+
+-- Capture the layers the builder fades after applying its static idle pose.
+function Pixel.frozenFade(model: Frame): (number) -> ()
+	local layers: { Instance } = {}
+	for _, layer in model:GetDescendants() do
+		local cached = fadeLayers[layer]
+		if cached and cached.used then
+			table.insert(layers, layer)
+		end
+	end
+	return function(alpha)
+		for _, layer in layers do
+			Pixel.fade(layer, alpha)
+		end
+	end
 end
 
 -- pose(phase, energy, flinch, lift): lift eases 0 -> 1 while climbing or cheering so each mascot can

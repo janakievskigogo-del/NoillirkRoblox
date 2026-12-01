@@ -79,11 +79,11 @@ function Setup.open(
 
 	local lengths = {}
 	for _, length in RunSettings.Lengths do
-		table.insert(lengths, { key = length, text = if length == 0 then "ENDLESS" else tostring(length) })
+		table.insert(lengths, { key = length, text = if length == 0 then "RANKED" else tostring(length) })
 	end
 	local function description(): string
 		return if settings.length == 0
-			then "Endless climb with 3 balloons. Running out of time pops a balloon!"
+			then "Ranked climb with 3 balloons. Running out of time pops a balloon!"
 			else `{settings.length} prompts, no balloons lost. Running out of time scores 0.`
 	end
 	local rules: TextLabel

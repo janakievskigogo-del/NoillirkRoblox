@@ -32,7 +32,7 @@ local BY_TIER: { [string]: Perk } = {
 	},
 	["CLOUD NINE"] = {
 		name = "Cloud Cushion",
-		text = "1 free pass per Endless climb, or one +16 pt safety net per run",
+		text = "1 free pass per Ranked climb, or one +16 pt safety net per run",
 		cushion = true,
 	},
 	["JET STREAM"] = {
@@ -44,14 +44,14 @@ local BY_TIER: { [string]: Perk } = {
 	},
 	["SKY HIGH"] = {
 		name = "Skyward Shield",
-		text = "Balloon Shield in Endless and +15% altitude on Sky High+",
+		text = "Balloon Shield in Ranked and +15% altitude on Sky High+",
 		shield = true,
 		boost = 0.15,
 		boostFrom = 100,
 	},
 	["OVER THE MOON"] = {
 		name = "Lunar Gravity",
-		text = "Balloon Shield in Endless, +18% altitude on Sky High+ and +20% bonus Feathers",
+		text = "Balloon Shield in Ranked, +18% altitude on Sky High+ and +20% bonus Feathers",
 		shield = true,
 		boost = 0.18,
 		boostFrom = 100,
@@ -59,7 +59,7 @@ local BY_TIER: { [string]: Perk } = {
 	},
 	["TRUE NOILLIRK"] = {
 		name = "Noillirk Blessing",
-		text = "Balloon Shield in Endless, +25% altitude on Sky High+ and a Last-Second Hint (first letter)",
+		text = "Balloon Shield in Ranked, +25% altitude on Sky High+ and a Last-Second Hint (first letter)",
 		shield = true,
 		boost = 0.25,
 		boostFrom = 100,

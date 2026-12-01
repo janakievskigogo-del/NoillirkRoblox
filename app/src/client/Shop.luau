@@ -39,7 +39,7 @@ local BOOSTS = {
 	{
 		id = "ExtraBalloon",
 		name = "Extra Balloon",
-		blurb = "Endless: a reserve balloon saves your last one, once per climb.",
+		blurb = "Ranked: a reserve balloon saves your last one, once per climb.",
 		pass = true,
 	},
 	{ id = "DoubleCoins", name = "2x Feathers", blurb = "Double every Feather you earn.", pass = true },
@@ -67,6 +67,12 @@ local PRISMATIC_COLORS = ColorSequence.new({
 	ColorSequenceKeypoint.new(0.5, Color3.fromHex("#EC4899")),
 	ColorSequenceKeypoint.new(1, Color3.fromHex("#38BDF8")),
 })
+
+-- Emote definitions by id, so a quick-bar slot can colour its rarity accent line.
+local emoteById: { [string]: any } = {}
+for _, def in Config.Emotes do
+	emoteById[def.id] = def
+end
 
 local holder: Frame
 local profile: { [string]: any }? = nil
@@ -444,28 +450,23 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		ray.Parent = spectacle
 		rays[i] = ray
 	end
-	local cosmicShade = Screen.frame(spectacle, {
-		Size = UDim2.fromScale(1, 1),
-		BackgroundTransparency = 1,
-		BackgroundColor3 = Color3.fromHex("#0B0F2A"),
-		ZIndex = 0,
-	})
 	local emoteTick: ((number) -> ())? = nil
 	local emoteModel: { animate: any, holder: Frame }? = nil
 	local emoteDef: any = nil
+	local emoteInStaticPose = false
 
 	local function clearStage()
 		for _, child in showcase:GetChildren() do
 			child:Destroy()
 		end
 		stageMascot, emoteTick, emoteModel, emoteDef = nil, nil, nil, nil
+		emoteInStaticPose = false
 		for _, s in streaks do
 			s.Visible = false
 		end
 		for _, r in rays do
 			r.Visible = false
 		end
-		cosmicShade.BackgroundTransparency = 1
 	end
 
 	local function paintToggle()
@@ -589,6 +590,12 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 					BackgroundColor3 = if id == item.id then Theme.LobbyCyan else Theme.SlateRaised,
 				})
 				if id then
+					-- Rarity accent line on each quick-bar slot, matching the emote cards.
+					local rarity = emoteById[id] and emoteById[id].rarity
+					local accent = accentBar(slot, 3)
+					accent.BackgroundColor3 = if Catalog.prismatic(rarity)
+						then Color3.new(1, 1, 1)
+						else Catalog.color(rarity)
 					local mini = Screen.frame(
 						slot,
 						{ Position = UDim2.fromScale(0.5, 0.6), Size = UDim2.fromOffset(1, 1) }
@@ -611,10 +618,12 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		end
 		local label, enabled, run = action(item)
 		local mascot = item.kind == "Mascot"
-		local prismatic = mascot and Catalog.prismatic(item.rarity)
-		panelAccent.Visible = mascot
+		local prismatic = Catalog.prismatic(item.rarity)
+		-- Emotes get the rarity line too, so their tier matches the card shelf.
+		local accentShown = mascot or (item.kind == "Emote" and item.rarity ~= nil)
+		panelAccent.Visible = accentShown
 		panelAccent.BackgroundColor3 = if prismatic then Color3.new(1, 1, 1) else Catalog.color(item.rarity)
-		panelGradient.Enabled = prismatic
+		panelGradient.Enabled = accentShown and prismatic
 		rarityLabel.Text = if item.rarity then Catalog.mark(item.rarity) else string.upper(item.kind)
 		rarityLabel.TextColor3 = if item.rarity then Catalog.color(item.rarity) else Theme.LobbyCyan
 		nameLabel.Text = string.upper(item.name)
@@ -748,7 +757,8 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 				Interactable = false,
 				ZIndex = 2,
 			})
-			if item.kind == "Mascot" then
+			if item.kind == "Mascot" or item.kind == "Emote" then
+				-- Same rarity accent line the mascot cards carry, so every emote tier reads at a glance.
 				local bar = accentBar(card, 3)
 				if Catalog.prismatic(item.rarity) then
 					bar.BackgroundColor3 = Color3.new(1, 1, 1)
@@ -759,6 +769,8 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 				else
 					bar.BackgroundColor3 = Catalog.color(item.rarity)
 				end
+			end
+			if item.kind == "Mascot" then
 				local perk = Perks.forTier(item.rarity)
 				Screen.label(card, string.upper(perk.name), {
 					Name = "PerkBadge",
@@ -859,22 +871,27 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 			for _, gradient in shelfGradients do
 				gradient.Offset = offset
 			end
-			stageClock += dt
+			if not (emoteModel and Screen.reduceMotion) then
+				stageClock += dt
+			end
 			local stageSize = stage.AbsoluteSize
 			local center = stageSize.Y * 0.62
 			if stageMascot then
 				local def = selected and Catalog.mascot(selected.id)
 				local rank = if def then Catalog.rank(def.rarity) else 1
-				local climbing = stageMode == "climb" and not Screen.reduceMotion
+				-- Reduce Motion still shows the static climb pose; only the moving wind streaks stop.
+				local climbing = stageMode == "climb"
 				local cycle = stageClock % 3.2
-				if climbing and cycle < dt then
+				if climbing and not Screen.reduceMotion and cycle < dt then
 					stageMascot.setCount(3, false, 4)
 				end
 				-- Keep stage scale balanced so wide spectacles (Phoenix wings, Void Core disk) fill the sky cleanly.
 				stageMascot.layout(math.clamp(stageSize.Y / 270, 0.9, 1.85))
-				stageMascot.update(if climbing then 400 else 0, dt, stageClock, center)
+				stageMascot.update(if climbing then 400 else 0, dt, stageClock, center, climbing)
 				-- Wind streaks stream downward; character-specific climb spectacles run inside stageMascot.
-				local streakCount = if climbing then math.min(#streaks, 8 + rank * 3) else 0
+				local streakCount = if climbing and not Screen.reduceMotion
+					then math.min(#streaks, 8 + rank * 3)
+					else 0
 				for i, s in streaks do
 					s.Visible = i <= streakCount
 					if s.Visible then
@@ -889,21 +906,32 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 				for _, r in rays do
 					r.Visible = false
 				end
-				local night = if climbing and rank >= 6 then 0.38 else 0
-				cosmicShade.BackgroundTransparency = 1 - night
 			elseif emoteModel and emoteDef then
+				if Screen.reduceMotion then
+					if not emoteInStaticPose then
+						emoteModel.holder.Position = UDim2.fromOffset(0, 0)
+						emoteModel.holder.Rotation = 0
+						emoteModel.animate(0, "idle")
+						if emoteTick then
+							emoteTick(0.3)
+						end
+						emoteInStaticPose = true
+					end
+					return
+				end
+				emoteInStaticPose = false
 				local duration = emoteDef.duration
 				local t = stageClock
 				local playing = t < duration + 0.6
 				local dx, dy, rotation = 0, 0, 0
-				if playing and not Screen.reduceMotion then
+				if playing then
 					dx, dy, rotation = Emotes.pose(emoteDef.motion, t, duration)
 				end
 				emoteModel.holder.Position = UDim2.fromOffset(dx, dy)
 				emoteModel.holder.Rotation = rotation
 				emoteModel.animate(dt, if t < duration then "cheer" else "idle")
 				if emoteTick then
-					emoteTick(if Screen.reduceMotion then 0.3 else t)
+					emoteTick(t)
 				end
 				if t > duration + 1.6 then
 					stageClock = 0 -- loop the preview

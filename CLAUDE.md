@@ -8,7 +8,8 @@
 ## Role Split (Claude = Boss, Codex = Two-Model Subtask Router)
 - **Claude Code (Boss / Architect / Studio MCP Playtester):** Inspects the repo, sets the architecture & `/goal`, audits `git diff`, syncs into Roblox Studio (`Edit` mode) via `Roblox_Studio` MCP, and executes live Studio playtests. Does NOT write bulky Luau files itself.
 - **Codex CLI (Lead Worker & Subtask Router):** Receives Claude's `/goal` and routes each subtask by difficulty:
-  1. **Hard / High-Risk Subtasks (`--model gpt-6.2-astra -c model_reasoning_effort="high"`):** Server-authoritative scoring/perks/persistence, altitude/percentile curve math, custom animation state machines, and read-only adversarial reviews.
+  0. **NEVER use `gpt-6.2-astra`** (it burns through the usage limit). Every subtask, including reviews, runs on `gpt-6.2-sol`.
+  1. **Hard / High-Risk Subtasks (`--model gpt-6.2-sol -c model_reasoning_effort="high"`):** Server-authoritative scoring/perks/persistence, altitude/percentile curve math, custom animation state machines, and read-only adversarial reviews.
   2. **Standard Multi-File Subtasks (`--model gpt-6.2-sol -c model_reasoning_effort="medium"`):** Shop UI, End Summary screen, mascot art/banner builders, and catalog expansion.
   3. **Quick / Light Subtasks (`--model gpt-6.2-sol -c model_reasoning_effort="low"`):** Narrow isolated fixes, formatting (`stylua`), and small test updates.
 - **Windows Execution Guardrail:** Keep the automatic review gate disabled (`/codex:setup --disable-review-gate`), pass `--sandbox workspace-write --ask-for-approval never`, close stdin (`< NUL`) on `codex exec` calls so Windows never hangs waiting for input, and cap reviews to **1 review + 1 targeted fix pass** per prompt.

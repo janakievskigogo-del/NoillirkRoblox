@@ -1,0 +1,25 @@
+--!strict
+local Pixel = require(script.Parent.Pixel)
+
+return function(parent: Instance): (Frame, Pixel.Animate)
+	local model, part = Pixel.rig(parent, "#58BACA", "#4E4285", "#C4EFFF", "#8CF7CE")
+
+	local beam = part(-9, 6, { "..aa..", ".aaaa.", ".aaaa.", "aaaaaa" }, 0.58)
+	part(-13, -18, { "...llll...", "..laaabl..", ".lalakabl.", ".labbabbl.", "ssbbbbbbss" })
+	part(-24, -5, {
+		"....ssssssss....",
+		"..llbbbbbbbbll..",
+		"llababababababl",
+		"sbbbbbbbbbbbbbbs",
+		".ssababsbabass..",
+		"...sssssssss....",
+	})
+
+	return model,
+		Pixel.motion(function(t, energy, flinch, lift)
+			local bob = math.sin(t * 2.8) * 2.2 * energy
+			model.Position = UDim2.fromOffset(0, bob - 4 * lift + 4 * flinch)
+			Pixel.fade(beam, 0.28 + 0.24 * math.cos(t * 4))
+			model.Rotation = math.sin(t * 2.6) * (4 + 5 * lift) + 10 * flinch
+		end)
+end

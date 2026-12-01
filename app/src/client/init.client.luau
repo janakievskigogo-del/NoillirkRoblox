@@ -128,7 +128,7 @@ local function openSetup()
 	end)
 end
 
--- BEGIN ASCENT: Daily starts (or resumes) today's run directly; Classic and Endless open the setup.
+-- BEGIN ASCENT: Daily starts (or resumes) today's run directly; Classic and Ranked open the setup.
 local function beginAscent()
 	if dailySelected then
 		join("Daily", { scoring = "Crowd", length = 7, topic = "All" })
@@ -170,6 +170,16 @@ local function openMultiplayer()
 		end,
 		joinRoom = function(id: number)
 			Remotes.JoinRoom:FireServer(id)
+		end,
+		ranked = function()
+			-- Ranked 1v1 pairing is not live yet, so this starts the ranked solo climb the
+			-- lobby RANKED pill uses (endless shape, cosmetic-only perks).
+			local nextSelection = table.clone(selection)
+			nextSelection.length = 0
+			dailySelected = false
+			applySelection(nextSelection)
+			closeModal()
+			join("Solo", nextSelection)
 		end,
 		shop = function()
 			openShop()
@@ -283,7 +293,7 @@ local home = Home.create(phaseLayer, {
 	mode = function(mode: string)
 		dailySelected = mode == "Daily"
 		local nextSelection = table.clone(selection)
-		if mode == "Endless" then
+		if mode == "Ranked" then
 			nextSelection.length = 0
 		elseif mode == "Classic" and nextSelection.length == 0 then
 			nextSelection.length = 7

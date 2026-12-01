@@ -22,6 +22,7 @@ export type Context = {
 	create: (length: number, seconds: number, private: boolean) -> (),
 	joinCode: (string) -> (),
 	joinRoom: (number) -> (),
+	ranked: () -> (),
 	shop: () -> (),
 	sound: () -> (),
 }
@@ -40,7 +41,10 @@ local function text(parent: Instance, value: string, props: { [string]: any }?):
 		values[key] = v
 	end
 	local label = Screen.label(parent, value, values)
-	Ui.stroke(Color3.fromHex("#0D1320"), 2).Parent = label
+	-- Text-only contrast. A UIStroke here would draw a thin box around the label bounds,
+	-- which is exactly what this screen must not have.
+	label.TextStrokeColor3 = Color3.fromHex("#0D1320")
+	label.TextStrokeTransparency = 0.55
 	return label
 end
 
@@ -57,6 +61,34 @@ local function primary(
 	local button = Screen.button(parent, value, action, values)
 	Screen.buttonColors(button, Theme.LobbyCoral, Color3.new(1, 1, 1))
 	return button
+end
+
+-- Soft rounded card over the scenery: a translucent navy fill, no outline and no divider.
+local function card(parent: Instance, props: { [string]: any }?): Frame
+	local frame = Screen.frame(parent, props)
+	frame.BackgroundColor3 = Theme.LobbyNavy
+	frame.BackgroundTransparency = if props and props.BackgroundTransparency ~= nil
+		then props.BackgroundTransparency
+		else 0.35
+	Ui.corner(10).Parent = frame
+	return frame
+end
+
+-- Section header over the scenery: crisp bold body font in coral. The blocky title font is
+-- too thin at 15-16px once a dark text stroke is added, so headers stay stroke-free.
+local function header(parent: Instance, value: string, props: { [string]: any }?): TextLabel
+	local values: { [string]: any } = {
+		Size = UDim2.new(1, 0, 0, 24),
+		Font = Theme.BodyBold,
+		MaxTextSize = 15,
+		TextColor3 = Theme.LobbyCoral,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextStrokeTransparency = 1,
+	}
+	for key, v in (props or {}) :: { [string]: any } do
+		values[key] = v
+	end
+	return text(parent, value, values)
 end
 
 function Multiplayer.open(parent: Instance, close: () -> (), context: Context): Frame
@@ -93,12 +125,17 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	sound.AnchorPoint = Vector2.new(1, 0)
 
 	local column = Screen.frame(root, { Name = "Column", AnchorPoint = Vector2.new(0.5, 0) })
-	local title =
-		text(column, "PLAY TOGETHER", { Size = UDim2.new(1, 0, 0, 34), Font = Theme.Title, MaxTextSize = 30 })
+	local title = text(column, "PLAY TOGETHER", {
+		Size = UDim2.new(1, 0, 0, 34),
+		Font = Theme.Title,
+		MaxTextSize = 30,
+		TextColor3 = Theme.LobbyCoral,
+	})
 	local subtitle = text(column, "Everyone answers the same prompt on the same clock.", {
 		Position = UDim2.fromOffset(0, 36),
 		Size = UDim2.new(1, 0, 0, 18),
 		MaxTextSize = 13,
+		TextColor3 = Color3.new(1, 1, 1),
 	})
 
 	-- Main view: player name, tabs, rooms / leaderboard.
@@ -106,11 +143,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		column,
 		{ Name = "Main", Position = UDim2.fromOffset(0, 62), Size = UDim2.new(1, 0, 1, -62) }
 	)
-	local nameBox = Screen.panel(
-		main,
-		{ Size = UDim2.new(1, 0, 0, 44), BackgroundColor3 = Theme.LobbyNavy },
-		Theme.LobbyCyan
-	)
+	local nameBox = card(main, { Size = UDim2.new(1, 0, 0, 44) })
 	text(nameBox, "PLAYING AS", {
 		Position = UDim2.fromOffset(10, 0),
 		Size = UDim2.fromScale(0.35, 1),
@@ -118,7 +151,8 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		TextColor3 = Theme.LobbyCoral,
 		MaxTextSize = 12,
 	})
-	text(nameBox, Players.LocalPlayer.DisplayName, {
+	-- The Roblox username, so a friend can find the exact account in the room.
+	text(nameBox, Players.LocalPlayer.Name, {
 		Position = UDim2.fromScale(0.35, 0),
 		Size = UDim2.new(0.65, -10, 1, 0),
 		TextXAlignment = Enum.TextXAlignment.Right,
@@ -128,7 +162,8 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	local tabRow = Screen.frame(main, { Position = UDim2.fromOffset(0, 52), Size = UDim2.new(1, 0, 0, 44) })
 	local roomsTab = Screen.button(tabRow, "ROOMS", function() end, { Name = "RoomsTab" })
 	local boardTab = Screen.button(tabRow, "LEADERBOARD", function() end, { Name = "LeaderboardTab" })
-	Screen.columns(tabRow, { roomsTab, boardTab })
+	local rankedTab = Screen.button(tabRow, "RANKED 1V1", function() end, { Name = "RankedTab" })
+	Screen.columns(tabRow, { roomsTab, boardTab, rankedTab }, 8)
 	local body = Screen.scroll(main, UDim2.new(1, 0, 1, -104), UDim2.fromOffset(0, 104))
 	Screen.stack(body, 2, 8)
 
@@ -146,7 +181,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	local info = context.info
 
 	local function paintTabs()
-		for name, button in { rooms = roomsTab, board = boardTab } do
+		for name, button in { rooms = roomsTab, board = boardTab, ranked = rankedTab } do
 			Screen.buttonColors(
 				button,
 				if tab == name then Theme.LobbyCyan else Theme.LobbyNavy,
@@ -162,16 +197,69 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 			end
 		end
 		paintTabs()
+		if tab == "ranked" then
+			header(body, "RANKED 1V1", {
+				Size = UDim2.new(1, 0, 0, 28),
+				MaxTextSize = 22,
+				Font = Theme.Title,
+				TextStrokeTransparency = 0.35,
+			})
+			text(body, "Cosmetic perks only. Same prompts, same clock, one climber per room.", {
+				Size = UDim2.new(1, 0, 0, 34),
+				MaxTextSize = 13,
+				TextWrapped = true,
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextColor3 = Color3.new(1, 1, 1),
+			})
+			local rankedShown = 0
+			for rank, entry in info.standings or {} do
+				if (entry.altitude or 0) > 0 and rankedShown < 5 then
+					rankedShown += 1
+					local row = card(body, { Size = UDim2.new(1, -4, 0, 40) })
+					text(row, `#{rank}`, {
+						Size = UDim2.fromOffset(46, 40),
+						TextColor3 = Theme.LobbyCoral,
+					})
+					text(row, tostring(entry.name), {
+						Position = UDim2.fromOffset(50, 0),
+						Size = UDim2.new(1, -160, 1, 0),
+						TextXAlignment = Enum.TextXAlignment.Left,
+						Font = Theme.BodyBold,
+						MaxTextSize = 16,
+					})
+					text(row, `{Screen.format(entry.altitude)} m`, {
+						AnchorPoint = Vector2.new(1, 0),
+						Position = UDim2.new(1, -10, 0, 0),
+						Size = UDim2.fromOffset(100, 40),
+					})
+				end
+			end
+			if rankedShown == 0 then
+				text(body, "No ranked climbs on this server yet. Be the first on the board.", {
+					Size = UDim2.new(1, 0, 0, 40),
+					TextWrapped = true,
+					TextColor3 = Color3.new(1, 1, 1),
+				})
+			end
+			primary(body, "CLIMB RANKED SOLO", function()
+				context.ranked()
+			end, { Name = "RankedSolo" })
+			text(body, "Pairing two climbers lands here next; solo ranked climbs feed the same board.", {
+				Size = UDim2.new(1, 0, 0, 34),
+				MaxTextSize = 12,
+				TextWrapped = true,
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextColor3 = Color3.new(1, 1, 1),
+			})
+			return
+		end
 		if tab == "board" then
+			header(body, "TOP ALTITUDES", { Size = UDim2.new(1, 0, 0, 28), MaxTextSize = 17 })
 			local shown = 0
 			for rank, entry in info.standings or {} do
 				if (entry.altitude or 0) > 0 then
 					shown += 1
-					local row = Screen.panel(
-						body,
-						{ Size = UDim2.new(1, -4, 0, 40), BackgroundColor3 = Theme.LobbyNavy },
-						Theme.PromptEdge
-					)
+					local row = card(body, { Size = UDim2.new(1, -4, 0, 40) })
 					text(
 						row,
 						tostring(rank),
@@ -196,14 +284,10 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 			end
 			return
 		end
-		primary(body, "CREATE A ROOM  +", function()
+		primary(body, "CREATE A ROOM +", function()
 			main.Visible, create.Visible = false, true
 		end, { Name = "CreateRoom" })
-		text(
-			body,
-			"JOIN A PRIVATE ROOM",
-			{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Theme.LobbyCoral }
-		)
+		header(body, "JOIN A PRIVATE ROOM")
 		local codeRow = Screen.row(body, 50)
 		local input = Ui.make("TextBox", {
 			Name = "CodeInput",
@@ -250,15 +334,11 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 				{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.new(1, 1, 1) }
 			)
 		end
-		text(body, "OPEN ROOMS", { TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Theme.LobbyCoral })
+		header(body, "OPEN ROOMS")
 		local listed = 0
 		for _, room in info.rooms or {} do
 			listed += 1
-			local row = Screen.panel(
-				body,
-				{ Size = UDim2.new(1, -4, 0, 54), BackgroundColor3 = Theme.LobbyNavy },
-				Theme.PromptEdge
-			)
+			local row = card(body, { Size = UDim2.new(1, -4, 0, 54) })
 			text(row, `{string.upper(room.host)}'S ROOM`, {
 				Position = UDim2.fromOffset(10, 6),
 				Size = UDim2.new(1, -200, 0, 22),
@@ -313,6 +393,10 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	end)
 	boardTab.Activated:Connect(function()
 		tab = "board"
+		renderBody()
+	end)
+	rankedTab.Activated:Connect(function()
+		tab = "ranked"
 		renderBody()
 	end)
 

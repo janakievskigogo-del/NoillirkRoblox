@@ -29,17 +29,9 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 		"...kk...",
 	})
 	part(-5, -11, { "k...k", ".k.k.", "..k..", ".ksk.", ".kbk.", "..k..", "..k..", "..k.." })
-	local leftZoom = Instance.new("UIScale")
-	leftZoom.Parent = left
-	local rightZoom = Instance.new("UIScale")
-	rightZoom.Parent = right
 	return model,
-		Pixel.motion(function(t, energy, flinch, lift)
-			local spread = 0.72 + 0.28 * math.sin(t * (2.6 + lift * 2.2)) + 0.16 * lift
-			leftZoom.Scale = spread
-			rightZoom.Scale = spread
-			left.Position = UDim2.fromOffset(-22 * spread, -11 + flinch * 3)
-			left.Rotation = math.sin(t * (2.6 + lift * 2.2)) * (8 + lift * 12) * energy
-			right.Rotation = -left.Rotation
+		Pixel.motion(function(_t, _energy, _flinch, lift)
+			Pixel.fade(left, lift)
+			Pixel.fade(right, lift)
 		end)
 end

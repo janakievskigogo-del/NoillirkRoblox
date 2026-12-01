@@ -25,6 +25,23 @@ local builders: { [string]: Pixel.Builder } = {
 	RedBalloon = require(script.RedBalloon),
 	TungTungSahur = require(script.TungTungSahur),
 	AstralSovereign = require(script.AstralSovereign),
+	Krill = require(script.Krill),
+	FlyingSquirrel = require(script.FlyingSquirrel),
+	MossTurtle = require(script.MossTurtle),
+	NimbusAlpaca = require(script.NimbusAlpaca),
+	GoldenEagle = require(script.GoldenEagle),
+	Stork = require(script.Stork),
+	Airship = require(script.Airship),
+	PrismOwl = require(script.PrismOwl),
+	Satellite = require(script.Satellite),
+	Thundercloud = require(script.Thundercloud),
+	FlyingSaucer = require(script.FlyingSaucer),
+	SolarKoi = require(script.SolarKoi),
+	SkyWhale = require(script.SkyWhale),
+	SkyDragon = require(script.SkyDragon),
+	CometGecko = require(script.CometGecko),
+	StarAngler = require(script.StarAngler),
+	NoillirkPrime = require(script.NoillirkPrime),
 }
 return function(parent: Instance, id: string): (Frame, Pixel.Animate)
 	return (builders[id] or builders.Capybara)(parent)

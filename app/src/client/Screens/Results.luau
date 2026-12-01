@@ -358,9 +358,14 @@ function Results.create(parent: Instance, payload: { [string]: any }, home: () -
 			if payload.daily
 				then "DAILY"
 				elseif payload.kind == "Party" then "PARTY"
-				elseif payload.settings and payload.settings.length == 0 then "ENDLESS"
+				elseif payload.settings and payload.settings.length == 0 then "RANKED"
 				else "CLASSIC"
 		)
+	-- The server still calls the open-ended climb ENDLESS (it keys the percentile table);
+	-- players see it as RANKED everywhere in the UI.
+	if mode == "ENDLESS" then
+		mode = "RANKED"
+	end
 	local altitude = Screen.format(payload.altitude) .. "m"
 	local root = Screen.frame(parent, {
 		Name = "Results",
@@ -394,7 +399,7 @@ function Results.create(parent: Instance, payload: { [string]: any }, home: () -
 
 	local content = Screen.frame(body, { Size = UDim2.fromScale(1, 1) })
 	local header =
-		Screen.frame(content, { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y })
+		Screen.frame(content, { Size = UDim2.fromScale(1, 0), AutomaticSize = Enum.AutomaticSize.Y })
 	local stack = Screen.stack(header, nil, 4)
 	local prisms = tierStrip(header, rounds)
 	if #prisms > 0 then
@@ -413,11 +418,11 @@ function Results.create(parent: Instance, payload: { [string]: any }, home: () -
 		end)
 	end
 	local headline: string
-	if mode == "ENDLESS" then
+	if mode == "RANKED" then
 		local unit = if payload.prompts == 1 then "PROMPT" else "PROMPTS"
 		headline = if payload.prompts
-			then `ENDLESS CLIMB • {Screen.format(payload.prompts)} {unit}`
-			else "ENDLESS CLIMB"
+			then `RANKED CLIMB • {Screen.format(payload.prompts)} {unit}`
+			else "RANKED CLIMB"
 	else
 		local score = Screen.format(payload.score)
 		headline = if payload.maxScore

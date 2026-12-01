@@ -5,6 +5,7 @@ local Config = require(Shared.Config)
 local Catalog = require(Shared.Catalog)
 local buildMascot = require(script.Parent.Mascots)
 local MascotSpectacle = require(script.Parent.MascotSpectacle)
+local Pixel = require(script.Parent.Mascots.Pixel)
 local buildBalloons = require(script.Parent.Balloons)
 local Art = require(script.Parent.World.Art)
 local Emotes = require(script.Parent.Emotes)
@@ -20,6 +21,39 @@ local DEFAULT_BALLOONS = {
 }
 
 local Mascot = {}
+
+-- These builders cross-fade folded wings or a gliding membrane. Other builders
+-- use Pixel.fade for lamps, exhaust or sparks, which keep their own static pose.
+local FOLDED_WINGS: { [string]: boolean } = {
+	Albatross = true,
+	BoneDragon = true,
+	Bumblebee = true,
+	Dragonfly = true,
+	FlyingSquirrel = true,
+	GoldenEagle = true,
+	Ladybug = true,
+	Macaw = true,
+	Monarch = true,
+	Owl = true,
+	Phoenix = true,
+	PrismOwl = true,
+	Stork = true,
+}
+
+local function frozenWings(model: Frame, id: string): ((number) -> ())?
+	if id == "Satellite" then
+		local arrays = model:FindFirstChild("SolarArrays")
+		if arrays then
+			return function(alpha)
+				Pixel.fade(arrays, alpha)
+			end
+		end
+	end
+	if not FOLDED_WINGS[id] then
+		return nil
+	end
+	return Pixel.frozenFade(model)
+end
 
 function Mascot.create(parent: Instance)
 	local root = Screen.frame(parent, { Name = "Mascot" })
@@ -71,6 +105,9 @@ function Mascot.create(parent: Instance)
 	local poppedBalloon = 0
 	local refill = false
 	local lastClimb = 0
+	local stillClimbUntil = -1
+	local inStaticPose = false
+	local fadeFrozenWings: ((number) -> ())? = nil
 	local function colors(skin: string, mascot: string)
 		if skin ~= profileSkin then
 			profileSkin = skin
@@ -81,6 +118,8 @@ function Mascot.create(parent: Instance)
 			spectacle.destroy()
 			model, animate = buildMascot(body, mascot)
 			spectacle = MascotSpectacle.create(root, mascot)
+			inStaticPose = false
+			fadeFrozenWings = nil
 			profileMascot = mascot
 			style(mascot)
 		end
@@ -129,6 +168,9 @@ function Mascot.create(parent: Instance)
 		end,
 		-- `level`: the answer's air-rush tier (4 = Sky High cheers on arrival).
 		setCount = function(value: number, popped: boolean, level: number)
+			-- The reduced-motion world settles its altitude immediately. Keep the successful
+			-- answer's static climb pose visible for the arrival beat.
+			stillClimbUntil = if level > 0 and not popped then elapsed + 1.5 else -1
 			if popped then
 				poppedBalloon = math.clamp(count, 1, 4)
 				refill = value > count
@@ -148,7 +190,7 @@ function Mascot.create(parent: Instance)
 			end
 			count = math.clamp(value, 0, 4)
 		end,
-		update = function(climb: number, dt: number, time: number, center: number)
+		update = function(climb: number, dt: number, time: number, center: number, previewClimb: boolean?)
 			elapsed = time
 			local emoteTime = time - emoteAt
 			local emoting = emote ~= nil and emoteTime < emote.duration
@@ -157,15 +199,31 @@ function Mascot.create(parent: Instance)
 				bubble, emote = nil, nil
 			end
 			emoteScale.Scale = 1
+			local climbTarget = if climb > 3 then math.clamp(0.45 + climb / 150, 0.45, 1) else 0
+			if Screen.reduceMotion and previewClimb ~= nil then
+				lastClimb = if previewClimb then 1 else 0
+			else
+				if Screen.reduceMotion and time < stillClimbUntil then
+					climbTarget = 1
+				end
+				lastClimb += (climbTarget - lastClimb) * (1 - math.exp(-math.clamp(dt, 0, 1 / 15) * 7.5))
+			end
+			spectacle.update(dt, time, lastClimb)
+			local visibleBalloons = if crowned or (spectacle.ownsSky and lastClimb > 0.05) then 0 else count
 			if Screen.reduceMotion then
 				popAt, launchAt, cheerUntil = -1, -1, -1
-				lastClimb = 0
 				perchX = perchTarget
 				root.Position = UDim2.new(0.5, perchX, 0, center)
 				body.Position, body.Rotation = UDim2.fromOffset(0, 0), 0
-				animate(0, "idle")
-				spectacle.update(0, time, 0)
-				bundle.update(0, count, 0, false, 0)
+				if not inStaticPose then
+					animate(0, "idle")
+					fadeFrozenWings = fadeFrozenWings or frozenWings(model, profileMascot)
+					inStaticPose = true
+				end
+				if fadeFrozenWings then
+					fadeFrozenWings(lastClimb)
+				end
+				bundle.update(0, visibleBalloons, 0, false, 0)
 				for _, pixel in particles do
 					pixel.Visible = false
 				end
@@ -173,9 +231,7 @@ function Mascot.create(parent: Instance)
 			end
 			local pop = time - popAt
 			local wobble = if pop < 0.43 then math.sin(pop * 42) * (1 - pop / 0.43) * 9 else 0
-			local climbTarget = if climb > 3 then math.clamp(0.45 + climb / 150, 0.45, 1) else 0
-			lastClimb += (climbTarget - lastClimb) * (1 - math.exp(-dt * 7.5))
-			spectacle.update(dt, time, lastClimb)
+			inStaticPose = false
 			local glideU = math.clamp((time - perchStart) / math.max(perchSeconds, 0.001), 0, 1)
 			perchX = perchFrom + (perchTarget - perchFrom) * glideU * glideU * (3 - 2 * glideU)
 			-- Lift tilt: the whole rig leans into the climb, harder on faster tiers.
@@ -202,8 +258,6 @@ function Mascot.create(parent: Instance)
 				body.Rotation += rotation
 				emoteScale.Scale = scale
 			end
-			-- Hide the default balloons during climb for CLOUD NINE+ mascots so their spectacle owns the sky.
-			local visibleBalloons = if crowned or (spectacle.ownsSky and lastClimb > 0.05) then 0 else count
 			bundle.update(
 				time,
 				visibleBalloons,

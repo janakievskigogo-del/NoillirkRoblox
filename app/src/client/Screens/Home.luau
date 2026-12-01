@@ -30,7 +30,10 @@ end
 function Home.create(parent: Instance, actions: Actions)
 	local root = Screen.frame(parent, { Name = "Home", Size = UDim2.fromScale(1, 1) })
 
-	-- Top-left: balance + SHOP. Top-right: one audio toggle.
+	-- Top-left: settings gear on the Roblox topbar row, with balance + SHOP beneath it.
+	-- Top-right: how-to-play and sound icon buttons side by side in the corner.
+	local gear = Toolbar.control(root, "Settings", actions.settings)
+	local help = Toolbar.control(root, "Help", actions.help)
 	local left = Screen.frame(root, { Name = "LobbyShop" })
 	local pill = Screen.panel(left, { BackgroundColor3 = Theme.LobbyNavy }, Theme.LobbyCyan)
 	Ui.corner(20).Parent = pill
@@ -73,14 +76,14 @@ function Home.create(parent: Instance, actions: Actions)
 	local pills = Screen.row(dock, 44)
 	local pillButtons: { [string]: TextButton } = {}
 	local pillList: { GuiObject } = {}
-	for _, mode in { "Daily", "Classic", "Endless" } do
+	for _, mode in { "Daily", "Classic", "Ranked" } do
 		local button = Screen.button(pills, string.upper(mode), function()
 			actions.mode(mode)
 		end, { Name = mode })
 		pillButtons[mode] = button
 		table.insert(pillList, button)
 	end
-	Screen.columns(pills, pillList)
+	Screen.columns(pills, pillList, 9)
 	local solo = Screen.button(
 		dock,
 		"▲ BEGIN ASCENT ▲",
@@ -96,17 +99,6 @@ function Home.create(parent: Instance, actions: Actions)
 	local stats =
 		Screen.label(dock, "", { Font = Theme.Mono, MaxTextSize = 13, TextColor3 = Color3.new(1, 1, 1) })
 	shadowed(stats)
-	-- Kept reachable for accessibility (reduced motion, sound) and rules, as quiet text links.
-	local links = Screen.row(dock, 44)
-	local help = Screen.button(links, "HOW TO PLAY", actions.help, { Name = "HowToPlay", Outlined = false })
-	local settings =
-		Screen.button(links, "SETTINGS", actions.settings, { Name = "Settings", Outlined = false })
-	for _, link in { help, settings } do
-		link.BackgroundTransparency = 1
-		link.TextColor3 = Color3.new(1, 1, 1)
-		link.TextStrokeTransparency = 0.4
-	end
-	Screen.columns(links, { help, settings })
 
 	local current: RunSettings.Settings = RunSettings.defaults()
 	local dailyOn = false
@@ -116,7 +108,7 @@ function Home.create(parent: Instance, actions: Actions)
 		if dailySelected ~= nil then
 			dailyOn = dailySelected
 		end
-		local active = if dailyOn then "Daily" elseif current.length == 0 then "Endless" else "Classic"
+		local active = if dailyOn then "Daily" elseif current.length == 0 then "Ranked" else "Classic"
 		for mode, button in pillButtons do
 			local on = mode == active
 			Screen.buttonColors(
@@ -161,16 +153,20 @@ function Home.create(parent: Instance, actions: Actions)
 			local usable = width - leftInset - rightInset
 			local compact = height < 520
 			local pillWidth = math.clamp(usable * 0.22, 92, 130)
+			-- Icon row (44) + 8px gap, then the feather pill and SHOP.
+			gear.Size, gear.Position = UDim2.fromOffset(44, 44), UDim2.fromOffset(leftInset, topInset)
 			left.Size = UDim2.fromOffset(pillWidth + 6 + 70, 44)
-			left.Position = UDim2.fromOffset(leftInset, topInset)
+			left.Position = UDim2.fromOffset(leftInset, topInset + 52)
 			pill.Size, pill.Position = UDim2.fromOffset(pillWidth, 44), UDim2.fromOffset(0, 0)
 			shop.Size, shop.Position = UDim2.fromOffset(70, 44), UDim2.fromOffset(pillWidth + 6, 0)
 			sound.Position = UDim2.new(1, -rightInset, 0, topInset)
+			-- 44px help button, 8px gap, then the 44px sound button flush in the corner.
+			help.Size, help.Position = UDim2.fromOffset(44, 44), UDim2.new(1, -rightInset - 96, 0, topInset)
 
 			local centerX = (leftInset - rightInset) / 2
 			local narrow = usable < 640
-			-- On narrow screens the title drops below the corner controls.
-			local logoTop = topInset + (if narrow then 50 else 0)
+			-- On narrow screens the title drops below the corner controls (two rows on the left).
+			local logoTop = topInset + (if narrow then 104 else 0)
 			local logoHeight = if compact then 44 elseif narrow then 58 else 84
 			logo.Position = UDim2.new(0.5, centerX, 0, logoTop)
 			logo.Size = UDim2.fromOffset(
@@ -180,16 +176,16 @@ function Home.create(parent: Instance, actions: Actions)
 			subtitle.Position = UDim2.new(0.5, centerX, 0, logoTop + logoHeight)
 			subtitle.Size = UDim2.fromOffset(math.min(usable, 440), 20)
 
-			local dockHeight = if compact then 200 else 230
+			local pillHeight = if compact then 38 else 44
+			-- No text links under the dock any more: the whole group sits lower over the pond.
+			local dockHeight = pillHeight + 134
 			local dockWidth = math.min(usable, 420)
 			dock.Size = UDim2.fromOffset(dockWidth, dockHeight)
 			dock.Position = UDim2.new(0.5, centerX, 1, -bottom)
-			local pillHeight = if compact then 38 else 44
 			pills.Position, pills.Size = UDim2.fromOffset(0, 0), UDim2.new(1, 0, 0, pillHeight)
 			solo.Position, solo.Size = UDim2.fromOffset(0, pillHeight + 6), UDim2.new(1, 0, 0, 50)
 			multi.Position, multi.Size = UDim2.fromOffset(0, pillHeight + 62), UDim2.new(1, 0, 0, 44)
 			stats.Position, stats.Size = UDim2.fromOffset(0, pillHeight + 110), UDim2.new(1, 0, 0, 20)
-			links.Position, links.Size = UDim2.fromOffset(0, dockHeight - 44), UDim2.new(1, 0, 0, 44)
 
 			local mascotTop = logoTop + logoHeight + 24
 			local mascotBottom = height - bottom - dockHeight - 10

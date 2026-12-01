@@ -2,6 +2,7 @@
 -- Noillirk lobby: one idle screen over the pond clearing. Nothing here starts a round by itself; the
 -- player picks a mode and presses BEGIN ASCENT (solo) or PLAY MULTIPLAYER (rooms).
 
+local GuiService = game:GetService("GuiService")
 local Shared = game:GetService("ReplicatedStorage").Shared
 local RunSettings = require(Shared.RunSettings)
 local Theme = require(Shared.Theme)
@@ -21,6 +22,7 @@ type Actions = {
 }
 
 local Home = {}
+local GAP = 12 -- px between the dock's pills and between each of its rows
 
 local function shadowed(label: TextLabel)
 	label.TextStrokeTransparency = 0.35
@@ -30,8 +32,8 @@ end
 function Home.create(parent: Instance, actions: Actions)
 	local root = Screen.frame(parent, { Name = "Home", Size = UDim2.fromScale(1, 1) })
 
-	-- Top-left: settings gear on the Roblox topbar row, with balance + SHOP beneath it.
-	-- Top-right: how-to-play and sound icon buttons side by side in the corner.
+	-- Topbar row: settings gear right after Roblox's own [Roblox][Menu][Chat][Mic] icons, and the
+	-- how-to-play + sound buttons flush in the top-right corner. Balance + SHOP sit below the strip.
 	local gear = Toolbar.control(root, "Settings", actions.settings)
 	local help = Toolbar.control(root, "Help", actions.help)
 	local left = Screen.frame(root, { Name = "LobbyShop" })
@@ -76,14 +78,14 @@ function Home.create(parent: Instance, actions: Actions)
 	local pills = Screen.row(dock, 44)
 	local pillButtons: { [string]: TextButton } = {}
 	local pillList: { GuiObject } = {}
-	for _, mode in { "Daily", "Classic", "Ranked" } do
+	for _, mode in { "Daily", "Classic" } do
 		local button = Screen.button(pills, string.upper(mode), function()
 			actions.mode(mode)
 		end, { Name = mode })
 		pillButtons[mode] = button
 		table.insert(pillList, button)
 	end
-	Screen.columns(pills, pillList, 9)
+	Screen.columns(pills, pillList, GAP)
 	local solo = Screen.button(
 		dock,
 		"▲ BEGIN ASCENT ▲",
@@ -108,7 +110,7 @@ function Home.create(parent: Instance, actions: Actions)
 		if dailySelected ~= nil then
 			dailyOn = dailySelected
 		end
-		local active = if dailyOn then "Daily" elseif current.length == 0 then "Ranked" else "Classic"
+		local active = if dailyOn then "Daily" else "Classic"
 		for mode, button in pillButtons do
 			local on = mode == active
 			Screen.buttonColors(
@@ -125,7 +127,7 @@ function Home.create(parent: Instance, actions: Actions)
 			subtitle.Text = `DAILY · {status}`
 			return
 		end
-		local length = if current.length == 0 then "3 BALLOONS" else `{current.length} PROMPTS`
+		local length = `{if current.length == 0 then 7 else current.length} PROMPTS`
 		local topic = string.upper(Topics.Labels[current.topic] or "All Topics")
 		subtitle.Text = `{string.upper(active)} · {string.upper(current.scoring)} · {length} · {topic}`
 	end
@@ -153,20 +155,27 @@ function Home.create(parent: Instance, actions: Actions)
 			local usable = width - leftInset - rightInset
 			local compact = height < 520
 			local pillWidth = math.clamp(usable * 0.22, 92, 130)
-			-- Icon row (44) + 8px gap, then the feather pill and SHOP.
-			gear.Size, gear.Position = UDim2.fromOffset(44, 44), UDim2.fromOffset(leftInset, topInset)
+			-- TopbarInset is the free strip between Roblox's left and right core icons; centre our 44px
+			-- icons on the same row as Roblox's (they share the strip's height and bottom margin).
+			local bar = GuiService.TopbarInset
+			local barY = if bar.Height >= 44
+				then bar.Max.Y - 44 - math.max(0, (bar.Height - 44) / 2 - 5)
+				else 6
+			local barLeft = if bar.Width > 0 then bar.Min.X + 8 else leftInset + 210
+			local barRight = if bar.Width > 0 then bar.Max.X else width - rightInset
+			gear.Size, gear.Position = UDim2.fromOffset(44, 44), UDim2.fromOffset(barLeft, barY)
 			left.Size = UDim2.fromOffset(pillWidth + 6 + 70, 44)
-			left.Position = UDim2.fromOffset(leftInset, topInset + 52)
+			left.Position = UDim2.fromOffset(leftInset, topInset)
 			pill.Size, pill.Position = UDim2.fromOffset(pillWidth, 44), UDim2.fromOffset(0, 0)
 			shop.Size, shop.Position = UDim2.fromOffset(70, 44), UDim2.fromOffset(pillWidth + 6, 0)
-			sound.Position = UDim2.new(1, -rightInset, 0, topInset)
 			-- 44px help button, 8px gap, then the 44px sound button flush in the corner.
-			help.Size, help.Position = UDim2.fromOffset(44, 44), UDim2.new(1, -rightInset - 96, 0, topInset)
+			sound.Position = UDim2.fromOffset(barRight - 4, barY)
+			help.Size, help.Position = UDim2.fromOffset(44, 44), UDim2.fromOffset(barRight - 4 - 96, barY)
 
 			local centerX = (leftInset - rightInset) / 2
 			local narrow = usable < 640
-			-- On narrow screens the title drops below the corner controls (two rows on the left).
-			local logoTop = topInset + (if narrow then 104 else 0)
+			-- On narrow screens the title drops below the balance + SHOP row.
+			local logoTop = topInset + (if narrow then 52 else 0)
 			local logoHeight = if compact then 44 elseif narrow then 58 else 84
 			logo.Position = UDim2.new(0.5, centerX, 0, logoTop)
 			logo.Size = UDim2.fromOffset(
@@ -177,15 +186,17 @@ function Home.create(parent: Instance, actions: Actions)
 			subtitle.Size = UDim2.fromOffset(math.min(usable, 440), 20)
 
 			local pillHeight = if compact then 38 else 44
-			-- No text links under the dock any more: the whole group sits lower over the pond.
-			local dockHeight = pillHeight + 134
+			-- Four separated rows: DAILY | CLASSIC, BEGIN ASCENT, PLAY MULTIPLAYER, then BEST / WINS.
+			local dockHeight = pillHeight + GAP + 50 + GAP + 44 + GAP + 20
 			local dockWidth = math.min(usable, 420)
 			dock.Size = UDim2.fromOffset(dockWidth, dockHeight)
 			dock.Position = UDim2.new(0.5, centerX, 1, -bottom)
 			pills.Position, pills.Size = UDim2.fromOffset(0, 0), UDim2.new(1, 0, 0, pillHeight)
-			solo.Position, solo.Size = UDim2.fromOffset(0, pillHeight + 6), UDim2.new(1, 0, 0, 50)
-			multi.Position, multi.Size = UDim2.fromOffset(0, pillHeight + 62), UDim2.new(1, 0, 0, 44)
-			stats.Position, stats.Size = UDim2.fromOffset(0, pillHeight + 110), UDim2.new(1, 0, 0, 20)
+			local soloTop = pillHeight + GAP
+			local multiTop = soloTop + 50 + GAP
+			solo.Position, solo.Size = UDim2.fromOffset(0, soloTop), UDim2.new(1, 0, 0, 50)
+			multi.Position, multi.Size = UDim2.fromOffset(0, multiTop), UDim2.new(1, 0, 0, 44)
+			stats.Position, stats.Size = UDim2.fromOffset(0, multiTop + 44 + GAP), UDim2.new(1, 0, 0, 20)
 
 			local mascotTop = logoTop + logoHeight + 24
 			local mascotBottom = height - bottom - dockHeight - 10

@@ -31,6 +31,7 @@ local Config = {
 	PartyCapacity = 8, -- shortcut: private-party cap is untested under load; raise only after a multi-client test
 	RoundSeconds = 25,
 	RevealSeconds = 9,
+	RankedVsSeconds = 6, -- Ranked 1v1 VS face-off before the first prompt
 	-- Beat 1 of every ascent: the mascot glides to center stage before the world starts scrolling.
 	CenterGlideSeconds = 0.28,
 

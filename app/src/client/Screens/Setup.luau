@@ -16,6 +16,9 @@ function Setup.open(
 	play: (RunSettings.Settings) -> ()
 ): Frame
 	local settings = table.clone(initial)
+	if settings.length == 0 then
+		settings.length = 7 -- solo setup is Classic only; Ranked is a 1v1 in PLAY MULTIPLAYER
+	end
 	local modal, body = Screen.modal(parent, "SOLO CLIMB", nil, Vector2.new(570, 560))
 	local scroll = Screen.scroll(body, UDim2.new(1, 0, 1, -52))
 	Screen.stack(scroll, 4, 8)
@@ -79,7 +82,9 @@ function Setup.open(
 
 	local lengths = {}
 	for _, length in RunSettings.Lengths do
-		table.insert(lengths, { key = length, text = if length == 0 then "RANKED" else tostring(length) })
+		if length > 0 then
+			table.insert(lengths, { key = length, text = tostring(length) })
+		end
 	end
 	local function description(): string
 		return if settings.length == 0
@@ -90,7 +95,7 @@ function Setup.open(
 	choices("LENGTH", lengths, settings.length, function(value)
 		settings.length = value
 		rules.Text = description()
-	end, 5)
+	end, 4)
 	rules = Screen.label(scroll, description(), {
 		TextWrapped = true,
 		Size = UDim2.new(1, 0, 0, 48),

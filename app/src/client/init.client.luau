@@ -25,6 +25,7 @@ local Round = require(script.Screens.Round)
 local Settings = require(script.Screens.Settings)
 local Setup = require(script.Screens.Setup)
 local Waiting = require(script.Screens.Waiting)
+local RankedUi = require(script.Screens.RankedUi)
 local World = require(script.World)
 local Ui = require(script.Ui)
 local EmoteBar = require(script.EmoteBar)
@@ -88,6 +89,8 @@ end
 -- Click-again toggles: the key of the modal a trigger opened, and a see-through catcher placed
 -- over that trigger inside the modal's shade (under its panel) so pressing it again closes.
 local openKey: string? = nil
+local claimShown: string? = nil -- season whose SEASON REWARDS CLAIMED! modal is already up
+local pendingRankedTab = false -- reopen PLAY MULTIPLAYER on RANKED once Home arrives
 local catcher: TextButton? = nil
 
 local function closeModal()
@@ -128,7 +131,8 @@ local function openSetup()
 	end)
 end
 
--- BEGIN ASCENT: Daily starts (or resumes) today's run directly; Classic and Ranked open the setup.
+-- BEGIN ASCENT: Daily starts (or resumes) today's run directly; Classic opens the solo setup. Ranked is
+-- only reachable from PLAY MULTIPLAYER.
 local function beginAscent()
 	if dailySelected then
 		join("Daily", { scoring = "Crowd", length = 7, topic = "All" })
@@ -145,9 +149,14 @@ local function openShop(tab: string?)
 	Shop.open(tab, if phase == "Round" then { roomId = room, promptId = promptId } else nil)
 end
 
-local function openMultiplayer()
+local rankedQueue: { since: number }? = nil
+local multiContext: Multiplayer.Context? = nil
+local function openMultiplayer(tab: string?)
 	startOverlay()
-	modal = Multiplayer.open(overlays, closeModal, {
+	local context: Multiplayer.Context
+	context = {
+		tab = tab,
+		queue = rankedQueue,
 		info = info,
 		profile = profile,
 		lastCode = lastCode,
@@ -171,15 +180,11 @@ local function openMultiplayer()
 		joinRoom = function(id: number)
 			Remotes.JoinRoom:FireServer(id)
 		end,
-		ranked = function()
-			-- Ranked 1v1 pairing is not live yet, so this starts the ranked solo climb the
-			-- lobby RANKED pill uses (endless shape, cosmetic-only perks).
-			local nextSelection = table.clone(selection)
-			nextSelection.length = 0
-			dailySelected = false
-			applySelection(nextSelection)
-			closeModal()
-			join("Solo", nextSelection)
+		findMatch = function()
+			Remotes.Ranked:FireServer("queue")
+		end,
+		cancelQueue = function()
+			Remotes.Ranked:FireServer("cancel")
 		end,
 		shop = function()
 			openShop()
@@ -187,7 +192,9 @@ local function openMultiplayer()
 		sound = function()
 			toggleSound()
 		end,
-	})
+	}
+	multiContext = context
+	modal = Multiplayer.open(overlays, closeModal, context)
 	-- Full-screen view over the scenery: the lobby and mascot step aside until it closes.
 	phaseLayer.Visible, mascotLayer.Visible = false, false
 end
@@ -293,9 +300,7 @@ local home = Home.create(phaseLayer, {
 	mode = function(mode: string)
 		dailySelected = mode == "Daily"
 		local nextSelection = table.clone(selection)
-		if mode == "Ranked" then
-			nextSelection.length = 0
-		elseif mode == "Classic" and nextSelection.length == 0 then
+		if nextSelection.length == 0 then
 			nextSelection.length = 7
 		end
 		applySelection(nextSelection)
@@ -705,6 +710,10 @@ local function show(nextPhase: string, payload: { [string]: any })
 	if phase == "Home" then
 		info, score = payload, 0
 		setClimb(0, 3, false, 0)
+		if pendingRankedTab then
+			pendingRankedTab = false
+			task.defer(openMultiplayer, "ranked")
+		end
 	elseif phase == "Gather" or phase == "Queued" then
 		score = 0
 		setClimb(0, 3, false, 0)
@@ -793,6 +802,12 @@ local function show(nextPhase: string, payload: { [string]: any })
 			goHome,
 			if payload.daily
 				then nil
+				elseif payload.ranked then function()
+					-- Ranked "again" re-queues and shows the RANKED tab with the live search.
+					pendingRankedTab = true
+					Remotes.Ranked:FireServer("queue")
+					goHome()
+				end
 				else function()
 					join(payload.kind, rematch)
 				end
@@ -840,7 +855,30 @@ observe(Remotes.Profile.OnClientEvent:Connect(function(value: { [string]: any })
 	if roundView then
 		roundView.theme(profile.equippedTheme or "Parchment")
 	end
+	if multiContext then
+		multiContext.profile = profile
+		Multiplayer.ranked()
+	end
+	-- Last month's ranked rewards: shown once, until the server hears the acknowledgement.
+	local claim = value.seasonClaim
+	if claim and claimShown ~= claim.season then
+		claimShown = claim.season
+		local shade: Frame
+		shade = RankedUi.claim(overlays, claim, function()
+			shade:Destroy()
+			Remotes.Ranked:FireServer("ack")
+		end)
+	end
 	updateStats()
+end))
+observe(Remotes.Ranked.OnClientEvent:Connect(function(kind: string, data: any)
+	if kind == "queue" then
+		rankedQueue = data
+		if multiContext then
+			multiContext.queue = data
+			Multiplayer.ranked()
+		end
+	end
 end))
 observe(Remotes.Emote.OnClientEvent:Connect(function(userId: number, id: string)
 	if userId == player.UserId then

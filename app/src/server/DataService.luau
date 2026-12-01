@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local Config = require(Shared.Config)
 local Remotes = require(Shared.Remotes)
+local Ranked = require(Shared.Ranked)
 
 type Lock = { jobId: string, time: number }
 -- Today's Daily climb. `round` counts prompts already shown, so leaving never rerolls one.
@@ -47,6 +48,7 @@ export type Data = {
 	tokens: { [string]: number },
 	processedReceipts: { [string]: boolean },
 	daily: DailyProgress,
+	ranked: Ranked.Record,
 	lastWriteId: string?,
 	lock: Lock?,
 }
@@ -60,6 +62,7 @@ type Profile = {
 	closing: boolean,
 	pending: Write?,
 	pendingMascot: string?,
+	seasonClaim: Ranked.Claim?, -- shown once in the client, kept until it acknowledges
 }
 
 local DataService = { onLoad = function() end, onRemoving = function(_player: Player) end }
@@ -203,6 +206,7 @@ local function migrate(raw: any): Data
 			done = rawDaily.done == true,
 			tierCounts = dailyCounts,
 		},
+		ranked = Ranked.read(raw.ranked, Ranked.seasonKey(os.time())),
 	}
 end
 
@@ -315,6 +319,8 @@ function DataService.sendProfile(player: Player)
 		passes = passes[player] or {},
 		pendingMascot = profile.pendingMascot ~= nil,
 		saving = profile.canSave,
+		ranked = data.ranked,
+		seasonClaim = profile.seasonClaim,
 	})
 end
 
@@ -556,6 +562,7 @@ local function load(player: Player)
 	if DataService.hasPass(player, "TungTungSahur") then
 		grantMascot(data, "TungTungSahur")
 	end
+	DataService.rollSeason(player)
 	local folder = Instance.new("Folder")
 	folder.Name = "leaderstats"
 	for _, name in { "Feathers", "Best" } do
@@ -565,6 +572,29 @@ local function load(player: Player)
 	folder.Parent = player
 	DataService.sendProfile(player)
 	DataService.onLoad()
+end
+
+-- Moves the profile into the current UTC season. The old season's reward is paid inside the same
+-- record the next UpdateAsync write stores, and lastRewardedSeason makes a second payout impossible.
+function DataService.rollSeason(player: Player)
+	local profile = profiles[player]
+	if not profile then
+		return
+	end
+	local claim = Ranked.rollSeason(profile.data.ranked, Ranked.seasonKey(os.time()))
+	if claim then
+		profile.data.feathers += claim.feathers
+		profile.seasonClaim = claim
+		task.defer(DataService.save, player)
+	end
+end
+
+function DataService.ackSeasonClaim(player: Player)
+	local profile = profiles[player]
+	if profile and profile.seasonClaim then
+		profile.seasonClaim = nil
+		DataService.sendProfile(player)
+	end
 end
 
 function DataService.addFeathers(player: Player, amount: number): number

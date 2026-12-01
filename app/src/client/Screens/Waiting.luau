@@ -3,10 +3,15 @@
 local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
 local Screen = require(script.Parent.Parent.Screen)
 local Ui = require(script.Parent.Parent.Ui)
+local RankedUi = require(script.Parent.RankedUi)
 
 local Waiting = {}
 
 function Waiting.create(parent: Instance, phase: string, payload: { [string]: any }, home: () -> ())
+	if phase == "Gather" and payload.ranked then
+		-- Ranked 1v1: VS face-off instead of the party card (no Home button; leaving forfeits).
+		return RankedUi.vs(parent, payload)
+	end
 	local card = Screen.panel(parent, {
 		Name = phase,
 		Position = UDim2.fromScale(0.5, 0.74),

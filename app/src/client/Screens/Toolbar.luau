@@ -2,21 +2,10 @@
 
 local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
 local Screen = require(script.Parent.Parent.Screen)
+local Ui = require(script.Parent.Parent.Ui)
 
 local patterns: { [string]: { string } } = {
 	Sound = { "...#....", "..##.#..", "####..#.", "####.#..", "####..#.", "..##.#..", "...#...." },
-	-- 9x9 cog: eight teeth around a hollow ring, so it still reads as a gear at 27px.
-	Settings = {
-		"..##.##..",
-		"..#####..",
-		".###.###.",
-		"##.....##",
-		"#...#...#",
-		"##.....##",
-		".###.###.",
-		"..#####..",
-		"..##.##..",
-	},
 	Help = { ".####.", "##..##", "....##", "..###.", "..##..", "......", "..##.." },
 	Limited = { "...#...", "...#...", "..###..", "#######", ".#####.", ".##.##.", ".#...#." },
 	Trade = { "....#..", "######.", "....#..", "..#....", ".######", "..#...." },
@@ -67,8 +56,54 @@ function Toolbar.control(parent: Instance, name: string, action: () -> ()): Text
 		Size = UDim2.fromOffset(44, 44),
 		BackgroundColor3 = Theme.Slate,
 	})
-	Toolbar.symbol(button, name, Theme.InkOnDark, UDim2.fromScale(0.5, 0.5))
+	if name == "Settings" then
+		Toolbar.gear(button)
+	else
+		Toolbar.symbol(button, name, Theme.InkOnDark, UDim2.fromScale(0.5, 0.5))
+	end
 	return button
+end
+
+-- Crisp vector cog: eight symmetric rounded teeth under a light ring with a hollow centre, each edge
+-- traced by a thin dark stroke so it reads cleanly on the navy button at any DPI.
+function Toolbar.gear(parent: GuiObject): Frame
+	local fill, edge = Color3.fromHex("#E6EAF2"), Color3.fromHex("#0F172A")
+	local root = Screen.frame(parent, {
+		Name = "Gear",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(28, 28),
+	})
+	local function disc(size: number, color: Color3, z: number): Frame
+		local frame = Screen.frame(root, {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromOffset(size, size),
+			BackgroundTransparency = 0,
+			BackgroundColor3 = color,
+			ZIndex = z,
+		})
+		Ui.make("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = frame })
+		Ui.make("UIStroke", { Color = edge, Thickness = 1, Transparency = 0.25, Parent = frame })
+		return frame
+	end
+	for i = 0, 7 do
+		local angle = math.rad(i * 45)
+		local tooth = Screen.frame(root, {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, math.sin(angle) * 11, 0.5, -math.cos(angle) * 11),
+			Size = UDim2.fromOffset(7, 8),
+			Rotation = i * 45,
+			BackgroundTransparency = 0,
+			BackgroundColor3 = fill,
+			ZIndex = 1,
+		})
+		Ui.make("UICorner", { CornerRadius = UDim.new(0, 2), Parent = tooth })
+		Ui.make("UIStroke", { Color = edge, Thickness = 1, Transparency = 0.25, Parent = tooth })
+	end
+	disc(20, fill, 2)
+	disc(8, Theme.Slate, 3)
+	return root
 end
 
 function Toolbar.sound(parent: Instance, action: () -> ())

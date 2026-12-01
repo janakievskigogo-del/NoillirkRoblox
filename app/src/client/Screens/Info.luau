@@ -71,7 +71,7 @@ function Info.open(parent: Instance, close: () -> ()): Frame
 			"Every point lifts you 20 m. A perfect 7-prompt run is 700 points, or 14,000 m.",
 			"Daily: the same 7 prompts for everyone, one attempt per UTC day. Leave and come back to resume.",
 			"Classic: 7 prompts (or 10, 15, 20), 25 seconds each, play as often as you like.",
-			"Ranked: 3 balloons. A pass or timeout pops one; a Sky High answer gives one back.",
+			"Ranked (PLAY MULTIPLAYER): 1v1, 7 prompts. Win RP to climb from Breeze to True Noillirk.",
 		}
 	do
 		local row = Screen.row(scroll, 50)

@@ -19,6 +19,9 @@ local Daily = require(Shared.Daily)
 local DataService = require(script.Parent.DataService)
 local PromptDeck = require(script.Parent.PromptDeck)
 local Perks = require(Shared.Perks)
+local Ranked = require(Shared.Ranked)
+local Topics = require(Shared.Topics)
+local RankedService = require(script.Parent.RankedService)
 
 type State = {
 	perk: Perks.Perk?,
@@ -72,6 +75,11 @@ type Room = {
 	closed: boolean,
 	standings: { Standing },
 	worker: thread?,
+	-- Ranked 1v1 only: both climbers as shown on the VS face-off, the forfeiting player, and players
+	-- whose RP was already settled (left during the final reveal).
+	ranked: { { userId: number, name: string, display: string, mascot: string, rp: number, label: string } }?,
+	forfeit: Player?,
+	rankedSettled: { [Player]: boolean }?,
 }
 
 local RoundService = {}
@@ -143,7 +151,7 @@ end
 local function newState(room: Room, player: Player): State
 	local data = DataService.get(player)
 	local perk: Perks.Perk? = nil
-	if data and Perks.enabled(room.kind) then
+	if data and Perks.enabled(if room.ranked then "Ranked" else room.kind) then
 		local mascot = if room.daily then data.daily.perkMascot else data.equippedMascot
 		perk = Perks.forMascot(mascot)
 	end
@@ -193,6 +201,7 @@ local function publicRoom(room: Room): { [string]: any }
 		endsAt = room.endsAt,
 		promptId = room.promptId,
 		code = room.code,
+		ranked = room.ranked,
 	}
 end
 
@@ -244,6 +253,7 @@ local function homeInfo(excluding: Player?): { [string]: any }
 		online = online,
 		climbing = climbing,
 		standings = standings,
+		boards = RankedService.leaderboards(),
 		party = party ~= nil,
 		rooms = list,
 	}
@@ -784,7 +794,9 @@ local function reveal(room: Room, prompt: Prompts.Prompt)
 		RoundService.refreshHome()
 	end
 	waitFor(room, function()
-		return room.advance or ((room.kind == "Party" or finalRound(room)) and now() >= room.endsAt)
+		return room.advance
+			or room.forfeit ~= nil
+			or ((room.kind == "Party" or finalRound(room)) and now() >= room.endsAt)
 	end)
 end
 
@@ -836,6 +848,9 @@ local function playRound(room: Room)
 		end
 	end
 	waitFor(room, function()
+		if room.forfeit then
+			return true
+		end
 		local time = now()
 		for _, state in room.states do
 			if not state.action and time < state.answerEndsAt then
@@ -844,7 +859,7 @@ local function playRound(room: Room)
 		end
 		return true
 	end)
-	if not room.closed then
+	if not room.closed and not room.forfeit then
 		reveal(room, prompt)
 	end
 end
@@ -868,20 +883,63 @@ local function finishRun(room: Room, player: Player, state: State): (number, boo
 	return feathers, won
 end
 
+-- Ranked outcome for one climber: a forfeit decides it, otherwise the higher score wins.
+local function rankedOutcome(room: Room, player: Player): (string, number, string)
+	local opponent = { userId = 0, rp = Ranked.START_RP, name = "Opponent" }
+	for _, entry in room.ranked or {} do
+		if entry.userId ~= player.UserId then
+			opponent = { userId = entry.userId, rp = entry.rp, name = entry.name }
+		end
+	end
+	if room.forfeit then
+		return if room.forfeit == player then "loss" else "win", opponent.rp, opponent.name
+	end
+	local mine, theirs = 0, 0
+	for _, row in room.standings do
+		if row.userId == player.UserId then
+			mine = row.score
+		elseif row.userId == opponent.userId then
+			theirs = row.score
+		end
+	end
+	return if mine > theirs then "win" elseif mine < theirs then "loss" else "draw",
+		opponent.rp,
+		opponent.name
+end
+
 local function results(room: Room)
 	room.phase = "Results"
-	local mode: "DAILY" | "ENDLESS" | "PARTY" | "CLASSIC" = if room.daily
-		then "DAILY"
+	local mode: "DAILY" | "ENDLESS" | "PARTY" | "CLASSIC" | "RANKED" = if room.ranked
+		then "RANKED"
+		elseif room.daily then "DAILY"
 		elseif room.settings.length == 0 then "ENDLESS"
 		elseif room.kind == "Party" then "PARTY"
 		else "CLASSIC"
-	local curve = Config.Percentile[mode]
+	local curve = Config.Percentile[mode] or Config.Percentile.PARTY
 	for player in room.members do
 		local state = room.states[player]
+		if not state and room.ranked then
+			-- The opponent forfeited before the first prompt: still a ranked win.
+			state = newState(room, player)
+			room.states[player] = state
+		end
 		if not state then
 			continue
 		end
+		local rankedView: { [string]: any }? = nil
+		if room.ranked and not (room.rankedSettled or {})[player] then
+			local result, opponentRp, opponentName = rankedOutcome(room, player)
+			rankedView = RankedService.settle(player, opponentRp, result)
+			if rankedView then
+				rankedView.opponent = opponentName
+				rankedView.forfeit = room.forfeit ~= nil
+			end
+		end
 		local feathers, won = finishRun(room, player, state)
+		if rankedView then
+			won = rankedView.result == "win"
+			feathers += rankedView.feathers
+		end
 		local profile = DataService.get(player)
 		local prompts = if room.daily then room.round else #state.rounds
 		local percentile, z = Percentile.calculate(state.altitude, curve.mean, curve.sd)
@@ -906,14 +964,16 @@ local function results(room: Room)
 			feathers = feathers,
 			won = won,
 			daily = room.daily ~= nil,
+			ranked = rankedView,
 		}
+		RankedService.publish(player)
 		send(room, player)
 		DataService.sendProfile(player)
 		task.defer(DataService.save, player)
 	end
 	local queued = {}
 	for player in room.members do
-		if not room.states[player] then
+		if not room.states[player] and not room.ranked then
 			table.insert(queued, player)
 		end
 	end
@@ -927,10 +987,14 @@ end
 local function play(room: Room)
 	if room.kind == "Party" then
 		waitFor(room, function()
-			return now() >= room.endsAt
+			return now() >= room.endsAt or room.forfeit ~= nil
 		end)
 	end
-	while not room.closed and (room.settings.length == 0 or room.round < room.settings.length) do
+	while
+		not room.closed
+		and not room.forfeit
+		and (room.settings.length == 0 or room.round < room.settings.length)
+	do
 		playRound(room)
 		if room.finish then
 			break
@@ -942,6 +1006,7 @@ local function play(room: Room)
 end
 
 function RoundService.join(player: Player, kind: any, rawSettings: any)
+	RankedService.cancel(player)
 	local settings = RunSettings.read(rawSettings)
 	if
 		not settings
@@ -1133,6 +1198,7 @@ end
 
 -- Joins an open public room picked from the room list.
 function RoundService.joinRoom(player: Player, id: any)
+	RankedService.cancel(player)
 	if type(id) ~= "number" or not DataService.get(player) or rooms[player] then
 		return
 	end
@@ -1161,6 +1227,7 @@ function RoundService.joinRoom(player: Player, id: any)
 end
 
 function RoundService.joinCode(player: Player, rawCode: any)
+	RankedService.cancel(player)
 	if type(rawCode) ~= "string" then
 		Remotes.Notice:FireClient(player, "Party codes have six digits.")
 		return
@@ -1241,7 +1308,24 @@ local function leave(player: Player): boolean
 	local settled = false
 	local state = room.states[player]
 	local prompt = room.prompt
-	if state then
+	local decided = room.phase == "Reveal" and finalRound(room)
+	if room.ranked and not room.closed and room.phase ~= "Results" and not room.forfeit then
+		if decided and state then
+			-- The final reveal already fixed the result: settle it now instead of forfeiting.
+			local result, opponentRp = rankedOutcome(room, player)
+			RankedService.settle(player, opponentRp, result)
+			finishRun(room, player, state)
+			local settledSet = room.rankedSettled or {}
+			settledSet[player] = true
+			room.rankedSettled = settledSet
+		else
+			-- Leaving mid-match is a forfeit loss; the opponent is awarded the win.
+			room.forfeit = player
+			room.finish = true
+			RankedService.forfeit(player)
+		end
+		settled = true
+	elseif state then
 		if room.phase == "Round" and prompt and state.action then
 			settleRound(room, prompt, player, state)
 			table.insert(room.departed, { name = player.DisplayName, rank = state.rank })
@@ -1273,6 +1357,73 @@ function RoundService.leave(player: Player)
 	DataService.sendProfile(player) -- also refreshes the lobby's Daily resume status
 	Remotes.State:FireClient(player, "Home", homeInfo())
 	RoundService.refreshHome()
+end
+
+function RoundService.busy(player: Player): boolean
+	return rooms[player] ~= nil
+end
+
+-- Ranked 1v1: seven shared prompts from one random topic, a fixed 25 s clock, cosmetic-only perks,
+-- and a VS face-off during the short gather phase.
+function RoundService.startRanked(a: Player, b: Player)
+	local dataA, dataB = DataService.get(a), DataService.get(b)
+	if rooms[a] or rooms[b] or not dataA or not dataB then
+		return
+	end
+	local topics = {}
+	for id in Topics.Labels do
+		if id ~= "All" then
+			table.insert(topics, id)
+		end
+	end
+	table.sort(topics)
+	local vs = {}
+	for _, pair in { { a, dataA }, { b, dataB } } do
+		local player, data = pair[1] :: Player, pair[2] :: any
+		table.insert(vs, {
+			userId = player.UserId,
+			name = player.Name,
+			display = player.DisplayName,
+			mascot = data.equippedMascot,
+			rp = data.ranked.rp,
+			label = Ranked.label(data.ranked.rp),
+		})
+	end
+	nextRoomId += 1
+	local room: Room = {
+		id = nextRoomId,
+		kind = "Party",
+		code = nil,
+		host = a.DisplayName,
+		settings = {
+			scoring = "Crowd",
+			length = Ranked.ROUNDS,
+			topic = topics[math.random(#topics)],
+			seconds = Ranked.SECONDS,
+		},
+		members = { [a] = true, [b] = true },
+		states = {},
+		departed = {},
+		deck = PromptDeck.new(Prompts),
+		phase = "Gather",
+		endsAt = now() + Config.RankedVsSeconds,
+		round = 0,
+		prompt = nil,
+		promptId = "",
+		advance = false,
+		finish = false,
+		closed = false,
+		standings = {},
+		worker = nil,
+		ranked = vs,
+	}
+	rooms[a], rooms[b] = room, room
+	broadcast(room)
+	altitude(room)
+	RoundService.refreshHome()
+	local worker = coroutine.create(play)
+	room.worker = worker
+	task.spawn(worker, room)
 end
 
 function RoundService.playerRemoving(player: Player)

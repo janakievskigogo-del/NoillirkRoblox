@@ -11,6 +11,7 @@ local RoundService = require(script.RoundService)
 local ShopService = require(script.ShopService)
 local MonetizationService = require(script.MonetizationService)
 local EmoteService = require(script.EmoteService)
+local RankedService = require(script.RankedService)
 
 -- Token bucket per player shared by every client -> server remote, except Leave, which has its own
 -- bucket so spamming guesses or settings can never block a player from exiting a run.
@@ -64,9 +65,11 @@ on("Equip", ShopService.equip)
 on("Emote", EmoteService.play)
 on("Product", MonetizationService.request)
 on("Redeem", RoundService.redeem)
+on("Ranked", RankedService.request)
 redeem.Parent = Remotes.Product.Parent
 
 RoundService.start()
+RankedService.start(RoundService.busy, RoundService.startRanked)
 DataService.onLoad = RoundService.refreshHome
 DataService.onRemoving = RoundService.playerRemoving
 DataService.start()

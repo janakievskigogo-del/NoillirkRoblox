@@ -9,6 +9,7 @@ local Theme = require(Shared.Theme)
 local Bands = require(script.Parent.Parent.World.Bands)
 local Screen = require(script.Parent.Parent.Screen)
 local Ui = require(script.Parent.Parent.Ui)
+local RankedUi = require(script.Parent.RankedUi)
 local Toolbar = require(script.Parent.Toolbar)
 
 type RoundResult = { n: number, prompt: string, tier: string?, answer: string?, points: number }
@@ -418,7 +419,9 @@ function Results.create(parent: Instance, payload: { [string]: any }, home: () -
 		end)
 	end
 	local headline: string
-	if mode == "RANKED" then
+	if payload.ranked then
+		headline = `RANKED 1V1 • VS {string.upper(payload.ranked.opponent or "OPPONENT")}`
+	elseif mode == "RANKED" then
 		local unit = if payload.prompts == 1 then "PROMPT" else "PROMPTS"
 		headline = if payload.prompts
 			then `RANKED CLIMB • {Screen.format(payload.prompts)} {unit}`
@@ -448,7 +451,9 @@ function Results.create(parent: Instance, payload: { [string]: any }, home: () -
 		})
 		Ui.corner(5).Parent = tag
 	end
-	if mode == "PARTY" and payload.standings and #payload.standings > 0 then
+	if payload.ranked then
+		RankedUi.result(header, payload.ranked).LayoutOrder = 2
+	elseif mode == "PARTY" and payload.standings and #payload.standings > 0 then
 		standingsList(header, payload.standings, payload.won == true).LayoutOrder = 2
 	end
 

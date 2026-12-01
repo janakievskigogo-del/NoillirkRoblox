@@ -1,6 +1,6 @@
 --!strict
 -- PLAY TOGETHER: full-screen multiplayer lobby over the scenery. ROOMS (create, join by code, quick join,
--- open public rooms busiest first) and LEADERBOARD tabs, plus a CREATE A ROOM setup view.
+-- open public rooms busiest first), LEADERBOARD and RANKED (1v1 queue) tabs, plus a CREATE A ROOM view.
 -- The server validates every action; the client only pre-checks input.
 
 local GuiService = game:GetService("GuiService")
@@ -13,6 +13,8 @@ local Theme = require(Shared.Theme)
 local Screen = require(script.Parent.Parent.Screen)
 local Ui = require(script.Parent.Parent.Ui)
 local Toolbar = require(script.Parent.Toolbar)
+local RankedUi = require(script.Parent.RankedUi)
+local Ranked = require(Shared.Ranked)
 
 export type Context = {
 	info: { [string]: any },
@@ -22,13 +24,17 @@ export type Context = {
 	create: (length: number, seconds: number, private: boolean) -> (),
 	joinCode: (string) -> (),
 	joinRoom: (number) -> (),
-	ranked: () -> (),
+	findMatch: () -> (),
+	cancelQueue: () -> (),
+	queue: { since: number }?,
+	tab: string?,
 	shop: () -> (),
 	sound: () -> (),
 }
 
 local Multiplayer = {}
 local refresher: ((info: { [string]: any }) -> ())? = nil
+local rankedRefresher: (() -> ())? = nil
 
 local function text(parent: Instance, value: string, props: { [string]: any }?): TextLabel
 	local values: { [string]: any } = {
@@ -162,7 +168,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	local tabRow = Screen.frame(main, { Position = UDim2.fromOffset(0, 52), Size = UDim2.new(1, 0, 0, 44) })
 	local roomsTab = Screen.button(tabRow, "ROOMS", function() end, { Name = "RoomsTab" })
 	local boardTab = Screen.button(tabRow, "LEADERBOARD", function() end, { Name = "LeaderboardTab" })
-	local rankedTab = Screen.button(tabRow, "RANKED 1V1", function() end, { Name = "RankedTab" })
+	local rankedTab = Screen.button(tabRow, "RANKED", function() end, { Name = "RankedTab" })
 	Screen.columns(tabRow, { roomsTab, boardTab, rankedTab }, 8)
 	local body = Screen.scroll(main, UDim2.new(1, 0, 1, -104), UDim2.fromOffset(0, 104))
 	Screen.stack(body, 2, 8)
@@ -177,8 +183,11 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	local createScroll = Screen.scroll(create, UDim2.fromScale(1, 1))
 	Screen.stack(createScroll, 2, 8)
 
-	local tab = "rooms"
+	local tab = context.tab or "rooms"
 	local info = context.info
+	local board = "altitude"
+	local showRewards = false
+	local cleanup: (() -> ())? = nil
 
 	local function paintTabs()
 		for name, button in { rooms = roomsTab, board = boardTab, ranked = rankedTab } do
@@ -190,7 +199,12 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		end
 	end
 
-	local function renderBody()
+	local renderBody: () -> ()
+	function renderBody()
+		if cleanup then
+			cleanup()
+			cleanup = nil
+		end
 		for _, child in body:GetChildren() do
 			if child:IsA("GuiObject") then
 				child:Destroy()
@@ -198,89 +212,80 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		end
 		paintTabs()
 		if tab == "ranked" then
-			header(body, "RANKED 1V1", {
-				Size = UDim2.new(1, 0, 0, 28),
-				MaxTextSize = 22,
-				Font = Theme.Title,
-				TextStrokeTransparency = 0.35,
-			})
-			text(body, "Cosmetic perks only. Same prompts, same clock, one climber per room.", {
-				Size = UDim2.new(1, 0, 0, 34),
-				MaxTextSize = 13,
-				TextWrapped = true,
-				TextXAlignment = Enum.TextXAlignment.Left,
-				TextColor3 = Color3.new(1, 1, 1),
-			})
-			local rankedShown = 0
-			for rank, entry in info.standings or {} do
-				if (entry.altitude or 0) > 0 and rankedShown < 5 then
-					rankedShown += 1
-					local row = card(body, { Size = UDim2.new(1, -4, 0, 40) })
-					text(row, `#{rank}`, {
-						Size = UDim2.fromOffset(46, 40),
-						TextColor3 = Theme.LobbyCoral,
-					})
-					text(row, tostring(entry.name), {
-						Position = UDim2.fromOffset(50, 0),
-						Size = UDim2.new(1, -160, 1, 0),
-						TextXAlignment = Enum.TextXAlignment.Left,
-						Font = Theme.BodyBold,
-						MaxTextSize = 16,
-					})
-					text(row, `{Screen.format(entry.altitude)} m`, {
-						AnchorPoint = Vector2.new(1, 0),
-						Position = UDim2.new(1, -10, 0, 0),
-						Size = UDim2.fromOffset(100, 40),
-					})
-				end
-			end
-			if rankedShown == 0 then
-				text(body, "No ranked climbs on this server yet. Be the first on the board.", {
-					Size = UDim2.new(1, 0, 0, 40),
-					TextWrapped = true,
-					TextColor3 = Color3.new(1, 1, 1),
-				})
-			end
-			primary(body, "CLIMB RANKED SOLO", function()
-				context.ranked()
-			end, { Name = "RankedSolo" })
-			text(body, "Pairing two climbers lands here next; solo ranked climbs feed the same board.", {
-				Size = UDim2.new(1, 0, 0, 34),
-				MaxTextSize = 12,
-				TextWrapped = true,
-				TextXAlignment = Enum.TextXAlignment.Left,
-				TextColor3 = Color3.new(1, 1, 1),
+			cleanup = RankedUi.tab(body, {
+				ranked = context.profile and context.profile.ranked,
+				queue = context.queue,
+				showRewards = showRewards,
+				findMatch = context.findMatch,
+				cancel = context.cancelQueue,
+				toggleRewards = function()
+					showRewards = not showRewards
+					renderBody()
+				end,
+				primary = primary,
 			})
 			return
 		end
 		if tab == "board" then
-			header(body, "TOP ALTITUDES", { Size = UDim2.new(1, 0, 0, 28), MaxTextSize = 17 })
-			local shown = 0
-			for rank, entry in info.standings or {} do
-				if (entry.altitude or 0) > 0 then
-					shown += 1
-					local row = card(body, { Size = UDim2.new(1, -4, 0, 40) })
-					text(
-						row,
-						tostring(rank),
-						{ Size = UDim2.fromOffset(34, 40), TextColor3 = Theme.LobbyCoral }
-					)
-					text(row, tostring(entry.name), {
-						Position = UDim2.fromOffset(38, 0),
-						Size = UDim2.new(1, -150, 1, 0),
-						TextXAlignment = Enum.TextXAlignment.Left,
-						Font = Theme.BodyBold,
-						MaxTextSize = 16,
-					})
-					text(row, `{Screen.format(entry.altitude)} m`, {
+			local switch = Screen.row(body, 44)
+			local altitudeButton = Screen.button(switch, "TOP ALTITUDES", function()
+				board = "altitude"
+				renderBody()
+			end, { Name = "TopAltitudes" })
+			local rankedButton = Screen.button(switch, "RANKED TOP 100", function()
+				board = "ranked"
+				renderBody()
+			end, { Name = "RankedTop" })
+			Screen.columns(switch, { altitudeButton, rankedButton }, 8)
+			for name, button in { altitude = altitudeButton, ranked = rankedButton } do
+				Screen.buttonColors(
+					button,
+					if board == name then Theme.LobbyCoral else Theme.LobbyNavy,
+					Color3.new(1, 1, 1)
+				)
+			end
+			local rows = ((info.boards or {}) :: any)[board] or {}
+			for rank, entry in rows do
+				local mine = entry.userId == Players.LocalPlayer.UserId
+				local row = card(
+					body,
+					{ Size = UDim2.new(1, -4, 0, 40), BackgroundTransparency = if mine then 0.1 else 0.35 }
+				)
+				row.Name = "Row" .. rank
+				text(row, tostring(rank), { Size = UDim2.fromOffset(40, 40), TextColor3 = Theme.LobbyCoral })
+				local nameLeft = 42
+				if board == "ranked" then
+					RankedUi.emblem(row, Ranked.tierIndex(entry.value), 33).Position = UDim2.fromOffset(42, 4)
+					nameLeft = 80
+				end
+				text(row, tostring(entry.name), {
+					Position = UDim2.fromOffset(nameLeft, 0),
+					Size = UDim2.new(1, -nameLeft - 128, 1, 0),
+					TextXAlignment = Enum.TextXAlignment.Left,
+					Font = Theme.BodyBold,
+					MaxTextSize = 16,
+					TextColor3 = if mine then Theme.Gold else Color3.new(1, 1, 1),
+				})
+				text(
+					row,
+					if board == "ranked"
+						then `{Screen.format(entry.value)} RP`
+						else `{Screen.format(entry.value)} m`,
+					{
 						AnchorPoint = Vector2.new(1, 0),
 						Position = UDim2.new(1, -8, 0, 0),
-						Size = UDim2.fromOffset(100, 40),
-					})
-				end
+						Size = UDim2.fromOffset(118, 40),
+					}
+				)
 			end
-			if shown == 0 then
-				text(body, "No best altitudes on this server yet.", { Size = UDim2.new(1, 0, 0, 44) })
+			if #rows == 0 then
+				text(
+					body,
+					if board == "ranked"
+						then "No ranked matches this season yet. Win one to take #1."
+						else "No best altitudes yet.",
+					{ Size = UDim2.new(1, 0, 0, 44) }
+				)
 			end
 			return
 		end
@@ -608,10 +613,25 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 			renderBody()
 		end
 	end
+	rankedRefresher = function()
+		if main.Visible and tab == "ranked" then
+			renderBody()
+		end
+	end
 	root.Destroying:Once(function()
-		refresher = nil
+		refresher, rankedRefresher = nil, nil
+		if cleanup then
+			cleanup()
+		end
 	end)
 	return root
+end
+
+-- The queue and the ranked record change while the screen is open; re-render the RANKED tab.
+function Multiplayer.ranked()
+	if rankedRefresher then
+		rankedRefresher()
+	end
 end
 
 function Multiplayer.refresh(info: { [string]: any })

@@ -1,5 +1,5 @@
 --!strict
--- Snail (Uncommon): spiral amber shell, leaf on top, swaying eye stalks.
+-- Snail (TREETOP): spiral amber shell, leaf on top, swaying eye stalks.
 -- Ascent: the body stretches and the shell rocks a few degrees.
 local Pixel = require(script.Parent.Pixel)
 

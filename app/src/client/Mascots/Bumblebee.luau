@@ -1,5 +1,5 @@
 --!strict
--- Bumblebee (Rare): gold and black striped body, small dark head, clear paired wings.
+-- Bumblebee (KITE): gold and black striped body, small dark head, clear paired wings.
 -- Ascent: the body pitches up and the wings beat faster, but never at a strobing rate.
 local Pixel = require(script.Parent.Pixel)
 

@@ -16,6 +16,10 @@ export type DailyProgress = {
 	round: number,
 	score: number,
 	altitude: number,
+	bestBeforeRun: number?,
+	perkMascot: string?,
+	cushionUsed: boolean,
+	feathers: number,
 	done: boolean,
 	tierCounts: { [string]: number },
 }
@@ -190,6 +194,12 @@ local function migrate(raw: any): Data
 			round = math.min(numberOr(rawDaily.round, 0), 100),
 			score = numberOr(rawDaily.score, 0),
 			altitude = numberOr(rawDaily.altitude, 0),
+			bestBeforeRun = if type(rawDaily.bestBeforeRun) == "number"
+				then numberOr(rawDaily.bestBeforeRun, 0)
+				else nil,
+			perkMascot = if type(rawDaily.perkMascot) == "string" then rawDaily.perkMascot else nil,
+			cushionUsed = rawDaily.cushionUsed == true,
+			feathers = numberOr(rawDaily.feathers, numberOr(rawDaily.altitude, 0)),
 			done = rawDaily.done == true,
 			tierCounts = dailyCounts,
 		},
@@ -212,15 +222,15 @@ local function retry(fn: () -> any): (boolean, any)
 	return false, result
 end
 
-local function grantMascot(data: Data)
-	if not table.find(data.ownedMascots, "TungTungSahur") then
-		table.insert(data.ownedMascots, "TungTungSahur")
+local function grantMascot(data: Data, id: string)
+	if not table.find(data.ownedMascots, id) then
+		table.insert(data.ownedMascots, id)
 	end
 end
 
 function DataService.grantProduct(data: Data, product: string)
 	if product == "TungTungSahurMascot" then
-		grantMascot(data)
+		grantMascot(data, "TungTungSahur")
 	else
 		data.tokens[product] += 1
 	end
@@ -237,6 +247,13 @@ end
 function DataService.canSave(player: Player): boolean
 	local profile = profiles[player]
 	return profile ~= nil and profile.canSave and not profile.closing and not shutdownDeadline
+end
+
+function DataService.grantSummitMascot(player: Player)
+	local data = DataService.get(player)
+	if data then
+		grantMascot(data, "AstralSovereign")
+	end
 end
 
 function DataService.waitForSaveableProfile(player: Player): boolean
@@ -334,7 +351,7 @@ function DataService.setPass(player: Player, name: string)
 	ownedPasses[name] = true
 	local data = DataService.get(player)
 	if data and name == "TungTungSahur" then
-		grantMascot(data)
+		grantMascot(data, "TungTungSahur")
 		profiles[player].pendingMascot = nil
 	end
 	DataService.sendProfile(player)
@@ -386,7 +403,7 @@ local function persist(player: Player, profile: Profile, activeStore: DataStore,
 	if receipt then
 		local stored = migrate(saved)
 		if receipt.product == "TungTungSahurMascot" and table.find(stored.ownedMascots, "TungTungSahur") then
-			grantMascot(profile.data)
+			grantMascot(profile.data, "TungTungSahur")
 			profile.pendingMascot = nil
 		end
 		for name, amount in stored.tokens do
@@ -537,7 +554,7 @@ local function load(player: Player)
 		return
 	end
 	if DataService.hasPass(player, "TungTungSahur") then
-		grantMascot(data)
+		grantMascot(data, "TungTungSahur")
 	end
 	local folder = Instance.new("Folder")
 	folder.Name = "leaderstats"

@@ -24,6 +24,7 @@ local builders: { [string]: Pixel.Builder } = {
 	VoidCore = require(script.VoidCore),
 	RedBalloon = require(script.RedBalloon),
 	TungTungSahur = require(script.TungTungSahur),
+	AstralSovereign = require(script.AstralSovereign),
 }
 return function(parent: Instance, id: string): (Frame, Pixel.Animate)
 	return (builders[id] or builders.Capybara)(parent)

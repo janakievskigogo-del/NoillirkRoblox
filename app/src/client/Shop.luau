@@ -8,6 +8,7 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local Catalog = require(Shared.Catalog)
+local Perks = require(Shared.Perks)
 local Config = require(Shared.Config)
 local Remotes = require(Shared.Remotes)
 local Theme = require(Shared.Theme)
@@ -59,6 +60,13 @@ local BOOSTS = {
 local FILTERS = { "ALL", "EMOTES", "OWNED", "BALLOONS", "THEMES", "BOOSTS" }
 local SECTION_TO_FILTER =
 	{ Mascots = "ALL", Emotes = "EMOTES", Skins = "BALLOONS", Themes = "THEMES", Boosts = "BOOSTS" }
+local OWNERSHIP_KEYS: { [string]: string } =
+	{ Mascot = "ownedMascots", Emote = "ownedEmotes", Skin = "ownedSkins", Theme = "ownedThemes" }
+local PRISMATIC_COLORS = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromHex("#FACC15")),
+	ColorSequenceKeypoint.new(0.5, Color3.fromHex("#EC4899")),
+	ColorSequenceKeypoint.new(1, Color3.fromHex("#38BDF8")),
+})
 
 local holder: Frame
 local profile: { [string]: any }? = nil
@@ -72,25 +80,45 @@ local function owned(kind: string, id: string): boolean
 	if not profile then
 		return false
 	end
-	local key = if kind == "Mascot"
-		then "ownedMascots"
-		elseif kind == "Emote" then "ownedEmotes"
-		elseif kind == "Skin" then "ownedSkins"
-		else "ownedThemes"
+	local key = OWNERSHIP_KEYS[kind] or "ownedThemes"
 	return table.find(profile[key] or {}, id) ~= nil
+end
+
+local function ownershipChanged(previous: { [string]: any }?, current: { [string]: any }): boolean
+	if not previous then
+		return true
+	end
+	for _, key in OWNERSHIP_KEYS do
+		local before: { string } = previous[key] or {}
+		local after: { string } = current[key] or {}
+		if #before ~= #after then
+			return true
+		end
+		for _, id in before do
+			if not table.find(after, id) then
+				return true
+			end
+		end
+	end
+	return false
 end
 
 local function itemsFor(name: string): { Item }
 	local items: { Item } = {}
-	local function add(kind: string, list: { any })
-		for _, def in list do
+	local function add(kind: string, list: { any }, ownedOnly: boolean?)
+		local entries: { { id: string } } = list
+		for _, def in entries do
+			if ownedOnly and not owned(kind, def.id) then
+				continue
+			end
+			local data = def :: any
 			table.insert(items, {
 				kind = kind,
 				id = def.id,
-				name = def.name or def.text or def.id,
-				price = def.price or 0,
-				rarity = def.rarity,
-				blurb = def.blurb or "",
+				name = data.name or data.text or def.id,
+				price = data.price or 0,
+				rarity = data.rarity,
+				blurb = data.blurb or "",
 				def = def,
 			})
 		end
@@ -106,20 +134,10 @@ local function itemsFor(name: string): { Item }
 	elseif name == "BOOSTS" then
 		add("Boost", BOOSTS)
 	else
-		for _, kind in { "Mascot", "Emote", "Skin", "Theme" } do
-			local list = if kind == "Mascot"
-				then Config.Mascots
-				elseif kind == "Emote" then Config.Emotes
-				elseif kind == "Skin" then Config.Skins
-				else Config.Themes
-			local mine = {}
-			for _, def in list do
-				if owned(kind, def.id) then
-					table.insert(mine, def)
-				end
-			end
-			add(kind, mine)
-		end
+		add("Mascot", Config.Mascots, true)
+		add("Emote", Config.Emotes, true)
+		add("Skin", Config.Skins, true)
+		add("Theme", Config.Themes, true)
 	end
 	return items
 end
@@ -203,6 +221,18 @@ local function action(item: Item): (string, boolean, () -> ())
 		end
 end
 
+local function accentBar(parent: GuiObject, zIndex: number): Frame
+	return Screen.frame(parent, {
+		Name = "TierAccent",
+		Size = UDim2.new(1, 0, 0, 4),
+		BackgroundTransparency = 0,
+		BorderSizePixel = 0,
+		Active = false,
+		Interactable = false,
+		ZIndex = zIndex,
+	})
+end
+
 function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	hideBehind = hide or hideBehind
 	holder = Screen.frame(parent, {
@@ -268,6 +298,11 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	local panel =
 		Screen.panel(holder, { Name = "Details", BackgroundColor3 = Theme.LobbyNavy }, Theme.LobbyCyan)
 	local panelScroll = Screen.scroll(panel, UDim2.fromScale(1, 1))
+	local panelAccent = accentBar(panel, 2)
+	local panelGradient = Instance.new("UIGradient")
+	panelGradient.Color = PRISMATIC_COLORS
+	panelGradient.Enabled = false
+	panelGradient.Parent = panelAccent
 	Screen.stack(panelScroll, 10, 8)
 	local rarityLabel = Screen.label(panelScroll, "", {
 		Size = UDim2.new(1, 0, 0, 16),
@@ -289,6 +324,31 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		TextYAlignment = Enum.TextYAlignment.Top,
 		TextColor3 = Theme.MutedOnDark,
 		MaxTextSize = 15,
+	})
+	local perkTitle = Screen.label(panelScroll, "", {
+		Name = "PerkTitle",
+		Size = UDim2.new(1, 0, 0, 16),
+		Font = Theme.BodyBold,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextColor3 = Theme.Gold,
+		MaxTextSize = 14,
+	})
+	local perkLabel = Screen.label(panelScroll, "", {
+		Name = "Perk",
+		Size = UDim2.new(1, 0, 0, 42),
+		TextWrapped = true,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextYAlignment = Enum.TextYAlignment.Top,
+		TextColor3 = Theme.InkOnDark,
+		MaxTextSize = 13,
+	})
+	local rankedLabel = Screen.label(panelScroll, Perks.RANKED_NOTE, {
+		Name = "RankedNote",
+		Size = UDim2.new(1, 0, 0, 14),
+		Font = Theme.Mono,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextColor3 = Theme.MutedOnDark,
+		MaxTextSize = 11,
 	})
 	local actionButton = Screen.button(
 		panelScroll,
@@ -312,10 +372,10 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	})
 	local extra = Screen.frame(panelScroll, { Name = "Extra", Size = UDim2.new(1, 0, 0, 120) })
 
-	-- Bottom shelf.
+	-- Keep the shelf above the shop-opening toggle catcher, which is a ZIndex 1 sibling.
 	local shelf = Screen.panel(
 		holder,
-		{ Name = "Shelf", AnchorPoint = Vector2.new(0.5, 1), BackgroundColor3 = Theme.LobbyNavy },
+		{ Name = "Shelf", AnchorPoint = Vector2.new(0.5, 1), BackgroundColor3 = Theme.LobbyNavy, ZIndex = 2 },
 		Theme.PromptEdge
 	)
 	local tabs = Screen.frame(shelf, { Position = UDim2.fromOffset(8, 6), Size = UDim2.new(1, -16, 0, 44) })
@@ -331,7 +391,8 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		ScrollBarThickness = 4,
 		ScrollBarImageColor3 = Theme.LobbyCyan,
 	}) :: ScrollingFrame
-	local listLayout = Ui.list(Enum.FillDirection.Horizontal, 6) :: UIListLayout
+	local listLayout =
+		Ui.list(Enum.FillDirection.Horizontal, 6, Enum.HorizontalAlignment.Left) :: UIListLayout
 	listLayout.Parent = strip
 	-- Canvas tracks the real card row width, so the far end has no dead space.
 	listLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
@@ -505,7 +566,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		extra.Size = UDim2.fromScale(1, 0)
 		extraTitle.Text = ""
 		if item.kind == "Mascot" then
-			extraTitle.Text = "ROOM NAMEPLATE"
+			extraTitle.Text = "IN A ROOM"
 			extra.Size = UDim2.new(1, 0, 0, 52)
 			Banner.create(extra, item.id, Players.LocalPlayer.DisplayName, { Size = UDim2.new(1, 0, 0, 48) })
 		elseif item.kind == "Emote" and profile then
@@ -543,16 +604,25 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 
 	local function refreshPanel()
 		local item = selected
+		panel.Visible = item ~= nil
 		if not item then
+			Shop.currentAction = nil
 			return
 		end
 		local label, enabled, run = action(item)
+		local mascot = item.kind == "Mascot"
+		local prismatic = mascot and Catalog.prismatic(item.rarity)
+		panelAccent.Visible = mascot
+		panelAccent.BackgroundColor3 = if prismatic then Color3.new(1, 1, 1) else Catalog.color(item.rarity)
+		panelGradient.Enabled = prismatic
 		rarityLabel.Text = if item.rarity then Catalog.mark(item.rarity) else string.upper(item.kind)
-		rarityLabel.TextColor3 = if item.kind == "Mascot"
-			then item.def.color:Lerp(Color3.new(1, 1, 1), 0.4)
-			else Theme.LobbyCyan
+		rarityLabel.TextColor3 = if item.rarity then Catalog.color(item.rarity) else Theme.LobbyCyan
 		nameLabel.Text = string.upper(item.name)
 		blurbLabel.Text = item.blurb
+		local perk = if mascot then Perks.forTier(item.rarity) else nil
+		perkTitle.Visible, perkLabel.Visible, rankedLabel.Visible = mascot, mascot, mascot
+		perkTitle.Text = if perk then perk.name else ""
+		perkLabel.Text = if perk then perk.text else ""
 		actionButton.Text = label
 		actionButton.Interactable = enabled
 		Screen.buttonColors(
@@ -572,6 +642,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	end)
 
 	local cards: { [string]: { frame: TextButton, price: TextLabel, item: Item } } = {}
+	local shelfGradients: { UIGradient } = {}
 	local function refreshCards()
 		for _, card in cards do
 			local label = action(card.item)
@@ -591,18 +662,21 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	function Shop.select(item: Item)
 		selected = item
 		showStage(item)
+		panelScroll.CanvasPosition = Vector2.zero
 		refreshPanel()
 		refreshCards()
 	end
 
 	local tabButtons: { [string]: TextButton } = {}
-	local function renderShelf()
+	local function renderShelf(preserveSelection: boolean?)
+		local previousSelection = if preserveSelection then selected else nil
 		for _, child in strip:GetChildren() do
 			if child:IsA("GuiObject") then
 				child:Destroy()
 			end
 		end
 		table.clear(cards)
+		table.clear(shelfGradients)
 		strip.CanvasPosition = Vector2.zero
 		for name, button in tabButtons do
 			Screen.buttonColors(
@@ -612,7 +686,15 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 			)
 		end
 		local items = itemsFor(filter)
+		local nextSelection = items[1]
 		for i, item in items do
+			if
+				previousSelection
+				and item.kind == previousSelection.kind
+				and item.id == previousSelection.id
+			then
+				nextSelection = item
+			end
 			local card = Screen.button(strip, "", function()
 				Shop.select(item)
 			end, {
@@ -620,22 +702,40 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 				LayoutOrder = i,
 				Size = UDim2.fromOffset(92, 96),
 				BackgroundColor3 = Theme.SlateRaised,
+				Active = true,
+				Selectable = true,
+				AutoButtonColor = false,
+				ClipsDescendants = true,
+				ZIndex = 4,
+			})
+			local art = Screen.frame(card, {
+				Size = UDim2.fromScale(1, 1),
+				Active = false,
+				Interactable = false,
 			})
 			if item.kind == "Emote" then
 				local mini =
-					Screen.frame(card, { Position = UDim2.fromOffset(46, 42), Size = UDim2.fromOffset(1, 1) })
+					Screen.frame(art, { Position = UDim2.fromOffset(46, 42), Size = UDim2.fromOffset(1, 1) })
 				Ui.make("UIScale", { Scale = 0.55, Parent = mini })
 				local _, animate =
 					buildMascot(mini, if profile then profile.equippedMascot or "Capybara" else "Capybara")
 				animate(0, "idle")
 				EmoteArt.draw(mini, item.id)(0.3)
 			else
-				Preview.add(card, holder, item.kind, item.id, UDim2.fromOffset(46, 38))
+				Preview.add(art, holder, item.kind, item.id, UDim2.fromOffset(46, 38))
+			end
+			for _, child in art:GetDescendants() do
+				if child:IsA("GuiObject") then
+					child.Active = false
+					child.Interactable = false
+				end
 			end
 			Screen.label(card, item.name, {
 				Position = UDim2.fromOffset(2, 62),
 				Size = UDim2.new(1, -4, 0, 16),
 				MaxTextSize = 12,
+				Active = false,
+				Interactable = false,
 				ZIndex = 2,
 			})
 			local price = Screen.label(card, "", {
@@ -644,16 +744,44 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 				Font = Theme.Mono,
 				TextColor3 = Theme.Gold,
 				MaxTextSize = 11,
+				Active = false,
+				Interactable = false,
 				ZIndex = 2,
 			})
+			if item.kind == "Mascot" then
+				local bar = accentBar(card, 3)
+				if Catalog.prismatic(item.rarity) then
+					bar.BackgroundColor3 = Color3.new(1, 1, 1)
+					local gradient = Instance.new("UIGradient")
+					gradient.Color = PRISMATIC_COLORS
+					gradient.Parent = bar
+					table.insert(shelfGradients, gradient)
+				else
+					bar.BackgroundColor3 = Catalog.color(item.rarity)
+				end
+				local perk = Perks.forTier(item.rarity)
+				Screen.label(card, string.upper(perk.name), {
+					Name = "PerkBadge",
+					Position = UDim2.fromOffset(2, 5),
+					Size = UDim2.new(1, -4, 0, 12),
+					Font = Theme.Mono,
+					TextColor3 = Theme.Gold,
+					MaxTextSize = 9,
+					Active = false,
+					Interactable = false,
+					ZIndex = 2,
+				})
+			end
 			cards[item.kind .. ":" .. item.id] = { frame = card, price = price, item = item }
 		end
 		refreshCards()
-		if items[1] then
-			Shop.select(items[1])
+		if nextSelection then
+			Shop.select(nextSelection)
 		else
 			selected = nil
 			clearStage()
+			idleButton.Visible, climbButton.Visible, playButton.Visible = false, false, false
+			refreshPanel()
 		end
 	end
 	for i, name in FILTERS do
@@ -678,15 +806,15 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		if size.X <= 0 then
 			return
 		end
-		local inset = GuiService:GetGuiInset()
-		local top = math.max(inset.Y, 60) + 8
+		local topLeft, bottomRight = GuiService:GetGuiInset()
+		local top = math.max(topLeft.Y, 60) + 8
 		local narrow = size.X < 640
-		back.Position = UDim2.fromOffset(12, top)
+		back.Position = UDim2.fromOffset(math.max(12, topLeft.X), top)
 		title.Position = UDim2.new(0.5, 0, 0, top - 2)
 		subtitle.Position = UDim2.new(0.5, 0, 0, top + 30)
 		subtitle.Visible = not narrow
 		pill.Size = UDim2.fromOffset(if narrow then 130 else 170, 40)
-		pill.Position = UDim2.new(1, -12, 0, top + 2)
+		pill.Position = UDim2.new(1, -math.max(12, bottomRight.X), 0, top + 2)
 		local shelfHeight = 160
 		shelf.Size = UDim2.new(1, -24, 0, shelfHeight)
 		shelf.Position = UDim2.new(0.5, 0, 1, -8)
@@ -701,11 +829,17 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		controls.Size = UDim2.fromOffset(186, 44)
 	end
 	holder:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
-	GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(layout)
+	local insetConnection = GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(layout)
 	layout()
 
 	-- One frame loop, only while the shop is open.
 	local frameConnection: RBXScriptConnection? = nil
+	holder.Destroying:Once(function()
+		insetConnection:Disconnect()
+		if frameConnection then
+			frameConnection:Disconnect()
+		end
+	end)
 	function Shop.setRunning(on: boolean)
 		if frameConnection then
 			frameConnection:Disconnect()
@@ -714,7 +848,17 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		if not on then
 			return
 		end
+		local accentClock = 0
 		frameConnection = RunService.RenderStepped:Connect(function(dt)
+			accentClock += dt
+			local offset =
+				Vector2.new(if Screen.reduceMotion then 0 else math.sin(accentClock * 1.9) * 0.3, 0)
+			if panelGradient.Enabled then
+				panelGradient.Offset = offset
+			end
+			for _, gradient in shelfGradients do
+				gradient.Offset = offset
+			end
 			stageClock += dt
 			local stageSize = stage.AbsoluteSize
 			local center = stageSize.Y * 0.62
@@ -771,7 +915,7 @@ end
 
 Shop.currentAction = nil :: (() -> ())?
 Shop.select = function(_item: Item) end
-Shop.renderShelf = function() end
+Shop.renderShelf = function(_preserveSelection: boolean?) end
 Shop.setRunning = function(_on: boolean) end
 
 function Shop.open(section: string?, context: { roomId: number, promptId: string }?)
@@ -802,9 +946,13 @@ function Shop.close()
 end
 
 function Shop.refresh(p: { [string]: any })
+	local previousProfile = profile
 	profile = p
 	Preview.emoteMascot = p.equippedMascot or "Capybara"
 	if holder and holder.Visible then
+		if filter == "OWNED" and ownershipChanged(previousProfile, p) then
+			Shop.renderShelf(true)
+		end
 		refreshAll()
 	end
 end

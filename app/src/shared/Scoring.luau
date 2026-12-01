@@ -4,21 +4,21 @@
 -- so the same answer lifts a few metres in the forest and thousands near the stratosphere.
 
 export type Mode = "Crowd" | "Rare"
-export type Tier = { name: string, rarity: string, points: number, surge: number }
+export type Tier = { name: string, points: number, surge: number }
 
-local function tier(name: string, rarity: string, points: number, surge: number?): Tier
-	return { name = name, rarity = rarity, points = points, surge = surge or 1 }
+local function tier(name: string, points: number, surge: number?): Tier
+	return { name = name, points = points, surge = surge or 1 }
 end
 
 local tiers: { Tier } = {
-	tier("Grounded", "Common", 4),
-	tier("Treetop", "Uncommon", 8),
-	tier("Kite", "Rare", 16),
-	tier("Cloud Nine", "Epic", 32),
-	tier("Jet Stream", "Legendary", 64),
-	tier("Sky High", "Mythic", 100),
+	tier("Grounded", 4),
+	tier("Treetop", 8),
+	tier("Kite", 16),
+	tier("Cloud Nine", 32),
+	tier("Jet Stream", 64),
+	tier("Sky High", 100),
 	-- Ultra-rare 7th tier: the #1 answer when it also holds >= TRUE_SHARE% of the survey.
-	tier("True Noillirk", "Prismatic", 150, 1.5),
+	tier("True Noillirk", 150, 1.5),
 }
 local TRUE_SHARE = 60
 
@@ -27,13 +27,14 @@ local Scoring = {
 	TrueShare = TRUE_SHARE,
 	-- Canonical rarity hex colors shared across prompt progress squares, reveal UI, and ladder info.
 	TierColors = {
-		["True Noillirk"] = "#FFE680",
-		["Sky High"] = "#F4C542",
-		["Jet Stream"] = "#FF5A5F",
-		["Cloud Nine"] = "#5CE1E6",
-		Kite = "#5AD47A",
-		Treetop = "#6CAEFF",
-		Grounded = "#A0A8B8",
+		["True Noillirk"] = "#FACC15",
+		["Over the Moon"] = "#EC4899",
+		["Sky High"] = "#FACC15",
+		["Jet Stream"] = "#EF4444",
+		["Cloud Nine"] = "#F59E0B",
+		Kite = "#22C55E",
+		Treetop = "#38BDF8",
+		Grounded = "#6488EA",
 		Miss = "#57323C",
 	},
 }

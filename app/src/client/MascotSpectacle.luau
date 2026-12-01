@@ -1680,7 +1680,7 @@ function MascotSpectacle.create(root: Instance, mascotId: string): Controller
 			p.frame.BackgroundTransparency = 1 - alpha * math.sin(life * math.pi)
 		end)
 	else
-		-- Rarity-scaled themed climb spectacles for every other mascot (Epic / Rare / Uncommon / Common).
+		-- Rarity-scaled themed climb spectacles for every other mascot (CLOUD NINE / KITE / TREETOP / GROUNDED).
 		local ringCount = if rank >= 4 then 2 else 1
 		local rings = {}
 		for i = 1, ringCount do

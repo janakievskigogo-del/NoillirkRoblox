@@ -5,6 +5,7 @@ local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
 local Space = require(script.Space)
 local Screen = require(script.Parent.Screen)
 local AirRush = require(script.AirRush)
+local Planes = require(script.Planes)
 local Art = require(script.Art)
 local Bands = require(script.Bands)
 local Weather = require(script.Weather)
@@ -80,6 +81,8 @@ function World.create(parent: Instance, render: (number, number, number, number,
 	})
 	local camera = Screen.frame(world, { Size = UDim2.fromScale(1, 1) })
 	local track = Screen.frame(camera, { Name = "WorldTrack", AnchorPoint = Vector2.new(0, 1) })
+	local planeLayer = Screen.frame(camera, { Name = "Planes", Size = UDim2.fromScale(1, 1) })
+	local planes = Planes.create(planeLayer)
 	local weatherLayer = Screen.frame(world, { Name = "Weather", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
 	local weather = Weather.create(weatherLayer)
 	local rushLayer = Screen.frame(world, { Name = "AirRush", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
@@ -293,6 +296,7 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		if not reduced then
 			rush(dt, time, level, intensity, center)
 		end
+		planes(dt, altitude, pixels, center, reduced)
 		for _, section in sections do
 			local top = center + pixels - section.top
 			-- Allow for branches, peaks and the parallax banks extending past a band.

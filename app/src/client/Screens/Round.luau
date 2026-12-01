@@ -64,7 +64,8 @@ function Round.create(
 		BackgroundColor3 = Theme.Slate,
 	}, Theme.GoldEdge)
 	Ui.make("UISizeConstraint", { MaxSize = Vector2.new(710, DOCK_HEIGHT), Parent = footer })
-	local timer, updateTimer = Timer.create(footer, (payload.settings or {}).seconds)
+	local timer, updateTimer =
+		Timer.create(footer, payload.answerDuration or (payload.settings or {}).seconds)
 	timer.Position = UDim2.fromOffset(5, 54)
 	local bounceLine = Screen.label(footer, "", {
 		Name = "BounceMessage",

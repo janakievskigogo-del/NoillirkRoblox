@@ -1,5 +1,5 @@
 --!strict
--- Hot-Air Balloon (Epic): striped envelope with seams, ropes, a woven basket and a burner.
+-- Hot-Air Balloon (CLOUD NINE): striped envelope with seams, ropes, a woven basket and a burner.
 -- Ascent: the envelope swells, the burner glows and the basket swings in a damped arc.
 local Pixel = require(script.Parent.Pixel)
 

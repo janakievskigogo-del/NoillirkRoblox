@@ -1,5 +1,5 @@
 --!strict
--- Owl (Rare): upright teardrop body, ear tufts, large forward eyes, layered cream chest.
+-- Owl (KITE): upright teardrop body, ear tufts, large forward eyes, layered cream chest.
 -- Ascent: wings stay tucked for a silent moonlit glide.
 local Pixel = require(script.Parent.Pixel)
 

@@ -1,5 +1,5 @@
 --!strict
--- Phoenix (Mythic): original long-winged firebird, swept coral crest, layered orange/gold feathers.
+-- Phoenix (SKY HIGH): original long-winged firebird, swept coral crest, layered orange/gold feathers.
 -- Ascent: one dramatic outward-then-upward sweep with flickering flame tail. Mascot.luau adds a
 -- broad ember arc behind it; nothing here covers the HUD.
 local Pixel = require(script.Parent.Pixel)

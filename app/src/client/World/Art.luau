@@ -83,159 +83,76 @@ local function cloud(
 	end)
 end
 
--- Continuous mountain walls frame both screen edges from the Vale horizon up to the summits near 12,000 m.
--- Geometry is a pure function of absolute track pixels, so every band draws its own slice and the
--- slices meet without seams.
-local WALL_BASE = Bands.altitudeToPixels(470)
-local WALL_TOP = Bands.altitudeToPixels(12000)
-local WALL_ROW = 16
-local WALL_KEYS: { { number | string } } = {
-	{ Bands.altitudeToPixels(470), "#6E9A66", "#8DBB78" },
-	{ Bands.altitudeToPixels(1500), "#4F7D5A", "#6FA06A" },
-	{ Bands.altitudeToPixels(5000), "#3E6450", "#5C8664" },
-	{ Bands.altitudeToPixels(6200), "#667792", "#93A4BC" },
-	{ Bands.altitudeToPixels(9000), "#4C5470", "#7A86A2" },
-	{ WALL_TOP, "#3E4560", "#6B7590" },
+-- Grounded snow-capped ranges: wide stepped peaks whose bases sit on the Vale horizon (~450 m) and
+-- whose summits rise through the cloud sea up to ~4,500 m. Nothing floats: every peak is one solid
+-- body from its base row to its tip. Geometry is a pure function of absolute track pixels, so every
+-- band draws its own slice and the slices meet without seams.
+local RANGE_BASE = Bands.altitudeToPixels(450)
+local RANGE_ROW = 16
+type Peak = { x: number, half: number, top: number, far: boolean }
+local PEAKS: { Peak } = {
+	-- Far, hazy layer first so the near layer paints over it.
+	{ x = 0.5, half = 0.32, top = Bands.altitudeToPixels(1500), far = true },
+	{ x = 0.24, half = 0.25, top = Bands.altitudeToPixels(2700), far = true },
+	{ x = 0.78, half = 0.27, top = Bands.altitudeToPixels(3100), far = true },
+	{ x = 0.38, half = 0.18, top = Bands.altitudeToPixels(1200), far = true },
+	{ x = 0.64, half = 0.20, top = Bands.altitudeToPixels(1900), far = true },
+	{ x = 0.05, half = 0.31, top = Bands.altitudeToPixels(3800), far = false },
+	{ x = 0.95, half = 0.33, top = Bands.altitudeToPixels(4500), far = false },
+	{ x = 0.16, half = 0.18, top = Bands.altitudeToPixels(1700), far = false },
+	{ x = 0.86, half = 0.20, top = Bands.altitudeToPixels(2200), far = false },
 }
-local SNOW_FROM = Bands.altitudeToPixels(5600)
-local PINES_TO = Bands.altitudeToPixels(6000)
+local ROCK = {
+	near = { rgb("#7D8BA3"), rgb("#5B6680") },
+	far = { rgb("#AAB7CA"), rgb("#8E9DB4") },
+}
+local SNOW = { rgb("#F4F8FC"), rgb("#C9D8EA") }
 
-local function wallWidth(p: number, side: number, far: boolean): number
-	local u = (p - WALL_BASE) / (WALL_TOP - WALL_BASE)
-	local rise = math.min(1, u * 5)
-	local taper = math.clamp((1 - u) * 3.2, 0, 1) ^ 0.8
-	-- Summits: sharp jagged teeth once the walls narrow.
-	local teeth = if taper < 1 then math.abs(math.sin(p * 0.05 + side * 1.3)) * 0.05 * (1 - taper) else 0
-	local noise = math.sin(p * 0.011 + side * 2.1) * 0.03 + math.sin(p * 0.037 + side) * 0.014
-	return math.max(0, ((0.05 + 0.19 * rise) + noise + (if far then 0.08 else 0)) * taper - teeth)
-end
-
-local function wallColors(p: number): (Color3, Color3)
-	for i = 2, #WALL_KEYS do
-		local a, b = WALL_KEYS[i - 1], WALL_KEYS[i]
-		if p <= (b[1] :: number) or i == #WALL_KEYS then
-			local f = math.clamp((p - (a[1] :: number)) / ((b[1] :: number) - (a[1] :: number)), 0, 1)
-			return rgb(a[2] :: string):Lerp(rgb(b[2] :: string), f),
-				rgb(a[3] :: string):Lerp(rgb(b[3] :: string), f)
+local function ranges(parent: Frame, finish: number, height: number, index: number)
+	-- Clip peak faces to the band boundary while keeping positions relative to the full slice.
+	local bandStart = math.max(finish - height, Bands.altitudeToPixels(Bands.list[index].first))
+	for k, peak in PEAKS do
+		local from = math.max(RANGE_BASE, bandStart)
+		local to = math.min(peak.top, finish)
+		if from >= to then
+			continue
 		end
-	end
-	return rgb("#3E4560"), rgb("#6B7590")
-end
-
-local function pine(parent: Frame, x: UDim, y: number, scale: number, color: Color3)
-	local tree = Art.box(parent, 0, 0, 1, 1, Color3.new())
-	tree.BackgroundTransparency = 1
-	tree.Position = UDim2.new(x, UDim.new(y, 0))
-	local zoom = Instance.new("UIScale")
-	zoom.Scale = scale
-	zoom.Parent = tree
-	local light = color:Lerp(Color3.new(1, 1, 1), 0.15)
-	for i, row in { { -3, -26, 6, 6 }, { -6, -20, 12, 6 }, { -9, -14, 18, 6 }, { -12, -8, 24, 7 } } do
-		Art.box(tree, row[1], row[2], row[3], row[4], if i % 2 == 0 then color else light)
-	end
-	Art.box(tree, -2, -1, 4, 5, rgb("#4D2A17"))
-end
-
-local function walls(parent: Frame, motion: { Motion }, finish: number, height: number)
-	local bandStart = finish - height
-	local from = math.max(WALL_BASE - 30, bandStart)
-	local to = math.min(WALL_TOP, finish)
-	if from >= to then
-		return
-	end
-	local first = math.floor(from / WALL_ROW) * WALL_ROW
-	local sky = rgb("#C9DDE8")
-	local snowWhite, snowShade = rgb("#F4F8FC"), rgb("#C9D8EA")
-	-- Pines are planted after every slab so higher rows never paint over them.
-	local forest: { { any } } = {}
-	local row = 0
-	for p = first, to, WALL_ROW do
-		row += 1
-		local y = (finish - p - WALL_ROW) / height
-		local body, rim = wallColors(p)
-		for _, side in { -1, 1 } do
-			for _, far in { true, false } do
-				local w = wallWidth(p, side, far)
-				if w > 0.002 then
-					local jag = math.round(math.sin(p * 0.21 + side) * 5)
-					local color = if far then body:Lerp(sky, 0.45) else body
-					local slab = Art.box(parent, 0, 0, 0, WALL_ROW + 1, color)
-					slab.Size = UDim2.new(w, jag, 0, WALL_ROW + 1)
-					slab.Position = if side < 0 then UDim2.fromScale(0, y) else UDim2.new(1 - w, -jag, y, 0)
-					if p > SNOW_FROM then
-						-- Snowfields hug the inner faces and spread wider toward the summits.
-						local depth = math.clamp((p - SNOW_FROM) / (WALL_TOP - SNOW_FROM) * 1.3 + 0.12, 0, 1)
-						local cover =
-							math.clamp(depth * (0.55 + 0.45 * math.sin(p * 0.045 + side * 2)), 0.08, 1)
-						local snow =
-							Art.box(slab, 0, 0, 0, WALL_ROW + 1, if far then snowShade else snowWhite)
-						snow.Size = UDim2.fromScale(cover, 1)
-						snow.Position = if side < 0 then UDim2.fromScale(1 - cover, 0) else UDim2.new()
-						if not far then
-							local shadow = Art.box(slab, 0, 0, 4, WALL_ROW + 1, snowShade)
-							shadow.Position = if side < 0
-								then UDim2.new(1 - cover, -4, 0, 0)
-								else UDim2.fromScale(cover, 0)
-						end
-					end
-					if not far then
-						-- Lit inner rim and darker strata every few rows.
-						local edge =
-							Art.box(slab, 0, 0, 6, WALL_ROW + 1, if p > SNOW_FROM then snowWhite else rim)
-						edge.Position = if side < 0 then UDim2.new(1, -6, 0, 0) else UDim2.fromOffset(0, 0)
-						if row % 4 == 0 and p <= SNOW_FROM then
-							local stratum = Art.box(slab, 0, 6, 0, 3, body:Lerp(Color3.new(0, 0, 0), 0.18))
-							stratum.Size = UDim2.new(1, -10, 0, 3)
-							stratum.Position = UDim2.fromOffset(if side < 0 then 0 else 10, 6)
-						end
-						if p < PINES_TO and row % 2 == 0 then
-							for k = 0, 2 do
-								local inset = k * 0.05 + (row % 3) * 0.012
-								if inset < w - 0.02 then
-									local x = if side < 0
-										then UDim.new(w - inset, jag - 8)
-										else UDim.new(1 - w + inset, -jag + 8)
-									table.insert(forest, {
-										x,
-										y,
-										0.8 + ((row + k) % 3) * 0.25,
-										rgb(if (row + k) % 2 == 0 then "#2E5E3E" else "#3A7048"),
-									})
-								end
-							end
-						end
-					end
-				end
+		local rock = if peak.far then ROCK.far else ROCK.near
+		for p = math.floor(from / RANGE_ROW) * RANGE_ROW, to, RANGE_ROW do
+			local rowBottom = math.max(p, from)
+			local rowTop = math.min(p + RANGE_ROW + 1, to)
+			local rowHeight = rowTop - rowBottom
+			if rowHeight <= 0 then
+				continue
 			end
-		end
-	end
-	for _, tree in forest do
-		pine(parent, tree[1], tree[2], tree[3], tree[4])
-	end
-	-- Waterfall pouring down the left wall through the foothills.
-	local fallTop, fallBottom = Bands.altitudeToPixels(3400), Bands.altitudeToPixels(1300)
-	if fallTop > bandStart and fallBottom < finish then
-		local top = math.min(fallTop, finish)
-		local bottom = math.max(fallBottom, bandStart)
-		local column = Art.box(parent, 0, 0, 14, 0, rgb("#BFE8FF"))
-		column.Position = UDim2.fromScale(0.05, (finish - top) / height)
-		column.Size = UDim2.new(0, 14, (top - bottom) / height, 0)
-		column.BackgroundTransparency = 0.1
-		for i = 1, 6 do
-			local streak = Art.box(column, 2 + i % 3 * 3, 0, 3, 18, rgb("#FFFFFF"))
-			table.insert(motion, function(t)
-				streak.Position = UDim2.new(0, 2 + i % 3 * 3, (t * 0.35 + i / 6) % 1, 0)
-			end)
-		end
-		if fallBottom >= bandStart then
-			for i = 1, 4 do
-				local mist = Art.box(parent, 0, 0, 16, 8, rgb("#FFFFFF"))
-				table.insert(motion, function(t)
-					local f = (t * 0.5 + i / 4) % 1
-					mist.Position =
-						UDim2.new(0.05, -8 + (i - 2.5) * 10 * f, (finish - fallBottom) / height, -f * 16)
-					mist.BackgroundTransparency = 0.3 + f * 0.7
-				end)
+			local u = (math.max(p, RANGE_BASE) - RANGE_BASE) / (peak.top - RANGE_BASE)
+			local profile = (1 - u ^ 1.5) ^ 0.52
+			local half = peak.half * profile * (1 + math.sin(u * 18 + k) * 0.045)
+			local center = peak.x + half * 0.18 * math.sin(u * 7 + k)
+			local split = center + half * 0.24 * math.sin(u * 13 + k * 1.7)
+			local y = (finish - rowTop) / height
+
+			-- The snow line varies across the two faces and follows the bends in the ridge.
+			local westLine = 0.70 + 0.025 * math.sin(u * 42 + k * 1.7)
+			local eastLine = 0.73 + 0.025 * math.sin(u * 36 + k * 2.3)
+			local westSnow = math.clamp((u - westLine) / 0.05, 0, 1)
+			local eastSnow = math.clamp((u - eastLine) / 0.05, 0, 1)
+			local west = Art.box(parent, 0, 0, 0, rowHeight, rock[1]:Lerp(SNOW[1], westSnow))
+			west.Position = UDim2.fromScale(center - half, y)
+			west.Size = UDim2.new(split - (center - half), 0, 0, rowHeight)
+			local east = Art.box(parent, 0, 0, 0, rowHeight, rock[2]:Lerp(SNOW[2], eastSnow))
+			east.Position = UDim2.fromScale(split, y)
+			east.Size = UDim2.new(center + half - split, 0, 0, rowHeight)
+			if
+				not peak.far
+				and westSnow == 0
+				and eastSnow == 0
+				and rowHeight >= 9
+				and p / RANGE_ROW % 5 == 0
+			then
+				local stratum = Art.box(parent, 0, 0, 0, 3, rock[2]:Lerp(Color3.new(0, 0, 0), 0.2))
+				stratum.Position = UDim2.new(center - half * 0.8, 0, y, 6)
+				stratum.Size = UDim2.new(half * 1.5, 0, 0, 3)
 			end
 		end
 	end
@@ -549,6 +466,21 @@ local function ferns(parent: Frame, motion: { Motion }, rng: Random)
 	butterflies(parent, motion, rng)
 end
 
+-- Leafy clump: three stacked layers, dark under light, so a canopy reads as foliage, not a block.
+local function foliage(parent: Frame, motion: { Motion }, x: number, y: number, scale: number, i: number)
+	local clump = shape(parent, 0, 0, scale)
+	clump.Position = UDim2.fromOffset(x, y)
+	pixels(clump, "#2E7A4B", { { -46, -10, 92, 24 }, { -36, -24, 72, 16 }, { -20, -34, 40, 12 } })
+	pixels(clump, "#3FA45E", { { -40, -16, 70, 18 }, { -28, -28, 52, 14 }, { -12, -36, 26, 8 } })
+	pixels(clump, "#6AD483", { { -30, -22, 22, 5 }, { -8, -33, 14, 4 }, { 8, -16, 18, 4 } })
+	table.insert(motion, function(t)
+		clump.Rotation = math.sin(t * 0.9 + i) * 2
+	end)
+end
+
+-- Understory (1-60 m): trunks rooted in the clearing's grass, rising into layered crowns with natural
+-- branches and hanging vines.
+local TRUNK_BASE = 31 -- px above this band's bottom edge: the Fernhollow grass line, inside the overlap
 local function timber(parent: Frame, motion: { Motion }, rng: Random)
 	for i = 0, 12 do
 		local x = i / 12 + rng:NextNumber(-0.02, 0.02)
@@ -556,23 +488,34 @@ local function timber(parent: Frame, motion: { Motion }, rng: Random)
 		if math.abs(x - 0.5) < 0.16 then
 			continue -- the clearing over the pond stays open to the sky
 		end
-		local tree = shape(parent, x, 0.7, scale)
+		-- Local units: y = 0 is the root line; the trunk reaches ~1000 px up so crowns meet Leafcrown.
+		local tall = math.floor(1000 / scale)
+		local tree = shape(parent, x, 1, scale)
+		tree.Position = UDim2.new(x, 0, 1, -TRUNK_BASE)
+		local bark = if i % 2 == 0 then "#6E3F24" else "#8B5332"
+		pixels(tree, bark, { { -22, -tall, 46, tall }, { -28, -22, 56, 22 }, { -40, -10, 83, 12 } })
+		pixels(tree, "#5A3320", { { -58, -6, 22, 6 }, { 30, -5, 26, 6 } })
+		pixels(tree, "#A9683F", { { -8, -tall, 5, tall - 10 }, { 7, -tall * 0.5, 3, tall * 0.3 } })
 		pixels(
 			tree,
-			if i % 2 == 0 then "#6E3F24" else "#8B5332",
-			{ { -22, -385, 46, 554 }, { -28, 148, 56, 23 }, { -40, 165, 83, 12 } }
+			"#4D2A17",
+			{ { -16, -tall * 0.55, 5, 112 }, { 14, -tall * 0.8, 3, 150 }, { 2, -120, 4, 87 } }
 		)
-		pixels(tree, "#A9683F", { { -8, -388, 5, 555 }, { 7, -108, 3, 180 } })
-		pixels(tree, "#4D2A17", { { -16, -168, 5, 112 }, { 14, -291, 3, 150 }, { 2, 49, 4, 87 } })
+		moss(tree, -22, -60)
+		-- Branches angle up out of the trunk and end in leaf clumps; vines hang beneath them.
 		for branch = 1, 3 do
-			local fork = Art.box(tree, -53 + branch % 2 * 48, branch * 70 - 220, 85, 9, rgb("#6E3F24"))
-			fork.Rotation = if branch % 2 == 0 then -23 else 25
-			moss(fork, if branch % 2 == 0 then 54 else 4, 1)
-			local rotation = fork.Rotation
+			local side = if (branch + i) % 2 == 0 then 1 else -1
+			local y = -tall * (0.35 + branch * 0.17)
+			local limb = Art.box(tree, if side > 0 then 18 else -78, math.floor(y), 60, 7, rgb(bark))
+			limb.Rotation = side * -28
+			foliage(tree, motion, side * 70, math.floor(y) - 28, 0.9 + branch * 0.15, i + branch)
+			local vine = Art.box(tree, side * 60, math.floor(y) - 4, 2, 34 + branch * 12, rgb("#3E8E5A"))
+			local phase = i + branch
 			table.insert(motion, function(t)
-				fork.Rotation = rotation + math.sin(t * 1.1 + i + branch) * 4
+				vine.Rotation = math.sin(t * 1.3 + phase) * 6
 			end)
 		end
+		foliage(tree, motion, 0, -tall + 10, 1.8, i)
 	end
 	for i = 1, 5 do
 		local beam = Art.box(parent, 0, 0, 18 + i * 9, 460, rgb("#FFF6C2"))
@@ -678,7 +621,7 @@ local function vale(parent: Frame, motion: { Motion }, rng: Random, finish: numb
 			"#E6EEF6"
 		)
 	end
-	walls(parent, motion, finish, height)
+	ranges(parent, finish, height, 4)
 	for i = 0, 9 do
 		local hill = Art.box(parent, 0, 0, 0, 70, rgb(if i % 2 == 0 then "#7FA86A" else "#6E9A5E"))
 		hill.AnchorPoint = Vector2.new(0.5, 0)
@@ -914,7 +857,9 @@ local function skies(
 	if index == 7 and chunk == 0 then
 		aurora(parent, motion)
 	end
-	walls(parent, motion, finish, height)
+	if index == 5 then
+		ranges(parent, finish, height, index)
+	end
 	for depth = 1, 3 do
 		for i = 1, 8 do
 			local y = rng:NextNumber(0.05, 0.94)

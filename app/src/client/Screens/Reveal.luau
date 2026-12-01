@@ -259,6 +259,7 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 	-- 4. Quoted canonical answer (or prompt/outcome note).
 	local answerDisplay = if picked
 		then `"{picked.text}"`
+		elseif payload.perkNote then payload.perkNote
 		elseif payload.saved then "Re-Inflate saved your climb!"
 		elseif payload.usedReserve then "Reserve balloon saved your climb!"
 		elseif payload.fell then "Out of balloons — back to Fernhollow"

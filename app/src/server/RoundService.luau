@@ -1,6 +1,7 @@
 --!strict
 -- Noillirk runs are started by the first opt-in and scoped to their room.
 
+local BadgeService = game:GetService("BadgeService")
 local MemoryStoreService = game:GetService("MemoryStoreService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -11,16 +12,20 @@ local Remotes = require(Shared.Remotes)
 local Prompts = require(game:GetService("ServerStorage").Prompts)
 local Scoring = require(Shared.Scoring)
 local AltitudeCurve = require(Shared.AltitudeCurve)
+local Percentile = require(Shared.Percentile)
 local FuzzyMatcher = require(Shared.FuzzyMatcher)
 local RunSettings = require(Shared.RunSettings)
 local Daily = require(Shared.Daily)
 local DataService = require(script.Parent.DataService)
 local PromptDeck = require(script.Parent.PromptDeck)
+local Perks = require(Shared.Perks)
 
 type State = {
+	perk: Perks.Perk?,
 	score: number,
 	altitude: number,
 	best: number,
+	bestBeforeRun: number,
 	balloons: number,
 	reserveBalloon: boolean,
 	feathers: number,
@@ -28,11 +33,18 @@ type State = {
 	tier: Scoring.Tier?,
 	lastTier: string?,
 	tierHistory: { string },
+	rounds: { { n: number, prompt: string, tier: string?, answer: string?, points: number } },
+	milestones: { number },
+	summit: boolean,
 	guess: string?,
 	lastSubmit: number,
+	answerDuration: number,
+	answerEndsAt: number,
 	action: string?,
 	hinted: boolean,
 	reported: boolean,
+	shieldUsed: boolean,
+	cushionUsed: boolean,
 	outcomes: { [string]: number },
 	tierCounts: { [string]: number },
 	view: { [string]: any }?,
@@ -128,15 +140,23 @@ local function now(): number
 	return workspace:GetServerTimeNow()
 end
 
-local function newState(player: Player): State
+local function newState(room: Room, player: Player): State
+	local data = DataService.get(player)
+	local perk: Perks.Perk? = nil
+	if data and Perks.enabled(room.kind) then
+		local mascot = if room.daily then data.daily.perkMascot else data.equippedMascot
+		perk = Perks.forMascot(mascot)
+	end
 	local counts = {}
 	for _, tier in Scoring.Tiers do
 		counts[tier.name] = 0
 	end
 	return {
+		perk = perk,
 		score = 0,
 		altitude = 0,
 		best = 0,
+		bestBeforeRun = if data then data.bestAltitude else 0,
 		balloons = Config.StartBalloons,
 		reserveBalloon = DataService.hasPass(player, "ExtraBalloon"),
 		feathers = 0,
@@ -144,11 +164,19 @@ local function newState(player: Player): State
 		tier = nil,
 		lastTier = nil,
 		tierHistory = {},
+		rounds = {},
+		milestones = {},
+		summit = false,
 		guess = nil,
 		lastSubmit = -math.huge,
+		answerDuration = (room.settings.seconds or Config.RoundSeconds)
+			+ (if perk then perk.seconds or 0 else 0),
+		answerEndsAt = 0,
 		action = nil,
 		hinted = false,
 		reported = false,
+		shieldUsed = false,
+		cushionUsed = false,
 		outcomes = { board = 0, top = 0, passed = 0, timeout = 0, missed = 0 },
 		tierCounts = counts,
 		view = nil,
@@ -243,6 +271,8 @@ local function send(room: Room, player: Player)
 	elseif not state then
 		Remotes.State:FireClient(player, "Queued", payload)
 	elseif room.phase == "Round" and room.prompt then
+		payload.endsAt = state.answerEndsAt
+		payload.answerDuration = state.answerDuration
 		payload.text = room.prompt.text
 		payload.category = Prompts.Labels[room.prompt.topic]
 		payload.answered = state.action ~= nil
@@ -362,7 +392,7 @@ function RoundService.submit(player: Player, promptId: any, text: any)
 		not room
 		or not state
 		or state.action
-		or submittedAt >= room.endsAt
+		or submittedAt >= state.answerEndsAt
 		or submittedAt - state.lastSubmit < Config.SubmitDebounce
 		or type(text) ~= "string"
 		or #text > Config.MaxAnswerLength
@@ -395,7 +425,7 @@ end
 
 function RoundService.pass(player: Player, promptId: any)
 	local room, state = active(player, promptId, "Round")
-	if room and state and not state.action and now() < room.endsAt then
+	if room and state and not state.action and now() < state.answerEndsAt then
 		state.action = "pass"
 		Remotes.State:FireClient(
 			player,
@@ -448,8 +478,8 @@ function RoundService.redeem(player: Player, name: any, roomId: any, promptId: a
 		not room
 		or roomId ~= room.id
 		or not room.prompt
-		or now() >= room.endsAt
 		or not state
+		or now() >= state.answerEndsAt
 		or state.action
 		or not data
 		or (data.tokens[name] or 0) <= 0
@@ -482,20 +512,80 @@ local function waitFor(room: Room, done: () -> boolean)
 	end
 end
 
+local function awardSummitBadge(player: Player)
+	local id = Config.Badges.EndlessSummit25k
+	if id == 0 or RunService:IsStudio() then
+		return
+	end
+	task.spawn(function()
+		local ok, err = pcall(BadgeService.AwardBadge, BadgeService, player.UserId, id)
+		if not ok then
+			warn("[Noillirk] Summit badge award failed:", err)
+		end
+	end)
+end
+
+local function groupedNumber(value: number): string
+	return (tostring(value):reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", ""))
+end
+
+local function grantMilestones(player: Player, state: State, previousAltitude: number)
+	local labels: { string } = {}
+	local totalGranted = 0
+	for _, milestone in Config.EndlessMilestones do
+		if previousAltitude < milestone.metres and state.altitude >= milestone.metres then
+			local granted = DataService.addFeathers(player, milestone.feathers)
+			state.feathers += granted
+			table.insert(state.milestones, milestone.metres)
+			local label = `{groupedNumber(milestone.metres)} m milestone`
+			if milestone.summit then
+				state.summit = true
+				DataService.grantSummitMascot(player)
+				awardSummitBadge(player)
+				label = "KARMAN SUMMIT cleared"
+			end
+			table.insert(labels, label)
+			totalGranted += granted
+		end
+	end
+	if #labels > 0 then
+		Remotes.Notice:FireClient(
+			player,
+			`{table.concat(labels, " + ")}: +{groupedNumber(totalGranted)} Feathers`
+		)
+	end
+end
+
 local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, state: State): boolean
 	local scoring: Scoring.Mode = room.settings.scoring
 	local rank, count = state.rank, #prompt.answers
 	local tier = state.tier
 	local points = if tier then tier.points else 0
+	local perk = state.perk
+	local perkNote: string? = nil
+	-- Cloud Cushion (Classic/Daily): the first answer that scores nothing still earns a safety net.
+	if not tier and perk and perk.cushion and room.settings.length > 0 and not state.cushionUsed then
+		state.cushionUsed, points = true, Perks.CUSHION_POINTS
+		perkNote = `Cloud Cushion: +{points} pts safety net`
+	end
+	-- Surge (True Noillirk) and the perk's altitude boost multiply the metres gained.
+	local surge = (if tier then tier.surge else 1)
+		* (
+			if perk
+					and perk.boost
+					and tier
+					and tier.points >= (perk.boostFrom or 0)
+				then 1 + perk.boost
+				else 1
+		)
 	-- Progressive curve: effective points (tier points x consensus weight) move the climber along
 	-- AltitudeCurve from the effective points their current altitude already represents.
 	local weight = if tier and rank
 		then Scoring.weight(scoring, prompt.answers[rank].share, rank, count)
 		else 1
-	local lift = if tier
+	local lift = if points > 0
 		then math.min(
-			-- True Noillirk's surge multiplies the metres gained on top of its 150 points.
-			math.floor(AltitudeCurve.gain(state.altitude, points * weight) * tier.surge + 0.5),
+			math.floor(AltitudeCurve.gain(state.altitude, points * weight) * surge + 0.5),
 			math.max(0, Config.MaxAltitude - state.altitude)
 		)
 		else 0
@@ -508,6 +598,15 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 		state.lastTier = tier.name
 	end
 	table.insert(state.tierHistory, if tier then tier.name else "Miss")
+	local canonical = if rank then prompt.answers[rank].text else nil
+	table.insert(state.rounds, {
+		n = room.round,
+		prompt = prompt.text,
+		tier = if tier then tier.name else nil,
+		answer = canonical,
+		points = points,
+	})
+	local previousAltitude = state.altitude
 	state.altitude += lift
 	state.score += points
 	state.best = math.max(state.best, state.altitude)
@@ -516,12 +615,15 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 	if data then
 		data.bestAltitude = math.max(data.bestAltitude, state.best)
 	end
-	if data and room.daily and data.daily.day == room.daily.day then
-		data.daily.score, data.daily.altitude = state.score, state.altitude
-		data.daily.tierCounts = table.clone(state.tierCounts)
-	end
 	local popped = room.settings.length == 0 and (not state.action or state.action == "pass")
 	local saved, usedReserve = false, false
+	if popped and perk and perk.cushion and state.action == "pass" and not state.cushionUsed then
+		state.cushionUsed, popped = true, false
+		perkNote = "Cloud Cushion: free pass, no balloon lost"
+	elseif popped and perk and perk.shield and not state.shieldUsed then
+		state.shieldUsed, popped = true, false
+		perkNote = `{perk.name}: shield absorbed the miss`
+	end
 	if popped then
 		if state.balloons == 1 and state.reserveBalloon then
 			state.reserveBalloon, usedReserve = false, true
@@ -540,8 +642,21 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 	if restored then
 		state.balloons += 1
 	end
-	local feathersGained = DataService.addFeathers(player, lift)
+	local endless = room.kind == "Solo" and room.settings.length == 0
+	local feathersGained = DataService.addFeathers(
+		player,
+		if endless then math.floor(lift * Config.EndlessFeathersPerMetre) else lift
+	)
 	state.feathers += feathersGained
+	if endless then
+		grantMilestones(player, state, previousAltitude)
+	end
+	if data and room.daily and data.daily.day == room.daily.day then
+		data.daily.score, data.daily.altitude = state.score, state.altitude
+		data.daily.tierCounts = table.clone(state.tierCounts)
+		data.daily.cushionUsed = state.cushionUsed
+		data.daily.feathers = state.feathers
+	end
 	local reduceMotion = data ~= nil and data.settings ~= nil and data.settings.reduceMotion == true
 	-- Glide length follows the tier, not the metres, so a high-altitude Sky High is no slower to watch.
 	local ascentSeconds = if lift > 0 and not reduceMotion
@@ -556,7 +671,7 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 		lastTier = state.lastTier,
 		tierHistory = table.clone(state.tierHistory),
 		guess = state.guess,
-		canonical = if rank then prompt.answers[rank].text else nil,
+		canonical = canonical,
 		lift = lift,
 		ascentSeconds = ascentSeconds,
 		gained = points,
@@ -568,6 +683,7 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 		restored = restored,
 		usedReserve = usedReserve,
 		saved = saved,
+		perkNote = perkNote,
 		outcome = outcome,
 	}
 	return leaderboardChanged
@@ -646,7 +762,7 @@ local function reveal(room: Room, prompt: Prompts.Prompt)
 					elseif state.action == "pass" or state.action == "skip" then "Passed"
 					else "No answer",
 				tier = if state.tier then state.tier.name else nil,
-				points = if state.tier then state.tier.points else 0,
+				points = (state.view :: { [string]: any }).gained,
 			})
 		end
 		table.sort(table_, function(a, b)
@@ -676,7 +792,8 @@ local function playRound(room: Room)
 	room.round += 1
 	table.clear(room.departed)
 	room.phase = "Round"
-	room.endsAt = now() + (room.settings.seconds or Config.RoundSeconds)
+	local startedAt = now()
+	room.endsAt = startedAt
 	local prompt = nextPrompt(room)
 	room.prompt = prompt
 	room.promptId = tostring(room.id) .. "/" .. tostring(room.round) .. "/" .. prompt.id
@@ -691,19 +808,37 @@ local function playRound(room: Room)
 		end
 	end
 	for player in room.members do
-		local state = room.states[player] or newState(player)
+		local state = room.states[player] or newState(room, player)
+		state.answerEndsAt = startedAt + state.answerDuration
+		room.endsAt = math.max(room.endsAt, state.answerEndsAt)
 		room.states[player] = state
 		state.rank, state.action, state.hinted, state.reported = nil, nil, false, false
 		state.tier, state.guess = nil, nil
 	end
 	broadcast(room)
 	altitude(room)
-	waitFor(room, function()
-		if now() >= room.endsAt then
-			return true
+	-- Send the first-letter hint once, when HINT_SECONDS remain on the wearer's clock.
+	local promptId, letter = room.promptId, string.upper(string.sub(prompt.answers[1].text, 1, 1))
+	for player, state in room.states do
+		local perk = state.perk
+		if perk and perk.hint then
+			task.delay(math.max(0, state.answerEndsAt - Perks.HINT_SECONDS - now()), function()
+				if
+					room.promptId == promptId
+					and room.phase == "Round"
+					and room.states[player] == state
+					and not state.action
+					and now() < state.answerEndsAt
+				then
+					Remotes.Notice:FireClient(player, `{perk.name}: the #1 answer starts with "{letter}"`)
+				end
+			end)
 		end
+	end
+	waitFor(room, function()
+		local time = now()
 		for _, state in room.states do
-			if not state.action then
+			if not state.action and time < state.answerEndsAt then
 				return false
 			end
 		end
@@ -722,12 +857,25 @@ local function finishRun(room: Room, player: Player, state: State): (number, boo
 		data.daily.done = true
 	end
 	local feathers = state.feathers + DataService.addFeathers(player, Config.RunFinishFeathers)
+	-- Feather perks pay a share of the run's climb and finish Feathers at the end.
+	local perk = state.perk
+	if perk and perk.feathers then
+		-- `feathers` already includes any 2x pass; halve the share so addFeathers doesn't double it twice.
+		local share = feathers * perk.feathers / (if DataService.hasPass(player, "DoubleCoins") then 2 else 1)
+		feathers += DataService.addFeathers(player, math.floor(share))
+	end
 	feathers += DataService.finishRun(player, room.settings.scoring, state.score, state.best, won)
 	return feathers, won
 end
 
 local function results(room: Room)
 	room.phase = "Results"
+	local mode: "DAILY" | "ENDLESS" | "PARTY" | "CLASSIC" = if room.daily
+		then "DAILY"
+		elseif room.settings.length == 0 then "ENDLESS"
+		elseif room.kind == "Party" then "PARTY"
+		else "CLASSIC"
+	local curve = Config.Percentile[mode]
 	for player in room.members do
 		local state = room.states[player]
 		if not state then
@@ -735,7 +883,19 @@ local function results(room: Room)
 		end
 		local feathers, won = finishRun(room, player, state)
 		local profile = DataService.get(player)
+		local prompts = if room.daily then room.round else #state.rounds
+		local percentile, z = Percentile.calculate(state.altitude, curve.mean, curve.sd)
 		state.view = {
+			mode = mode,
+			prompts = prompts,
+			maxScore = if mode == "ENDLESS" then nil else prompts * 100,
+			newBest = state.altitude > state.bestBeforeRun,
+			percentile = percentile,
+			percentileZ = z,
+			rounds = state.rounds,
+			milestones = state.milestones,
+			summit = state.summit,
+			spoilerSafe = room.daily == nil or room.daily.day ~= Daily.today(),
 			title = Scoring.titleFromCounts(room.settings.scoring, state.tierCounts),
 			score = state.score,
 			altitude = state.altitude,
@@ -793,6 +953,9 @@ function RoundService.join(player: Player, kind: any, rawSettings: any)
 	local isPrivate = kind == "Private"
 	local isCustom = isPrivate or kind == "Public"
 	if isCustom then
+		if not table.find(RunSettings.RoomLengths, settings.length) then
+			return
+		end
 		kind = "Party"
 	end
 	if not DataService.get(player) then
@@ -907,13 +1070,25 @@ function RoundService.joinDaily(player: Player)
 	end
 	local day = Daily.today()
 	if data.daily.day ~= day then
-		data.daily = { day = day, round = 0, score = 0, altitude = 0, done = false, tierCounts = {} }
+		data.daily = {
+			day = day,
+			round = 0,
+			score = 0,
+			altitude = 0,
+			feathers = 0,
+			cushionUsed = false,
+			done = false,
+			tierCounts = {},
+		}
 	end
 	local progress = data.daily
 	if progress.done then
 		Remotes.Notice:FireClient(player, "You've climbed today's Daily. A new one starts at 00:00 UTC.")
 		return
 	end
+	progress.perkMascot = progress.perkMascot or data.equippedMascot
+	local bestBeforeRun: number = progress.bestBeforeRun or data.bestAltitude
+	progress.bestBeforeRun = bestBeforeRun
 	nextRoomId += 1
 	local room: Room = {
 		id = nextRoomId,
@@ -938,8 +1113,10 @@ function RoundService.joinDaily(player: Player)
 		worker = nil,
 	}
 	if progress.round > 0 then
-		local state = newState(player)
+		local state = newState(room, player)
+		state.bestBeforeRun = bestBeforeRun
 		state.score, state.altitude, state.best = progress.score, progress.altitude, progress.altitude
+		state.cushionUsed, state.feathers = progress.cushionUsed, progress.feathers
 		for name, count in progress.tierCounts do
 			if state.tierCounts[name] then
 				state.tierCounts[name] = count

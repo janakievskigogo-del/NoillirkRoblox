@@ -1,5 +1,5 @@
 --!strict
--- Void Core (Cosmic): dark singularity orb with a blazing orange-gold accretion ring and orbiting motes.
+-- Void Core (OVER THE MOON): dark singularity orb with a blazing orange-gold accretion ring and orbiting motes.
 -- Ascent: core pulses with gravitational energy, accretion ring tilts and spins faster, motes widen.
 local Pixel = require(script.Parent.Pixel)
 

@@ -1,5 +1,5 @@
 --!strict
--- Dragonfly (Epic): long segmented teal body, four veined wings, big glinting eyes.
+-- Dragonfly (CLOUD NINE): long segmented teal body, four veined wings, big glinting eyes.
 -- Ascent: the body stays level while the wings shimmer faster and catch the light.
 local Pixel = require(script.Parent.Pixel)
 

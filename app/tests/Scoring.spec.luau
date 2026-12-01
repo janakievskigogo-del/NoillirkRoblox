@@ -4,20 +4,22 @@ local Scoring = require("../src/shared/Scoring")
 local AltitudeCurve = require("../src/shared/AltitudeCurve")
 
 local expected = {
-	{ "Grounded", "Common", 4 },
-	{ "Treetop", "Uncommon", 8 },
-	{ "Kite", "Rare", 16 },
-	{ "Cloud Nine", "Epic", 32 },
-	{ "Jet Stream", "Legendary", 64 },
-	{ "Sky High", "Mythic", 100 },
-	{ "True Noillirk", "Prismatic", 150 },
+	{ "Grounded", "#6488EA", 4 },
+	{ "Treetop", "#38BDF8", 8 },
+	{ "Kite", "#22C55E", 16 },
+	{ "Cloud Nine", "#F59E0B", 32 },
+	{ "Jet Stream", "#EF4444", 64 },
+	{ "Sky High", "#FACC15", 100 },
+	{ "True Noillirk", "#FACC15", 150 },
 }
 assert(#Scoring.Tiers == #expected)
 for i, t in Scoring.Tiers do
 	local e = expected[i]
-	assert(t.name == e[1] and t.rarity == e[2] and t.points == e[3], t.name)
+	assert(t.name == e[1] and Scoring.colorHex(t.name) == e[2] and t.points == e[3], t.name)
 	assert(AltitudeCurve.gain(0, t.points) >= 1, t.name)
 end
+assert(Scoring.colorHex("Over the Moon") == "#EC4899", "Over the Moon color")
+assert(Scoring.colorHex(nil) == "#57323C", "Miss color fallback")
 
 local function name(mode, rank, count)
 	return Scoring.tier(mode, 1, rank, count).name

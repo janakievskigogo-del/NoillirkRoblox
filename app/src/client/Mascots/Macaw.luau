@@ -1,5 +1,5 @@
 --!strict
--- Macaw (Epic): red head and body, white face patch, curved beak, blue/yellow/green wing blocks, long tail.
+-- Macaw (CLOUD NINE): red head and body, white face patch, curved beak, blue/yellow/green wing blocks, long tail.
 -- Ascent: broad alternating wing strokes; the tail streams down and settles.
 local Pixel = require(script.Parent.Pixel)
 

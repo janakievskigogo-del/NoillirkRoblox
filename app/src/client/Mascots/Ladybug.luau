@@ -1,5 +1,5 @@
 --!strict
--- Ladybug (Uncommon): red spotted wing cases, black head, cream eye highlights.
+-- Ladybug (TREETOP): red spotted wing cases, black head, cream eye highlights.
 -- Ascent: the wing cases lift; rounded patterned wings flutter behind (MascotSpectacle).
 local Pixel = require(script.Parent.Pixel)
 

@@ -7,19 +7,19 @@ local FEATHERS_PER_COIN = 50
 -- Feather prices for mascots added in the roster expansion, by rarity. Tunable; existing mascots
 -- keep their original prices.
 local RARITY_PRICE = {
-	Uncommon = 15000,
-	Rare = 25000,
-	Epic = 40000,
-	Legendary = 60000,
-	Mythic = 90000,
-	Cosmic = 120000,
+	TREETOP = 15000,
+	KITE = 25000,
+	["CLOUD NINE"] = 40000,
+	["JET STREAM"] = 60000,
+	["SKY HIGH"] = 90000,
+	["OVER THE MOON"] = 120000,
 }
 
--- Feather prices for emotes by rarity. Tunable; Common emotes are free.
+-- Feather prices for emotes by rarity. Tunable; GROUNDED emotes are free.
 local EMOTE_PRICE = {
-	Uncommon = 5000,
-	Rare = 10000,
-	Epic = 20000,
+	TREETOP = 5000,
+	KITE = 10000,
+	["CLOUD NINE"] = 20000,
 }
 
 local Config = {
@@ -36,6 +36,13 @@ local Config = {
 
 	SkyClimbRounds = 7,
 	MaxAltitude = 100000, -- Moon Gate; Endless can reach every landmark
+	-- shortcut: modelled curve, not live player data; upgrade to a DataStore histogram once traffic exists
+	Percentile = {
+		CLASSIC = { mean = 3500, sd = 1800 },
+		DAILY = { mean = 3500, sd = 1800 },
+		ENDLESS = { mean = 10000, sd = 4500 },
+		PARTY = { mean = 3500, sd = 2200 },
+	} :: { [string]: { mean: number, sd: number } },
 	LimitedDropEndsUtc = 1796947200, -- December 11, 2026 at 00:00 UTC
 
 	MaxAnswerLength = 40,
@@ -47,9 +54,14 @@ local Config = {
 	RateBurst = 5,
 	RateWindow = 3,
 
-	-- Feathers are the one climb-earned currency: one per metre of authoritative lift, granted when the
-	-- server settles each round. The bonuses below are the old coin bonuses at the same rate.
+	-- Fixed-length runs grant one Feather per metre. Endless uses its own rate and milestone bonuses.
 	FeathersPerCoin = FEATHERS_PER_COIN,
+	EndlessFeathersPerMetre = 0.25,
+	EndlessMilestones = {
+		{ metres = 5000, feathers = 500 },
+		{ metres = 12000, feathers = 1200 },
+		{ metres = 25000, feathers = 3000, summit = true },
+	} :: { { metres: number, feathers: number, summit: boolean? } },
 	RunFinishFeathers = 10 * FEATHERS_PER_COIN,
 	StreakFeathers = 20 * FEATHERS_PER_COIN, -- times the streak day, capped at StreakCap
 	StreakCap = 7,
@@ -62,6 +74,7 @@ local Config = {
 	StudioSaves = false,
 	-- With an ID of 0, Studio playtests grant the item free so the flow can be tested; set false to turn that off.
 	StudioFreePurchases = true,
+	Badges = { EndlessSummit25k = 0 },
 
 	-- shortcut: IDs are 0 until the products exist on the Creator Hub; with 0, Studio grants a free test
 	-- activation and live servers say the item is not on sale yet.
@@ -79,15 +92,14 @@ local Config = {
 
 	-- Rarity ladder, lowest first. Mark + written label so rarity never relies on colour alone.
 	Rarities = {
-		{ id = "Common", mark = "●" },
-		{ id = "Uncommon", mark = "◆" },
-		{ id = "Rare", mark = "▲" },
-		{ id = "Epic", mark = "★" },
-		{ id = "Legendary", mark = "★★" },
-		{ id = "Mythic", mark = "★★★" },
-		{ id = "Cosmic", mark = "◆★" },
-		{ id = "Secret", mark = "?" },
-		{ id = "Special", mark = "♦" },
+		{ id = "GROUNDED", mark = "●", color = "#6488EA" },
+		{ id = "TREETOP", mark = "◆", color = "#38BDF8" },
+		{ id = "KITE", mark = "▲", color = "#22C55E" },
+		{ id = "CLOUD NINE", mark = "★", color = "#F59E0B" },
+		{ id = "JET STREAM", mark = "★★", color = "#EF4444" },
+		{ id = "SKY HIGH", mark = "★★★", color = "#FACC15" },
+		{ id = "OVER THE MOON", mark = "◆★", color = "#EC4899" },
+		{ id = "TRUE NOILLIRK", mark = "♦", color = "#FACC15" },
 	},
 	Skins = {
 		{ id = "Sunrise", price = 0, color = Color3.fromRGB(242, 120, 90) },
@@ -101,7 +113,7 @@ local Config = {
 		{
 			id = "Capybara",
 			name = "Capybara",
-			rarity = "Common",
+			rarity = "GROUNDED",
 			price = 0,
 			color = Color3.fromHex("#B88560"),
 			trail = { Color3.fromHex("#F2E2C4"), Color3.fromHex("#F6B35A") },
@@ -112,7 +124,7 @@ local Config = {
 		{
 			id = "SkyFrog",
 			name = "Sky Frog",
-			rarity = "Common",
+			rarity = "GROUNDED",
 			price = 200 * FEATHERS_PER_COIN,
 			color = Color3.fromHex("#81BC65"),
 			trail = { Color3.fromHex("#A6E3F2"), Color3.fromHex("#C4E397") },
@@ -123,8 +135,8 @@ local Config = {
 		{
 			id = "Snail",
 			name = "Snail",
-			rarity = "Uncommon",
-			price = RARITY_PRICE.Uncommon,
+			rarity = "TREETOP",
+			price = RARITY_PRICE.TREETOP,
 			color = Color3.fromHex("#E9B25A"),
 			trail = { Color3.fromHex("#CFEFFF"), Color3.fromHex("#E9B25A") },
 			blurb = "Slow start, steady summit. Brings its own house.",
@@ -134,8 +146,8 @@ local Config = {
 		{
 			id = "Ladybug",
 			name = "Ladybug",
-			rarity = "Uncommon",
-			price = RARITY_PRICE.Uncommon,
+			rarity = "TREETOP",
+			price = RARITY_PRICE.TREETOP,
 			color = Color3.fromHex("#D7322E"),
 			trail = { Color3.fromHex("#FFE08A"), Color3.fromHex("#F06A5E") },
 			blurb = "Seven spots, one goal: up.",
@@ -145,8 +157,8 @@ local Config = {
 		{
 			id = "Squirrel",
 			name = "Squirrel",
-			rarity = "Uncommon",
-			price = RARITY_PRICE.Uncommon,
+			rarity = "TREETOP",
+			price = RARITY_PRICE.TREETOP,
 			color = Color3.fromHex("#B5582C"),
 			trail = { Color3.fromHex("#E8A23C"), Color3.fromHex("#7FB069") },
 			blurb = "Stores answers like acorns. Uses the tail to steer.",
@@ -156,8 +168,8 @@ local Config = {
 		{
 			id = "Balloon",
 			name = "Balloon",
-			rarity = "Uncommon",
-			price = RARITY_PRICE.Uncommon,
+			rarity = "TREETOP",
+			price = RARITY_PRICE.TREETOP,
 			color = Color3.fromHex("#5CE1E6"),
 			trail = { Color3.fromHex("#B8F6F8"), Color3.fromHex("#FFFFFF") },
 			blurb = "Practically born for this. Please do not pop.",
@@ -167,7 +179,7 @@ local Config = {
 		{
 			id = "Monarch",
 			name = "Monarch",
-			rarity = "Uncommon",
+			rarity = "TREETOP",
 			price = 350 * FEATHERS_PER_COIN,
 			color = Color3.fromHex("#EA843E"),
 			trail = { Color3.fromHex("#F7B85B"), Color3.fromHex("#FFE6A8") },
@@ -178,8 +190,8 @@ local Config = {
 		{
 			id = "Bumblebee",
 			name = "Bumblebee",
-			rarity = "Rare",
-			price = RARITY_PRICE.Rare,
+			rarity = "KITE",
+			price = RARITY_PRICE.KITE,
 			color = Color3.fromHex("#F2C230"),
 			trail = { Color3.fromHex("#FFE36E"), Color3.fromHex("#FFF7C9") },
 			blurb = "Buzzes the right answer before anyone else.",
@@ -189,8 +201,8 @@ local Config = {
 		{
 			id = "Owl",
 			name = "Owl",
-			rarity = "Rare",
-			price = RARITY_PRICE.Rare,
+			rarity = "KITE",
+			price = RARITY_PRICE.KITE,
 			color = Color3.fromHex("#8A6440"),
 			trail = { Color3.fromHex("#E9D9B8"), Color3.fromHex("#C9A27A") },
 			blurb = "Sees every answer coming, even at night.",
@@ -200,8 +212,8 @@ local Config = {
 		{
 			id = "PaperPlane",
 			name = "Paper Plane",
-			rarity = "Rare",
-			price = RARITY_PRICE.Rare,
+			rarity = "KITE",
+			price = RARITY_PRICE.KITE,
 			color = Color3.fromHex("#E6E2D6"),
 			trail = { Color3.fromHex("#5CE1E6"), Color3.fromHex("#FFFFFF") },
 			blurb = "Folded from yesterday's homework. Flies anyway.",
@@ -211,7 +223,7 @@ local Config = {
 		{
 			id = "JellyPuff",
 			name = "Jelly Puff",
-			rarity = "Rare",
+			rarity = "KITE",
 			price = 500 * FEATHERS_PER_COIN,
 			color = Color3.fromHex("#EAA8CB"),
 			trail = { Color3.fromHex("#FFD1E8"), Color3.fromHex("#C7B8FF") },
@@ -222,7 +234,7 @@ local Config = {
 		{
 			id = "Axolotl",
 			name = "Axolotl",
-			rarity = "Rare",
+			rarity = "KITE",
 			price = 650 * FEATHERS_PER_COIN,
 			color = Color3.fromHex("#F2B8C6"),
 			trail = { Color3.fromHex("#FFDDE6"), Color3.fromHex("#9FE3F0") },
@@ -233,8 +245,8 @@ local Config = {
 		{
 			id = "Dragonfly",
 			name = "Dragonfly",
-			rarity = "Epic",
-			price = RARITY_PRICE.Epic,
+			rarity = "CLOUD NINE",
+			price = RARITY_PRICE["CLOUD NINE"],
 			color = Color3.fromHex("#2FB7A4"),
 			trail = { Color3.fromHex("#5CE1E6"), Color3.fromHex("#C8F4FF") },
 			blurb = "Four wings, zero hesitation.",
@@ -244,8 +256,8 @@ local Config = {
 		{
 			id = "Macaw",
 			name = "Macaw",
-			rarity = "Epic",
-			price = RARITY_PRICE.Epic,
+			rarity = "CLOUD NINE",
+			price = RARITY_PRICE["CLOUD NINE"],
 			color = Color3.fromHex("#D8352A"),
 			trail = { Color3.fromHex("#2F64C8"), Color3.fromHex("#F2C230") },
 			blurb = "Loud, bright and always on the board.",
@@ -255,8 +267,8 @@ local Config = {
 		{
 			id = "HotAirBalloon",
 			name = "Hot-Air Balloon",
-			rarity = "Epic",
-			price = RARITY_PRICE.Epic,
+			rarity = "CLOUD NINE",
+			price = RARITY_PRICE["CLOUD NINE"],
 			color = Color3.fromHex("#E8604C"),
 			trail = { Color3.fromHex("#FFB347"), Color3.fromHex("#F6C453") },
 			blurb = "Fires up the burner and leaves the treetops behind.",
@@ -266,7 +278,7 @@ local Config = {
 		{
 			id = "CloudShiba",
 			name = "Cloud Shiba",
-			rarity = "Epic",
+			rarity = "CLOUD NINE",
 			price = 800 * FEATHERS_PER_COIN,
 			color = Color3.fromHex("#D9A476"),
 			trail = { Color3.fromHex("#FFFFFF"), Color3.fromHex("#F2E2C4") },
@@ -277,8 +289,8 @@ local Config = {
 		{
 			id = "Albatross",
 			name = "Jetstream Albatross",
-			rarity = "Legendary",
-			price = RARITY_PRICE.Legendary,
+			rarity = "JET STREAM",
+			price = RARITY_PRICE["JET STREAM"],
 			color = Color3.fromHex("#5C7393"),
 			trail = { Color3.fromHex("#FFFFFF"), Color3.fromHex("#9FD8FF") },
 			blurb = "Rides the jet stream for days without a single flap.",
@@ -288,8 +300,8 @@ local Config = {
 		{
 			id = "Phoenix",
 			name = "Phoenix",
-			rarity = "Mythic",
-			price = RARITY_PRICE.Mythic,
+			rarity = "SKY HIGH",
+			price = RARITY_PRICE["SKY HIGH"],
 			color = Color3.fromHex("#F06A2A"),
 			trail = { Color3.fromHex("#FFD15A"), Color3.fromHex("#FF4D8D") },
 			blurb = "Rises out of every wrong answer brighter than before.",
@@ -299,8 +311,8 @@ local Config = {
 		{
 			id = "MoonFisher",
 			name = "Star Angler",
-			rarity = "Cosmic",
-			price = RARITY_PRICE.Cosmic,
+			rarity = "OVER THE MOON",
+			price = RARITY_PRICE["OVER THE MOON"],
 			color = Color3.fromHex("#2E2A6B"),
 			trail = { Color3.fromHex("#F4E7A1"), Color3.fromHex("#9FB7FF") },
 			blurb = "Casts a line past the clouds and reels in starlight.",
@@ -310,8 +322,8 @@ local Config = {
 		{
 			id = "BoneDragon",
 			name = "Bone Dragon",
-			rarity = "Cosmic",
-			price = RARITY_PRICE.Cosmic,
+			rarity = "OVER THE MOON",
+			price = RARITY_PRICE["OVER THE MOON"],
 			color = Color3.fromHex("#EDE6D3"),
 			trail = { Color3.fromHex("#4DE8FF"), Color3.fromHex("#9CF6FF") },
 			blurb = "Ancient, rattly and somehow still climbing.",
@@ -321,8 +333,8 @@ local Config = {
 		{
 			id = "VoidCore",
 			name = "Void Core",
-			rarity = "Cosmic",
-			price = RARITY_PRICE.Cosmic,
+			rarity = "OVER THE MOON",
+			price = RARITY_PRICE["OVER THE MOON"],
 			color = Color3.fromHex("#FFB347"),
 			trail = { Color3.fromHex("#FFB347"), Color3.fromHex("#7D4DFF") },
 			blurb = "Warps the sky into a blazing accretion disk. Light bends to follow.",
@@ -332,7 +344,7 @@ local Config = {
 		{
 			id = "RedBalloon",
 			name = "Red Balloon",
-			rarity = "Secret",
+			rarity = "TRUE NOILLIRK",
 			price = 0,
 			color = Color3.fromHex("#C8102E"),
 			trail = { Color3.fromHex("#FF6B7E"), Color3.fromHex("#C8102E") },
@@ -342,9 +354,21 @@ local Config = {
 			forSale = false,
 		},
 		{
+			id = "AstralSovereign",
+			name = "Astral Sovereign",
+			rarity = "TRUE NOILLIRK",
+			price = 0,
+			color = Color3.fromHex("#7965CF"),
+			trail = { Color3.fromHex("#FFE594"), Color3.fromHex("#8CDFFF") },
+			blurb = "Pins a fallen star to its cloak for every climber who reaches the summit.",
+			motif = "stars",
+			vip = false,
+			forSale = false,
+		},
+		{
 			id = "TungTungSahur",
 			name = "Tung-Tung Sahur",
-			rarity = "Special",
+			rarity = "TRUE NOILLIRK",
 			price = 0,
 			color = Color3.fromHex("#BD8150"),
 			trail = { Color3.fromHex("#E5B57E"), Color3.fromHex("#F2B134") },
@@ -361,7 +385,7 @@ local Config = {
 			id = "GG",
 			blurb = "Confetti for a good game.",
 			text = "GG",
-			rarity = "Common",
+			rarity = "GROUNDED",
 			price = 0,
 			motion = "hop",
 			duration = 1.6,
@@ -371,7 +395,7 @@ local Config = {
 			id = "Hehehe",
 			blurb = "Laughing so hard the tears come out.",
 			text = "HEHEHE",
-			rarity = "Common",
+			rarity = "GROUNDED",
 			price = 0,
 			motion = "shake",
 			duration = 1.6,
@@ -381,7 +405,7 @@ local Config = {
 			id = "Nice",
 			blurb = "A sparkle for a great answer.",
 			text = "NICE!",
-			rarity = "Common",
+			rarity = "GROUNDED",
 			price = 0,
 			motion = "nod",
 			duration = 1.4,
@@ -391,7 +415,7 @@ local Config = {
 			id = "Oops",
 			blurb = "One bead of sweat. It happens.",
 			text = "OOPS",
-			rarity = "Common",
+			rarity = "GROUNDED",
 			price = 0,
 			motion = "wave",
 			duration = 1.6,
@@ -401,8 +425,8 @@ local Config = {
 			id = "LetsGo",
 			blurb = "Plant the flag and go.",
 			text = "LET'S GO!",
-			rarity = "Uncommon",
-			price = EMOTE_PRICE.Uncommon,
+			rarity = "TREETOP",
+			price = EMOTE_PRICE.TREETOP,
 			motion = "bounce",
 			duration = 1.8,
 			cooldown = 4,
@@ -411,8 +435,8 @@ local Config = {
 			id = "SoClose",
 			blurb = "A tiny raincloud for a near miss.",
 			text = "SO CLOSE",
-			rarity = "Uncommon",
-			price = EMOTE_PRICE.Uncommon,
+			rarity = "TREETOP",
+			price = EMOTE_PRICE.TREETOP,
 			motion = "droop",
 			duration = 1.8,
 			cooldown = 4,
@@ -421,8 +445,8 @@ local Config = {
 			id = "GoodLuck",
 			blurb = "A four-leaf clover for the next prompt.",
 			text = "GOOD LUCK",
-			rarity = "Uncommon",
-			price = EMOTE_PRICE.Uncommon,
+			rarity = "TREETOP",
+			price = EMOTE_PRICE.TREETOP,
 			motion = "wave",
 			duration = 1.8,
 			cooldown = 4,
@@ -431,8 +455,8 @@ local Config = {
 			id = "Wow",
 			blurb = "Eyes wide, sparkles everywhere.",
 			text = "WOW",
-			rarity = "Rare",
-			price = EMOTE_PRICE.Rare,
+			rarity = "KITE",
+			price = EMOTE_PRICE.KITE,
 			motion = "flip",
 			duration = 1.6,
 			cooldown = 4,
@@ -441,8 +465,8 @@ local Config = {
 			id = "Hmm",
 			blurb = "Thinking it over...",
 			text = "HMM...",
-			rarity = "Rare",
-			price = EMOTE_PRICE.Rare,
+			rarity = "KITE",
+			price = EMOTE_PRICE.KITE,
 			motion = "tilt",
 			duration = 2.0,
 			cooldown = 4,
@@ -451,8 +475,8 @@ local Config = {
 			id = "Zzz",
 			blurb = "Nightcap on. Wake me at the summit.",
 			text = "ZZZ",
-			rarity = "Rare",
-			price = EMOTE_PRICE.Rare,
+			rarity = "KITE",
+			price = EMOTE_PRICE.KITE,
 			motion = "float",
 			duration = 2.2,
 			cooldown = 5,
@@ -461,8 +485,8 @@ local Config = {
 			id = "SkyHigh",
 			blurb = "Sprout little wings and float.",
 			text = "SKY HIGH!",
-			rarity = "Epic",
-			price = EMOTE_PRICE.Epic,
+			rarity = "CLOUD NINE",
+			price = EMOTE_PRICE["CLOUD NINE"],
 			motion = "spin",
 			duration = 1.8,
 			cooldown = 5,
@@ -471,8 +495,8 @@ local Config = {
 			id = "Bravo",
 			blurb = "Hold up the trophy.",
 			text = "BRAVO",
-			rarity = "Epic",
-			price = EMOTE_PRICE.Epic,
+			rarity = "CLOUD NINE",
+			price = EMOTE_PRICE["CLOUD NINE"],
 			motion = "flip",
 			duration = 1.8,
 			cooldown = 5,

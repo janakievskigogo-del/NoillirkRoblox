@@ -1,5 +1,5 @@
 --!strict
--- Balloon (Uncommon): a single friendly pear-shaped balloon with seam, knot, string and a simple face.
+-- Balloon (TREETOP): a single friendly pear-shaped balloon with seam, knot, string and a simple face.
 -- Cosmetic only: it never changes the server's balloon count. Ascent: buoyant bob and damped sway.
 local Pixel = require(script.Parent.Pixel)
 

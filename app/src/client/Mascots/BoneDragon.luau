@@ -1,5 +1,5 @@
 --!strict
--- Bone Dragon (Cosmic): original skeletal dragon, assembled skull, ribcage, curved spine, bony wing and
+-- Bone Dragon (OVER THE MOON): original skeletal dragon, assembled skull, ribcage, curved spine, bony wing and
 -- spectral blue eyes/flames. Ascent: dramatic body wave, wide skeletal wing sweeps, rising blue flames.
 local Pixel = require(script.Parent.Pixel)
 

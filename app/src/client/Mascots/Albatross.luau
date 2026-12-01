@@ -1,5 +1,5 @@
 --!strict
--- Jetstream Albatross (Legendary): long narrow swept wings, hooked pale beak, slate back, white chest.
+-- Jetstream Albatross (JET STREAM): long narrow swept wings, hooked pale beak, slate back, white chest.
 -- Ascent: folds, then a broad two-stage power glide; wings widen. Mascot.luau adds wind rings.
 local Pixel = require(script.Parent.Pixel)
 

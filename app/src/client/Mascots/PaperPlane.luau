@@ -1,5 +1,5 @@
 --!strict
--- Paper Plane (Rare): folded two-tone glider with a visible seam and tiny drawn eyes.
+-- Paper Plane (KITE): folded two-tone glider with a visible seam and tiny drawn eyes.
 -- Ascent: nose tips up, gentle banking, two cyan contrails that shorten as it settles.
 local Pixel = require(script.Parent.Pixel)
 

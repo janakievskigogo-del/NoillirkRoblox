@@ -202,7 +202,7 @@ function Mascot.create(parent: Instance)
 				body.Rotation += rotation
 				emoteScale.Scale = scale
 			end
-			-- Hide the default balloons during climb for Epic+ mascots so their spectacle owns the sky.
+			-- Hide the default balloons during climb for CLOUD NINE+ mascots so their spectacle owns the sky.
 			local visibleBalloons = if crowned or (spectacle.ownsSky and lastClimb > 0.05) then 0 else count
 			bundle.update(
 				time,

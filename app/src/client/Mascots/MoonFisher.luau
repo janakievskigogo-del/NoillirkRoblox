@@ -1,5 +1,5 @@
 --!strict
--- Moon Fisher (Cosmic): original small robed sky-fisher with a crescent-hook rod, star cloak and a
+-- Moon Fisher (OVER THE MOON): original small robed sky-fisher with a crescent-hook rod, star cloak and a
 -- floating orb. Ascent: gentle reel-in/release, the crescent glows, the orb drifts higher.
 local Pixel = require(script.Parent.Pixel)
 

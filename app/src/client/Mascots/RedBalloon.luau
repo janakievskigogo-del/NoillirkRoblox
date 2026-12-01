@@ -1,5 +1,5 @@
 --!strict
--- Red Balloon (Secret): a large glossy crimson balloon with an original grinning face, followed by two
+-- Red Balloon (TRUE NOILLIRK): a large glossy crimson balloon with an original grinning face, followed by two
 -- small red balloons. Ascent: slower buoyant bob; companions trail at staggered heights.
 local Pixel = require(script.Parent.Pixel)
 

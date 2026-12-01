@@ -1,5 +1,5 @@
 --!strict
--- Squirrel (Uncommon): slim russet body, oversized curled tail with a cream tip.
+-- Squirrel (TREETOP): slim russet body, oversized curled tail with a cream tip.
 -- Ascent: the tail fans out as a stabiliser and the paws tuck into a glide.
 local Pixel = require(script.Parent.Pixel)
 

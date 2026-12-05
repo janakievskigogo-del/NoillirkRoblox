@@ -21,5 +21,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			model.Position = UDim2.fromOffset(0, bob - 4 * lift + 4 * flinch)
 			Pixel.fade(beam, 0.28 + 0.24 * math.cos(t * 4))
 			model.Rotation = math.sin(t * 2.6) * (4 + 5 * lift) + 10 * flinch
-		end)
+		end, { model = model, crouch = 3, rise = 4, pitch = -5, stopPitch = 18 })
 end

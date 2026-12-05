@@ -1,8 +1,11 @@
 --!strict
 local Pixel = require(script.Parent.Pixel)
+local Kit = require(script.Parent.Parent.Spectacles.Kit)
+local TRAVEL = Vector2.new(0, -1)
 
 return function(parent: Instance): (Frame, Pixel.Animate)
 	local model, part = Pixel.rig(parent, "#EAA8CB", "#B875A5", "#F6C9E1", "#E390B6")
+	local wind = Kit.windLines(model, 5, Color3.fromHex("#F6DFFF"))
 	local tails: { Frame } = {}
 	local bubbles: { Frame } = {}
 	for i = 1, 5 do
@@ -23,7 +26,8 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	local eyes = part(-10, 3, { "kk....kk", ".a.kk.a." })
 
 	return model,
-		Pixel.motion(function(t, energy, flinch, lift)
+		Pixel.motion(function(t, energy, flinch, lift, _brake, flight, clock)
+			wind(if flight then clock else 0, lift, TRAVEL)
 			eyes.Position = UDim2.fromOffset(-10 + math.sin(t), 3 + flinch)
 			-- Climb: tentacles pulse together in jet strokes and trail longer below the bell.
 			local pulse = math.max(0, math.sin(t * 4)) * lift
@@ -36,5 +40,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 				bubble.Position = UDim2.fromOffset(20 + math.sin(t + i) * 5, 15 - rise * 32)
 				bubble.Visible = rise < 0.9
 			end
-		end)
+		end, { model = model, crouch = 5, rise = 4, pitch = -2, stopPitch = -6 })
 end

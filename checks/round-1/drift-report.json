@@ -1,0 +1,149 @@
+[
+  {
+    "file": "app/src/client/init.client.luau",
+    "target": "game.StarterPlayer.StarterPlayerScripts.Client",
+    "head": "     1→--!strict\n     2→\n     3→local GuiService = game:GetService(\"GuiService\")",
+    "tail": "→show(\"Home\", info)\n   873→Remotes.Sync:FireServer()\n   874→",
+    "disk_lines": 873,
+    "live_lines": 873,
+    "diff_count": 0,
+    "diff": []
+  },
+  {
+    "file": "app/src/client/Shop.luau",
+    "target": "game.StarterPlayer.StarterPlayerScripts.Client.Shop",
+    "head": "     1→--!strict\n     2→-- Noillirk shop: a full-screen view over the live scene",
+    "tail": "()\n   974→\tend\n   975→end\n   976→\n   977→return Shop\n   978→",
+    "disk_lines": 977,
+    "live_lines": 977,
+    "diff_count": 5,
+    "diff": [
+      "--- disk",
+      "+++ live",
+      "@@ -41,3 +41,3 @@",
+      "-\t\tblurb = \"Ranked: a reserve balloon saves your last one, once per climb.\",",
+      "+\t\tblurb = \"Endless: a reserve balloon saves your last one, once per climb.\","
+    ]
+  },
+  {
+    "file": "app/src/client/Screens/Home.luau",
+    "target": "game.StarterPlayer.StarterPlayerScripts.Client.Screens.Home",
+    "head": "     1→--!strict\n     2→-- Noillirk lobby: one idle screen over the pond clearin",
+    "tail": "end,\n   197→\t}\n   198→end\n   199→\n   200→return Home\n   201→",
+    "disk_lines": 200,
+    "live_lines": 200,
+    "diff_count": 0,
+    "diff": []
+  },
+  {
+    "file": "app/src/client/Screens/Info.luau",
+    "target": "game.StarterPlayer.StarterPlayerScripts.Client.Screens.Info",
+    "head": "     1→--!strict\n     2→\n     3→local Shared = game:GetService(\"ReplicatedStorag",
+    "tail": "→\treturn modal\n   129→end\n   130→\n   131→return Info\n   132→",
+    "disk_lines": 131,
+    "live_lines": 131,
+    "diff_count": 5,
+    "diff": [
+      "--- disk",
+      "+++ live",
+      "@@ -73,3 +73,3 @@",
+      "-\t\t\t\"Ranked: 3 balloons. A pass or timeout pops one; a Sky High answer gives one back.\",",
+      "+\t\t\t\"Endless: 3 balloons. A pass or timeout pops one; a Sky High answer gives one back.\","
+    ]
+  },
+  {
+    "file": "app/src/client/Screens/Multiplayer.luau",
+    "target": "game.StarterPlayer.StarterPlayerScripts.Client.Screens.Multiplayer",
+    "head": "     1→--!strict\n     2→-- PLAY TOGETHER: full-screen multiplayer lobby over the",
+    "tail": "20→\tend\n   621→end\n   622→\n   623→return Multiplayer\n   624→",
+    "disk_lines": 623,
+    "live_lines": 623,
+    "diff_count": 0,
+    "diff": []
+  },
+  {
+    "file": "app/src/client/Screens/Results.luau",
+    "target": "game.StarterPlayer.StarterPlayerScripts.Client.Screens.Results",
+    "head": "     1→--!strict\n     2→\n     3→local GuiService = game:GetService(\"GuiService\")",
+    "tail": "return root\n   555→end\n   556→\n   557→return Results\n   558→",
+    "disk_lines": 562,
+    "live_lines": 557,
+    "diff_count": 20,
+    "diff": [
+      "--- disk",
+      "+++ live",
+      "@@ -360,10 +360,5 @@",
+      "-\t\t\t\telseif payload.settings and payload.settings.length == 0 then \"RANKED\"",
+      "+\t\t\t\telseif payload.settings and payload.settings.length == 0 then \"ENDLESS\"",
+      "-\t-- The server still calls the open-ended climb ENDLESS (it keys the percentile table);",
+      "-\t-- players see it as RANKED everywhere in the UI.",
+      "-\tif mode == \"ENDLESS\" then",
+      "-\t\tmode = \"RANKED\"",
+      "-\tend",
+      "@@ -401,3 +396,3 @@",
+      "-\t\tScreen.frame(content, { Size = UDim2.fromScale(1, 0), AutomaticSize = Enum.AutomaticSize.Y })",
+      "+\t\tScreen.frame(content, { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y })",
+      "@@ -420,7 +415,7 @@",
+      "-\tif mode == \"RANKED\" then",
+      "+\tif mode == \"ENDLESS\" then",
+      "-\t\t\tthen `RANKED CLIMB • {Screen.format(payload.prompts)} {unit}`",
+      "-\t\t\telse \"RANKED CLIMB\"",
+      "+\t\t\tthen `ENDLESS CLIMB • {Screen.format(payload.prompts)} {unit}`",
+      "+\t\t\telse \"ENDLESS CLIMB\""
+    ]
+  },
+  {
+    "file": "app/src/client/Screens/Setup.luau",
+    "target": "game.StarterPlayer.StarterPlayerScripts.Client.Screens.Setup",
+    "head": "     1→--!strict\n     2→\n     3→local Shared = game:GetService(\"ReplicatedStorag",
+    "tail": "\treturn modal\n   132→end\n   133→\n   134→return Setup\n   135→",
+    "disk_lines": 134,
+    "live_lines": 134,
+    "diff_count": 8,
+    "diff": [
+      "--- disk",
+      "+++ live",
+      "@@ -81,3 +81,3 @@",
+      "-\t\ttable.insert(lengths, { key = length, text = if length == 0 then \"RANKED\" else tostring(length) })",
+      "+\t\ttable.insert(lengths, { key = length, text = if length == 0 then \"ENDLESS\" else tostring(length) })",
+      "@@ -85,3 +85,3 @@",
+      "-\t\t\tthen \"Ranked climb with 3 balloons. Running out of time pops a balloon!\"",
+      "+\t\t\tthen \"Endless climb with 3 balloons. Running out of time pops a balloon!\""
+    ]
+  },
+  {
+    "file": "app/src/client/Screens/Toolbar.luau",
+    "target": "game.StarterPlayer.StarterPlayerScripts.Client.Screens.Toolbar",
+    "head": "     1→--!strict\n     2→\n     3→local Theme = require(game:GetService(\"Replicate",
+    "tail": "   87→\t\tend\n    88→end\n    89→\n    90→return Toolbar\n    91→",
+    "disk_lines": 90,
+    "live_lines": 90,
+    "diff_count": 0,
+    "diff": []
+  },
+  {
+    "file": "app/src/shared/Perks.luau",
+    "target": "game.ReplicatedStorage.Shared.Perks",
+    "head": "     1→--!strict\n     2→-- Each mascot shares its climb tier's perk. Ranked 1v1 ",
+    "tail": "d ~= \"Ranked\"\n    81→end\n    82→\n    83→return Perks\n    84→",
+    "disk_lines": 83,
+    "live_lines": 83,
+    "diff_count": 14,
+    "diff": [
+      "--- disk",
+      "+++ live",
+      "@@ -34,3 +34,3 @@",
+      "-\t\ttext = \"1 free pass per Ranked climb, or one +16 pt safety net per run\",",
+      "+\t\ttext = \"1 free pass per Endless climb, or one +16 pt safety net per run\",",
+      "@@ -46,3 +46,3 @@",
+      "-\t\ttext = \"Balloon Shield in Ranked and +15% altitude on Sky High+\",",
+      "+\t\ttext = \"Balloon Shield in Endless and +15% altitude on Sky High+\",",
+      "@@ -53,3 +53,3 @@",
+      "-\t\ttext = \"Balloon Shield in Ranked, +18% altitude on Sky High+ and +20% bonus Feathers\",",
+      "+\t\ttext = \"Balloon Shield in Endless, +18% altitude on Sky High+ and +20% bonus Feathers\",",
+      "@@ -61,3 +61,3 @@",
+      "-\t\ttext = \"Balloon Shield in Ranked, +25% altitude on Sky High+ and a Last-Second Hint (first letter)\",",
+      "+\t\ttext = \"Balloon Shield in Endless, +25% altitude on Sky High+ and a Last-Second Hint (first letter)\","
+    ]
+  }
+]

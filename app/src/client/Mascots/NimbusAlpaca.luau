@@ -24,5 +24,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			model.Position = UDim2.fromOffset(0, bob - 4 * lift + 4 * flinch)
 			scarf.Rotation = math.sin(t * 4) * 10 - lift * 16
 			model.Rotation = 5 * flinch
-		end)
+		end, { model = model, crouch = 4, rise = 4, pitch = -3, stopPitch = 6 })
 end

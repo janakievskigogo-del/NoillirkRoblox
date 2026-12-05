@@ -1,0 +1,15 @@
+## 203785492
+No matches found for the given query.
+
+## PlayerGui
+Path: Players.MASTERHRISPRO.PlayerScripts.Client | Line: 40 | 	Parent = player:WaitForChild("PlayerGui"),
+Path: Players.MASTERHRISPRO.PlayerGui.Freecam.FreecamScript | Line: 441 | local playerGuiConnection = nil
+Path: Players.MASTERHRISPRO.PlayerGui.Freecam.FreecamScript | Line: 1609 | 		local playergui = LocalPlayer:FindFirstChildOfClass("PlayerGui")
+Path: Players.MASTERHRISPRO.PlayerGui.Freecam.FreecamScript | Line: 1610 | 		if playergui then
+Path: Players.MASTERHRISPRO.PlayerGui.Freecam.FreecamScript | Line: 1611 | 			for _, gui in pairs(playergui:GetChildren()) do
+Path: Players.MASTERHRISPRO.PlayerGui.Freecam.FreecamScript | Line: 1617 | 			playerGuiConnection = playergui.ChildAdded:Connect(function(child)
+Path: Players.MASTERHRISPRO.PlayerGui.Freecam.FreecamScript | Line: 1651 | 		if playerGuiConnection then
+Path: Players.MASTERHRISPRO.PlayerGui.Freecam.FreecamScript | Line: 1652 | 			playerGuiConnection:Disconnect()
+Path: Players.MASTERHRISPRO.PlayerGui.Freecam.FreecamScript | Line: 1653 | 			playerGuiConnection = nil
+Path: Players.MASTERHRISPRO.PlayerGui.Freecam.FreecamScript | Line: 1706 | 	freecamGui = LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("Freecam")
+Path: Sta

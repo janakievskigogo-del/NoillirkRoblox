@@ -1,0 +1,13 @@
+{
+  "out": "C:\\MONEY\\NoillirkRoblox\\checks\\round-0\\studio-state.json",
+  "stderr": "C:\\MONEY\\NoillirkRoblox\\checks\\round-0\\mcp-state.stderr.log",
+  "calls": [
+    { "tool": "get_studio_state", "args": { "studio_id": "8b8b3b85-2c7f-430c-a1b8-0e726c0ef8b8" } },
+    { "tool": "get_console_output", "args": { "studio_id": "8b8b3b85-2c7f-430c-a1b8-0e726c0ef8b8" } },
+    { "tool": "search_game_tree", "args": { "studio_id": "8b8b3b85-2c7f-430c-a1b8-0e726c0ef8b8", "datamodel_type": "Edit", "path": "ReplicatedStorage", "max_depth": 4, "head_limit": 200 } },
+    { "tool": "search_game_tree", "args": { "studio_id": "8b8b3b85-2c7f-430c-a1b8-0e726c0ef8b8", "datamodel_type": "Edit", "path": "ServerScriptService", "max_depth": 4, "head_limit": 200 } },
+    { "tool": "search_game_tree", "args": { "studio_id": "8b8b3b85-2c7f-430c-a1b8-0e726c0ef8b8", "datamodel_type": "Edit", "path": "ServerStorage", "max_depth": 4, "head_limit": 200 } },
+    { "tool": "search_game_tree", "args": { "studio_id": "8b8b3b85-2c7f-430c-a1b8-0e726c0ef8b8", "datamodel_type": "Edit", "path": "StarterPlayer", "max_depth": 4, "head_limit": 200 } },
+    { "tool": "search_game_tree", "args": { "studio_id": "8b8b3b85-2c7f-430c-a1b8-0e726c0ef8b8", "datamodel_type": "Edit", "path": "StarterGui", "max_depth": 4, "head_limit": 200 } }
+  ]
+}

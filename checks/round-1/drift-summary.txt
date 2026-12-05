@@ -1,0 +1,62 @@
+#### app/src/client/Shop.luau  (disk 977 vs live 977)
+--- disk
++++ live
+@@ -41,3 +41,3 @@
+-		blurb = "Ranked: a reserve balloon saves your last one, once per climb.",
++		blurb = "Endless: a reserve balloon saves your last one, once per climb.",
+
+#### app/src/client/Screens/Info.luau  (disk 131 vs live 131)
+--- disk
++++ live
+@@ -73,3 +73,3 @@
+-			"Ranked: 3 balloons. A pass or timeout pops one; a Sky High answer gives one back.",
++			"Endless: 3 balloons. A pass or timeout pops one; a Sky High answer gives one back.",
+
+#### app/src/client/Screens/Results.luau  (disk 562 vs live 557)
+--- disk
++++ live
+@@ -360,10 +360,5 @@
+-				elseif payload.settings and payload.settings.length == 0 then "RANKED"
++				elseif payload.settings and payload.settings.length == 0 then "ENDLESS"
+-	-- The server still calls the open-ended climb ENDLESS (it keys the percentile table);
+-	-- players see it as RANKED everywhere in the UI.
+-	if mode == "ENDLESS" then
+-		mode = "RANKED"
+-	end
+@@ -401,3 +396,3 @@
+-		Screen.frame(content, { Size = UDim2.fromScale(1, 0), AutomaticSize = Enum.AutomaticSize.Y })
++		Screen.frame(content, { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y })
+@@ -420,7 +415,7 @@
+-	if mode == "RANKED" then
++	if mode == "ENDLESS" then
+-			then `RANKED CLIMB • {Screen.format(payload.prompts)} {unit}`
+-			else "RANKED CLIMB"
++			then `ENDLESS CLIMB • {Screen.format(payload.prompts)} {unit}`
++			else "ENDLESS CLIMB"
+
+#### app/src/client/Screens/Setup.luau  (disk 134 vs live 134)
+--- disk
++++ live
+@@ -81,3 +81,3 @@
+-		table.insert(lengths, { key = length, text = if length == 0 then "RANKED" else tostring(length) })
++		table.insert(lengths, { key = length, text = if length == 0 then "ENDLESS" else tostring(length) })
+@@ -85,3 +85,3 @@
+-			then "Ranked climb with 3 balloons. Running out of time pops a balloon!"
++			then "Endless climb with 3 balloons. Running out of time pops a balloon!"
+
+#### app/src/shared/Perks.luau  (disk 83 vs live 83)
+--- disk
++++ live
+@@ -34,3 +34,3 @@
+-		text = "1 free pass per Ranked climb, or one +16 pt safety net per run",
++		text = "1 free pass per Endless climb, or one +16 pt safety net per run",
+@@ -46,3 +46,3 @@
+-		text = "Balloon Shield in Ranked and +15% altitude on Sky High+",
++		text = "Balloon Shield in Endless and +15% altitude on Sky High+",
+@@ -53,3 +53,3 @@
+-		text = "Balloon Shield in Ranked, +18% altitude on Sky High+ and +20% bonus Feathers",
++		text = "Balloon Shield in Endless, +18% altitude on Sky High+ and +20% bonus Feathers",
+@@ -61,3 +61,3 @@
+-		text = "Balloon Shield in Ranked, +25% altitude on Sky High+ and a Last-Second Hint (first letter)",
++		text = "Balloon Shield in Endless, +25% altitude on Sky High+ and a Last-Second Hint (first letter)",
+

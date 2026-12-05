@@ -1,0 +1,4207 @@
+Reading additional input from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: C:\MONEY\NoillirkRoblox\app
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a24156-a454-7c80-a2ad-df69222664a1
+--------
+user
+Read docs/CODEX_GOAL_18.md and look at its docs/ref18_* images. Implement ONLY Package A (Astral Sovereign griffin). Packages B and C run concurrently in this checkout: never edit files or hunks they own, never revert changes you did not make. Run the gates and finish with the report the goal asks for.
+codex
+I’ll read the goal and inspect the reference images first, then check Package A’s file ownership against the live diff before editing.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files docs -g 'ref18_*'" in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 157ms:
+docs\ref18_6_snake_wave.webp
+docs\ref18_5_snake_model.webp
+docs\ref18_4_prime_clouds_now.png
+docs\ref18_3_coming_soon.png
+docs\ref18_2_griffin_sheet.png
+docs\ref18_1_astral_now.webp
+
+ succeeded in 235ms:
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+ M ../AGENTS.md
+ M ../CLAUDE.md
+A  docs/CODEX_GOAL_8.md
+ M src/client/Balloons.luau
+ M src/client/Banner.luau
+ M src/client/Mascot.luau
+ M src/client/MascotSpectacle.luau
+ M src/client/Mascots/Airship.luau
+ M src/client/Mascots/Albatross.luau
+ M src/client/Mascots/AstralSovereign.luau
+ M src/client/Mascots/Axolotl.luau
+ M src/client/Mascots/Balloon.luau
+ M src/client/Mascots/BoneDragon.luau
+ M src/client/Mascots/Bumblebee.luau
+ M src/client/Mascots/Capybara.luau
+ M src/client/Mascots/CloudShiba.luau
+ M src/client/Mascots/CometGecko.luau
+ M src/client/Mascots/Dragonfly.luau
+ M src/client/Mascots/FlyingSaucer.luau
+ M src/client/Mascots/FlyingSquirrel.luau
+ M src/client/Mascots/GoldenEagle.luau
+ M src/client/Mascots/HotAirBalloon.luau
+ M src/client/Mascots/JellyPuff.luau
+ M src/client/Mascots/Krill.luau
+ M src/client/Mascots/Ladybug.luau
+ M src/client/Mascots/Macaw.luau
+ M src/client/Mascots/Monarch.luau
+ M src/client/Mascots/MoonFisher.luau
+ M src/client/Mascots/MossTurtle.luau
+ M src/client/Mascots/NimbusAlpaca.luau
+ M src/client/Mascots/NoillirkPrime.luau
+ M src/client/Mascots/Owl.luau
+ D src/client/Mascots/PaperPlane.luau
+ M src/client/Mascots/Phoenix.luau
+ M src/client/Mascots/Pixel.luau
+ M src/client/Mascots/PrismOwl.luau
+ M src/client/Mascots/RedBalloon.luau
+ M src/client/Mascots/Satellite.luau
+ M src/client/Mascots/SkyDragon.luau
+ M src/client/Mascots/SkyFrog.luau
+ M src/client/Mascots/SkyWhale.luau
+ M src/client/Mascots/Snail.luau
+ M src/client/Mascots/SolarKoi.luau
+ M src/client/Mascots/Squirrel.luau
+ M src/client/Mascots/StarAngler.luau
+ M src/client/Mascots/Stork.luau
+ M src/client/Mascots/Thundercloud.luau
+ M src/client/Mascots/TungTungSahur.luau
+ M src/client/Mascots/VoidCore.luau
+ M src/client/Mascots/init.luau
+ M src/client/Preview.luau
+ M src/client/RoomPanel.luau
+ M src/client/Screens/Home.luau
+ M src/client/Screens/Info.luau
+ M src/client/Screens/Multiplayer.luau
+ M src/client/Screens/Reveal.luau
+ M src/client/Screens/Round.luau
+ M src/client/Screens/Toolbar.luau
+ M src/client/Shop.luau
+ M src/client/Spectacles/Airship.luau
+ M src/client/Spectacles/Albatross.luau
+ M src/client/Spectacles/AstralSovereign.luau
+ M src/client/Spectacles/Axolotl.luau
+ M src/client/Spectacles/Balloon.luau
+ M src/client/Spectacles/BoneDragon.luau
+ M src/client/Spectacles/Bumblebee.luau
+ M src/client/Spectacles/Capybara.luau
+ M src/client/Spectacles/CloudShiba.luau
+ M src/client/Spectacles/CometGecko.luau
+ M src/client/Spectacles/Dragonfly.luau
+ M src/client/Spectacles/FlyingSaucer.luau
+ M src/client/Spectacles/FlyingSquirrel.luau
+ M src/client/Spectacles/GoldenEagle.luau
+ M src/client/Spectacles/HotAirBalloon.luau
+ M src/client/Spectacles/JellyPuff.luau
+ M src/client/Spectacles/Kit.luau
+ M src/client/Spectacles/Krill.luau
+ M src/client/Spectacles/Ladybug.luau
+ M src/client/Spectacles/Macaw.luau
+ M src/client/Spectacles/Monarch.luau
+ M src/client/Spectacles/MoonFisher.luau
+ M src/client/Spectacles/MossTurtle.luau
+ M src/client/Spectacles/NimbusAlpaca.luau
+ M src/client/Spectacles/NoillirkPrime.luau
+ M src/client/Spectacles/Owl.luau
+ D src/client/Spectacles/PaperPlane.luau
+ M src/client/Spectacles/Phoenix.luau
+ M src/client/Spectacles/PrismOwl.luau
+ M src/client/Spectacles/RedBalloon.luau
+ M src/client/Spectacles/Satellite.luau
+ M src/client/Spectacles/SkyDragon.luau
+ M src/client/Spectacles/SkyFrog.luau
+ M src/client/Spectacles/SkyWhale.luau
+ M src/client/Spectacles/Snail.luau
+ M src/client/Spectacles/SolarKoi.luau
+ M src/client/Spectacles/Squirrel.luau
+ M src/client/Spectacles/StarAngler.luau
+ M src/client/Spectacles/Stork.luau
+ M src/client/Spectacles/Thundercloud.luau
+ M src/client/Spectacles/TungTungSahur.luau
+ M src/client/Spectacles/VoidCore.luau
+ M src/client/World/init.luau
+ M src/client/init.client.luau
+ M src/server/DataService.luau
+ M src/server/RoundService.luau
+ M src/shared/Config.luau
+ M src/shared/Percentile.luau
+ M src/shared/Scoring.luau
+ M tests/Catalog.spec.luau
+ M tests/Percentile.spec.luau
+ M tests/Scoring.spec.luau
+?? ../.claude/settings.local.json
+?? docs/CODEX_DIFF_11.patch
+?? docs/CODEX_DIFF_12.patch
+?? docs/CODEX_DIFF_14.patch
+?? docs/CODEX_DIFF_15.patch
+?? docs/CODEX_DIFF_16.patch
+?? docs/CODEX_FIX_11.md
+?? docs/CODEX_FIX_12.md
+?? docs/CODEX_FIX_14.md
+?? docs/CODEX_FIX_15.md
+?? docs/CODEX_FIX_15B.md
+?? docs/CODEX_FIX_16.md
+?? docs/CODEX_FIX_9.md
+?? docs/CODEX_GOAL_10.md
+?? docs/CODEX_GOAL_11.md
+?? docs/CODEX_GOAL_12.md
+?? docs/CODEX_GOAL_14.md
+?? docs/CODEX_GOAL_15.md
+?? docs/CODEX_GOAL_16.md
+?? docs/CODEX_GOAL_17.md
+?? docs/CODEX_GOAL_18.md
+?? docs/CODEX_GOAL_9.md
+?? docs/CODEX_POLISH_10.md
+?? docs/CODEX_POLISH_14.md
+?? docs/CODEX_POLISH_16.md
+?? docs/CODEX_REVIEW_10.md
+?? docs/CODEX_REVIEW_11.md
+?? docs/CODEX_REVIEW_12.md
+?? docs/CODEX_REVIEW_14.md
+?? docs/CODEX_REVIEW_15.md
+?? docs/CODEX_REVIEW_16.md
+?? docs/CODEX_REVIEW_8.md
+?? docs/MASCOT_AUDIT.md
+?? docs/ref11_10_flyingsquirrel.webp
+?? docs/ref11_1_skydragon.png
+?? docs/ref11_2_blackhole.webp
+?? docs/ref11_3_bonedragon.png
+?? docs/ref11_4_starangler.webp
+?? docs/ref11_5_astral_old.webp
+?? docs/ref11_6_wings.png
+?? docs/ref11_7_tungtung.webp
+?? docs/ref11_8_prime_old.webp
+?? docs/ref11_9_macaw_ghost.webp
+?? docs/ref12_10_prime_boomerang.webp
+?? docs/ref12_1_moonfisher_now.png
+?? docs/ref12_2_nightsky_for_moonfisher.png
+?? docs/ref12_3_voidcore_now.webp
+?? docs/ref12_3b_blackhole_ref.webp
+?? docs/ref12_4_skydragon_ribbons.webp
+?? docs/ref12_5_phoenix_arch.webp
+?? docs/ref12_6_owl_eyes.webp
+?? docs/ref12_7_bonedragon_keep.png
+?? docs/ref12_8_starangler_classic.png
+?? docs/ref12_9_astral_wings.webp
+?? docs/ref13_astral_palette.png
+?? docs/ref13_griffin_sheet.png
+?? docs/ref13_leviathan.webp
+?? docs/ref14_1_home.png
+?? docs/ref14_2_ranked_feedback.webp
+?? docs/ref14_3_prime_circles.png
+?? docs/ref14_4_macaw_flat.png
+?? docs/ref14_5_phoenix_ref.webp
+?? docs/ref14_6_albatross_now.png
+?? docs/ref14_7_albatross_photos.png
+?? docs/ref15_1_monarch_glitch.png
+?? docs/ref15_2_hotair_ref.png
+?? docs/ref15_3_paperplane_now.png
+?? docs/ref15_4_squirrel_now.png
+?? docs/ref15_5_frog_ladybug_bugs.webp
+?? docs/ref15_6_angler_moonfisher.webp
+?? docs/ref16_1_prime_now.webp
+?? docs/ref16_2_prime_climb_blocky.png
+?? docs/ref16_3_curl_cloud.png
+?? docs/ref16_4_curl_waves.webp
+?? docs/ref16_5_astral_now.webp
+?? docs/ref16_6_nebula.webp
+?? docs/ref16_7_serpent.webp
+?? docs/ref16_8_griffin_sprite.png
+?? docs/ref16_9_boss_preview.png
+?? docs/ref17_1_phoenix_target.png
+?? docs/ref17_2_phoenix_now.png
+?? docs/ref17_3_albatross_photos.png
+?? docs/ref17_4_albatross_now.png
+?? docs/ref17_5_angler_climb_now.png
+?? docs/ref17_6_prime_card_overflow.webp
+?? docs/ref18_1_astral_now.webp
+?? docs/ref18_2_griffin_sheet.png
+?? docs/ref18_3_coming_soon.png
+?? docs/ref18_4_prime_clouds_now.png
+?? docs/ref18_5_snake_model.webp
+?? docs/ref18_6_snake_wave.webp
+?? docs/ref_wings_image9.png
+?? src/client/Mascots/Plumage.luau
+?? src/client/PromptFrame.luau
+?? src/client/SkyTakeover.luau
+?? src/client/Spectacles/Feathers.luau
+?? src/client/TierFx.luau
+?? src/shared/SkyTakeoverOwner.luau
+?? tests/Flight15.spec.luau
+?? tests/Grounded15.spec.luau
+?? tests/HomeRanked.spec.luau
+?? tests/MascotFlight.spec.luau
+?? tests/Moon15.spec.luau
+?? tests/PhoenixAlbatross.spec.luau
+?? tests/RetiredMascot.spec.luau
+?? tests/RoundLayout.spec.luau
+?? tests/Royal16.spec.luau
+?? tests/Scenes16.spec.luau
+?? tests/ShopCards.spec.luau
+?? tests/SkyTakeover.spec.luau
+?? tests/SkyTakeoverScenes.spec.luau
+?? tests/TierFx.spec.luau
+?? ../checks/__pycache__/
+?? ../checks/codex-fix9.log
+?? ../checks/codex-goal17-A.log
+?? ../checks/codex-goal17-B.log
+?? ../checks/codex-goal17-fix.log
+?? ../checks/codex-goal17-review.log
+?? ../checks/codex-goal18-A.log
+?? ../checks/codex-goal18-B.log
+?? ../checks/codex-goal18-C.log
+?? ../checks/codex-goal7-A.log
+?? ../checks/codex-goal7-A2.log
+?? ../checks/codex-goal7-A3.log
+?? ../checks/codex-goal7-B.log
+?? ../checks/codex-goal7-B2.log
+?? ../checks/codex-goal7-fix.log
+?? ../checks/codex-goal7-review.log
+?? ../checks/codex-goal8-A.log
+?? ../checks/codex-goal8-B1.log
+?? ../checks/codex-goal8-B2.log
+?? ../checks/codex-goal8-fix.log
+?? ../checks/codex-goal8-review.log
+?? ../checks/codex-goal9-W1.log
+?? ../checks/codex-goal9-W2.log
+?? ../checks/codex-goal9-W3.log
+?? ../checks/codex-goal9-W4.log
+?? ../checks/round-0/batch-connect.json
+?? ../checks/round-0/batch-probe.json
+?? ../checks/round-0/batch-state.json
+?? ../checks/round-0/mcp-connect.json
+?? ../checks/round-0/mcp-connect.stderr.log
+?? ../checks/round-0/mcp-probe.json
+?? ../checks/round-0/mcp-probe.stderr.log
+?? ../checks/round-0/mcp-state.stderr.log
+?? ../checks/round-0/state-raw.txt
+?? ../checks/round-0/studio-state.json
+?? ../checks/round-1/
+?? ../checks/round-2/bisect.py
+?? ../checks/round-2/sync_studio.py
+?? ../checks/studio_mcp.py
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw docs/CODEX_GOAL_18.md' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 261ms:
+# CODEX GOAL 18 â€” anatomical Astral Sovereign + black starry CLIMB, Prime slither + distinct pixel clouds + full-lifecycle cloud waves, Coming soon X
+
+Game title is always **Noillirk**. Never run rojo. Only touch files under `app/`. Keep `--!strict`, tabs, house
+helpers (`Pixel`, `Plumage`, `Kit`, `Screen`, `Ui`, `Theme`). Procedural pixel GUI only, no new asset ids. Smallest
+complete diff in YOUR package's owned files only â€” other workers edit other packages concurrently in this checkout;
+never revert changes you did not make. Finish with `stylua` on changed files, `selene src`, and every
+`tests/*.spec.luau` via lune; report changed files and verbatim results. Keep CLIMB size = IDLE size, pooled caps
+(`Kit.mascotLimit` 240 active GUI objects per mascot incl. spectacle, `PARTICLE_LIMIT` 65, `SkyTakeover.activeLimit`
+90 per scene), Reduce Motion fallbacks, 1px dark outlines, 3D pixel shading (hi/main/lo ramps). Zero circles
+(`UICorner` 0.5), zero stair-step rectangle slabs. `ColorSequence` max 20 keypoints. Every object pooled and released
+on teardown. Must fit Shop stage (desktop + 375px), the bottom-strip card (`tests/ShopCards.spec.luau`) and the 44Ã—40
+badge.
+
+References in `docs/`: `ref18_1_astral_now.webp` (Astral now â€” BROKEN: both wings merged into a tall purple blob
+above the head, snowman-puff chest, giant yellow L-shaped boots, blurry purple rectangle CLIMB backdrop),
+`ref18_2_griffin_sheet.png` (anatomy target: side-view griffin poses â€” eagle head, white neck ruff, lion body, wings
+rising from the shoulders, folded/spread/glide), `ref18_3_coming_soon.png` (Home "Coming soon..." card),
+`ref18_4_prime_clouds_now.png` (Prime CLIMB now â€” flat merged white wall floor, small waves; red marks = wrong),
+`ref18_5_snake_model.webp` + `ref18_6_snake_wave.webp` (snake locomotion: travelling curvature wave along the body,
+crests moving headâ†’tail).
+
+## Package A â€” Astral Sovereign griffin (model gpt-6.2-astra)
+Owned: `src/client/Mascots/AstralSovereign.luau`, `src/client/Spectacles/AstralSovereign.luau`,
+`src/client/Mascot.luau` (ONLY AstralSovereign entries), `src/client/Banner.luau` (ONLY the AstralSovereign entries),
+`tests/Royal16.spec.luau` (ONLY Astral asserts), new `tests/Astral18.spec.luau`.
+
+A1. Delete the current Astral body build and rebuild a fierce side-view griffin per ref18_2: eagle head with sharp
+golden beak, glowing eye, feathered neck ruff (starlight white-pink); deep feathered chest flowing into a lean,
+muscular lion torso and rounded haunch (NOT a round puff); 4 properly proportioned legs (~40% body height): front =
+scaly eagle legs with small sharp gold talons, back = lion legs with bent hock and paws (no L-shaped boots, gold only
+on the claws); long lion tail with tuft.
+A2. Two clearly separate wings: Left (far) wing and Right (near) wing, each rooted at its own shoulder socket on the
+back, behind/over the shoulders â€” never merged, never stacked above the head. Each wing = shoulder arm + outer
+feather panel (outer placed from the arm's rotated wrist every frame, 0 px seam), layered 3D-pixel feathers
+(coverts/secondaries/primaries). Flap spreads them wide up and back; glide tucks them. Far wing darker and offset so
+both read separately at all times.
+A3. Palette `#000868 #3C0784 #9A3FB3 #DE3CD4 #FCE7F6`, 1px dark outline, scattered glowing stars on plumage,
+luminous comet tail streaming stardust, orbiting 3-star halo above the head. IDLE gentle breathing + slow flap;
+CLIMB strong flaps, legs tucked.
+A4. Spec: wing sockets distinct (left/right shoulder x differ â‰¥ 6 px, neither wing's top above the head top by more
+than its own span), seam gap 0 px, 4 legs present, bounds fit card/badge/stage, teardown releases everything.
+
+## Package B â€” Noillirk Prime slither + CLIMB scenes (model gpt-6.2-astra)
+Owned: `src/client/Mascots/NoillirkPrime.luau`, `src/client/Spectacles/NoillirkPrime.luau`,
+`src/client/Mascot.luau` (ONLY NoillirkPrime entries), `src/client/SkyTakeover.luau` (`prime` and `astral` scenes +
+their recipe entries only), `src/client/Spectacles/Kit.luau` (cloud helpers only), `tests/Royal16.spec.luau` (ONLY
+Prime asserts), `tests/Scenes16.spec.luau`, `tests/SkyTakeoverScenes.spec.luau` (prime/astral only), new
+`tests/Prime18.spec.luau`.
+
+B1. **Travelling-wave slither.** Prime's body from neck to tail tip is a chain of 10-14 segments placed along a spine
+whose lateral offset is `A(s) * sin(k*s - w*t)` (s = arc length from the head, crests travel headâ†’tail as in
+ref18_5/6; amplitude grows slightly toward the tail; each segment rotated to the local tangent). Every frame re-pose ALL
+segments so the wave visibly travels; IDLE ~0.5 Hz small A, CLIMB faster with larger A and full tail-tip whip. Head
+counter-sways (small opposite phase). Wings ride on the shoulder segment as single rigid pieces flapping in sync with
+the wave (no split, 0 px seam). Spec: sample two times and assert the crest index moved toward the tail, and that
+every segment moved.
+B2. **Distinct pixel clouds** replace the flat white wall/single-line floor (`Kit.cloudSea`): 3 depth layers
+(back/mid/front) of separate overlapping cumulus puffs, each a pixel sprite with 1px darker outline, bright white
+sunlit top highlight, `#CBD5E1`/`#94A3B8` shaded underbelly; back layer smaller/dimmer, front larger. Gaps between
+puffs so each shape reads against the dark `#090D26` night sky. Slow parallax drift per layer.
+B3. **Cloud waves**: noticeably larger (â‰ˆ1.6-2Ã— current), spawned at seeded-random x and random 0.6-3 s gaps, each
+animating the full lifecycle: form/swell (mound grows out of the cloud layer) â†’ rise & pitch (crest rises and leans
+forward) â†’ curl (crest hooks over into a barrel) â†’ break & collapse (crest falls forward and sinks back into the
+clouds) â†’ pool/respawn. Implement as a multi-frame pixel sprite sequence or per-column height profile â€” not a single
+sprite bobbing. Reduce Motion: static clouds + 2 static waves. Budget â‰¤ 90.
+B4. **Astral CLIMB backdrop**: remove the nebula mist/cloud rectangles entirely. Clean black `#05070D` background
+(opaque) with ~25-35 crisp twinkling pixel stars (1-3 px, a few 4-point crosses), balanced density. Spec asserts no
+NebulaMist/NebulaClouds remain and base color is `#05070D`.
+
+## Package C â€” Coming soon X button (model gpt-6.2-sol)
+Owned: `src/client/Screens/Home.luau` (the `openRanked` modal only), `tests/HomeRanked.spec.luau`.
+
+C1. Add a gray `X` TextButton in the top-right corner inside the "Coming soon..." card: glyph colour `#94A3B8`,
+background `#64748B` at partial transparency, hover/press feedback (lighter/darker), hit area â‰¥ 44Ã—44 px (may overhang
+the 100 px card visually as a 28 px glyph inside a 44 px transparent hit box), ZIndex above the full-screen Dismiss
+button. Clicking X OR anywhere else closes the overlay through the same `close()` (dots loop disconnected). Spec: X
+exists, â‰¥44Ã—44, inside the card's top-right quadrant, activating it closes and disconnects; full-screen dismiss still
+works.
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -c \"from PIL import Image,ImageOps,ImageDraw; import glob,os,tempfile; files=sorted(glob.glob('docs/ref18_*')); sheet=Image.new('RGB',(1200,1050),'#292929'); d=ImageDraw.Draw(sheet); [(sheet.paste(ImageOps.contain(Image.open(f).convert('RGB'),(590,320)),(i%2*600,i//2*350)),d.text((i%2*600,i//2*350+320),os.path.basename(f))) for i,f in enumerate(files)]; p=os.path.join(tempfile.gettempdir(),'noillirk_goal18_refs.jpg'); sheet.save(p); print(p)\"" in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw tests/ShopCards.spec.luau' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw src/client/Mascots/AstralSovereign.luau' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw tests/Royal16.spec.luau' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 0ms:
+--!strict
+local fs = require("@lune/fs")
+local luau = require("@lune/luau")
+local roblox = require("@lune/roblox")
+local Vector2, UDim2 = roblox.Vector2, roblox.UDim2
+
+roblox.implementProperty("Instance", "Destroying", function()
+	return { Once = function() end }
+end)
+
+local modules: { [string]: any } = { ["src/client/Sounds"] = {} }
+local function node(path: string): any
+	return setmetatable({ path = path }, {
+		__index = function(_, key: string)
+			return node(if key == "Parent" then assert(path:match("(.+)/[^/]+$")) else path .. "/" .. key)
+		end,
+	})
+end
+
+local function load(module: any): any
+	local path: string = module.path
+	if not modules[path] then
+		local env: { [string]: any } = table.clone(roblox)
+		env.script, env.require = module, load
+		env.game = {
+			GetService = function()
+				local shared = node("src/shared")
+				return {
+					Shared = shared,
+					WaitForChild = function()
+						return shared
+					end,
+				}
+			end,
+		}
+		env.Random = {
+			new = function(seed: number)
+				local state = seed
+				return {
+					NextNumber = function(_, low: number?, high: number?)
+						state = state * 48271 % 2147483647
+						local a, b = low or 0, high or 1
+						return a + (b - a) * state / 2147483647
+					end,
+				}
+			end,
+		}
+		local file = if fs.isDir(path) then path .. "/init.luau" else path .. ".luau"
+		modules[path] = luau.load(fs.readFile(file), { debugName = path, environment = env })()
+	end
+	return modules[path]
+end
+
+local Config = load(node("src/shared/Config"))
+local Preview = load(node("src/client/Preview"))
+local Screen = load(node("src/client/Screen"))
+
+local function resolve(value: UDim2, parentSize: Vector2): Vector2
+	return Vector2.new(
+		value.X.Offset + value.X.Scale * parentSize.X,
+		value.Y.Offset + value.Y.Scale * parentSize.Y
+	)
+end
+
+local function toViewport(point: Vector2, frame: Frame, viewport: Frame, size: Vector2): Vector2
+	local transform = frame
+	while transform ~= viewport do
+		local dimensions: Vector2 = size
+		local ancestors: { Frame } = {}
+		local parent = transform.Parent :: Frame
+		while parent ~= viewport do
+			table.insert(ancestors, parent)
+			parent = parent.Parent :: Frame
+		end
+		for i = #ancestors, 1, -1 do
+			dimensions = resolve(ancestors[i].Size, dimensions)
+		end
+		local position = resolve(transform.Position, dimensions)
+		local extent = resolve(transform.Size, dimensions)
+		local center = extent / 2
+		local relative = point - center
+		local angle = math.rad(transform.Rotation)
+		local zoom = transform:FindFirstChildOfClass("UIScale")
+		point = position
+			+ (
+					center
+					- extent * transform.AnchorPoint
+					+ Vector2.new(
+						relative.X * math.cos(angle) - relative.Y * math.sin(angle),
+						relative.X * math.sin(angle) + relative.Y * math.cos(angle)
+					)
+				)
+				* (if zoom then zoom.Scale else 1)
+		transform = transform.Parent :: Frame
+	end
+	return point
+end
+
+local function visible(frame: Frame, viewport: Frame): boolean
+	while frame ~= viewport do
+		if not frame.Visible then
+			return false
+		end
+		frame = frame.Parent :: Frame
+	end
+	return true
+end
+
+local host = roblox.Instance.new("Frame")
+local cards = {}
+local function addCard(id: string, mascot: string, emote: string?)
+	local card = roblox.Instance.new("TextButton")
+	card.Size, card.Parent = UDim2.fromOffset(92, 96), host
+	local viewport = Preview.addMascotTile(card, host, mascot, emote)
+	assert(viewport.ClipsDescendants and not viewport.Interactable and not viewport.Active)
+	assert(viewport.Position.Y.Offset == 17 and viewport.Position.Y.Offset + viewport.Size.Y.Offset == 62)
+	local root = assert(viewport:FindFirstChildWhichIsA("Frame"))
+	if emote then
+		local content = assert(root:FindFirstChildWhichIsA("Frame"))
+		assert(#content:GetChildren() > 2, id .. " draws emote props alongside the mascot and scale")
+	end
+	root.AbsolutePosition = Vector2.zero
+	cards[id] = { viewport = viewport, root = root }
+end
+for _, def in Config.Mascots do
+	addCard(def.id, def.id)
+end
+Preview.emoteMascot = "Phoenix"
+for _, def in Config.Emotes do
+	addCard(`Emote:{def.id}`, Preview.emoteMascot, def.id)
+end
+
+for sample = 0, 2 do
+	if sample > 0 then
+		Preview.update(if sample == 1 then math.pi / (2 * 1.6) else math.pi / 1.6)
+	end
+	for id, card in cards do
+		local art = card.viewport
+		local size = resolve(art.Size, Vector2.new(92, 96))
+		local min, max = Vector2.new(math.huge, math.huge), Vector2.new(-math.huge, -math.huge)
+		for _, pixel in art:GetDescendants() do
+			if pixel:IsA("Frame") and pixel.BackgroundTransparency < 1 and visible(pixel, art) then
+				-- The drawn mascot's filled rectangles use pixel dimensions.
+				for _, x in { 0, pixel.Size.X.Offset } do
+					for _, y in { 0, pixel.Size.Y.Offset } do
+						local p = toViewport(Vector2.new(x, y), pixel, art, size)
+						min = Vector2.new(math.min(min.X, p.X), math.min(min.Y, p.Y))
+						max = Vector2.new(math.max(max.X, p.X), math.max(max.Y, p.Y))
+					end
+				end
+			end
+		end
+		assert(
+			min.X >= 2 and min.Y >= 2 and max.X <= size.X - 2 and max.Y <= size.Y - 2,
+			id .. " has 2 px margins"
+		)
+		local fill = (max - min) / size
+		assert(
+			math.max(fill.X, fill.Y) >= 0.6 and math.max(fill.X, fill.Y) <= 0.85,
+			id .. " fills 60â€“85% on its dominant axis"
+		)
+		assert(((min + max) / 2 - size / 2).Magnitude <= 2, id .. " is centered in its art box")
+	end
+end
+Screen.reduceMotion = true
+Preview.update(0.2)
+for _, card in cards do
+	assert(card.root.Rotation == 0)
+end
+host:Destroy()
+
+print(
+	`Shop card art fit, sway margins and Reduce Motion verified for {#Config.Mascots} mascots and {#Config.Emotes} Phoenix emotes`
+)
+
+
+ succeeded in 0ms:
+--!strict
+-- Astral Sovereign (TRUE NOILLIRK): a starlight griffin in the 5-stripe cosmic palette (#000868 navy,
+-- #3C0784 royal purple, #9A3FB3 cosmic violet, #DE3CD4 magenta, #FCE7F6 starlight). Eagle head with ear
+-- tufts and a hooked beak, starlight chest plumage, eagle talons up front and lion paws behind, layered
+-- wings, a comet tail streaming stardust and an orbiting 3-star halo. Poses blend from a breathing stand
+-- (IDLE) through power flaps, a tucked glide and a crouched surge (CLIMB).
+local Pixel = require(script.Parent.Pixel)
+local Plumage = require(script.Parent.Plumage)
+local Screen = require(script.Parent.Parent.Screen)
+local Ui = require(script.Parent.Parent.Ui)
+
+local CELL = 3
+local LEFT, TOP = -84, -114
+local WIDTH, HEIGHT = 56, 58
+local FOLDED_SWEEP = -62
+local TAIL_ROOT, TAIL_TIP = Vector2.new(16, 37), Vector2.new(6, 33)
+
+local PALETTE: { [string]: Color3 } = {
+	o = Color3.fromHex("#0B0420"),
+	z = Color3.fromHex("#00033F"),
+	n = Color3.fromHex("#000868"),
+	u = Color3.fromHex("#3C0784"),
+	v = Color3.fromHex("#9A3FB3"),
+	m = Color3.fromHex("#DE3CD4"),
+	j = Color3.fromHex("#EBA8E6"),
+	s = Color3.fromHex("#FCE7F6"),
+	f = Color3.fromHex("#FFF1DF"),
+	p = Color3.fromHex("#B96DA9"),
+	x = Color3.fromHex("#FFFFFF"),
+	c = Color3.fromHex("#7DD3FC"),
+	y = Color3.fromHex("#FDE68A"),
+	h = Color3.fromHex("#E0A82E"),
+	k = Color3.fromHex("#221140"),
+}
+local DUSK = Color3.fromHex("#000430")
+for _, key in { "z", "n", "u", "v", "m", "j", "s", "f", "p" } do
+	PALETTE[key:upper()] = PALETTE[key]:Lerp(DUSK, 0.4)
+end
+PALETTE.F = Color3.fromHex("#D9AB64")
+PALETTE.Y = Color3.fromHex("#BF8233")
+PALETTE.H = Color3.fromHex("#8C5326")
+
+local HEAD = {
+	"...f..........",
+	"..fs..f.......",
+	"..ffffss......",
+	".sfffffss.....",
+	".sffffssjs....",
+	"ssfffskcss....",
+	"jsfssskkssyy..",
+	"jsssssjsssyyy.",
+	"jssssssssjyhyh",
+	"pjssjssssj.hh.",
+	"pjsssssjj..h..",
+	".pjssjsss.....",
+	"..pjjsjsj.....",
+}
+
+-- The ribs sweep into the raised waist, with the undersides of the breast feathers stepped back.
+local TORSO = {
+	".........................pjsff.",
+	".......................pjsffffs",
+	".....vvv.............uuppffffs",
+	"...vvvvvvvuu....uuuuuuppfffffs",
+	"..vvvvvvvvvuuuuuuuuuuppsffffsj",
+	".vvvvvvvvvvuuuuuuuuuppsffffssj",
+	"vvvvvvvvvuuuuuuvvvvpjssffffsjp",
+	"vvvvvvvvvuuuuuuuvvpjsssssjjjpp",
+	"vvvvvvvvvuuuunuvvpjsssssjjpp..",
+	"vvvvvvvvuuuunnppjjsssssjjjpp..",
+	"vvvvvvvuuunn...pjjsssssjjjjpp.",
+	"uvvvvvuuunn.....pjjssssjjjpp..",
+	"uvvvvuuunnz......ppjssjjjpp...",
+	"uvvvvuuunn.......p.pjjpjpp....",
+	".uvvvuuunn.........p..p........",
+	".uvvuuunn......................",
+	"..uunnnz.......................",
+}
+
+-- Drawn in the folded pose. The shoulder coverts overlap the rear flight feathers at the wrist.
+local PRIMARIES = {
+	".........vvvuuu...",
+	"..jmmvvvvvvvvuuu..",
+	"...vvvuuuuuvvuuun.",
+	".mvvvuvvvvvvvuunn.",
+	"..vvvvvvvvvuuuunn.",
+	"jvvvvuuuvvvvvvunn.",
+	".vvvvvvvvvvvvuunn.",
+	"..uuvvvvuuuunnnn..",
+	"...mvvvvvvuunnn...",
+	".....uuuvvunnn....",
+	".......unnn.......",
+}
+local COVERTS = {
+	"..........vv....",
+	".......vvvvvvu..",
+	".....vvvvvvvvvu.",
+	"..uvvvvvvvvvvvvu",
+	"uvvvvuuuvvvvvvvu",
+	"uvuuuvvvvvvvvvuu",
+	"uuvvvvvvvuuuvvuu",
+	".uvvvvuuuvvuuuu.",
+	"..uuuuvvvuuunn..",
+	"....uuvvunn.....",
+	"......unn.......",
+}
+local FAR_PRIMARIES = {
+	".....vvvvuuu...",
+	"..vvvvvvvvuuu..",
+	".mvvuuuuuuuuun.",
+	"uvvvvvvvvvvvunn",
+	".uuuuuvvvvvunn.",
+	"...vvvvuuunnn..",
+	".....unnnn.....",
+}
+local FAR_COVERTS = {
+	".......vvvv...",
+	"....uvvvvvvu..",
+	"..uvvvvvvvvvu.",
+	"uvvvvuuuvvvvvu",
+	"uuvvvvvvvvvvuu",
+	".uvvvuuuvvuuu.",
+	"...uuuvvuunn..",
+	".....uun......",
+}
+
+-- Each upper leg overlaps an articulated shank or hock.
+local EAGLE_ARM = {
+	"..ssjjp..",
+	".sfsjjpp.",
+	"sffsjjjpp",
+	"sffsjjjpp",
+	".ssjjjpp.",
+	".ssjjjpp.",
+	"..sjjspp.",
+	"..jsspp..",
+	"...sjpp..",
+	"...jjp...",
+	"...jpp...",
+}
+local EAGLE_SHANK = {
+	"...yhh...",
+	"...yhh...",
+	"...fyh...",
+	"...yhh...",
+	"...hyy...",
+	"...yhh...",
+	"..fyhhh..",
+	".fyyyhhh.",
+	".hyhyyhhf",
+	".h.h..h.h",
+}
+local LION_THIGH = {
+	"...vvuu.",
+	"..vvvvuu",
+	".vvvvvuu",
+	".vvvvvuu",
+	"uvvvvuun",
+	"uvvuuunn",
+	".vvvunn.",
+	".vvuun..",
+	".vunn...",
+}
+local LION_HOCK = {
+	".vun....",
+	".vuun...",
+	"vuun.....",
+	"vvun.....",
+	".vunn....",
+	"..vun....",
+	"...vun...",
+	"...vun...",
+	"...vvuun.",
+	"...vvvunn",
+	"...vuvunn",
+}
+
+local function dim(rows: { string }): { string }
+	local out = {}
+	for i, row in rows do
+		out[i] = row:upper()
+	end
+	return out
+end
+
+local function toPixels(cell: Vector2): Vector2
+	return Vector2.new(math.round(LEFT + cell.X * CELL), math.round(TOP + cell.Y * CELL))
+end
+
+local function sprite(x: number, y: number, rows: { string }, dark: boolean?): Plumage.Grid
+	local grid = Plumage.grid(WIDTH, HEIGHT)
+	Plumage.stamp(grid, x, y, if dark then dim(rows) else rows)
+	Plumage.outline(grid, "o")
+	return grid
+end
+
+local function sculptTail(): Plumage.Grid
+	local grid = Plumage.grid(WIDTH, HEIGHT)
+	local bend = Vector2.new(8, 43)
+	for step = 0, 40 do
+		local t = step / 40
+		local p = TAIL_ROOT:Lerp(bend, t):Lerp(bend:Lerp(TAIL_TIP, t), t)
+		local width = 1.8 - 0.95 * t
+		for y = math.floor(p.Y) - 2, math.floor(p.Y) + 2 do
+			for x = math.floor(p.X) - 2, math.floor(p.X) + 2 do
+				if (Vector2.new(x - 0.5, y - 0.5) - p).Magnitude <= width then
+					Plumage.set(grid, x, y, if y - 0.5 < p.Y then "v" else "n")
+				end
+			end
+		end
+	end
+	-- Comet tuft: three magenta-to-starlight plumes.
+	for _, plume in
+		{
+			{ Vector2.new(-0.55, -0.83), 4.5 },
+			{ Vector2.new(-0.95, -0.3), 4 },
+			{ Vector2.new(-0.1, -1), 3.5 },
+		}
+	do
+		Plumage.feather(grid, TAIL_TIP, plume[1].Unit, plume[2], 1.4, function(along, across)
+			return if along > 0.7 then "s" elseif along > 0.35 then (if across < 0 then "j" else "m") else "v"
+		end)
+	end
+	Plumage.outline(grid, "o")
+	return grid
+end
+
+-- Four-point star built from two bars inside a holder.
+local function star(parent: Instance, name: string, tint: Color3, size: number): Frame
+	local holder = Screen.frame(parent, {
+		Name = name,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Size = UDim2.fromOffset(size, 2),
+		BackgroundColor3 = tint,
+		BackgroundTransparency = 0,
+		ZIndex = 4,
+	})
+	Screen.frame(holder, {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(2, size),
+		BackgroundColor3 = tint,
+		BackgroundTransparency = 0,
+		ZIndex = 4,
+	})
+	return holder
+end
+
+return function(parent: Instance): (Frame, Pixel.Animate)
+	local model, part = Pixel.rig(parent, "#3C0784", "#000868", "#FCE7F6", "#DE3CD4", nil, {
+		outline = PALETTE.o,
+		palette = PALETTE,
+	}, "scanlines")
+
+	-- Consecutive rows of the same pixels share a strip, leaving room for the flight particles.
+	local function draw(grid: Plumage.Grid): Frame
+		local rows = Plumage.rows(grid)
+		local blank = string.rep(".", WIDTH)
+		local heights: { [number]: number } = {}
+		local first = 1
+		for i = 2, #rows do
+			if rows[i] == rows[first] then
+				rows[i] = blank
+				heights[(first - 1) * CELL] = (i - first + 1) * CELL
+			else
+				first = i
+			end
+		end
+		local layer = part(LEFT, TOP, rows, 0)
+		for _, strip in layer:GetChildren() do
+			if strip:IsA("Frame") then
+				local height = heights[strip.Position.Y.Offset]
+				if height then
+					strip.Size = UDim2.fromOffset(strip.Size.X.Offset, height)
+				end
+			end
+		end
+		return layer
+	end
+
+	local function wingLayers(name: string, offset: Vector2, dark: boolean)
+		local shoulder = toPixels(Vector2.new(37, 33) + offset)
+		local wrist = toPixels(Vector2.new(26, 32) + offset)
+		local primaries = if dark
+			then sprite(14 + offset.X, 30 + offset.Y, FAR_PRIMARIES, true)
+			else sprite(9, 28, PRIMARIES)
+		local coverts = if dark
+			then sprite(24 + offset.X, 29 + offset.Y, FAR_COVERTS, true)
+			else sprite(23, 27, COVERTS)
+		for y = 28 + offset.Y, 38 + offset.Y do
+			for x = 22 + offset.X, 29 + offset.X do
+				local feather = Plumage.get(primaries, x, y)
+				if Plumage.get(coverts, x, y) == "o" and feather ~= "." and feather ~= "o" then
+					Plumage.set(coverts, x, y, if dark then "U" else "u")
+				end
+			end
+		end
+		local outer = Pixel.hinge(draw(primaries), wrist.X, wrist.Y, true)
+		outer.Name = name .. "Outer"
+		local arm = Pixel.hinge(draw(coverts), shoulder.X, shoulder.Y, true)
+		arm.Name = name
+		return { arm = arm, outer = outer, shoulder = shoulder, wrist = wrist }
+	end
+
+	type Leg = { upper: Frame, lower: Frame }
+	local function leg(name: string, root: Vector2, bend: Vector2, lion: boolean, dark: boolean): Leg
+		local function joint(rows: { string }, pivot: Vector2, stamp: Vector2, label: string): Frame
+			local grid = sprite(stamp.X, stamp.Y, rows, dark)
+			if rows == EAGLE_SHANK then
+				-- The top of the scaled shank sits inside the upper leg.
+				for x = stamp.X + 3, stamp.X + 5 do
+					Plumage.set(grid, x, stamp.Y - 1, ".")
+				end
+			end
+			local at = toPixels(pivot)
+			local layer = Pixel.hinge(draw(grid), at.X, at.Y, true)
+			layer.Name = label
+			return layer
+		end
+
+		local knee = root + bend
+		local upper = joint(
+			if lion then LION_THIGH else EAGLE_ARM,
+			root,
+			root - Vector2.new(4, if lion then 3 else 1),
+			name .. "Upper"
+		)
+		local lower = joint(
+			if lion then LION_HOCK else EAGLE_SHANK,
+			knee,
+			knee - Vector2.new(if lion then 1 else 3, 1),
+			name
+		)
+		lower.Parent = upper
+		lower.Position = UDim2.fromOffset(bend.X * CELL, bend.Y * CELL)
+		return { upper = upper, lower = lower }
+	end
+
+	local far = wingLayers("FarWing", Vector2.new(2, 1), true)
+	local farFront = leg("FarTalon", Vector2.new(32, 38), Vector2.new(0, 9), false, true)
+	local farHind = leg("FarPaw", Vector2.new(14, 39), Vector2.new(-4, 7), true, true)
+	local rump = toPixels(TAIL_ROOT)
+	local tail = Pixel.hinge(draw(sculptTail()), rump.X, rump.Y, true)
+	tail.Name = "Tail"
+	local nearHind = leg("NearPaw", Vector2.new(21, 40), Vector2.new(-2, 7), true, false)
+	local nearFront = leg("NearTalon", Vector2.new(42, 38), Vector2.new(2, 10), false, false)
+	local torsoGrid = sprite(13, 28, TORSO)
+	local torso = draw(torsoGrid)
+	torso.Name = "Torso"
+	local near = wingLayers("NearWing", Vector2.zero, false)
+
+	local headGrid = sprite(35, 22, HEAD)
+	-- Shade the feather overlap while keeping the outside of the neck outlined.
+	for y = 31, 35 do
+		for x = 35, 44 do
+			local under = Plumage.get(torsoGrid, x, y)
+			if
+				Plumage.get(headGrid, x, y) == "o"
+				and (under == "f" or under == "s" or under == "j" or under == "p")
+			then
+				Plumage.set(headGrid, x, y, ".")
+			end
+		end
+	end
+	local neck = toPixels(Vector2.new(39, 32))
+	local head = Pixel.hinge(draw(headGrid), neck.X, neck.Y, true)
+	head.Name = "Head"
+
+	-- Comet tail: a tapered magenta-violet-starlight streak with stardust trailing off the tuft.
+	local tuft = toPixels(TAIL_TIP) - rump
+	local comet = Screen.frame(tail, {
+		Name = "CometTail",
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.fromOffset(tuft.X, tuft.Y),
+		Size = UDim2.fromOffset(40, 6),
+		Rotation = -24,
+		BackgroundColor3 = Color3.new(1, 1, 1),
+		BackgroundTransparency = 0,
+		ZIndex = 0,
+	})
+	Ui.make("UIGradient", {
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, PALETTE.s),
+			ColorSequenceKeypoint.new(0.45, PALETTE.v),
+			ColorSequenceKeypoint.new(1, PALETTE.m),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(0.6, 0.45),
+			NumberSequenceKeypoint.new(1, 0.05),
+		}),
+		Parent = comet,
+	})
+	local dust: { Frame } = {}
+	for i = 1, 5 do
+		dust[i] = Screen.frame(tail, {
+			Name = "Stardust",
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Size = UDim2.fromOffset(2 + i % 2, 2 + i % 2),
+			Rotation = 45,
+			BackgroundColor3 = if i % 2 == 0 then PALETTE.s else PALETTE.m,
+			ZIndex = 0,
+		})
+	end
+
+	-- 3-star halo orbiting above the brow: magenta, cosmic violet, starlight.
+	local halo: { Frame } = {}
+	for i, tint in { PALETTE.m, PALETTE.v, PALETTE.s } do
+		halo[i] = star(head, "HaloStar", tint, 7)
+	end
+	local brow = toPixels(Vector2.new(41, 20)) - neck
+
+	local twinkles: { Frame } = {}
+	for i, cell in { Vector2.new(17, 39), Vector2.new(23, 37), Vector2.new(19, 41) } do
+		local at = toPixels(cell)
+		twinkles[i] = Screen.frame(torso, {
+			Name = "Twinkle",
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromOffset(at.X - LEFT, at.Y - TOP),
+			Size = UDim2.fromOffset(4, 4),
+			Rotation = 45,
+			BackgroundColor3 = if i % 2 == 0 then PALETTE.s else PALETTE.c,
+			BackgroundTransparency = 1,
+			ZIndex = 3,
+		})
+	end
+
+	local function rotateAbout(point: Vector2, pivot: Vector2, degrees: number): Vector2
+		local a = math.rad(degrees)
+		local offset = point - pivot
+		return pivot
+			+ Vector2.new(
+				offset.X * math.cos(a) - offset.Y * math.sin(a),
+				offset.X * math.sin(a) + offset.Y * math.cos(a)
+			)
+	end
+
+	local function poseWing(wing, sweep: number, lag: number)
+		wing.arm.Rotation = sweep
+		local wrist = rotateAbout(wing.wrist, wing.shoulder, sweep)
+		wing.outer.Position = UDim2.fromOffset(wrist.X, wrist.Y)
+		wing.outer.Rotation = sweep + lag
+	end
+
+	local function pose(clock: number, sweep: number, lag: number, tuck: number, breathe: number)
+		local unfold = sweep - FOLDED_SWEEP
+		poseWing(near, unfold, lag)
+		poseWing(far, unfold * 0.9, lag * 0.9)
+		local stride = math.sin(clock * 6) * 8 * tuck
+		nearFront.upper.Rotation, farFront.upper.Rotation = 12 * tuck + stride, 12 * tuck - stride
+		nearFront.lower.Rotation, farFront.lower.Rotation = 43 * tuck - stride, 43 * tuck + stride
+		nearHind.upper.Rotation, farHind.upper.Rotation = -23 * tuck - stride, -23 * tuck + stride
+		nearHind.lower.Rotation, farHind.lower.Rotation = 60 * tuck + stride, 60 * tuck - stride
+		head.Rotation = math.sin(clock * 1.4) * 3 - 6 * tuck
+		head.Position = UDim2.fromOffset(neck.X, neck.Y + breathe)
+		tail.Rotation = math.sin(clock * 2.2) * 9 - 10 * tuck
+		for i, mote in dust do
+			local u = (clock * 0.7 + i / #dust) % 1
+			local p = tuft + Vector2.new(-12 - u * 30, 4 + u * 12 + math.sin(u * 9 + i) * 3)
+			mote.Position = UDim2.fromOffset(p.X, p.Y)
+			mote.BackgroundTransparency = 0.15 + u * 0.85
+		end
+		for i, haloStar in halo do
+			local a = clock * 1.6 + i * math.pi * 2 / 3
+			haloStar.Position = UDim2.fromOffset(brow.X + math.cos(a) * 14, brow.Y + math.sin(a) * 4)
+			haloStar.Rotation = clock * 60
+			-- Stars passing behind the head dim slightly so the orbit reads in depth.
+			haloStar.BackgroundTransparency = if math.sin(a) < 0 then 0.35 else 0
+		end
+		for i, twinkle in twinkles do
+			twinkle.BackgroundTransparency = 1 - math.max(0, math.sin(clock * 2.6 + i * 1.9)) ^ 3 * 0.9
+		end
+	end
+	pose(0, FOLDED_SWEEP, 0, 0, 0)
+
+	return model,
+		Pixel.motion(function(t, _energy, flinch, lift, _brake, flight, clock)
+			-- CLIMB cycles the sheet's poses: power flap, tucked glide, crouched surge.
+			local cycle = if flight then flight.phase * math.pi * 2 else t * math.pi * 2 * 0.5
+			local glide = (0.5 + 0.5 * math.sin(clock * 0.9)) * lift
+			local flap = (6 + 30 * lift) * (1 - 0.7 * glide)
+			local sweep = FOLDED_SWEEP * (1 - lift) - flap * math.sin(cycle) + 22 * glide
+			local lag = flap * 0.5 * math.sin(cycle - 0.8)
+			local surge = math.max(0, -math.sin(clock * 0.9 + 1.2)) * lift
+			local breathe = math.sin(clock * 1.8) * (1 - lift)
+			pose(clock, sweep, lag, lift * (0.6 + 0.4 * surge), breathe)
+			model.Position =
+				UDim2.fromOffset(0, math.sin(clock * 1.8) * 1.5 + 5 * surge - 3 * lift + 3 * flinch)
+			model.Rotation = -5 * lift + 4 * surge + 5 * flinch
+		end, { model = model, crouch = 6, rise = 5, pitch = -5, stopPitch = 12 })
+end
+
+
+ succeeded in 0ms:
+--!strict
+local fs = require("@lune/fs")
+local luau = require("@lune/luau")
+local roblox = require("@lune/roblox")
+
+local modules: { [string]: any } = {}
+local function node(path: string): any
+	return setmetatable({ path = path }, {
+		__index = function(_, key: string)
+			return node(if key == "Parent" then assert(path:match("(.+)/[^/]+$")) else path .. "/" .. key)
+		end,
+	})
+end
+
+local function load(module: any): any
+	local path: string = module.path
+	if not modules[path] then
+		local env: { [string]: any } = table.clone(roblox)
+		env.script = module
+		env.require = load
+		env.game = {
+			GetService = function()
+				return {
+					Shared = node("src/shared"),
+					WaitForChild = function()
+						return node("src/shared")
+					end,
+				}
+			end,
+		}
+		local file = if fs.isDir(path) then path .. "/init.luau" else path .. ".luau"
+		modules[path] = luau.load(fs.readFile(file), { debugName = path, environment = env })()
+	end
+	return modules[path]
+end
+
+modules["src/client/Sounds"] = { play = function() end }
+local Pixel = load(node("src/client/Mascots/Pixel"))
+local Kit = load(node("src/client/Spectacles/Kit"))
+local Vector2 = roblox.Vector2
+
+local stage = roblox.Instance.new("Frame")
+local body = roblox.Instance.new("Frame")
+body.Parent = stage
+local prime, animate = load(node("src/client/Mascots/NoillirkPrime"))(body)
+local count = Kit.guiCount(prime)
+local stageSpace = roblox.Instance.new("Frame")
+
+-- Test the actual packed pixels immediately above and below the wrist. Both
+-- opaque rows must share an edge for the entire flap, including at its extremes.
+local function seam(wing: Frame, x: number): (() -> Vector2, () -> Vector2)
+	local y = -11
+	local function edge(rowY: number, edgeY: number): () -> Vector2
+		for _, strip in wing:GetChildren() do
+			if not strip:IsA("Frame") or strip.Position.Y.Offset ~= rowY then
+				continue
+			end
+			local gradient = strip:FindFirstChildOfClass("UIGradient")
+			if gradient then
+				local offset = x - strip.Position.X.Offset
+				local u = offset / strip.Size.X.Offset
+				local keys = gradient.Transparency.Keypoints
+				for i = 1, #keys - 1, 2 do
+					if keys[i].Value == 0 and keys[i].Time < u and u < keys[i + 1].Time then
+						return Kit.bodyAnchor(body, strip, stageSpace, Vector2.new(offset, edgeY))
+					end
+				end
+			end
+		end
+		error("The wing has a hole at its wrist")
+	end
+	return edge(y - 3, 3), edge(y, 0)
+end
+
+local neck = prime.Spine1
+local left, right = prime.LeftWing, prime.RightWing
+local leftInner, leftOuter = seam(left, -18.5)
+local rightInner, rightOuter = seam(right, 20.5)
+local leftSocket = Kit.bodyAnchor(body, neck.LeftShoulder, stageSpace)
+local rightSocket = Kit.bodyAnchor(body, neck.RightShoulder, stageSpace)
+local leftRoot = Kit.bodyAnchor(body, left, stageSpace, Vector2.one)
+local rightRoot = Kit.bodyAnchor(body, right, stageSpace, Vector2.one)
+local parts = { prime.Head, prime.Spine10 }
+for i = 1, 9 do
+	table.insert(parts, prime["Spine" .. i])
+end
+
+local initialX, initialAngle = {}, {}
+for i, segment in parts do
+	initialX[i] = segment.Position.X.Offset
+	initialAngle[i] = segment.Rotation
+end
+
+local maxSweep = 0
+for _, state in { "idle", "climb" } do
+	local flight = { phase = 0, power = 1, lift = 1, prep = 0, brake = 0, bob = 0 }
+	Pixel.setFlight(stage, if state == "climb" then flight else nil)
+	local travel, angled = {}, {}
+	for i = 1, 150 do
+		flight.phase = (i / 60 * 1.4) % 1
+		animate(1 / 60, state)
+		assert((leftInner() - leftOuter()).Magnitude < 0.001, "Left wrist seam has 0 px gap")
+		assert((rightInner() - rightOuter()).Magnitude < 0.001, "Right wrist seam has 0 px gap")
+		assert((leftRoot() - leftSocket()).Magnitude <= 1, "Left wing stays on its shoulder")
+		assert((rightRoot() - rightSocket()).Magnitude <= 1, "Right wing stays on its shoulder")
+		assert(
+			math.abs(left.Rotation + right.Rotation - 2 * neck.Rotation) < 0.001,
+			"The wingbeat is mirrored"
+		)
+		maxSweep = math.max(maxSweep, math.abs(left.Rotation - neck.Rotation))
+		for j, segment in parts do
+			travel[j] = math.max(travel[j] or 0, math.abs(segment.Position.X.Offset - initialX[j]))
+			angled[j] = angled[j] or math.abs(segment.Rotation - initialAngle[j]) > 0.5
+		end
+	end
+	for i, segment in parts do
+		assert(travel[i] >= (if state == "idle" then 2 else 5), segment.Name .. " follows the full-body wave")
+		assert(angled[i], segment.Name .. " follows the local slope")
+	end
+end
+assert(maxSweep >= 25, "Prime reaches a full wingbeat")
+assert(Kit.guiCount(prime) == count, "The Prime animation reuses its geometry")
+animate(0, "idle")
+assert(left.Rotation == 0 and right.Rotation == 0, "Prime has a stable Reduce Motion pose")
+prime:Destroy()
+
+local astral, animateAstral = load(node("src/client/Mascots/AstralSovereign"))(body)
+local paws = { astral.NearPawUpper.NearPaw, astral.FarPawUpper.FarPaw }
+local talons = { astral.NearTalonUpper.NearTalon, astral.FarTalonUpper.FarTalon }
+animateAstral(0, "idle")
+
+-- Composite the packed pixel cells in drawing order, including body occlusion.
+local cells: { [number]: { [number]: Frame } } = {}
+local function paint(part: Frame): number
+	local top = math.huge
+	for _, strip in part:GetChildren() do
+		if not strip:IsA("Frame") then
+			continue
+		end
+		local gradient = strip:FindFirstChildOfClass("UIGradient")
+		if not gradient then
+			continue
+		end
+		local at = Kit.bodyAnchor(body, strip, stageSpace, Vector2.zero)()
+		local width, height = strip.Size.X.Offset, strip.Size.Y.Offset
+		local keys = gradient.Transparency.Keypoints
+		for i = 1, #keys - 1, 2 do
+			if keys[i].Value > 0 then
+				continue
+			end
+			for dx = math.round(keys[i].Time * width), math.round(keys[i + 1].Time * width) - 1, 3 do
+				for dy = 0, height - 1, 3 do
+					local x, y = math.round(at.X + dx), math.round(at.Y + dy)
+					cells[y] = cells[y] or {}
+					cells[y][x] = part
+					top = math.min(top, y)
+				end
+			end
+		end
+	end
+	return top
+end
+
+for _, foot in { talons[2], paws[2], paws[1], talons[1] } do
+	paint(foot.Parent)
+	paint(foot)
+end
+paint(astral.Torso)
+local wing = astral.NearWing
+local shoulder = Vector2.new(wing.Position.X.Offset, wing.Position.Y.Offset)
+assert(cells[shoulder.Y][shoulder.X] == astral.Torso, "Astral's folded wing is seated on the shoulder")
+assert(astral.NearWingOuter.Position.X.Offset <= shoulder.X - 24, "The folded primaries fan rearward")
+paint(astral.NearWingOuter)
+paint(wing)
+local crown = paint(astral.Head)
+local feet = { paws[2], paws[1], talons[2], talons[1] }
+local ground, breast = -math.huge, -math.huge
+for y, row in cells do
+	for x, part in row do
+		if table.find(feet, part) then
+			ground = math.max(ground, y)
+		elseif part == astral.Torso and x >= shoulder.X - 6 then
+			breast = math.max(breast, y)
+		end
+	end
+end
+local legShare = (ground - breast) / (ground - crown)
+assert(legShare >= 0.35 and legShare <= 0.40, "Astral's legs occupy 35â€“40% of its standing height")
+local previousRight = -math.huge
+for _, foot in feet do
+	local left, right = math.huge, -math.huge
+	for y = ground - 6, ground, 3 do
+		for x, part in cells[y] or {} do
+			if part == foot then
+				left, right = math.min(left, x), math.max(right, x)
+			end
+		end
+	end
+	local span = if table.find(talons, foot) then 24 else 9
+	assert(right - left >= span, foot.Name .. " visibly supports the body")
+	assert(left - previousRight >= 6, `{foot.Name} has a distinct outline ({left} vs. {previousRight})`)
+	previousRight = right
+end
+
+local folded = astral.NearWing.Rotation
+Pixel.setFlight(stage, nil)
+local sawStride = false
+local sawWingLag = false
+for _ = 1, 235 do
+	animateAstral(1 / 60, "climb")
+	sawStride = sawStride or math.abs(talons[1].Rotation - talons[2].Rotation) >= 8
+	sawWingLag = sawWingLag or math.abs(astral.NearWingOuter.Rotation - astral.NearWing.Rotation) > 2
+end
+for _, lower in { paws[1], paws[2], talons[1], talons[2] } do
+	assert(lower.Rotation >= 30, "Astral tucks its lower legs in flight")
+	assert(math.abs(lower.Parent.Rotation) >= 3, "Astral pivots its upper legs independently")
+end
+assert(sawStride, "Astral offsets the far and near talon strokes")
+assert(astral.NearWing.Rotation > folded + 20, "Astral unfolds its wing in flight")
+assert(sawWingLag, "Astral keeps the trailing beat of its outer wing")
+astral:Destroy()
+assert(#body:GetChildren() == 0, "Royal rig teardown releases all geometry")
+stage:Destroy()
+stageSpace:Destroy()
+
+print("Royal spine travel, shoulder sockets, zero-gap wings, articulated legs and teardown passed")
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw src/client/Spectacles/AstralSovereign.luau' in C:\MONEY\NoillirkRoblox\app
+ exited 1 in 488ms:
+python : The term 'python' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ python -c "from PIL import Image,ImageOps,ImageDraw; import glob,os,t ...
++ ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (python:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+ succeeded in 222ms:
+--!strict
+local Kit = require(script.Parent.Kit)
+
+local gold = Color3.fromHex("#FDE047")
+local cyan = Color3.fromHex("#38BDF8")
+local violet = Color3.fromHex("#7C3AED")
+local silver = Color3.fromHex("#E0F2FE")
+return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+	kit.emitter({
+		kind = "crystal",
+		burstPhase = 0.42,
+		burstEvery = 1,
+		burst = 7,
+		trickle = 1,
+		direction = Vector2.new(0.13, -1),
+		speed = 53,
+		gravity = 0,
+		lifetime = 1.17,
+		size = 9,
+		offset = function(i)
+			return Vector2.new((i % 7 - 3) * 20, -3 + i % 3 * 8)
+		end,
+		colors = { gold, cyan, violet, silver },
+		layer = ctx.front,
+	})
+
+	return {
+		frequency = Kit.astralFrequency,
+		step = function() end,
+	}
+end
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command py,magick,ffmpeg,node,stylua,lune,selene -ErrorAction SilentlyContinue | Select-Object Name,Source' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n 'Astral|mascotLimit|PARTICLE_LIMIT' tests src/client/Spectacles/Kit.luau" in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw src/client/Mascots/Plumage.luau' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw src/client/Mascots/Pixel.luau' in C:\MONEY\NoillirkRoblox\app
+ exited 1 in 0ms:
+
+Name       Source                              
+----       ------                              
+node.exe   C:\Program Files\nodejs\node.exe    
+stylua.exe C:\Users\janak\.rokit\bin\stylua.exe
+lune.exe   C:\Users\janak\.rokit\bin\lune.exe  
+selene.exe C:\Users\janak\.rokit\bin\selene.exe
+
+
+
+ succeeded in 0ms:
+src/client/Spectacles/Kit.luau:9:local PARTICLE_LIMIT = 65
+src/client/Spectacles/Kit.luau:10:Kit.particleLimit = PARTICLE_LIMIT
+src/client/Spectacles/Kit.luau:11:-- Centerpiece TRUE NOILLIRK rigs need the headroom; particles stay capped by PARTICLE_LIMIT.
+src/client/Spectacles/Kit.luau:12:Kit.mascotLimit = 240
+src/client/Spectacles/Kit.luau:662:	return makePool(layer, capacity, build, { frames = PARTICLE_LIMIT, active = 0 })
+src/client/Spectacles/Kit.luau:688:	local budget = { frames = PARTICLE_LIMIT, active = 0 }
+src/client/Spectacles/Kit.luau:859:	local particleSlots = PARTICLE_LIMIT
+src/client/Spectacles/Kit.luau:861:		particleSlots = math.clamp(limit, 0, PARTICLE_LIMIT)
+tests\Flight15.spec.luau:238:	assert(balloon.mascot.activeEffects() <= Kit.mascotLimit)
+tests\Flight15.spec.luau:286:			assert(showcase.mascot.activeEffects() <= Kit.mascotLimit, id .. " fits the live GUI budget")
+tests\Catalog.spec.luau:51:		ids = { "NoillirkPrime", "AstralSovereign", "TungTungSahur" },
+tests\Catalog.spec.luau:102:assert(byId.AstralSovereign.forSale == false, "Astral Sovereign must remain an unlock")
+tests\Moon15.spec.luau:140:	assert(mascot.activeEffects() <= Kit.mascotLimit)
+tests\Grounded15.spec.luau:83:			assert(mascot.activeEffects() <= Kit.mascotLimit, id .. " exceeded the mascot budget")
+tests\MascotFlight.spec.luau:159:	assert(reported <= Kit.mascotLimit, id .. " exceeds the mascot budget in " .. pose)
+tests\MascotFlight.spec.luau:200:	elseif def.id == "AstralSovereign" then
+tests\MascotFlight.spec.luau:202:			assert(model:FindFirstChild(name), "Astral Sovereign is missing " .. name)
+tests\MascotFlight.spec.luau:206:			assert(upper and upper:FindFirstChild(name), "Astral Sovereign is missing articulated " .. name)
+tests\MascotFlight.spec.luau:257:local partyLimit = Kit.mascotLimit + SkyTakeover.activeLimit + remoteAuras
+tests\PhoenixAlbatross.spec.luau:304:		assert(mascot.activeEffects() <= Kit.mascotLimit, id .. " idle stays within the mascot GUI budget")
+tests\PhoenixAlbatross.spec.luau:320:		assert(mascot.activeEffects() <= Kit.mascotLimit, id .. " stays within the mascot GUI budget")
+tests\PhoenixAlbatross.spec.luau:495:for _, id in { "NoillirkPrime", "AstralSovereign", "Phoenix", "Albatross", "StarAngler" } do
+tests\PhoenixAlbatross.spec.luau:496:	local royal = id == "NoillirkPrime" or id == "AstralSovereign"
+tests\PhoenixAlbatross.spec.luau:505:	local astralParticles = if id == "AstralSovereign" then stage.SpectacleFront else nil
+tests\PhoenixAlbatross.spec.luau:542:			assert(mascot.activeEffects() <= Kit.mascotLimit)
+tests\RoundLayout.spec.luau:155:view.mascotFrame("AstralSovereign")
+tests\Royal16.spec.luau:127:local astral, animateAstral = load(node("src/client/Mascots/AstralSovereign"))(body)
+tests\Royal16.spec.luau:130:animateAstral(0, "idle")
+tests\Royal16.spec.luau:171:assert(cells[shoulder.Y][shoulder.X] == astral.Torso, "Astral's folded wing is seated on the shoulder")
+tests\Royal16.spec.luau:188:assert(legShare >= 0.35 and legShare <= 0.40, "Astral's legs occupy 35–40% of its standing height")
+tests\Royal16.spec.luau:210:	animateAstral(1 / 60, "climb")
+tests\Royal16.spec.luau:215:	assert(lower.Rotation >= 30, "Astral tucks its lower legs in flight")
+tests\Royal16.spec.luau:216:	assert(math.abs(lower.Parent.Rotation) >= 3, "Astral pivots its upper legs independently")
+tests\Royal16.spec.luau:218:assert(sawStride, "Astral offsets the far and near talon strokes")
+tests\Royal16.spec.luau:219:assert(astral.NearWing.Rotation > folded + 20, "Astral unfolds its wing in flight")
+tests\Royal16.spec.luau:220:assert(sawWingLag, "Astral keeps the trailing beat of its outer wing")
+tests\Scenes16.spec.luau:282:	local astral = "AstralSovereign"
+tests\Scenes16.spec.luau:347:print("Prime cloud sea, curled wave phase and pooling, and transparent Astral nebula passed")
+tests\SkyTakeoverScenes.spec.luau:87:	{ "AstralSovereign", "NebulaCore" },
+tests\SkyTakeoverScenes.spec.luau:272:		elseif id == "AstralSovereign" then
+
+ succeeded in 0ms:
+--!strict
+-- Procedural pixel sculpting for the TRUE NOILLIRK rigs. Everything rasterizes into the row strings that
+-- Pixel.rig parts draw, so each scanline packs its shading into one gradient frame.
+local Plumage = {}
+
+export type Grid = { width: number, height: number, cells: { { string } } }
+-- One shading ramp: lit edge, body, shadowed edge.
+export type Ramp = { hi: string, main: string, lo: string }
+export type WingOptions = {
+	-- Shoulder in grid cells; the wing sweeps up and back toward screen left.
+	x: number,
+	y: number,
+	reach: number,
+	feathers: number,
+	-- Zone ramps from root to tip; `root` alternates with `rootAlt` per feather.
+	root: Ramp,
+	rootAlt: Ramp,
+	mid: Ramp,
+	tip: Ramp,
+	stars: { string },
+	starDensity: number,
+	seed: number,
+	-- Optional feather range so a wing can split into hinged arm and primary layers.
+	first: number?,
+	last: number?,
+	coverts: boolean?,
+	-- Arm direction from the shoulder; defaults to up and back.
+	arm: Vector2?,
+	-- Fan angles in degrees for the innermost and outermost flight feathers (0 = down, 90 = back).
+	spread: { number }?,
+}
+
+function Plumage.grid(width: number, height: number): Grid
+	local cells = {}
+	for y = 1, height do
+		local row = table.create(width, ".")
+		cells[y] = row
+	end
+	return { width = width, height = height, cells = cells }
+end
+
+function Plumage.set(grid: Grid, x: number, y: number, glyph: string)
+	if x >= 1 and y >= 1 and x <= grid.width and y <= grid.height then
+		grid.cells[y][x] = glyph
+	end
+end
+
+function Plumage.get(grid: Grid, x: number, y: number): string
+	if x >= 1 and y >= 1 and x <= grid.width and y <= grid.height then
+		return grid.cells[y][x]
+	end
+	return "."
+end
+
+-- Stable 0..1 noise so stars and scale flecks never shimmer between builds.
+function Plumage.hash(x: number, y: number, seed: number): number
+	local n = math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453
+	return n - math.floor(n)
+end
+
+-- Stamp a hand-drawn row block (dots stay transparent) at a grid offset.
+function Plumage.stamp(grid: Grid, x: number, y: number, rows: { string })
+	for dy, pattern in rows do
+		for dx = 1, #pattern do
+			local glyph = pattern:sub(dx, dx)
+			if glyph ~= "." then
+				Plumage.set(grid, x + dx - 1, y + dy - 1, glyph)
+			end
+		end
+	end
+end
+
+-- A 1-cell dark silhouette around every filled cell, including diagonals for crisp pixel corners.
+function Plumage.outline(grid: Grid, glyph: string)
+	local marks = {}
+	for y = 1, grid.height do
+		for x = 1, grid.width do
+			if grid.cells[y][x] == "." then
+				local edge = false
+				for dy = -1, 1 do
+					for dx = -1, 1 do
+						local near = Plumage.get(grid, x + dx, y + dy)
+						if near ~= "." and near ~= glyph then
+							edge = true
+						end
+					end
+				end
+				if edge then
+					table.insert(marks, { x, y })
+				end
+			end
+		end
+	end
+	for _, mark in marks do
+		grid.cells[mark[2]][mark[1]] = glyph
+	end
+end
+
+function Plumage.rows(grid: Grid): { string }
+	local rows = {}
+	for y = 1, grid.height do
+		rows[y] = table.concat(grid.cells[y])
+	end
+	return rows
+end
+
+local function shade(ramp: Ramp, across: number): string
+	return if across < -0.35 then ramp.hi elseif across > 0.45 then ramp.lo else ramp.main
+end
+
+-- Paint one capsule feather with a rounded tip. `along` 0..1 picks the colour zone, `across` the lit edge.
+function Plumage.feather(
+	grid: Grid,
+	base: Vector2,
+	direction: Vector2,
+	length: number,
+	width: number,
+	zone: (number, number, number, number) -> string?
+)
+	local tip = base + direction * length
+	local normal = Vector2.new(-direction.Y, direction.X)
+	local left = math.floor(math.min(base.X, tip.X) - width - 1)
+	local right = math.ceil(math.max(base.X, tip.X) + width + 1)
+	local top = math.floor(math.min(base.Y, tip.Y) - width - 1)
+	local bottom = math.ceil(math.max(base.Y, tip.Y) + width + 1)
+	for y = top, bottom do
+		for x = left, right do
+			local p = Vector2.new(x - 0.5, y - 0.5) - base
+			local along = p:Dot(direction) / length
+			local side = p:Dot(normal)
+			if along >= 0 and along <= 1 then
+				local half = width * (1 - 0.3 * along)
+				local inside = math.abs(side) <= half
+				if inside and along > 0.8 then
+					local u, v = side / half, (along - 0.8) / 0.2
+					inside = u * u + v * v <= 1
+				end
+				if inside then
+					local glyph = zone(along, side / half, x, y)
+					if glyph then
+						Plumage.set(grid, x, y, glyph)
+					end
+				end
+			end
+		end
+	end
+end
+
+-- Layered seraphim / griffin wing: flight feathers fan from the arm, coverts overlap their roots.
+-- Every feather is shaded pixel by pixel (lit leading edge, body, overlap shadow) through three zones.
+function Plumage.wing(grid: Grid, options: WingOptions)
+	local shoulder = Vector2.new(options.x, options.y)
+	local arm = (options.arm or Vector2.new(-0.78, -0.63)).Unit
+	local count = options.feathers
+	local first, last = options.first or 1, options.last or count
+	local function paint(index: number, along: number, across: number, x: number, y: number): string
+		local base = if index % 2 == 0 then options.rootAlt else options.root
+		local ramp = if along < 0.34 then base elseif along < 0.68 then options.mid else options.tip
+		if along > 0.28 and Plumage.hash(x, y, options.seed) < options.starDensity then
+			return options.stars[(x + y) % #options.stars + 1]
+		end
+		-- The quill line keeps neighbouring feathers readable as separate sculpted forms.
+		if math.abs(across) < 0.18 and along > 0.12 and along < 0.85 then
+			return ramp.hi
+		end
+		return shade(ramp, across)
+	end
+	-- Outer primaries first so inner secondaries overlap them toward the body.
+	for index = last, first, -1 do
+		local f = (index - 1) / math.max(1, count - 1)
+		local base = shoulder + arm * options.reach * (0.18 + 0.82 * f)
+		-- Inner secondaries trail down-back, outer primaries sweep up-back.
+		local spread = options.spread or { 35, 125 }
+		local angle = math.rad(spread[1] + (spread[2] - spread[1]) * f)
+		local direction = Vector2.new(-math.sin(angle), math.cos(angle))
+		local length = options.reach * (0.42 + 0.5 * f ^ 0.8)
+		Plumage.feather(grid, base, direction, length, 1.55, function(along, across, x, y)
+			return paint(index, along, across, x, y)
+		end)
+	end
+	if options.coverts ~= false then
+		local coverts = math.max(3, count - 2)
+		for index = coverts, 1, -1 do
+			local f = (index - 1) / math.max(1, coverts - 1)
+			local base = shoulder + arm * options.reach * (0.05 + 0.72 * f)
+			local angle = math.rad(32 + 70 * f)
+			local direction = Vector2.new(-math.sin(angle), math.cos(angle))
+			Plumage.feather(grid, base, direction, options.reach * 0.3, 1.45, function(along, across, x, y)
+				local ramp = if index % 2 == 0 then options.rootAlt else options.root
+				if along > 0.55 and Plumage.hash(x, y, options.seed + 9) < options.starDensity * 0.6 then
+					return options.stars[(x * 3 + y) % #options.stars + 1]
+				end
+				return shade(ramp, across)
+			end)
+		end
+	end
+end
+
+return Plumage
+
+
+ succeeded in 0ms:
+--!strict
+local Art = require(script.Parent.Parent.World.Art)
+local Screen = require(script.Parent.Parent.Screen)
+local Ui = require(script.Parent.Parent.Ui)
+
+local Pixel = {}
+local OUTLINE = Color3.fromHex("#0B0B12")
+export type State = "idle" | "climb" | "pop" | "cheer"
+export type Animate = (number, State) -> ()
+export type Builder = (Instance) -> (Frame, Animate)
+
+export type FlightPose = {
+	lift: number,
+	prep: number,
+	brake: number,
+	bob: number,
+	phase: number,
+	power: number,
+}
+type BodyFlight = { model: Frame, crouch: number, rise: number, pitch: number, stopPitch: number }
+local flightPoses = setmetatable({} :: { [Instance]: FlightPose? }, { __mode = "k" })
+
+function Pixel.setFlight(stage: Instance, pose: FlightPose?)
+	flightPoses[stage] = pose
+end
+
+type FadePixel = { frame: Frame, base: number }
+type FadeStroke = { stroke: UIStroke, base: number }
+type FadeLayer = { pixels: { FadePixel }, strokes: { FadeStroke }, used: boolean, amount: number? }
+local fadeLayers = setmetatable({} :: { [Instance]: FadeLayer? }, { __mode = "k" })
+
+local function cacheLayer(layer: Instance): FadeLayer
+	local pixels: { FadePixel } = {}
+	local strokes: { FadeStroke } = {}
+	for _, child in layer:GetDescendants() do
+		if child:IsA("Frame") then
+			table.insert(pixels, { frame = child, base = child.BackgroundTransparency })
+		elseif child:IsA("UIStroke") then
+			table.insert(strokes, { stroke = child, base = child.Transparency })
+		end
+	end
+	local cached = { pixels = pixels, strokes = strokes, used = false }
+	fadeLayers[layer] = cached
+	return cached
+end
+
+-- A scanline packs both color and gaps into the gradient. Long runs are split
+-- before they reach the engine's 20-key limit.
+local function packedRow(
+	parent: Frame,
+	row: number,
+	pattern: string,
+	palette: { [string]: Color3 },
+	alpha: number
+)
+	for first, span in string.gmatch(pattern, "()([^.].*)") do
+		local last = #span
+		while span:sub(last, last) == "." do
+			last -= 1
+		end
+		local start = 1
+		while start <= last do
+			local stop, changes = start + 1, 0
+			while stop <= last do
+				if span:sub(stop, stop) ~= span:sub(stop - 1, stop - 1) then
+					changes += 1
+					if changes == 10 then
+						break
+					end
+				end
+				stop += 1
+			end
+			local width = stop - start
+			local fill =
+				Art.box(parent, (first + start - 2) * 3, (row - 1) * 3, width * 3, 3, Color3.new(1, 1, 1))
+			fill.BackgroundTransparency = alpha
+			local colors: { ColorSequenceKeypoint } = {}
+			local opacity: { NumberSequenceKeypoint } = {}
+			local function key(at: number, glyph: string)
+				table.insert(colors, ColorSequenceKeypoint.new(at, palette[glyph] or Color3.new()))
+				table.insert(opacity, NumberSequenceKeypoint.new(at, if glyph == "." then 1 else 0))
+			end
+			key(0, span:sub(start, start))
+			for i = start + 1, stop - 1 do
+				local before, after = span:sub(i - 1, i - 1), span:sub(i, i)
+				if before ~= after then
+					local at = (i - start) / width
+					key(at - 0.001, before)
+					key(at, after)
+				end
+			end
+			key(1, span:sub(stop - 1, stop - 1))
+			Ui.make("UIGradient", {
+				Color = ColorSequence.new(colors),
+				Transparency = NumberSequence.new(opacity),
+				Parent = fill,
+			})
+			start = stop
+		end
+	end
+end
+function Pixel.rig(
+	parent: Instance,
+	body: string,
+	shade: string,
+	light: string,
+	accent: string,
+	scale: number?,
+	style: { palette: { [string]: Color3 }, outline: Color3 }?,
+	compact: (boolean | "scanlines")?
+)
+	local model = Screen.frame(parent, { Size = UDim2.fromOffset(1, 1) })
+	if scale then
+		Ui.make("UIScale", { Scale = scale, Parent = model })
+	end
+	local palette = {
+		b = Color3.fromHex(body),
+		s = Color3.fromHex(shade),
+		l = Color3.fromHex(light),
+		a = Color3.fromHex(accent),
+		k = Color3.fromHex("#362B35"),
+		w = Color3.fromHex("#FFF3DD"),
+		g = Color3.fromHex("#F2B134"),
+		m = Color3.fromHex("#78B87C"),
+	} :: { [string]: Color3 }
+	local outline = if style then style.outline else OUTLINE
+	if style then
+		for key, tint in style.palette do
+			palette[key] = tint
+		end
+	end
+	-- Each character covers a 3 px square. Merge horizontal runs within each layer.
+	local function part(x: number, y: number, rows: { string }, alpha: number?): Frame
+		local layer =
+			Screen.frame(model, { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(1, 1) })
+		local runs: { { x: number, y: number, width: number, height: number, tint: Color3 } } = {}
+		local last: { [string]: number } = {}
+		-- Compacted bodies merge vertically adjacent runs of the same color.
+		local function draw(left: number, top: number, w: number, h: number, tint: Color3)
+			if not compact then
+				Art.box(layer, left, top, w, h, tint).BackgroundTransparency = alpha or 0
+				return
+			end
+			local key = `{left}/{w}/{tint}/{h}`
+			local index = last[key]
+			local run = if index then runs[index] else nil
+			if run and run.y + run.height + 3 - h == top then
+				run.height += 3
+			else
+				table.insert(runs, { x = left, y = top, width = w, height = h, tint = tint })
+				last[key] = #runs
+			end
+		end
+		-- Opaque parts get a 1 px black silhouette: every run's outline is drawn first so neighbouring
+		-- rows never cut lines through the fill. Translucent parts (flames, glows) stay soft.
+		local packed = compact == "scanlines"
+		for pass = if alpha then 2 else 1, if packed then 1 else 2 do
+			for row, pattern in rows do
+				local col = 1
+				while col <= #pattern do
+					local key = pattern:sub(col, col)
+					local stop = col + 1
+					-- Advance over a whole solid span (or a whole gap of dots).
+					while stop <= #pattern and (pattern:sub(stop, stop) == ".") == (key == ".") do
+						stop += 1
+					end
+					if key ~= "." then
+						if pass == 1 then
+							draw((col - 1) * 3 - 1, (row - 1) * 3 - 1, (stop - col) * 3 + 2, 5, outline)
+						else
+							-- Colour runs split per key inside the solid span.
+							local run = col
+							while run < stop do
+								local tint = pattern:sub(run, run)
+								local finish = run + 1
+								while finish < stop and pattern:sub(finish, finish) == tint do
+									finish += 1
+								end
+								draw((run - 1) * 3, (row - 1) * 3, (finish - run) * 3, 3, palette[tint])
+								run = finish
+							end
+						end
+					end
+					col = stop
+				end
+			end
+		end
+		for _, run in runs do
+			Art.box(layer, run.x, run.y, run.width, run.height, run.tint).BackgroundTransparency = alpha or 0
+		end
+		if packed then
+			for row, pattern in rows do
+				packedRow(layer, row, pattern, palette, alpha or 0)
+			end
+		end
+		cacheLayer(layer)
+		return layer
+	end
+	return model, part
+end
+
+-- Set the pivot in place for rigs that need to save one frame per joint.
+function Pixel.hinge(layer: Frame, x: number, y: number, inPlace: boolean?): Frame
+	if inPlace then
+		local pivot = UDim2.fromOffset(x, y)
+		local shift = layer.Position - pivot
+		for _, child in layer:GetChildren() do
+			if child:IsA("GuiObject") then
+				child.Position += shift
+			end
+		end
+		layer.Position = pivot
+		return layer
+	end
+
+	-- A separate pivot preserves the entire layer for callers that move or fade it independently.
+	local pivot = Screen.frame(
+		layer.Parent :: Instance,
+		{ Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(1, 1) }
+	)
+	layer.Position = UDim2.fromOffset(layer.Position.X.Offset - x, layer.Position.Y.Offset - y)
+	layer.Parent = pivot
+	return pivot
+end
+
+-- Cross-fades a static pixel layer (e.g. folded wings) out while the organic spectacle wings fade in.
+-- amount 0 = as drawn, 1 = hidden.
+function Pixel.fade(layer: Instance, amount: number)
+	local cached = fadeLayers[layer] or cacheLayer(layer)
+	cached.used = true
+	local alpha = math.clamp(amount, 0, 1)
+	if cached.amount == alpha then
+		return
+	end
+	cached.amount = alpha
+	for _, pixel in cached.pixels do
+		pixel.frame.BackgroundTransparency = pixel.base + (1 - pixel.base) * alpha
+	end
+	for _, edge in cached.strokes do
+		edge.stroke.Transparency = edge.base + (1 - edge.base) * alpha
+	end
+end
+
+-- Capture the layers the builder fades after applying its static idle pose.
+function Pixel.frozenFade(model: Frame): (number) -> ()
+	local layers: { Instance } = {}
+	for _, layer in model:GetDescendants() do
+		local cached = fadeLayers[layer]
+		if cached and cached.used then
+			table.insert(layers, layer)
+		end
+	end
+	return function(alpha)
+		for _, layer in layers do
+			Pixel.fade(layer, alpha)
+		end
+	end
+end
+
+-- pose(phase, energy, flinch, lift): lift eases 0 -> 1 while climbing or cheering so each mascot can
+-- play its own ascent pose without a hard snap.
+function Pixel.motion(
+	pose: (number, number, number, number, number, FlightPose?, number) -> (),
+	bodyFlight: BodyFlight?
+): Animate
+	local phase, lift, clock = 0, 0, 0
+	local model = if bodyFlight then bodyFlight.model else nil
+	local basePosition: UDim2? = nil
+	local baseRotation = 0
+	return function(dt, state)
+		if model and basePosition then
+			model.Position, model.Rotation = basePosition, baseRotation
+			basePosition = nil
+		end
+		local climbing = state == "climb"
+		if model and dt == 0 and (state == "idle" or climbing) then
+			pose(0, 1, 0, if climbing then 1 else 0, 0, nil, 0)
+			return
+		end
+		local energy = if state == "cheer"
+			then 2.4
+			elseif climbing then 1.55
+			elseif state == "pop" then 0.45
+			else 1
+		phase += dt * energy
+		clock += dt
+		local target = if climbing or state == "cheer" then 1 else 0
+		lift += (target - lift) * (1 - math.exp(-dt * 6))
+		local parent = if model then model.Parent else nil
+		local stage = if parent then parent.Parent else nil
+		local flight = if stage then flightPoses[stage] else nil
+		pose(
+			phase,
+			energy,
+			if state == "pop" then 1 else 0,
+			if flight then flight.lift else lift,
+			if flight then flight.brake else 0,
+			flight,
+			clock
+		)
+		if model and bodyFlight and flight then
+			basePosition, baseRotation = model.Position, model.Rotation
+			model.Position += UDim2.fromOffset(
+				0,
+				bodyFlight.crouch * flight.prep - bodyFlight.rise * flight.lift + flight.bob
+			)
+			model.Rotation += bodyFlight.pitch * (flight.lift - flight.prep * 0.35) + bodyFlight.stopPitch * flight.brake
+		end
+	end
+end
+return Pixel
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'rg -n -C 4 "AstralSovereign|badge|fitScale" src/client/Mascot.luau src/client/Banner.luau src/client/Preview.luau' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 58ms:
+src/client/Preview.luau-153-	register(root, owner, tickFrame)
+src/client/Preview.luau-154-end
+src/client/Preview.luau-155-
+src/client/Preview.luau-156-function Preview.addMascotTile(card: GuiObject, owner: GuiObject, id: string, emoteId: string?): Frame
+src/client/Preview.luau:157:	-- Reserve the space between the perk badge and the name row for the art.
+src/client/Preview.luau-158-	local top, height = 17, 45
+src/client/Preview.luau-159-	local width = card.Size.X.Offset
+src/client/Preview.luau-160-	local viewport = Screen.frame(card, {
+src/client/Preview.luau-161-		Name = "MascotIcon",
+--
+src/client/Mascot.luau-33--- Stage-local extents across both poses, including the attached wakes and lure effects.
+src/client/Mascot.luau-34-local SHOWCASE_ART: { [string]: Rect } = {
+src/client/Mascot.luau-35-	Albatross = Rect.new(-140, -42, 114, 174),
+src/client/Mascot.luau-36-	Phoenix = Rect.new(-159, -147, 159, 148),
+src/client/Mascot.luau:37:	AstralSovereign = Rect.new(-116, -128, 94, 86),
+src/client/Mascot.luau-38-	BoneDragon = Rect.new(-78, -84, 120, 60),
+src/client/Mascot.luau-39-	NoillirkPrime = Rect.new(-128, -148, 111, 85),
+src/client/Mascot.luau-40-	StarAngler = Rect.new(-101, -60, 148, 77),
+src/client/Mascot.luau-41-}
+src/client/Mascot.luau-42-local ROYAL_IDLE_ART: { [string]: Rect } = {
+src/client/Mascot.luau-43-	Phoenix = Rect.new(-116, -132, 116, 132),
+src/client/Mascot.luau:44:	AstralSovereign = Rect.new(-106, -62, 66, 57),
+src/client/Mascot.luau-45-	NoillirkPrime = Rect.new(-81, -96, 81, 57),
+src/client/Mascot.luau-46-}
+src/client/Mascot.luau-47-local STATIC_CLIMB_BODY: { [string]: boolean } = {
+src/client/Mascot.luau-48-	Albatross = true,
+src/client/Mascot.luau:49:	AstralSovereign = true,
+src/client/Mascot.luau-50-	BoneDragon = true,
+src/client/Mascot.luau-51-	FlyingSquirrel = true,
+src/client/Mascot.luau-52-	GoldenEagle = true,
+src/client/Mascot.luau-53-	Macaw = true,
+--
+src/client/Banner.luau-181-	BoneDragon = { "#294370", "#316497", "#537CB4" },
+src/client/Banner.luau-182-	StarAngler = { "#030712", "#0B1A3A", "#184357" },
+src/client/Banner.luau-183-	RedBalloon = { "#5FA8E8", "#8CC6F2", "#DDF0FF" },
+src/client/Banner.luau-184-	NoillirkPrime = { "#0B0B2E", "#2A1660", "#14204A" },
+src/client/Banner.luau:185:	AstralSovereign = { "#000868", "#200660", "#3C0784" },
+src/client/Banner.luau-186-	TungTungSahur = { "#581532", "#9D2B3D", "#BA5B36" },
+src/client/Banner.luau-187-}
+src/client/Banner.luau-188-
+src/client/Banner.luau-189--- { x, y (scale, centre-anchored), w, h (px), colour, alpha, round, rotation?, wobble?, bob?, outline? }
+--
+src/client/Banner.luau-811-		c = Color3.fromHex("#FEF08A"),
+src/client/Banner.luau-812-		r = Color3.fromHex("#C4B5FD"),
+src/client/Banner.luau-813-	},
+src/client/Banner.luau-814-	-- The 5-stripe cosmic palette: starlight tops, magenta bodies, royal purple shadow.
+src/client/Banner.luau:815:	AstralSovereign = {
+src/client/Banner.luau-816-		h = Color3.fromHex("#FCE7F6"),
+src/client/Banner.luau-817-		m = Color3.fromHex("#DE3CD4"),
+src/client/Banner.luau-818-		l = Color3.fromHex("#3C0784"),
+src/client/Banner.luau-819-		g = Color3.fromHex("#FCE7F6"),
+--
+src/client/Banner.luau-854-		nameplate.Size = if compact then UDim2.new(1, -51, 1, -15) else UDim2.new(1, -125, 1, 0)
+src/client/Banner.luau-855-		label.TextSize = if compact then 13 else 16
+src/client/Banner.luau-856-		tier.TextSize = if compact then 8 else 9
+src/client/Banner.luau-857-		tier.Position = if compact then UDim2.new(0, 47, 1, -17) else UDim2.new(1, -77, 0.5, -7)
+src/client/Banner.luau:858:		-- Measure the badge so "TRUE NOILLIRK" is never clipped.
+src/client/Banner.luau:859:		local badgeWidth = TextService:GetTextSize(mark, tier.TextSize, tier.Font, Vector2.new(1000, 100)).X
+src/client/Banner.luau-860-			+ 4
+src/client/Banner.luau:861:		tier.Size = UDim2.fromOffset(math.min(badgeWidth, textWidth), 14)
+src/client/Banner.luau-862-		if not compact then
+src/client/Banner.luau:863:			tier.Position = UDim2.new(1, -badgeWidth - 6, 0.5, -7)
+src/client/Banner.luau:864:			nameplate.Size = UDim2.new(1, -badgeWidth - 54, 1, 0)
+src/client/Banner.luau-865-		end
+src/client/Banner.luau-866-		rarity.Visible = showAltitude
+src/client/Banner.luau-867-		rarity.Position = UDim2.new(0, 113, 1, -17)
+src/client/Banner.luau-868-		rarity.Size = UDim2.new(1, -119, 0, 14)
+--
+src/client/Banner.luau-1093-
+src/client/Banner.luau-1094-function Banner.create(parent: Instance, mascotId: string, name: string, props: { [string]: any }?): Frame
+src/client/Banner.luau-1095-	local def = Catalog.mascot(mascotId)
+src/client/Banner.luau-1096-	local rank = Catalog.rank(def.rarity)
+src/client/Banner.luau:1097:	local astral = def.id == "AstralSovereign"
+src/client/Banner.luau-1098-	local royal = def.id == "NoillirkPrime" or astral
+src/client/Banner.luau-1099-	local tung = def.id == "TungTungSahur"
+src/client/Banner.luau-1100-	local angler = def.id == "StarAngler"
+src/client/Banner.luau-1101-	local moon = def.id == "MoonFisher"
+--
+src/client/Banner.luau-1468-			end
+src/client/Banner.luau-1469-		end
+src/client/Banner.luau-1470-	end
+src/client/Banner.luau-1471-
+src/client/Banner.luau:1472:	local badge = Screen.frame(plate, {
+src/client/Banner.luau-1473-		Name = "Badge",
+src/client/Banner.luau-1474-		Position = UDim2.fromOffset(4, 0),
+src/client/Banner.luau-1475-		Size = UDim2.new(0, 44, 1, 0),
+src/client/Banner.luau-1476-		ClipsDescendants = royal,
+src/client/Banner.luau-1477-		BackgroundTransparency = 1,
+src/client/Banner.luau-1478-		ZIndex = 3,
+src/client/Banner.luau-1479-	})
+src/client/Banner.luau:1480:	local holder = Screen.frame(badge, {
+src/client/Banner.luau-1481-		Position = UDim2.fromScale(
+src/client/Banner.luau-1482-			0.5,
+src/client/Banner.luau-1483-			if phoenix
+src/client/Banner.luau-1484-				then 0.5
+src/client/Banner.luau:1485:				elseif royal or balloon then 0.5 -- Center the taller badge art.
+src/client/Banner.luau-1486-				elseif moon or angler then 0.61
+src/client/Banner.luau-1487-				else 0.56
+src/client/Banner.luau-1488-		),
+src/client/Banner.luau-1489-		Size = UDim2.fromOffset(1, 1),
+src/client/Banner.luau-1490-	})
+src/client/Banner.luau-1491-	local model, animate = buildMascot(holder, def.id)
+src/client/Banner.luau-1492-	animate(0, "idle")
+src/client/Banner.luau:1493:	local badgeScale: UIScale = Ui.make("UIScale", {
+src/client/Banner.luau-1494-		Scale = if phoenix
+src/client/Banner.luau-1495-			then 0.19
+src/client/Banner.luau-1496-			elseif albatross then 0.20
+src/client/Banner.luau-1497-			elseif moon then 0.33
+--
+src/client/Banner.luau-1503-	if bounds then
+src/client/Banner.luau-1504-		local center = (bounds.Min + bounds.Max) / 2
+src/client/Banner.luau-1505-		model.Position -= UDim2.fromOffset(center.X, center.Y)
+src/client/Banner.luau-1506-		local function fitBadge()
+src/client/Banner.luau:1507:			local size = badge.AbsoluteSize
+src/client/Banner.luau-1508-			local width, height = if size.X > 0 then size.X else 44, if size.Y > 0 then size.Y else 40
+src/client/Banner.luau:1509:			badgeScale.Scale =
+src/client/Banner.luau-1510-				math.min(math.max(1, width - 4) / bounds.Width, math.max(1, height - 4) / bounds.Height)
+src/client/Banner.luau-1511-		end
+src/client/Banner.luau-1512-		fitBadge()
+src/client/Banner.luau:1513:		badge:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitBadge)
+src/client/Banner.luau-1514-	end
+src/client/Banner.luau-1515-
+src/client/Banner.luau-1516-	-- Reserve a proportional column for the altitude or rarity label on narrow room rows.
+src/client/Banner.luau-1517-	local nameplate = Screen.frame(plate, {
+--
+src/client/Banner.luau-1624-		if daylight then
+src/client/Banner.luau-1625-			rarity.TextStrokeColor3 = Color3.fromHex("#FFF5DC")
+src/client/Banner.luau-1626-		end
+src/client/Banner.luau-1627-		rarity.TextWrapped = false
+src/client/Banner.luau:1628:		local badgeSize = rarity:FindFirstChildOfClass("UITextSizeConstraint")
+src/client/Banner.luau:1629:		if badgeSize then
+src/client/Banner.luau:1630:			badgeSize.MinTextSize = 1
+src/client/Banner.luau-1631-		end
+src/client/Banner.luau-1632-		local function layoutBadge()
+src/client/Banner.luau-1633-			local width = plate.AbsoluteSize.X
+src/client/Banner.luau:1634:			local badgeWidth = TextService:GetTextSize(rarity.Text, 12, rarity.Font, Vector2.new(1000, 100)).X
+src/client/Banner.luau-1635-				+ 6
+src/client/Banner.luau:1636:			local compact = width < 48 + 64 + badgeWidth
+src/client/Banner.luau-1637-			-- Narrow room rows stack the two labels beside the mascot icon.
+src/client/Banner.luau-1638-			nameplate.Size = if compact
+src/client/Banner.luau-1639-				then UDim2.new(1, -54, 1, -14)
+src/client/Banner.luau:1640:				else UDim2.new(1, -54 - badgeWidth, 1, 0)
+src/client/Banner.luau-1641-			rarity.Position = if compact
+src/client/Banner.luau-1642-				then UDim2.new(0, 50, 1, -15)
+src/client/Banner.luau:1643:				else UDim2.new(1, -badgeWidth - 5, 0, 0)
+src/client/Banner.luau:1644:			rarity.Size = if compact then UDim2.new(1, -56, 0, 14) else UDim2.new(0, badgeWidth, 1, 0)
+src/client/Banner.luau-1645-			rarity.TextXAlignment = if compact then Enum.TextXAlignment.Left else Enum.TextXAlignment.Right
+src/client/Banner.luau-1646-		end
+src/client/Banner.luau-1647-		plate:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutBadge)
+src/client/Banner.luau-1648-		rarity:GetPropertyChangedSignal("Text"):Connect(layoutBadge)
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$a=Get-Content tests/PhoenixAlbatross.spec.luau; $a[414..565]' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw src/client/Mascot.luau' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'rg -n -A60 "function Kit.bodyAnchor" src/client/Spectacles/Kit.luau' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$a=Get-Content tests/MascotFlight.spec.luau; $a[149..225]' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 0ms:
+
+	Screen.reduceMotion = true
+	mascot.update(65, 1 / 60, 3, 260, nil, 3, 1)
+	assert(left.Rotation == 0 and right.Rotation == 0, "Reduce Motion holds a neutral wing pose")
+	for _, ember in named(front, "PhoenixEmber") do
+		assert(not ember.Visible, "Reduce Motion clears the ember pool")
+	end
+	Screen.reduceMotion = false
+	mascot.destroy()
+	assert(#host:GetChildren() == 0)
+
+	local banner = Banner.create(host, id, "LongNavigatorUsername")
+	if id == "Phoenix" then
+		local holder = assert(banner.Badge:FindFirstChildWhichIsA("Frame"))
+		local icon = assert(holder:FindFirstChildWhichIsA("Frame"))
+		artCorners(holder, icon, function(point)
+			local x, y = 22 + point.X, holder.Position.Y.Scale * 40 + point.Y
+			assert(
+				x >= 2 and x <= 42 and y >= 2 and y <= 38,
+				`Phoenix fits the 44 x 40 banner badge ({x}, {y})`
+			)
+		end)
+	end
+	local art, rarity = banner.Art, banner.Rarity
+	local username = assert(banner:FindFirstChild("Name"):FindFirstChildWhichIsA("TextLabel"))
+	assert(username:FindFirstChildOfClass("UIGradient") and username:FindFirstChildOfClass("UIStroke"))
+	for _, descendant in art:GetDescendants() do
+		assert(not descendant:IsA("UICorner"), "Flight banners use square pixel scenery")
+	end
+	assert(#named(art, if id == "Phoenix" then "PixelFireWave" else "PixelCloud") == 5)
+	local feature = named(art, if id == "Phoenix" then "BannerEmber" else "WindRibbon")[1]
+	assert(feature)
+	for _, width in { 155, 365 } do
+		banner.AbsoluteSize = Vector2.new(width, 40)
+		listeners[banner].AbsoluteSize()
+		rarity.Text = Catalog.mark(Catalog.mascot(id).rarity)
+		listeners[rarity].Text()
+		local rightEdge = (rarity.Position.X.Scale + rarity.Size.X.Scale) * width
+			+ rarity.Position.X.Offset
+			+ rarity.Size.X.Offset
+		assert(rightEdge <= width, "The rarity badge fits within the banner")
+		assert((rarity.Size.Y.Offset > 0) == (width == 155), "Only the narrow tier badge needs its own row")
+		assert(not rarity.TextWrapped and rarity.TextScaled)
+	end
+	local initial = feature.Position
+	assert(heartbeat)(0.4)
+	assert(feature.Position ~= initial, "The banner animates its illustrated scenery")
+	Screen.reduceMotion = true
+	local frozen = feature.Position
+	assert(heartbeat)(0.4)
+	assert(feature.Position == frozen, "Reduce Motion freezes the banner")
+	Screen.reduceMotion = false
+	checkGradients(banner)
+end
+
+print("Phoenix and Albatross flight rigs, spectacles, budgets and banners passed")
+
+local function visibleCorners(body: Frame, root: Frame, check: (Vector2, Frame) -> ())
+	for _, item in root:GetDescendants() do
+		if item:IsA("Frame") and item.BackgroundTransparency < 1 then
+			local node: Instance? = item
+			while node and node ~= root and node:IsA("GuiObject") and node.Visible do
+				node = node.Parent
+			end
+			if node == root then
+				for _, offset in
+					{
+						Vector2.zero,
+						Vector2.new(item.Size.X.Offset, 0),
+						Vector2.new(0, item.Size.Y.Offset),
+						Vector2.new(item.Size.X.Offset, item.Size.Y.Offset),
+					}
+				do
+					check(Kit.bodyAnchor(body, item, reference, offset)(), item)
+				end
+			end
+		end
+	end
+end
+
+for _, id in { "NoillirkPrime", "AstralSovereign", "Phoenix", "Albatross", "StarAngler" } do
+	local royal = id == "NoillirkPrime" or id == "AstralSovereign"
+	local host = roblox.Instance.new("Frame")
+	local mascot = Mascot.create(host)
+	mascot.colors("Sunrise", id)
+	local bounds = mascot.showcaseBounds(false)
+	assert(bounds == mascot.showcaseBounds(true), id .. " keeps the same Shop fit in both modes")
+	local rig = host.Mascot
+	local stage = assert(rig:FindFirstChildWhichIsA("Frame"))
+	local body = stage.StageBody
+	local astralParticles = if id == "AstralSovereign" then stage.SpectacleFront else nil
+	local stageScale = stage:FindFirstChildOfClass("UIScale").Scale
+	local sawEffect = false
+	for _, stageSize in { Vector2.new(139, 369), Vector2.new(455, 455) } do
+		local scale, pivot = Mascot.fitShowcase(bounds, stageSize)
+		mascot.layout(scale)
+		mascot.perch(pivot.X, 0)
+		local dt = 1 / 30
+		for i = 1, 193 do
+			local time = i * dt
+			local climbing = i > 30 and i <= 155
+			Screen.reduceMotion = i >= 192
+			if i == 31 or i == 127 then
+				mascot.setCount(3, false, 4)
+			end
+			mascot.update(if climbing then 400 else 0, dt, time, pivot.Y, climbing or i == 193)
+			visibleCorners(body, stage, function(point, item)
+				sawEffect = sawEffect
+					or item.Name == "Jetstream"
+					or item.Name == "PhoenixEmber"
+					or item.Name == "AnglerLightCone"
+					or (astralParticles ~= nil and item:IsDescendantOf(astralParticles))
+				if royal then
+					local p = point * stageScale
+					assert(
+						p.X >= bounds.Min.X
+							and p.X <= bounds.Max.X
+							and p.Y >= bounds.Min.Y
+							and p.Y <= bounds.Max.Y,
+						`{id} {item.Name} stays inside its showcase bounds ({p})`
+					)
+				end
+				local x = stageSize.X / 2 + rig.Position.X.Offset + point.X * stageScale * scale
+				local y = rig.Position.Y.Offset + point.Y * stageScale * scale
+				assert(x >= 0 and x <= stageSize.X, id .. " art stays inside the Shop stage")
+				assert(y >= 0 and y <= stageSize.Y - 48, id .. " art clears the Shop controls")
+			end)
+			assert(mascot.activeEffects() <= Kit.mascotLimit)
+		end
+		Screen.reduceMotion = false
+	end
+	if id == "Phoenix" or id == "Albatross" or id == "StarAngler" or astralParticles then
+		assert(sawEffect, id .. " includes the active attached effect in the fit check")
+	end
+	mascot.destroy()
+
+	if royal then
+		local banner = Banner.create(host, id, "Navigator", { Size = UDim2.fromOffset(180, 40) })
+		local badge = banner.Badge
+		local holder = assert(badge:FindFirstChildWhichIsA("Frame"))
+		local left, right, top, bottom = math.huge, -math.huge, math.huge, -math.huge
+		visibleCorners(holder, badge, function(point)
+			local x, y = point.X + holder.Position.X.Scale * 44, point.Y + holder.Position.Y.Scale * 40
+			left, right = math.min(left, x), math.max(right, x)
+			top, bottom = math.min(top, y), math.max(bottom, y)
+		end)
+		assert(left >= 0 and right <= 44 and top >= 0 and bottom <= 40, id .. " fits its badge column")
+		assert(
+			math.abs((left + right) / 2 - 22) < 1 and math.abs((top + bottom) / 2 - 20) < 1,
+			id .. " is centered in its badge column"
+		)
+	end
+
+ succeeded in 0ms:
+91:function Kit.bodyAnchor(body: Frame?, target: string | Frame, layer: Frame, offset: Vector2?): () -> Vector2
+92-	local anchor = if type(target) == "string" then body and body:FindFirstChild(target, true) else target
+93-	if not anchor or not anchor:IsA("Frame") then
+94-		return function()
+95-			return Vector2.zero
+96-		end
+97-	end
+98-	local part = anchor
+99-	local stage = body and body.Parent
+100-	local canvas = layer.Parent
+101-	return function()
+102-		local p = offset or Vector2.new(part.Position.X.Offset, part.Position.Y.Offset)
+103-		local node = if offset then part else part.Parent
+104-		while node and node ~= stage and node:IsA("GuiObject") do
+105-			local zoom = node:FindFirstChildOfClass("UIScale")
+106-			local size = Vector2.new(node.Size.X.Offset, node.Size.Y.Offset)
+107-			local center = size * 0.5
+108-			local angle = math.rad(node.Rotation)
+109-			local c, s = math.cos(angle), math.sin(angle)
+110-			local delta = p - center
+111-			p = (
+112-				Vector2.new(c * delta.X - s * delta.Y, s * delta.X + c * delta.Y)
+113-				+ center
+114-				- size * node.AnchorPoint
+115-			)
+116-					* (if zoom then zoom.Scale else 1)
+117-				+ Vector2.new(node.Position.X.Offset, node.Position.Y.Offset)
+118-			node = node.Parent
+119-		end
+120-		if canvas and canvas:IsA("GuiObject") then
+121-			p -= Vector2.new(
+122-				layer.Position.X.Offset + canvas.Position.X.Offset,
+123-				layer.Position.Y.Offset + canvas.Position.Y.Offset
+124-			)
+125-		end
+126-		return p
+127-	end
+128-end
+129-
+130-local STATE_SCALE: { [FlightState]: number } = {
+131-	idle = 0,
+132-	prep = 0,
+133-	ascent = 1,
+134-	sustain = 0.66,
+135-	decel = 0.3,
+136-	stop = 0.12,
+137-	settle = 0,
+138-}
+139-
+140--- A positive shoulder angle sweeps toward the downstroke on either side.
+141-function Kit.stroke(ctx: Context, delay: number?): number
+142-	return -math.cos((ctx.phase - (delay or 0)) * math.pi * 2) * ctx.power
+143-end
+144-
+145-local function rounded(
+146-	parent: Instance,
+147-	x: number,
+148-	y: number,
+149-	w: number,
+150-	h: number,
+151-	color: Color3,
+
+ succeeded in 0ms:
+--!strict
+
+local Shared = game:GetService("ReplicatedStorage").Shared
+local Config = require(Shared.Config)
+local Catalog = require(Shared.Catalog)
+local buildMascot = require(script.Parent.Mascots)
+local MascotSpectacle = require(script.Parent.MascotSpectacle)
+local Pixel = require(script.Parent.Mascots.Pixel)
+local buildBalloons = require(script.Parent.Balloons)
+local Art = require(script.Parent.World.Art)
+local Emotes = require(script.Parent.Emotes)
+local Screen = require(script.Parent.Screen)
+local Sounds = require(script.Parent.Sounds)
+local Kit = require(script.Parent.Spectacles.Kit)
+local Ui = require(script.Parent.Ui)
+
+local DEFAULT_BALLOONS = {
+	Color3.fromHex("#83BDEA"),
+	Color3.fromHex("#F2C75E"),
+	Color3.fromHex("#EE9FB7"),
+	Color3.fromHex("#A6D6A7"),
+}
+
+local Mascot = {}
+local HOME_SCALE = 1.45
+local BODY_ART = Rect.new(-75, -60, 75, 52)
+local MOON_IDLE_ART = Rect.new(-83, -105, 104, 55)
+-- These silhouettes include the posed wings and tail in both showcase modes.
+local WIDE_ART: { [string]: Rect } = {
+	Albatross = Rect.new(-108, -40, 108, 91),
+	Phoenix = Rect.new(-159, -147, 159, 148),
+}
+-- Stage-local extents across both poses, including the attached wakes and lure effects.
+local SHOWCASE_ART: { [string]: Rect } = {
+	Albatross = Rect.new(-140, -42, 114, 174),
+	Phoenix = Rect.new(-159, -147, 159, 148),
+	AstralSovereign = Rect.new(-116, -128, 94, 86),
+	BoneDragon = Rect.new(-78, -84, 120, 60),
+	NoillirkPrime = Rect.new(-128, -148, 111, 85),
+	StarAngler = Rect.new(-101, -60, 148, 77),
+}
+local ROYAL_IDLE_ART: { [string]: Rect } = {
+	Phoenix = Rect.new(-116, -132, 116, 132),
+	AstralSovereign = Rect.new(-106, -62, 66, 57),
+	NoillirkPrime = Rect.new(-81, -96, 81, 57),
+}
+local STATIC_CLIMB_BODY: { [string]: boolean } = {
+	Albatross = true,
+	AstralSovereign = true,
+	BoneDragon = true,
+	FlyingSquirrel = true,
+	GoldenEagle = true,
+	Macaw = true,
+	MoonFisher = true,
+	NoillirkPrime = true,
+	Owl = true,
+	Phoenix = true,
+	PrismOwl = true,
+	SkyDragon = true,
+	Stork = true,
+}
+
+-- These builders cross-fade folded insect wings. Other builders
+-- use Pixel.fade for lamps, exhaust or sparks, which keep their own static pose.
+local FOLDED_WINGS: { [string]: boolean } = {
+	Bumblebee = true,
+	Dragonfly = true,
+	Ladybug = true,
+	Monarch = true,
+}
+
+local function frozenWings(model: Frame, id: string): ((number) -> ())?
+	if id == "Satellite" then
+		local arrays = model:FindFirstChild("SolarArrays")
+		if arrays then
+			return function(alpha)
+				Pixel.fade(arrays, alpha)
+			end
+		end
+	end
+	if not FOLDED_WINGS[id] then
+		return nil
+	end
+	return Pixel.frozenFade(model)
+end
+
+function Mascot.wideArtBounds(id: string): Rect?
+	return WIDE_ART[id]
+end
+
+function Mascot.royalIdleBounds(id: string): Rect?
+	return ROYAL_IDLE_ART[id]
+end
+
+function Mascot.fitShowcase(bounds: Rect, size: Vector2): (number, Vector2)
+	-- Leave eight pixels for bob and sway and keep clear of the 48-pixel control row.
+	local artWidth, artHeight = math.max(0, size.X - 16), math.max(0, size.Y - 64)
+	local scale = math.min(1.85, artWidth / bounds.Width, artHeight / bounds.Height)
+	return scale, Vector2.new(0, 8 + artHeight / 2) - (bounds.Min + bounds.Max) * (scale / 2)
+end
+
+function Mascot.create(parent: Instance)
+	local root = Screen.frame(parent, { Name = "Mascot" })
+	local displayScale: UIScale = Ui.make("UIScale", { Parent = root })
+	local stage = Screen.frame(root, { Size = UDim2.fromOffset(1, 1), ZIndex = 3 })
+	local stageScale: UIScale = Ui.make("UIScale", { Parent = stage })
+	local body = Screen.frame(stage, { Name = "StageBody", Size = UDim2.fromOffset(1, 1), ZIndex = 3 })
+	local starter = Config.Mascots[1].id
+	local model, animate = buildMascot(body, starter)
+	local bundle: typeof(buildBalloons(root))? = nil
+	local profileSkin, profileMascot = "Sunrise", starter
+	local baseStageScale = Config.DefaultMascotStageScale
+	local onHome = false
+	-- Pooled burst pixels: created once, recoloured per mascot, never per frame.
+	local particles = {}
+	for i = 1, 32 do
+		local pixel = Art.box(root, 0, 0, 3 + i % 3, 3 + i % 3, DEFAULT_BALLOONS[i % 4 + 1])
+		pixel.Visible, pixel.ZIndex = false, 5
+		particles[i] = pixel
+	end
+	-- Spectacle grows with rarity: more and bigger trail pixels.
+	local burstCount, burstSize = #particles, 1
+	local trail: { Color3 } = DEFAULT_BALLOONS
+	local function paint(colors: { Color3 })
+		for i, pixel in particles do
+			pixel.BackgroundColor3 = colors[i % #colors + 1]
+		end
+	end
+	local function accessoryCost(): number
+		-- Reserve the full balloon bundle and the optional three-object emote bubble.
+		return 3 + (if bundle then 1 + Kit.guiCount(bundle.root) else 0)
+	end
+	local function style(id: string)
+		local def = Catalog.mascot(id)
+		local rank = Catalog.rank(def.rarity)
+		trail = def.trail or DEFAULT_BALLOONS
+		burstCount = math.min(#particles, 8 + rank * 3)
+		burstSize = 0.8 + rank * 0.1
+		baseStageScale = def.stageScale or Config.DefaultMascotStageScale
+		stageScale.Scale = baseStageScale * (if onHome then HOME_SCALE else 1)
+		if def.flight == "balloon_assisted" then
+			if not bundle then
+				local created = buildBalloons(root)
+				created.skin(profileSkin)
+				bundle = created
+			end
+		elseif bundle then
+			bundle.destroy()
+			bundle = nil
+		end
+	end
+
+	style(profileMascot)
+	local spectacle = MascotSpectacle.create(stage, profileMascot, accessoryCost())
+	local count = Config.StartBalloons
+	local activeBurst = 0
+	local cheerUntil = -1
+	-- Current emote: the equipped mascot performs it; the bubble hangs to the left of the mascot,
+	-- level with its head, clear of the balloons above and the prompt card to the right.
+	local emote: any = nil
+	local emoteAt = -1
+	local bubble: Frame? = nil
+	local emoteScale: UIScale = Ui.make("UIScale", { Parent = body })
+	local popAt = -1
+	local launchAt = -1
+	local elapsed = 0
+	-- Timed horizontal glide between the left perch and center stage (beat 1 of every ascent).
+	local perchX, perchFrom, perchTarget, perchStart, perchSeconds = 0, 0, 0, 0, 0.28
+	local tilt = 0
+	local crowned = false
+	local burstX, burstY = 0, -66
+	local poppedBalloon = 0
+	local refill = false
+	local lastClimb = 0
+	local stillClimbUntil = -1
+	local staticState: Pixel.State? = nil
+	local fadeFrozenWings: ((number) -> ())? = nil
+	local function clearBurst()
+		activeBurst = 0
+		for _, pixel in particles do
+			pixel.Visible = false
+		end
+	end
+	local function colors(skin: string, mascot: string)
+		if skin ~= profileSkin then
+			profileSkin = skin
+			if bundle then
+				bundle.skin(skin)
+			end
+		end
+		if mascot ~= profileMascot then
+			spectacle.destroy()
+			model:Destroy()
+			style(mascot)
+			model, animate = buildMascot(body, mascot)
+			spectacle = MascotSpectacle.create(stage, mascot, accessoryCost())
+			staticState = nil
+			fadeFrozenWings = nil
+			popAt, launchAt = -1, -1
+			clearBurst()
+			profileMascot = mascot
+		end
+	end
+	return {
+		colors = colors,
+		destroy = function()
+			spectacle.destroy()
+			root:Destroy()
+		end,
+		cancelFlight = function()
+			lastClimb, tilt = 0, 0
+			popAt, launchAt, cheerUntil, stillClimbUntil = -1, -1, -1, -1
+			staticState = nil
+			spectacle.update(0, elapsed, 0, 0)
+			body.Position, body.Rotation = UDim2.fromOffset(0, 0), 0
+			animate(0, "idle")
+			clearBurst()
+		end,
+		emote = function(id: string)
+			local def = Emotes.get(id)
+			if not def then
+				return
+			end
+			if bubble then
+				bubble:Destroy()
+			end
+			emote, emoteAt = def, elapsed
+			local shown = Emotes.bubble(root, def.text)
+			shown.Position = UDim2.fromOffset(-30, -18)
+			-- Undo the mascot's display scale so the text stays readable on short screens.
+			Ui.make("UIScale", { Scale = 1 / math.max(displayScale.Scale, 0.25), Parent = shown })
+			bubble = shown
+		end,
+		layout = function(scale: number, home: boolean?)
+			onHome = home == true
+			stageScale.Scale = baseStageScale * (if onHome then HOME_SCALE else 1)
+			root.Visible = scale > 0
+			displayScale.Scale = math.max(scale, 0.01)
+			local counter = bubble and bubble:FindFirstChildOfClass("UIScale")
+			if counter then
+				counter.Scale = 1 / math.max(scale, 0.25)
+			end
+		end,
+		showcaseBounds = function(_climbing: boolean, home: boolean?, _compact: boolean?): Rect
+			local localScale = baseStageScale * (if home then HOME_SCALE else 1)
+			local bounds = (if home then nil else SHOWCASE_ART[profileMascot])
+				or Mascot.wideArtBounds(profileMascot)
+				or (if profileMascot == "MoonFisher" then MOON_IDLE_ART else BODY_ART)
+			local min, max = bounds.Min * localScale, bounds.Max * localScale
+			if bundle then
+				min = Vector2.new(math.min(min.X, -70), math.min(min.Y, -115))
+				max = Vector2.new(math.max(max.X, 70), max.Y)
+			end
+			return Rect.new(min, max)
+		end,
+		-- Horizontal resting offset (pixels from screen center): the left perch while the prompt card is
+		-- open, 0 (center stage) for the ascent and reveal. The mascot glides there smoothly.
+		perch = function(x: number, seconds: number?, age: number?)
+			if seconds == 0 then
+				perchX, perchFrom = x, x
+			end
+			if x ~= perchTarget then
+				perchFrom, perchTarget, perchStart = perchX, x, elapsed - (age or 0)
+				perchSeconds = seconds or 0.28
+			end
+		end,
+		-- Current horizontal offset from screen center, so the answer pill can sit right under the mascot.
+		offset = function(): number
+			return perchX
+		end,
+		-- True Noillirk: the balloons morph into the prismatic crown emblem shown by the reveal.
+		crown = function(on: boolean)
+			crowned = on
+		end,
+		-- `level`: the answer's air-rush tier (4 = Sky High cheers on arrival).
+		setCount = function(value: number, popped: boolean, level: number)
+			-- The reduced-motion world settles its altitude immediately. Keep the successful
+			-- answer's static climb pose visible for the arrival beat.
+			stillClimbUntil = if level > 0 and not popped then elapsed + 1.5 else -1
+			if popped then
+				poppedBalloon = math.clamp(count, 1, 4)
+				refill = value > count
+				popAt = elapsed
+				if bundle then
+					local last = bundle.position(poppedBalloon)
+					burstX, burstY = last.X.Offset, last.Y.Offset
+					paint(DEFAULT_BALLOONS)
+				end
+				Sounds.play("pop")
+			elseif level > 0 then
+				if bundle then
+					burstX, burstY = 0, 10
+					launchAt = elapsed
+					paint(trail)
+				end
+				if level >= 4 then
+					cheerUntil = elapsed + 1.5
+				end
+				Sounds.play("whoosh")
+			end
+			count = math.clamp(value, 0, 4)
+		end,
+		activeEffects = function(): number
+			return if root.Visible then spectacle.activeCount() + activeBurst else 0
+		end,
+		update = function(
+			climb: number,
+			dt: number,
+			time: number,
+			center: number,
+			previewClimb: boolean?,
+			ascentAge: number?,
+			ascentAlpha: number?
+		): number
+			elapsed = time
+			local emoteTime = time - emoteAt
+			local emoting = emote ~= nil and emoteTime < emote.duration
+			if bubble and (not emote or emoteTime > emote.duration + 0.4) then
+				bubble:Destroy()
+				bubble, emote = nil, nil
+			end
+			emoteScale.Scale = 1
+			local climbTarget = if climb > 3 then math.clamp(0.45 + climb / 150, 0.45, 1) else 0
+			if ascentAlpha ~= nil then
+				lastClimb = ascentAlpha
+			elseif Screen.reduceMotion and previewClimb ~= nil then
+				lastClimb = if previewClimb then 1 else 0
+			else
+				if Screen.reduceMotion and time < stillClimbUntil then
+					climbTarget = 1
+				end
+				lastClimb += (climbTarget - lastClimb) * (1 - math.exp(-math.clamp(dt, 0, 1 / 15) * 7.5))
+			end
+			spectacle.update(dt, time, lastClimb, ascentAge)
+			local visibleBalloons = if crowned then 0 else count
+			if Screen.reduceMotion then
+				popAt, launchAt, cheerUntil = -1, -1, -1
+				perchX = perchTarget
+				root.Position = UDim2.new(0.5, perchX, 0, center)
+				body.Position, body.Rotation = UDim2.fromOffset(0, 0), 0
+				local state: Pixel.State = "idle"
+				if STATIC_CLIMB_BODY[profileMascot] and lastClimb > 0.003 then
+					state = "climb"
+				end
+				if staticState ~= state then
+					animate(0, state)
+					fadeFrozenWings = fadeFrozenWings or frozenWings(model, profileMascot)
+					staticState = state
+				end
+				if fadeFrozenWings then
+					fadeFrozenWings(if lastClimb > 0.003 then 1 else 0)
+				end
+				if bundle then
+					bundle.update(0, visibleBalloons, 0, false, 0)
+				end
+				clearBurst()
+				MascotSpectacle.poseBody(parent)
+				return 0
+			end
+			local pop = time - popAt
+			local wobble = if pop < 0.43 then math.sin(pop * 42) * (1 - pop / 0.43) * 9 else 0
+			staticState = nil
+			local glideU = math.clamp((time - perchStart) / math.max(perchSeconds, 0.001), 0, 1)
+			perchX = perchFrom + (perchTarget - perchFrom) * glideU * glideU * (3 - 2 * glideU)
+			-- Lift tilt: the whole rig leans into the climb, harder on faster tiers.
+			tilt += (lastClimb * 9 - tilt) * (1 - math.exp(-dt * 6))
+			root.Position = UDim2.new(
+				0.5,
+				perchX + math.sin(time * 1.22) * 6 + wobble,
+				0,
+				center + math.sin(time * 2.1) * 7
+			)
+			body.Rotation = math.sin(time * 1.45) * 4 + wobble - tilt
+			animate(
+				dt,
+				if pop < 0.43
+					then "pop"
+					elseif time < cheerUntil or emoting then "cheer"
+					elseif lastClimb > 0.07 then "climb"
+					else "idle"
+			)
+			body.Position = UDim2.fromOffset(0, lastClimb * 5)
+			if emoting then
+				local dx, dy, rotation, scale = Emotes.pose(emote.motion, emoteTime, emote.duration)
+				body.Position += UDim2.fromOffset(dx, dy)
+				body.Rotation += rotation
+				emoteScale.Scale = scale
+			end
+			if bundle then
+				bundle.update(
+					time,
+					visibleBalloons,
+					lastClimb,
+					pop < 0.24 and refill,
+					if pop < 0.24 then poppedBalloon else 0
+				)
+			end
+			MascotSpectacle.poseBody(parent)
+			local remaining = spectacle.remainingParticleBudget()
+			local launching = launchAt > popAt
+			local age = time - math.max(launchAt, popAt)
+			local shown = if bundle
+					and not crowned
+					and age < 0.59
+				then math.min(remaining, if launching then burstCount else #particles)
+				else 0
+			local spread = if launching then burstSize else 1
+			for i, pixel in particles do
+				pixel.Visible = i <= shown
+				if pixel.Visible then
+					-- Launch sprays down like exhaust (no expanding circle); a pop bursts all around.
+					local angle = if launching
+						then math.pi / 2 + (i / shown - 0.5) * 1.6
+						else i * math.pi * 2 / shown
+					local distance = (48 + i % 5 * 18) * age * spread
+					pixel.Position = UDim2.fromOffset(
+						burstX + math.cos(angle) * distance,
+						burstY + math.sin(angle) * distance + age * age * 52
+					)
+					pixel.BackgroundTransparency = math.clamp(age / 0.59, 0, 1)
+					pixel.Rotation = i * 20 + age * 120
+				end
+			end
+			activeBurst = shown
+			return remaining - shown
+		end,
+	}
+end
+
+return Mascot
+
+
+ succeeded in 0ms:
+
+local host = roblox.Instance.new("Frame")
+local mascot = Mascot.create(host)
+local rig = assert(host:FindFirstChild("Mascot"))
+local stage = assert(rig:FindFirstChildWhichIsA("Frame"))
+local stageBody = assert(stage:FindFirstChild("StageBody"))
+local function assertBudget(id: string, pose: string)
+	local reported = mascot.activeEffects()
+	assert(visibleGui(rig) <= reported, id .. " undercounts visible geometry in " .. pose)
+	assert(reported <= Kit.mascotLimit, id .. " exceeds the mascot budget in " .. pose)
+end
+
+for index, def in Config.Mascots do
+	local start = (index - 1) * 2
+	mascot.colors("Polka", def.id)
+	mascot.update(0, 0, start, 260, nil, 0, 0)
+	assertBudget(def.id, "IDLE")
+	local wings = WING_SURFACES[def.id]
+	if wings then
+		assertWingShading(stageBody, def.id, wings.idle, wings.layered)
+		assert(
+			mascot.showcaseBounds(false) == mascot.showcaseBounds(true),
+			def.id .. " changes showcase size"
+		)
+	end
+	mascot.setCount(4, false, 4)
+	mascot.emote("GG")
+	for i = 1, 100 do
+		local age = i / 60
+		mascot.update(65, 1 / 60, start + age, 260, nil, age, 1)
+		assertBudget(def.id, "CLIMB")
+	end
+	if wings then
+		local back = assert(stage:FindFirstChild("SpectacleBack"))
+		assertWingShading(back, def.id, wings.climb)
+		assertWingShading(assert(stage:FindFirstChild("SpectacleFront")), def.id, 0)
+		Screen.reduceMotion = true
+		mascot.update(65, 1 / 60, start + 1.75, 260, true, 0.8, 1)
+		assertBudget(def.id, "reduced-motion CLIMB")
+		Screen.reduceMotion = false
+	end
+	local model = stageBody:FindFirstChildWhichIsA("Frame") :: any
+	if def.id == "NoillirkPrime" then
+		for _, name in { "Head", "LeftWing", "RightWing" } do
+			assert(model:FindFirstChild(name), "Noillirk Prime is missing " .. name)
+		end
+		for i = 1, 10 do
+			assert(model:FindFirstChild("Spine" .. i), "Noillirk Prime keeps all ten spine segments")
+		end
+		assert(mascot.showcaseBounds(false) == mascot.showcaseBounds(true))
+	elseif def.id == "AstralSovereign" then
+		for _, name in { "Torso", "Head", "Tail", "NearWing", "FarWing" } do
+			assert(model:FindFirstChild(name), "Astral Sovereign is missing " .. name)
+		end
+		for _, name in { "NearTalon", "FarTalon", "NearPaw", "FarPaw" } do
+			local upper = model:FindFirstChild(name .. "Upper")
+			assert(upper and upper:FindFirstChild(name), "Astral Sovereign is missing articulated " .. name)
+		end
+		local halo = 0
+		for _, child in model.Head:GetChildren() do
+			if child.Name == "HaloStar" then
+				halo += 1
+			end
+		end
+		assert(halo == 3, "Three stars orbit the halo")
+		assert(model.Tail:FindFirstChild("CometTail"), "The comet tail streams from the tuft")
+	elseif def.id == "StarAngler" then
+		local tip = model.IdleLure.LureTip
+		local glow = assert(stage:FindFirstChild("LureGlow", true)) :: Frame
+		local beam = assert(stage:FindFirstChild("LureBeam", true)) :: Frame
+		local point = Kit.bodyAnchor(stageBody, tip, glow.Parent, roblox.Vector2.zero)()
+		assert(model.IdleLure.Visible and glow.Position == roblox.UDim2.fromOffset(point.X, point.Y))
+		assert(beam.Visible and beam:FindFirstChild("AnglerLightCone"))
+	elseif def.id == "Phoenix" then
+		local front = (stage:FindFirstChild("SpectacleFront") :: any):FindFirstChildWhichIsA("Frame")
+		local pooled, active = 0, 0
+		for _, child in front:GetChildren() do
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -A18 'local function buildMascot|backgroundTransparency|function Art.box' src/client/Banner.luau src/client/World/Art.luau; rg -n 'ZIndexBehavior|function Screen.frame' src/client" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 68ms:
+src/client/World/Art.luau:12:function Art.box(parent: Instance, x: number, y: number, w: number, h: number, color: Color3): Frame
+src/client/World/Art.luau-13-	local block = Instance.new("Frame")
+src/client/World/Art.luau-14-	block.BorderSizePixel = 0
+src/client/World/Art.luau-15-	block.BackgroundColor3 = color
+src/client/World/Art.luau-16-	block.Position = UDim2.fromOffset(x, y)
+src/client/World/Art.luau-17-	block.Size = UDim2.fromOffset(w, h)
+src/client/World/Art.luau-18-	block.Parent = parent
+src/client/World/Art.luau-19-	return block
+src/client/World/Art.luau-20-end
+src/client/World/Art.luau-21-
+src/client/World/Art.luau-22-local function shape(parent: Frame, x: number, y: number, scale: number?): Frame
+src/client/World/Art.luau-23-	local part = Art.box(parent, 0, 0, 1, 1, Color3.new())
+src/client/World/Art.luau-24-	part.BackgroundTransparency = 1
+src/client/World/Art.luau-25-	part.Position = UDim2.fromScale(x, y)
+src/client/World/Art.luau-26-	if scale then
+src/client/World/Art.luau-27-		local zoom = Instance.new("UIScale")
+src/client/World/Art.luau-28-		zoom.Scale = scale
+src/client/World/Art.luau-29-		zoom.Parent = part
+src/client/World/Art.luau-30-	end
+src/client\init.client.luau:46:	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+src/client\Screen.luau:13:function Screen.frame(parent: Instance, props: { [string]: any }?): Frame
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem Env:TEMP; Get-ChildItem -Name -Force; rg --files tests -g '*.spec.luau' | Measure-Object" in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content src/client/Screen.luau -TotalCount 33; Get-Content src/client/Preview.luau | Select-Object -Skip 155 -First 65' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Command lune | Format-List Name,Path; lune --version; rg -n -A26 'function Kit.guiCount|function .*create\\(' src/client/MascotSpectacle.luau src/client/Spectacles/Kit.luau | Select-Object -First 85" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 305ms:
+--!strict
+
+local GuiService = game:GetService("GuiService")
+local UserInputService = game:GetService("UserInputService")
+local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
+local Sounds = require(script.Parent.Sounds)
+local Ui = require(script.Parent.Ui)
+
+-- pressed: the last Screen.button activated, so a modal can find the trigger that opened it.
+local Screen = { reduceMotion = false, pressed = nil :: TextButton? }
+local buttonColors: { [TextButton]: (Color3) -> () } = {}
+
+function Screen.frame(parent: Instance, props: { [string]: any }?): Frame
+	local values: { [string]: any } = { Parent = parent, BackgroundTransparency = 1, BorderSizePixel = 0 }
+	for key, value in (props or {}) :: { [string]: any } do
+		values[key] = value
+	end
+	return Ui.make("Frame", values)
+end
+
+function Screen.panel(parent: Instance, props: { [string]: any }?, edge: Color3?): Frame
+	local frame = Screen.frame(parent, props)
+	frame.BackgroundTransparency = 0
+	frame.BackgroundColor3 = if props and props.BackgroundColor3 then props.BackgroundColor3 else Theme.Panel
+	Ui.corner(8).Parent = frame
+	Ui.stroke(edge or Theme.PanelEdge, 2).Parent = frame
+	return frame
+end
+
+function Screen.label(parent: Instance, text: string, props: { [string]: any }?): TextLabel
+	local values: { [string]: any } = {
+		Text = text,
+		Parent = parent,
+function Preview.addMascotTile(card: GuiObject, owner: GuiObject, id: string, emoteId: string?): Frame
+	-- Reserve the space between the perk badge and the name row for the art.
+	local top, height = 17, 45
+	local width = card.Size.X.Offset
+	local viewport = Screen.frame(card, {
+		Name = "MascotIcon",
+		Position = UDim2.fromOffset(0, top),
+		Size = UDim2.new(1, 0, 0, height),
+		ClipsDescendants = true,
+		Active = false,
+		Interactable = false,
+	})
+	local root = Screen.frame(viewport, {
+		Size = UDim2.fromOffset(1, 1),
+		Position = UDim2.fromScale(0.5, 0.5),
+		AnchorPoint = Vector2.new(0.5, 0.5),
+	})
+	local content = Screen.frame(root, { Size = UDim2.fromOffset(1, 1) })
+	local _, animate = buildMascot(content, id)
+	animate(0, "idle")
+	if emoteId then
+		EmoteArt.draw(content, emoteId)(0.3)
+	end
+	local scale, center = fitMascotTile(idleArtBounds(content), Vector2.new(width, height))
+	content.Position = UDim2.fromOffset(0.5 - center.X, 0.5 - center.Y)
+	Ui.make("UIScale", { Scale = scale, Parent = content })
+	if not emoteId then
+		-- Keep the idle silhouette readable while the centered card portrait sways.
+		local t = 0
+		register(root, owner, function(dt)
+			t += dt
+			root.Rotation = if Screen.reduceMotion then 0 else math.sin(t * 1.6) * CARD_SWAY
+		end)
+	end
+	return viewport
+end
+
+function Preview.update(dt: number)
+	for _, entry in entries do
+		if entry.owner.Visible then
+			local scroll = entry.scroll
+			local at = entry.root.AbsolutePosition
+			if
+				not scroll
+				or (
+					at.Y + 30 >= scroll.AbsolutePosition.Y
+					and at.Y - 30 <= scroll.AbsolutePosition.Y + scroll.AbsoluteSize.Y
+					and at.X + 40 >= scroll.AbsolutePosition.X
+					and at.X - 40 <= scroll.AbsolutePosition.X + scroll.AbsoluteSize.X
+				)
+			then
+				entry.tick(dt)
+			end
+		end
+	end
+end
+return Preview
+
+ succeeded in 407ms:
+
+Name                           Value                                                                                   
+----                           -----                                                                                   
+TEMP                           C:\Users\janak\AppData\Local\Temp                                                       
+build
+docs
+src
+tests
+tools
+.gitignore
+.styluaignore
+default.project.json
+rokit.toml
+selene.toml
+sourcemap.json
+stylua.toml
+
+Count    : 21
+Average  : 
+Sum      : 
+Maximum  : 
+Minimum  : 
+Property : 
+
+
+
+
+ succeeded in 491ms:
+
+
+Name : lune.exe
+Path : C:\Users\janak\.rokit\bin\lune.exe
+
+
+
+ERROR home directory not found
+src/client/MascotSpectacle.luau:111:function MascotSpectacle.create(root: Instance, mascotId: string, accessoryCost: number): Controller
+src/client/MascotSpectacle.luau-112-	local def = Catalog.mascot(mascotId)
+src/client/MascotSpectacle.luau-113-	local rank = Catalog.rank(def.rarity)
+src/client/MascotSpectacle.luau-114-	local build: Builder = fallback
+src/client/MascotSpectacle.luau-115-	local module = Spectacles:FindFirstChild(def.id)
+src/client/MascotSpectacle.luau-116-	if module and module:IsA("ModuleScript") then
+src/client/MascotSpectacle.luau-117-		build = loadRecipe(module)
+src/client/MascotSpectacle.luau-118-	end
+src/client/MascotSpectacle.luau-119-	local backCanvas, back = layer(root, "SpectacleBack", 1)
+src/client/MascotSpectacle.luau-120-	local frontCanvas, front = layer(root, "SpectacleFront", 5)
+src/client/MascotSpectacle.luau-121-	local stageBody = root:FindFirstChild("StageBody")
+src/client/MascotSpectacle.luau-122-	local body = if stageBody and stageBody:IsA("Frame") then stageBody else nil
+src/client/MascotSpectacle.luau-123-	local ctx: Kit.Context = {
+src/client/MascotSpectacle.luau-124-		back = back,
+src/client/MascotSpectacle.luau-125-		front = front,
+src/client/MascotSpectacle.luau-126-		body = body,
+src/client/MascotSpectacle.luau-127-		def = def,
+src/client/MascotSpectacle.luau-128-		rank = rank,
+src/client/MascotSpectacle.luau-129-		trail = def.trail or { def.color, Color3.new(1, 1, 1) },
+src/client/MascotSpectacle.luau-130-		reduceMotion = function()
+src/client/MascotSpectacle.luau-131-			return Screen.reduceMotion
+src/client/MascotSpectacle.luau-132-		end,
+src/client/MascotSpectacle.luau-133-		state = "idle",
+src/client/MascotSpectacle.luau-134-		phase = 0,
+src/client/MascotSpectacle.luau-135-		power = 0,
+src/client/MascotSpectacle.luau-136-		prep = 0,
+src/client/MascotSpectacle.luau-137-		brake = 0,
+--
+src/client/Spectacles/Kit.luau:19:function Kit.guiCount(root: Instance): number
+src/client/Spectacles/Kit.luau-20-	local count = 0
+src/client/Spectacles/Kit.luau-21-	for _, child in root:GetDescendants() do
+src/client/Spectacles/Kit.luau-22-		if child:IsA("GuiObject") then
+src/client/Spectacles/Kit.luau-23-			count += 1
+src/client/Spectacles/Kit.luau-24-		end
+src/client/Spectacles/Kit.luau-25-	end
+src/client/Spectacles/Kit.luau-26-	return count
+src/client/Spectacles/Kit.luau-27-end
+src/client/Spectacles/Kit.luau-28-
+src/client/Spectacles/Kit.luau-29-function Kit.frameBudget(limit: number): FrameBudget
+src/client/Spectacles/Kit.luau-30-	local remaining = limit
+src/client/Spectacles/Kit.luau-31-	return {
+src/client/Spectacles/Kit.luau-32-		reset = function()
+src/client/Spectacles/Kit.luau-33-			remaining = limit
+src/client/Spectacles/Kit.luau-34-		end,
+src/client/Spectacles/Kit.luau-35-		claim = function(count)
+src/client/Spectacles/Kit.luau-36-			if count > remaining then
+src/client/Spectacles/Kit.luau-37-				return false
+src/client/Spectacles/Kit.luau-38-			end
+src/client/Spectacles/Kit.luau-39-			remaining -= count
+src/client/Spectacles/Kit.luau-40-			return true
+src/client/Spectacles/Kit.luau-41-		end,
+src/client/Spectacles/Kit.luau-42-	}
+src/client/Spectacles/Kit.luau-43-end
+src/client/Spectacles/Kit.luau-44-
+src/client/Spectacles/Kit.luau-45-export type FlightState = "idle" | "prep" | "ascent" | "sustain" | "decel" | "stop" | "settle"
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem tools -Recurse -Name; rg -n 'astralFrequency|particleSlots' src/client/Spectacles/Kit.luau" in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content rokit.toml; Get-Content tests/PhoenixAlbatross.spec.luau -TotalCount 114' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem -Recurse -Filter *.exe C:/Users/janak/.rokit | Select-Object -ExpandProperty FullName' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 235ms:
+[tools]
+rojo = "rojo-rbx/rojo@7.7.1"
+stylua = "johnnymorganz/stylua@2.5.2"
+selene = "kampfkarren/selene@0.31.0"
+lune = "lune-org/lune@0.10.5"
+luau-lsp = "johnnymorganz/luau-lsp@1.70.1"
+--!strict
+local fs = require("@lune/fs")
+local luau = require("@lune/luau")
+local roblox = require("@lune/roblox")
+
+local listeners: { [Instance]: { [string]: () -> () } } = {}
+local heartbeat: ((number) -> ())? = nil
+roblox.implementMethod("Instance", "GetPropertyChangedSignal", function(instance, property)
+	return {
+		Connect = function(_, callback)
+			listeners[instance] = listeners[instance] or {}
+			listeners[instance][property] = callback
+		end,
+	}
+end)
+roblox.implementProperty("Instance", "Destroying", function()
+	return { Once = function() end }
+end)
+
+-- Load the client controllers with Roblox instances and virtual module paths.
+local nodes: { [string]: any } = {}
+local modules: { [string]: any } = {}
+local function node(path: string): any
+	if not nodes[path] then
+		nodes[path] = setmetatable({ path = path }, {
+			__index = function(_, key: string): any
+				if key == "Parent" then
+					return node(assert(path:match("(.+)/[^/]+$")))
+				elseif key == "FindFirstChild" then
+					return function(_, name: string)
+						local child = path .. "/" .. name
+						return if fs.isFile(child .. ".luau") then node(child) else nil
+					end
+				elseif key == "IsA" then
+					return function(_, class: string)
+						return class == "ModuleScript"
+					end
+				end
+				return node(path .. "/" .. key)
+			end,
+		})
+	end
+	return nodes[path]
+end
+
+local function load(module: any): any
+	local path: string = module.path
+	if not modules[path] then
+		local file = if fs.isDir(path) then path .. "/init.luau" else path .. ".luau"
+		local env: { [string]: any } = table.clone(roblox)
+		env.script = module
+		env.require = load
+		env.game = {
+			GetService = function(_, service)
+				if service == "RunService" then
+					return {
+						Heartbeat = {
+							Connect = function(_, callback)
+								heartbeat = callback
+								return { Disconnect = function() end }
+							end,
+						},
+					}
+				elseif service == "TextService" then
+					return {
+						GetTextSize = function(_, value, size)
+							return roblox.Vector2.new(utf8.len(value) * size * 0.65, size)
+						end,
+					}
+				end
+				local shared = node("src/shared")
+				return {
+					Shared = shared,
+					WaitForChild = function()
+						return shared
+					end,
+				}
+			end,
+		}
+		env.Random = {
+			new = function(seed: number)
+				local state = seed
+				return {
+					NextNumber = function(_, low: number?, high: number?)
+						state = state * 48271 % 2147483647
+						local a, b = low or 0, high or 1
+						return a + (b - a) * state / 2147483647
+					end,
+				}
+			end,
+		}
+		modules[path] = luau.load(fs.readFile(file), { debugName = path, environment = env })()
+	end
+	return modules[path]
+end
+
+modules["src/client/Sounds"] = { play = function() end }
+local Ui = load(node("src/client/Ui"))
+local make = Ui.make
+Ui.make = function(class, props)
+	local instance = make(class, props)
+	if instance:IsA("GuiObject") then
+		instance.AbsoluteSize = roblox.Vector2.zero
+	end
+	return instance
+end
+local Mascot = load(node("src/client/Mascot"))
+local Banner = load(node("src/client/Banner"))
+local Preview = load(node("src/client/Preview"))
+local Catalog = load(node("src/shared/Catalog"))
+local Kit = load(node("src/client/Spectacles/Kit"))
+local Pixel = load(node("src/client/Mascots/Pixel"))
+local Screen = load(node("src/client/Screen"))
+local Vector2, UDim2 = roblox.Vector2, roblox.UDim2
+
+ succeeded in 254ms:
+prompt_spec
+__pycache__
+build_prompts.py
+sync_prompts.luau
+prompt_spec\01_genz_brainrot.tsv
+prompt_spec\02_brainrot.tsv
+prompt_spec\03_roblox.tsv
+prompt_spec\04_gaming.tsv
+prompt_spec\05_funny.tsv
+prompt_spec\06_school.tsv
+prompt_spec\07_food.tsv
+prompt_spec\08_animals.tsv
+prompt_spec\09_movies.tsv
+prompt_spec\10_superheroes.tsv
+prompt_spec\11_sports.tsv
+prompt_spec\12_music.tsv
+__pycache__\build_prompts.cpython-312.pyc
+15:Kit.astralFrequency = 1.64
+859:	local particleSlots = PARTICLE_LIMIT
+861:		particleSlots = math.clamp(limit, 0, PARTICLE_LIMIT)
+862:		budget.frames = math.min(budget.frames, particleSlots)
+889:		return particleSlots - budget.active
+
+ succeeded in 330ms:
+C:\Users\janak\.rokit\bin\luau-lsp.exe
+C:\Users\janak\.rokit\bin\lune.exe
+C:\Users\janak\.rokit\bin\rojo.exe
+C:\Users\janak\.rokit\bin\selene.exe
+C:\Users\janak\.rokit\bin\stylua.exe
+C:\Users\janak\.rokit\bin\wally.exe
+C:\Users\janak\.rokit\tool-storage\johnnymorganz\luau-lsp\1.70.1\luau-lsp.exe
+C:\Users\janak\.rokit\tool-storage\johnnymorganz\stylua\2.5.2\stylua.exe
+C:\Users\janak\.rokit\tool-storage\kampfkarren\selene\0.31.0\selene.exe
+C:\Users\janak\.rokit\tool-storage\lune-org\lune\0.10.5\lune.exe
+C:\Users\janak\.rokit\tool-storage\rojo-rbx\rojo\7.7.1\rojo.exe
+C:\Users\janak\.rokit\tool-storage\upliftgames\wally\0.3.2\wally.exe
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -A21 -B6 'offset\\:|emitter.offset|\\.offset\\(|kind == \"crystal\"' src/client/Spectacles/Kit.luau; Get-Content src/client/MascotSpectacle.luau | Select-Object -Skip 142 -First 54" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 256ms:
+75-	burst: number,
+76-	trickle: number,
+77-	direction: Vector2,
+78-	speed: number,
+79-	lifetime: number,
+80-	size: number,
+81:	offset: Vector2 | ((number) -> Vector2),
+82-	stateScale: { [FlightState]: number }?,
+83-	colors: { Color3 }?,
+84-	layer: Frame?,
+85-	spread: number?,
+86-	speedRange: NumberRange?,
+87-	gravity: number?,
+88-}
+89-
+90--- Resolve a body anchor in the attached layers' stage-local coordinates.
+91:function Kit.bodyAnchor(body: Frame?, target: string | Frame, layer: Frame, offset: Vector2?): () -> Vector2
+92-	local anchor = if type(target) == "string" then body and body:FindFirstChild(target, true) else target
+93-	if not anchor or not anchor:IsA("Frame") then
+94-		return function()
+95-			return Vector2.zero
+96-		end
+97-	end
+98-	local part = anchor
+99-	local stage = body and body.Parent
+100-	local canvas = layer.Parent
+101-	return function()
+102-		local p = offset or Vector2.new(part.Position.X.Offset, part.Position.Y.Offset)
+103-		local node = if offset then part else part.Parent
+104-		while node and node ~= stage and node:IsA("GuiObject") do
+105-			local zoom = node:FindFirstChildOfClass("UIScale")
+106-			local size = Vector2.new(node.Size.X.Offset, node.Size.Y.Offset)
+107-			local center = size * 0.5
+108-			local angle = math.rad(node.Rotation)
+109-			local c, s = math.cos(angle), math.sin(angle)
+110-			local delta = p - center
+111-			p = (
+112-				Vector2.new(c * delta.X - s * delta.Y, s * delta.X + c * delta.Y)
+	local fixed = 2 + Kit.guiCount(root) + accessoryCost -- mascot root and stage, plus descendants
+	local bodyCost = fixed - geometry
+	assert(fixed <= Kit.mascotLimit, def.id .. " exceeds the mascot GUI budget")
+	finish(Kit.mascotLimit - fixed)
+	local frequency = math.clamp(recipe.frequency or 1.1, 0.1, 10)
+	local ascentSeconds = math.clamp(0.5 / frequency + 0.08, 0.26, 0.65)
+	local clock, stateTime, previousAlpha, rate, visibility = 0, 0, 0, 0, 0
+	local cadence, cycles = 0, 0
+	local hover = def.flight == "hovering"
+	local bodyPose: Pixel.FlightPose = { lift = 0, prep = 0, brake = 0, bob = 0, phase = 0, power = 0 }
+	local particleStep = 0
+	local particlesEnabled = false
+	local particleAge: number? = nil
+	local previousParticleAge: number? = nil
+	local inStaticPose = false
+	local destroyed = false
+	local pivot = root.Parent
+	local container = pivot and pivot.Parent
+	local impact = recipe.impactAnchor
+	local flight: Flight = {
+		mascotId = def.id,
+		body = body,
+		impact = if impact
+			then function()
+				return front.AbsolutePosition + impact() * front.AbsoluteSize.X
+			end
+			else nil,
+		cycles = function()
+			return cycles
+		end,
+		poseBody = function()
+			local bodyMotion = recipe.bodyMotion
+			local still = Screen.reduceMotion
+			local poseAlpha = if still then (if inStaticPose then 1 else 0) else visibility
+			if poseAlpha > 0.003 then
+				if body and bodyMotion then
+					local roll, y = bodyMotion(if still then 0 else clock, if still then 0 else ctx.phase)
+					body.Rotation += (roll - body.Rotation) * poseAlpha
+					body.Position += UDim2.fromOffset(0, y * poseAlpha)
+				end
+				if recipe.afterBody then
+					recipe.afterBody(ctx.phase, poseAlpha)
+				end
+			end
+			local age = particleAge
+			if particlesEnabled and age and age - (previousParticleAge or 0) > 0.1 then
+				-- Refill the live particle window when a reveal arrives partway through an ascent.
+				local phase = ctx.phase
+				updateParticles(0, clock, false)
+				local cursor = math.max(PREP_SECONDS, age - 1.2)
+				while cursor < age do
+					local step = math.min(0.05, age - cursor)
+					cursor += step
+					ctx.phase = MascotSpectacle.timedCycles(cursor, frequency) % 1
+
+codex
+The reference sheet shows a hooked beak, a tapered breast, and flight feathers sweeping back from the shoulders. I’ll build those shapes into the silhouette and attach each outer wing directly to its wrist so the joint stays closed through the flap.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[System.IO.File]::WriteAllText('src/client/Mascots/AstralSovereign.luau', @'
+--"'!strict
+local Pixel = require(script.Parent.Pixel)
+local Plumage = require(script.Parent.Plumage)
+local Screen = require(script.Parent.Parent.Screen)
+
+local CELL = 3
+local PALETTE = {
+	o = Color3.fromHex("#100925"),
+	n = Color3.fromHex("#000868"),
+	u = Color3.fromHex("#3C0784"),
+	v = Color3.fromHex("#9A3FB3"),
+	m = Color3.fromHex("#DE3CD4"),
+	p = Color3.fromHex("#C685C8"),
+	j = Color3.fromHex("#ECBDE2"),
+	s = Color3.fromHex("#FCE7F6"),
+	w = Color3.fromHex("#FFF9FF"),
+	c = Color3.fromHex("#ADFCFF"),
+	b = Color3.fromHex("#614565"),
+	d = Color3.fromHex("#44304D"),
+	g = Color3.fromHex("#FFD269"),
+	h = Color3.fromHex("#B87932"),
+} :: { [string]: Color3 }
+local shadow = Color3.fromHex("#110F47")
+for key, color in table.clone(PALETTE) do
+	PALETTE[string.upper(key)] = color:Lerp(shadow, 0.4)
+end
+
+-- The swept brow crosses the eye. The cere, hooked bill and cheek feathers have independent tips.
+local HEAD = {
+	"..sj..............",
+	"...ssjsssss.......",
+	"..jsswwwwsssj.....",
+	".jsswwwwsssssjj...",
+	"..psssssswwwssjgg.",
+	".pssjjssnuccnbgghh",
+	"psjjpsjsppnnjghh.h",
+	"..pjsssjjjssjph..h",
+	".pssjpsssjjjsj....",
+	"pssj.pssjjssj.....",
+	"..j..jsjpssj......",
+	".....jp..jp.......",
+}
+-- One continuous contour from the rounded croup, through the waist, to the keel of the breast.
+local TORSO = {
+	"..........................jsjssj",
+	".......................vjssswsjj",
+	".....vvvvmvv.........uvjjsswssjp",
+	"...vvvmvvvvvvvuuuuuvvvjjsswssjjp",
+	"..vvvmvvvvvvvvvvvvvvvjjssssssjpp",
+	".vvvmvvvvuuvvvvvvvuvjjsjssjsjjp",
+	".vvvvvvvuuuuuvvvvuvvjjsjsjssjp.",
+	"vvvvvvvuuuvvvvvuuuvpjsjjpjjsjp.",
+	"uvvvvvuuvvvuuuuuuvvpjssjpjjjp..",
+	"uvvvvuuvuuunnnnnuvvvppjsjpjp...",
+	".uvvvuvuun.......nuvvppjjpp....",
+	".uvvvvuun..........nuvvppjp....",
+	"..uvvvuun...........nuup.p.....",
+	"...uvuun.......................",
+}
+-- The shoulder mantle overlaps the secondaries. Long primaries open into staggered fingers aft.
+local ARM = {
+	"...mvvvvv........",
+	".mvvvmmvvvvv.....",
+	"mvvuuvvvvvvmvv...",
+	"uuuvvvvuvvvvmvvu.",
+	".uvvuuvvvvvvvvvmv",
+	"..uvvvuuuvvvvvvvu",
+	".mvvuuuvvvuuuvvuu",
+	"vvuu.vvvuuuvvuuu.",
+	"u...vvu..uvuunn..",
+	"....u....un......",
+}
+local PRIMARIES = {
+	"jmmvv................",
+	".mmvvvvvvvv..........",
+	"...vvuuvvvvvvvvvv....",
+	"jmvvvuuuuuuvvvvvmvv..",
+	".mmvvvvvvuuuuvvvvvvvu",
+	"....vvuuuuvvvvuuuvvuu",
+	"..mvvvuuuuuuuvvvvuuu.",
+	"...vvvu...vvuuuvuun..",
+	"......mmvvvuuuunn....",
+	".......uvuuunn.......",
+	"..........un.........",
+}
+local FOREARM = {
+	".jsjj", "jssjp", "psjjp", ".jjpp", ".jpp.", ".pb..", "..b..",
+}
+local SHANK = {
+	"..pb..", "..bd..", "..pb..", "..bd..", "..pb..", "..bd..", ".hbbh.", "g..h.g",
+}
+local THIGH = {
+	".vvvu..", "vmvvvu.", "vvvvvuu", ".vvuvuu", "..vvuuu", "...vuu.", "....uu.",
+}
+local HOCK = {
+	"...vun", "..vuu.", ".vuu..", "vuu...", "un....", "vu....", ".vu...", ".vvu..", ".uvvuu",
+}
+local TAIL = {
+	".s.m................",
+	".jsmj...............",
+	"msmmv...............",
+	".jmvu...............",
+	"..vu................",
+	"..vu................",
+	"..uv.............vvu",
+	"...vu..........vvuu.",
+	"...uvv.......vvuu...",
+	"....uvvvvvvvvuu.....",
+	"......uuuuuun.......",
+}
+
+type Raster = { rows: { string }, lengths: { number }, vertical: boolean }
+
+-- Trace at GUI resolution so the outline is exactly one pixel around the three-pixel colour cells.
+-- Pack along the cheaper axis (usually across a wing, down a shank); matching lines share a Frame.
+local function rasterize(art: { string }): Raster
+	local width = 0
+	for _, row in art do
+		width = math.max(width, #row)
+	end
+	local grid = Plumage.grid(width * CELL + 2, #art * CELL + 2)
+	for row, pattern in art do
+		for col = 1, #pattern do
+			local glyph = pattern:sub(col, col)
+			if glyph ~= "." then
+				for y = 2 + (row - 1) * CELL, 1 + row * CELL do
+					for x = 2 + (col - 1) * CELL, 1 + col * CELL do
+						Plumage.set(grid, x, y, glyph)
+					end
+				end
+			end
+		end
+	end
+	Plumage.outline(grid, "o")
+	local function pack(vertical: boolean): (Raster, number)
+		local rows, lengths = {}, {}
+		local cost = 0
+		for i = 1, if vertical then grid.width else grid.height do
+			local line
+			if vertical then
+				local chars = {}
+				for _, row in grid.cells do
+					table.insert(chars, row[i])
+				end
+				line = table.concat(chars)
+			else
+				line = table.concat(grid.cells[i])
+			end
+			if rows[#rows] == line then
+				lengths[#rows] += 1
+			else
+				table.insert(rows, line)
+				table.insert(lengths, 1)
+				local ink = line:match("[''^.].*[''^.]") or line:match("[''^.]") or ""
+				ink = ink:gsub("%.*$", "")
+				local runs = 0
+				for c = 1, #ink do
+					if c == 1 or ink:sub(c, c) ~= ink:sub(c - 1, c - 1) then
+						runs += 1
+					end
+				end
+				cost += math.ceil(runs / 10)
+			end
+		end
+		return { rows = rows, lengths = lengths, vertical = vertical }, cost
+	end
+	local across, a = pack(false)
+	local down, b = pack(true)
+	return if a <= b then across else down
+end
+
+local rasters: { [{ string }]: Raster } = {}
+
+return function(parent: Instance): (Frame, Pixel.Animate)
+	local model, part = Pixel.rig(parent, "#3C0784", "#000868", "#FCE7F6", "#DE3CD4", nil, {
+		outline = PALETTE.o,
+		palette = PALETTE,
+	}, "scanlines")
+
+	-- Positions are in sprite cells; joints rotate about a zero-size socket.
+	local function sprite(name: string, art: { string }, x: number, y: number, dx: number, dy: number, dark: boolean?): Frame
+		local raster = rasters[art]
+		if not raster then
+			raster = rasterize(art)
+			rasters[art] = raster
+		end
+		local rows = raster.rows
+		if dark then
+			rows = {}
+			for i, row in raster.rows do
+				rows[i] = row:upper()
+			end
+		end
+		local layer = part(x * CELL, y * CELL, rows, 0)
+		layer.Name = name
+		layer.Size = UDim2.fromOffset(0, 0)
+		local starts, cursor = {}, 0
+		for i, length in raster.lengths do
+			starts[i], cursor = cursor, cursor + length
+		end
+		for _, strip in layer:GetChildren() do
+			if strip:IsA("Frame") then
+				local column = strip.Position.X.Offset / CELL
+				local row = strip.Position.Y.Offset / CELL + 1
+				local span = strip.Size.X.Offset / CELL
+				local length = raster.lengths[row]
+				local left, top = column, starts[row]
+				if raster.vertical then
+					left, top = top, left
+					local gradient = strip:FindFirstChildOfClass("UIGradient") :: UIGradient
+					gradient.Rotation = 90
+					strip.Size = UDim2.fromOffset(length, span)
+				else
+					strip.Size = UDim2.fromOffset(span, length)
+				end
+				strip.Position = UDim2.fromOffset(dx * CELL - 1 + left, dy * CELL - 1 + top)
+			end
+		end
+		return layer
+	end
+
+	local function wing(name: string, x: number, y: number, dark: boolean)
+		local arm = sprite(name, ARM, x, y, -14, -5, dark)
+		local outer = sprite(name .. "Outer", PRIMARIES, -11, -3, -18, -4, dark)
+		outer.Parent, outer.ZIndex = arm, 0
+		return { arm = arm, outer = outer }
+	end
+
+	local function leg(name: string, x: number, y: number, lion: boolean, dark: boolean)
+		local upper = sprite(name .. "Upper", if lion then THIGH else FOREARM, x, y, -2, -1, dark)
+		local lower = if lion then sprite(name, HOCK, 2, 4, -4, 0, dark) else sprite(name, SHANK, 0, 5, -2, 0, dark)
+		lower.Parent, lower.ZIndex = upper, 0
+		return { upper = upper, lower = lower }
+	end
+
+	local far = wing("FarWing", 6, -2, true)
+	local farHind = leg("FarPaw", -13, 6, true, true)
+	local farFront = leg("FarTalon", 2, 6, false, true)
+	local tail = sprite("Tail", TAIL, -12, -1, -18, -7)
+	local nearHind = leg("NearPaw", -7, 7, true, false)
+	local nearFront = leg("NearTalon", 11, 7, false, false)
+	local torso = sprite("Torso", TORSO, 0, 0, -16, -5)
+	local near = wing("NearWing", 10, 0, false)
+	local head = sprite("Head", HEAD, 12, -4, -6, -10)
+	far.arm.ZIndex, torso.ZIndex, near.arm.ZIndex, head.ZIndex = 0, 2, 3, 4
+
+	local function spark(holder: Frame, name: string, color: Color3, width: number, height: number): Frame
+		return Screen.frame(holder, {
+			Name = name,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Size = UDim2.fromOffset(width, height),
+			BackgroundColor3 = color,
+			BackgroundTransparency = 0,
+			ZIndex = 2,
+		})
+	end
+
+	local tuft = Vector2.new(-16, -5) * CELL
+	local comet = spark(tail, "CometTail", PALETTE.s, 4, 4)
+	comet.Position, comet.Rotation = UDim2.fromOffset(tuft.X, tuft.Y), 45
+	local dust, halo, stars = {}, {}, {}
+	for i, tint in { PALETTE.s, PALETTE.j, PALETTE.m } do
+		dust[i] = spark(tail, "Stardust", tint, 4 - i, 4 - i)
+		halo[i] = spark(head, "HaloStar", tint, 7, 2)
+		spark(halo[i], "Ray", tint, 2, 7).Position = UDim2.fromScale(0.5, 0.5)
+	end
+	for i, point in { Vector2.new(-12, 1), Vector2.new(-8, 3), Vector2.new(-3, -1) } do
+		local star = spark(torso, "Twinkle", PALETTE.s, 3, 3)
+		star.Position, star.Rotation = UDim2.fromOffset(point.X * CELL, point.Y * CELL), 45
+		stars[i] = star
+	end
+
+	return model, Pixel.motion(function(t, _energy, flinch, lift, _brake, flight, clock)
+		local phase = if flight and lift > 0.01 then flight.phase * 2 * math.pi else t * 2.3
+		local stroke = math.sin(phase)
+		local glide = lift * (0.5 + 0.5 * math.cos(clock * 1.2)) ''^ 6
+		local spread = lift * (1 - glide)
+		near.arm.Rotation = 5 * stroke + 24 * lift + 15 * stroke * spread - 18 * glide
+		far.arm.Rotation = 34 + near.arm.Rotation * 0.72 + 3 * math.sin(phase + 0.4)
+		local flex = math.sin(phase - 0.65) * (2 + 9 * spread)
+		near.outer.Rotation, far.outer.Rotation = flex, flex * 0.75
+
+		local stride = 7 * stroke * lift
+		nearFront.upper.Rotation, farFront.upper.Rotation = 24 * lift + stride, 24 * lift - stride
+		nearFront.lower.Rotation, farFront.lower.Rotation = 47 * lift - stride, 47 * lift + stride
+		nearHind.upper.Rotation, farHind.upper.Rotation = -25 * lift - stride, -25 * lift + stride
+		nearHind.lower.Rotation, farHind.lower.Rotation = 66 * lift + stride, 66 * lift - stride
+		local breath = math.sin(clock * 1.75)
+		head.Position = UDim2.fromOffset(36, -12 + breath * (1 - lift))
+		head.Rotation = 1.8 * breath - 4 * lift
+		tail.Rotation = 5 * math.sin(clock * 2.1) - 8 * lift
+		model.Position = UDim2.fromOffset(0, 1.5 * breath - lift + 2 * flinch)
+		model.Rotation = -2 * lift + 4 * flinch
+		for i, mote in dust do
+			local age = (clock * 0.8 + (i - 1) / #dust) % 1
+			mote.Position = UDim2.fromOffset(tuft.X - 4 - age * 20, tuft.Y - 2 + math.sin(i + age * 5) * 3)
+			mote.BackgroundTransparency = 0.15 + age * 0.85
+			local a = clock * 1.5 + i * 2 * math.pi / 3
+			halo[i].Position = UDim2.fromOffset(4 + math.cos(a) * 13, -38 + math.sin(a) * 4)
+			stars[i].BackgroundTransparency = 0.15 + 0.8 * (0.5 + 0.5 * math.sin(clock * 2.3 + i))
+		end
+	end, { model = model, crouch = 4, rise = 4, pitch = -3, stopPitch = 7 })
+end
+'"'@ + [char]10, [System.Text.UTF8Encoding]::new("'$false))' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 61ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem $env:TEMP -Filter '"'noillirk*' -Name; & 'C:/Users/janak/.rokit/tool-storage/lune-org/lune/0.10.5/lune.exe' --version; Get-Content selene.toml" in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content src/client/Mascots/init.luau -Tail 30; Get-Content src/client/MascotSpectacle.luau | Select-Object -Skip 134 -First 12; Get-Content src/client/Preview.luau -TotalCount 133' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 245ms:
+noillirk-review5-3r1ldN
+Noillirk-W2-stylua-36a170d8e9c242ed837633216353d450
+Noillirk-W2-stylua-759d1ea724ce4266ac00228751124acb
+Noillirk-W3-format-70bc79026b4e465291d8ae209bdb209f
+noillirk-astral-split-small.luau
+noillirk-astral-split.luau
+Noillirk-Goal17-A-inspect.luau
+Noillirk-Goal17-A-Phoenix.json
+Noillirk-Goal17-A-Phoenix.png
+Noillirk-Goal17-A-Render.cjs
+noillirk-royal16-diagnostics.luau
+noillirk-royal16-preview.png
+noillirk-royal16-render.luau
+noillirk-royal16-render.txt
+noillirk-royal16-seam.luau
+noillirk-royal16-split-check.luau
+noillirk-royal16-split-small-check.luau
+noillirk-royal16-static.luau
+Noillirk-W2-map-1f3d756bd2ef4f11a968953391e5d00a.json
+lune 0.10.5
+std = "roblox"
+
+ succeeded in 330ms:
+	CloudShiba = require(script.CloudShiba),
+	Albatross = require(script.Albatross),
+	Phoenix = require(script.Phoenix),
+	MoonFisher = require(script.MoonFisher),
+	BoneDragon = require(script.BoneDragon),
+	VoidCore = require(script.VoidCore),
+	RedBalloon = require(script.RedBalloon),
+	TungTungSahur = require(script.TungTungSahur),
+	AstralSovereign = require(script.AstralSovereign),
+	Krill = require(script.Krill),
+	FlyingSquirrel = require(script.FlyingSquirrel),
+	MossTurtle = require(script.MossTurtle),
+	NimbusAlpaca = require(script.NimbusAlpaca),
+	GoldenEagle = require(script.GoldenEagle),
+	Stork = require(script.Stork),
+	Airship = require(script.Airship),
+	PrismOwl = require(script.PrismOwl),
+	Satellite = require(script.Satellite),
+	Thundercloud = require(script.Thundercloud),
+	FlyingSaucer = require(script.FlyingSaucer),
+	SolarKoi = require(script.SolarKoi),
+	SkyWhale = require(script.SkyWhale),
+	SkyDragon = require(script.SkyDragon),
+	CometGecko = require(script.CometGecko),
+	StarAngler = require(script.StarAngler),
+	NoillirkPrime = require(script.NoillirkPrime),
+}
+return function(parent: Instance, id: string): (Frame, Pixel.Animate)
+	return (builders[id] or builders.Capybara)(parent)
+end
+		power = 0,
+		prep = 0,
+		brake = 0,
+	}
+	local kit, updateParticles, remainingParticleBudget, finish, activeParticles = Kit.new(ctx)
+	local recipe = build(kit, ctx)
+	local geometry = 2 + Kit.guiCount(backCanvas) + Kit.guiCount(frontCanvas)
+	-- Some recipes mount geometry directly on the body (for example Albatross's wing wakes).
+	local fixed = 2 + Kit.guiCount(root) + accessoryCost -- mascot root and stage, plus descendants
+	local bodyCost = fixed - geometry
+	assert(fixed <= Kit.mascotLimit, def.id .. " exceeds the mascot GUI budget")
+	finish(Kit.mascotLimit - fixed)
+--!strict
+local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
+local buildMascot = require(script.Parent.Mascots)
+local buildBalloons = require(script.Parent.Balloons)
+local EmoteArt = require(script.Parent.EmoteArt)
+local Emotes = require(script.Parent.Emotes)
+local Screen = require(script.Parent.Screen)
+local Art = require(script.Parent.World.Art)
+local Ui = require(script.Parent.Ui)
+-- The equipped mascot performs emote previews; Shop keeps this in sync with the profile.
+local Preview = { emoteMascot = "Capybara" }
+type Entry = { owner: GuiObject, root: Frame, scroll: ScrollingFrame?, tick: (number) -> () }
+local entries: { [Frame]: Entry } = {}
+local CARD_SWAY = 4
+local CARD_SWEEP = math.sin(math.rad(CARD_SWAY))
+local CARD_FILL = 0.85
+local CARD_MARGIN = 2
+
+-- Measure the posed pixels in model space before the card applies its own scale.
+-- Showcase bounds include space for flight effects and leave long idle wings undersized.
+local function idleArtBounds(model: Frame): Rect
+	local left, top, right, bottom = math.huge, math.huge, -math.huge, -math.huge
+	local function visit(frame: Frame, origin: Vector2, parentSize: Vector2, xAxis: Vector2, yAxis: Vector2)
+		if not frame.Visible then
+			return
+		end
+		local position, size = frame.Position, frame.Size
+		local offset = Vector2.new(position.X.Offset, position.Y.Offset)
+			+ parentSize * Vector2.new(position.X.Scale, position.Y.Scale)
+		local dimensions = Vector2.new(size.X.Offset, size.Y.Offset)
+			+ parentSize * Vector2.new(size.X.Scale, size.Y.Scale)
+		local zoom = frame:FindFirstChildOfClass("UIScale")
+		local scale = if zoom then zoom.Scale else 1
+		local angle = math.rad(frame.Rotation)
+		local cos, sin = math.cos(angle), math.sin(angle)
+		local x = (xAxis * cos + yAxis * sin) * scale
+		local y = (yAxis * cos - xAxis * sin) * scale
+		local pivot = offset + dimensions * (Vector2.new(0.5, 0.5) - frame.AnchorPoint) * scale
+		local center = origin + xAxis * pivot.X + yAxis * pivot.Y
+		if frame.BackgroundTransparency < 1 then
+			local halfX = (math.abs(x.X) * dimensions.X + math.abs(y.X) * dimensions.Y) / 2
+			local halfY = (math.abs(x.Y) * dimensions.X + math.abs(y.Y) * dimensions.Y) / 2
+			left, right = math.min(left, center.X - halfX), math.max(right, center.X + halfX)
+			top, bottom = math.min(top, center.Y - halfY), math.max(bottom, center.Y + halfY)
+		end
+		local corner = center - (x * dimensions.X + y * dimensions.Y) / 2
+		for _, child in frame:GetChildren() do
+			if child:IsA("Frame") then
+				visit(child, corner, dimensions, x, y)
+			end
+		end
+	end
+	visit(model, Vector2.zero, Vector2.one, Vector2.new(1, 0), Vector2.new(0, 1))
+	return Rect.new(left, top, right, bottom)
+end
+
+local function fitMascotTile(bounds: Rect, size: Vector2): (number, Vector2)
+	local available = size - Vector2.one * (2 * CARD_MARGIN)
+	local sweptWidth = bounds.Width + bounds.Height * CARD_SWEEP
+	local sweptHeight = bounds.Height + bounds.Width * CARD_SWEEP
+	local scale = math.min(available.X / sweptWidth, available.Y / sweptHeight) * CARD_FILL
+	return scale, (bounds.Min + bounds.Max) * (scale / 2)
+end
+
+local icons: { [string]: { string } } = {
+	ExtraBalloon = { ".ggg.", "ggggg", "ggggg", ".ggg.", "..g..", "..w..", "...w." },
+	DoubleCoins = { ".ggg..", "ggwgg.", "ggwggg", ".ggggg", "..ggg." },
+	ReInflateRevive = { "..m..", ".mmm.", "mmmmm", "..m..", "..m..", ".www.", "wwwww" },
+	HintPeek = { "..www..", ".wwgww.", "wwgkgww", ".wwgww.", "..www.." },
+	SkipPrompt = { "g...g", "gg..g", "ggg.g", "ggggg", "ggg.g", "gg..g", "g...g" },
+}
+local function icon(parent: Frame, id: string)
+	local colors =
+		{ g = Theme.Gold, w = Theme.InkOnDark, m = Theme.Mint, k = Theme.Ink } :: { [string]: Color3 }
+	for y, line in icons[id] do
+		for x = 1, #line do
+			local color = colors[line:sub(x, x)]
+			if color then
+				Art.box(parent, (x - 4) * 4, (y - 4) * 4, 4, 4, color)
+			end
+		end
+	end
+end
+local function register(root: Frame, owner: GuiObject, tick: (number) -> ())
+	local scroll = root:FindFirstAncestorWhichIsA("ScrollingFrame") :: ScrollingFrame?
+	entries[root] = { owner = owner, root = root, scroll = scroll, tick = tick }
+	root.Destroying:Once(function()
+		entries[root] = nil
+	end)
+	tick(0)
+end
+
+function Preview.add(parent: Instance, owner: GuiObject, kind: string, id: string, position: UDim2)
+	local root = Screen.frame(parent, { Size = UDim2.fromOffset(1, 1), Position = position })
+	local content = Screen.frame(root, { Size = UDim2.fromOffset(1, 1) })
+	local tickFrame: (number) -> ()
+	local t = 0
+	if kind == "Emote" then
+		local emote = Emotes.get(id)
+		local built, model, animate = "", nil :: Frame?, nil :: any
+		Ui.make("UIScale", { Scale = 0.7, Parent = content })
+		tickFrame = function(dt)
+			t += dt
+			if built ~= Preview.emoteMascot then
+				if model then
+					model:Destroy()
+				end
+				built = Preview.emoteMascot
+				model, animate = buildMascot(content, built)
+			end
+			-- Loop: perform, then rest briefly.
+			local cycle = t % (emote.duration + 0.8)
+			local dx, dy, rotation = Emotes.pose(emote.motion, cycle, emote.duration)
+			content.Position = UDim2.fromOffset(dx, dy)
+			content.Rotation = rotation
+			animate(dt, if cycle < emote.duration then "cheer" else "idle")
+		end
+	elseif kind == "Mascot" then
+		local _, animate = buildMascot(content, id)
+		Ui.make("UIScale", { Scale = 0.8, Parent = content })
+		tickFrame = function(dt)
+			t += dt
+			animate(dt, "idle")
+			content.Rotation = math.sin(t * 1.6) * CARD_SWAY
+		end
+	elseif kind == "Skin" then
+		Ui.make("UIScale", { Scale = 0.45, Parent = content })
+		content.Position = UDim2.fromOffset(0, 20)
+		local bundle = buildBalloons(content)
+		bundle.skin(id)
+		tickFrame = function(dt)
+			t += dt
+			bundle.update(t, 3, 0, false, 0)
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw "$env:TEMP/noillirk-royal16-render.luau"; Get-Content -Raw "$env:TEMP/Noillirk-Goal17-A-Render.cjs" | Select-Object -First 1' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 257ms:
+--!strict
+local fs = require("@lune/fs")
+local luau = require("@lune/luau")
+local roblox = require("@lune/roblox")
+
+-- Load the client controllers with Roblox instances and virtual module paths.
+local nodes: { [string]: any } = {}
+local modules: { [string]: any } = {}
+local random = {
+	new = function(seed: number)
+		local state = seed
+		local function nextNumber(_self: any, low: number, high: number): number
+			state = state * 48271 % 2147483647
+			return low + (high - low) * state / 2147483647
+		end
+		return {
+			NextNumber = nextNumber,
+			NextInteger = function(self: any, low: number, high: number): number
+				return math.floor(nextNumber(self, low, high + 1))
+			end,
+		}
+	end,
+}
+
+local function node(path: string): any
+	if not nodes[path] then
+		nodes[path] = setmetatable({ path = path }, {
+			__index = function(_, key: string): any
+				if key == "Parent" then
+					return node(assert(path:match("(.+)/[^/]+$")))
+				elseif key == "FindFirstChild" then
+					return function(_, name: string)
+						local child = path .. "/" .. name
+						return if fs.isFile(child .. ".luau") then node(child) else nil
+					end
+				elseif key == "IsA" then
+					return function(_, class: string)
+						return class == "ModuleScript"
+					end
+				end
+				return node(path .. "/" .. key)
+			end,
+		})
+	end
+	return nodes[path]
+end
+
+local function load(module: any): any
+	local path: string = module.path
+	if not modules[path] then
+		local file = if fs.isDir(path) then path .. "/init.luau" else path .. ".luau"
+		local env: { [string]: any } = table.clone(roblox)
+		env.script = module
+		env.require = load
+		env.Random = random
+		env.game = {
+			GetService = function()
+				local shared = node("src/shared")
+				return {
+					Shared = shared,
+					WaitForChild = function()
+						return shared
+					end,
+				}
+			end,
+		}
+		modules[path] = luau.load(fs.readFile(file), { debugName = path, environment = env })()
+	end
+	return modules[path]
+end
+
+modules["src/client/Sounds"] = { play = function() end }
+local Mascot = load(node("src/client/Mascot"))
+local MascotSpectacle = load(node("src/client/MascotSpectacle"))
+local SkyTakeover = load(node("src/client/SkyTakeover"))
+local Config = load(node("src/shared/Config"))
+local Kit = load(node("src/client/Spectacles/Kit"))
+local Screen = load(node("src/client/Screen"))
+
+local v = roblox.Vector2
+for _, id in {"NoillirkPrime", "AstralSovereign"} do
+	local ref = roblox.Instance.new("Frame")
+	local model, animate = load(node("src/client/Mascots/" .. id))(ref)
+	for sample = 1, 2 do
+		animate(0, "idle")
+		if sample == 2 then
+			for _ = 1, 35 do animate(1 / 60, "climb") end
+		end
+		print("ID",id,sample)
+		local function paint(node)
+			if not node:IsA("Frame") or not node.Visible then return end
+			if node.BackgroundTransparency < 1 then
+				local w,h = node.Size.X.Offset,node.Size.Y.Offset
+				local function polygon(a,b,color)
+					local parts = {color:ToHex()}
+					for _, point in {v.new(a*w,0),v.new(b*w,0),v.new(b*w,h),v.new(a*w,h)} do
+						local p = Kit.bodyAnchor(model, node, ref, point)()
+						table.insert(parts,tostring(p.X))
+						table.insert(parts,tostring(p.Y))
+					end
+					print(table.concat(parts," "))
+				end
+				local gradient = node:FindFirstChildOfClass("UIGradient")
+				if gradient then
+					local keys, alpha = gradient.Color.Keypoints, gradient.Transparency.Keypoints
+					for i=1,#keys-1,2 do
+						if alpha[i] and alpha[i].Value < 1 then
+							polygon(keys[i].Time,keys[i+1].Time,keys[i].Value)
+						end
+					end
+				else
+					polygon(0,1,node.BackgroundColor3)
+				end
+			end
+			local children = node:GetChildren()
+			for z = 0, 5 do
+				for _, item in children do
+					if item:IsA("Frame") and item.ZIndex == z then paint(item) end
+				end
+			end
+		end
+		paint(model)
+	end
+end
+
+const fs=require('fs'), path=require('path'), z=require('zlib');
+const tmp=process.env.TEMP;
+const art=JSON.parse(fs.readFileSync(path.join(tmp,'Noillirk-Goal17-A-Phoenix.json')));
+function png(name,scale){
+const w=320*scale,h=320*scale;
+const data=Buffer.alloc((w*3+1)*h, 255);
+for(let p=0;p<h;p++)data[p*(w*3+1)]=0;
+const samp=(keys,k,def)=>{
+ if(!keys.length)return def;
+ for(let j=1;j<keys.length;j++){const [b,v]=keys[j],[a,u]=keys[j-1]; if(k<=b){const t=(k-a)/(b-a); return typeof u==='number'?u+(v-u)*t:u.map((c,i)=>c+(v[i]-c)*t);}}
+ return keys.at(-1)[1];
+};
+for(const [name,base,a,b,back,alpha,angle,col,trans] of art){
+ const [ax,ay]=a,[bx,by]=b;
+ const det=ax*by-ay*bx; if(!det)continue;
+ const xs=[0,ax,bx,ax+bx].map(x=>x+base[0]+160),ys=[0,ay,by,ay+by].map(y=>y+base[1]+158);
+ for(let py=Math.max(0,Math.floor(Math.min(...ys)*scale));py<Math.min(h,Math.ceil(Math.max(...ys)*scale));py++)for(let px=Math.max(0,Math.floor(Math.min(...xs)*scale));px<Math.min(w,Math.ceil(Math.max(...xs)*scale));px++){
+  const x=(px+.5)/scale-160-base[0],y=(py+.5)/scale-158-base[1],u=(x*by-y*bx)/det,v=(ax*y-ay*x)/det;
+  if(u<0||u>1||v<0||v>1)continue;
+  const k=angle===90?v:u, t=(1-samp(trans,k,0))*(1-alpha), c=samp(col,k,back);
+  const p=py*(w*3+1)+1+px*3;
+  for(let i=0;i<3;i++)data[p+i]=Math.round(data[p+i]*(1-t)+255*c[i]*t);
+ }
+}
+function crc(buf){let c=-1;for(const x of buf){c^=x;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (c^-1)>>>0}
+function chunk(name,content){const b=Buffer.concat([Buffer.from(name),content]);const header=Buffer.alloc(4),tail=Buffer.alloc(4);header.writeUInt32BE(content.length);tail.writeUInt32BE(crc(b));return Buffer.concat([header,b,tail]);}
+const ihdr=Buffer.alloc(13);ihdr.writeUInt32BE(w);ihdr.writeUInt32BE(h,4);ihdr[8]=8;ihdr[9]=2;
+fs.writeFileSync(path.join(tmp,name),Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ihdr),chunk('IDAT',z.deflateSync(data)),chunk('IEND',Buffer.alloc(0))]));
+}
+png('Noillirk-Goal17-A-Phoenix.png',2);
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content "$env:TEMP/Noillirk-Goal17-A-inspect.luau" -Tail 74' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 227ms:
+local Preview = load(node("src/client/Preview"))
+local Catalog = load(node("src/shared/Catalog"))
+local Kit = load(node("src/client/Spectacles/Kit"))
+local Pixel = load(node("src/client/Mascots/Pixel"))
+local Screen = load(node("src/client/Screen"))
+local Vector2, UDim2 = roblox.Vector2, roblox.UDim2
+
+local function named(root: Instance, name: string): { Frame }
+	local results = {}
+	for _, child in root:GetDescendants() do
+		if child.Name == name and child:IsA("Frame") then
+			table.insert(results, child)
+		end
+	end
+	return results
+end
+
+local function checkGradients(root: Instance)
+	for _, child in root:GetDescendants() do
+		if child:IsA("UIGradient") then
+			assert(
+				#child.Color.Keypoints <= 20 and #child.Transparency.Keypoints <= 20,
+				"Packed gradients fit Roblox"
+			)
+		end
+	end
+end
+
+local serde = require("@lune/serde")
+local process = require("@lune/process")
+local host = roblox.Instance.new("Frame")
+local reference = roblox.Instance.new("Frame")
+local stage = roblox.Instance.new("Frame")
+local body = roblox.Instance.new("Frame")
+stage.Parent, body.Parent = host, stage
+local builder = load(node("src/client/Mascots/Phoenix"))
+local model, animate = builder(body)
+print("Total model:", Kit.guiCount(model) + 1)
+for _, part in model:GetChildren() do
+	print(part.Name, 1 + Kit.guiCount(part))
+end
+local function xy(v)
+	return { v.X, v.Y }
+end
+local function rgb(c)
+	return { c.R, c.G, c.B }
+end
+local function snapshot(path)
+	local data = {}
+	local function visit(parent, px, py)
+		for _, frame in parent:GetChildren() do
+			if not frame:IsA("Frame") or not frame.Visible then continue end
+			local size = Vector2.new(frame.Size.X.Offset + frame.Size.X.Scale * px, frame.Size.Y.Offset + frame.Size.Y.Scale * py)
+			if frame.BackgroundTransparency < 1 then
+				local offset = Vector2.new(frame.Position.X.Scale * px, frame.Position.Y.Scale * py)
+				local base = Kit.bodyAnchor(body, frame, reference, Vector2.zero)()
+				local x = Kit.bodyAnchor(body, frame, reference, Vector2.new(size.X, 0))() - base
+				local y = Kit.bodyAnchor(body, frame, reference, Vector2.new(0, size.Y))() - base
+				local gradient = frame:FindFirstChildOfClass("UIGradient")
+				local colors, alphas = {}, {}
+				if gradient then
+					for i, key in gradient.Color.Keypoints do colors[i] = { key.Time, rgb(key.Value) } end
+					for i, key in gradient.Transparency.Keypoints do alphas[i] = { key.Time, key.Value } end
+				end
+				table.insert(data, { frame.Name, xy(base + offset), xy(x), xy(y), rgb(frame.BackgroundColor3), frame.BackgroundTransparency, gradient and gradient.Rotation or 0, colors, alphas })
+			end
+			visit(frame, size.X, size.Y)
+		end
+	end
+	visit(model, 1, 1)
+	fs.writeFile(path, serde.encode("json",data))
+end
+animate(0, "idle")
+snapshot(process.env.TEMP .. "/Noillirk-Goal17-A-Phoenix.json")
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$base = Get-Content -Raw "$env:TEMP/Noillirk-Goal17-A-inspect.luau"
+$base = $base.Replace('"'src/client/Mascots/Phoenix','src/client/Mascots/AstralSovereign').Replace('Noillirk-Goal17-A-Phoenix','Noillirk-Goal18-A-idle')
+"'$base = $base.Replace('"'for _, frame in parent:GetChildren() do','local children = parent:GetChildren()
+        local order = {}
+        for i, child in children do order[child] = i end
+        table.sort(children,function(a,b)
+            local za,zb = if a:IsA(\"Frame\") then a.ZIndex else 0, if b:IsA(\"Frame\") then b.ZIndex else 0
+            return if za == zb then order[a] < order[b] else za < zb
+        end)
+        for _, frame in children do')
+"'$base += '"'
+for i=1,100 do animate(1/60,\"climb\") end
+snapshot(process.env.TEMP .. \"/Noillirk-Goal18-A-climb.json\")'
+[IO.File]::WriteAllText(\""'$env:TEMP/Noillirk-Goal18-A-inspect.luau",$base)
+$js = Get-Content -Raw "$env:TEMP/Noillirk-Goal17-A-Render.cjs"
+[IO.File]::WriteAllText("$env:TEMP/Noillirk-Goal18-A-render.cjs",$js.Replace('"'Noillirk-Goal17-A-Phoenix','Noillirk-Goal18-A-''+process.argv[2]+''').Replace('320*scale','242*scale').Replace('+160','+142').Replace('-160','-142').Replace('+158','+119').Replace('-158','-119'))
+& 'C:/Users/janak/.rokit/tool-storage/lune-org/lune/0.10.5/lune.exe' run \""'$env:TEMP/Noillirk-Goal18-A-inspect.luau"' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 501ms:
+Total model: 367
+FarWing 58
+FarPawUpper 32
+FarTalonUpper 27
+Tail 29
+NearPawUpper 32
+NearTalonUpper 27
+Torso 54
+NearWing 58
+Head 49
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'node "$env:TEMP/Noillirk-Goal18-A-render.cjs" climb' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'node "$env:TEMP/Noillirk-Goal18-A-render.cjs" idle' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 165ms:
+ succeeded in 187ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$src = Get-Content -Raw src/client/Mascots/AstralSovereign.luau
+$src = $src.Remove($src.IndexOf('"'type Raster'),"'$src.IndexOf('"'return function(parent')-"'$src.IndexOf('"'type Raster'))
+"'$a = $src.IndexOf([char]9 + [string][char]9 + '"'local raster')
+"'$b = $src.IndexOf([char]9 + [string][char]9 + '"'return layer',"'$a)
+$src = $src.Remove($a,$b-$a).Insert($a,'"'		local rows = art
+		if dark then
+			rows = {}
+			for i,row in art do rows[i] = row:upper() end
+		end
+		local layer = Pixel.hinge(part((x+dx)*CELL,(y+dy)*CELL,rows), x*CELL,y*CELL,true)
+		layer.Size = UDim2.fromOffset(0,0)
+		layer.Name = name
+')
+[IO.File]::WriteAllText(\""'$env:TEMP/Noillirk-Goal18-A-simple.luau",$src)
+$probe = Get-Content -Raw "$env:TEMP/Noillirk-Goal18-A-inspect.luau"
+$probe = $probe.Replace('"'local env: { [string]: any } = table.clone(roblox)','if path == \"src/client/Mascots/AstralSovereign\" then file = require(\"@lune/process\").env.TEMP .. \"/Noillirk-Goal18-A-simple.luau\" end
+		local env: { [string]: any } = table.clone(roblox)')
+[IO.File]::WriteAllText(\""'$env:TEMP/Noillirk-Goal18-A-inspectsimple.luau",$probe)
+& '"'C:/Users/janak/.rokit/tool-storage/lune-org/lune/0.10.5/lune.exe' run \""'$env:TEMP/Noillirk-Goal18-A-inspectsimple.luau"' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 457ms:
+Total model: 333
+FarWing 49
+FarPawUpper 33
+FarTalonUpper 28
+Tail 29
+NearPawUpper 33
+NearTalonUpper 28
+Torso 46
+NearWing 49
+Head 37
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[System.IO.File]::WriteAllText('C:/Users/janak/AppData/Local/Temp/Noillirk-Goal18-A-cost.cjs', @'
+const fs=require('fs'); const file=fs.readFileSync('src/client/Mascots/AstralSovereign.luau','utf8');
+function rows(id){return [...file.match(new RegExp('local '+id+' = \\\\{(["'^}]*)'"'))[1].matchAll(/\"(["'^"]+)"/g)].map(m=>m[1]);}
+const transpose=g=>Array.from({length:g[0].length},(_,x)=>g.map(r=>r[x]).join('"''));
+function packs(g){let red=g.filter((l,i)=>l"'!==g[i-1]);return red.reduce((n,s)=>{let l=s.replace(/''^'"\\.+|\\.+"'$/g,'"'');return n+Math.ceil([...l].filter((c,i)=>c"'!==l[i-1]).length/10)},0)}
+function cost(g){return Math.min(packs(g),packs(transpose(g)))}
+for(let id of ['"'ARM','PRIMARIES','HEAD','TORSO','TAIL','FOREARM','SHANK','THIGH','HOCK']){
+let r=rows(id),w=Math.max(...r.map(s=>s.length));r=r.map(s=>s.padEnd(w,'.'));let base=Array.from({length:r.length*3+2},(_,y)=>Array.from({length:w*3+2},(_,x)=>r[Math.floor((y-1)/3)]?.[Math.floor((x-1)/3)]??'.'));
+let mask=base.map((row,y)=>row.map((c,x)=>[-1,0,1].some(d=>[-1,0,1].some(e=>(base[y+d]?.[x+e]??'.')"'!=='"'.'))?'o':'.').join(''));
+console.log(id,cost(r),cost(mask));
+}
+'@ + [char]10, [System.Text.UTF8Encoding]::new("'$false))' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 41ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'node "$env:TEMP/Noillirk-Goal18-A-cost.cjs"' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 83ms:
+ARM 10 13
+PRIMARIES 11 16
+HEAD 14 17
+TORSO 23 15
+TAIL 10 13
+FOREARM 5 5
+SHANK 6 4
+THIGH 7 7
+HOCK 6 8
+
+web search: 
+web search: https://create.roblox.com/docs/reference/engine/classes/Path2D
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+local r=require(\"@lune/roblox\")
+print(r.Path2DControlPoint)
+local p =r.Instance.new(\"Path2D\")
+print(pcall(function() return p:GetMaxControlPoints() end))
+'@ | & 'C:/Users/janak/.rokit/tool-storage/lune-org/lune/0.10.5/lune.exe' run -" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 248ms:
+nil
+false <LuaError(
+GetMaxControlPoints is not a valid member of Path2D
+[Stack Begin]
+    Script '[C]'
+    Script '__mlua_index', Line 31
+    Script 'stdin', Line 4
+    Script '[C]' - function 'pcall'
+    Script 'stdin', Line 4
+[Stack End]
+)>
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw 'C:/Users/janak/AppData/Local/Temp/Noillirk-Goal18-A-cost.cjs'" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 197ms:
+const fs=require('fs'); const file=fs.readFileSync('src/client/Mascots/AstralSovereign.luau','utf8');
+function rows(id){return [...file.match(new RegExp('local '+id+' = \\{([^}]*)'))[1].matchAll(/"([^"]+)"/g)].map(m=>m[1]);}
+const transpose=g=>Array.from({length:g[0].length},(_,x)=>g.map(r=>r[x]).join(''));
+function packs(g){let red=g.filter((l,i)=>l!==g[i-1]);return red.reduce((n,s)=>{let l=s.replace(/^\.+|\.+$/g,'');return n+Math.ceil([...l].filter((c,i)=>c!==l[i-1]).length/10)},0)}
+function cost(g){return Math.min(packs(g),packs(transpose(g)))}
+for(let id of ['ARM','PRIMARIES','HEAD','TORSO','TAIL','FOREARM','SHANK','THIGH','HOCK']){
+let r=rows(id),w=Math.max(...r.map(s=>s.length));r=r.map(s=>s.padEnd(w,'.'));let base=Array.from({length:r.length*3+2},(_,y)=>Array.from({length:w*3+2},(_,x)=>r[Math.floor((y-1)/3)]?.[Math.floor((x-1)/3)]??'.'));
+let mask=base.map((row,y)=>row.map((c,x)=>[-1,0,1].some(d=>[-1,0,1].some(e=>(base[y+d]?.[x+e]??'.')!=='.'))?'o':'.').join(''));
+console.log(id,cost(r),cost(mask));
+}
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[System.IO.File]::WriteAllText('C:/Users/janak/AppData/Local/Temp/Noillirk-Goal18-A-greedy.cjs', @'
+const fs=require('fs'); const file=fs.readFileSync('src/client/Mascots/AstralSovereign.luau','utf8');
+function rows(id){return [...file.match(new RegExp('local '+id+' = \\\\{(["'^}]*)'"'))[1].matchAll(/\"(["'^"]+)"/g)].map(m=>m[1]);}
+const transpose=g=>Array.from({length:g[0].length},(_,x)=>g.map(r=>r[x]).join('"''));
+function packs(g){let red=g.filter((l,i)=>l"'!==g[i-1]);return red.reduce((n,s)=>{let l=s.replace(/''^'"\\.+|\\.+"'$/g,'"'');return n+Math.ceil([...l].filter((c,i)=>c"'!==l[i-1]).length/10)},0)}
+function cost(g){return Math.min(packs(g),packs(transpose(g)))}
+for(let id of ['"'ARM','PRIMARIES','HEAD','TORSO','TAIL','FOREARM','SHANK','THIGH','HOCK']){
+let r=rows(id),w=Math.max(...r.map(s=>s.length));r=r.map(s=>s.padEnd(w,'.'));let base=Array.from({length:r.length*3+2},(_,y)=>Array.from({length:w*3+2},(_,x)=>r[Math.floor((y-1)/3)]?.[Math.floor((x-1)/3)]??'.'));
+let mask=base.map((row,y)=>row.map((c,x)=>[-1,0,1].some(d=>[-1,0,1].some(e=>(base[y+d]?.[x+e]??'.')"'!=='"'.'))?'o':'.').join(''));
+const img=base.map((row,y)=>row.map((c,x)=>c==='.'?mask[y][x]:c).join(''));
+function candidates(img,vertical){let g=vertical?transpose(img):img, cs=[];
+for(let y=0;y<g.length;y++){
+ let possible=Array(g[0].length).fill(true);
+ for(let h=1;y+h<=g.length;h++){
+ let cur=g[y+h-1];for(let x=0;x<cur.length;x++)possible[x]&&=cur[x]==g[y][x];
+ for(let x=0;x<cur.length;){if("'!possible[x]||cur[x]=='"'.'){x++;continue}
+ let end=x, runs=0;
+ while(end<cur.length&&possible[end]&&runs+(cur[end]"'!==cur[end-1]?1:0)<10){runs+=+(cur[end]!==cur[end-1]);end++}
+ let pts=[];for(let i=x;i<end;i++)if(cur[i]!=='"'.')for(let j=y;j<y+h;j++)pts.push(vertical?i*img[0].length+j:j*img[0].length+i);
+ cs.push(pts);x=Math.max(end,x+1); }
+ }}
+ return cs;}
+let cs=[...candidates(img,false),...candidates(img,true)], used=new Set, num=0;
+while(1){let best=0,pick;for(let c of cs){let val=0;for(let p of c)if("'!used.has(p))val++;if(val>best){best=val;pick=c}}if(!best)break;for(let p of pick)used.add(p);num++;}
+console.log(id,cost(r),cost(mask),'"'greedy',num);
+}
+
+'@ + [char]10, [System.Text.UTF8Encoding]::new("'$false))' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 36ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'node "$env:TEMP/Noillirk-Goal18-A-greedy.cjs"' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 251ms:
+ARM 10 13 greedy 27
+PRIMARIES 11 16 greedy 30
+HEAD 14 17 greedy 39
+TORSO 23 15 greedy 45
+TAIL 10 13 greedy 30
+FOREARM 5 5 greedy 11
+SHANK 6 4 greedy 12
+THIGH 7 7 greedy 17
+HOCK 6 8 greedy 19
+
+ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:16 PM.
+ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:16 PM.
+tokens used
+78,383

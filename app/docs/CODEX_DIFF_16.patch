@@ -1,0 +1,1551 @@
+--- /c/Users/janak/AppData/Local/Temp/claude/s/131726452727/scratchpad/snap13/client/Mascot.luau	2026-12-03 21:36:06.124215800 +0100
++++ src/client/Mascot.luau	2026-12-03 23:06:28.499150400 +0100
+@@ -33,13 +33,13 @@
+ -- Stage-local extents across both poses, including the attached wakes and lure effects.
+ local SHOWCASE_ART: { [string]: Rect } = {
+ 	Albatross = Rect.new(-140, -42, 112, 166),
+-	AstralSovereign = Rect.new(-113, -121, 105, 58),
+-	NoillirkPrime = Rect.new(-135, -145, 88, 91),
++	AstralSovereign = Rect.new(-116, -128, 97, 70),
++	NoillirkPrime = Rect.new(-128, -148, 111, 85),
+ 	StarAngler = Rect.new(-100, -66, 202, 117),
+ }
+ local ROYAL_IDLE_ART: { [string]: Rect } = {
+-	AstralSovereign = Rect.new(-100, -96, 55, 37),
+-	NoillirkPrime = Rect.new(-79, -114, 77, 59),
++	AstralSovereign = Rect.new(-99, -56, 54, 48),
++	NoillirkPrime = Rect.new(-81, -96, 81, 57),
+ }
+ local STATIC_CLIMB_BODY: { [string]: boolean } = {
+ 	Albatross = true,
+--- /c/Users/janak/AppData/Local/Temp/claude/s/131726452727/scratchpad/snap13/client/Mascots/AstralSovereign.luau	2026-12-03 16:45:40.965165500 +0100
++++ src/client/Mascots/AstralSovereign.luau	2026-12-03 23:06:30.539832700 +0100
+@@ -11,9 +11,10 @@
+ 
+ local CELL = 3
+ local LEFT, TOP = -84, -114
+-local WIDTH, HEIGHT = 56, 54
++local WIDTH, HEIGHT = 56, 58
+ local LIGHT = Vector3.new(-0.35, -0.75, 0.55).Unit
+ local ARM = Vector2.new(-0.5, -0.86)
++local FOLDED_SWEEP = -57
+ 
+ local PALETTE: { [string]: Color3 } = {
+ 	o = Color3.fromHex("#0B0420"),
+@@ -47,8 +48,46 @@
+ 	"..jjjjsss..h",
+ 	"...jjjj.....",
+ }
+-local TALON = { "sjj.", "sjj.", ".sj.", ".sj.", ".jj.", ".jj.", "yhyh" }
+-local PAW = { "uun..", "uunn.", ".unn.", ".unn.", ".unn.", ".unn.", "vvnnv" }
++-- Each upper leg overlaps a separate scaled shank or reverse-bent hock.
++local EAGLE_ARM = {
++	"..ssj..",
++	".sssj..",
++	".ssjj..",
++	"..sjj..",
++	"..sjh..",
++	"..yhh..",
++	"...yh..",
++}
++local EAGLE_SHANK = {
++	"...yh..",
++	"...yh..",
++	"...hj..",
++	"...yh..",
++	"...hj..",
++	"...yhy.",
++	"..yyhyh",
++	"..h.hh.",
++}
++local LION_THIGH = {
++	".vuu...",
++	"vvuun..",
++	"vvuuun.",
++	".vvuun.",
++	"..vvuun",
++	"...vuun",
++	"....vun",
++	"....unn",
++}
++local LION_HOCK = {
++	"....un.",
++	"...vun.",
++	"..vunn.",
++	".vunn..",
++	".vun...",
++	".vunn..",
++	".vvunn.",
++	".vnvnn.",
++}
+ 
+ local function dim(rows: { string }): { string }
+ 	local out = {}
+@@ -67,34 +106,57 @@
+ end
+ 
+ local function plumage(x: number, y: number, light: number): string
+-	if light < 0.2 then
++	if light < 0.31 then
+ 		return "j"
+ 	end
+-	return if (y + math.floor(x / 2)) % 3 == 0 then "j" else "s"
++	return if light < 0.7 and (y + math.floor(x / 3)) % 3 == 0 then "j" else "s"
++end
++
++-- Three overlapping volumes shape the round haunch, narrow waist, and deep breast.
++local HAUNCH = Vector2.new(18.5, 38.5)
++local WAIST = Vector2.new(26.5, 38.1)
++local CHEST = Vector2.new(34.5, 38)
++local NECK_BASE, NECK_TIP = Vector2.new(34.5, 36), Vector2.new(38, 30.5)
++local NECK_AXIS = NECK_TIP - NECK_BASE
++
++local function ellipsoid(point: Vector2, center: Vector2, width: number, height: number): Vector2
++	local delta = point - center
++	return Vector2.new(delta.X / width, delta.Y / height)
+ end
+ 
+--- Lion torso (ellipsoid shading) with starlight chest plumage, neck and scattered stars.
+ local function sculptBody(): Plumage.Grid
+ 	local grid = Plumage.grid(WIDTH, HEIGHT)
+-	local cx, cy, rx, ry = 25, 40, 10.5, 5.5
+-	for y = 1, HEIGHT do
+-		for x = 1, WIDTH do
+-			local dx, dy = (x - 0.5 - cx) / rx, (y - 0.5 - cy) / ry
+-			local r2 = dx * dx + dy * dy
++	for y = 27, 47 do
++		for x = 11, 44 do
++			local p = Vector2.new(x - 0.5, y - 0.5)
++			local rump = ellipsoid(p, HAUNCH, 6.4, 5.2)
++			local waist = ellipsoid(p, WAIST, 10.5, 3.25)
++			local chest = ellipsoid(p, CHEST, 6.3, 7.1)
++			local along = math.clamp((p - NECK_BASE):Dot(NECK_AXIS) / NECK_AXIS:Dot(NECK_AXIS), 0, 1)
++			local neck = (p - NECK_BASE - NECK_AXIS * along) / (4.2 - 0.8 * along)
++			local feathered = neck.Magnitude <= 1 or (chest.Magnitude <= 1 and p.X >= 31 + chest.Y * 1.4)
++			local normal = if rump.Magnitude < waist.Magnitude then rump else waist
++			if chest.Magnitude < normal.Magnitude then
++				normal = chest
++			end
++			if neck.Magnitude < normal.Magnitude then
++				normal = neck
++			end
++			local r2 = normal:Dot(normal)
+ 			if r2 <= 1 then
+-				local light = lit(Vector3.new(dx, dy, math.sqrt(1 - r2)))
++				local light = lit(Vector3.new(normal.X, normal.Y, math.sqrt(1 - r2)))
+ 				local glyph
+-				if dx > 0.32 and dy < 0.62 then
++				if feathered then
+ 					glyph = plumage(x, y, light)
+-				elseif r2 > 0.74 and dy > 0.45 then
+-					glyph = "m" -- magenta rim light along the belly
++				elseif r2 > 0.67 and p.Y > 39.5 and normal.Y > 0.45 then
++					glyph = "m"
+ 				else
+-					glyph = if light > 0.68
++					glyph = if light > 0.65
+ 						then "v"
+-						elseif light > 0.42 then "u"
+-						elseif light > 0.12 then "n"
++						elseif light > 0.33 then "u"
++						elseif light > 0.05 then "n"
+ 						else "z"
+-					if Plumage.hash(x, y, 11) < 0.06 then
++					if Plumage.hash(x, y, 11) < 0.035 then
+ 						glyph = ({ "x", "c", "y", "m", "s" })[(x + y) % 5 + 1]
+ 					end
+ 				end
+@@ -102,18 +164,6 @@
+ 			end
+ 		end
+ 	end
+-	-- Neck: a feathered column from the chest up to the head.
+-	local from, to = Vector2.new(32.5, 37.5), Vector2.new(37, 31.5)
+-	for y = 28, 42 do
+-		for x = 28, 42 do
+-			local p = Vector2.new(x - 0.5, y - 0.5)
+-			local t = math.clamp((p - from):Dot(to - from) / (to - from).Magnitude ^ 2, 0, 1)
+-			local offset = p - (from + (to - from) * t)
+-			if offset.Magnitude <= 3 then
+-				grid.cells[y][x] = plumage(x, y, lit(Vector3.new(offset.X / 3, offset.Y / 3, 0.6)))
+-			end
+-		end
+-	end
+ 	Plumage.outline(grid, "o")
+ 	return grid
+ end
+@@ -134,7 +184,11 @@
+ 	end
+ 	-- Comet tuft: three magenta-to-starlight plumes.
+ 	for _, plume in
+-		{ { Vector2.new(-0.55, -0.83), 4.5 }, { Vector2.new(-0.95, -0.3), 4 }, { Vector2.new(-0.1, -1), 3.5 } }
++		{
++			{ Vector2.new(-0.55, -0.83), 4.5 },
++			{ Vector2.new(-0.95, -0.3), 4 },
++			{ Vector2.new(-0.1, -1), 3.5 },
++		}
+ 	do
+ 		Plumage.feather(grid, c, plume[1].Unit, plume[2], 1.4, function(along, across)
+ 			return if along > 0.7 then "s" elseif along > 0.35 then (if across < 0 then "j" else "m") else "v"
+@@ -190,7 +244,7 @@
+ 				mid = { hi = key("m"), main = key("v"), lo = key("u") },
+ 				tip = { hi = key("s"), main = key("j"), lo = key("m") },
+ 				stars = { key("x"), key("c"), key("y"), key("s") },
+-				starDensity = if dark then 0.025 else 0.05,
++				starDensity = if dark then 0.015 else 0.036,
+ 				seed = x + count,
+ 				first = range[1],
+ 				last = range[2],
+@@ -210,27 +264,44 @@
+ 		return { arm = arm, outer = outer, shoulder = shoulder, wrist = wrist }
+ 	end
+ 
+-	local function limb(name: string, rows: { string }, x: number, y: number): Frame
+-		local grid = Plumage.grid(WIDTH, HEIGHT)
+-		Plumage.stamp(grid, x, y, rows)
+-		Plumage.outline(grid, "o")
+-		local top = toPixels(Vector2.new(x + 1, y))
+-		local hinge = Pixel.hinge(part(LEFT, TOP, Plumage.rows(grid), 0), top.X, top.Y, true)
+-		hinge.Name = name
+-		return hinge
+-	end
++	type Leg = { upper: Frame, lower: Frame }
++	local function leg(name: string, root: Vector2, lion: boolean, dark: boolean): Leg
++		local function joint(rows: { string }, pivot: Vector2, stamp: Vector2, label: string): Frame
++			local grid = Plumage.grid(WIDTH, HEIGHT)
++			Plumage.stamp(grid, stamp.X, stamp.Y, if dark then dim(rows) else rows)
++			Plumage.outline(grid, "o")
++			local at = toPixels(pivot)
++			local layer = Pixel.hinge(part(LEFT, TOP, Plumage.rows(grid), 0), at.X, at.Y, true)
++			layer.Name = label
++			return layer
++		end
+ 
+-	local far = wingLayers("FarWing", 32, 31, 14, 8, true)
+-	local farFront = limb("FarTalon", dim(TALON), 30, 43)
+-	local farHind = limb("FarPaw", dim(PAW), 16, 42)
++		local bend = if lion then Vector2.new(3, 6) else Vector2.new(0, 5)
++		local knee = root + bend
++		local upper =
++			joint(if lion then LION_THIGH else EAGLE_ARM, root, root - Vector2.new(2, 1), name .. "Upper")
++		local lower = joint(
++			if lion then LION_HOCK else EAGLE_SHANK,
++			knee,
++			knee - Vector2.new(if lion then 4 else 2, 1),
++			name
++		)
++		lower.Parent = upper
++		lower.Position = UDim2.fromOffset(bend.X * CELL, bend.Y * CELL)
++		return { upper = upper, lower = lower }
++	end
++
++	local far = wingLayers("FarWing", 32, 32, 12, 8, true)
++	local farFront = leg("FarTalon", Vector2.new(30, 40), false, true)
++	local farHind = leg("FarPaw", Vector2.new(13, 40), true, true)
+ 	local rump = toPixels(Vector2.new(17.5, 38.5))
+ 	local tail = Pixel.hinge(part(LEFT, TOP, Plumage.rows(sculptTail()), 0), rump.X, rump.Y, true)
+ 	tail.Name = "Tail"
++	local nearHind = leg("NearPaw", Vector2.new(18, 41), true, false)
++	local nearFront = leg("NearTalon", Vector2.new(36, 41), false, false)
+ 	local torso = part(LEFT, TOP, Plumage.rows(sculptBody()), 0)
+ 	torso.Name = "Torso"
+-	local nearHind = limb("NearPaw", PAW, 19, 42)
+-	local nearFront = limb("NearTalon", TALON, 33, 43)
+-	local near = wingLayers("NearWing", 29, 33, 16, 9, false)
++	local near = wingLayers("NearWing", 33, 32.5, 13.5, 9, false)
+ 
+ 	local headGrid = Plumage.grid(WIDTH, HEIGHT)
+ 	Plumage.stamp(headGrid, 34, 24, HEAD)
+@@ -318,8 +389,11 @@
+ 	local function pose(clock: number, sweep: number, lag: number, tuck: number, breathe: number)
+ 		poseWing(near, sweep, lag)
+ 		poseWing(far, sweep * 0.9, lag * 0.9)
+-		nearFront.Rotation, farFront.Rotation = 28 * tuck, 22 * tuck
+-		nearHind.Rotation, farHind.Rotation = 42 * tuck, 36 * tuck
++		local stride = math.sin(clock * 6) * 8 * tuck
++		nearFront.upper.Rotation, farFront.upper.Rotation = 12 * tuck + stride, 12 * tuck - stride
++		nearFront.lower.Rotation, farFront.lower.Rotation = 43 * tuck - stride, 43 * tuck + stride
++		nearHind.upper.Rotation, farHind.upper.Rotation = -23 * tuck - stride, -23 * tuck + stride
++		nearHind.lower.Rotation, farHind.lower.Rotation = 60 * tuck + stride, 60 * tuck - stride
+ 		head.Rotation = math.sin(clock * 1.4) * 3 - 6 * tuck
+ 		head.Position = UDim2.fromOffset(neck.X, neck.Y + breathe)
+ 		tail.Rotation = math.sin(clock * 2.2) * 9 - 10 * tuck
+@@ -340,7 +414,7 @@
+ 			twinkle.BackgroundTransparency = 1 - math.max(0, math.sin(clock * 2.6 + i * 1.9)) ^ 3 * 0.9
+ 		end
+ 	end
+-	pose(0, 0, 0, 0, 0)
++	pose(0, FOLDED_SWEEP, 0, 0, 0)
+ 
+ 	return model,
+ 		Pixel.motion(function(t, _energy, flinch, lift, _brake, flight, clock)
+@@ -348,7 +422,7 @@
+ 			local cycle = if flight then flight.phase * math.pi * 2 else t * math.pi * 2 * 0.5
+ 			local glide = (0.5 + 0.5 * math.sin(clock * 0.9)) * lift
+ 			local flap = (6 + 30 * lift) * (1 - 0.7 * glide)
+-			local sweep = -flap * math.sin(cycle) + 22 * glide - 4
++			local sweep = FOLDED_SWEEP * (1 - lift) - flap * math.sin(cycle) + 22 * glide
+ 			local lag = flap * 0.5 * math.sin(cycle - 0.8)
+ 			local surge = math.max(0, -math.sin(clock * 0.9 + 1.2)) * lift
+ 			local breathe = math.sin(clock * 1.8) * (1 - lift)
+--- /c/Users/janak/AppData/Local/Temp/claude/s/131726452727/scratchpad/snap13/client/Mascots/NoillirkPrime.luau	2026-12-03 16:45:40.962161600 +0100
++++ src/client/Mascots/NoillirkPrime.luau	2026-12-03 23:02:26.153056000 +0100
+@@ -1,47 +1,48 @@
+ --!strict
+--- Noillirk Prime (TRUE NOILLIRK): a celestial leviathan. An S-coiled body with cream belly plates, cosmic
+--- purple scales and gold-tipped lilac dorsal spines ends in a fanned fluke. A horned golden-sun crest
+--- crowns the head, and layered seraphim wings grow from the upper back. Everything is sculpted pixel by
+--- pixel and drawn as packed scanlines to stay inside the mascot GUI budget.
++-- Noillirk Prime faces forward, with mirrored seraphim wings and a long, plated S-coil.
+ local Pixel = require(script.Parent.Pixel)
+ local Plumage = require(script.Parent.Plumage)
+ local Screen = require(script.Parent.Parent.Screen)
+ 
+ local CELL = 3
+--- Canvas: 56 x 54 cells. The body fills the shared showcase rect; wing tips rise above it.
+-local LEFT, TOP = -84, -114
+-local WIDTH, HEIGHT = 56, 54
++local WIDTH, HEIGHT = 60, 56
++local LEFT, TOP = -90, -102
+ local SPINE = {
+-	Vector2.new(39, 31),
+-	Vector2.new(31, 30),
+-	Vector2.new(24, 33),
+-	Vector2.new(21, 39),
+-	Vector2.new(25, 44),
+-	Vector2.new(34, 44),
+-	Vector2.new(42, 45),
+-	Vector2.new(45, 50),
+-	Vector2.new(38, 53),
+-	Vector2.new(27, 53),
+-	Vector2.new(17, 52),
++	Vector2.new(30, 20),
++	Vector2.new(25, 22),
++	Vector2.new(20, 26),
++	Vector2.new(19, 32),
++	Vector2.new(25, 36),
++	Vector2.new(33, 36),
++	Vector2.new(40, 39),
++	Vector2.new(41, 44),
++	Vector2.new(35, 48),
++	Vector2.new(27, 49),
++	Vector2.new(19, 48),
+ }
+-local SECTIONS = { { 0, 0.34 }, { 0.34, 0.7 }, { 0.7, 1 } }
+-local OVERLAP = 0.03
+--- Seraphim wings rise steeply from the upper back.
+-local ARM = Vector2.new(-0.55, -0.84)
++local SEGMENTS = #SPINE - 1
+ local LIGHT = Vector3.new(-0.35, -0.75, 0.55).Unit
++local INK = "o"
+ 
++-- Gold horns frame the brow, with bright eyes, whiskered silver cheeks and a dark open jaw.
+ local HEAD = {
+-	".yg.............",
+-	"..yg..yg........",
+-	"...gh..gh.......",
+-	"..qrrqrrrq......",
+-	".qrrqqqqqqqq....",
+-	"wqqqqqqixqqqqq..",
+-	"wvqqpqqqqpqqqqqq",
+-	"cwvpppppxpxpxpxp",
+-	".cwwccccwwcccce.",
+-	"..wcwwwwwwwwe...",
+-	"...cw..eeeee....",
++	".y................y.",
++	".yg..............gy.",
++	"..yg............gy..",
++	"...ygh........hgy...",
++	"....ygh..yy..hgy....",
++	"..e..hggrrrrggh..e..",
++	".eww.vrrrqqrrrv.wwe.",
++	".ewcrrrqqqqqqrrrcwe.",
++	"ewcvqixpppppxiqvcwe",
++	"ewcqqioxrrrxoiqqcwe",
++	".ewccewrrrrweccwe..",
++	".ewwwccvvvvccwwwe..",
++	"..ewcccoooooeccwe..",
++	"...eccxommmoxcce...",
++	"....eecccccccee....",
++	".....evwwwwve......",
++	".......eeee........",
+ }
+ 
+ local PALETTE: { [string]: Color3 } = {
+@@ -58,192 +59,163 @@
+ 	y = Color3.fromHex("#FEF08A"),
+ 	g = Color3.fromHex("#FACC15"),
+ 	h = Color3.fromHex("#D99A1E"),
+-	i = Color3.fromHex("#FDE047"),
++	i = Color3.fromHex("#FDAB39"),
+ 	x = Color3.fromHex("#FFFFFF"),
+ 	t = Color3.fromHex("#67E8F9"),
+ 	m = Color3.fromHex("#F0ABFC"),
+ }
+--- The far wing reuses every glyph in upper case, sunk toward night indigo.
+-local NIGHT = Color3.fromHex("#1E1B4B")
+-for _, key in { "p", "q", "r", "w", "c", "e", "u", "y", "g", "h", "x", "t", "m" } do
+-	PALETTE[key:upper()] = PALETTE[key]:Lerp(NIGHT, 0.38)
+-end
++local STARS = { "x", "t", "y", "m" }
++local SCALE_TONES = { "d", "p", "q", "r" }
++local ARM = Vector2.new(-0.74, -0.67).Unit
++local SHOULDER = Vector2.new(24, 18)
++local REACH = 13
++local WAVE_AXIS = Vector2.new(1, 0.26)
+ 
+-local function ramp(hi: string, main: string, lo: string): Plumage.Ramp
+-	return { hi = hi, main = main, lo = lo }
+-end
++type Sample = { point: Vector2, normal: Vector2, along: number, travel: number }
+ 
+-local function wingPlan(dim: boolean)
+-	local function key(glyph: string): string
+-		return if dim then glyph:upper() else glyph
+-	end
+-	return {
+-		root = ramp(key("y"), key("g"), key("h")),
+-		rootAlt = ramp(key("c"), key("w"), key("e")),
+-		mid = ramp(key("c"), key("u"), key("e")),
+-		tip = ramp(key("r"), key("q"), key("p")),
+-		stars = { key("x"), key("t"), key("y"), key("m") },
+-	}
++local function toPixels(cell: Vector2): Vector2
++	return Vector2.new(LEFT + cell.X * CELL, TOP + cell.Y * CELL)
+ end
+ 
+-local function radius(s: number): number
+-	return if s < 0.4 then 2.6 + 1.1 * s / 0.4 else 3.7 - 2.5 * ((s - 0.4) / 0.6) ^ 1.15
++local function rotate(offset: Vector2, angle: number): Vector2
++	local c, s = math.cos(angle), math.sin(angle)
++	return Vector2.new(offset.X * c - offset.Y * s, offset.X * s + offset.Y * c)
+ end
+ 
+--- Catmull-Rom samples along the spine with normalized arc length and the belly-side normal.
+-local function sampleSpine(): ({ { p: Vector2, n: Vector2, s: number } }, number)
++local function sampleSpine(): { Sample }
+ 	local points: { Vector2 } = {}
+-	for i = 1, #SPINE - 1 do
+-		local p0, p1 = SPINE[math.max(1, i - 1)], SPINE[i]
+-		local p2, p3 = SPINE[i + 1], SPINE[math.min(#SPINE, i + 2)]
+-		for step = 0, 23 do
+-			local t = step / 24
+-			local t2, t3 = t * t, t * t * t
+-			table.insert(
+-				points,
+-				0.5
+-					* (
+-						2 * p1
+-						+ (p2 - p0) * t
+-						+ (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2
+-						+ (3 * p1 - p0 - 3 * p2 + p3) * t3
+-					)
+-			)
++	local steps = 10
++	for i = 1, SEGMENTS do
++		local a, b = SPINE[math.max(1, i - 1)], SPINE[i]
++		local c, d = SPINE[i + 1], SPINE[math.min(#SPINE, i + 2)]
++		for step = 0, steps - 1 do
++			local t = step / steps
++			points[#points + 1] = b
++				+ 0.5
++					* ((c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ^ 2 + (3 * b - a - 3 * c + d) * t ^ 3)
+ 		end
+ 	end
+-	table.insert(points, SPINE[#SPINE])
+-	local total, lengths = 0, { 0 }
+-	for i = 2, #points do
+-		total += (points[i] - points[i - 1]).Magnitude
+-		lengths[i] = total
+-	end
+-	local samples = {}
++	points[#points + 1] = SPINE[#SPINE]
++	local samples, travel = {}, 0
+ 	for i, point in points do
+-		local travel = (points[math.min(#points, i + 1)] - points[math.max(1, i - 1)]).Unit
+-		-- Left of the head-to-tail travel direction: the belly faces down along the neck.
+-		samples[i] = { p = point, n = Vector2.new(travel.Y, -travel.X), s = lengths[i] / total }
++		local before, after = points[math.max(1, i - 1)], points[math.min(#points, i + 1)]
++		local tangent = (after - before).Unit
++		travel += (point - before).Magnitude
++		samples[i] = {
++			point = point,
++			normal = Vector2.new(tangent.Y, -tangent.X),
++			along = (i - 1) / steps,
++			travel = travel,
++		}
+ 	end
+-	return samples, total
++	return samples
+ end
+ 
+-local function skin(v: number, s: number, length: number, n: Vector2, x: number, y: number): string
+-	local z = math.sqrt(math.max(0, 1 - v * v))
+-	local light = n.X * v * LIGHT.X + n.Y * v * LIGHT.Y + z * LIGHT.Z
+-	if v > 0.2 then
+-		-- Cream ventral plates with a silver seam every couple of cells.
+-		local plate = s * length / 1.9
+-		if plate - math.floor(plate) < 0.28 then
+-			return "e"
+-		end
+-		return if light > 0.55 then "c" elseif light > 0.25 then "w" else "e"
+-	end
+-	local tones = { "d", "p", "q", "r" }
+-	local tone = if light > 0.62 then 4 elseif light > 0.38 then 3 elseif light > 0.12 then 2 else 1
+-	-- Offset scale rows: the trailing lip of each scale sits one tone deeper.
+-	local row = math.floor((v + 1) * radius(s) / 1.2)
+-	local scale = s * length / 1.5 + row * 0.5
+-	if tone > 1 and scale - math.floor(scale) < 0.26 then
+-		tone -= 1
+-	end
+-	if tone >= 2 and Plumage.hash(x, y, 3) < 0.045 then
+-		return ({ "x", "t", "y", "m" })[(x + y) % 4 + 1]
+-	end
+-	return tones[tone]
++local function radius(along: number): number
++	return 1.35 + 2.5 * (1 - (along / SEGMENTS) ^ 1.45)
+ end
+ 
+-local function spineFin(s: number, length: number): number
+-	if s < 0.05 or s > 0.9 then
+-		return 0
++local function skin(side: number, r: number, sample: Sample, x: number, y: number): string
++	local v = side / r
++	local normal = sample.normal
++	local light = normal.X * v * LIGHT.X
++		+ normal.Y * v * LIGHT.Y
++		+ math.sqrt(math.max(0, 1 - v * v)) * LIGHT.Z
++	if v > 0.07 then
++		local plate = sample.travel / 2.4 + v ^ 2 * 0.32
++		if plate % 1 < 0.24 then
++			return if v > 0.55 then "e" else "u"
++		end
++		return if light > 0.5 then "c" elseif light > 0.24 then "w" else "e"
++	end
++	local row = math.floor((side + r) / 1.25)
++	local scale = sample.travel / 1.8 + row * 0.5
++	local tone = if light > 0.63 then 4 elseif light > 0.39 then 3 elseif light > 0.16 then 2 else 1
++	if scale % 1 < 0.24 then
++		tone = math.max(1, tone - 1)
++	end
++	if tone >= 2 and Plumage.hash(x, y, 3) < 0.08 then
++		return STARS[(x + y) % #STARS + 1]
+ 	end
+-	local k = s * length / 3
+-	return (1 - (k - math.floor(k))) * 2.6 * (1 - 0.55 * s)
++	return SCALE_TONES[tone]
+ end
+ 
+--- Rasterize the body once, remembering each cell's spine position so it can split into hinged sections.
+-local function sculptBody(): (Plumage.Grid, { [number]: { [number]: number } })
+-	local samples, length = sampleSpine()
+-	local grid = Plumage.grid(WIDTH, HEIGHT)
+-	local owner: { [number]: { [number]: number } } = {}
++-- Assign each cell to the nearest spine slice. Overlapping slices keep a continuous
++-- silhouette as their rigid centers and tangents follow the travelling wave.
++local function sculptBody(): (Plumage.Grid, { { Sample? } })
++	local samples = sampleSpine()
++	local body = Plumage.grid(WIDTH, HEIGHT)
++	local owners: { { Sample? } } = {}
+ 	for y = 1, HEIGHT do
+-		owner[y] = {}
++		owners[y] = {}
+ 		for x = 1, WIDTH do
+-			local p = Vector2.new(x - 0.5, y - 0.5)
++			local point = Vector2.new(x - 0.5, y - 0.5)
+ 			local best, distance = samples[1], math.huge
+ 			for _, sample in samples do
+-				local d = (p - sample.p).Magnitude
++				local d = (point - sample.point).Magnitude
+ 				if d < distance then
+ 					best, distance = sample, d
+ 				end
+ 			end
+-			local r = radius(best.s)
+-			local side = (p - best.p):Dot(best.n)
++			local r = radius(best.along)
++			local side = (point - best.point):Dot(best.normal)
++			local fin = (1 - (best.travel / 3.7) % 1) * 2 * (1 - best.along / SEGMENTS)
+ 			if distance <= r then
+-				grid.cells[y][x] = skin(side / r, best.s, length, best.n, x, y)
+-				owner[y][x] = best.s
+-			elseif side < 0 then
+-				local fin = spineFin(best.s, length)
+-				if fin > 0.6 and distance <= r + fin then
+-					grid.cells[y][x] = if distance > r + fin - 1 then "g" else "v"
+-					owner[y][x] = best.s
+-				end
++				body.cells[y][x] = skin(side, r, best, x, y)
++				owners[y][x] = best
++			elseif side < 0 and best.along > 0.7 and best.along < SEGMENTS - 1 and distance < r + fin then
++				body.cells[y][x] = if distance > r + fin - 0.7 then "g" else "v"
++				owners[y][x] = best
+ 			end
+ 		end
+ 	end
+-	-- Fanned fluke: three membrane lobes with gold trim spread back from the tail tip.
+-	local tail = samples[#samples]
+-	local back = (tail.p - samples[#samples - 6].p).Unit
+-	for _, lobe in { { -38, 7 }, { 0, 9 }, { 38, 7 } } do
+-		local a = math.rad(lobe[1])
+-		local direction = Vector2.new(
+-			back.X * math.cos(a) - back.Y * math.sin(a),
+-			back.X * math.sin(a) + back.Y * math.cos(a)
+-		)
+-		Plumage.feather(grid, tail.p - back, direction, lobe[2], 1.8, function(along, across)
+-			if along > 0.55 and math.abs(across) > 0.62 then
+-				return "g"
+-			end
+-			return if along < 0.35 then (if across < 0 then "r" else "q") else "v"
+-		end)
+-	end
+-	for y = 1, HEIGHT do
+-		for x = 1, WIDTH do
+-			if grid.cells[y][x] ~= "." and not owner[y][x] then
+-				owner[y][x] = 1
++	local tip = samples[#samples]
++	local back = (SPINE[#SPINE] - SPINE[#SPINE - 1]).Unit
++	for _, lobe in { { -43, 6 }, { 43, 6 }, { -23, 7.5 }, { 23, 7.5 }, { 0, 8.5 } } do
++		Plumage.feather(
++			body,
++			tip.point - back,
++			rotate(back, math.rad(lobe[1])),
++			lobe[2],
++			1.6,
++			function(along, across)
++				if along > 0.75 or (along > 0.36 and math.abs(across) > 0.73) then
++					return if across < 0 then "y" else "g"
++				end
++				return if along < 0.32 then "q" elseif across < -0.22 then "v" else "r"
+ 			end
+-		end
++		)
+ 	end
+-	Plumage.outline(grid, "o")
+-	-- Outline cells belong to the section of a filled neighbour.
+ 	for y = 1, HEIGHT do
+ 		for x = 1, WIDTH do
+-			if grid.cells[y][x] == "o" then
+-				for dy = -1, 1 do
+-					for dx = -1, 1 do
+-						local near = owner[y + dy] and owner[y + dy][x + dx]
+-						if near and not owner[y][x] then
+-							owner[y][x] = near
+-						end
+-					end
+-				end
++			if body.cells[y][x] ~= "." and not owners[y][x] then
++				owners[y][x] = tip
+ 			end
+ 		end
+ 	end
+-	return grid, owner
++	Plumage.outline(body, INK)
++	return body, owners
+ end
+ 
+-local function spinePoint(s: number): Vector2
+-	local samples = sampleSpine()
+-	local best = samples[1]
+-	for _, sample in samples do
+-		if math.abs(sample.s - s) < math.abs(best.s - s) then
+-			best = sample
+-		end
+-	end
+-	return best.p
+-end
+-
+-local function toPixels(cell: Vector2): Vector2
+-	return Vector2.new(math.round(LEFT + cell.X * CELL), math.round(TOP + cell.Y * CELL))
++local function sculptWing(): Plumage.Grid
++	local wing = Plumage.grid(WIDTH, HEIGHT)
++	Plumage.wing(wing, {
++		x = SHOULDER.X,
++		y = SHOULDER.Y,
++		arm = ARM,
++		reach = REACH,
++		feathers = 9,
++		root = { hi = "y", main = "g", lo = "h" },
++		rootAlt = { hi = "c", main = "w", lo = "e" },
++		mid = { hi = "c", main = "u", lo = "e" },
++		tip = { hi = "v", main = "r", lo = "q" },
++		stars = STARS,
++		starDensity = 0.045,
++		seed = 24,
++		spread = { 35, 121 },
++	})
++	Plumage.outline(wing, INK)
++	return wing
+ end
+ 
+ return function(parent: Instance): (Frame, Pixel.Animate)
+@@ -252,105 +224,85 @@
+ 		palette = PALETTE,
+ 	}, "scanlines")
+ 
+-	local function wingLayers(name: string, x: number, y: number, reach: number, count: number, dim: boolean)
+-		local plan = wingPlan(dim)
+-		local split = math.ceil(count / 2)
+-		local layers: { Frame } = {}
+-		for index, range in { { 1, split }, { split + 1, count } } do
+-			local grid = Plumage.grid(WIDTH, HEIGHT)
+-			Plumage.wing(grid, {
+-				x = x,
+-				y = y,
+-				reach = reach,
+-				feathers = count,
+-				root = plan.root,
+-				rootAlt = plan.rootAlt,
+-				mid = plan.mid,
+-				tip = plan.tip,
+-				stars = plan.stars,
+-				starDensity = if dim then 0.025 else 0.05,
+-				seed = x + count,
+-				first = range[1],
+-				last = range[2],
+-				coverts = index == 1,
+-				arm = ARM,
+-			})
+-			Plumage.outline(grid, "o")
+-			layers[index] = part(LEFT, TOP, Plumage.rows(grid), 0)
++	-- Center the anchor on Roblox's rotation pivot. Marker positions use the same pivot.
++	local center = Vector2.one
++	local function hinged(rows: { string }, at: Vector2, name: string): Frame
++		local layer = Pixel.hinge(part(LEFT, TOP, rows, 0), at.X, at.Y, true)
++		layer.Name = name
++		layer.Size = UDim2.fromOffset(2, 2)
++		layer.AnchorPoint = center / 2
++		for _, child in layer:GetChildren() do
++			if child:IsA("GuiObject") then
++				child.Position += UDim2.fromOffset(center.X, center.Y)
++			end
+ 		end
+-		local shoulder = toPixels(Vector2.new(x, y))
+-		local wrist = toPixels(Vector2.new(x, y) + ARM.Unit * reach * 0.55)
+-		local arm = Pixel.hinge(layers[1], shoulder.X, shoulder.Y, true)
+-		arm.Name = name
+-		local outer = Pixel.hinge(layers[2], wrist.X, wrist.Y, true)
+-		outer.Name = name .. "Outer"
+-		return { arm = arm, outer = outer, shoulder = shoulder, wrist = wrist }
+-	end
+-
+-	local far = wingLayers("FarWing", 35, 25, 17, 9, true)
+-
+-	local body, owner = sculptBody()
+-	local joints = { toPixels(spinePoint(0)), toPixels(spinePoint(0.34)), toPixels(spinePoint(0.7)) }
+-	local sections: { Frame } = {}
+-	-- Tail first, neck last, so each overlap seam sits under the section nearer the head.
+-	for index = #SECTIONS, 1, -1 do
+-		local range = SECTIONS[index]
+-		local grid = Plumage.grid(WIDTH, HEIGHT)
++		return layer
++	end
++
++	local function marker(layer: Frame, name: string, at: Vector2)
++		Screen.frame(layer, { Name = name, Position = UDim2.fromOffset(at.X + center.X, at.Y + center.Y) })
++	end
++
++	local wingRows = Plumage.rows(sculptWing())
++	local mirrored = {}
++	for y, row in wingRows do
++		mirrored[y] = row:reverse()
++	end
++	local leftSocket = toPixels(SHOULDER)
++	local rightSocket = toPixels(Vector2.new(WIDTH - SHOULDER.X, SHOULDER.Y))
++	local leftWing = hinged(wingRows, leftSocket, "LeftWing")
++	local rightWing = hinged(mirrored, rightSocket, "RightWing")
++	local featherTip = Vector2.new(-18.5, -15) * CELL
++	marker(leftWing, "LeftWingTip", featherTip)
++	marker(rightWing, "RightWingTip", Vector2.new(-featherTip.X, featherTip.Y))
++
++	local body, owners = sculptBody()
++	local segments: { Frame } = {}
++	local pivots: { Vector2 } = {}
++	local joints: { Vector2 } = {}
++	for i, point in SPINE do
++		joints[i] = toPixels(point)
++	end
++	for i = SEGMENTS, 1, -1 do
++		local slice = Plumage.grid(WIDTH, HEIGHT)
+ 		for y = 1, HEIGHT do
+ 			for x = 1, WIDTH do
+-				local s = owner[y][x]
+-				if s and s >= range[1] - OVERLAP and s <= range[2] + OVERLAP then
+-					grid.cells[y][x] = body.cells[y][x]
++				local glyph = body.cells[y][x]
++				local owner = owners[y][x]
++				if glyph == INK then
++					for dy = -1, 1 do
++						for dx = -1, 1 do
++							local neighbor = owners[y + dy] and owners[y + dy][x + dx]
++							if neighbor and neighbor.along >= i - 1.19 and neighbor.along <= i + 0.19 then
++								owner = neighbor
++							end
++						end
++					end
++				end
++				if owner and owner.along >= i - 1.19 and owner.along <= i + 0.19 then
++					slice.cells[y][x] = glyph
+ 				end
+ 			end
+ 		end
+-		local layer = part(LEFT, TOP, Plumage.rows(grid), 0)
+-		local pivot = joints[index]
+-		sections[index] = Pixel.hinge(layer, pivot.X, pivot.Y, true)
+-		sections[index].Name = ({ "Neck", "Coil", "Tail" })[index]
+-	end
+-
+-	local near = wingLayers("NearWing", 30, 28, 20, 10, false)
+-
+-	local headGrid = Plumage.grid(WIDTH, HEIGHT)
+-	Plumage.stamp(headGrid, 37, 24, HEAD)
+-	Plumage.outline(headGrid, "o")
+-	local head = Pixel.hinge(part(LEFT, TOP, Plumage.rows(headGrid), 0), joints[1].X, joints[1].Y, true)
+-	head.Name = "Head"
+-
+-	-- Twinkling starlight on the scales and a pulsing glint on each golden horn tip.
+-	local twinkles: { Frame } = {}
+-	local found = 0
+-	for y = 1, HEIGHT do
+-		for x = 1, WIDTH do
+-			local glyph = body.cells[y][x]
+-			if found < 6 and (glyph == "x" or glyph == "t" or glyph == "m") and (x * 7 + y) % 3 == 0 then
+-				found += 1
+-				local s = owner[y][x]
+-				local index = if s < 0.34 then 1 elseif s < 0.7 then 2 else 3
+-				local section = sections[index]
+-				local at = toPixels(Vector2.new(x - 1, y - 1))
+-					- Vector2.new(section.Position.X.Offset, section.Position.Y.Offset)
+-				local star = Screen.frame(section, {
+-					Name = "Twinkle",
+-					AnchorPoint = Vector2.new(0.5, 0.5),
+-					Position = UDim2.fromOffset(at.X + 1.5, at.Y + 1.5),
+-					Size = UDim2.fromOffset(5, 5),
+-					Rotation = 45,
+-					BackgroundColor3 = PALETTE.x,
+-					BackgroundTransparency = 1,
+-					ZIndex = 3,
+-				})
+-				table.insert(twinkles, star)
+-			end
+-		end
+-	end
++		local midpoint = (joints[i] + joints[i + 1]) * 0.5
++		pivots[i] = Vector2.new(math.round(midpoint.X), math.round(midpoint.Y))
++		segments[i] = hinged(Plumage.rows(slice), pivots[i], "Spine" .. i)
++	end
++	marker(segments[1], "LeftShoulder", leftSocket - pivots[1])
++	marker(segments[1], "RightShoulder", rightSocket - pivots[1])
++	marker(segments[5], "Coil", Vector2.zero)
++	marker(segments[SEGMENTS], "Fluke", joints[#joints] - pivots[SEGMENTS])
++
++	local face = Plumage.grid(WIDTH, HEIGHT)
++	Plumage.stamp(face, 21, 4, HEAD)
++	Plumage.outline(face, INK)
++	local head = hinged(Plumage.rows(face), joints[1], "Head")
+ 	local glints: { Frame } = {}
+-	for index, cell in { Vector2.new(38.5, 24.5), Vector2.new(43.5, 25.5) } do
+-		local at = toPixels(cell) - joints[1]
+-		glints[index] = Screen.frame(head, {
++	for i, cell in { Vector2.new(21.5, 3.5), Vector2.new(38.5, 3.5) } do
++		local at = toPixels(cell) - joints[1] + center
++		glints[i] = Screen.frame(head, {
+ 			Name = "HornGlint",
+-			AnchorPoint = Vector2.new(0.5, 0.5),
++			AnchorPoint = center / 2,
+ 			Position = UDim2.fromOffset(at.X, at.Y),
+ 			Size = UDim2.fromOffset(4, 4),
+ 			Rotation = 45,
+@@ -360,52 +312,52 @@
+ 		})
+ 	end
+ 
+-	local function rotateAbout(point: Vector2, pivot: Vector2, degrees: number): Vector2
+-		local a = math.rad(degrees)
+-		local offset = point - pivot
+-		return pivot
+-			+ Vector2.new(
+-				offset.X * math.cos(a) - offset.Y * math.sin(a),
+-				offset.X * math.sin(a) + offset.Y * math.cos(a)
+-			)
+-	end
+-
+-	local function poseWing(wing, sweep: number, lag: number)
+-		wing.arm.Rotation = sweep
+-		local wrist = rotateAbout(wing.wrist, wing.shoulder, sweep)
+-		wing.outer.Position = UDim2.fromOffset(wrist.X, wrist.Y)
+-		wing.outer.Rotation = sweep + lag
+-	end
+-
+-	local function pose(clock: number, sway: number, sweep: number, lag: number, glow: number)
+-		-- A travelling wave down the coils: each section bends a beat after the one ahead of it.
+-		local coilAngle = sway * math.sin(clock * 1.7)
+-		local tailAngle = coilAngle + sway * 1.5 * math.sin(clock * 1.7 - 1.1)
+-		sections[2].Rotation = coilAngle
+-		local tailJoint = rotateAbout(joints[3], joints[2], coilAngle)
+-		sections[3].Position = UDim2.fromOffset(tailJoint.X, tailJoint.Y)
+-		sections[3].Rotation = tailAngle
+-		head.Rotation = sway * 0.7 * math.sin(clock * 1.7 + 0.9)
+-		poseWing(near, sweep, lag)
+-		poseWing(far, sweep * 0.85, lag * 0.85)
+-		for index, star in twinkles do
+-			star.BackgroundTransparency = 1 - math.max(0, math.sin(clock * 2.3 + index * 1.7)) ^ 3 * 0.9
++	local posedJoints: { Vector2 } = {}
++	local function poseLayer(layer: Frame, at: Vector2, angle: number)
++		layer.Position = UDim2.fromOffset(math.round(at.X), math.round(at.Y))
++		layer.Rotation = math.deg(angle)
++	end
++
++	local function pose(wave: number, amplitude: number, sweep: number, glow: number)
++		for i, joint in joints do
++			local offset = amplitude * math.sin(0.82 * (i - 1) - wave)
++			posedJoints[i] = joint + WAVE_AXIS * offset
++		end
++		local neck, tilt = pivots[1], 0
++		for i, segment in segments do
++			local a, b = posedJoints[i], posedJoints[i + 1]
++			local rest, chord = joints[i + 1] - joints[i], b - a
++			local angle = math.atan2(rest.X * chord.Y - rest.Y * chord.X, rest:Dot(chord))
++			local midpoint = pivots[i] + (a + b - joints[i] - joints[i + 1]) * 0.5
++			midpoint = Vector2.new(math.round(midpoint.X), math.round(midpoint.Y))
++			poseLayer(segment, midpoint, angle)
++			if i == 1 then
++				neck, tilt = midpoint, angle
++			end
+ 		end
+-		for index, glint in glints do
+-			glint.BackgroundTransparency = 1 - glow * (0.55 + 0.45 * math.sin(clock * 3 + index))
++		poseLayer(head, neck + rotate(joints[1] - pivots[1], tilt), tilt)
++		poseLayer(leftWing, neck + rotate(leftSocket - pivots[1], tilt), tilt + sweep)
++		poseLayer(rightWing, neck + rotate(rightSocket - pivots[1], tilt), tilt - sweep)
++		for i, glint in glints do
++			glint.BackgroundTransparency = 1 - glow * (0.55 + 0.45 * math.sin(wave + i * 1.7))
+ 		end
+ 	end
+-	pose(0, 0, 0, 0, 0)
++	pose(0, 0, 0, 0)
+ 
++	local wave, lastClock = 0, 0
+ 	return model,
+ 		Pixel.motion(function(t, _energy, flinch, lift, _brake, flight, clock)
+-			-- IDLE: slow 0.45 Hz seraphim beats. CLIMB: full-power multi-jointed sweeps on the flight cycle.
+-			local cycle = if flight then flight.phase * math.pi * 2 else t * math.pi * 2 * 0.45
+-			local power = if flight then flight.power else 0
+-			local amplitude = 7 + 24 * math.max(lift, power)
+-			local sweep = -amplitude * math.sin(cycle) - 6 * lift
+-			local lag = amplitude * 0.45 * math.sin(cycle - 0.8)
+-			pose(clock, 4 + 3 * lift, sweep, lag, 0.6 + 0.4 * lift)
++			if clock == 0 then
++				pose(0, 0, 0, 0)
++			else
++				local power = if flight then flight.power else 0
++				local strength = math.max(lift, power)
++				wave += (clock - lastClock) * math.pi * 2 * (0.5 + 0.65 * strength)
++				local cycle = if flight then flight.phase * math.pi * 2 else t * math.pi * 2 * 0.45
++				local sweep = math.rad((7 + 20 * strength) * math.sin(cycle) + 4 * lift)
++				pose(wave, 2.7 + 4.2 * strength, sweep, 0.65 + 0.35 * lift)
++				lastClock = clock
++			end
+ 			model.Position = UDim2.fromOffset(0, math.sin(clock * 1.6) * 2.5 - 3 * lift + 4 * flinch)
+ 			model.Rotation = -4 * lift + 6 * flinch
+ 		end, { model = model, crouch = 4, rise = 5, pitch = -5, stopPitch = 10 })
+--- /c/Users/janak/AppData/Local/Temp/claude/s/131726452727/scratchpad/snap13/client/SkyTakeover.luau	2026-12-03 21:36:06.257407300 +0100
++++ src/client/SkyTakeover.luau	2026-12-03 22:57:36.615391700 +0100
+@@ -12,7 +12,6 @@
+ local cyan = color("#38BDF8")
+ local ice = color("#BAE6FD")
+ local white = color("#FFFFFF")
+-local violet = color("#A855F7")
+ local ink = color("#0B101B")
+ local center = Vector2.new(0.5, 0.5)
+ local tau = math.pi * 2
+@@ -652,177 +651,206 @@
+ 
+ local function prime(canvas: Canvas): Pose
+ 	local random = Random.new(714)
++	local frost = color("#D9DEFF")
+ 	local stars = {}
+ 	for i = 1, 15 do
+-		local frame, bars =
+-			star(canvas.root, if i % 3 == 0 then ice else white, random:NextInteger(1, 2) * 3, true)
++		local cross = i % 6 == 0
++		local size = if cross then 5 else random:NextInteger(1, 3)
++		local frame, bars = star(canvas.root, if i % 3 == 0 then frost else white, size, cross)
+ 		frame.Name = "PrimeStar"
+ 		frame.Position = UDim2.fromScale(
+ 			((i - 1) % 5 + random:NextNumber(0.2, 0.8)) / 5,
+-			0.05 + (math.floor((i - 1) / 5) + random:NextNumber(0.2, 0.8)) * 0.14
++			0.05 + (math.floor((i - 1) / 5) + random:NextNumber(0.2, 0.8)) * 0.19
+ 		)
+ 		stars[i] = { bars = bars, phase = random:NextNumber(0, tau), speed = random:NextNumber(1.6, 3.2) }
+ 	end
+ 
++	Kit.cloudSea(canvas.root)
+ 	local waves = {}
+-	for i = 1, 3 do
+-		waves[i] = Kit.cloudWave(canvas.root, {
+-			w = if i == 3 then white else color("#F8FAFC"),
+-			l = color(if i == 1 then "#F8FAFC" else "#E2E8F0"),
+-			m = color(if i == 1 then "#E2E8F0" else "#CBD5E1"),
+-			s = color(if i == 1 then "#CBD5E1" elseif i == 2 then "#A8B6C8" else "#94A3B8"),
+-			e = color(if i == 1 then "#94A3B8" else "#64748B"),
+-		}, i)
+-	end
+-
+-	-- A seeded schedule keeps the same crests when a preview is restarted or its clock jumps.
+-	local crestRandom = Random.new(7183)
+-	local crests = {}
+-	local period = 0
+-	for i = 1, 12 do
+-		crests[i] = { start = period, reverse = crestRandom:NextInteger(0, 1) == 1 }
+-		period += crestRandom:NextNumber(3, 6)
++	local waveCount = 3
++	for i = 1, waveCount do
++		local frame, curl = Kit.cloudWave(canvas.root)
++		if i > 2 then
++			moving(canvas, frame)
++		end
++
++		-- Each slot has a deterministic schedule so seeking or restarting returns the same waves.
++		local waveRandom = Random.new(7183 + i * 7919)
++		local spawns = {}
++		local period = 0
++		for j = 1, 16 do
++			spawns[j] = {
++				start = period,
++				x = (i - 1 + waveRandom:NextNumber(0.24, 0.83)) / waveCount,
++				scale = waveRandom:NextNumber(0.7, 1.3),
++			}
++			period += 3 + waveRandom:NextNumber(0.5, 3)
++		end
++		waves[i] =
++			{ frame = frame, curl = curl, spawns = spawns, period = period, phase = 0.15 + (i - 1) * 0.81 }
++	end
++
++	local function ease(a: number): number
++		return a * a * (3 - 2 * a)
+ 	end
++
+ 	return function(w, h, t, _cycles, still)
+-		local crest: number? = nil
+-		if not still then
+-			local clock = t % period
+-			for i = #crests, 1, -1 do
+-				local wave = crests[i]
+-				if clock >= wave.start then
+-					local progress = (clock - wave.start) / 2.7
+-					if progress < 1 then
+-						local x = -0.5 + 2 * progress
+-						crest = if wave.reverse then 1 - x else x
+-					end
+-					break
+-				end
+-			end
+-		end
+ 		for _, point in stars do
+ 			local fade = if still then 0.22 else 0.30 + 0.23 * math.sin(point.phase + point.speed * t)
+ 			for _, bar in point.bars do
+ 				bar.BackgroundTransparency = fade
+ 			end
+ 		end
+-		for i, draw in waves do
+-			draw(w, h, h * (0.445 + i * 0.115), t, crest)
++
++		local baseWidth = math.min(w * 0.29, h * 0.33)
++		local surface = h * 0.81
++		for i, wave in waves do
++			if still then
++				wave.frame.Visible = i <= 2
++				if i <= 2 then
++					local width = baseWidth * (0.86 + i * 0.13)
++					place(wave.frame, w * (0.33 * i + 0.02), surface, width, width * 0.82)
++					wave.curl(0.48 + i * 0.24)
++				end
++			else
++				local clock = (t + wave.phase) % wave.period
++				local spawn = wave.spawns[1]
++				for j = #wave.spawns, 2, -1 do
++					if clock >= wave.spawns[j].start then
++						spawn = wave.spawns[j]
++						break
++					end
++				end
++				local age = clock - spawn.start
++				wave.frame.Visible = age < 3
++				if wave.frame.Visible then
++					local rise = ease(math.clamp(age, 0, 1)) * (1 - ease(math.clamp(age - 2, 0, 1)))
++					local curl = ease(math.clamp(age - 1, 0, 1))
++					local width = baseWidth * spawn.scale
++					local height = width * (0.82 - 0.08 * curl)
++					local x = math.clamp(w * spawn.x, width * 0.72, w - width * 0.5)
++					place(wave.frame, x, surface + height * (1 - rise), width, height)
++					wave.curl(curl)
++				end
++			end
+ 		end
+ 	end
+ end
+ 
+-local function astral(canvas: Canvas): Pose
+-	local nebula =
+-		aurora(canvas.root, { color("#4C1D95"), violet, color("#155E75"), cyan, color("#312E81") }, 0.4, -34)
+-	local stars = starfield(canvas.root, 19, 5, 496)
+-	local maps = {
+-		constellation(canvas.root, {
+-			Vector2.new(0.04, 0.31),
+-			Vector2.new(0.14, 0.39),
+-			Vector2.new(0.19, 0.59),
+-			Vector2.new(0.32, 0.55),
+-			Vector2.new(0.37, 0.44),
+-		}, gold, cyan),
+-		constellation(canvas.root, {
+-			Vector2.new(0.61, 0.64),
+-			Vector2.new(0.74, 0.49),
+-			Vector2.new(0.86, 0.62),
+-			Vector2.new(0.94, 0.52),
+-		}, cyan, gold),
+-	}
++local NEBULA_MIST = {
++	".......................................d......d..",
++	"......................................dd....ddddd",
++	".....................................dddd.dd.ddd.",
++	"................................d.....dddvvmdd...",
++	"...........................d.d.d...dddddvvmdd..d.",
++	"..........................d..ddvd..ddddvvvdd.d...",
++	"...................dd.d.ddd..vvvvdvvvvvvdddd.d...",
++	"..................ddd.ddd.dddvmvvvvmmvdddd.......",
++	"............d.....dddvmmddddvmvvvvvvvdddd...d....",
++	"..........d......dvddmddvvvvvvmvvvvvddd.d........",
++	"..........ddddddmvddddmmvvvvmvmvvvdddd...........",
++	"..........dvvvvmvddddvvmvvvvmddvvdddd.d..........",
++	"..........vvvvmddddvvvmmvvmvd.ddd.d..d...........",
++	"....d...ddvvvvddddvvvvddvmvd.ddd.................",
++	".....dddvmvvddddmvvvd..ddvd....d.................",
++	"....ddvvvmdddmdvddvd...d.d.d.....................",
++	".ddddvvvvd.ddd..ddd..............................",
++	".d.dvvmvd.dd...d..d..............................",
++	"d...dvmdd.......d................................",
++	"...d.dd..d.......................................",
++	".....d...d.......................................",
++	".................................................",
++	".................................................",
++}
+ 
+-	local ribbons = {
+-		Kit.taperedRibbon(canvas.root, 7, { cyan, ice, cream, gold }, "StardustRibbon"),
+-		Kit.taperedRibbon(canvas.root, 7, { gold, cream, ice, cyan }, "StardustRibbon"),
+-	}
+-	local arcs = {}
+-	for i, tint in { cream, ice } do
+-		local segments: { Frame } = {}
+-		for j = 1, 6 do
+-			segments[j] = rect(canvas.root, tint, 0.68)
+-			segments[j].Name = "AstrolabeArc"
+-		end
+-		local tips = {}
+-		for j = 1, 2 do
+-			local tip, bars = star(canvas.root, if j == i then tint else white, 9, true)
+-			tip.Name = "AstrolabeStar"
+-			tips[j] = { frame = tip, bars = bars }
+-		end
+-		arcs[i] = { segments = segments, tips = tips }
+-	end
+-	local comets = {}
+-	for i = 1, 3 do
+-		local beam = moving(canvas, trail(canvas.root, if i == 2 then cream else ice, 0.7, true))
+-		beam.Name = "AstralComet"
+-		local sparks: { Frame } = {}
+-		for j = 1, 2 do
+-			sparks[j] = moving(canvas, rect(canvas.root, if j == 1 then white else cream, 0.9))
+-			sparks[j].Name = "CometSparkle"
+-		end
+-		comets[i] = { beam = beam, sparks = sparks }
++local NEBULA_CLOUDS = {
++	".................................................",
++	".................................................",
++	"........................................v.m......",
++	"........................................vm.m.m...",
++	".......................................vvmmm.....",
++	"......................................vvmmmmmm...",
++	"....................................vvvmmmmmm....",
++	"..............................m...mmmvmmmmmm.....",
++	"......................pp.pp..ppp..vmvmmmm........",
++	".....................p.ppppppmppppv.p.mmm........",
++	"................pvphhhhhhhhhhhpppv...............",
++	"...............ppphhhhhhhhhhhhhpp................",
++	".............vppppphhhhhhhhhhhp..................",
++	".............ppvpppmmpppvpppmpp..................",
++	"............vvvvmpp.p..ppppmmp...................",
++	"........mmmvmmvmmm.....m.m.......................",
++	"...vvm...mvvv...mm...............................",
++	"...vmmmmmmmm.....................................",
++	"...vmmmm.........................................",
++	"...mmmm..........................................",
++	".....m...........................................",
++	"...m.............................................",
++	".................................................",
++}
++
++local function astral(canvas: Canvas): Pose
++	local mist, mistRows = Kit.cloudSprite(canvas.root, "NebulaMist", NEBULA_MIST, {
++		d = color("#35165E"),
++		v = color("#7440AA"),
++		m = color("#B568CA"),
++	}, 1)
++	local clouds, cloudRows = Kit.cloudSprite(canvas.root, "NebulaClouds", NEBULA_CLOUDS, {
++		v = color("#873DB4"),
++		m = color("#BC56C2"),
++		p = color("#EF86D6"),
++		h = color("#FFBFE8"),
++	}, 2)
++	mist.AnchorPoint, clouds.AnchorPoint = center, center
++
++	local backdropStars = rect(canvas.root, white, 0)
++	backdropStars.Size = UDim2.fromScale(1, 1)
++	backdropStars.Position = UDim2.fromScale(0.5, 0.5)
++	backdropStars.ZIndex = 3
++	local stars = starfield(backdropStars, 10, 3, 496)
++
++	local core = rect(canvas.root, color("#FFF4FB"), 1)
++	core.Name = "NebulaCore"
++	core.ZIndex = 5
++
++	local flare: { Frame } = {}
++	for i, angle in { 0, 90 } do
++		flare[i] = rect(canvas.root, white, 0.9)
++		flare[i].Name = "NebulaFlare"
++		flare[i].ZIndex = 4
++		local beam = Kit.gradient(flare[i], white, white, angle)
++		beam.Color = ColorSequence.new({
++			ColorSequenceKeypoint.new(0, color("#DD5EBB")),
++			ColorSequenceKeypoint.new(0.5, color("#FFF4FB")),
++			ColorSequenceKeypoint.new(1, color("#DD5EBB")),
++		})
++		beam.Transparency = NumberSequence.new({
++			NumberSequenceKeypoint.new(0, 1),
++			NumberSequenceKeypoint.new(0.5, 0),
++			NumberSequenceKeypoint.new(1, 1),
++		})
+ 	end
+ 
+-	return function(w, h, t, _cycles, still, x, y)
+-		nebula(w, h, t)
++	return function(w, h, t)
+ 		stars(w, h, t)
+-		for _, map in maps do
+-			map(w, h, t)
+-		end
+-		local scale = math.min(w, h)
+-		local weave = t * tau * 0.35
+-		local reach = math.min(scale * 0.93, 400)
+-		for i, draw in ribbons do
+-			draw(function(u)
+-				local fall = math.sin(u * math.pi) * 0.77 + 0.23
+-				return Vector2.new(
+-					x + (u - 0.5) * reach,
+-					y
+-						+ (i - 1.5) * reach * 0.21
+-						+ math.sin(u * tau + weave + i * math.pi) * reach * 0.18 * fall
+-				)
+-			end, 5, 0.56)
+-		end
+-		for i, arc in arcs do
+-			local radius = scale * (0.19 + i * 0.069)
+-			local first = (i - 1) * 2.9 + t * 0.15 - 0.47
+-			local sweep = 2.26
+-			local function point(angle: number): Vector2
+-				return Vector2.new(x + radius * math.cos(angle), y + radius * math.sin(angle))
+-			end
+-			for j, segment in arc.segments do
+-				local a = point(first + (j - 1) * sweep / #arc.segments)
+-				local b = point(first + (j - 0.24) * sweep / #arc.segments)
+-				Kit.aim(segment, a.X, a.Y, b.X, b.Y, 2)
+-			end
+-			for j, tip in arc.tips do
+-				local p = point(first + (j - 1) * sweep * (1 - 0.24 / #arc.segments))
+-				tip.frame.Position = UDim2.fromOffset(math.round(p.X), math.round(p.Y))
+-				for _, bar in tip.bars do
+-					bar.BackgroundTransparency = 0.12 + 0.15 * (1 + math.sin(t * 2.5 + i + j))
+-				end
+-			end
+-		end
+-		if still then
+-			return
+-		end
+-		local angle = math.rad(38)
+-		local heading = Vector2.new(math.cos(angle), math.sin(angle))
+-		local bank = Vector2.new(-heading.Y, heading.X)
+-		for i, comet in comets do
+-			local u = (t * (0.16 + i * 0.035) + i * 0.38197) % 1
+-			local head = Vector2.new(w * (i * 0.27 - 0.12), h * (0.15 + i * 0.13))
+-				+ heading * span(w, h) * (u - 0.5)
+-			local length = 68 + i * 19
+-			local middle = head - heading * length / 2
+-			local fade = math.sin(u * math.pi) ^ 2
+-			place(comet.beam, middle.X, middle.Y, length, 2 + i, 38)
+-			comet.beam.BackgroundTransparency = 1 - fade * 0.87
+-			for j, sparkle in comet.sparks do
+-				local p = head - heading * (j - 1) * length * 0.59 + bank * (j - 1) * math.sin(t * 7 + i) * 6
+-				place(sparkle, p.X, p.Y, 5 - j, 5 - j, 45)
+-				sparkle.BackgroundTransparency = 1 - fade * (0.80 + 0.15 * math.sin(t * 9 + i + j))
+-			end
+-		end
++		local driftX, driftY = math.sin(t * 0.37), math.sin(t * 0.31)
++		local pulse = math.sin(t * 0.83)
++		local width, height = w * 0.93, math.min(h * 0.68, w * 0.51)
++		local x, y = w * 0.5 + driftX * w * 0.024, h * 0.46 + driftY * h * 0.026
++		place(mist, x - driftX * w * 0.015, y + driftY * h * 0.016, width, height)
++		place(clouds, x, y, width * (1 + pulse * 0.014), height)
++		for _, strip in mistRows do
++			strip.BackgroundTransparency = 0.71 - pulse * 0.026
++		end
++		for _, strip in cloudRows do
++			strip.BackgroundTransparency = 0.68 - pulse * 0.033
++		end
++
++		local reach = math.clamp(width * 0.093, 26, 100) * (1 + pulse * 0.12)
++		local axis = math.max(2, reach * 0.07)
++		place(core, x, y, axis + 2, axis + 2)
++		place(flare[1], x, y, reach, axis)
++		place(flare[2], x, y, axis, reach * 0.81)
+ 	end
+ end
+ 
+@@ -984,7 +1012,7 @@
+ 	},
+ 	RedBalloon = { base = color("#450A0A"), tip = color("#7F1D1D"), opacity = 0.74, build = redBalloon },
+ 	NoillirkPrime = { base = color("#090D26"), opacity = 0.92, build = prime },
+-	AstralSovereign = { base = color("#050314"), opacity = 0.94, build = astral },
++	AstralSovereign = { base = color("#050314"), opacity = 0, build = astral },
+ 	TungTungSahur = { base = color("#280D2F"), tip = color("#9F1239"), opacity = 0.93, build = tungTungSahur },
+ }
+ 
+--- /c/Users/janak/AppData/Local/Temp/claude/s/131726452727/scratchpad/snap13/client/Spectacles/Kit.luau	2026-12-03 20:54:38.404661100 +0100
++++ src/client/Spectacles/Kit.luau	2026-12-03 22:58:22.204694800 +0100
+@@ -445,103 +445,101 @@
+ 	frame.Rotation = math.round(sway * 0.7)
+ end
+ 
+--- Each bank has fourteen packed scanlines, three moving parts and one shared fill.
+-local CLOUD_SPRITE_WIDTH = 15 * 3
+-local CLOUD_DOMES = {
+-	{
+-		"....wwwll......",
+-		"..wwwwlllmm....",
+-		".llwwllmmsssse.",
+-		"sssssssssssssss",
+-	},
+-	{
+-		".....wwwwl.....",
+-		"...wwwwwllmm...",
+-		"..llwwlllmmse..",
+-		".slllmmmmssse..",
+-		"sssssssssssssss",
+-	},
+-	{
+-		"....wwwwwl.....",
+-		"..wwwwwwlll....",
+-		".lwwwwwlllmms..",
+-		".llwwlllmmssse.",
+-		"sssssssssssssss",
+-	},
+-}
+-
+-function Kit.cloudWave(parent: Instance, palette: { [string]: Color3 }, layer: number)
+-	local rig, part = Pixel.rig(
+-		parent,
+-		"#FFFFFF",
+-		"#94A3B8",
+-		"#E2E8F0",
+-		"#64748B",
+-		nil,
+-		{ palette = palette, outline = palette.e },
+-		"scanlines"
+-	)
+-	rig.Name = "CloudWave"
+-	rig.Size = UDim2.fromScale(1, 1)
+-	rig.ZIndex = layer + 1
+-	local fill = Screen.frame(rig, {
+-		Name = "CloudFill",
+-		BackgroundColor3 = palette.s,
+-		BackgroundTransparency = 0,
+-	})
+-	local random = Random.new(4051 + layer)
+-	local first = random:NextInteger(0, 2)
+-	local domes = {}
+-	for i, rows in CLOUD_DOMES do
+-		local dome = part(0, 0, rows, 0)
+-		dome.Name = "CloudDome"
+-		dome.ZIndex = i + 1
+-		local slot = (first + i - 1) % 3
+-		local scanlines: { Frame } = {}
+-		for _, child in dome:GetChildren() do
+-			local row = child :: Frame
+-			scanlines[row.Position.Y.Offset / 3 + 1] = row
+-			row.Position = UDim2.fromScale(row.Position.X.Offset / CLOUD_SPRITE_WIDTH, 0)
+-			row.Size = UDim2.fromScale(row.Size.X.Offset / CLOUD_SPRITE_WIDTH, 0)
++-- Use Pixel's packed scanlines so transparent gaps and tints share the same GUI objects.
++function Kit.cloudSprite(
++	parent: Instance,
++	name: string,
++	rows: { string },
++	palette: { [string]: Color3 },
++	zIndex: number
++): (Frame, { Frame })
++	local sprite, part = Pixel.rig(parent, "#FFFFFF", "#8B9BD8", "#F1F5F9", "#6F7FC2", nil, {
++		palette = palette,
++		outline = INK,
++	}, "scanlines")
++	sprite.Name = name
++	sprite.ZIndex = zIndex
++	local layer = part(0, 0, rows, 0)
++	layer.Size = UDim2.fromScale(1, 1)
++	local width, height = #rows[1] * 3, #rows * 3
++	local strips: { Frame } = {}
++	for _, child in layer:GetChildren() do
++		if child:IsA("Frame") then
++			child.Position =
++				UDim2.fromScale(child.Position.X.Offset / width, child.Position.Y.Offset / height)
++			child.Size = UDim2.fromScale(child.Size.X.Offset / width, child.Size.Y.Offset / height)
++			table.insert(strips, child)
+ 		end
+-		domes[i] = {
+-			frame = dome,
+-			rows = scanlines,
+-			center = 0.13 + slot * 0.37 + (layer - 2) * 0.025 + random:NextNumber(-0.014, 0.014),
+-			width = (0.37 + i * 0.06) * (0.89 + layer * 0.05),
+-		}
+ 	end
++	return sprite, strips
++end
+ 
+-	local lastWidth, lastHeight = 0, 0
+-	return function(width: number, height: number, base: number, time: number, crest: number?)
+-		local resize = width ~= lastWidth or height ~= lastHeight
+-		local cell = math.clamp(math.min(width * 0.03, height * 0.042), 5, 28)
+-		local phase = layer * 1.3
+-		local swell = math.sin(time * 0.76 + phase) * 8
+-		-- The lowest scanline goes below the fill's top throughout the swell and crest.
+-		local fillTop = math.round(base + swell + 7)
+-		fill.Position = UDim2.fromOffset(0, fillTop)
+-		fill.Size = UDim2.fromOffset(width, math.max(0, height - fillTop))
+-		for i, dome in domes do
+-			local domeWidth = math.round(width * dome.width)
+-			local cellHeight = math.round(cell * (0.47 + layer * 0.16 + i * 0.10))
+-			local ripple = math.sin(time * 1.23 - dome.center * 5 + phase) * 6
+-			local lift = if crest then 32 * math.max(0, 1 - math.abs(dome.center - crest) / 0.54) ^ 2 else 0
+-			local depth = (#dome.rows - 1) * cellHeight
+-			dome.frame.Position = UDim2.fromOffset(
+-				math.round(width * dome.center - domeWidth / 2),
+-				math.round(base + swell + ripple - lift - depth)
+-			)
+-			if resize then
+-				dome.frame.Size = UDim2.fromOffset(domeWidth, 1)
+-				for j, row in dome.rows do
+-					row.Position = UDim2.new(row.Position.X.Scale, 0, 0, (j - 1) * cellHeight)
+-					row.Size = UDim2.new(row.Size.X.Scale, 0, 0, if j == #dome.rows then 48 else cellHeight)
+-				end
++local CLOUD_SEA = {
++	"......m............l..........m..........m...",
++	".....lwl.....m....lwl........lwl........lwl..",
++	"..lwwwwwl......lwwwwwl....lwwwwwl......lwwwl.",
++	"lwwwwwwwwl.lwwwlwwwwwwwl..lwwwwwwwllwllwwwwwl",
++	"wwwwwwwwwwlwwwwwwwllwwwwllwwwwwwwwwwwwwwwwwww",
++	"wwwllwwwwwwwwlllllmmllwwwwwwwwllwwwwwwwwllwww",
++	"wwlmmllwwwwlmmssmlwwwwwlmmmlwwwwlllmmlwwwwwww",
++	"llwwwwwwwwwwwwwwlllwwwwwlllmlmllwwwwllllwwwww",
++	"mllwwwllwwwwwwwwwwwwwwwwwwwllllwwwwwwwwwwllmm",
++	"smmmlmllmmmmlllllmlllllllwwwwlllllmlmmllmmmsm",
++}
++
++function Kit.cloudSea(parent: Instance): Frame
++	local sea = Kit.cloudSprite(parent, "CloudSea", CLOUD_SEA, {
++		w = Color3.fromHex("#FFFFFF"),
++		l = Color3.fromHex("#F1F5F9"),
++		m = Color3.fromHex("#C7D2FE"),
++		s = Color3.fromHex("#A5B4FC"),
++	}, 4)
++	sea.Position = UDim2.fromScale(0, 0.72)
++	sea.Size = UDim2.fromScale(1, 0.28)
++	return sea
++end
++
++-- The dark pixel contour wraps the inside of the hook as well as the outer crest.
++local CLOUD_CREST = {
++	"....eeeeeee.......",
++	"...ewwwwwlle......",
++	"..ewwllwwmmlee....",
++	".ewwlmmeellmmlee..",
++	".ewwme....ewwlsee.",
++	".else......ewlme..",
++	"..else.....ewwlmee",
++	"...eee....ewwllmse",
++	".........ellwmmsse",
++	"........ewwwlmmse.",
++	".....ewlmmessmwme.",
++	"...eewwwllmwwlmse.",
++	"ellllmmmdmmdddde..",
++	".eeeeeeeeeeeeee...",
++}
++
++function Kit.cloudWave(parent: Instance): (Frame, (number) -> ())
++	local wave, strips = Kit.cloudSprite(parent, "CloudWave", CLOUD_CREST, {
++		w = Color3.fromHex("#FFFFFF"),
++		l = Color3.fromHex("#F1F5F9"),
++		m = Color3.fromHex("#C7D2FE"),
++		s = Color3.fromHex("#8B9BD8"),
++		d = Color3.fromHex("#6F7FC2"),
++		e = Color3.fromHex("#48558E"),
++	}, 3)
++	wave.AnchorPoint = Vector2.new(0.5, 1)
++	local positions: { UDim2 } = {}
++	for i, strip in strips do
++		positions[i] = strip.Position
++	end
++	return wave,
++		function(curl)
++			for i, strip in strips do
++				local origin = positions[i]
++				local crest = math.max(0, 1 - origin.Y.Scale / 0.72)
++				local flex = math.round(8 * curl * crest ^ 2) / (2 * #CLOUD_CREST[1])
++				strip.Position = UDim2.fromScale(origin.X.Scale - flex, origin.Y.Scale)
+ 			end
+ 		end
+-		lastWidth, lastHeight = width, height
+-	end
+ end
+ 
+ function Kit.pixelCrescent(parent: Instance, strips: number, tilt: number)
+--- /c/Users/janak/AppData/Local/Temp/claude/s/131726452727/scratchpad/snap13/client/Spectacles/NoillirkPrime.luau	2026-12-03 16:45:40.931058400 +0100
++++ src/client/Spectacles/NoillirkPrime.luau	2026-12-03 22:57:47.409873900 +0100
+@@ -10,13 +10,16 @@
+ local downstroke = 0.44
+ 
+ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+-	local wingTip = kit.bodyAnchor(ctx.body, "NearWingOuter", ctx.back, Vector2.new(-24, -18))
+-	local core = kit.bodyAnchor(ctx.body, "Coil", ctx.back, Vector2.new(-6, 6))
++	local wingTips = {
++		kit.bodyAnchor(ctx.body, "LeftWingTip", ctx.back),
++		kit.bodyAnchor(ctx.body, "RightWingTip", ctx.back),
++	}
++	local core = kit.bodyAnchor(ctx.body, "Coil", ctx.back)
+ 	local ribbons = {
+-		Kit.taperedRibbon(ctx.back, 9, { sun, gold, purple }, "PrimeComet"),
+-		Kit.taperedRibbon(ctx.back, 9, { purple, silver, gold }, "PrimeComet"),
++		Kit.taperedRibbon(ctx.back, 6, { sun, gold, purple }, "PrimeComet"),
++		Kit.taperedRibbon(ctx.back, 6, { purple, silver, gold }, "PrimeComet"),
+ 	}
+-	local rings = { kit.arc(ctx.back, 6, gold, 0.3), kit.arc(ctx.back, 6, sun, 0.45) }
++	local rings = { kit.arc(ctx.back, 3, gold, 0.3), kit.arc(ctx.back, 3, sun, 0.45) }
+ 	kit.emitter({
+ 		kind = "comet",
+ 		burstPhase = downstroke,
+@@ -28,7 +31,7 @@
+ 		lifetime = 0.68,
+ 		size = 9,
+ 		offset = function(i)
+-			return wingTip() + Vector2.new((i % 5 - 2) * 6, (i % 3) * 5)
++			return wingTips[i % #wingTips + 1]()
+ 		end,
+ 		colors = { gold, purple, silver },
+ 	})

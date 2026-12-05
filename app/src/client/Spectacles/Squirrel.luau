@@ -1,33 +1,83 @@
 --!strict
 local Kit = require(script.Parent.Kit)
+local Screen = require(script.Parent.Parent.Screen)
+local Ui = require(script.Parent.Parent.Ui)
 
-return function(kit: Kit.Tools, ctx: Kit.Context)
-	local russet, copper, cream =
-		Color3.fromHex("#954929"), Color3.fromHex("#CF7842"), Color3.fromHex("#F6D6A3")
-	local tail = kit.group(ctx.back, -13, 8)
-	kit.soft(tail, -12, -9, 22, 33, russet).Rotation = -49
-	kit.soft(tail, -28, -24, 30, 39, copper).Rotation = -37
-	kit.soft(tail, -31, -38, 24, 18, cream).Rotation = 14
-	kit.soft(tail, -22, -39, 12, 15, cream).Rotation = -27
-	kit.soft(tail, -34, -26, 5, 13, cream, 0.42).Rotation = -32
-	kit.particles(ctx.front, 10, function(parent: Instance, i: number)
-		if i % 3 == 0 then
-			local acorn = kit.soft(parent, 0, 0, 8, 10, Color3.fromHex("#BB8351"))
-			kit.soft(acorn, 4, 2, 11, 5, Color3.fromHex("#75442D"))
-			kit.soft(acorn, 5, -1, 2, 4, russet).Rotation = 20
-			return acorn
+local INK = Color3.fromHex("#302018")
+local ACORN = { "#F8CC83", "#CA8242", "#8B4625" }
+local CAP = { "#C68C54", "#9C5F34", "#613E2A" }
+local HAZELNUT = { "#F5B871", "#B66637", "#784124" }
+local LEAF = { "#E1D475", "#A6AE53", "#677E3F" }
+local TOP, BOTTOM = -54, 49
+
+local function tile(parent: Instance, x: number, y: number, w: number, h: number, ramp: { string }): Frame
+	local frame = Screen.frame(parent, {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromOffset(x, y),
+		Size = UDim2.fromOffset(w, h),
+		BackgroundColor3 = Color3.new(1, 1, 1),
+		BackgroundTransparency = 0,
+	})
+	local hi, mid, lo = Color3.fromHex(ramp[1]), Color3.fromHex(ramp[2]), Color3.fromHex(ramp[3])
+	local keys = {
+		ColorSequenceKeypoint.new(0, hi),
+		ColorSequenceKeypoint.new(0.25, hi),
+		ColorSequenceKeypoint.new(0.26, mid),
+		ColorSequenceKeypoint.new(0.70, mid),
+		ColorSequenceKeypoint.new(0.71, lo),
+		ColorSequenceKeypoint.new(1, lo),
+	}
+	assert(#keys <= 20, "Squirrel sprite color ramps exceed the Roblox keypoint limit")
+	Ui.make("UIGradient", { Color = ColorSequence.new(keys), Rotation = 55, Parent = frame })
+	Ui.stroke(INK, 1).Parent = frame
+	return frame
+end
+
+return function(_kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+	local falling = {}
+	for i, x in { -50, 42, -31, 57, -67, 25 } do
+		local root: Frame
+		local leaf = i > 4
+		if i <= 2 then
+			root = tile(ctx.back, x, 0, 9, 7, ACORN)
+			root.Name = "FallingAcorn"
+			tile(root, 4.5, 7, 5, 2, ACORN)
+			tile(root, 4.5, 0, 11, 4, CAP).Name = "AcornCap"
+		elseif not leaf then
+			root = tile(ctx.back, x, 0, 8, 7, HAZELNUT)
+			root.Name = "FallingHazelnut"
+			tile(root, 4, 0, 5, 3, HAZELNUT)
+		else
+			root = tile(ctx.back, x, 0, 7, 3, LEAF)
+			root.Name = "FallingLeaf"
+			tile(root, 7, 1, 3, 2, LEAF)
 		end
-		local leaf =
-			kit.soft(parent, 0, 0, 12, 5, if i % 2 == 0 then copper else Color3.fromHex("#EEB847"), 0.3)
-		kit.soft(leaf, 6, 2.5, 8, 1, russet, 0.4)
-		return leaf
-	end, function(sprite: Frame, i: number, life: number, t: number)
-		sprite.Position = UDim2.fromOffset(-76 + i * 39 % 152 + math.sin(life * 6 + i) * 13, -68 + life * 133)
-		sprite.Rotation = if i % 3 == 0 then life * 215 else math.sin(t * 2.7 + i) * 47
-	end, 2.4)
+		root.Visible = false
+		table.insert(falling, { root = root, x = x, leaf = leaf })
+	end
+	local function hide()
+		for _, item in falling do
+			item.root.Visible = false
+		end
+	end
 	return {
-		step = function(_dt: number, t: number, _alpha: number)
-			tail.Rotation = -13 + math.sin(t * 2.6) * 10
+		frequency = 1.25,
+		visibility = function(visible)
+			if not visible then
+				hide()
+			end
+		end,
+		rest = hide,
+		step = function(_dt, t)
+			for i, item in falling do
+				local speed = if item.leaf then 25 + i else 39 + i * 6
+				local y = TOP + (t * speed + i * 23) % (BOTTOM - TOP)
+				local wave = math.sin(t * 3.2 + i * 2)
+				local x = item.x + wave * (if item.leaf then 8 else 3)
+				item.root.Position = UDim2.fromOffset(math.round(x), math.round(y))
+				item.root.Rotation = if item.leaf then 55 * wave else (t * (75 + i * 22) + i * 37) % 360
+				item.root.Visible = true
+			end
 		end,
 	}
 end

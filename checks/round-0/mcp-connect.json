@@ -1,0 +1,55 @@
+[
+  {
+    "step": "initialize",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {
+          "tools": {
+            "listChanged": true
+          }
+        },
+        "serverInfo": {
+          "name": "RobloxStudio",
+          "version": "1.0.0"
+        },
+        "instructions": "Studio MCP Proxy - bridges MCP clients with Roblox Studio"
+      }
+    }
+  },
+  {
+    "step": "wait_for_studio",
+    "waited_s": 3.7,
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"studios\":[{\"id\":\"8b8b3b85-2c7f-430c-a1b8-0e726c0ef8b8\",\"mode\":\"Edit\",\"name\":null,\"persistedToCloud\":true,\"placeId\":72300886098431,\"state\":\"- Current Studio Mode: Edit\\n- Available DataModels: Edit\\n- Focused DataModel in the viewport: Edit\",\"universeId\":10779179141}]}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "tool": "list_roblox_studios",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"studios\":[{\"id\":\"8b8b3b85-2c7f-430c-a1b8-0e726c0ef8b8\",\"mode\":\"Edit\",\"name\":\"Norical (placeId: 72300886098431)\",\"persistedToCloud\":true,\"placeId\":72300886098431,\"state\":\"- Current Studio Mode: Edit\\n- Available DataModels: Edit\\n- Focused DataModel in the viewport: Edit\",\"universeId\":10779179141}]}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  }
+]

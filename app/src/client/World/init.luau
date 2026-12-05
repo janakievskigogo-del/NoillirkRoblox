@@ -87,6 +87,7 @@ function World.create(parent: Instance, render: (number, number, number, number,
 	local weather = Weather.create(weatherLayer)
 	local rushLayer = Screen.frame(world, { Name = "AirRush", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
 	local rush = AirRush.create(rushLayer)
+	local skyCovered = false
 	local currentAltitude = Instance.new("NumberValue")
 	currentAltitude.Name = "CurrentAltitude"
 	currentAltitude.Parent = world
@@ -204,6 +205,7 @@ function World.create(parent: Instance, render: (number, number, number, number,
 	local target = 0
 	local fromPixels, toPixels, climbElapsed, climbTime = 0, 0, 0, 0
 	local climbing = false
+	local ascentAt: number? = nil
 	local level = 0
 	local intensity = 0
 	local atSummit = false
@@ -222,7 +224,7 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		local envelope = 0
 		local pixels
 		if climbing then
-			climbElapsed += dt
+			climbElapsed = if ascentAt then workspace:GetServerTimeNow() - ascentAt else climbElapsed + dt
 			-- Negative elapsed = beat 1 (mascot gliding to center): the world holds perfectly still.
 			local u = math.clamp(climbElapsed / math.max(climbTime, 0.001), 0, 1)
 			local rising = toPixels >= fromPixels
@@ -291,9 +293,9 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			else intensity * (CLIMB_FOR_LEVEL[level] or 0)
 		previous = altitude
 		weatherLayer.Visible = not reduced
-		rushLayer.Visible = not reduced
+		rushLayer.Visible = not reduced and not skyCovered and intensity > 0.01 and level > 0
 		local flash = if reduced then 0 else weather(altitude, dt, time)
-		if not reduced then
+		if not reduced and not skyCovered then
 			rush(dt, time, level, intensity, center)
 		end
 		planes(dt, altitude, pixels, center, reduced)
@@ -338,30 +340,52 @@ function World.create(parent: Instance, render: (number, number, number, number,
 	end
 
 	return {
+		layer = world,
 		currentAltitude = currentAltitude,
 		-- Presentation only: the server already owns the altitude; this just glides the camera to it.
 		-- `seconds` and `tierLevel` (1 Grounded-Kite .. 4 Sky High, 5 True Noillirk) come from the settled
-		-- answer; `delay` holds the world still while the mascot glides to center first.
-		setAltitude = function(value: number, seconds: number?, tierLevel: number?, delay: number?)
-			if value == target then
+		-- answer. The shared start time includes the glide to center.
+		setAltitude = function(
+			value: number,
+			seconds: number?,
+			tierLevel: number?,
+			startsAt: number?,
+			fromAltitude: number?
+		)
+			if value == target and (not startsAt or startsAt == ascentAt) then
 				return
 			end
-			target = value
-			if Screen.reduceMotion then
+			target, ascentAt = value, startsAt
+			local age = if startsAt then workspace:GetServerTimeNow() - startsAt else 0
+			if Screen.reduceMotion or (startsAt and seconds and age >= seconds) then
 				settle()
+				previous = value
 				return
 			end
-			local gain = value - currentAltitude.Value
+			local origin = fromAltitude or currentAltitude.Value
+			local gain = value - origin
 			climbTime = if seconds and seconds > 0 and gain > 0 then seconds else climbDuration(gain)
 			if climbTime <= 0 then
 				settle()
 				return
 			end
-			fromPixels = Bands.altitudeToPixels(currentAltitude.Value)
+			fromPixels = Bands.altitudeToPixels(origin)
 			toPixels = Bands.altitudeToPixels(value)
-			climbElapsed = if gain > 0 then -(delay or 0) else 0
+			climbElapsed = age
+			if startsAt and gain > 0 then
+				local u = math.clamp(age / climbTime, 0, 1)
+				currentAltitude.Value =
+					Bands.pixelsToAltitude(fromPixels + (toPixels - fromPixels) * glide(u))
+				previous = currentAltitude.Value
+				intensity = math.max(0, math.min(u / 0.06, (1 - u) / 0.18, 1))
+			end
 			level = if gain > 0 then (tierLevel or rushLevel(toPixels - fromPixels)) else 0
 			climbing = true
+		end,
+		cancelAscent = function()
+			target, ascentAt = currentAltitude.Value, nil
+			climbing, intensity, level = false, 0, 0
+			rushLayer.Visible = false
 		end,
 		applyMotionPreference = function()
 			if Screen.reduceMotion then
@@ -382,6 +406,10 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			end
 			banner.Position = UDim2.new(0.5, 0, 0, topInset)
 			banner.Visible = showBanner
+		end,
+		takeover = function(covered: boolean)
+			skyCovered = covered
+			rushLayer.Visible = not Screen.reduceMotion and not covered and intensity > 0.01 and level > 0
 		end,
 		destroy = function()
 			animation:Disconnect()

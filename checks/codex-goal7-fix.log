@@ -1,0 +1,3424 @@
+Reading additional input from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: C:\MONEY\NoillirkRoblox\app
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2330f-e7ce-7c61-be43-05bf88dbe96d
+--------
+user
+Targeted fix pass for goal 7. Fix ALL 10 findings in docs/CODEX_REVIEW_7.md with the smallest correct change each. Notes: Pixel.fade (src/client/Mascots/Pixel.luau) may change its implementation (e.g. cache a typed list of {frame, base} per layer in a weak table keyed by layer) but must keep the signature Pixel.fade(layer, amount) so callers keep working. Shop.luau:889: under Screen.reduceMotion do not call stageMascot.setCount (no whoosh/arrival refresh); the static climb pose must still show from stageMode == 'climb'. Do not touch any file not named in the findings except what a fix strictly needs. Do not revert other uncommitted changes. Then run: stylua src tests, stylua --check src tests, selene src, every tests/*.spec.luau with lune. Finish with a one-line-per-finding status (fixed/skipped + reason) and gate results.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll read the ten findings and check the working tree, then make the smallest fixes I can and run the requested gates.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short; git diff --stat' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 139ms:
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+ M ../CLAUDE.md
+ M src/client/Banner.luau
+ M src/client/Mascot.luau
+ M src/client/MascotSpectacle.luau
+ M src/client/Mascots/Albatross.luau
+ M src/client/Mascots/BoneDragon.luau
+ M src/client/Mascots/Bumblebee.luau
+ M src/client/Mascots/Dragonfly.luau
+ M src/client/Mascots/Ladybug.luau
+ M src/client/Mascots/Macaw.luau
+ M src/client/Mascots/Monarch.luau
+ M src/client/Mascots/Owl.luau
+ M src/client/Mascots/Phoenix.luau
+ M src/client/Mascots/Pixel.luau
+ M src/client/Mascots/init.luau
+ M src/client/Screens/Home.luau
+ M src/client/Screens/Info.luau
+ M src/client/Screens/Multiplayer.luau
+ M src/client/Screens/Results.luau
+ M src/client/Screens/Setup.luau
+ M src/client/Screens/Toolbar.luau
+ M src/client/Shop.luau
+ M src/client/init.client.luau
+ M src/shared/Config.luau
+ M src/shared/Perks.luau
+?? ../.claude/settings.local.json
+?? docs/CODEX_GOAL_7.md
+?? docs/CODEX_GOAL_7_ANIM.md
+?? docs/CODEX_REVIEW_7.md
+?? src/client/Mascots/Airship.luau
+?? src/client/Mascots/CometGecko.luau
+?? src/client/Mascots/FlyingSaucer.luau
+?? src/client/Mascots/FlyingSquirrel.luau
+?? src/client/Mascots/GoldenEagle.luau
+?? src/client/Mascots/Krill.luau
+?? src/client/Mascots/MossTurtle.luau
+?? src/client/Mascots/NimbusAlpaca.luau
+?? src/client/Mascots/NoillirkPrime.luau
+?? src/client/Mascots/PrismOwl.luau
+?? src/client/Mascots/Satellite.luau
+?? src/client/Mascots/SkyDragon.luau
+?? src/client/Mascots/SkyWhale.luau
+?? src/client/Mascots/SolarKoi.luau
+?? src/client/Mascots/StarAngler.luau
+?? src/client/Mascots/Stork.luau
+?? src/client/Mascots/Thundercloud.luau
+?? src/client/Spectacles/
+?? tests/Catalog.spec.luau
+?? ../checks/__pycache__/
+?? ../checks/codex-goal7-A.log
+?? ../checks/codex-goal7-A2.log
+?? ../checks/codex-goal7-A3.log
+?? ../checks/codex-goal7-B.log
+?? ../checks/codex-goal7-B2.log
+?? ../checks/codex-goal7-fix.log
+?? ../checks/codex-goal7-review.log
+?? ../checks/round-0/batch-connect.json
+?? ../checks/round-0/batch-probe.json
+?? ../checks/round-0/batch-state.json
+?? ../checks/round-0/mcp-connect.json
+?? ../checks/round-0/mcp-connect.stderr.log
+?? ../checks/round-0/mcp-probe.json
+?? ../checks/round-0/mcp-probe.stderr.log
+?? ../checks/round-0/mcp-state.stderr.log
+?? ../checks/round-0/state-raw.txt
+?? ../checks/round-0/studio-state.json
+?? ../checks/round-1/
+?? ../checks/round-2/sync_studio.py
+?? ../checks/studio_mcp.py
+warning: in the working copy of 'CLAUDE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Banner.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Mascot.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/MascotSpectacle.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Mascots/Albatross.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Mascots/BoneDragon.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Mascots/Bumblebee.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Mascots/Dragonfly.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Mascots/Ladybug.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Mascots/Macaw.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Mascots/Monarch.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Mascots/Owl.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Mascots/Phoenix.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Mascots/Pixel.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Mascots/init.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Screens/Home.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Screens/Info.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Screens/Multiplayer.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Screens/Results.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Screens/Setup.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Screens/Toolbar.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Shop.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/init.client.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/shared/Config.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/shared/Perks.luau', LF will be replaced by CRLF the next time Git touches it
+ CLAUDE.md                               |    3 +-
+ app/src/client/Banner.luau              |  810 ++++++++------
+ app/src/client/Mascot.luau              |   72 +-
+ app/src/client/MascotSpectacle.luau     | 1797 ++-----------------------------
+ app/src/client/Mascots/Albatross.luau   |   19 +-
+ app/src/client/Mascots/BoneDragon.luau  |   30 +-
+ app/src/client/Mascots/Bumblebee.luau   |   15 +-
+ app/src/client/Mascots/Dragonfly.luau   |   17 +-
+ app/src/client/Mascots/Ladybug.luau     |   51 +-
+ app/src/client/Mascots/Macaw.luau       |    5 +-
+ app/src/client/Mascots/Monarch.luau     |   14 +-
+ app/src/client/Mascots/Owl.luau         |   11 +-
+ app/src/client/Mascots/Phoenix.luau     |   43 +-
+ app/src/client/Mascots/Pixel.luau       |   15 +
+ app/src/client/Mascots/init.luau        |   17 +
+ app/src/client/Screens/Home.luau        |   38 +-
+ app/src/client/Screens/Info.luau        |    2 +-
+ app/src/client/Screens/Multiplayer.luau |  140 ++-
+ app/src/client/Screens/Results.luau     |   15 +-
+ app/src/client/Screens/Setup.luau       |    4 +-
+ app/src/client/Screens/Toolbar.luau     |   13 +-
+ app/src/client/Shop.luau                |   34 +-
+ app/src/client/init.client.luau         |   14 +-
+ app/src/shared/Config.luau              |  325 ++++--
+ app/src/shared/Perks.luau               |    8 +-
+ 25 files changed, 1217 insertions(+), 2295 deletions(-)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content docs/CODEX_REVIEW_7.md; rg --files -g AGENTS.md -g '*.spec.luau'" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 264ms:
+src/client/Mascots/Pixel.luau:92: Medium: Pixel.fade calls GetDescendants and reads attributes on every animated frame, including idle shop previews. Cache the frame references and their original transparency at build time and reuse them in both motion modes.
+src/client/Mascot.luau:26: Medium: Satellite is missing from the frozen-wing list, so a reduced-motion climb displays its folded pixel arrays over the spread solar panels. Register its array layer for the same climb-alpha fade.
+src/client/Shop.luau:924: Medium: The shop emote preview still advances the mascot builder under Reduce Motion, so its bobbing, rotations, and effects continue. Pause the builder clock and apply a static pose when Reduce Motion is enabled.
+src/client/Shop.luau:889: Medium: The reduced-motion climb preview now calls setCount every 3.2 seconds, replaying the whoosh and refreshing the arrival timer, which can keep the climb pose visible after switching to Idle. Render the static preview from stageMode and keep the arrival timer and sound for gameplay events.
+src/client/Spectacles/TungTungSahur.luau:40: Medium: The 18 reusable speed streaks and eight impact rays bypass the spectacle pool, leaving those effects outside both budget counters. Allocate the streaks and rays through the shared pool and emit them during flight and impact.
+src/client/Mascots/Pixel.luau:99: Medium: Strict Luau sees the BaseAlpha attribute as unknown and rejects the transparency arithmetic. Keep a typed numeric cache for each pixel, or narrow the attribute with a numeric type check.
+src/client/Banner.luau:1163: Low: The existing TungTungSahur prop tuples infer string elements in strict Luau, so their dimensions and the particle base height fail type checking. Replace the mixed tuples with records containing named color, width, and height fields.
+src/client/Banner.luau:38: Low: The animator checks the banner's own Visible flag, so it keeps updating the shop banner after Shop.close hides its ancestor. Skip entries in hidden UI trees or pause them when the owning screen closes.
+src/client/Mascots/Phoenix.luau:31: Low: The Phoenix builder still calls GetChildren each frame to repaint its flame pixels. Capture the children once when constructing the flame layer.
+tests/Catalog.spec.luau:15: Low: The mixed roster tuples fail strict type checking and the checker infers the iterated ID list as a string. Use typed records with rarity, price, and ids fields.
+tests\Scoring.spec.luau
+tests\Prompts.spec.luau
+tests\Percentile.spec.luau
+tests\FuzzyMatcher.spec.luau
+tests\Daily.spec.luau
+tests\Catalog.spec.luau
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$s=Get-Content src/client/Shop.luau; $s[760..($s.Length-1)]; rg -n '"'animat|TungTungSahur' src/client/Banner.luau; Get-Content src/client/Spectacles/TungTungSahur.luau; rg -n 'pool|Pool' src/client/MascotSpectacle.luau src/client/Spectacles" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 309ms:
+				Active = false,
+				Interactable = false,
+				ZIndex = 2,
+			})
+			if item.kind == "Mascot" or item.kind == "Emote" then
+				-- Same rarity accent line the mascot cards carry, so every emote tier reads at a glance.
+				local bar = accentBar(card, 3)
+				if Catalog.prismatic(item.rarity) then
+					bar.BackgroundColor3 = Color3.new(1, 1, 1)
+					local gradient = Instance.new("UIGradient")
+					gradient.Color = PRISMATIC_COLORS
+					gradient.Parent = bar
+					table.insert(shelfGradients, gradient)
+				else
+					bar.BackgroundColor3 = Catalog.color(item.rarity)
+				end
+			end
+			if item.kind == "Mascot" then
+				local perk = Perks.forTier(item.rarity)
+				Screen.label(card, string.upper(perk.name), {
+					Name = "PerkBadge",
+					Position = UDim2.fromOffset(2, 5),
+					Size = UDim2.new(1, -4, 0, 12),
+					Font = Theme.Mono,
+					TextColor3 = Theme.Gold,
+					MaxTextSize = 9,
+					Active = false,
+					Interactable = false,
+					ZIndex = 2,
+				})
+			end
+			cards[item.kind .. ":" .. item.id] = { frame = card, price = price, item = item }
+		end
+		refreshCards()
+		if nextSelection then
+			Shop.select(nextSelection)
+		else
+			selected = nil
+			clearStage()
+			idleButton.Visible, climbButton.Visible, playButton.Visible = false, false, false
+			refreshPanel()
+		end
+	end
+	for i, name in FILTERS do
+		local button = Screen.button(tabs, name, function()
+			if filter ~= name then
+				filter = name
+				renderShelf()
+			end
+		end, { Name = name, Size = UDim2.fromOffset(96, 40), Position = UDim2.fromOffset((i - 1) * 102, 0) })
+		tabButtons[name] = button
+	end
+	Shop.renderShelf = renderShelf
+
+	refreshAll = function()
+		balance.Text = Screen.format(if profile then profile.feathers or 0 else 0)
+		refreshPanel()
+		refreshCards()
+	end
+
+	local function layout()
+		local size = holder.AbsoluteSize
+		if size.X <= 0 then
+			return
+		end
+		local topLeft, bottomRight = GuiService:GetGuiInset()
+		local top = math.max(topLeft.Y, 60) + 8
+		local narrow = size.X < 640
+		back.Position = UDim2.fromOffset(math.max(12, topLeft.X), top)
+		title.Position = UDim2.new(0.5, 0, 0, top - 2)
+		subtitle.Position = UDim2.new(0.5, 0, 0, top + 30)
+		subtitle.Visible = not narrow
+		pill.Size = UDim2.fromOffset(if narrow then 130 else 170, 40)
+		pill.Position = UDim2.new(1, -math.max(12, bottomRight.X), 0, top + 2)
+		local shelfHeight = 160
+		shelf.Size = UDim2.new(1, -24, 0, shelfHeight)
+		shelf.Position = UDim2.new(0.5, 0, 1, -8)
+		local bodyTop = top + 54
+		local bodyHeight = size.Y - bodyTop - shelfHeight - 16
+		local panelWidth = math.clamp(size.X * 0.34, 200, 320)
+		panel.Position = UDim2.new(1, -12 - panelWidth, 0, bodyTop)
+		panel.Size = UDim2.fromOffset(panelWidth, bodyHeight)
+		stage.Position = UDim2.fromOffset(12, bodyTop)
+		stage.Size = UDim2.fromOffset(size.X - panelWidth - 36, bodyHeight)
+		controls.Position = UDim2.new(0.5, 0, 1, -4)
+		controls.Size = UDim2.fromOffset(186, 44)
+	end
+	holder:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+	local insetConnection = GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(layout)
+	layout()
+
+	-- One frame loop, only while the shop is open.
+	local frameConnection: RBXScriptConnection? = nil
+	holder.Destroying:Once(function()
+		insetConnection:Disconnect()
+		if frameConnection then
+			frameConnection:Disconnect()
+		end
+	end)
+	function Shop.setRunning(on: boolean)
+		if frameConnection then
+			frameConnection:Disconnect()
+			frameConnection = nil
+		end
+		if not on then
+			return
+		end
+		local accentClock = 0
+		frameConnection = RunService.RenderStepped:Connect(function(dt)
+			accentClock += dt
+			local offset =
+				Vector2.new(if Screen.reduceMotion then 0 else math.sin(accentClock * 1.9) * 0.3, 0)
+			if panelGradient.Enabled then
+				panelGradient.Offset = offset
+			end
+			for _, gradient in shelfGradients do
+				gradient.Offset = offset
+			end
+			stageClock += dt
+			local stageSize = stage.AbsoluteSize
+			local center = stageSize.Y * 0.62
+			if stageMascot then
+				local def = selected and Catalog.mascot(selected.id)
+				local rank = if def then Catalog.rank(def.rarity) else 1
+				-- Reduce Motion still shows the static climb pose; only the moving wind streaks stop.
+				local climbing = stageMode == "climb"
+				local cycle = stageClock % 3.2
+				if climbing and cycle < dt then
+					stageMascot.setCount(3, false, 4)
+				end
+				-- Keep stage scale balanced so wide spectacles (Phoenix wings, Void Core disk) fill the sky cleanly.
+				stageMascot.layout(math.clamp(stageSize.Y / 270, 0.9, 1.85))
+				stageMascot.update(if climbing then 400 else 0, dt, stageClock, center)
+				-- Wind streaks stream downward; character-specific climb spectacles run inside stageMascot.
+				local streakCount = if climbing and not Screen.reduceMotion
+					then math.min(#streaks, 8 + rank * 3)
+					else 0
+				for i, s in streaks do
+					s.Visible = i <= streakCount
+					if s.Visible then
+						local x = (i * 0.137 + 0.05) % 1
+						local speed = 280 + rank * 42
+						local y = ((stageClock * speed + i * 97) % (stageSize.Y + 120)) - 60
+						s.Size = UDim2.fromOffset(2 + rank % 3, 20 + rank * 6)
+						s.Position = UDim2.new(x, 0, 0, y)
+						s.BackgroundTransparency = 0.35
+					end
+				end
+				for _, r in rays do
+					r.Visible = false
+				end
+				local night = if climbing and rank >= 6 then 0.38 else 0
+				cosmicShade.BackgroundTransparency = 1 - night
+			elseif emoteModel and emoteDef then
+				local duration = emoteDef.duration
+				local t = stageClock
+				local playing = t < duration + 0.6
+				local dx, dy, rotation = 0, 0, 0
+				if playing and not Screen.reduceMotion then
+					dx, dy, rotation = Emotes.pose(emoteDef.motion, t, duration)
+				end
+				emoteModel.holder.Position = UDim2.fromOffset(dx, dy)
+				emoteModel.holder.Rotation = rotation
+				emoteModel.animate(dt, if t < duration then "cheer" else "idle")
+				if emoteTick then
+					emoteTick(if Screen.reduceMotion then 0.3 else t)
+				end
+				if t > duration + 1.6 then
+					stageClock = 0 -- loop the preview
+				end
+			end
+		end)
+	end
+end
+
+Shop.currentAction = nil :: (() -> ())?
+Shop.select = function(_item: Item) end
+Shop.renderShelf = function(_preserveSelection: boolean?) end
+Shop.setRunning = function(_on: boolean) end
+
+function Shop.open(section: string?, context: { roomId: number, promptId: string }?)
+	filter = SECTION_TO_FILTER[section or "Mascots"] or "ALL"
+	round = context
+	holder.Visible = true
+	hideBehind(true)
+	Shop.renderShelf()
+	refreshAll()
+	Shop.setRunning(true)
+end
+
+function Shop.shade(): Frame
+	return holder
+end
+
+function Shop.isOpen(): boolean
+	return holder.Visible
+end
+
+function Shop.close()
+	if holder.Visible then
+		hideBehind(false)
+	end
+	holder.Visible = false
+	round = nil
+	Shop.setRunning(false)
+end
+
+function Shop.refresh(p: { [string]: any })
+	local previousProfile = profile
+	profile = p
+	Preview.emoteMascot = p.equippedMascot or "Capybara"
+	if holder and holder.Visible then
+		if filter == "OWNED" and ownershipChanged(previousProfile, p) then
+			Shop.renderShelf(true)
+		end
+		refreshAll()
+	end
+end
+
+return Shop
+3:-- All nameplates share one Heartbeat animator; each removes itself when destroyed.
+157:	TungTungSahur = { "#C8642A", "#E8A04A", "#FFE3A8" },
+469:		-- The rolling fire front under the animated plumes.
+551:	TungTungSahur = {
+672:	TungTungSahur = { "notes" },
+1161:	elseif def.id == "TungTungSahur" then
+1268:	local _, animate = buildMascot(holder, def.id)
+1269:	animate(0, "idle")
+--!strict
+
+local Kit = require(script.Parent.Kit)
+
+return function(kit: Kit.Tools, ctx: Kit.Context)
+	local gold = Color3.fromHex("#F2B134")
+	local paleGold = Color3.fromHex("#FFE6A8")
+	local ink = Color3.fromHex("#1A1012")
+	local white = Color3.fromHex("#FFFFFF")
+	local batPivot = kit.group(ctx.front, 22, 4)
+	local bat = kit.soft(batPivot, 0, -29, 12, 58, Color3.fromHex("#C98A52"), 0)
+	kit.soft(bat, 4, 25, 3, 38, Color3.fromHex("#E2B07A"), 0.33)
+	local drum = kit.soft(ctx.back, 0, 40, 64, 26, Color3.fromHex("#8E2F2A"), 0.05)
+	local rim = kit.ring(ctx.back, 0, 40, 64, 26, gold, 2.5, 0.16)
+
+	-- Six two-legged characters take turns running past the drummer and leaping on the beat.
+	local props = {}
+	for k, look in
+		{
+			{ color = "#F2D24B", w = 26, h = 11 }, -- banana
+			{ color = "#7FB7E8", w = 28, h = 14 }, -- fish
+			{ color = "#E85A4F", w = 24, h = 13 }, -- sneaker
+			{ color = "#9A6A42", w = 16, h = 20 }, -- coffee cup
+			{ color = "#8E9AA8", w = 28, h = 16 }, -- shark fin
+			{ color = "#7BC86C", w = 22, h = 16 }, -- crocodile plane
+		}
+	do
+		local holder = kit.group(ctx.front, 0, 0)
+		local legs = {}
+		for _, side in { -1, 1 } do
+			table.insert(legs, kit.soft(holder, side * look.w * 0.22, look.h * 0.55, 4, 9, ink, 0.04))
+		end
+		local prop = kit.soft(holder, 0, 0, look.w, look.h, Color3.fromHex(look.color), 0.05)
+		for _, offset in { 0.3, 0.62 } do
+			kit.soft(prop, look.w * offset, look.h * 0.4, 5, 5, white, 0.33)
+			kit.soft(prop, look.w * offset, look.h * 0.4, 2, 2, ink, 0.33)
+		end
+		local streaks = {}
+		for s = 1, 3 do
+			local streak = kit.soft(ctx.front, 0, 0, 2.5, 21 + s * 2, paleGold, 0.53)
+			streak.Rotation = 20
+			streaks[s] = streak
+		end
+		props[k] = { holder = holder, legs = legs, streaks = streaks }
+	end
+
+	local flash = kit.group(ctx.front, 38, -8)
+	local impact = kit.ring(flash, 0, 0, 16, 16, paleGold, 2.5, 0.3)
+	local rays = {}
+	for r = 1, 8 do
+		local ray = kit.soft(flash, 0, 0, 12, 3, if r % 2 == 0 then paleGold else gold, 0.34)
+		ray.Rotation = r * 45
+		rays[r] = ray
+	end
+	local sparks = { gold, paleGold, Color3.fromHex("#FF8A3C"), white }
+	kit.particles(ctx.front, 18, function(parent: Instance, i: number)
+		local color = sparks[i % #sparks + 1]
+		local note = i % 3 == 0
+		local sprite = kit.soft(parent, 0, 0, if note then 8 else 4, if note then 6 else 4, color, 0.34)
+		if note then
+			kit.soft(sprite, 7, -2, 2, 11, color, 0.34)
+		end
+		return sprite
+	end, function(sprite: Frame, i: number, life: number, clock: number)
+		local angle = i * 2.4
+		sprite.Position =
+			UDim2.fromOffset(math.cos(angle) * life * 98, 30 + math.sin(angle) * life * 40 - life * 86)
+		sprite.Rotation = math.sin(i + clock * 2) * 22
+	end, 1.7)
+
+	return {
+		step = function(_dt: number, clock: number, _alpha: number)
+			local still = ctx.reduceMotion()
+			local beat = (clock * 1.6) % 1
+			local thump = if still then 0 else math.max(0, 1 - beat * 5)
+			batPivot.Rotation = if still
+				then -24
+				elseif beat < 0.2 then 25 - beat / 0.2 * 95
+				else -70 + (beat - 0.2) / 0.8 * 95
+			drum.Size = UDim2.fromOffset(64 + thump * 10, 26 - thump * 4)
+			rim.Size = drum.Size
+			local hit = -1
+			for k, character in props do
+				local cycle = (clock * 0.32 + k / #props) % 1
+				local flying = not still and cycle >= 0.72
+				local flight = if flying then (cycle - 0.72) / 0.28 else 0
+				local angle = clock * 1.6 + k * math.pi * 2 / #props
+				if flying then
+					character.holder.Position = UDim2.fromOffset(40 + flight * 60, -10 - flight * 170)
+					character.holder.Rotation = flight * 720
+					if flight < 0.3 then
+						hit = flight / 0.3
+					end
+				else
+					character.holder.Position =
+						UDim2.fromOffset(math.cos(angle) * 82, 12 + math.sin(angle) * 32)
+					character.holder.Rotation = math.sin(clock * 3 + k) * 12
+				end
+				for side, leg in character.legs do
+					leg.Rotation = if flying
+						then (side * 2 - 3) * 15
+						else math.sin(clock * 14 + k + side * math.pi) * 35
+				end
+				for s, streak in character.streaks do
+					streak.Visible = flying
+					if flying then
+						streak.Position = character.holder.Position
+							+ UDim2.fromOffset((s - 2) * 8, 26 + s * 4)
+					end
+				end
+			end
+			flash.Visible = hit >= 0
+			if hit >= 0 then
+				local diameter = 14 + hit * 46
+				impact.Size = UDim2.fromOffset(diameter, diameter)
+				for r, ray in rays do
+					local angle = math.rad(r * 45)
+					local radius = diameter * 0.68
+					ray.Position = UDim2.fromOffset(math.cos(angle) * radius, math.sin(angle) * radius)
+					ray.Size = UDim2.fromOffset(10 + hit * 14, 3)
+				end
+			end
+		end,
+	}
+end
+src/client/Spectacles\Kit.luau:224:type Pool = {
+src/client/Spectacles\Kit.luau:231:local function makePool(layer: Instance, capacity: number, build: Build, budget: Budget): Pool
+src/client/Spectacles\Kit.luau:279:function Kit.pool(layer: Instance, capacity: number, build: Build): Pool
+src/client/Spectacles\Kit.luau:280:	return makePool(layer, capacity, build, { particles = 34, frames = 60 })
+src/client/Spectacles\Kit.luau:283:-- A fresh budget belongs to the equipped mascot, including pools on both of its layers.
+src/client/Spectacles\Kit.luau:286:	local pools: { Pool } = {}
+src/client/Spectacles\Kit.luau:288:	local function pool(layer: Instance, capacity: number, build: Build): Pool
+src/client/Spectacles\Kit.luau:289:		local result = makePool(layer, capacity, build, budget)
+src/client/Spectacles\Kit.luau:290:		table.insert(pools, result)
+src/client/Spectacles\Kit.luau:300:		local sprites = pool(layer, count, build)
+src/client/Spectacles\Kit.luau:329:			for _, sprites in pools do
+src/client/Spectacles\Kit.luau:335:	return setmetatable({ pool = pool, particles = particles }, { __index = Kit }), updateParticles
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content src/client/Mascots/Pixel.luau,src/client/Mascots/Phoenix.luau,tests/Catalog.spec.luau; Get-Content src/client/Mascot.luau' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 282ms:
+--!strict
+local Art = require(script.Parent.Parent.World.Art)
+local Screen = require(script.Parent.Parent.Screen)
+
+local Pixel = {}
+local OUTLINE = Color3.fromHex("#0B0B12")
+export type State = "idle" | "climb" | "pop" | "cheer"
+export type Animate = (number, State) -> ()
+export type Builder = (Instance) -> (Frame, Animate)
+
+function Pixel.rig(parent: Instance, body: string, shade: string, light: string, accent: string)
+	local model = Screen.frame(parent, { Size = UDim2.fromOffset(1, 1) })
+	local palette = {
+		b = Color3.fromHex(body),
+		s = Color3.fromHex(shade),
+		l = Color3.fromHex(light),
+		a = Color3.fromHex(accent),
+		k = Color3.fromHex("#362B35"),
+		w = Color3.fromHex("#FFF3DD"),
+		g = Color3.fromHex("#F2B134"),
+		m = Color3.fromHex("#78B87C"),
+	} :: { [string]: Color3 }
+	-- Each character covers a 3 px square. Merge horizontal runs within each layer.
+	local function part(x: number, y: number, rows: { string }, alpha: number?): Frame
+		local layer =
+			Screen.frame(model, { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(1, 1) })
+		-- Opaque parts get a 1 px black silhouette: every run's outline is drawn first so neighbouring
+		-- rows never cut lines through the fill. Translucent parts (flames, glows) stay soft.
+		for pass = if alpha then 2 else 1, 2 do
+			for row, pattern in rows do
+				local col = 1
+				while col <= #pattern do
+					local key = pattern:sub(col, col)
+					local stop = col + 1
+					-- Advance over a whole solid span (or a whole gap of dots).
+					while stop <= #pattern and (pattern:sub(stop, stop) == ".") == (key == ".") do
+						stop += 1
+					end
+					if key ~= "." then
+						if pass == 1 then
+							Art.box(
+								layer,
+								(col - 1) * 3 - 1,
+								(row - 1) * 3 - 1,
+								(stop - col) * 3 + 2,
+								5,
+								OUTLINE
+							)
+						else
+							-- Colour runs split per key inside the solid span.
+							local run = col
+							while run < stop do
+								local tint = pattern:sub(run, run)
+								local finish = run + 1
+								while finish < stop and pattern:sub(finish, finish) == tint do
+									finish += 1
+								end
+								Art.box(
+									layer,
+									(run - 1) * 3,
+									(row - 1) * 3,
+									(finish - run) * 3,
+									3,
+									palette[tint]
+								).BackgroundTransparency = alpha
+									or 0
+								run = finish
+							end
+						end
+					end
+					col = stop
+				end
+			end
+		end
+		return layer
+	end
+	return model, part
+end
+
+-- Re-parents a layer under a pivot at (x, y) so it rotates around that joint instead of its corner.
+function Pixel.hinge(layer: Frame, x: number, y: number): Frame
+	local pivot =
+		Screen.frame(layer.Parent, { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(1, 1) })
+	layer.Position = UDim2.fromOffset(layer.Position.X.Offset - x, layer.Position.Y.Offset - y)
+	layer.Parent = pivot
+	return pivot
+end
+
+-- Cross-fades a static pixel layer (e.g. folded wings) out while the organic spectacle wings fade in.
+-- amount 0 = as drawn, 1 = hidden. Each pixel's drawn transparency is cached on first call.
+function Pixel.fade(layer: Instance, amount: number)
+	for _, pixel in layer:GetDescendants() do
+		if pixel:IsA("Frame") then
+			local base = pixel:GetAttribute("BaseAlpha")
+			if base == nil then
+				base = pixel.BackgroundTransparency
+				pixel:SetAttribute("BaseAlpha", base)
+			end
+			pixel.BackgroundTransparency = base + (1 - base) * math.clamp(amount, 0, 1)
+		end
+	end
+end
+
+-- pose(phase, energy, flinch, lift): lift eases 0 -> 1 while climbing or cheering so each mascot can
+-- play its own ascent pose without a hard snap.
+function Pixel.motion(pose: (number, number, number, number) -> ()): Animate
+	local phase, lift = 0, 0
+	return function(dt, state)
+		local energy = if state == "cheer"
+			then 2.4
+			elseif state == "climb" then 1.55
+			elseif state == "pop" then 0.45
+			else 1
+		phase += dt * energy
+		local target = if state == "climb" or state == "cheer" then 1 else 0
+		lift += (target - lift) * (1 - math.exp(-dt * 6))
+		pose(phase, energy, if state == "pop" then 1 else 0, lift)
+	end
+end
+return Pixel
+--!strict
+-- Phoenix (SKY HIGH): original long-winged firebird, swept coral crest, layered orange/gold feathers.
+local Pixel = require(script.Parent.Pixel)
+
+return function(parent: Instance): (Frame, Pixel.Animate)
+	local model, part = Pixel.rig(parent, "#F06A2A", "#B8321E", "#FFD15A", "#FF4D8D")
+
+	local left = part(-36, -15, {
+		"......ggll",
+		"...ggllbbb",
+		"ggllbbbbbs",
+		"..llbbbss.",
+		"....bss...",
+	})
+	local right = part(6, -15, {
+		"llgg......",
+		"bbbllgg...",
+		"sbbbbbllgg",
+		".ssbbbll..",
+		"...ssb....",
+	})
+	local flames = part(-6, 6, { ".lal.", "llaal", ".lal.", "..a.." }, 0.15)
+	part(-9, -6, { ".bbbb.", "bbllbb", "bbllbb", ".bbbb." })
+	local crest = part(-3, -21, { "a.a..", ".aaa.", "..bb.", ".bkbg", "..bbg" })
+
+	return model,
+		Pixel.motion(function(t, _energy, flinch, lift)
+			Pixel.fade(left, lift)
+			Pixel.fade(right, lift)
+			flames.Position = UDim2.fromOffset(-6, 6 + math.sin(t * 8) * (1 + lift))
+			for _, pixel in flames:GetChildren() do
+				(pixel :: Frame).BackgroundTransparency = 0.1 + 0.3 * (0.5 + 0.5 * math.sin(t * 11))
+			end
+			crest.Position = UDim2.fromOffset(-3, -21 + flinch * 2)
+		end)
+end
+--!strict
+-- lune run tests/Catalog.spec
+
+local fs = require("@lune/fs")
+local luau = require("@lune/luau")
+local roblox = require("@lune/roblox")
+
+-- Lune provides Roblox datatypes as imports instead of globals.
+local loadConfig = luau.load(fs.readFile("src/shared/Config.luau"), {
+	debugName = "Config",
+	environment = { Color3 = roblox.Color3 },
+})
+local Config = loadConfig()
+
+local roster = {
+	{ "GROUNDED", 6000, { "Capybara", "Krill", "SkyFrog", "Snail", "Ladybug", "Squirrel" } },
+	{ "TREETOP", 15000, { "FlyingSquirrel", "Bumblebee", "Balloon", "Monarch", "MossTurtle" } },
+	{ "KITE", 25000, { "Macaw", "HotAirBalloon", "Dragonfly", "PaperPlane", "Owl", "NimbusAlpaca" } },
+	{
+		"CLOUD NINE",
+		40000,
+		{ "GoldenEagle", "Stork", "Airship", "JellyPuff", "Axolotl", "CloudShiba", "PrismOwl" },
+	},
+	{ "JET STREAM", 60000, { "Satellite", "Thundercloud", "FlyingSaucer", "Albatross", "SolarKoi" } },
+	{ "SKY HIGH", 90000, { "Phoenix", "SkyWhale", "SkyDragon", "CometGecko" } },
+	{ "OVER THE MOON", 120000, { "VoidCore", "MoonFisher", "BoneDragon", "StarAngler", "RedBalloon" } },
+	{ "TRUE NOILLIRK", 250000, { "NoillirkPrime", "AstralSovereign", "TungTungSahur" } },
+}
+
+local knownRarities = {}
+for _, rarity in Config.Rarities do
+	knownRarities[rarity.id] = true
+end
+
+local byId = {}
+for _, mascot in Config.Mascots do
+	assert(not byId[mascot.id], `Duplicate mascot id {mascot.id}`)
+	assert(knownRarities[mascot.rarity], `Unknown rarity {mascot.rarity} for {mascot.id}`)
+	byId[mascot.id] = mascot
+end
+
+local starter = Config.Mascots[1]
+assert(starter and starter.id == "Capybara" and starter.price == 0, "Capybara must be the free first mascot")
+
+local index = 0
+for _, tier in roster do
+	local rarity, price, ids = tier[1], tier[2], tier[3]
+	for _, id in ids do
+		index += 1
+		local mascot = assert(byId[id], `Missing mascot {id}`)
+		assert(Config.Mascots[index] == mascot, `Expected {id} at roster index {index}`)
+		assert(mascot.rarity == rarity, `Expected {rarity} for {id}`)
+		if id ~= "Capybara" and mascot.forSale ~= false and not mascot.vip then
+			assert(mascot.price > 0 and mascot.price == price, `Expected tier price {price} for {id}`)
+		end
+	end
+end
+assert(#Config.Mascots == index, `Expected {index} mascots, got {#Config.Mascots}`)
+assert(byId.RedBalloon.forSale == false, "Red Balloon must remain a showcase")
+assert(byId.AstralSovereign.forSale == false, "Astral Sovereign must remain an unlock")
+assert(byId.TungTungSahur.vip, "Tung-Tung Sahur must remain VIP")
+assert(byId.NoillirkPrime.forSale ~= false and not byId.NoillirkPrime.vip, "Noillirk Prime must be buyable")
+
+print(`Catalog: {index} mascots verified`)
+--!strict
+
+local Shared = game:GetService("ReplicatedStorage").Shared
+local Config = require(Shared.Config)
+local Catalog = require(Shared.Catalog)
+local buildMascot = require(script.Parent.Mascots)
+local MascotSpectacle = require(script.Parent.MascotSpectacle)
+local buildBalloons = require(script.Parent.Balloons)
+local Art = require(script.Parent.World.Art)
+local Emotes = require(script.Parent.Emotes)
+local Screen = require(script.Parent.Screen)
+local Sounds = require(script.Parent.Sounds)
+local Ui = require(script.Parent.Ui)
+
+local DEFAULT_BALLOONS = {
+	Color3.fromHex("#83BDEA"),
+	Color3.fromHex("#F2C75E"),
+	Color3.fromHex("#EE9FB7"),
+	Color3.fromHex("#A6D6A7"),
+}
+
+local Mascot = {}
+
+-- These builders cross-fade folded wings or a gliding membrane. Other builders
+-- use Pixel.fade for lamps, exhaust or sparks, which keep their own static pose.
+local FOLDED_WINGS: { [string]: boolean } = {
+	Albatross = true,
+	BoneDragon = true,
+	Bumblebee = true,
+	Dragonfly = true,
+	FlyingSquirrel = true,
+	GoldenEagle = true,
+	Ladybug = true,
+	Macaw = true,
+	Monarch = true,
+	Owl = true,
+	Phoenix = true,
+	PrismOwl = true,
+	Stork = true,
+}
+
+local function frozenWings(model: Frame, id: string): ((number) -> ())?
+	if not FOLDED_WINGS[id] then
+		return nil
+	end
+	local pixels: { { frame: Frame, base: number } } = {}
+	for _, child in model:GetDescendants() do
+		if child:IsA("Frame") then
+			local base = child:GetAttribute("BaseAlpha")
+			if typeof(base) == "number" then
+				table.insert(pixels, { frame = child, base = base })
+			end
+		end
+	end
+	return function(alpha: number)
+		for _, pixel in pixels do
+			pixel.frame.BackgroundTransparency = pixel.base + (1 - pixel.base) * alpha
+		end
+	end
+end
+
+function Mascot.create(parent: Instance)
+	local root = Screen.frame(parent, { Name = "Mascot" })
+	local displayScale: UIScale = Ui.make("UIScale", { Parent = root })
+	local body = Screen.frame(root, { Size = UDim2.fromOffset(1, 1), ZIndex = 3 })
+	local bundle = buildBalloons(root)
+	local model, animate = buildMascot(body, Config.Mascots[1].id)
+	local spectacle = MascotSpectacle.create(root, Config.Mascots[1].id)
+	-- Pooled burst pixels: created once, recoloured per mascot, never per frame.
+	local particles = {}
+	for i = 1, 32 do
+		local pixel = Art.box(root, 0, 0, 3 + i % 3, 3 + i % 3, DEFAULT_BALLOONS[i % 4 + 1])
+		pixel.Visible, pixel.ZIndex = false, 5
+		particles[i] = pixel
+	end
+	-- Spectacle grows with rarity: more and bigger trail pixels.
+	local burstCount, burstSize = #particles, 1
+	local trail: { Color3 } = DEFAULT_BALLOONS
+	local function paint(colors: { Color3 })
+		for i, pixel in particles do
+			pixel.BackgroundColor3 = colors[i % #colors + 1]
+		end
+	end
+	local function style(id: string)
+		local def = Catalog.mascot(id)
+		local rank = Catalog.rank(def.rarity)
+		trail = def.trail or DEFAULT_BALLOONS
+		burstCount = math.min(#particles, 8 + rank * 3)
+		burstSize = 0.8 + rank * 0.1
+	end
+
+	local count = 3
+	local profileSkin, profileMascot = "", Config.Mascots[1].id
+	local cheerUntil = -1
+	-- Current emote: the equipped mascot performs it; the bubble hangs to the left of the mascot,
+	-- level with its head, clear of the balloons above and the prompt card to the right.
+	local emote: any = nil
+	local emoteAt = -1
+	local bubble: Frame? = nil
+	local emoteScale: UIScale = Ui.make("UIScale", { Parent = body })
+	local popAt = -1
+	local launchAt = -1
+	local elapsed = 0
+	-- Timed horizontal glide between the left perch and center stage (beat 1 of every ascent).
+	local perchX, perchFrom, perchTarget, perchStart, perchSeconds = 0, 0, 0, 0, 0.28
+	local tilt = 0
+	local crowned = false
+	local burstX, burstY = 0, -66
+	local poppedBalloon = 0
+	local refill = false
+	local lastClimb = 0
+	local stillClimbUntil = -1
+	local inStaticPose = false
+	local fadeFrozenWings: ((number) -> ())? = nil
+	local function colors(skin: string, mascot: string)
+		if skin ~= profileSkin then
+			profileSkin = skin
+			bundle.skin(skin)
+		end
+		if mascot ~= profileMascot then
+			model:Destroy()
+			spectacle.destroy()
+			model, animate = buildMascot(body, mascot)
+			spectacle = MascotSpectacle.create(root, mascot)
+			inStaticPose = false
+			fadeFrozenWings = nil
+			profileMascot = mascot
+			style(mascot)
+		end
+	end
+	colors("Sunrise", Config.Mascots[1].id)
+	style(profileMascot)
+	return {
+		colors = colors,
+		emote = function(id: string)
+			local def = Emotes.get(id)
+			if not def then
+				return
+			end
+			if bubble then
+				bubble:Destroy()
+			end
+			emote, emoteAt = def, elapsed
+			local shown = Emotes.bubble(root, def.text)
+			shown.Position = UDim2.fromOffset(-30, -18)
+			-- Undo the mascot's display scale so the text stays readable on short screens.
+			Ui.make("UIScale", { Scale = 1 / math.max(displayScale.Scale, 0.25), Parent = shown })
+			bubble = shown
+		end,
+		layout = function(scale: number)
+			displayScale.Scale = scale
+			local counter = bubble and bubble:FindFirstChildOfClass("UIScale")
+			if counter then
+				counter.Scale = 1 / math.max(scale, 0.25)
+			end
+		end,
+		-- Horizontal resting offset (pixels from screen center): the left perch while the prompt card is
+		-- open, 0 (center stage) for the ascent and reveal. The mascot glides there smoothly.
+		perch = function(x: number, seconds: number?)
+			if x ~= perchTarget then
+				perchFrom, perchTarget, perchStart = perchX, x, elapsed
+				perchSeconds = seconds or 0.28
+			end
+		end,
+		-- Current horizontal offset from screen center, so the answer pill can sit right under the mascot.
+		offset = function(): number
+			return perchX
+		end,
+		-- True Noillirk: the balloons morph into the prismatic crown emblem shown by the reveal.
+		crown = function(on: boolean)
+			crowned = on
+		end,
+		-- `level`: the answer's air-rush tier (4 = Sky High cheers on arrival).
+		setCount = function(value: number, popped: boolean, level: number)
+			-- The reduced-motion world settles its altitude immediately. Keep the successful
+			-- answer's static climb pose visible for the arrival beat.
+			stillClimbUntil = if level > 0 and not popped then elapsed + 1.5 else -1
+			if popped then
+				poppedBalloon = math.clamp(count, 1, 4)
+				refill = value > count
+				local last = bundle.position(poppedBalloon)
+				burstX, burstY = last.X.Offset, last.Y.Offset
+				popAt = elapsed
+				paint(DEFAULT_BALLOONS)
+				Sounds.play("pop")
+			elseif level > 0 then
+				burstX, burstY = 0, 10
+				launchAt = elapsed
+				paint(trail)
+				if level >= 4 then
+					cheerUntil = elapsed + 1.5
+				end
+				Sounds.play("whoosh")
+			end
+			count = math.clamp(value, 0, 4)
+		end,
+		update = function(climb: number, dt: number, time: number, center: number)
+			elapsed = time
+			local emoteTime = time - emoteAt
+			local emoting = emote ~= nil and emoteTime < emote.duration
+			if bubble and (not emote or emoteTime > emote.duration + 0.4) then
+				bubble:Destroy()
+				bubble, emote = nil, nil
+			end
+			emoteScale.Scale = 1
+			local climbTarget = if climb > 3 then math.clamp(0.45 + climb / 150, 0.45, 1) else 0
+			if Screen.reduceMotion and time < stillClimbUntil then
+				climbTarget = 1
+			end
+			lastClimb += (climbTarget - lastClimb) * (1 - math.exp(-math.clamp(dt, 0, 1 / 15) * 7.5))
+			spectacle.update(dt, time, lastClimb)
+			local visibleBalloons = if crowned or (spectacle.ownsSky and lastClimb > 0.05) then 0 else count
+			if Screen.reduceMotion then
+				popAt, launchAt, cheerUntil = -1, -1, -1
+				perchX = perchTarget
+				root.Position = UDim2.new(0.5, perchX, 0, center)
+				body.Position, body.Rotation = UDim2.fromOffset(0, 0), 0
+				if not inStaticPose then
+					animate(0, "idle")
+					fadeFrozenWings = fadeFrozenWings or frozenWings(model, profileMascot)
+					inStaticPose = true
+				end
+				if fadeFrozenWings then
+					fadeFrozenWings(lastClimb)
+				end
+				bundle.update(0, visibleBalloons, 0, false, 0)
+				for _, pixel in particles do
+					pixel.Visible = false
+				end
+				return
+			end
+			local pop = time - popAt
+			local wobble = if pop < 0.43 then math.sin(pop * 42) * (1 - pop / 0.43) * 9 else 0
+			inStaticPose = false
+			local glideU = math.clamp((time - perchStart) / math.max(perchSeconds, 0.001), 0, 1)
+			perchX = perchFrom + (perchTarget - perchFrom) * glideU * glideU * (3 - 2 * glideU)
+			-- Lift tilt: the whole rig leans into the climb, harder on faster tiers.
+			tilt += (lastClimb * 9 - tilt) * (1 - math.exp(-dt * 6))
+			root.Position = UDim2.new(
+				0.5,
+				perchX + math.sin(time * 1.22) * 6 + wobble,
+				0,
+				center + math.sin(time * 2.1) * 7
+			)
+			body.Rotation = math.sin(time * 1.45) * 4 + wobble - tilt
+			animate(
+				dt,
+				if pop < 0.43
+					then "pop"
+					elseif time < cheerUntil or emoting then "cheer"
+					elseif lastClimb > 0.07 then "climb"
+					else "idle"
+			)
+			body.Position = UDim2.fromOffset(0, lastClimb * 5)
+			if emoting then
+				local dx, dy, rotation, scale = Emotes.pose(emote.motion, emoteTime, emote.duration)
+				body.Position += UDim2.fromOffset(dx, dy)
+				body.Rotation += rotation
+				emoteScale.Scale = scale
+			end
+			bundle.update(
+				time,
+				visibleBalloons,
+				lastClimb,
+				pop < 0.24 and refill,
+				if pop < 0.24 then poppedBalloon else 0
+			)
+			local launching = launchAt > popAt
+			local age = time - math.max(launchAt, popAt)
+			local shown = if launching then burstCount else #particles
+			local spread = if launching then burstSize else 1
+			for i, pixel in particles do
+				pixel.Visible = age < 0.59 and i <= shown
+				if pixel.Visible then
+					-- Launch sprays down like exhaust (no expanding circle); a pop bursts all around.
+					local angle = if launching
+						then math.pi / 2 + (i / shown - 0.5) * 1.6
+						else i * math.pi * 2 / shown
+					local distance = (48 + i % 5 * 18) * age * spread
+					pixel.Position = UDim2.fromOffset(
+						burstX + math.cos(angle) * distance,
+						burstY + math.sin(angle) * distance + age * age * 52
+					)
+					pixel.BackgroundTransparency = math.clamp(age / 0.59, 0, 1)
+					pixel.Rotation = i * 20 + age * 120
+				end
+			end
+		end,
+	}
+end
+
+return Mascot
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command stylua,selene,lune | Select-Object Name,Source; stylua --check src tests' in C:\MONEY\NoillirkRoblox\app
+ exited 1 in 283ms:
+
+ERROR home directory not found
+Name       Source                              
+----       ------                              
+stylua.exe C:\Users\janak\.rokit\bin\stylua.exe
+selene.exe C:\Users\janak\.rokit\bin\selene.exe
+lune.exe   C:\Users\janak\.rokit\bin\lune.exe  
+
+
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$k=Get-Content src/client/Spectacles/Kit.luau; $k[213..($k.Length-1)]
+Get-Content src/client/MascotSpectacle.luau
+$b=Get-Content src/client/Banner.luau; $b[0..74]; $b[1154..1205]
+rg -n '"'stageClock|stageMode|setCount|emoteModel|emoteTick' src/client/Shop.luau
+rg -n 'Pixel\\.fade|BaseAlpha' src
+Get-ChildItem -Path C:/Users/janak/.rokit -Recurse -Filter '*.exe' | Select-Object FullName" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 356ms:
+		end
+		feathers[i], angles[i] = feather, spec.tilt + (u - 0.5) * spec.spread
+	end
+	local wing = { pivot = pivot, feathers = feathers, angles = angles, side = side }
+	Kit.flapWing(wing, 0, 0, 0)
+	return wing
+end
+
+type Build = (Instance, number) -> Frame
+type Budget = { particles: number, frames: number }
+type Pool = {
+	capacity: number,
+	emit: ((Frame, number) -> ()) -> (),
+	step: (number, (Frame, number, number) -> boolean?) -> (),
+	clear: () -> (),
+}
+
+local function makePool(layer: Instance, capacity: number, build: Build, budget: Budget): Pool
+	local frames: { Frame } = {}
+	local active: { boolean } = {}
+	for i = 1, math.min(capacity, budget.particles, budget.frames) do
+		local frame = build(layer, i)
+		local cost = 1
+		for _, child in frame:GetDescendants() do
+			if child:IsA("GuiObject") then
+				cost += 1
+			end
+		end
+		if cost > budget.frames then
+			frame:Destroy()
+			break
+		end
+		frame.Visible = false
+		frames[i], active[i] = frame, false
+		budget.frames -= cost
+		budget.particles -= 1
+	end
+	local cursor = 1
+	return {
+		capacity = #frames,
+		emit = function(init)
+			if #frames == 0 then
+				return
+			end
+			local i = cursor
+			cursor = i % #frames + 1
+			init(frames[i], i)
+			active[i], frames[i].Visible = true, true
+		end,
+		step = function(dt, fn)
+			for i, frame in frames do
+				if active[i] and fn(frame, i, dt) == false then
+					active[i], frame.Visible = false, false
+				end
+			end
+		end,
+		clear = function()
+			for i, frame in frames do
+				active[i], frame.Visible = false, false
+			end
+			cursor = 1
+		end,
+	}
+end
+
+function Kit.pool(layer: Instance, capacity: number, build: Build): Pool
+	return makePool(layer, capacity, build, { particles = 34, frames = 60 })
+end
+
+-- A fresh budget belongs to the equipped mascot, including pools on both of its layers.
+function Kit.new(rank: number)
+	local budget = { particles = math.min(34, 10 + rank * 3), frames = 60 }
+	local pools: { Pool } = {}
+	local streams: { (number, number, boolean) -> () } = {}
+	local function pool(layer: Instance, capacity: number, build: Build): Pool
+		local result = makePool(layer, capacity, build, budget)
+		table.insert(pools, result)
+		return result
+	end
+	local function particles(
+		layer: Instance,
+		count: number,
+		build: Build,
+		pose: (Frame, number, number, number) -> (),
+		lifetime: number
+	)
+		local sprites = pool(layer, count, build)
+		local clock = 0
+		local ages: { number } = {}
+		local function seed(_frame: Frame, index: number)
+			ages[index] = (index - 1) / sprites.capacity * lifetime
+		end
+		local function advance(frame: Frame, index: number, dt: number): boolean
+			local age = (ages[index] + dt) % lifetime
+			ages[index] = age
+			pose(frame, index, age / lifetime, clock)
+			return true
+		end
+		table.insert(streams, function(dt, time, start)
+			clock = time
+			if start then
+				for _ = 1, sprites.capacity do
+					sprites.emit(seed)
+				end
+			end
+			sprites.step(dt, advance)
+		end)
+	end
+	local running = false
+	local function updateParticles(dt: number, clock: number, enabled: boolean)
+		if enabled then
+			for _, update in streams do
+				update(dt, clock, not running)
+			end
+		else
+			for _, sprites in pools do
+				sprites.clear()
+			end
+		end
+		running = enabled
+	end
+	return setmetatable({ pool = pool, particles = particles }, { __index = Kit }), updateParticles
+end
+
+-- Recipes receive the drawing tools; the engine alone drives the particle clock.
+export type Tools = typeof((Kit.new(1)))
+return Kit
+--!strict
+local Shared = game:GetService("ReplicatedStorage").Shared
+local Catalog = require(Shared.Catalog)
+local Screen = require(script.Parent.Screen)
+local Ui = require(script.Parent.Ui)
+local Spectacles = script.Parent.Spectacles
+local Kit = require(Spectacles.Kit)
+
+local MascotSpectacle = {}
+export type Controller = {
+	ownsSky: boolean,
+	update: (dt: number, t: number, climbAlpha: number) -> (),
+	destroy: () -> (),
+}
+type Builder = (Kit.Tools, Kit.Context) -> Kit.Recipe
+local loadRecipe: (ModuleScript) -> Builder = require
+
+-- A bounded canvas fades its fills, gradients and outlines together. Both recipe origins
+-- coincide with the mascot's pivot, even when the whole showcase is scaled.
+local function layer(root: Instance, name: string, z: number): (CanvasGroup, Frame)
+	local canvas: CanvasGroup = Ui.make("CanvasGroup", {
+		Name = name,
+		Position = UDim2.fromOffset(-230, -260),
+		Size = UDim2.fromOffset(460, 340),
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		ClipsDescendants = true,
+		GroupTransparency = 1,
+		Interactable = false,
+		Visible = false,
+		ZIndex = z,
+		Parent = root,
+	})
+	return canvas, Kit.group(canvas, 230, 260)
+end
+
+local function fallback(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+	local color = Catalog.color(ctx.def.rarity)
+	local wind = kit.group(ctx.back, -65, 18)
+	wind.Rotation = -16
+	local curl = kit.ribbon(wind, 0, 0, 125, 6, 3, color)
+	local halo = kit.ring(ctx.back, 0, -3, 76, 63, color, 1.5, 0.45)
+	return {
+		step = function(_dt, clock, _alpha)
+			curl(clock * 1.2)
+			halo.Rotation = -14 + math.sin(clock * 0.9) * 5
+		end,
+	}
+end
+
+function MascotSpectacle.create(root: Instance, mascotId: string): Controller
+	local def = Catalog.mascot(mascotId)
+	local rank = Catalog.rank(def.rarity)
+	local build: Builder = fallback
+	local module = Spectacles:FindFirstChild(mascotId)
+	if module and module:IsA("ModuleScript") and module ~= Spectacles.Kit then
+		build = loadRecipe(module)
+	end
+	local backCanvas, back = layer(root, "SpectacleBack", 1)
+	local frontCanvas, front = layer(root, "SpectacleFront", 5)
+	local kit, updateParticles = Kit.new(rank)
+	local ctx: Kit.Context = {
+		back = back,
+		front = front,
+		def = def,
+		rank = rank,
+		trail = def.trail or { def.color, Color3.new(1, 1, 1) },
+		reduceMotion = function()
+			return Screen.reduceMotion
+		end,
+	}
+	local recipe = build(kit, ctx)
+	local clock = 0
+	local visible = false
+	local inStaticPose = false
+	local destroyed = false
+	return {
+		ownsSky = rank >= 4,
+		update = function(dt, _t, climbAlpha)
+			if destroyed then
+				return
+			end
+			local alpha = math.clamp(climbAlpha, 0, 1)
+			local showing = alpha > 0.001
+			if showing ~= visible then
+				visible = showing
+				backCanvas.Visible, frontCanvas.Visible = showing, showing
+				if not showing then
+					updateParticles(0, clock, false)
+					inStaticPose = false
+				end
+			end
+			if not visible then
+				return
+			end
+			backCanvas.GroupTransparency, frontCanvas.GroupTransparency = 1 - alpha, 1 - alpha
+			if ctx.reduceMotion() then
+				if not inStaticPose then
+					if recipe.rest then
+						recipe.rest(alpha)
+					else
+						recipe.step(0, 0, alpha)
+					end
+					updateParticles(0, clock, false)
+					inStaticPose = true
+				end
+			else
+				inStaticPose = false
+				local step = math.clamp(dt, 0, 1 / 15)
+				clock += step
+				recipe.step(step, clock, alpha)
+				updateParticles(step, clock, true)
+			end
+		end,
+		destroy = function()
+			if destroyed then
+				return
+			end
+			destroyed = true
+			backCanvas:Destroy()
+			frontCanvas:Destroy()
+		end,
+	}
+end
+
+return MascotSpectacle
+--!strict
+-- Room nameplate with full-bleed illustrated mascot art and a tier-colored username.
+-- All nameplates share one Heartbeat animator; each removes itself when destroyed.
+
+local RunService = game:GetService("RunService")
+local TextService = game:GetService("TextService")
+local Shared = game:GetService("ReplicatedStorage").Shared
+local Catalog = require(Shared.Catalog)
+local Theme = require(Shared.Theme)
+local buildMascot = require(script.Parent.Mascots)
+local Screen = require(script.Parent.Screen)
+local Ui = require(script.Parent.Ui)
+
+type Particle = {
+	frame: Frame,
+	seed: Vector2,
+	dx: number,
+	dy: number,
+	twinkle: boolean?,
+	sway: boolean?,
+	baseH: number,
+	pulse: boolean?,
+	wobble: number?,
+	rotation: number?,
+	bob: number?,
+	fixed: boolean?,
+}
+type Live = { plate: Frame, particles: { Particle }, speed: number, elapsed: number }
+
+local live: { Live } = {}
+local connection: RBXScriptConnection? = nil
+
+local function step(dt: number)
+	if Screen.reduceMotion then
+		return
+	end
+	for _, entry in live do
+		if not entry.plate.Visible or entry.plate.AbsoluteSize.X <= 0 then
+			continue
+		end
+		entry.elapsed += dt
+		local clock = entry.elapsed
+		for i, p in entry.particles do
+			if p.fixed then
+				p.frame.BackgroundTransparency = 0.05 + 0.6 * (0.5 + 0.5 * math.sin(clock * 4 + i * 1.3))
+				continue
+			end
+			local travel = clock * entry.speed * (0.65 + (i % 3) * 0.22)
+			local x = (
+				p.seed.X
+				+ travel * p.dx * 0.14
+				+ (if p.sway then math.sin(clock * 2.2 + i) * 0.02 else 0)
+			) % 1
+			local y = (p.seed.Y + travel * p.dy * 0.32) % 1
+			if p.dx == 0 and p.dy == 0 and not p.sway then
+				-- Anchored scenery keeps its exact spot (no wrap at the 1.0 edge).
+				x, y = p.seed.X, p.seed.Y
+			end
+			p.frame.Position =
+				UDim2.new(x, 0, y, if p.bob then math.round(math.sin(clock * 1.7 + i) * p.bob) else 0)
+			if p.wobble then
+				p.frame.Rotation = (p.rotation or 0) + math.sin(clock * 1.8 + i * 0.9) * p.wobble
+			end
+			if p.twinkle then
+				p.frame.BackgroundTransparency = 0.12 + 0.58 * (0.5 + 0.5 * math.sin(clock * 6 + i * 1.7))
+			end
+			if p.pulse then
+				local h = math.max(4, math.round(p.baseH * (0.7 + 0.5 * math.sin(clock * 7 + i * 1.3))))
+				p.frame.Size = UDim2.fromOffset(p.frame.Size.X.Offset, h)
+			end
+		end
+	end
+end
+
+local function track(entry: Live)
+			Vector2.new(8, 30),
+			Vector2.new(25, 16),
+			Vector2.new(46, 19),
+			Vector2.new(63, 5),
+			Vector2.new(87, 13),
+		}, "#A0EBF6")
+	elseif def.id == "TungTungSahur" then
+		for i, look in
+			{ { "#F2D24B", 16, 7 }, { "#7FB7E8", 16, 9 }, { "#E85A4F", 14, 8 }, { "#8E9AA8", 16, 10 } }
+		do
+			local prop = makeBox(
+				art,
+				UDim2.fromScale(0, 0),
+				UDim2.fromOffset(look[2], look[3]),
+				Color3.fromHex(look[1]),
+				0,
+				0.5,
+				1
+			)
+			Ui.stroke(Color3.fromHex("#1A1012"), 1).Parent = prop
+			makeBox(
+				prop,
+				UDim2.fromOffset(3, 2),
+				UDim2.fromOffset(2, 2),
+				Color3.fromHex("#1A1012"),
+				0,
+				nil,
+				1
+			)
+			makeBox(
+				prop,
+				UDim2.fromOffset(look[2] - 6, 2),
+				UDim2.fromOffset(2, 2),
+				Color3.fromHex("#1A1012"),
+				0,
+				nil,
+				1
+			)
+			local seed = Vector2.new(0.4 + i * 0.12, 0.3 + (i % 2) * 0.35)
+			prop.Position = UDim2.fromScale(seed.X, seed.Y)
+			-- They bob in place and spin, as if just smacked.
+			table.insert(
+				particles,
+				{ frame = prop, seed = seed, dx = 0, dy = 0, baseH = look[3], wobble = 40, bob = 4 }
+			)
+		end
+		for i = 1, 3 do
+			local burst = makeBox(
+				art,
+				UDim2.fromScale(0.5 + i * 0.12, 0.5),
+				UDim2.fromOffset(14, 14),
+				Color3.new(),
+434:	local stageMode = "idle"
+435:	local stageClock = 0
+459:	local emoteTick: ((number) -> ())? = nil
+460:	local emoteModel: { animate: any, holder: Frame }? = nil
+467:		stageMascot, emoteTick, emoteModel, emoteDef = nil, nil, nil, nil
+480:			if stageMode == "idle" then Theme.LobbyCyan else Theme.LobbyNavy,
+481:			if stageMode == "idle" then Theme.LobbyNavy else Theme.InkOnDark
+485:			if stageMode == "climb" then Theme.LobbyCyan else Theme.LobbyNavy,
+486:			if stageMode == "climb" then Theme.LobbyNavy else Theme.InkOnDark
+492:		stageClock = 0
+534:			emoteModel = { animate = animate, holder = mascotHolder }
+535:			emoteTick = EmoteArt.draw(stageHolder, item.id)
+555:		stageMode = "idle"
+559:		stageMode = "climb"
+560:		stageClock = 0
+564:		stageClock = 0
+879:			stageClock += dt
+886:				local climbing = stageMode == "climb"
+887:				local cycle = stageClock % 3.2
+889:					stageMascot.setCount(3, false, 4)
+893:				stageMascot.update(if climbing then 400 else 0, dt, stageClock, center)
+903:						local y = ((stageClock * speed + i * 97) % (stageSize.Y + 120)) - 60
+914:			elseif emoteModel and emoteDef then
+916:				local t = stageClock
+922:				emoteModel.holder.Position = UDim2.fromOffset(dx, dy)
+923:				emoteModel.holder.Rotation = rotation
+924:				emoteModel.animate(dt, if t < duration then "cheer" else "idle")
+925:				if emoteTick then
+926:					emoteTick(if Screen.reduceMotion then 0.3 else t)
+929:					stageClock = 0 -- loop the preview
+src\client\Mascots\Albatross.luau:27:			Pixel.fade(leftWing, lift)
+src\client\Mascots\Albatross.luau:28:			Pixel.fade(rightWing, lift)
+src\client\Mascots\BoneDragon.luau:29:			Pixel.fade(wing, lift)
+src\client\Mascots\Bumblebee.luau:28:			Pixel.fade(back, lift)
+src\client\Mascots\Bumblebee.luau:29:			Pixel.fade(front, lift)
+src\client\Mascots\CometGecko.luau:34:			Pixel.fade(sparks, 0.5 + math.sin(t * 6) * 0.4)
+src\client\Mascot.luau:25:-- use Pixel.fade for lamps, exhaust or sparks, which keep their own static pose.
+src\client\Mascot.luau:49:			local base = child:GetAttribute("BaseAlpha")
+src\client\Mascots\Dragonfly.luau:21:				Pixel.fade(wing, lift)
+src\client\Mascots\FlyingSquirrel.luau:32:			Pixel.fade(membrane, lift)
+src\client\Mascots\FlyingSaucer.luau:22:			Pixel.fade(beam, 0.28 + 0.24 * math.cos(t * 4))
+src\client\Mascots\GoldenEagle.luau:29:			Pixel.fade(wing, lift)
+src\client\Mascots\Macaw.luau:15:			Pixel.fade(wing, lift)
+src\client\Mascots\Ladybug.luau:32:			Pixel.fade(left, lift)
+src\client\Mascots\Ladybug.luau:33:			Pixel.fade(right, lift)
+src\client\Mascots\Monarch.luau:34:			Pixel.fade(left, lift)
+src\client\Mascots\Monarch.luau:35:			Pixel.fade(right, lift)
+src\client\Mascots\Owl.luau:28:			Pixel.fade(left, lift)
+src\client\Mascots\Owl.luau:29:			Pixel.fade(right, lift)
+src\client\Mascots\Phoenix.luau:28:			Pixel.fade(left, lift)
+src\client\Mascots\Phoenix.luau:29:			Pixel.fade(right, lift)
+src\client\Mascots\PrismOwl.luau:27:			Pixel.fade(wing, lift)
+src\client\Mascots\Pixel.luau:91:function Pixel.fade(layer: Instance, amount: number)
+src\client\Mascots\Pixel.luau:94:			local base = pixel:GetAttribute("BaseAlpha")
+src\client\Mascots\Pixel.luau:97:				pixel:SetAttribute("BaseAlpha", base)
+src\client\Mascots\Satellite.luau:17:			Pixel.fade(arrays, lift)
+src\client\Mascots\Satellite.luau:19:			Pixel.fade(signal, 0.5 + 0.5 * math.cos(t * 6))
+src\client\Mascots\Stork.luau:32:			Pixel.fade(wing, lift)
+src\client\Mascots\Thundercloud.luau:33:			Pixel.fade(glow, 0.5 + 0.5 * math.cos(t * 7))
+
+FullName                                                                     
+--------                                                                     
+C:\Users\janak\.rokit\bin\luau-lsp.exe                                       
+C:\Users\janak\.rokit\bin\lune.exe                                           
+C:\Users\janak\.rokit\bin\rojo.exe                                           
+C:\Users\janak\.rokit\bin\selene.exe                                         
+C:\Users\janak\.rokit\bin\stylua.exe                                         
+C:\Users\janak\.rokit\bin\wally.exe                                          
+C:\Users\janak\.rokit\tool-storage\johnnymorganz\luau-lsp\1.70.1\luau-lsp.exe
+C:\Users\janak\.rokit\tool-storage\johnnymorganz\stylua\2.5.2\stylua.exe     
+C:\Users\janak\.rokit\tool-storage\kampfkarren\selene\0.31.0\selene.exe      
+C:\Users\janak\.rokit\tool-storage\lune-org\lune\0.10.5\lune.exe             
+C:\Users\janak\.rokit\tool-storage\rojo-rbx\rojo\7.7.1\rojo.exe              
+C:\Users\janak\.rokit\tool-storage\upliftgames\wally\0.3.2\wally.exe         
+
+
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content src/client/Mascots/Satellite.luau,src/client/Mascots/init.luau
+$s=Get-Content src/client/Shop.luau; $s[420..571]
+rg -n '"'function .*box|function Kit.soft|function Kit.ring|function Kit.group' src/client/World/Art.luau src/client/Spectacles/Kit.luau
+& C:/Users/janak/.rokit/tool-storage/johnnymorganz/stylua/2.5.2/stylua.exe --check src tests" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 519ms:
+--!strict
+local Pixel = require(script.Parent.Pixel)
+
+return function(parent: Instance): (Frame, Pixel.Animate)
+	local model, part = Pixel.rig(parent, "#779FE2", "#343D86", "#D7EBFF", "#5FDEF3")
+
+	local arrays =
+		part(-24, -2, { "bbbbbb..........", "blabls....sblabb", "blabls....sblabb", "ssssss....ssssss" })
+	part(-7, -9, { "..llll.", ".lbabab", "lblblab", "sbbbbbs", ".sssss." })
+	local dish = part(-10, -21, { "l..a..", "ll..a.", ".llla.", "..s...", "..s..." })
+	local signal = part(1, -22, { "..l", "l.." }, 0.4)
+
+	return model,
+		Pixel.motion(function(t, energy, flinch, lift)
+			local bob = math.sin(t * 2.4) * 1.8 * energy
+			model.Position = UDim2.fromOffset(0, bob - 3 * lift + 4 * flinch)
+			Pixel.fade(arrays, lift)
+			dish.Rotation = math.sin(t * 2) * 10 - 8 * lift
+			Pixel.fade(signal, 0.5 + 0.5 * math.cos(t * 6))
+			model.Rotation = math.sin(t * 2) * 4 - lift * 8 + flinch * 12
+		end)
+end
+--!strict
+local Pixel = require(script.Pixel)
+local builders: { [string]: Pixel.Builder } = {
+	Capybara = require(script.Capybara),
+	SkyFrog = require(script.SkyFrog),
+	Snail = require(script.Snail),
+	Ladybug = require(script.Ladybug),
+	Squirrel = require(script.Squirrel),
+	Balloon = require(script.Balloon),
+	Monarch = require(script.Monarch),
+	Bumblebee = require(script.Bumblebee),
+	Owl = require(script.Owl),
+	PaperPlane = require(script.PaperPlane),
+	JellyPuff = require(script.JellyPuff),
+	Axolotl = require(script.Axolotl),
+	Dragonfly = require(script.Dragonfly),
+	Macaw = require(script.Macaw),
+	HotAirBalloon = require(script.HotAirBalloon),
+	CloudShiba = require(script.CloudShiba),
+	Albatross = require(script.Albatross),
+	Phoenix = require(script.Phoenix),
+	MoonFisher = require(script.MoonFisher),
+	BoneDragon = require(script.BoneDragon),
+	VoidCore = require(script.VoidCore),
+	RedBalloon = require(script.RedBalloon),
+	TungTungSahur = require(script.TungTungSahur),
+	AstralSovereign = require(script.AstralSovereign),
+	Krill = require(script.Krill),
+	FlyingSquirrel = require(script.FlyingSquirrel),
+	MossTurtle = require(script.MossTurtle),
+	NimbusAlpaca = require(script.NimbusAlpaca),
+	GoldenEagle = require(script.GoldenEagle),
+	Stork = require(script.Stork),
+	Airship = require(script.Airship),
+	PrismOwl = require(script.PrismOwl),
+	Satellite = require(script.Satellite),
+	Thundercloud = require(script.Thundercloud),
+	FlyingSaucer = require(script.FlyingSaucer),
+	SolarKoi = require(script.SolarKoi),
+	SkyWhale = require(script.SkyWhale),
+	SkyDragon = require(script.SkyDragon),
+	CometGecko = require(script.CometGecko),
+	StarAngler = require(script.StarAngler),
+	NoillirkPrime = require(script.NoillirkPrime),
+}
+return function(parent: Instance, id: string): (Frame, Pixel.Animate)
+	return (builders[id] or builders.Capybara)(parent)
+end
+			BackgroundColor3 = Theme.SlateRaised,
+			Font = Theme.Title,
+		})
+	end
+	-- Mouse wheels only scroll vertically; turn them into horizontal shelf scrolling.
+	strip.InputChanged:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseWheel then
+			scrollBy(-input.Position.Z * 120)
+		end
+	end)
+
+	-- Stage state.
+	local stageMascot: any = nil
+	local stageMode = "idle"
+	local stageClock = 0
+	local streaks: { Frame } = {}
+	local rays: { Frame } = {}
+	for i = 1, 28 do
+		local streak = Instance.new("Frame")
+		streak.BorderSizePixel = 0
+		streak.Visible = false
+		streak.Parent = spectacle
+		streaks[i] = streak
+	end
+	for i = 1, 12 do
+		local ray = Instance.new("Frame")
+		ray.BorderSizePixel = 0
+		ray.AnchorPoint = Vector2.new(0.5, 0)
+		ray.Visible = false
+		ray.Parent = spectacle
+		rays[i] = ray
+	end
+	local cosmicShade = Screen.frame(spectacle, {
+		Size = UDim2.fromScale(1, 1),
+		BackgroundTransparency = 1,
+		BackgroundColor3 = Color3.fromHex("#0B0F2A"),
+		ZIndex = 0,
+	})
+	local emoteTick: ((number) -> ())? = nil
+	local emoteModel: { animate: any, holder: Frame }? = nil
+	local emoteDef: any = nil
+
+	local function clearStage()
+		for _, child in showcase:GetChildren() do
+			child:Destroy()
+		end
+		stageMascot, emoteTick, emoteModel, emoteDef = nil, nil, nil, nil
+		for _, s in streaks do
+			s.Visible = false
+		end
+		for _, r in rays do
+			r.Visible = false
+		end
+		cosmicShade.BackgroundTransparency = 1
+	end
+
+	local function paintToggle()
+		Screen.buttonColors(
+			idleButton,
+			if stageMode == "idle" then Theme.LobbyCyan else Theme.LobbyNavy,
+			if stageMode == "idle" then Theme.LobbyNavy else Theme.InkOnDark
+		)
+		Screen.buttonColors(
+			climbButton,
+			if stageMode == "climb" then Theme.LobbyCyan else Theme.LobbyNavy,
+			if stageMode == "climb" then Theme.LobbyNavy else Theme.InkOnDark
+		)
+	end
+
+	local function showStage(item: Item)
+		clearStage()
+		stageClock = 0
+		idleButton.Visible = item.kind == "Mascot"
+		climbButton.Visible = item.kind == "Mascot"
+		playButton.Visible = item.kind == "Emote"
+		if item.kind == "Mascot" then
+			stageMascot = Mascot.create(showcase)
+			stageMascot.colors(if profile then profile.equippedSkin or "Sunrise" else "Sunrise", item.id)
+			local def = Catalog.mascot(item.id)
+			local trail = def.trail or { def.color }
+			for i, s in streaks do
+				s.BackgroundColor3 = if i % 3 == 0 then trail[1] else Color3.new(1, 1, 1)
+			end
+			for i, r in rays do
+				r.BackgroundColor3 = trail[(i % #trail) + 1]
+			end
+			paintToggle()
+		elseif item.kind == "Emote" then
+			emoteDef = Emotes.get(item.id)
+			local bubble = Screen.panel(showcase, {
+				Name = "Bubble",
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromScale(0.5, 0.46),
+				Size = UDim2.fromOffset(230, 210),
+				BackgroundColor3 = Color3.new(1, 1, 1),
+			}, Theme.Ink)
+			Ui.corner(10).Parent = bubble
+			local tail = Screen.frame(bubble, {
+				AnchorPoint = Vector2.new(0.5, 0),
+				Position = UDim2.new(0.5, 0, 1, -2),
+				Size = UDim2.fromOffset(18, 14),
+				BackgroundTransparency = 0,
+				BackgroundColor3 = Color3.new(1, 1, 1),
+			})
+			tail.Rotation = 45
+			local stageHolder =
+				Screen.frame(bubble, { Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromOffset(1, 1) })
+			Ui.make("UIScale", { Scale = 1.7, Parent = stageHolder })
+			local mascotHolder = Screen.frame(stageHolder, { Size = UDim2.fromOffset(1, 1) })
+			local _, animate = buildMascot(
+				mascotHolder,
+				if profile then profile.equippedMascot or "Capybara" else "Capybara"
+			)
+			emoteModel = { animate = animate, holder = mascotHolder }
+			emoteTick = EmoteArt.draw(stageHolder, item.id)
+			Screen.label(bubble, emoteDef.text, {
+				AnchorPoint = Vector2.new(0.5, 1),
+				Position = UDim2.new(0.5, 0, 1, -8),
+				Size = UDim2.new(1, -20, 0, 28),
+				Font = Theme.Title,
+				TextColor3 = Theme.Ink,
+				MaxTextSize = 22,
+			})
+		else
+			local frame = Screen.frame(
+				showcase,
+				{ Position = UDim2.fromScale(0.5, 0.45), Size = UDim2.fromOffset(1, 1) }
+			)
+			Ui.make("UIScale", { Scale = 2.6, Parent = frame })
+			Preview.add(frame, holder, item.kind, item.id, UDim2.fromOffset(0, 0))
+		end
+	end
+
+	idleButton.Activated:Connect(function()
+		stageMode = "idle"
+		paintToggle()
+	end)
+	climbButton.Activated:Connect(function()
+		stageMode = "climb"
+		stageClock = 0
+		paintToggle()
+	end)
+	playButton.Activated:Connect(function()
+		stageClock = 0
+	end)
+
+	-- Panel extras: nameplate preview for mascots, quick bar for emotes.
+	local function showExtra(item: Item)
+		for _, child in extra:GetChildren() do
+			child:Destroy()
+		end
+		extra.Size = UDim2.fromScale(1, 0)
+src/client/Spectacles/Kit.luau:57:function Kit.group(parent: Instance, x: number, y: number): Frame
+src/client/Spectacles/Kit.luau:61:function Kit.soft(
+src/client/Spectacles/Kit.luau:107:function Kit.ring(
+src/client/World/Art.luau:12:function Art.box(parent: Instance, x: number, y: number, w: number, h: number, color: Color3): Frame
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content src/client/World/Art.luau -TotalCount 38; rg -n 'GetChildren\\(|GetDescendants\\(|dt' src/client/Mascots/Capybara.luau; git diff -- src/client/Mascots/Pixel.luau; Get-ChildItem -Force | Select-Object -ExpandProperty Name" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 310ms:
+--!strict
+
+-- Time, band center relative to viewport center, viewport height, lightning intensity.
+export type Motion = (number, number, number, number) -> ()
+local Bands = require(script.Parent.Bands)
+local Art = {}
+
+local function rgb(hex: string): Color3
+	return Color3.fromHex(hex)
+end
+
+function Art.box(parent: Instance, x: number, y: number, w: number, h: number, color: Color3): Frame
+	local block = Instance.new("Frame")
+	block.BorderSizePixel = 0
+	block.BackgroundColor3 = color
+	block.Position = UDim2.fromOffset(x, y)
+	block.Size = UDim2.fromOffset(w, h)
+	block.Parent = parent
+	return block
+end
+
+local function shape(parent: Frame, x: number, y: number, scale: number?): Frame
+	local part = Art.box(parent, 0, 0, 1, 1, Color3.new())
+	part.BackgroundTransparency = 1
+	part.Position = UDim2.fromScale(x, y)
+	if scale then
+		local zoom = Instance.new("UIScale")
+		zoom.Scale = scale
+		zoom.Parent = part
+	end
+	return part
+end
+
+local function strip(parent: Frame, y: number, h: number, color: string): Frame
+	local block = Art.box(parent, 0, 0, 0, h, rgb(color))
+	block.Position = UDim2.fromScale(0, y)
+	block.Size = UDim2.new(1, 0, 0, h)
+	return block
+warning: in the working copy of 'app/src/client/Mascots/Pixel.luau', LF will be replaced by CRLF the next time Git touches it
+diff --git a/app/src/client/Mascots/Pixel.luau b/app/src/client/Mascots/Pixel.luau
+index 6a41d13..923e094 100644
+--- a/app/src/client/Mascots/Pixel.luau
++++ b/app/src/client/Mascots/Pixel.luau
+@@ -86,6 +86,21 @@ function Pixel.hinge(layer: Frame, x: number, y: number): Frame
+ 	return pivot
+ end
+ 
++-- Cross-fades a static pixel layer (e.g. folded wings) out while the organic spectacle wings fade in.
++-- amount 0 = as drawn, 1 = hidden. Each pixel's drawn transparency is cached on first call.
++function Pixel.fade(layer: Instance, amount: number)
++	for _, pixel in layer:GetDescendants() do
++		if pixel:IsA("Frame") then
++			local base = pixel:GetAttribute("BaseAlpha")
++			if base == nil then
++				base = pixel.BackgroundTransparency
++				pixel:SetAttribute("BaseAlpha", base)
++			end
++			pixel.BackgroundTransparency = base + (1 - base) * math.clamp(amount, 0, 1)
++		end
++	end
++end
++
+ -- pose(phase, energy, flinch, lift): lift eases 0 -> 1 while climbing or cheering so each mascot can
+ -- play its own ascent pose without a hard snap.
+ function Pixel.motion(pose: (number, number, number, number) -> ()): Animate
+build
+docs
+src
+tests
+tools
+.gitignore
+.styluaignore
+default.project.json
+rokit.toml
+selene.toml
+sourcemap.json
+stylua.toml
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -B 18 'Pixel\\.fade' src/client/Mascots/{Satellite,Dragonfly,Bumblebee}.luau; Get-Content src/client/Mascots/Dragonfly.luau" in C:\MONEY\NoillirkRoblox\app
+ exited 1 in 103ms:
+At line:2 char:56
++ rg -n -B 18 'Pixel\.fade' src/client/Mascots/{Satellite,Dragonfly,Bum ...
++                                                        ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingArgument
+ 
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content src/client/Mascots/Dragonfly.luau,src/client/Mascots/Bumblebee.luau,src/client/Mascots/FlyingSquirrel.luau' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 232ms:
+--!strict
+-- Dragonfly (CLOUD NINE): long segmented teal body, four veined wings, big glinting eyes.
+local Pixel = require(script.Parent.Pixel)
+
+return function(parent: Instance): (Frame, Pixel.Animate)
+	local model, part = Pixel.rig(parent, "#2FB7A4", "#1B6E6A", "#9FF0E6", "#C8F4FF")
+
+	local wings = {
+		part(-15, -15, { "aaaaaa.", "akaaaaa", ".aaaaa." }, 0.45),
+		part(6, -15, { ".aaaaaa", "aaaaaka", ".aaaaa." }, 0.45),
+		part(-15, -9, { ".aaaaa", "aaaaka" }, 0.3),
+		part(6, -9, { "aaaaa.", "akaaaa" }, 0.3),
+	}
+	local tail = Pixel.hinge(part(-30, 3, { "sbsbsbsbsb" }), 0, 4)
+	part(0, 0, { ".bbb.", "bbbbb", ".bbb." })
+	local eyes = part(15, -3, { ".ll.", "lkkl", "llll", ".ll." })
+
+	return model,
+		Pixel.motion(function(t, _energy, flinch, lift)
+			for _, wing in wings do
+				Pixel.fade(wing, lift)
+			end
+			tail.Rotation = math.sin(t * 1.4) * 4 - flinch * 8
+			eyes.Position = UDim2.fromOffset(15, -3 + math.sin(t * 2))
+		end)
+end
+--!strict
+-- Bumblebee (KITE): gold and black striped body, small dark head, clear paired wings.
+local Pixel = require(script.Parent.Pixel)
+
+return function(parent: Instance): (Frame, Pixel.Animate)
+	local model, part = Pixel.rig(parent, "#F2C230", "#B88A12", "#FFF1B8", "#CFEFFF")
+
+	local back = part(-12, -18, { ".aa.", "aaaa", "aaaa", ".aa." }, 0.35)
+	local front = part(0, -18, { ".aa.", "aaaa", "aaaa", ".aa." }, 0.35)
+	local body = Pixel.hinge(
+		part(-18, -6, {
+			"..bbkkbbkkb..",
+			".bbbkkbbkkbb.",
+			"bbbbkkbbkkbbb",
+			"bbbbkkbbkkbbb",
+			".bbbkkbbkkbb.",
+			"..bbkkbbkkb..",
+		}),
+		0,
+		3
+	)
+	part(-21, 3, { "k" })
+	part(18, -3, { ".kkk", "kwkk", "kkkk", ".kkk" })
+	part(24, -9, { "k.k", ".k." })
+
+	return model,
+		Pixel.motion(function(_t, _energy, flinch, lift)
+			Pixel.fade(back, lift)
+			Pixel.fade(front, lift)
+			body.Rotation = -lift * 8 + flinch * 6
+		end)
+end
+--!strict
+local Pixel = require(script.Parent.Pixel)
+
+return function(parent: Instance): (Frame, Pixel.Animate)
+	local model, part = Pixel.rig(parent, "#BF895F", "#754B42", "#F9C797", "#945F75")
+
+	local tail = part(-24, -13, {
+		".ss...",
+		"slls..",
+		"sblbs.",
+		".sbbbs",
+		"..sbbb",
+		"...sss",
+	})
+	local membrane =
+		part(-18, -6, { "l.........l.", "bba.....abb.", ".baa...aab..", "..baaaaab...", "...sssss...." })
+	part(-9, -19, {
+		"ll...ll",
+		"lbs.sbl",
+		".blblb.",
+		"lkwlwkl",
+		"blwwwwb",
+		".bwlwb.",
+		"..bbb..",
+		"..s.s..",
+	})
+
+	return model,
+		Pixel.motion(function(t, energy, flinch, lift)
+			local bob = math.sin(t * 2.8) * 2.8 * energy
+			model.Position = UDim2.fromOffset(0, bob - 5 * lift + 3 * flinch)
+			Pixel.fade(membrane, lift)
+			tail.Rotation = math.sin(t * 2.4) * 8 - 14 * lift
+			model.Rotation = math.sin(t * 2) * 3 + 7 * flinch
+		end)
+end
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+apply patch
+patch: completed
+C:\MONEY\NoillirkRoblox\app\src\client\Mascot.luau
+C:\MONEY\NoillirkRoblox\app\src\client\Mascots\Pixel.luau
+C:\MONEY\NoillirkRoblox\app\src\client\Mascots\Satellite.luau
+diff --git a/app/src/client/Mascot.luau b/app/src/client/Mascot.luau
+index b066ea788ee11f52b4d35f2330e5a23913211c64..4b89a3a6d2248a0277eecf57f59a8a6f91d8f1bc
+--- a/app/src/client/Mascot.luau
++++ b/app/src/client/Mascot.luau
+@@ -5,6 +5,7 @@
+ local Catalog = require(Shared.Catalog)
+ local buildMascot = require(script.Parent.Mascots)
+ local MascotSpectacle = require(script.Parent.MascotSpectacle)
++local Pixel = require(script.Parent.Mascots.Pixel)
+ local buildBalloons = require(script.Parent.Balloons)
+ local Art = require(script.Parent.World.Art)
+ local Emotes = require(script.Parent.Emotes)
+@@ -40,23 +41,18 @@
+ }
+ 
+ local function frozenWings(model: Frame, id: string): ((number) -> ())?
+-	if not FOLDED_WINGS[id] then
+-		return nil
+-	end
+-	local pixels: { { frame: Frame, base: number } } = {}
+-	for _, child in model:GetDescendants() do
+-		if child:IsA("Frame") then
+-			local base = child:GetAttribute("BaseAlpha")
+-			if typeof(base) == "number" then
+-				table.insert(pixels, { frame = child, base = base })
++	if id == "Satellite" then
++		local arrays = model:FindFirstChild("SolarArrays")
++		if arrays then
++			return function(alpha)
++				Pixel.fade(arrays, alpha)
+ 			end
+ 		end
+ 	end
+-	return function(alpha: number)
+-		for _, pixel in pixels do
+-			pixel.frame.BackgroundTransparency = pixel.base + (1 - pixel.base) * alpha
+-		end
++	if not FOLDED_WINGS[id] then
++		return nil
+ 	end
++	return Pixel.frozenFade(model)
+ end
+ 
+ function Mascot.create(parent: Instance)
+@@ -194,7 +190,7 @@
+ 			end
+ 			count = math.clamp(value, 0, 4)
+ 		end,
+-		update = function(climb: number, dt: number, time: number, center: number)
++		update = function(climb: number, dt: number, time: number, center: number, previewClimb: boolean?)
+ 			elapsed = time
+ 			local emoteTime = time - emoteAt
+ 			local emoting = emote ~= nil and emoteTime < emote.duration
+@@ -204,10 +200,14 @@
+ 			end
+ 			emoteScale.Scale = 1
+ 			local climbTarget = if climb > 3 then math.clamp(0.45 + climb / 150, 0.45, 1) else 0
+-			if Screen.reduceMotion and time < stillClimbUntil then
+-				climbTarget = 1
++			if Screen.reduceMotion and previewClimb ~= nil then
++				lastClimb = if previewClimb then 1 else 0
++			else
++				if Screen.reduceMotion and time < stillClimbUntil then
++					climbTarget = 1
++				end
++				lastClimb += (climbTarget - lastClimb) * (1 - math.exp(-math.clamp(dt, 0, 1 / 15) * 7.5))
+ 			end
+-			lastClimb += (climbTarget - lastClimb) * (1 - math.exp(-math.clamp(dt, 0, 1 / 15) * 7.5))
+ 			spectacle.update(dt, time, lastClimb)
+ 			local visibleBalloons = if crowned or (spectacle.ownsSky and lastClimb > 0.05) then 0 else count
+ 			if Screen.reduceMotion then
+diff --git a/app/src/client/Mascots/Pixel.luau b/app/src/client/Mascots/Pixel.luau
+index 923e0949fa7573f17213b74ed34c2eb475adad7e..b84cee0b5cc420381f20522486cd98a2369a8784
+--- a/app/src/client/Mascots/Pixel.luau
++++ b/app/src/client/Mascots/Pixel.luau
+@@ -8,6 +8,22 @@
+ export type Animate = (number, State) -> ()
+ export type Builder = (Instance) -> (Frame, Animate)
+ 
++type FadePixel = { frame: Frame, base: number }
++type FadeLayer = { pixels: { FadePixel }, used: boolean }
++local fadeLayers: { [Instance]: FadeLayer } = setmetatable({}, { __mode = "k" })
++
++local function cacheLayer(layer: Instance): FadeLayer
++	local pixels: { FadePixel } = {}
++	for _, child in layer:GetDescendants() do
++		if child:IsA("Frame") then
++			table.insert(pixels, { frame = child, base = child.BackgroundTransparency })
++		end
++	end
++	local cached = { pixels = pixels, used = false }
++	fadeLayers[layer] = cached
++	return cached
++end
++
+ function Pixel.rig(parent: Instance, body: string, shade: string, light: string, accent: string)
+ 	local model = Screen.frame(parent, { Size = UDim2.fromOffset(1, 1) })
+ 	local palette = {
+@@ -72,6 +88,7 @@
+ 				end
+ 			end
+ 		end
++		cacheLayer(layer)
+ 		return layer
+ 	end
+ 	return model, part
+@@ -87,16 +104,28 @@
+ end
+ 
+ -- Cross-fades a static pixel layer (e.g. folded wings) out while the organic spectacle wings fade in.
+--- amount 0 = as drawn, 1 = hidden. Each pixel's drawn transparency is cached on first call.
++-- amount 0 = as drawn, 1 = hidden.
+ function Pixel.fade(layer: Instance, amount: number)
+-	for _, pixel in layer:GetDescendants() do
+-		if pixel:IsA("Frame") then
+-			local base = pixel:GetAttribute("BaseAlpha")
+-			if base == nil then
+-				base = pixel.BackgroundTransparency
+-				pixel:SetAttribute("BaseAlpha", base)
+-			end
+-			pixel.BackgroundTransparency = base + (1 - base) * math.clamp(amount, 0, 1)
++	local cached = fadeLayers[layer] or cacheLayer(layer)
++	cached.used = true
++	local alpha = math.clamp(amount, 0, 1)
++	for _, pixel in cached.pixels do
++		pixel.frame.BackgroundTransparency = pixel.base + (1 - pixel.base) * alpha
++	end
++end
++
++-- Capture the layers the builder fades after applying its static idle pose.
++function Pixel.frozenFade(model: Frame): (number) -> ()
++	local layers: { Instance } = {}
++	for _, layer in model:GetDescendants() do
++		local cached = fadeLayers[layer]
++		if cached and cached.used then
++			table.insert(layers, layer)
++		end
++	end
++	return function(alpha)
++		for _, layer in layers do
++			Pixel.fade(layer, alpha)
+ 		end
+ 	end
+ end
+diff --git a/app/src/client/Mascots/Satellite.luau b/app/src/client/Mascots/Satellite.luau
+index a47e3442c1a4f9334aa51ef1a16a4de620c94c72..eed2cef52d392928049f5f822cd9bd43ee3cb081
+--- a/app/src/client/Mascots/Satellite.luau
++++ b/app/src/client/Mascots/Satellite.luau
+@@ -6,6 +6,7 @@
+ 
+ 	local arrays =
+ 		part(-24, -2, { "bbbbbb..........", "blabls....sblabb", "blabls....sblabb", "ssssss....ssssss" })
++	arrays.Name = "SolarArrays"
+ 	part(-7, -9, { "..llll.", ".lbabab", "lblblab", "sbbbbbs", ".sssss." })
+ 	local dish = part(-10, -21, { "l..a..", "ll..a.", ".llla.", "..s...", "..s..." })
+ 	local signal = part(1, -22, { "..l", "l.." }, 0.4)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+apply patch
+patch: completed
+C:\MONEY\NoillirkRoblox\app\src\client\Banner.luau
+C:\MONEY\NoillirkRoblox\app\src\client\Mascots\Phoenix.luau
+C:\MONEY\NoillirkRoblox\app\src\client\Shop.luau
+C:\MONEY\NoillirkRoblox\app\tests\Catalog.spec.luau
+diff --git a/app/src/client/Banner.luau b/app/src/client/Banner.luau
+index 9c2f3581fb2e775e537c855bf797d54df1c98437..a87db2a5d295fb840cad6c082c1f3ff7435cbe4f
+--- a/app/src/client/Banner.luau
++++ b/app/src/client/Banner.luau
+@@ -30,12 +30,26 @@
+ local live: { Live } = {}
+ local connection: RBXScriptConnection? = nil
+ 
++local function visibleInTree(plate: Frame): boolean
++	local ancestor: Instance? = plate
++	while ancestor do
++		if ancestor:IsA("GuiObject") and not ancestor.Visible then
++			return false
++		end
++		if ancestor:IsA("LayerCollector") and not ancestor.Enabled then
++			return false
++		end
++		ancestor = ancestor.Parent
++	end
++	return true
++end
++
+ local function step(dt: number)
+ 	if Screen.reduceMotion then
+ 		return
+ 	end
+ 	for _, entry in live do
+-		if not entry.plate.Visible or entry.plate.AbsoluteSize.X <= 0 then
++		if entry.plate.AbsoluteSize.X <= 0 or not visibleInTree(entry.plate) then
+ 			continue
+ 		end
+ 		entry.elapsed += dt
+@@ -1160,13 +1174,18 @@
+ 		}, "#A0EBF6")
+ 	elseif def.id == "TungTungSahur" then
+ 		for i, look in
+-			{ { "#F2D24B", 16, 7 }, { "#7FB7E8", 16, 9 }, { "#E85A4F", 14, 8 }, { "#8E9AA8", 16, 10 } }
++			{
++				{ color = "#F2D24B", width = 16, height = 7 },
++				{ color = "#7FB7E8", width = 16, height = 9 },
++				{ color = "#E85A4F", width = 14, height = 8 },
++				{ color = "#8E9AA8", width = 16, height = 10 },
++			}
+ 		do
+ 			local prop = makeBox(
+ 				art,
+ 				UDim2.fromScale(0, 0),
+-				UDim2.fromOffset(look[2], look[3]),
+-				Color3.fromHex(look[1]),
++				UDim2.fromOffset(look.width, look.height),
++				Color3.fromHex(look.color),
+ 				0,
+ 				0.5,
+ 				1
+@@ -1183,7 +1202,7 @@
+ 			)
+ 			makeBox(
+ 				prop,
+-				UDim2.fromOffset(look[2] - 6, 2),
++				UDim2.fromOffset(look.width - 6, 2),
+ 				UDim2.fromOffset(2, 2),
+ 				Color3.fromHex("#1A1012"),
+ 				0,
+@@ -1195,7 +1214,7 @@
+ 			-- They bob in place and spin, as if just smacked.
+ 			table.insert(
+ 				particles,
+-				{ frame = prop, seed = seed, dx = 0, dy = 0, baseH = look[3], wobble = 40, bob = 4 }
++				{ frame = prop, seed = seed, dx = 0, dy = 0, baseH = look.height, wobble = 40, bob = 4 }
+ 			)
+ 		end
+ 		for i = 1, 3 do
+diff --git a/app/src/client/Mascot.luau b/app/src/client/Mascot.luau
+index b066ea788ee11f52b4d35f2330e5a23913211c64..4b89a3a6d2248a0277eecf57f59a8a6f91d8f1bc
+--- a/app/src/client/Mascot.luau
++++ b/app/src/client/Mascot.luau
+@@ -5,6 +5,7 @@
+ local Catalog = require(Shared.Catalog)
+ local buildMascot = require(script.Parent.Mascots)
+ local MascotSpectacle = require(script.Parent.MascotSpectacle)
++local Pixel = require(script.Parent.Mascots.Pixel)
+ local buildBalloons = require(script.Parent.Balloons)
+ local Art = require(script.Parent.World.Art)
+ local Emotes = require(script.Parent.Emotes)
+@@ -40,23 +41,18 @@
+ }
+ 
+ local function frozenWings(model: Frame, id: string): ((number) -> ())?
+-	if not FOLDED_WINGS[id] then
+-		return nil
+-	end
+-	local pixels: { { frame: Frame, base: number } } = {}
+-	for _, child in model:GetDescendants() do
+-		if child:IsA("Frame") then
+-			local base = child:GetAttribute("BaseAlpha")
+-			if typeof(base) == "number" then
+-				table.insert(pixels, { frame = child, base = base })
++	if id == "Satellite" then
++		local arrays = model:FindFirstChild("SolarArrays")
++		if arrays then
++			return function(alpha)
++				Pixel.fade(arrays, alpha)
+ 			end
+ 		end
+ 	end
+-	return function(alpha: number)
+-		for _, pixel in pixels do
+-			pixel.frame.BackgroundTransparency = pixel.base + (1 - pixel.base) * alpha
+-		end
++	if not FOLDED_WINGS[id] then
++		return nil
+ 	end
++	return Pixel.frozenFade(model)
+ end
+ 
+ function Mascot.create(parent: Instance)
+@@ -194,7 +190,7 @@
+ 			end
+ 			count = math.clamp(value, 0, 4)
+ 		end,
+-		update = function(climb: number, dt: number, time: number, center: number)
++		update = function(climb: number, dt: number, time: number, center: number, previewClimb: boolean?)
+ 			elapsed = time
+ 			local emoteTime = time - emoteAt
+ 			local emoting = emote ~= nil and emoteTime < emote.duration
+@@ -204,10 +200,14 @@
+ 			end
+ 			emoteScale.Scale = 1
+ 			local climbTarget = if climb > 3 then math.clamp(0.45 + climb / 150, 0.45, 1) else 0
+-			if Screen.reduceMotion and time < stillClimbUntil then
+-				climbTarget = 1
++			if Screen.reduceMotion and previewClimb ~= nil then
++				lastClimb = if previewClimb then 1 else 0
++			else
++				if Screen.reduceMotion and time < stillClimbUntil then
++					climbTarget = 1
++				end
++				lastClimb += (climbTarget - lastClimb) * (1 - math.exp(-math.clamp(dt, 0, 1 / 15) * 7.5))
+ 			end
+-			lastClimb += (climbTarget - lastClimb) * (1 - math.exp(-math.clamp(dt, 0, 1 / 15) * 7.5))
+ 			spectacle.update(dt, time, lastClimb)
+ 			local visibleBalloons = if crowned or (spectacle.ownsSky and lastClimb > 0.05) then 0 else count
+ 			if Screen.reduceMotion then
+diff --git a/app/src/client/Mascots/Phoenix.luau b/app/src/client/Mascots/Phoenix.luau
+index ee0954920933116ae0ee467f7ccf683515d29679..afee2b40dcde1ce31dc051d93866a300be0f6c69
+--- a/app/src/client/Mascots/Phoenix.luau
++++ b/app/src/client/Mascots/Phoenix.luau
+@@ -20,6 +20,7 @@
+ 		"...ssb....",
+ 	})
+ 	local flames = part(-6, 6, { ".lal.", "llaal", ".lal.", "..a.." }, 0.15)
++	local flamePixels = flames:GetChildren()
+ 	part(-9, -6, { ".bbbb.", "bbllbb", "bbllbb", ".bbbb." })
+ 	local crest = part(-3, -21, { "a.a..", ".aaa.", "..bb.", ".bkbg", "..bbg" })
+ 
+@@ -28,8 +29,9 @@
+ 			Pixel.fade(left, lift)
+ 			Pixel.fade(right, lift)
+ 			flames.Position = UDim2.fromOffset(-6, 6 + math.sin(t * 8) * (1 + lift))
+-			for _, pixel in flames:GetChildren() do
+-				(pixel :: Frame).BackgroundTransparency = 0.1 + 0.3 * (0.5 + 0.5 * math.sin(t * 11))
++			local transparency = 0.1 + 0.3 * (0.5 + 0.5 * math.sin(t * 11))
++			for _, pixel in flamePixels do
++				(pixel :: Frame).BackgroundTransparency = transparency
+ 			end
+ 			crest.Position = UDim2.fromOffset(-3, -21 + flinch * 2)
+ 		end)
+diff --git a/app/src/client/Mascots/Pixel.luau b/app/src/client/Mascots/Pixel.luau
+index 923e0949fa7573f17213b74ed34c2eb475adad7e..b84cee0b5cc420381f20522486cd98a2369a8784
+--- a/app/src/client/Mascots/Pixel.luau
++++ b/app/src/client/Mascots/Pixel.luau
+@@ -8,6 +8,22 @@
+ export type Animate = (number, State) -> ()
+ export type Builder = (Instance) -> (Frame, Animate)
+ 
++type FadePixel = { frame: Frame, base: number }
++type FadeLayer = { pixels: { FadePixel }, used: boolean }
++local fadeLayers: { [Instance]: FadeLayer } = setmetatable({}, { __mode = "k" })
++
++local function cacheLayer(layer: Instance): FadeLayer
++	local pixels: { FadePixel } = {}
++	for _, child in layer:GetDescendants() do
++		if child:IsA("Frame") then
++			table.insert(pixels, { frame = child, base = child.BackgroundTransparency })
++		end
++	end
++	local cached = { pixels = pixels, used = false }
++	fadeLayers[layer] = cached
++	return cached
++end
++
+ function Pixel.rig(parent: Instance, body: string, shade: string, light: string, accent: string)
+ 	local model = Screen.frame(parent, { Size = UDim2.fromOffset(1, 1) })
+ 	local palette = {
+@@ -72,6 +88,7 @@
+ 				end
+ 			end
+ 		end
++		cacheLayer(layer)
+ 		return layer
+ 	end
+ 	return model, part
+@@ -87,16 +104,28 @@
+ end
+ 
+ -- Cross-fades a static pixel layer (e.g. folded wings) out while the organic spectacle wings fade in.
+--- amount 0 = as drawn, 1 = hidden. Each pixel's drawn transparency is cached on first call.
++-- amount 0 = as drawn, 1 = hidden.
+ function Pixel.fade(layer: Instance, amount: number)
+-	for _, pixel in layer:GetDescendants() do
+-		if pixel:IsA("Frame") then
+-			local base = pixel:GetAttribute("BaseAlpha")
+-			if base == nil then
+-				base = pixel.BackgroundTransparency
+-				pixel:SetAttribute("BaseAlpha", base)
+-			end
+-			pixel.BackgroundTransparency = base + (1 - base) * math.clamp(amount, 0, 1)
++	local cached = fadeLayers[layer] or cacheLayer(layer)
++	cached.used = true
++	local alpha = math.clamp(amount, 0, 1)
++	for _, pixel in cached.pixels do
++		pixel.frame.BackgroundTransparency = pixel.base + (1 - pixel.base) * alpha
++	end
++end
++
++-- Capture the layers the builder fades after applying its static idle pose.
++function Pixel.frozenFade(model: Frame): (number) -> ()
++	local layers: { Instance } = {}
++	for _, layer in model:GetDescendants() do
++		local cached = fadeLayers[layer]
++		if cached and cached.used then
++			table.insert(layers, layer)
++		end
++	end
++	return function(alpha)
++		for _, layer in layers do
++			Pixel.fade(layer, alpha)
+ 		end
+ 	end
+ end
+diff --git a/app/src/client/Mascots/Satellite.luau b/app/src/client/Mascots/Satellite.luau
+index a47e3442c1a4f9334aa51ef1a16a4de620c94c72..eed2cef52d392928049f5f822cd9bd43ee3cb081
+--- a/app/src/client/Mascots/Satellite.luau
++++ b/app/src/client/Mascots/Satellite.luau
+@@ -6,6 +6,7 @@
+ 
+ 	local arrays =
+ 		part(-24, -2, { "bbbbbb..........", "blabls....sblabb", "blabls....sblabb", "ssssss....ssssss" })
++	arrays.Name = "SolarArrays"
+ 	part(-7, -9, { "..llll.", ".lbabab", "lblblab", "sbbbbbs", ".sssss." })
+ 	local dish = part(-10, -21, { "l..a..", "ll..a.", ".llla.", "..s...", "..s..." })
+ 	local signal = part(1, -22, { "..l", "l.." }, 0.4)
+diff --git a/app/src/client/Shop.luau b/app/src/client/Shop.luau
+index e4bf59786d5fb6edf50d9235b2f82c1b3b703f06..e4c745040298bb86b6ba0c3a68cff6f0f83c792e
+--- a/app/src/client/Shop.luau
++++ b/app/src/client/Shop.luau
+@@ -459,12 +459,14 @@
+ 	local emoteTick: ((number) -> ())? = nil
+ 	local emoteModel: { animate: any, holder: Frame }? = nil
+ 	local emoteDef: any = nil
++	local emoteInStaticPose = false
+ 
+ 	local function clearStage()
+ 		for _, child in showcase:GetChildren() do
+ 			child:Destroy()
+ 		end
+ 		stageMascot, emoteTick, emoteModel, emoteDef = nil, nil, nil, nil
++		emoteInStaticPose = false
+ 		for _, s in streaks do
+ 			s.Visible = false
+ 		end
+@@ -876,7 +878,9 @@
+ 			for _, gradient in shelfGradients do
+ 				gradient.Offset = offset
+ 			end
+-			stageClock += dt
++			if not (emoteModel and Screen.reduceMotion) then
++				stageClock += dt
++			end
+ 			local stageSize = stage.AbsoluteSize
+ 			local center = stageSize.Y * 0.62
+ 			if stageMascot then
+@@ -885,12 +889,12 @@
+ 				-- Reduce Motion still shows the static climb pose; only the moving wind streaks stop.
+ 				local climbing = stageMode == "climb"
+ 				local cycle = stageClock % 3.2
+-				if climbing and cycle < dt then
++				if climbing and not Screen.reduceMotion and cycle < dt then
+ 					stageMascot.setCount(3, false, 4)
+ 				end
+ 				-- Keep stage scale balanced so wide spectacles (Phoenix wings, Void Core disk) fill the sky cleanly.
+ 				stageMascot.layout(math.clamp(stageSize.Y / 270, 0.9, 1.85))
+-				stageMascot.update(if climbing then 400 else 0, dt, stageClock, center)
++				stageMascot.update(if climbing then 400 else 0, dt, stageClock, center, climbing)
+ 				-- Wind streaks stream downward; character-specific climb spectacles run inside stageMascot.
+ 				local streakCount = if climbing and not Screen.reduceMotion
+ 					then math.min(#streaks, 8 + rank * 3)
+@@ -912,18 +916,31 @@
+ 				local night = if climbing and rank >= 6 then 0.38 else 0
+ 				cosmicShade.BackgroundTransparency = 1 - night
+ 			elseif emoteModel and emoteDef then
++				if Screen.reduceMotion then
++					if not emoteInStaticPose then
++						emoteModel.holder.Position = UDim2.fromOffset(0, 0)
++						emoteModel.holder.Rotation = 0
++						emoteModel.animate(0, "idle")
++						if emoteTick then
++							emoteTick(0.3)
++						end
++						emoteInStaticPose = true
++					end
++					return
++				end
++				emoteInStaticPose = false
+ 				local duration = emoteDef.duration
+ 				local t = stageClock
+ 				local playing = t < duration + 0.6
+ 				local dx, dy, rotation = 0, 0, 0
+-				if playing and not Screen.reduceMotion then
++				if playing then
+ 					dx, dy, rotation = Emotes.pose(emoteDef.motion, t, duration)
+ 				end
+ 				emoteModel.holder.Position = UDim2.fromOffset(dx, dy)
+ 				emoteModel.holder.Rotation = rotation
+ 				emoteModel.animate(dt, if t < duration then "cheer" else "idle")
+ 				if emoteTick then
+-					emoteTick(if Screen.reduceMotion then 0.3 else t)
++					emoteTick(t)
+ 				end
+ 				if t > duration + 1.6 then
+ 					stageClock = 0 -- loop the preview
+diff --git a/app/tests/Catalog.spec.luau b/app/tests/Catalog.spec.luau
+index 44af8107efd3c37b9fb9eab2f8886cc0bb84ad8f..c3862caae2a6d8ad76999a43aa1724d8320db110
+--- a/app/tests/Catalog.spec.luau
++++ b/app/tests/Catalog.spec.luau
+@@ -12,19 +12,20 @@
+ })
+ local Config = loadConfig()
+ 
+-local roster = {
+-	{ "GROUNDED", 6000, { "Capybara", "Krill", "SkyFrog", "Snail", "Ladybug", "Squirrel" } },
+-	{ "TREETOP", 15000, { "FlyingSquirrel", "Bumblebee", "Balloon", "Monarch", "MossTurtle" } },
+-	{ "KITE", 25000, { "Macaw", "HotAirBalloon", "Dragonfly", "PaperPlane", "Owl", "NimbusAlpaca" } },
++type Tier = { rarity: string, price: number, ids: { string } }
++local roster: { Tier } = {
++	{ rarity = "GROUNDED", price = 6000, ids = { "Capybara", "Krill", "SkyFrog", "Snail", "Ladybug", "Squirrel" } },
++	{ rarity = "TREETOP", price = 15000, ids = { "FlyingSquirrel", "Bumblebee", "Balloon", "Monarch", "MossTurtle" } },
++	{ rarity = "KITE", price = 25000, ids = { "Macaw", "HotAirBalloon", "Dragonfly", "PaperPlane", "Owl", "NimbusAlpaca" } },
+ 	{
+-		"CLOUD NINE",
+-		40000,
+-		{ "GoldenEagle", "Stork", "Airship", "JellyPuff", "Axolotl", "CloudShiba", "PrismOwl" },
++		rarity = "CLOUD NINE",
++		price = 40000,
++		ids = { "GoldenEagle", "Stork", "Airship", "JellyPuff", "Axolotl", "CloudShiba", "PrismOwl" },
+ 	},
+-	{ "JET STREAM", 60000, { "Satellite", "Thundercloud", "FlyingSaucer", "Albatross", "SolarKoi" } },
+-	{ "SKY HIGH", 90000, { "Phoenix", "SkyWhale", "SkyDragon", "CometGecko" } },
+-	{ "OVER THE MOON", 120000, { "VoidCore", "MoonFisher", "BoneDragon", "StarAngler", "RedBalloon" } },
+-	{ "TRUE NOILLIRK", 250000, { "NoillirkPrime", "AstralSovereign", "TungTungSahur" } },
++	{ rarity = "JET STREAM", price = 60000, ids = { "Satellite", "Thundercloud", "FlyingSaucer", "Albatross", "SolarKoi" } },
++	{ rarity = "SKY HIGH", price = 90000, ids = { "Phoenix", "SkyWhale", "SkyDragon", "CometGecko" } },
++	{ rarity = "OVER THE MOON", price = 120000, ids = { "VoidCore", "MoonFisher", "BoneDragon", "StarAngler", "RedBalloon" } },
++	{ rarity = "TRUE NOILLIRK", price = 250000, ids = { "NoillirkPrime", "AstralSovereign", "TungTungSahur" } },
+ }
+ 
+ local knownRarities = {}
+@@ -44,7 +45,7 @@
+ 
+ local index = 0
+ for _, tier in roster do
+-	local rarity, price, ids = tier[1], tier[2], tier[3]
++	local rarity, price, ids = tier.rarity, tier.price, tier.ids
+ 	for _, id in ids do
+ 		index += 1
+ 		local mascot = assert(byId[id], `Missing mascot {id}`)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+The reduced-motion shop preview now takes its climb pose directly from the selected mode, and the emote clock pauses. I’ll finish moving the VIP streaks and rays into the shared budget, then run the gates.
+hook: PreToolUse
+hook: PreToolUse Completed
+apply patch
+patch: completed
+C:\MONEY\NoillirkRoblox\app\src\client\Spectacles\TungTungSahur.luau
+diff --git a/app/src/client/Banner.luau b/app/src/client/Banner.luau
+index 9c2f3581fb2e775e537c855bf797d54df1c98437..a87db2a5d295fb840cad6c082c1f3ff7435cbe4f
+--- a/app/src/client/Banner.luau
++++ b/app/src/client/Banner.luau
+@@ -30,12 +30,26 @@
+ local live: { Live } = {}
+ local connection: RBXScriptConnection? = nil
+ 
++local function visibleInTree(plate: Frame): boolean
++	local ancestor: Instance? = plate
++	while ancestor do
++		if ancestor:IsA("GuiObject") and not ancestor.Visible then
++			return false
++		end
++		if ancestor:IsA("LayerCollector") and not ancestor.Enabled then
++			return false
++		end
++		ancestor = ancestor.Parent
++	end
++	return true
++end
++
+ local function step(dt: number)
+ 	if Screen.reduceMotion then
+ 		return
+ 	end
+ 	for _, entry in live do
+-		if not entry.plate.Visible or entry.plate.AbsoluteSize.X <= 0 then
++		if entry.plate.AbsoluteSize.X <= 0 or not visibleInTree(entry.plate) then
+ 			continue
+ 		end
+ 		entry.elapsed += dt
+@@ -1160,13 +1174,18 @@
+ 		}, "#A0EBF6")
+ 	elseif def.id == "TungTungSahur" then
+ 		for i, look in
+-			{ { "#F2D24B", 16, 7 }, { "#7FB7E8", 16, 9 }, { "#E85A4F", 14, 8 }, { "#8E9AA8", 16, 10 } }
++			{
++				{ color = "#F2D24B", width = 16, height = 7 },
++				{ color = "#7FB7E8", width = 16, height = 9 },
++				{ color = "#E85A4F", width = 14, height = 8 },
++				{ color = "#8E9AA8", width = 16, height = 10 },
++			}
+ 		do
+ 			local prop = makeBox(
+ 				art,
+ 				UDim2.fromScale(0, 0),
+-				UDim2.fromOffset(look[2], look[3]),
+-				Color3.fromHex(look[1]),
++				UDim2.fromOffset(look.width, look.height),
++				Color3.fromHex(look.color),
+ 				0,
+ 				0.5,
+ 				1
+@@ -1183,7 +1202,7 @@
+ 			)
+ 			makeBox(
+ 				prop,
+-				UDim2.fromOffset(look[2] - 6, 2),
++				UDim2.fromOffset(look.width - 6, 2),
+ 				UDim2.fromOffset(2, 2),
+ 				Color3.fromHex("#1A1012"),
+ 				0,
+@@ -1195,7 +1214,7 @@
+ 			-- They bob in place and spin, as if just smacked.
+ 			table.insert(
+ 				particles,
+-				{ frame = prop, seed = seed, dx = 0, dy = 0, baseH = look[3], wobble = 40, bob = 4 }
++				{ frame = prop, seed = seed, dx = 0, dy = 0, baseH = look.height, wobble = 40, bob = 4 }
+ 			)
+ 		end
+ 		for i = 1, 3 do
+diff --git a/app/src/client/Mascot.luau b/app/src/client/Mascot.luau
+index b066ea788ee11f52b4d35f2330e5a23913211c64..4b89a3a6d2248a0277eecf57f59a8a6f91d8f1bc
+--- a/app/src/client/Mascot.luau
++++ b/app/src/client/Mascot.luau
+@@ -5,6 +5,7 @@
+ local Catalog = require(Shared.Catalog)
+ local buildMascot = require(script.Parent.Mascots)
+ local MascotSpectacle = require(script.Parent.MascotSpectacle)
++local Pixel = require(script.Parent.Mascots.Pixel)
+ local buildBalloons = require(script.Parent.Balloons)
+ local Art = require(script.Parent.World.Art)
+ local Emotes = require(script.Parent.Emotes)
+@@ -40,23 +41,18 @@
+ }
+ 
+ local function frozenWings(model: Frame, id: string): ((number) -> ())?
+-	if not FOLDED_WINGS[id] then
+-		return nil
+-	end
+-	local pixels: { { frame: Frame, base: number } } = {}
+-	for _, child in model:GetDescendants() do
+-		if child:IsA("Frame") then
+-			local base = child:GetAttribute("BaseAlpha")
+-			if typeof(base) == "number" then
+-				table.insert(pixels, { frame = child, base = base })
++	if id == "Satellite" then
++		local arrays = model:FindFirstChild("SolarArrays")
++		if arrays then
++			return function(alpha)
++				Pixel.fade(arrays, alpha)
+ 			end
+ 		end
+ 	end
+-	return function(alpha: number)
+-		for _, pixel in pixels do
+-			pixel.frame.BackgroundTransparency = pixel.base + (1 - pixel.base) * alpha
+-		end
++	if not FOLDED_WINGS[id] then
++		return nil
+ 	end
++	return Pixel.frozenFade(model)
+ end
+ 
+ function Mascot.create(parent: Instance)
+@@ -194,7 +190,7 @@
+ 			end
+ 			count = math.clamp(value, 0, 4)
+ 		end,
+-		update = function(climb: number, dt: number, time: number, center: number)
++		update = function(climb: number, dt: number, time: number, center: number, previewClimb: boolean?)
+ 			elapsed = time
+ 			local emoteTime = time - emoteAt
+ 			local emoting = emote ~= nil and emoteTime < emote.duration
+@@ -204,10 +200,14 @@
+ 			end
+ 			emoteScale.Scale = 1
+ 			local climbTarget = if climb > 3 then math.clamp(0.45 + climb / 150, 0.45, 1) else 0
+-			if Screen.reduceMotion and time < stillClimbUntil then
+-				climbTarget = 1
++			if Screen.reduceMotion and previewClimb ~= nil then
++				lastClimb = if previewClimb then 1 else 0
++			else
++				if Screen.reduceMotion and time < stillClimbUntil then
++					climbTarget = 1
++				end
++				lastClimb += (climbTarget - lastClimb) * (1 - math.exp(-math.clamp(dt, 0, 1 / 15) * 7.5))
+ 			end
+-			lastClimb += (climbTarget - lastClimb) * (1 - math.exp(-math.clamp(dt, 0, 1 / 15) * 7.5))
+ 			spectacle.update(dt, time, lastClimb)
+ 			local visibleBalloons = if crowned or (spectacle.ownsSky and lastClimb > 0.05) then 0 else count
+ 			if Screen.reduceMotion then
+diff --git a/app/src/client/Mascots/Phoenix.luau b/app/src/client/Mascots/Phoenix.luau
+index ee0954920933116ae0ee467f7ccf683515d29679..afee2b40dcde1ce31dc051d93866a300be0f6c69
+--- a/app/src/client/Mascots/Phoenix.luau
++++ b/app/src/client/Mascots/Phoenix.luau
+@@ -20,6 +20,7 @@
+ 		"...ssb....",
+ 	})
+ 	local flames = part(-6, 6, { ".lal.", "llaal", ".lal.", "..a.." }, 0.15)
++	local flamePixels = flames:GetChildren()
+ 	part(-9, -6, { ".bbbb.", "bbllbb", "bbllbb", ".bbbb." })
+ 	local crest = part(-3, -21, { "a.a..", ".aaa.", "..bb.", ".bkbg", "..bbg" })
+ 
+@@ -28,8 +29,9 @@
+ 			Pixel.fade(left, lift)
+ 			Pixel.fade(right, lift)
+ 			flames.Position = UDim2.fromOffset(-6, 6 + math.sin(t * 8) * (1 + lift))
+-			for _, pixel in flames:GetChildren() do
+-				(pixel :: Frame).BackgroundTransparency = 0.1 + 0.3 * (0.5 + 0.5 * math.sin(t * 11))
++			local transparency = 0.1 + 0.3 * (0.5 + 0.5 * math.sin(t * 11))
++			for _, pixel in flamePixels do
++				(pixel :: Frame).BackgroundTransparency = transparency
+ 			end
+ 			crest.Position = UDim2.fromOffset(-3, -21 + flinch * 2)
+ 		end)
+diff --git a/app/src/client/Mascots/Pixel.luau b/app/src/client/Mascots/Pixel.luau
+index 923e0949fa7573f17213b74ed34c2eb475adad7e..b84cee0b5cc420381f20522486cd98a2369a8784
+--- a/app/src/client/Mascots/Pixel.luau
++++ b/app/src/client/Mascots/Pixel.luau
+@@ -8,6 +8,22 @@
+ export type Animate = (number, State) -> ()
+ export type Builder = (Instance) -> (Frame, Animate)
+ 
++type FadePixel = { frame: Frame, base: number }
++type FadeLayer = { pixels: { FadePixel }, used: boolean }
++local fadeLayers: { [Instance]: FadeLayer } = setmetatable({}, { __mode = "k" })
++
++local function cacheLayer(layer: Instance): FadeLayer
++	local pixels: { FadePixel } = {}
++	for _, child in layer:GetDescendants() do
++		if child:IsA("Frame") then
++			table.insert(pixels, { frame = child, base = child.BackgroundTransparency })
++		end
++	end
++	local cached = { pixels = pixels, used = false }
++	fadeLayers[layer] = cached
++	return cached
++end
++
+ function Pixel.rig(parent: Instance, body: string, shade: string, light: string, accent: string)
+ 	local model = Screen.frame(parent, { Size = UDim2.fromOffset(1, 1) })
+ 	local palette = {
+@@ -72,6 +88,7 @@
+ 				end
+ 			end
+ 		end
++		cacheLayer(layer)
+ 		return layer
+ 	end
+ 	return model, part
+@@ -87,16 +104,28 @@
+ end
+ 
+ -- Cross-fades a static pixel layer (e.g. folded wings) out while the organic spectacle wings fade in.
+--- amount 0 = as drawn, 1 = hidden. Each pixel's drawn transparency is cached on first call.
++-- amount 0 = as drawn, 1 = hidden.
+ function Pixel.fade(layer: Instance, amount: number)
+-	for _, pixel in layer:GetDescendants() do
+-		if pixel:IsA("Frame") then
+-			local base = pixel:GetAttribute("BaseAlpha")
+-			if base == nil then
+-				base = pixel.BackgroundTransparency
+-				pixel:SetAttribute("BaseAlpha", base)
+-			end
+-			pixel.BackgroundTransparency = base + (1 - base) * math.clamp(amount, 0, 1)
++	local cached = fadeLayers[layer] or cacheLayer(layer)
++	cached.used = true
++	local alpha = math.clamp(amount, 0, 1)
++	for _, pixel in cached.pixels do
++		pixel.frame.BackgroundTransparency = pixel.base + (1 - pixel.base) * alpha
++	end
++end
++
++-- Capture the layers the builder fades after applying its static idle pose.
++function Pixel.frozenFade(model: Frame): (number) -> ()
++	local layers: { Instance } = {}
++	for _, layer in model:GetDescendants() do
++		local cached = fadeLayers[layer]
++		if cached and cached.used then
++			table.insert(layers, layer)
++		end
++	end
++	return function(alpha)
++		for _, layer in layers do
++			Pixel.fade(layer, alpha)
+ 		end
+ 	end
+ end
+diff --git a/app/src/client/Mascots/Satellite.luau b/app/src/client/Mascots/Satellite.luau
+index a47e3442c1a4f9334aa51ef1a16a4de620c94c72..eed2cef52d392928049f5f822cd9bd43ee3cb081
+--- a/app/src/client/Mascots/Satellite.luau
++++ b/app/src/client/Mascots/Satellite.luau
+@@ -6,6 +6,7 @@
+ 
+ 	local arrays =
+ 		part(-24, -2, { "bbbbbb..........", "blabls....sblabb", "blabls....sblabb", "ssssss....ssssss" })
++	arrays.Name = "SolarArrays"
+ 	part(-7, -9, { "..llll.", ".lbabab", "lblblab", "sbbbbbs", ".sssss." })
+ 	local dish = part(-10, -21, { "l..a..", "ll..a.", ".llla.", "..s...", "..s..." })
+ 	local signal = part(1, -22, { "..l", "l.." }, 0.4)
+diff --git a/app/src/client/Shop.luau b/app/src/client/Shop.luau
+index e4bf59786d5fb6edf50d9235b2f82c1b3b703f06..e4c745040298bb86b6ba0c3a68cff6f0f83c792e
+--- a/app/src/client/Shop.luau
++++ b/app/src/client/Shop.luau
+@@ -459,12 +459,14 @@
+ 	local emoteTick: ((number) -> ())? = nil
+ 	local emoteModel: { animate: any, holder: Frame }? = nil
+ 	local emoteDef: any = nil
++	local emoteInStaticPose = false
+ 
+ 	local function clearStage()
+ 		for _, child in showcase:GetChildren() do
+ 			child:Destroy()
+ 		end
+ 		stageMascot, emoteTick, emoteModel, emoteDef = nil, nil, nil, nil
++		emoteInStaticPose = false
+ 		for _, s in streaks do
+ 			s.Visible = false
+ 		end
+@@ -876,7 +878,9 @@
+ 			for _, gradient in shelfGradients do
+ 				gradient.Offset = offset
+ 			end
+-			stageClock += dt
++			if not (emoteModel and Screen.reduceMotion) then
++				stageClock += dt
++			end
+ 			local stageSize = stage.AbsoluteSize
+ 			local center = stageSize.Y * 0.62
+ 			if stageMascot then
+@@ -885,12 +889,12 @@
+ 				-- Reduce Motion still shows the static climb pose; only the moving wind streaks stop.
+ 				local climbing = stageMode == "climb"
+ 				local cycle = stageClock % 3.2
+-				if climbing and cycle < dt then
++				if climbing and not Screen.reduceMotion and cycle < dt then
+ 					stageMascot.setCount(3, false, 4)
+ 				end
+ 				-- Keep stage scale balanced so wide spectacles (Phoenix wings, Void Core disk) fill the sky cleanly.
+ 				stageMascot.layout(math.clamp(stageSize.Y / 270, 0.9, 1.85))
+-				stageMascot.update(if climbing then 400 else 0, dt, stageClock, center)
++				stageMascot.update(if climbing then 400 else 0, dt, stageClock, center, climbing)
+ 				-- Wind streaks stream downward; character-specific climb spectacles run inside stageMascot.
+ 				local streakCount = if climbing and not Screen.reduceMotion
+ 					then math.min(#streaks, 8 + rank * 3)
+@@ -912,18 +916,31 @@
+ 				local night = if climbing and rank >= 6 then 0.38 else 0
+ 				cosmicShade.BackgroundTransparency = 1 - night
+ 			elseif emoteModel and emoteDef then
++				if Screen.reduceMotion then
++					if not emoteInStaticPose then
++						emoteModel.holder.Position = UDim2.fromOffset(0, 0)
++						emoteModel.holder.Rotation = 0
++						emoteModel.animate(0, "idle")
++						if emoteTick then
++							emoteTick(0.3)
++						end
++						emoteInStaticPose = true
++					end
++					return
++				end
++				emoteInStaticPose = false
+ 				local duration = emoteDef.duration
+ 				local t = stageClock
+ 				local playing = t < duration + 0.6
+ 				local dx, dy, rotation = 0, 0, 0
+-				if playing and not Screen.reduceMotion then
++				if playing then
+ 					dx, dy, rotation = Emotes.pose(emoteDef.motion, t, duration)
+ 				end
+ 				emoteModel.holder.Position = UDim2.fromOffset(dx, dy)
+ 				emoteModel.holder.Rotation = rotation
+ 				emoteModel.animate(dt, if t < duration then "cheer" else "idle")
+ 				if emoteTick then
+-					emoteTick(if Screen.reduceMotion then 0.3 else t)
++					emoteTick(t)
+ 				end
+ 				if t > duration + 1.6 then
+ 					stageClock = 0 -- loop the preview
+diff --git a/app/src/client/Spectacles/TungTungSahur.luau b/app/src/client/Spectacles/TungTungSahur.luau
+index daccd7258da4b8a825a9fea002b4d8a06a97f75a..16a458a1ca827434e6511ad4c5dc4ea348c2f00b
+--- a/app/src/client/Spectacles/TungTungSahur.luau
++++ b/app/src/client/Spectacles/TungTungSahur.luau
+@@ -35,23 +35,24 @@
+ 			kit.soft(prop, look.w * offset, look.h * 0.4, 5, 5, white, 0.33)
+ 			kit.soft(prop, look.w * offset, look.h * 0.4, 2, 2, ink, 0.33)
+ 		end
+-		local streaks = {}
+-		for s = 1, 3 do
+-			local streak = kit.soft(ctx.front, 0, 0, 2.5, 21 + s * 2, paleGold, 0.53)
++		local streaks = kit.pool(ctx.front, 3, function(parent, s)
++			local streak = kit.soft(parent, 0, 0, 2.5, 21 + s * 2, paleGold, 0.53)
+ 			streak.Rotation = 20
+-			streaks[s] = streak
++			return streak
++		end)
++		local function poseStreak(streak: Frame, s: number)
++			streak.Position = holder.Position + UDim2.fromOffset((s - 2) * 8, 26 + s * 4)
+ 		end
+-		props[k] = { holder = holder, legs = legs, streaks = streaks }
++		props[k] = { holder = holder, legs = legs, streaks = streaks, poseStreak = poseStreak }
+ 	end
+ 
+ 	local flash = kit.group(ctx.front, 38, -8)
+ 	local impact = kit.ring(flash, 0, 0, 16, 16, paleGold, 2.5, 0.3)
+-	local rays = {}
+-	for r = 1, 8 do
+-		local ray = kit.soft(flash, 0, 0, 12, 3, if r % 2 == 0 then paleGold else gold, 0.34)
++	local rays = kit.pool(flash, 8, function(parent, r)
++		local ray = kit.soft(parent, 0, 0, 12, 3, if r % 2 == 0 then paleGold else gold, 0.34)
+ 		ray.Rotation = r * 45
+-		rays[r] = ray
+-	end
++		return ray
++	end)
+ 	local sparks = { gold, paleGold, Color3.fromHex("#FF8A3C"), white }
+ 	kit.particles(ctx.front, 18, function(parent: Instance, i: number)
+ 		local color = sparks[i % #sparks + 1]
+@@ -101,24 +102,29 @@
+ 						then (side * 2 - 3) * 15
+ 						else math.sin(clock * 14 + k + side * math.pi) * 35
+ 				end
+-				for s, streak in character.streaks do
+-					streak.Visible = flying
+-					if flying then
+-						streak.Position = character.holder.Position
+-							+ UDim2.fromOffset((s - 2) * 8, 26 + s * 4)
++				if flying then
++					for _ = 1, character.streaks.capacity do
++						character.streaks.emit(character.poseStreak)
+ 					end
++				else
++					character.streaks.clear()
+ 				end
+ 			end
+ 			flash.Visible = hit >= 0
+ 			if hit >= 0 then
+ 				local diameter = 14 + hit * 46
+ 				impact.Size = UDim2.fromOffset(diameter, diameter)
+-				for r, ray in rays do
++				local radius = diameter * 0.68
++				local function poseRay(ray: Frame, r: number)
+ 					local angle = math.rad(r * 45)
+-					local radius = diameter * 0.68
+ 					ray.Position = UDim2.fromOffset(math.cos(angle) * radius, math.sin(angle) * radius)
+ 					ray.Size = UDim2.fromOffset(10 + hit * 14, 3)
+ 				end
++				for _ = 1, rays.capacity do
++					rays.emit(poseRay)
++				end
++			else
++				rays.clear()
+ 			end
+ 		end,
+ 	}
+diff --git a/app/tests/Catalog.spec.luau b/app/tests/Catalog.spec.luau
+index 44af8107efd3c37b9fb9eab2f8886cc0bb84ad8f..c3862caae2a6d8ad76999a43aa1724d8320db110
+--- a/app/tests/Catalog.spec.luau
++++ b/app/tests/Catalog.spec.luau
+@@ -12,19 +12,20 @@
+ })
+ local Config = loadConfig()
+ 
+-local roster = {
+-	{ "GROUNDED", 6000, { "Capybara", "Krill", "SkyFrog", "Snail", "Ladybug", "Squirrel" } },
+-	{ "TREETOP", 15000, { "FlyingSquirrel", "Bumblebee", "Balloon", "Monarch", "MossTurtle" } },
+-	{ "KITE", 25000, { "Macaw", "HotAirBalloon", "Dragonfly", "PaperPlane", "Owl", "NimbusAlpaca" } },
++type Tier = { rarity: string, price: number, ids: { string } }
++local roster: { Tier } = {
++	{ rarity = "GROUNDED", price = 6000, ids = { "Capybara", "Krill", "SkyFrog", "Snail", "Ladybug", "Squirrel" } },
++	{ rarity = "TREETOP", price = 15000, ids = { "FlyingSquirrel", "Bumblebee", "Balloon", "Monarch", "MossTurtle" } },
++	{ rarity = "KITE", price = 25000, ids = { "Macaw", "HotAirBalloon", "Dragonfly", "PaperPlane", "Owl", "NimbusAlpaca" } },
+ 	{
+-		"CLOUD NINE",
+-		40000,
+-		{ "GoldenEagle", "Stork", "Airship", "JellyPuff", "Axolotl", "CloudShiba", "PrismOwl" },
++		rarity = "CLOUD NINE",
++		price = 40000,
++		ids = { "GoldenEagle", "Stork", "Airship", "JellyPuff", "Axolotl", "CloudShiba", "PrismOwl" },
+ 	},
+-	{ "JET STREAM", 60000, { "Satellite", "Thundercloud", "FlyingSaucer", "Albatross", "SolarKoi" } },
+-	{ "SKY HIGH", 90000, { "Phoenix", "SkyWhale", "SkyDragon", "CometGecko" } },
+-	{ "OVER THE MOON", 120000, { "VoidCore", "MoonFisher", "BoneDragon", "StarAngler", "RedBalloon" } },
+-	{ "TRUE NOILLIRK", 250000, { "NoillirkPrime", "AstralSovereign", "TungTungSahur" } },
++	{ rarity = "JET STREAM", price = 60000, ids = { "Satellite", "Thundercloud", "FlyingSaucer", "Albatross", "SolarKoi" } },
++	{ rarity = "SKY HIGH", price = 90000, ids = { "Phoenix", "SkyWhale", "SkyDragon", "CometGecko" } },
++	{ rarity = "OVER THE MOON", price = 120000, ids = { "VoidCore", "MoonFisher", "BoneDragon", "StarAngler", "RedBalloon" } },
++	{ rarity = "TRUE NOILLIRK", price = 250000, ids = { "NoillirkPrime", "AstralSovereign", "TungTungSahur" } },
+ }
+ 
+ local knownRarities = {}
+@@ -44,7 +45,7 @@
+ 
+ local index = 0
+ for _, tier in roster do
+-	local rarity, price, ids = tier[1], tier[2], tier[3]
++	local rarity, price, ids = tier.rarity, tier.price, tier.ids
+ 	for _, id in ids do
+ 		index += 1
+ 		local mascot = assert(byId[id], `Missing mascot {id}`)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference = '"'Stop'
+Set-Alias stylua C:/Users/janak/.rokit/tool-storage/johnnymorganz/stylua/2.5.2/stylua.exe
+stylua src tests
+"'$formatExit = $LASTEXITCODE
+Write-Output "stylua src tests exit $formatExit"
+stylua --check src tests
+$checkExit = $LASTEXITCODE
+Write-Output "stylua --check src tests exit $checkExit"
+if ($formatExit -ne 0 -or $checkExit -ne 0) { exit 1 }' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 772ms:
+stylua src tests exit 0
+stylua --check src tests exit 0
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Set-Alias selene C:/Users/janak/.rokit/tool-storage/kampfkarren/selene/0.31.0/selene.exe
+selene src
+exit $LASTEXITCODE' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 461ms:
+Results:
+0 errors
+0 warnings
+0 parse errors
+
+hook: PostToolUse
+hook: PostToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Set-Alias lune C:/Users/janak/.rokit/tool-storage/lune-org/lune/0.10.5/lune.exe
+$failed = 0
+foreach ($spec in @(Get-ChildItem tests -Filter '"'*.spec.luau' -File | Sort-Object Name)) {
+  Write-Output "'$spec.Name
+  lune run $spec.FullName
+  if ($LASTEXITCODE -ne 0) { $failed += 1 }
+}
+exit $failed' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git status --short -- src tests
+git -c core.safecrlf=false diff --check -- src tests
+rg -n 'BaseAlpha|SolarArrays|previewClimb|emoteInStaticPose|visibleInTree' src/client
+Get-ChildItem tools -Name" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 339ms:
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+ M src/client/Banner.luau
+ M src/client/Mascot.luau
+ M src/client/MascotSpectacle.luau
+ M src/client/Mascots/Albatross.luau
+ M src/client/Mascots/BoneDragon.luau
+ M src/client/Mascots/Bumblebee.luau
+ M src/client/Mascots/Dragonfly.luau
+ M src/client/Mascots/Ladybug.luau
+ M src/client/Mascots/Macaw.luau
+ M src/client/Mascots/Monarch.luau
+ M src/client/Mascots/Owl.luau
+ M src/client/Mascots/Phoenix.luau
+ M src/client/Mascots/Pixel.luau
+ M src/client/Mascots/init.luau
+ M src/client/Screens/Home.luau
+ M src/client/Screens/Info.luau
+ M src/client/Screens/Multiplayer.luau
+ M src/client/Screens/Results.luau
+ M src/client/Screens/Setup.luau
+ M src/client/Screens/Toolbar.luau
+ M src/client/Shop.luau
+ M src/client/init.client.luau
+ M src/shared/Config.luau
+ M src/shared/Perks.luau
+?? src/client/Mascots/Airship.luau
+?? src/client/Mascots/CometGecko.luau
+?? src/client/Mascots/FlyingSaucer.luau
+?? src/client/Mascots/FlyingSquirrel.luau
+?? src/client/Mascots/GoldenEagle.luau
+?? src/client/Mascots/Krill.luau
+?? src/client/Mascots/MossTurtle.luau
+?? src/client/Mascots/NimbusAlpaca.luau
+?? src/client/Mascots/NoillirkPrime.luau
+?? src/client/Mascots/PrismOwl.luau
+?? src/client/Mascots/Satellite.luau
+?? src/client/Mascots/SkyDragon.luau
+?? src/client/Mascots/SkyWhale.luau
+?? src/client/Mascots/SolarKoi.luau
+?? src/client/Mascots/StarAngler.luau
+?? src/client/Mascots/Stork.luau
+?? src/client/Mascots/Thundercloud.luau
+?? src/client/Spectacles/
+?? tests/Catalog.spec.luau
+src/client\Banner.luau:33:local function visibleInTree(plate: Frame): boolean
+src/client\Banner.luau:52:		if entry.plate.AbsoluteSize.X <= 0 or not visibleInTree(entry.plate) then
+src/client\Mascot.luau:45:		local arrays = model:FindFirstChild("SolarArrays")
+src/client\Mascot.luau:193:		update = function(climb: number, dt: number, time: number, center: number, previewClimb: boolean?)
+src/client\Mascot.luau:203:			if Screen.reduceMotion and previewClimb ~= nil then
+src/client\Mascot.luau:204:				lastClimb = if previewClimb then 1 else 0
+src/client\Shop.luau:462:	local emoteInStaticPose = false
+src/client\Shop.luau:469:		emoteInStaticPose = false
+src/client\Shop.luau:920:					if not emoteInStaticPose then
+src/client\Shop.luau:927:						emoteInStaticPose = true
+src/client\Shop.luau:931:				emoteInStaticPose = false
+src/client\Mascots\Satellite.luau:9:	arrays.Name = "SolarArrays"
+prompt_spec
+__pycache__
+build_prompts.py
+sync_prompts.luau
+
+hook: PostToolUse
+hook: PostToolUse Completed
+ succeeded in 13906ms:
+Catalog.spec.luau
+Catalog: 41 mascots verified
+Daily.spec.luau
+Daily: all checks pass
+FuzzyMatcher.spec.luau
+FuzzyMatcher: all 131 cases pass
+Percentile.spec.luau
+Percentile: all checks pass
+Prompts.spec.luau
+  note: survey boards #1 / #9 share 8 answers
+  note: survey boards #81 / #84 share 10 answers
+650 prompts | TikTok / Gen Z 77, Brainrot & Viral Memes 39, Roblox 61, Gaming & Streamers 81, Everyday & School 154, Food & Snacks 48, Animals 48, Movies & Cartoons 89, Sports 53
+0 answer label(s) that resolve to another rank on the same board (shared wording)
+Survey bank OK: no duplicate titles, no recycled boards, shuffle bag never repeats
+Scoring.spec.luau
+Scoring: all checks pass
+
+hook: PreToolUse
+hook: PreToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n 'function .*draw|return function' src/client/EmoteArt.luau; Get-Content src/client/Spectacles/Kit.luau -TotalCount 115; Get-Content .styluaignore" in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n 'function Catalog.rank|Rarities|TungTungSahur' src/shared/{Catalog,Config}.luau" in C:\MONEY\NoillirkRoblox\app
+ exited 1 in 92ms:
+At line:2 char:73
++ ... ion Catalog.rank|Rarities|TungTungSahur' src/shared/{Catalog,Config}. ...
++                                                                 ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingArgument
+ 
+
+hook: PostToolUse
+ succeeded in 284ms:
+55:function EmoteArt.draw(parent: Instance, id: string): (number) -> ()
+63:		return function(t)
+73:		return function(t)
+80:		return function(t)
+86:		return function(t)
+91:		return function(t)
+96:		return function(t)
+101:		return function(t)
+107:		return function(t)
+114:		return function(t)
+121:		return function(t)
+129:		return function(t)
+136:		return function(t)
+141:	return function() end
+--!strict
+local Screen = require(script.Parent.Parent.Screen)
+local Ui = require(script.Parent.Parent.Ui)
+
+local Kit = {}
+local INK = Color3.fromHex("#0B0B12")
+local CENTER = Vector2.new(0.5, 0.5)
+
+export type Context = {
+	back: Frame,
+	front: Frame,
+	def: any,
+	rank: number,
+	trail: { Color3 },
+	reduceMotion: () -> boolean,
+}
+export type Recipe = { step: (number, number, number) -> (), rest: ((number) -> ())? }
+export type WingSpec = {
+	count: number,
+	length: number,
+	thick: number,
+	spread: number,
+	tilt: number,
+	colors: { Color3 },
+	tip: Color3,
+	alpha: number?,
+	tipAlpha: number?,
+}
+export type Wing = { pivot: Frame, feathers: { Frame }, angles: { number }, side: number }
+
+local function rounded(
+	parent: Instance,
+	x: number,
+	y: number,
+	w: number,
+	h: number,
+	color: Color3,
+	transparency: number
+): Frame
+	local frame = Screen.frame(parent, {
+		AnchorPoint = CENTER,
+		Position = UDim2.fromOffset(x, y),
+		Size = UDim2.fromOffset(w, h),
+		BackgroundColor3 = color,
+		BackgroundTransparency = transparency,
+	})
+	Ui.make("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = frame })
+	return frame
+end
+
+local function stroke(frame: Frame, color: Color3, thickness: number, transparency: number)
+	local edge = Ui.stroke(color, thickness) :: UIStroke
+	edge.Transparency = transparency
+	edge.Parent = frame
+end
+
+function Kit.group(parent: Instance, x: number, y: number): Frame
+	return Screen.frame(parent, { Size = UDim2.fromOffset(1, 1), Position = UDim2.fromOffset(x, y) })
+end
+
+function Kit.soft(
+	parent: Instance,
+	x: number,
+	y: number,
+	w: number,
+	h: number,
+	color: Color3,
+	transparency: number?
+): Frame
+	local baseTransparency = transparency or 0
+	local frame = rounded(parent, x, y, w, h, color, baseTransparency)
+	if baseTransparency < 0.3 then
+		stroke(frame, INK, 1, 0.35)
+	end
+	return frame
+end
+
+function Kit.gradient(frame: Frame, base: Color3, tip: Color3, angle: number): UIGradient
+	frame.BackgroundColor3 = Color3.new(1, 1, 1)
+	return Ui.make("UIGradient", {
+		Color = ColorSequence.new(base, tip),
+		Rotation = angle,
+		Parent = frame,
+	})
+end
+
+local function aim(frame: Frame, x1: number, y1: number, x2: number, y2: number, thickness: number)
+	local dx, dy = x2 - x1, y2 - y1
+	frame.Position = UDim2.fromOffset((x1 + x2) / 2, (y1 + y2) / 2)
+	frame.Size = UDim2.fromOffset(math.sqrt(dx * dx + dy * dy) + thickness / 2, thickness)
+	frame.Rotation = math.deg(math.atan2(dy, dx))
+end
+
+function Kit.link(
+	parent: Instance,
+	a: Vector2,
+	b: Vector2,
+	color: Color3,
+	transparency: number,
+	width: number?
+): Frame
+	local frame = rounded(parent, 0, 0, 1, 1, color, transparency)
+	aim(frame, a.X, a.Y, b.X, b.Y, width or 1)
+	return frame
+end
+
+function Kit.ring(
+	parent: Instance,
+	x: number,
+	y: number,
+	w: number,
+	h: number,
+	color: Color3,
+	thickness: number,
+	transparency: number?
+src/shared/Prompts/*.luau
+!src/shared/Prompts/init.luau
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -A 8 'function Catalog.rank' src/shared/Catalog.luau
+rg -n -A 13 'Config.Rarities|id = \"TungTungSahur\"' src/shared/Config.luau
+rg -n -A 7 'elseif def.id == \"TungTungSahur\"' src/client/Banner.luau
+git status --short --untracked-files=all -- src/client/Spectacles" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 116ms:
+23:function Catalog.rank(rarity: string?): number
+24-	return rarityRank[rarity or ""] or 1
+25-end
+26-
+27-function Catalog.mark(rarity: string?): string
+28-	local rarityDef = Config.Rarities[Catalog.rank(rarity)]
+29-	return `{rarityDef.mark} {rarityDef.id}`
+30-end
+31-
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+?? src/client/Spectacles/Airship.luau
+?? src/client/Spectacles/Albatross.luau
+?? src/client/Spectacles/AstralSovereign.luau
+?? src/client/Spectacles/Axolotl.luau
+?? src/client/Spectacles/Balloon.luau
+?? src/client/Spectacles/BoneDragon.luau
+?? src/client/Spectacles/Bumblebee.luau
+?? src/client/Spectacles/Capybara.luau
+?? src/client/Spectacles/CloudShiba.luau
+?? src/client/Spectacles/CometGecko.luau
+?? src/client/Spectacles/Dragonfly.luau
+?? src/client/Spectacles/FlyingSaucer.luau
+?? src/client/Spectacles/FlyingSquirrel.luau
+?? src/client/Spectacles/GoldenEagle.luau
+?? src/client/Spectacles/HotAirBalloon.luau
+?? src/client/Spectacles/JellyPuff.luau
+?? src/client/Spectacles/Kit.luau
+?? src/client/Spectacles/Krill.luau
+?? src/client/Spectacles/Ladybug.luau
+?? src/client/Spectacles/Macaw.luau
+?? src/client/Spectacles/Monarch.luau
+?? src/client/Spectacles/MoonFisher.luau
+?? src/client/Spectacles/MossTurtle.luau
+?? src/client/Spectacles/NimbusAlpaca.luau
+?? src/client/Spectacles/NoillirkPrime.luau
+?? src/client/Spectacles/Owl.luau
+?? src/client/Spectacles/PaperPlane.luau
+?? src/client/Spectacles/Phoenix.luau
+?? src/client/Spectacles/PrismOwl.luau
+?? src/client/Spectacles/RedBalloon.luau
+?? src/client/Spectacles/Satellite.luau
+?? src/client/Spectacles/SkyDragon.luau
+?? src/client/Spectacles/SkyFrog.luau
+?? src/client/Spectacles/SkyWhale.luau
+?? src/client/Spectacles/Snail.luau
+?? src/client/Spectacles/SolarKoi.luau
+?? src/client/Spectacles/Squirrel.luau
+?? src/client/Spectacles/StarAngler.luau
+?? src/client/Spectacles/Stork.luau
+?? src/client/Spectacles/Thundercloud.luau
+?? src/client/Spectacles/TungTungSahur.luau
+?? src/client/Spectacles/VoidCore.luau
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -F 'TungTungSahur' src/shared/Config.luau
+rg -n -A 11 '"'^local rarities'"' src/shared/Config.luau
+rg -n -F 'TRUE NOILLIRK' src/shared/Config.luau | Select-Object -First 8
+git diff --numstat -- src/client/Mascots/Pixel.luau src/client/Shop.luau src/client/Mascot.luau src/client/Mascots/Phoenix.luau src/client/Banner.luau" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 317ms:
+84:		TungTungSahur = 0,
+90:		TungTungSahurMascot = 0,
+556:			id = "TungTungSahur",
+15:	["TRUE NOILLIRK"] = 250000,
+102:		{ id = "TRUE NOILLIRK", mark = "♦", color = "#FACC15" },
+535:			rarity = "TRUE NOILLIRK",
+536:			price = RARITY_PRICE["TRUE NOILLIRK"],
+546:			rarity = "TRUE NOILLIRK",
+558:			rarity = "TRUE NOILLIRK",
+warning: in the working copy of 'app/src/client/Banner.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Mascot.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Mascots/Phoenix.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Mascots/Pixel.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Shop.luau', LF will be replaced by CRLF the next time Git touches it
+534	307	app/src/client/Banner.luau
+64	10	app/src/client/Mascot.luau
+20	29	app/src/client/Mascots/Phoenix.luau
+44	0	app/src/client/Mascots/Pixel.luau
+49	12	app/src/client/Shop.luau
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Fixed all 10 Goal 7 findings in review order.
+
+1. **Fixed — `Pixel.fade` performance.** Caches pixel frames and their original transparency when layers are built. The `Pixel.fade(layer, amount)` signature is preserved.
+2. **Fixed — Satellite static climb.** The folded solar arrays fade with climb alpha. `Satellite.luau` needed one extra line to identify the arrays separately from the signal.
+3. **Fixed — Shop emote preview.** Reduce Motion pauses both preview clocks and applies a static idle pose.
+4. **Fixed — Shop climb preview.** In Reduce Motion, `stageMode` drives the static pose directly and bypasses `setCount`, including its whoosh and arrival timer.
+5. **Fixed — TungTungSahur spectacle.** All 18 streaks and eight rays come from the shared pool. Ambient sparks use the remaining capacity.
+6. **Fixed — `Pixel.fade` typing.** The transparency cache stores numeric values for the fade calculation.
+7. **Fixed — Banner prop typing.** TungTungSahur props use named `color`, `width`, and `height` fields.
+8. **Fixed — Hidden banners.** The animator skips banners under hidden GUI objects or disabled GUI containers.
+9. **Fixed — Phoenix flame repaint.** Flame children are captured once during construction.
+10. **Fixed — Catalog roster typing.** The test uses typed records with `rarity`, `price`, and `ids`.
+
+**Gates passed.** `stylua src tests`, `stylua --check src tests`, `selene src` with zero errors or warnings, and all six `tests/*.spec.luau` files with Lune. Verification was local.
+hook: Stop
+hook: Stop Completed
+tokens used
+84,125
+Fixed all 10 Goal 7 findings in review order.
+
+1. **Fixed — `Pixel.fade` performance.** Caches pixel frames and their original transparency when layers are built. The `Pixel.fade(layer, amount)` signature is preserved.
+2. **Fixed — Satellite static climb.** The folded solar arrays fade with climb alpha. `Satellite.luau` needed one extra line to identify the arrays separately from the signal.
+3. **Fixed — Shop emote preview.** Reduce Motion pauses both preview clocks and applies a static idle pose.
+4. **Fixed — Shop climb preview.** In Reduce Motion, `stageMode` drives the static pose directly and bypasses `setCount`, including its whoosh and arrival timer.
+5. **Fixed — TungTungSahur spectacle.** All 18 streaks and eight rays come from the shared pool. Ambient sparks use the remaining capacity.
+6. **Fixed — `Pixel.fade` typing.** The transparency cache stores numeric values for the fade calculation.
+7. **Fixed — Banner prop typing.** TungTungSahur props use named `color`, `width`, and `height` fields.
+8. **Fixed — Hidden banners.** The animator skips banners under hidden GUI objects or disabled GUI containers.
+9. **Fixed — Phoenix flame repaint.** Flame children are captured once during construction.
+10. **Fixed — Catalog roster typing.** The test uses typed records with `rarity`, `price`, and `ids`.
+
+**Gates passed.** `stylua src tests`, `stylua --check src tests`, `selene src` with zero errors or warnings, and all six `tests/*.spec.luau` files with Lune. Verification was local.
+EXIT 0

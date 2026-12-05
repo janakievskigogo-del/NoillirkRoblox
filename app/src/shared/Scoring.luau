@@ -18,7 +18,7 @@ local tiers: { Tier } = {
 	tier("Jet Stream", 64),
 	tier("Sky High", 100),
 	-- Ultra-rare 7th tier: the #1 answer when it also holds >= TRUE_SHARE% of the survey.
-	tier("True Noillirk", 150, 1.5),
+	tier("True Noillirk", 200, 1.5),
 }
 local TRUE_SHARE = 60
 

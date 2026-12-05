@@ -68,7 +68,7 @@ function Info.open(parent: Instance, close: () -> ()): Frame
 			"Wrong? Try again. Your guess bounces back and you can keep guessing until time runs out.",
 			"Crowd: the most popular answer on the board is Sky High. Rarer answers climb less.",
 			"Rare: the ladder flips. The rarest listed answer is Sky High.",
-			"Every point lifts you 20 m. A perfect 7-prompt run is 700 points, or 14,000 m.",
+			"Points give more lift as you climb. Seven Sky High answers earn 700 points. True Noillirk earns twice as many points per answer.",
 			"Daily: the same 7 prompts for everyone, one attempt per UTC day. Leave and come back to resume.",
 			"Classic: 7 prompts (or 10, 15, 20), 25 seconds each, play as often as you like.",
 			"Ranked (PLAY MULTIPLAYER): 1v1, 7 prompts. Win RP to climb from Breeze to True Noillirk.",

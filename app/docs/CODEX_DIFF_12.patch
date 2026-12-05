@@ -1,0 +1,2109 @@
+diff -ruN snap12/client/Banner.luau /c/MONEY/NoillirkRoblox/app/src/client/Banner.luau
+--- snap12/client/Banner.luau	2026-12-02 18:06:37.018615800 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Banner.luau	2026-12-02 18:17:43.432478200 +0100
+@@ -33,7 +33,7 @@
+ 	speed: number,
+ 	elapsed: number,
+ 	nebula: UIGradient?,
+-	battle: ((number) -> ())?,
++	poseScene: ((number) -> ())?,
+ }
+ 
+ local live: { Live } = {}
+@@ -66,8 +66,8 @@
+ 		if entry.nebula then
+ 			entry.nebula.Offset = Vector2.new(math.sin(clock * 0.38) * 0.16, math.cos(clock * 0.29) * 0.11)
+ 		end
+-		if entry.battle then
+-			entry.battle(clock)
++		if entry.poseScene then
++			entry.poseScene(clock)
+ 		end
+ 		for i, p in entry.particles do
+ 			if p.fixed then
+@@ -185,9 +185,9 @@
+ 	SkyDragon = { "#4AA894", "#71BA96", "#FBDB8B" },
+ 	CometGecko = { "#2A4B95", "#5464BB", "#83BDCF" },
+ 	VoidCore = { "#29205F", "#482A78", "#A04E85" },
+-	MoonFisher = { "#24316B", "#344487", "#6659A1" },
++	MoonFisher = { "#090D24", "#15234A", "#242759" },
+ 	BoneDragon = { "#294370", "#316497", "#537CB4" },
+-	StarAngler = { "#29346F", "#4A428C", "#5D65B5" },
++	StarAngler = { "#101C30", "#202A4D", "#163C4A" },
+ 	RedBalloon = { "#5FA8E8", "#8CC6F2", "#DDF0FF" },
+ 	NoillirkPrime = { "#090D26", "#1E3564", "#12274B" },
+ 	AstralSovereign = { "#09041E", "#272658", "#371454" },
+@@ -538,23 +538,11 @@
+ 	VoidCore = {
+ 		{ 0.68, 0.5, 120, 46, "#FFB347", 0.75, 0.5, -14 },
+ 	},
+-	MoonFisher = {
+-		{ 0.86, 0.5, 120, 40, "#3A4AA0", 0.75, 0.5 },
+-		{ 0.6, 0.85, 140, 8, "#B6BEF5", 0.59, 0.5, -7, 3 },
+-	},
+ 	BoneDragon = {
+ 		{ 0.52, 0.81, 180, 17, "#83DBF7", 0.66, 0.5, -8, 2 },
+ 		{ 0.83, 0.72, 126, 13, "#BDF7FF", 0.72, 0.5, 8, 3 },
+ 		{ 0.91, 0.35, 74, 5, "#92ECFF", 0.64, 0.5, -16, 3 },
+ 	},
+-	StarAngler = {
+-		-- Deep-space nebula and a suspended lure.
+-		{ 0.78, 0.54, 146, 34, "#B585E6", 0.72, 0.5, -9 },
+-		{ 0.82, 0.44, 93, 19, "#878AFA", 0.75, 0.5, 10 },
+-		{ 0.92, 0.3, 18, 18, "#89FBDD", 0.67, 0.5 },
+-		{ 0.92, 0.3, 7, 7, "#C7FFE9", 0.05, 0.5 },
+-		{ 0.9, 0.51, 2, 17, "#9EEFEA", 0.25, 0.5, 30 },
+-	},
+ 	RedBalloon = {
+ 		{ 0.6, 0.85, 80, 18, "#FFFFFF", 0.1, 0.5, 0, 0, 1 },
+ 		{ 0.85, 0.78, 100, 22, "#FFFFFF", 0.15, 0.5, 0, 0, 1 },
+@@ -661,9 +649,7 @@
+ 	SkyDragon = { "goldRipples", "spores" },
+ 	CometGecko = { "stars", "meteors" },
+ 	VoidCore = { "blackhole", "stars" },
+-	MoonFisher = { "stars", "sparkle" },
+ 	BoneDragon = { "wisps", "sparkle" },
+-	StarAngler = { "stars", "glints" },
+ 	RedBalloon = { "clouds", "sparkle" },
+ 	TungTungSahur = { "notes" },
+ }
+@@ -686,10 +672,8 @@
+ local SILVER = Color3.fromHex("#E0F2FE")
+ local CENTER = Vector2.new(0.5, 0.5)
+ 
+-local function drawRoyalSky(art: Frame, particles: { Particle }, rng: Random, astral: boolean)
+-	local clouds: { string } = if astral
+-		then { "#6A40D1", "#38BDF8", "#CA6CE4", "#5D77ED" }
+-		else { "#E0F2FE", "#A3BAE0", "#C1D5E8", "#70B8DE" }
++local function drawAstralSky(art: Frame, particles: { Particle }, rng: Random): (number) -> ()
++	local clouds = { "#6A40D1", "#38BDF8", "#CA6CE4", "#5D77ED" }
+ 	local cloudFade = NumberSequence.new({
+ 		NumberSequenceKeypoint.new(0, 1),
+ 		NumberSequenceKeypoint.new(0.37, 0.22),
+@@ -704,11 +688,11 @@
+ 			UDim2.fromScale(0.8, 0.63),
+ 			Color3.fromHex(color),
+ 			0.46,
+-			0.5,
++			nil,
+ 			1
+ 		)
+ 		cloud.AnchorPoint = CENTER
+-		cloud.Rotation = if astral then 9 else -9
++		cloud.Rotation = 9
+ 		Ui.make("UIGradient", { Transparency = cloudFade, Parent = cloud })
+ 		table.insert(particles, {
+ 			frame = cloud,
+@@ -727,18 +711,16 @@
+ 		NumberSequenceKeypoint.new(0.58, 0.45),
+ 		NumberSequenceKeypoint.new(1, 0),
+ 	})
+-	for i = 1, if astral then 2 else 3 do
+-		local seed = Vector2.new(0.31 + i * 0.22, 0.2 + (i - 1) * 0.29)
++	for i = 1, 2 do
++		local seed = Vector2.new(0.31 + i * 0.22, 0.62 + (i - 1) * 0.19)
+ 		local comet = Screen.frame(art, {
+ 			AnchorPoint = Vector2.new(1, 0.5),
+ 			Position = UDim2.fromScale(seed.X, seed.Y),
+-			Size = UDim2.new(0.32, 0, 0, 10),
+-			Rotation = if astral then 5 else -6,
++			Size = UDim2.fromOffset(32 + i * 5, 10),
++			Rotation = 38,
+ 			ZIndex = 2,
+ 		})
+-		local strands = if astral
+-			then { CREST_ROSE, SILVER, CREST_CYAN }
+-			else { SILVER, CREST_GOLD, CREST_CYAN }
++		local strands = { CREST_GOLD, SILVER, CREST_CYAN }
+ 		for j, color in strands do
+ 			local strand = makeBox(
+ 				comet,
+@@ -746,7 +728,7 @@
+ 				UDim2.new(1, -math.abs(j - 2) * 5, 0, if j == 2 then 2 else 1),
+ 				color,
+ 				0.12,
+-				0.5,
++				nil,
+ 				2
+ 			)
+ 			Ui.make("UIGradient", { Transparency = tailFade, Parent = strand })
+@@ -766,10 +748,8 @@
+ 		})
+ 	end
+ 
+-	for i = 1, if astral then 21 else 14 do
+-		local x = if astral
+-			then 0.12 + (i % 3) * 0.36 + rng:NextNumber(-0.10, 0.10)
+-			else rng:NextNumber(0.025, 0.975)
++	for i = 1, 15 do
++		local x = rng:NextNumber(0.025, 0.975)
+ 		local seed = Vector2.new(x, rng:NextNumber(0.08, 0.92))
+ 		local size = if i % 6 == 0 then 4 else i % 2 + 1
+ 		local star = makeBox(
+@@ -785,6 +765,95 @@
+ 		star.Rotation = 45
+ 		table.insert(particles, { frame = star, seed = seed, dx = 0, dy = 0, baseH = size, fixed = true })
+ 	end
++
++	local detail = Screen.frame(art, { Position = UDim2.fromScale(0.61, 0.5), Size = UDim2.fromOffset(1, 1) })
++	local ribbons = {
++		Kit.taperedRibbon(detail, 7, { CREST_CYAN, SILVER, CREST_GOLD }, "StardustRibbon"),
++		Kit.taperedRibbon(detail, 7, { CREST_GOLD, SILVER, CREST_CYAN }, "StardustRibbon"),
++	}
++	local arc: { Frame } = {}
++	for i = 1, 5 do
++		local dash = makeBox(
++			detail,
++			UDim2.new(),
++			UDim2.fromOffset(1, 1),
++			if i % 2 == 0 then CREST_CYAN else CREST_GOLD,
++			0.31,
++			nil,
++			1
++		)
++		dash.AnchorPoint = CENTER
++		arc[i] = dash
++	end
++	local tips: { Frame } = {}
++	for i = 1, 2 do
++		local tip = makeBox(detail, UDim2.new(), UDim2.fromOffset(7, 1), CREST_LIGHT, 0.08, nil, 1)
++		tip.AnchorPoint = CENTER
++		local cross =
++			makeBox(tip, UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(1, 7), CREST_LIGHT, 0.08, nil, 1)
++		cross.AnchorPoint = CENTER
++		tips[i] = tip
++	end
++	return function(clock)
++		for i, draw in ribbons do
++			draw(function(u)
++				return Vector2.new(
++					(u - 0.5) * 150,
++					(i - 1.5) * 11 + math.sin(u * math.pi * 2 + clock * math.pi * 0.7 + i * math.pi) * 6
++				)
++			end, 3, 0.63)
++		end
++		local angle = -1.76 + clock * 0.15
++		for i, dash in arc do
++			local a, b = angle + (i - 1) * 0.41, angle + (i - 0.24) * 0.41
++			Kit.aim(dash, 23 * math.cos(a), 23 * math.sin(a), 23 * math.cos(b), 23 * math.sin(b), 1)
++		end
++		tips[1].Position = UDim2.fromOffset(23 * math.cos(angle), 23 * math.sin(angle))
++		local last = angle + (#arc - 0.24) * 0.41
++		tips[2].Position = UDim2.fromOffset(23 * math.cos(last), 23 * math.sin(last))
++	end
++end
++
++local function drawSeaOfClouds(art: Frame): (number) -> ()
++	local waves = {}
++	for i = 1, 3 do
++		local columns: { Frame } = {}
++		local caps: { Frame } = {}
++		local silver = if i == 1 then Color3.fromHex("#38BDF8") else SILVER
++		for j = 1, 10 do
++			local width = UDim2.new(0.10, 1, 0.43, 0)
++			local column = makeBox(art, UDim2.new(), width, silver, 0.34 - i * 0.07, nil, 1)
++			Kit.gradient(column, silver, Color3.fromHex("#1E293B"), 90)
++			columns[j] = column
++		end
++		for j = 1, 5 do
++			local cap = makeBox(
++				art,
++				UDim2.new(),
++				UDim2.new(0.089, 0, 0, 3),
++				if i == 2 then CREST_GOLD else CREST_LIGHT,
++				0.26,
++				nil,
++				1
++			)
++			caps[j] = cap
++		end
++		waves[i] = { columns = columns, caps = caps }
++	end
++	return function(clock)
++		for i, wave in waves do
++			local phase = clock * math.pi * 0.8 + i * 1.87
++			for j, column in wave.columns do
++				local x = (j - 1) / #wave.columns
++				local height = Kit.cloudCrest(x + 0.05, phase)
++				column.Position = UDim2.fromScale(x, 0.35 + i * 0.15 - height * 0.12)
++			end
++			for j, cap in wave.caps do
++				local column = 2 * j - i % 2
++				cap.Position = wave.columns[column].Position + UDim2.new(0.013, 0, 0, -2)
++			end
++		end
++	end
+ end
+ 
+ local function layoutRoyal(plate: Frame, nameplate: Frame, label: TextLabel, rarity: TextLabel, mark: string)
+@@ -879,6 +948,77 @@
+ 	end
+ end
+ 
++local function drawFishingSky(art: Frame, particles: { Particle }, rng: Random, angler: boolean)
++	if angler then
++		local globe =
++			makeBox(art, UDim2.fromScale(0.76, 0.50), UDim2.fromOffset(40, 40), CREST_CYAN, 0.72, 0.5, 1)
++		globe.AnchorPoint = CENTER
++		Ui.stroke(CREST_CYAN, 1).Parent = globe
++		Kit.gradient(globe, Color3.fromHex("#1C2653"), Color3.fromHex("#66A4AB"), 43)
++		local shadow = makeBox(globe, UDim2.fromOffset(8, 3), UDim2.fromOffset(8, 8), CREST_INK, 0, 0.5, 1)
++		shadow.AnchorPoint = CENTER
++		Kit.pixelCrescent(globe, 7, -32)(7, 5, 12)
++		drawConstellation(globe, particles, 0, {
++			Vector2.new(13, 27),
++			Vector2.new(18, 18),
++			Vector2.new(24, 22),
++			Vector2.new(31, 14),
++		}, "#A0EBF6")
++		local handle = makeBox(globe, UDim2.new(), UDim2.new(), CREST_GOLD, 0.04, nil, 1)
++		handle.AnchorPoint = CENTER
++		Kit.aim(handle, 22, 30, 29, 19, 1.5)
++		for i = 1, 5 do
++			makeBox(
++				globe,
++				UDim2.fromOffset(29 + i * 1.65, 19 + i * 1.85),
++				UDim2.fromOffset(1, 1),
++				CREST_LIGHT,
++				0.05,
++				nil,
++				1
++			)
++		end
++		local lure =
++			makeBox(globe, UDim2.fromOffset(34, 26), UDim2.fromOffset(8, 8), CREST_GOLD, 0.48, 0.5, 1)
++		makeBox(lure, UDim2.fromOffset(2, 2), UDim2.fromOffset(4, 4), CREST_LIGHT, 0, nil, 1)
++		return
++	end
++
++	local moon = Screen.frame(art, {
++		AnchorPoint = CENTER,
++		Position = UDim2.fromScale(0.74, 0.49),
++		Size = UDim2.fromOffset(32, 32),
++	})
++	Kit.pixelCrescent(moon, 10, -13)(16, 16, 32)
++	for i = 1, 18 do
++		local size = if i % 4 == 0 then 4 else 2
++		local seed = Vector2.new(rng:NextNumber(), rng:NextNumber())
++		local tint = if i % 2 == 0 then CREST_LIGHT else CREST_CYAN
++		local point =
++			makeBox(art, UDim2.fromScale(seed.X, seed.Y), UDim2.fromOffset(size, 1), tint, 0.19, nil, 1)
++		point.AnchorPoint = CENTER
++		if size == 4 then
++			local cross =
++				makeBox(point, UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(1, size), tint, 0.19, nil, 1)
++			cross.AnchorPoint = CENTER
++		end
++		table.insert(particles, { frame = point, seed = seed, dx = 0, dy = 0, baseH = 1, fixed = true })
++	end
++	drawConstellation(art, particles, 0.22, {
++		Vector2.new(4, 33),
++		Vector2.new(24, 22),
++		Vector2.new(45, 25),
++		Vector2.new(62, 13),
++		Vector2.new(79, 16),
++	}, "#9FDEFF")
++	drawConstellation(art, particles, 0.80, {
++		Vector2.new(0, 18),
++		Vector2.new(16, 22),
++		Vector2.new(29, 12),
++		Vector2.new(43, 14),
++	}, "#FFE483")
++end
++
+ local function drawBattle(art: Frame, mallet: Frame?): (number) -> ()
+ 	local floorGlow =
+ 		makeBox(art, UDim2.fromScale(0, 0.76), UDim2.fromScale(1, 0.24), CREST_GOLD, 0.67, nil, 1)
+@@ -974,6 +1114,8 @@
+ 	local astral = def.id == "AstralSovereign"
+ 	local royal = def.id == "NoillirkPrime" or astral
+ 	local tung = def.id == "TungTungSahur"
++	local angler = def.id == "StarAngler"
++	local fishingSky = angler or def.id == "MoonFisher"
+ 	local values: { [string]: any } = { Name = "Banner", Size = UDim2.new(1, 0, 0, 44) }
+ 	for key, value in (props or {}) :: { [string]: any } do
+ 		values[key] = value
+@@ -1023,10 +1165,15 @@
+ 	end
+ 	local rng = Random.new(rngSeed)
+ 
+-	if royal then
+-		drawRoyalSky(art, particles, rng, astral)
++	local poseScene: ((number) -> ())? = nil
++	if astral then
++		poseScene = drawAstralSky(art, particles, rng)
++	elseif royal then
++		poseScene = drawSeaOfClouds(art)
++	elseif fishingSky then
++		drawFishingSky(art, particles, rng, angler)
+ 	end
+-	local shapes: { Shape } = if royal or tung then {} else SCENES[def.id] or SCENES.Capybara
++	local shapes: { Shape } = if royal or tung or fishingSky then {} else SCENES[def.id] or SCENES.Capybara
+ 	for _, shape in shapes do
+ 		local x, y, w, h, hex, alpha, round, rot, wobble, bob =
+ 			shape[1],
+@@ -1336,89 +1483,9 @@
+ 				{ frame = wisp, seed = seed, dx = 0.05, dy = -0.5, twinkle = true, sway = true, baseH = 5 }
+ 			)
+ 		end
+-	elseif def.id == "MoonFisher" then
+-		-- Crescent moon silhouette + twinkling starfield.
+-		local moon = makeBox(
+-			art,
+-			UDim2.fromScale(0.76, 0.5),
+-			UDim2.fromOffset(26, 26),
+-			Color3.fromHex("#F4E7A1"),
+-			0.18,
+-			0.5,
+-			1
+-		)
+-		moon.AnchorPoint = Vector2.new(0.5, 0.5)
+-		local cutout = makeBox(moon, UDim2.fromOffset(8, -2), UDim2.fromOffset(22, 22), rightCol, 0, 0.5, 1)
+-		cutout.ZIndex = 1
+-		for i = 1, 18 do
+-			local sz = if i % 4 == 0 then 4 else 2
+-			local star = makeBox(
+-				art,
+-				UDim2.fromScale(0, 0),
+-				UDim2.fromOffset(sz, sz),
+-				Color3.fromHex(if i % 2 == 0 then "#F4E7A1" else "#9FB7FF"),
+-				0.2,
+-				nil,
+-				1
+-			)
+-			local seed = Vector2.new(rng:NextNumber(), rng:NextNumber())
+-			star.Position = UDim2.fromScale(seed.X, seed.Y)
+-			table.insert(
+-				particles,
+-				{ frame = star, seed = seed, dx = 0.15, dy = 0, twinkle = true, baseH = sz }
+-			)
+-		end
+-		drawConstellation(art, particles, 0.46, {
+-			Vector2.new(6, 30),
+-			Vector2.new(28, 12),
+-			Vector2.new(52, 22),
+-			Vector2.new(76, 8),
+-			Vector2.new(100, 18),
+-		}, "#9FB7FF")
+-		-- Dangling star lantern swinging on a thread from the top edge.
+-		local lantern = Screen.frame(art, {
+-			AnchorPoint = Vector2.new(0.5, 0),
+-			Position = UDim2.fromScale(0.9, 0),
+-			Size = UDim2.fromOffset(12, 34),
+-		})
+-		makeBox(
+-			lantern,
+-			UDim2.fromOffset(5, 0),
+-			UDim2.fromOffset(1, 22),
+-			Color3.fromHex("#E8E4FF"),
+-			0.3,
+-			nil,
+-			1
+-		)
+-		local bulb = makeBox(
+-			lantern,
+-			UDim2.fromOffset(0, 21),
+-			UDim2.fromOffset(12, 12),
+-			Color3.fromHex("#FFE38A"),
+-			0,
+-			0.5,
+-			1
+-		)
+-		Ui.stroke(Color3.fromHex("#FFF6C2"), 2).Parent = bulb
+-		table.insert(particles, {
+-			frame = lantern,
+-			seed = Vector2.new(0.9, 0),
+-			dx = 0,
+-			dy = 0,
+-			baseH = 34,
+-			wobble = 14,
+-		})
+-	elseif def.id == "StarAngler" then
+-		drawConstellation(art, particles, 0.45, {
+-			Vector2.new(8, 30),
+-			Vector2.new(25, 16),
+-			Vector2.new(46, 19),
+-			Vector2.new(63, 5),
+-			Vector2.new(87, 13),
+-		}, "#A0EBF6")
+ 	end
+ 
+-	if not royal and not tung then
++	if not royal and not tung and not fishingSky then
+ 		local mix = BANNER_MOTIFS[def.id] or BANNER_MOTIFS.Capybara
+ 		local total = if #particles >= 18 then 8 else 10 + rank * 2
+ 		for _, motifName in mix do
+@@ -1481,11 +1548,12 @@
+ 		BackgroundTransparency = 1,
+ 		ZIndex = 4,
+ 	})
+-	local battle: ((number) -> ())? = nil
+ 	if tung then
+ 		local handle = model:FindFirstChild("Mallet")
+-		battle = drawBattle(art, if handle and handle:IsA("Frame") then handle else nil)
+-		battle(Kit.drumStrikePhase / Kit.drumFrequency)
++		poseScene = drawBattle(art, if handle and handle:IsA("Frame") then handle else nil)
++	end
++	if poseScene then
++		poseScene(if tung then Kit.drumStrikePhase / Kit.drumFrequency else 0)
+ 	end
+ 	track({
+ 		plate = plate,
+@@ -1493,7 +1561,7 @@
+ 		speed = 0.6 + rank * 0.12,
+ 		elapsed = 0,
+ 		nebula = if royal then backdropGradient else nil,
+-		battle = battle,
++		poseScene = poseScene,
+ 	})
+ 
+ 	local nameColor = tierColor:Lerp(Color3.new(1, 1, 1), 0.5)
+diff -ruN snap12/client/Mascots/AstralSovereign.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/AstralSovereign.luau
+--- snap12/client/Mascots/AstralSovereign.luau	2026-12-02 18:06:37.088356500 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/AstralSovereign.luau	2026-12-02 18:10:10.177136200 +0100
+@@ -22,6 +22,15 @@
+ 	quill = Color3.fromHex("#F8FAFC"),
+ }
+ 
++local function wingPalette(palette: Feathers.Palette, shade: number): Feathers.Palette
++	return {
++		core = palette.core:Lerp(INK, shade),
++		mid = palette.mid:Lerp(INK, shade),
++		tip = palette.tip:Lerp(INK, shade),
++		quill = palette.quill:Lerp(INK, shade),
++	}
++end
++
+ return function(parent: Instance): (Frame, Pixel.Animate)
+ 	local model, part = Pixel.rig(parent, "#3B0764", "#1E1B4B", "#E0F2FE", "#38BDF8", nil, {
+ 		outline = INK,
+@@ -31,19 +40,6 @@
+ 			m = Color3.fromHex("#6751A9"),
+ 		},
+ 	}, "scanlines")
+-	local wings: { Feathers.Wing } = {}
+-	for _, side in { -1, 1 } do
+-		local wing = Feathers.wing(model, 6 + side * 8, -8, {
+-			span = 45,
+-			side = side,
+-			palette = WING_PALETTE,
+-			secondary = SECONDARIES,
+-			primary = PRIMARIES,
+-		})
+-		wing.shoulder.Name = if side < 0 then "UpperWingLeft" else "UpperWingRight"
+-		table.insert(wings, wing)
+-	end
+-
+ 	local tail = Pixel.hinge(
+ 		part(-55, -17, {
+ 			"..l",
+@@ -108,6 +104,23 @@
+ 	})
+ 
+ 	local halo = part(6, -49, { ".....g", "a...gwg...a", ".....g" }, 0.05)
++	local wings: { Feathers.Wing } = {}
++	-- Both roots straddle the top of the silver chest.
++	for _, side in { -1, 1 } do
++		local far = side < 0
++		local shade = if far then 0.22 else 0
++		local wing = Feathers.wing(model, 7 + side * 4, -10, {
++			span = 45,
++			side = side,
++			palette = wingPalette(WING_PALETTE, shade),
++			secondary = wingPalette(SECONDARIES, shade),
++			primary = wingPalette(PRIMARIES, shade),
++		})
++		wing.shoulder.Name = if far then "UpperWingLeft" else "UpperWingRight"
++		wing.shoulder.ZIndex = if far then 0 else 2
++		table.insert(wings, wing)
++	end
++
+ 	return model,
+ 		Pixel.motion(function(t, energy, flinch, lift, _brake, flight)
+ 			Feathers.birdMotion(wings, t, lift, flight)
+diff -ruN snap12/client/Mascots/BoneDragon.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/BoneDragon.luau
+--- snap12/client/Mascots/BoneDragon.luau	2026-12-02 18:06:37.097772600 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/BoneDragon.luau	2026-12-02 18:10:12.865962500 +0100
+@@ -6,8 +6,8 @@
+ 	local model, part = Pixel.rig(parent, "#EFE7CF", "#A19B91", "#4DE8FF", "#286DC7", nil, nil, "scanlines")
+ 
+ 	local wings = {
+-		Feathers.bone(model, -7, -12, { span = 45, side = -1, glow = 0.35 }),
+-		Feathers.bone(model, 7, -12, { span = 45, side = 1, glow = 0.35 }),
++		Feathers.bone(model, -7, -12, { span = 51, side = -1, glow = 0.35 }),
++		Feathers.bone(model, 7, -12, { span = 51, side = 1, glow = 0.35 }),
+ 	}
+ 	local tail = Pixel.hinge(
+ 		part(-36, -1, {
+diff -ruN snap12/client/Mascots/NoillirkPrime.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/NoillirkPrime.luau
+--- snap12/client/Mascots/NoillirkPrime.luau	2026-12-02 18:06:37.087355100 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/NoillirkPrime.luau	2026-12-02 18:12:41.916008500 +0100
+@@ -2,84 +2,89 @@
+ local Pixel = require(script.Parent.Pixel)
+ local Feathers = require(script.Parent.Parent.Spectacles.Feathers)
+ 
++local SPACING = 12
++local WAVE_STEP = 0.57
++local WAVE_SPEED = math.pi * 2 * 1.05
++
+ return function(parent: Instance): (Frame, Pixel.Animate)
+-	local model, part = Pixel.rig(parent, "#312E81", "#1E1B4B", "#BAE6FD", "#38BDF8", nil, {
++	local model, part = Pixel.rig(parent, "#312E81", "#1E1B4B", "#E0F2FE", "#38BDF8", nil, {
+ 		outline = Color3.fromHex("#0B101B"),
+ 		palette = { w = Color3.fromHex("#F8FAFC"), g = Color3.fromHex("#FACC15") },
+ 	}, "scanlines")
+-	local wings = Feathers.birdPair(model, "NoillirkPrime", 9, -11)
+ 
+-	-- The neck sweeps left across the stage and the lower coil curls back to the fluke.
+-	local coils = Pixel.hinge(
+-		part(-39, -24, {
+-			"................lwwwbb",
+-			"................lwwwbb",
+-			"...............lwwwbbs",
+-			".............llwwwbbs",
+-			"..........lllwwwbbbss",
+-			".......llwwwwbbbbbss",
+-			"....alwwwwwbbbbbbss",
+-			"..aalwwwwbbbbsss",
+-			".alwwbbbbbsss",
+-			".lwwbbbsss",
+-			"lwwbbss",
+-			"lwwbbs",
+-			"lwwbbs",
+-			".lwwbbs",
+-			".llwwbbss",
+-			"..llwwbbbsssss",
+-			"...llwwwwbbbbbbsss",
+-			".....lllwwwwwwbbbbbb",
+-			"........lllllwwwwwl",
+-			".............llll",
+-		}),
+-		0,
+-		0
+-	)
+-	local fluke = Pixel.hinge(
+-		part(13, 9, {
+-			".....aa",
+-			".....la",
+-			"....lbb",
+-			"....lbb",
+-			"....bbw...la",
+-			"...bbwwllwa",
+-			"..bbwwwwla",
+-			"bbbbbllla",
+-			"lllbbll",
+-		}),
+-		15,
+-		32
+-	)
+-	fluke.Parent = coils
+-	local head = Pixel.hinge(
+-		part(4, -46, {
+-			"..g...g",
+-			"..gg..gg",
+-			"w..gg..gb",
+-			".wwwgbbbbbb",
+-			"lwwbbbbbbbbs",
+-			".lwwbbbbawbb",
+-			"lwwbbbbbbbbbbs",
+-			".lwwbbbbbbssbb",
+-			"..lwwwbbbbllll",
+-			".wwwwlllllll",
+-			"..wlll",
+-			".lll",
+-		}),
+-		15,
+-		-21
+-	)
+-	head.Parent = coils
++	local sections = {
++		{
++			x = -9,
++			y = -24,
++			rows = {
++				"....g...g",
++				"...gg..gg",
++				"w...g..gss",
++				".wwwsssssss",
++				"wwssssaswsss",
++				".wssbbssssssss",
++				"wwssbbssswwwwwa",
++				".wwwbbbbww...ww",
++				"..wwllllwww",
++				".ww....w",
++			},
++		},
++		{ x = -9, y = -10, rows = { ".aa...", "abbbbb", "bbbbbb", "llwlll" } },
++		{ x = -9, y = -9, rows = { ".aa...", "abbbbb", "bbbbbb", "llwlll" } },
++		{ x = -9, y = -9, rows = { ".a....", "abbbbb", "bbbbbb", "llwlll" } },
++		{ x = -9, y = -8, rows = { ".a....", "bbbbbb", "bbbbbb", "llwlll" } },
++		{ x = -9, y = -7, rows = { ".a....", "bbbbbb", "llwlll" } },
++		{ x = -9, y = -7, rows = { ".a....", "bbbbbb", "llwlll" } },
++		{ x = -9, y = -6, rows = { ".a....", "bbbbbb", "llwlll" } },
++		{ x = -9, y = -4, rows = { "abbbbb", "llwlll" } },
++		{
++			x = -21,
++			y = -12,
++			rows = {
++				"gwa",
++				"waa",
++				".wall",
++				"..wallbbbb",
++				"..wabbblll",
++				".wall",
++				"waa",
++				"gwa",
++			},
++		},
++	}
++	local hinges: { Frame } = {}
++	-- Draw from the fluke forward so the dark edges read as overlapping scales.
++	for i = #sections, 1, -1 do
++		local section = sections[i]
++		local x = (5 - i) * SPACING
++		hinges[i] = Pixel.hinge(part(x + section.x, section.y, section.rows), x, 0, true)
++		hinges[i].Name = if i == 1
++			then "Head"
++			elseif i == 2 then "Shoulders"
++			elseif i == #sections then "Fluke"
++			else `Body{i - 1}`
++	end
++	local wings = Feathers.birdPair(hinges[2], "NoillirkPrime", 4, -4, nil, model)
++	-- The rear wing is behind the shoulder art, while the near wing overlaps the joint.
++	wings[1].shoulder.ZIndex = 0
++	wings[2].shoulder.ZIndex = 2
++
++	local function poseWave(phase: number, amplitude: number)
++		for i, hinge in hinges do
++			local angle = (i - 1) * WAVE_STEP - phase
++			hinge.Position = UDim2.fromOffset((5 - i) * SPACING, amplitude * math.sin(angle))
++			-- The head-to-tail index runs toward screen left.
++			local slope = -amplitude * WAVE_STEP / SPACING * math.cos(angle)
++			hinge.Rotation = math.deg(math.atan(slope))
++		end
++	end
++	poseWave(0, 6)
+ 
+ 	return model,
+ 		Pixel.motion(function(t, _energy, flinch, lift, _brake, flight, clock)
+-			local phase = clock * 1.1 * math.pi * 2
+-			local amplitude = 0.55 + 0.45 * lift
++			local phase = clock * WAVE_SPEED
++			poseWave(phase, 6 + 3 * lift)
+ 			Feathers.birdMotion(wings, t, lift, flight)
+-			coils.Rotation = 5 * math.sin(phase) * amplitude
+-			head.Rotation = 7 * math.sin(phase + 0.55) * amplitude
+-			fluke.Rotation = 18 * math.sin(phase - 1.15) * amplitude
+ 			model.Position = UDim2.fromOffset(0, math.sin(phase) * 2.5 - 3 * lift + 4 * flinch)
+ 			model.Rotation = -5 * lift + 7 * flinch
+ 		end, { model = model, crouch = 4, rise = 5, pitch = -5, stopPitch = 10 })
+diff -ruN snap12/client/Mascots/Owl.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/Owl.luau
+--- snap12/client/Mascots/Owl.luau	2026-12-02 18:06:37.101484000 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/Owl.luau	2026-12-02 18:10:11.088947300 +0100
+@@ -5,15 +5,18 @@
+ local Feathers = require(script.Parent.Parent.Spectacles.Feathers)
+ 
+ return function(parent: Instance): (Frame, Pixel.Animate)
+-	local model, part = Pixel.rig(parent, "#8A6440", "#5A3E27", "#E9D9B8", "#F2B134")
++	local model, part = Pixel.rig(parent, "#8A6440", "#5A3E27", "#E9D9B8", "#F2B134", nil, {
++		outline = Color3.fromHex("#0B0B12"),
++		palette = { g = Color3.fromHex("#FFD46C") },
++	})
+ 
+ 	local wings = Feathers.birdPair(model, "Owl", 9, -4, 25)
+ 	part(-14, -21, { "s.......s", "ss.....ss" })
+ 	part(-14, -15, {
+ 		".bbbbbbb.",
+-		"bwwbbbwwb",
+-		"wwkwbwkww",
+-		"bwwbabwwb",
++		"bbbbbbbbb",
++		"bbbbbbbbb",
++		"bbbbabbbb",
+ 		"bbbllbbbb",
+ 		"bbllllbbb",
+ 		"bbllllbbb",
+@@ -21,7 +24,12 @@
+ 		"..bbbbb..",
+ 		"..a...a..",
+ 	})
+-	local lids = part(-14, -12, { "bbb...bbb" })
++	-- The middle cell of each disc is the pupil. Mount the disc and lid in the same body space.
++	local leftPupilX, rightPupilX, pupilY = -8, 4, -9
++	for _, pupilX in { leftPupilX, rightPupilX } do
++		part(pupilX - 3, pupilY - 3, { ".w.", "gkg", ".w." })
++	end
++	local lids = part(leftPupilX, pupilY, { "b...b" }, 0)
+ 
+ 	return model,
+ 		Pixel.motion(function(t, _energy, flinch, lift, _brake, flight)
+diff -ruN snap12/client/Mascots/Pixel.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/Pixel.luau
+--- snap12/client/Mascots/Pixel.luau	2026-12-02 18:06:37.087355100 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/Pixel.luau	2026-12-02 18:12:41.031194500 +0100
+@@ -199,8 +199,21 @@
+ 	return model, part
+ end
+ 
+--- Re-parents a layer under a pivot at (x, y) so it rotates around that joint instead of its corner.
+-function Pixel.hinge(layer: Frame, x: number, y: number): Frame
++-- Set the pivot in place for rigs that need to save one frame per joint.
++function Pixel.hinge(layer: Frame, x: number, y: number, inPlace: boolean?): Frame
++	if inPlace then
++		local pivot = UDim2.fromOffset(x, y)
++		local shift = layer.Position - pivot
++		for _, child in layer:GetChildren() do
++			if child:IsA("GuiObject") then
++				child.Position += shift
++			end
++		end
++		layer.Position = pivot
++		return layer
++	end
++
++	-- A separate pivot preserves the entire layer for callers that move or fade it independently.
+ 	local pivot = Screen.frame(
+ 		layer.Parent :: Instance,
+ 		{ Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(1, 1) }
+diff -ruN snap12/client/SkyTakeover.luau /c/MONEY/NoillirkRoblox/app/src/client/SkyTakeover.luau
+--- snap12/client/SkyTakeover.luau	2026-12-02 18:06:37.026631900 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/SkyTakeover.luau	2026-12-02 18:17:43.378233700 +0100
+@@ -103,6 +103,7 @@
+ 	for i = 1, count do
+ 		local size = if i <= crosses then random:NextInteger(4, 9) else random:NextInteger(1, 3)
+ 		local frame, bars = star(parent, palette[i % #palette + 1], size, i <= crosses)
++		frame.Name = "SkyStar"
+ 		frame.Position = UDim2.fromScale(random:NextNumber(), random:NextNumber())
+ 		table.insert(stars, {
+ 			bars = bars,
+@@ -125,8 +126,10 @@
+ 	local nodes: { Frame } = {}
+ 	for i = 1, #points do
+ 		nodes[i] = rect(parent, white, 0.92)
++		nodes[i].Name = "ConstellationStar"
+ 		if i > 1 then
+ 			edges[i - 1] = rect(parent, if accent and i % 3 == 0 then accent else tint, 0.72)
++			edges[i - 1].Name = "ConstellationEdge"
+ 		end
+ 	end
+ 	return function(w, h, t)
+@@ -140,6 +143,7 @@
+ 			if i > 1 then
+ 				local previous = points[i - 1]
+ 				Kit.aim(edges[i - 1], previous.X * w + x, previous.Y * h + y, a.X, a.Y, 2)
++				edges[i - 1].BackgroundTransparency = 0.28 + 0.14 * math.sin(t * 1.4 + i)
+ 			end
+ 		end
+ 	end
+@@ -183,44 +187,53 @@
+ 	return sprite
+ end
+ 
+-local function crescent(parent: Instance, strips: number, tilt: number): (number, number, number) -> ()
+-	local bands: { Frame } = {}
+-	for i = 1, strips do
+-		bands[i] = rect(parent, color("#FEF9C3"):Lerp(gold, (i - 1) / (strips - 1)), 1)
+-	end
+-	return function(x, y, diameter)
+-		local radius = diameter / 2
+-		local angle = math.rad(tilt)
+-		for i, band in bands do
+-			local row = (i - (strips + 1) / 2) / (strips / 2)
+-			local outer = math.sqrt(1 - row * row) * radius
+-			local inner = math.sqrt(math.max(0, 0.92 ^ 2 - (row + 0.24) ^ 2)) * radius
+-			local cut = if inner > 0 then math.clamp(radius * 0.45 - inner, -outer, outer) else outer
+-			local dx, dy = (cut - outer) / 2, row * radius
+-			band.Visible = cut > -outer
+-			place(
+-				band,
+-				x + dx * math.cos(angle) - dy * math.sin(angle),
+-				y + dx * math.sin(angle) + dy * math.cos(angle),
+-				cut + outer,
+-				diameter / strips + 0.5,
+-				tilt
+-			)
+-		end
+-	end
+-end
+-
+ local function phoenix(canvas: Canvas): Pose
++	local tint = rect(canvas.root, white, 0.42)
++	tint.Name = "EmberTint"
++	tint.Position = UDim2.fromScale(0.5, 0.5)
++	tint.Size = UDim2.fromScale(1, 1)
++	Kit.gradient(tint, color("#451A03"), color("#7C2D12"), 28)
+ 	local rays: { Frame } = {}
+ 	for i = 1, 6 do
+-		rays[i] = ray(canvas.root, color("#FDE047"), 0.20)
++		rays[i] = ray(canvas.root, if i % 2 == 0 then cream else color("#FB923C"), 0.21)
++		rays[i].Name = "EmberRay"
+ 	end
+-	return function(w, h, t)
++	local embers = {}
++	local random = Random.new(518)
++	for i = 1, 24 do
++		embers[i] = {
++			frame = moving(canvas, Kit.ember(canvas.root)),
++			x = random:NextNumber(),
++			y = random:NextNumber(0.16, 1.12),
++			offset = random:NextNumber(),
++			seed = random:NextNumber(0, tau),
++			lifetime = random:NextNumber(0.88, 1.9),
++			speed = random:NextNumber(55, 130),
++			size = random:NextNumber(1.5, 7),
++		}
++	end
++	return function(w, h, t, _cycles, still)
++		tint.BackgroundTransparency = 0.58 + math.sin(t * 1.8) * 0.13
+ 		local length = span(w, h)
+ 		for i, beam in rays do
+ 			local offset = (i - 3.5) / 5.5 * length + math.sin(t * 0.65 + i) * 12
+ 			place(beam, w * 0.5 + offset * 0.57, h * 0.5 + offset * 0.82, length, length * 0.11, -35)
+ 		end
++		if still then
++			return
++		end
++		for _, ember in embers do
++			local life = (t / ember.lifetime + ember.offset) % 1
++			Kit.poseEmber(
++				ember.frame,
++				Vector2.new(w * ember.x, h * ember.y),
++				life,
++				life * ember.lifetime,
++				ember.seed,
++				ember.speed,
++				ember.size
++			)
++		end
+ 	end
+ end
+ 
+@@ -248,32 +261,13 @@
+ local function skyDragon(canvas: Canvas): Pose
+ 	local ribbons = {}
+ 	for i = 1, 4 do
+-		local group = Kit.group(canvas.root, 0, 0)
+-		local parts: { Frame } = {}
+-		for j = 1, 9 do
+-			parts[j] = rect(group, if i % 2 == 0 then color("#FDE047") else color("#34D399"), 0.26)
+-		end
+-		table.insert(ribbons, { group = group, parts = parts })
++		local tint = if i % 2 == 0 then color("#FDE047") else color("#34D399")
++		ribbons[i] = Kit.taperedRibbon(canvas.root, 15, { tint }, "DragonRibbon")
+ 	end
+ 	return function(w, h, t)
+-		local length = span(w, h)
+-		for i, ribbon in ribbons do
+-			local offset = (i - 2.5) * length * 0.17 + math.sin(t * 1.1 + i) * 18
+-			ribbon.group.Position = UDim2.fromOffset(w * 0.5 + offset * 0.47, h * 0.5 + offset * 0.88)
+-			ribbon.group.Rotation = -28
+-			local lastY = math.sin(t + i) * 23
+-			for j, part in ribbon.parts do
+-				local y = math.sin(t + i + j * 0.77) * 23
+-				Kit.aim(
+-					part,
+-					(j - 1) / 9 * length - length / 2,
+-					lastY,
+-					j / 9 * length - length / 2,
+-					y,
+-					8 + i * 4
+-				)
+-				lastY = y
+-			end
++		for i, draw in ribbons do
++			local life = (t * 0.42 * 0.45 + (i - 0.5) / #ribbons) % 1
++			Kit.risingRibbon(draw, Vector2.new(w * 0.5, h * 0.58), w * 1.16, h * 0.78, 3 + i, life)
+ 		end
+ 	end
+ end
+@@ -297,33 +291,48 @@
+ end
+ 
+ local function moonFisher(canvas: Canvas): Pose
+-	local beam = ray(canvas.root, cream, 0.18)
+-	local moon = crescent(canvas.root, 15, -22)
+-	local stars = starfield(canvas.root, 31, 31, 823)
+-	local map = constellation(canvas.root, {
+-		Vector2.new(0.44, 0.34),
+-		Vector2.new(0.56, 0.25),
+-		Vector2.new(0.68, 0.29),
+-		Vector2.new(0.80, 0.15),
+-		Vector2.new(0.92, 0.31),
+-	}, cyan)
+-	return function(w, h, t, _cycles, still)
+-		local x = w * 0.24
+-		local drop = if still then 1 else 1 - (1 - math.clamp(t / 0.72, 0, 1)) ^ 3
+-		local y = h * (-0.17 + drop * 0.39)
+-		local diameter = math.min(175, w * 0.62)
+-		moon(x, y, diameter)
+-		local length = span(w, h)
+-		place(beam, x + length * 0.34, y + length * 0.18, length, diameter * 0.54, 28)
++	local stars = starfield(canvas.root, 25, 18, 823)
++	local moon = rect(canvas.root, ink, 0)
++	moon.Name = "NightCrescent"
++	local drawMoon = Kit.pixelCrescent(moon, 15, -13)
++	local maps = {
++		constellation(canvas.root, {
++			Vector2.new(0.10, 0.76),
++			Vector2.new(0.19, 0.64),
++			Vector2.new(0.27, 0.54),
++			Vector2.new(0.23, 0.48),
++			Vector2.new(0.16, 0.52),
++		}, cyan, cream),
++		constellation(canvas.root, {
++			Vector2.new(0.50, 0.16),
++			Vector2.new(0.60, 0.20),
++			Vector2.new(0.71, 0.21),
++			Vector2.new(0.77, 0.27),
++		}, ice, gold),
++		constellation(canvas.root, {
++			Vector2.new(0.63, 0.63),
++			Vector2.new(0.72, 0.69),
++			Vector2.new(0.77, 0.79),
++			Vector2.new(0.86, 0.83),
++			Vector2.new(0.93, 0.78),
++			Vector2.new(0.91, 0.71),
++		}, ice, cream),
++	}
++	return function(w, h, t)
++		local diameter = math.clamp(w * 0.14, 115, 130)
++		place(moon, math.max(w * 0.12, diameter / 2 + 4), h * 0.26, diameter, diameter)
++		drawMoon(diameter / 2, diameter / 2, diameter)
+ 		stars(w, h, t)
+-		map(w, h, t)
++		for _, map in maps do
++			map(w, h, t)
++		end
+ 	end
+ end
+ 
+ local function voidCore(canvas: Canvas): Pose
+-	local stars = starfield(canvas.root, 9, 0, 712, 0.34)
++	local stars = starfield(canvas.root, 5, 0, 712, 0.34)
+ 	local rings: { { Frame } } = {}
+-	local slate = color("#9CB3CF")
++	local slate = color("#94A3B8")
+ 	for i = 1, 4 do
+ 		local length = 18 + i * 4
+ 		local dotWidth = 2.5 / length
+@@ -339,8 +348,11 @@
+ 		table.insert(keys, NumberSequenceKeypoint.new(1, 1))
+ 		local gaps = NumberSequence.new(keys)
+ 		local dots: { Frame } = {}
+-		for j = 1, 13 do
+-			local tint = if (i + j) % 3 == 0 then white else slate
++		for j = 1, 10 do
++			local tint = if i == 4 and j % 3 == 0
++				then color("#FDE047")
++				elseif (i + j) % 3 == 0 then ice
++				else slate
+ 			local strip = rect(canvas.root, white, 0.8)
+ 			strip.Name = `LensingRing{i}`
+ 			Kit.gradient(strip, tint, tint, 0).Transparency = gaps
+@@ -348,6 +360,15 @@
+ 		end
+ 		rings[i] = dots
+ 	end
++	local gravity: { { Frame } } = {}
++	for i = 1, 4 do
++		gravity[i] = {}
++		for j = 1, 4 do
++			local line = rect(canvas.root, if i % 2 == 0 then slate else ice, 0.54 - j * 0.075)
++			line.Name = "GravityArc"
++			gravity[i][j] = line
++		end
++	end
+ 
+ 	local amber, yellow, orange = color("#F8B33F"), color("#FFE6A0"), color("#D97023")
+ 	local bands = {
+@@ -416,8 +437,24 @@
+ 
+ 	return function(w, h, t, _cycles, _still, x, y)
+ 		stars(w, h, t)
+-		local height = math.clamp(math.min(w, h) * 0.43, 116, 278)
++		local oldHeight = math.clamp(math.min(w, h) * 0.43, 116, 278)
++		local clearance = math.min(y, h - y) * 1.90
++		local height = math.min(oldHeight * 1.3, math.max(oldHeight, clearance), w * 0.95)
+ 		local width = height / 1.6
++		for i, lines in gravity do
++			local side = if i <= 2 then -1 else 1
++			local hemisphere = if i % 2 == 0 then -1 else 1
++			local reach = if side < 0 then x else w - x
++			local bend = (0.87 + math.sin(t * 0.48 + i) * 0.08) * math.min(h * 0.42, height * 0.88)
++			local lastX, lastY = x + side * width * 0.36, y + hemisphere * height * 0.13
++			for j, line in lines do
++				local u = j / #lines
++				local nextX = x + side * (width * 0.36 + reach * u * 0.86)
++				local nextY = y + hemisphere * (height * 0.13 + bend * (1 - (1 - u) ^ 2.4))
++				Kit.aim(line, lastX, lastY, nextX, nextY, if j == 1 then 2 else 1)
++				lastX, lastY = nextX, nextY
++			end
++		end
+ 		for i, dots in rings do
+ 			local spread = 1 + 0.08 * math.sin(t * 0.65 - i * 0.8)
+ 			local rx = (width * 0.57 + w * 0.032 * i ^ 1.84) * spread
+@@ -532,45 +569,49 @@
+ end
+ 
+ local function starAngler(canvas: Canvas): Pose
+-	local stars = starfield(canvas.root, 24, 20, 681)
+-	local moon = crescent(canvas.root, 13, -13)
++	local globe = disc(canvas.root, color("#223C85"), 0.48)
++	globe.Name = "StarGlobe"
++	Kit.gradient(globe, color("#172554"), color("#54767D"), 58)
++	local glow = disc(canvas.root, cream, 0.13)
++	local rim = Kit.ring(canvas.root, 0, 0, 1, 1, color("#CFFAFE"), 2, 0.29)
++	rim.Name = "GlobeRim"
++	local field = rect(canvas.root, ink, 0)
++	field.Name = "GlobeSky"
++	local moon = rect(field, ink, 0)
++	moon.Name = "GlobeCrescent"
++	local shadow = disc(moon, color("#11183B"), 1)
++	shadow.Name = "MoonShadow"
++	local drawMoon = Kit.pixelCrescent(moon, 10, -32)
++	local stars = starfield(field, 13, 5, 681)
+ 	local maps = {
+-		constellation(canvas.root, { -- Leo's sickle and foreleg
+-			Vector2.new(0.10, 0.76),
+-			Vector2.new(0.19, 0.64),
+-			Vector2.new(0.27, 0.54),
+-			Vector2.new(0.23, 0.48),
+-			Vector2.new(0.16, 0.52),
+-		}, cyan, cream),
+-		constellation(canvas.root, { -- Aries
+-			Vector2.new(0.53, 0.16),
+-			Vector2.new(0.61, 0.20),
+-			Vector2.new(0.71, 0.21),
+-			Vector2.new(0.75, 0.26),
+-		}, ice, gold),
+-		constellation(canvas.root, { -- Scorpius and its hooked tail
+-			Vector2.new(0.63, 0.63),
+-			Vector2.new(0.72, 0.69),
+-			Vector2.new(0.77, 0.79),
+-			Vector2.new(0.86, 0.83),
+-			Vector2.new(0.93, 0.78),
+-			Vector2.new(0.91, 0.71),
++		constellation(field, {
++			Vector2.new(0.03, 0.60),
++			Vector2.new(0.16, 0.51),
++			Vector2.new(0.20, 0.66),
++			Vector2.new(0.27, 0.76),
++			Vector2.new(0.37, 0.82),
++		}, ice, cream),
++		constellation(field, {
++			Vector2.new(0.69, 0.13),
++			Vector2.new(0.77, 0.23),
++			Vector2.new(0.86, 0.19),
++			Vector2.new(0.83, 0.31),
++			Vector2.new(0.96, 0.35),
+ 		}, ice, cream),
+ 	}
+-	local globe = disc(canvas.root, color("#223C85"), 0.59)
+-	globe.Name = "StarGlobe"
+-	local glow = disc(canvas.root, cream, 0.14)
+-	local rim = Kit.ring(canvas.root, 0, 0, 1, 1, cream, 2, 0.38)
+-	Kit.gradient(globe, color("#172554"), color("#155E75"), 44)
+ 	return function(w, h, t, _cycles, _still, x, y)
+-		stars(w, h, t)
+-		moon(math.min(w * 0.23, 205), h * 0.24, math.clamp(w * 0.31, 110, 130))
+-		local diameter = math.clamp(math.min(w, h) * 0.48, 120, 310)
++		local diameter = math.min(210, w * 0.75, h * 0.65)
+ 		place(globe, x, y, diameter, diameter)
+-		place(glow, x, y, diameter * 0.82, diameter * 0.82)
+-		place(rim, x, y, diameter * 0.89, diameter * 0.89)
++		place(glow, x, y, diameter * 0.78, diameter * 0.78)
++		place(rim, x, y, diameter * 0.88, diameter * 0.88)
++		place(field, x, y, diameter, diameter)
++		local moonSize = diameter * 0.19
++		place(moon, diameter * 0.20, diameter * 0.20, moonSize, moonSize)
++		place(shadow, moonSize * 0.56, moonSize * 0.36, moonSize * 0.79, moonSize * 0.79)
++		drawMoon(moonSize / 2, moonSize / 2, moonSize)
++		stars(diameter, diameter, t)
+ 		for _, map in maps do
+-			map(w, h, t)
++			map(diameter, diameter, t)
+ 		end
+ 	end
+ end
+@@ -635,96 +676,111 @@
+ end
+ 
+ local function prime(canvas: Canvas): Pose
+-	local cloudBanks: { { root: Frame, puffs: { Frame } } } = {}
+-	local puffSizes = { 0.56, 0.83, 1.08, 0.76, 0.51 }
+-	local puffCenters = { 0.13, 0.30, 0.49, 0.68, 0.84 }
+-	local silver, warm = color("#CBD8EC"), color("#E8CB91")
+-	for i = 1, 3 do
+-		local bank = rect(canvas.root, white, 0)
+-		bank.Name = "CloudBank"
+-		bank.ClipsDescendants = true
+-		local puffs: { Frame } = {}
+-		for j in puffSizes do
+-			local puff = disc(bank, white, if j == 3 then 0.45 else 0.34)
+-			local gradient = Kit.gradient(puff, color("#F8FAFC"), if i == 2 then warm else silver, 90)
+-			gradient.Transparency = NumberSequence.new({
+-				NumberSequenceKeypoint.new(0, 0.1),
+-				NumberSequenceKeypoint.new(0.43, 0.18),
+-				NumberSequenceKeypoint.new(0.8, 0.94),
+-				NumberSequenceKeypoint.new(1, 1),
+-			})
+-			puffs[j] = puff
++	local bolts: { { Frame } } = {}
++	for i = 1, 2 do
++		bolts[i] = {}
++		for j = 1, 4 do
++			bolts[i][j] = rect(canvas.root, if i == 1 then ice else cream, 0.24)
++			bolts[i][j].Name = "StormFilament"
+ 		end
+-		cloudBanks[i] = { root = bank, puffs = puffs }
+ 	end
+ 
+-	local rings = {}
++	local trough = color("#1E293B")
++	local waves = {}
+ 	for i = 1, 3 do
+-		local tint = ({ ice, cyan, gold })[i]
+-		local ring = Kit.ring(canvas.root, 0, 0, 1, 1, tint, if i == 2 then 2 else 1, 0.28)
+-		ring.Name = "AstrolabeRing"
+-		local ticks: { Frame } = {}
+-		for j = 1, 10 do
+-			ticks[j] = rect(canvas.root, if j % 5 == 0 then cream else tint, 0.9)
++		local group = Kit.group(canvas.root, 0, 0)
++		group.Name = "CloudWave"
++		local cloudTint = if i == 1 then cyan else ice
++		local foamTint = if i == 2 then cream else color("#F8FAFC")
++		local columns: { Frame } = {}
++		local foam: { Frame } = {}
++		for j = 1, 12 do
++			local cloud = rect(group, white, 0.51 + i * 0.12)
++			cloud.Name = "CloudBody"
++			local gradient = Kit.gradient(cloud, cloudTint, trough, 90)
++			gradient.Color = ColorSequence.new({
++				ColorSequenceKeypoint.new(0, cloudTint),
++				ColorSequenceKeypoint.new(0.28, cloudTint),
++				ColorSequenceKeypoint.new(0.74, trough),
++				ColorSequenceKeypoint.new(1, trough),
++			})
++			gradient.Transparency = NumberSequence.new(0.04, 0.64)
++			columns[j] = cloud
+ 		end
+-		rings[i] = { ring = ring, ticks = ticks }
++		for j = 1, 8 do
++			local cap = rect(group, foamTint, 0.68)
++			cap.Name = "FoamCap"
++			foam[j] = cap
++		end
++		waves[i] = { columns = columns, foam = foam }
++	end
++
++	local spray: { Frame } = {}
++	for i = 1, 12 do
++		local glint = if i % 4 == 0
++			then trail(canvas.root, ice, 0.4)
++			else rect(canvas.root, if i % 3 == 0 then cream else white, 0.9)
++		glint.Name = if i % 4 == 0 then "CloudMist" else "CloudSpray"
++		spray[i] = moving(canvas, glint)
+ 	end
+-
+-	local bolts = {}
+-	for i = 1, 3 do
+-		local segments = {}
+-		for j = 1, 6 do
+-			local glow = rect(canvas.root, if i == 2 then gold else cyan, 0.30)
+-			local filament = rect(canvas.root, if i == 2 then cream else ice, 0.75)
+-			segments[j] = { glow = glow, filament = filament }
++	return function(w, h, t, _cycles, still)
++		for i, bolt in bolts do
++			local x = w * (0.04 + (i - 1) * 0.62)
++			local lastX, lastY = x, -16
++			for j, segment in bolt do
++				local py = h * j / #bolt
++				local px = x + w * (j * 0.095 + math.sin(j * 2.7 + t * 0.45 + i) * 0.088)
++				Kit.aim(segment, lastX, lastY, px, py, if j % 2 == 0 then 1 else 2)
++				segment.BackgroundTransparency = 0.83 + 0.10 * math.sin(t * 0.9 + j + i)
++				lastX, lastY = px, py
++			end
+ 		end
+-		bolts[i] = segments
+-	end
+-
+-	return function(w, h, t, _cycles, _still, x, y)
+-		for i, bank in cloudBanks do
+-			local width = math.min(w * 0.76, h * 1.05) * (0.94 + i * 0.04)
+-			local height = math.min(h * 0.25, width * 0.38)
+-			local px = w * (0.1 + (i - 1) * 0.4 + math.sin(t * 0.32 + i) * 0.06)
+-			local py = h * (0.19 + (i - 1) * 0.28)
+-			place(bank.root, px, py, width, height)
+-			for j, puff in bank.puffs do
+-				local diameter = height * puffSizes[j]
+-				-- The overlapping puffs fade toward the same flat baseline.
+-				place(puff, width * puffCenters[j], height - diameter * 0.3, diameter * 1.24, diameter)
+-			end
+-		end
+-		local scale = math.clamp(math.min(w, h) / 440, 0.53, 1.25)
+-		for i, orbit in rings do
+-			local radius = scale * (58 + i * 44)
+-			place(orbit.ring, x, y, radius * 2, radius * 2)
+-			for j, tick in orbit.ticks do
+-				local angle = j * tau / #orbit.ticks + i * 0.5 + t * (if i == 2 then -0.61 else 0.45)
+-				local size = if j % 5 == 0 then 6 else 2
++		local phase = t * tau * 0.4
++		local function crest(layer: number, u: number, clock: number): number
++			return h
++				* (0.47 + layer * 0.133 - Kit.cloudCrest(u, clock + layer * 1.87) * (0.061 + layer * 0.012))
++		end
++		for i, wave in waves do
++			local cell = w / #wave.columns
++			local depth = h * (0.20 + i * 0.045)
++			for j, column in wave.columns do
++				local u = (j - 0.5) / #wave.columns
++				place(column, w * u, crest(i, u, phase) + depth / 2, cell + 1, depth)
++			end
++			for j, cap in wave.foam do
++				local column = math.floor((j - 0.5) * #wave.columns / #wave.foam) + 1
++				local u = (column - 0.5) / #wave.columns
++				local lip = 0.5 + 0.5 * Kit.cloudCrest(u, phase + i * 1.87)
++				local height = h * (0.008 + lip * 0.024)
+ 				place(
+-					tick,
+-					x + radius * math.cos(angle),
+-					y + radius * math.sin(angle),
+-					size + 2,
+-					size,
+-					math.deg(angle) + 45
++					cap,
++					w * u + (j % 2 - 0.5) * cell * 0.20,
++					crest(i, u, phase) - height / 2 + 2,
++					cell * (0.48 + lip * 0.64),
++					height
+ 				)
++				cap.BackgroundTransparency = 0.60 - lip * 0.44
+ 			end
+ 		end
+-		for i, bolt in bolts do
+-			local branchX = w * ((i - 0.5) / #bolts)
+-			local sweep = 0.48 + math.sin(t * 2 + i) * 0.31
+-			local lastX, lastY = branchX, -28
+-			for j, segment in bolt do
+-				local py = h * j / #bolt + 22
+-				local px = branchX + math.sin(j * 2.6 + t * 3.3 + i) * w * (0.075 + i * 0.011)
+-				Kit.aim(segment.glow, lastX, lastY, px, py, 8)
+-				Kit.aim(segment.filament, lastX, lastY, px, py, 2)
+-				local cascade = sweep * (0.54 + 0.45 * math.sin(j * 0.91 - t * 5 + i))
+-				segment.glow.BackgroundTransparency = 1 - cascade * 0.45
+-				segment.filament.BackgroundTransparency = 1 - cascade * 0.85
+-				lastX, lastY = px, py
+-			end
++		if still then
++			return
++		end
++		for i, mote in spray do
++			local rate = 0.44 + i % 5 * 0.061
++			local life = (i * 0.618 + t * rate) % 1
++			local u = (i * 0.38197) % 1
++			local layer = 1 + i % #waves
++			local mist = i % 4 == 0
++			local sourceY = crest(layer, u, (t - life / rate) * tau * 0.4)
++			place(
++				mote,
++				w * u + life * (18 + i % 3 * 11),
++				sourceY - life * h * 0.17,
++				if mist then 39 + life * 26 else 3 + i % 3,
++				if mist then 5 + life * 8 else 3 + i % 3,
++				if mist then -13 else 45
++			)
++			mote.BackgroundTransparency = 1 - math.sin(life * math.pi) ^ 2 * (if mist then 0.43 else 0.86)
+ 		end
+ 	end
+ end
+@@ -732,7 +788,7 @@
+ local function astral(canvas: Canvas): Pose
+ 	local nebula =
+ 		aurora(canvas.root, { color("#4C1D95"), violet, color("#155E75"), cyan, color("#312E81") }, 0.4, -34)
+-	local stars = starfield(canvas.root, 48, 8, 496)
++	local stars = starfield(canvas.root, 19, 5, 496)
+ 	local maps = {
+ 		constellation(canvas.root, {
+ 			Vector2.new(0.04, 0.31),
+@@ -748,44 +804,98 @@
+ 			Vector2.new(0.94, 0.52),
+ 		}, cyan, gold),
+ 	}
+-	local comets: { Frame } = {}
+-	for i = 1, 6 do
+-		comets[i] = moving(canvas, trail(canvas.root, if i % 3 == 0 then cream else ice, 0.9, true))
++
++	local ribbons = {
++		Kit.taperedRibbon(canvas.root, 7, { cyan, ice, cream, gold }, "StardustRibbon"),
++		Kit.taperedRibbon(canvas.root, 7, { gold, cream, ice, cyan }, "StardustRibbon"),
++	}
++	local arcs = {}
++	for i, tint in { cream, ice } do
++		local segments: { Frame } = {}
++		for j = 1, 6 do
++			segments[j] = rect(canvas.root, tint, 0.68)
++			segments[j].Name = "AstrolabeArc"
++		end
++		local tips = {}
++		for j = 1, 2 do
++			local tip, bars = star(canvas.root, if j == i then tint else white, 9, true)
++			tip.Name = "AstrolabeStar"
++			tips[j] = { frame = tip, bars = bars }
++		end
++		arcs[i] = { segments = segments, tips = tips }
+ 	end
+-	local waves = {}
++	local comets = {}
+ 	for i = 1, 3 do
+-		local ring = Kit.ring(canvas.root, 0, 0, 1, 1, ({ ice, cyan, violet })[i], 4 - i, 0.52)
+-		ring.Name = "WingbeatWave"
+-		waves[i] = { ring = ring, edge = ring:FindFirstChildOfClass("UIStroke") :: UIStroke }
++		local beam = moving(canvas, trail(canvas.root, if i == 2 then cream else ice, 0.7, true))
++		beam.Name = "AstralComet"
++		local sparks: { Frame } = {}
++		for j = 1, 2 do
++			sparks[j] = moving(canvas, rect(canvas.root, if j == 1 then white else cream, 0.9))
++			sparks[j].Name = "CometSparkle"
++		end
++		comets[i] = { beam = beam, sparks = sparks }
+ 	end
+-	return function(w, h, t, cycles, still, x, y)
++
++	return function(w, h, t, _cycles, still, x, y)
+ 		nebula(w, h, t)
+ 		stars(w, h, t)
+ 		for _, map in maps do
+ 			map(w, h, t)
+ 		end
+-		for i, comet in comets do
+-			local u = (t * (0.29 + i % 3 * 0.086) + i / #comets) % 1
+-			place(
+-				comet,
+-				w * (0.21 + i * 0.22) - u * w * 0.76,
+-				h * (-0.22 + u * 1.40),
+-				55 + i % 3 * 27,
+-				2 + i % 3,
+-				-39
+-			)
+-			comet.BackgroundTransparency = 1 - math.sin(u * math.pi) * 0.94
++		local scale = math.min(w, h)
++		local weave = t * tau * 0.35
++		local reach = math.min(scale * 0.93, 400)
++		for i, draw in ribbons do
++			draw(function(u)
++				local fall = math.sin(u * math.pi) * 0.77 + 0.23
++				return Vector2.new(
++					x + (u - 0.5) * reach,
++					y
++						+ (i - 1.5) * reach * 0.21
++						+ math.sin(u * tau + weave + i * math.pi) * reach * 0.18 * fall
++				)
++			end, 5, 0.56)
+ 		end
+-		local age = (cycles - Kit.astralDownstroke) % 1
+-		for i, wave in waves do
+-			local progress = if still
+-				then 0.13 + i * 0.105
+-				else math.clamp((age - (i - 1) * 0.09) * 1.45, 0, 1)
+-			local diameter = math.min(w, h) * 0.23 + span(w, h) * progress * 0.88
+-			place(wave.ring, x, y, diameter, diameter)
+-			wave.edge.Transparency = if still
+-				then 0.63 + 0.085 * i
+-				else 1 - math.sin(progress * math.pi) * 0.65
++		for i, arc in arcs do
++			local radius = scale * (0.19 + i * 0.069)
++			local first = (i - 1) * 2.9 + t * 0.15 - 0.47
++			local sweep = 2.26
++			local function point(angle: number): Vector2
++				return Vector2.new(x + radius * math.cos(angle), y + radius * math.sin(angle))
++			end
++			for j, segment in arc.segments do
++				local a = point(first + (j - 1) * sweep / #arc.segments)
++				local b = point(first + (j - 0.24) * sweep / #arc.segments)
++				Kit.aim(segment, a.X, a.Y, b.X, b.Y, 2)
++			end
++			for j, tip in arc.tips do
++				local p = point(first + (j - 1) * sweep * (1 - 0.24 / #arc.segments))
++				tip.frame.Position = UDim2.fromOffset(math.round(p.X), math.round(p.Y))
++				for _, bar in tip.bars do
++					bar.BackgroundTransparency = 0.12 + 0.15 * (1 + math.sin(t * 2.5 + i + j))
++				end
++			end
++		end
++		if still then
++			return
++		end
++		local angle = math.rad(38)
++		local heading = Vector2.new(math.cos(angle), math.sin(angle))
++		local bank = Vector2.new(-heading.Y, heading.X)
++		for i, comet in comets do
++			local u = (t * (0.16 + i * 0.035) + i * 0.38197) % 1
++			local head = Vector2.new(w * (i * 0.27 - 0.12), h * (0.15 + i * 0.13))
++				+ heading * span(w, h) * (u - 0.5)
++			local length = 68 + i * 19
++			local middle = head - heading * length / 2
++			local fade = math.sin(u * math.pi) ^ 2
++			place(comet.beam, middle.X, middle.Y, length, 2 + i, 38)
++			comet.beam.BackgroundTransparency = 1 - fade * 0.87
++			for j, sparkle in comet.sparks do
++				local p = head - heading * (j - 1) * length * 0.59 + bank * (j - 1) * math.sin(t * 7 + i) * 6
++				place(sparkle, p.X, p.Y, 5 - j, 5 - j, 45)
++				sparkle.BackgroundTransparency = 1 - fade * (0.80 + 0.15 * math.sin(t * 9 + i + j))
++			end
+ 		end
+ 	end
+ end
+@@ -936,10 +1046,10 @@
+ 	SkyWhale = { base = color("#0C4A6E"), tip = color("#1E3A8A"), opacity = 0.52, build = skyWhale },
+ 	SkyDragon = { base = color("#064E3B"), opacity = 0.50, build = skyDragon },
+ 	CometGecko = { base = color("#0F172A"), opacity = 0.58, build = cometGecko },
+-	MoonFisher = { base = color("#090D24"), opacity = 0.80, build = moonFisher },
++	MoonFisher = { base = color("#090D24"), opacity = 0.82, build = moonFisher },
+ 	VoidCore = { base = color("#070C19"), opacity = 0.92, build = voidCore },
+ 	BoneDragon = { base = color("#071314"), opacity = 0.86, build = boneDragon },
+-	StarAngler = { base = color("#080F30"), opacity = 0.92, build = starAngler },
++	StarAngler = { base = ink, opacity = 0, build = starAngler },
+ 	RedBalloon = { base = color("#450A0A"), tip = color("#7F1D1D"), opacity = 0.74, build = redBalloon },
+ 	NoillirkPrime = { base = color("#090D26"), opacity = 0.92, build = prime },
+ 	AstralSovereign = { base = color("#050314"), opacity = 0.94, build = astral },
+diff -ruN snap12/client/Spectacles/AstralSovereign.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/AstralSovereign.luau
+--- snap12/client/Spectacles/AstralSovereign.luau	2026-12-02 18:06:37.050527600 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/AstralSovereign.luau	2026-12-02 18:10:37.221456100 +0100
+@@ -5,17 +5,10 @@
+ local cyan = Color3.fromHex("#38BDF8")
+ local violet = Color3.fromHex("#7C3AED")
+ local silver = Color3.fromHex("#E0F2FE")
+-local downstroke = 0.42
+-
+ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+-	local waves = {}
+-	for i = 1, 3 do
+-		local ring = kit.ring(ctx.back, 0, 0, 1, 1, if i == 2 then cyan else gold, 2.5, 0.21)
+-		waves[i] = { ring = ring, edge = ring:FindFirstChildOfClass("UIStroke") :: UIStroke }
+-	end
+ 	kit.emitter({
+ 		kind = "crystal",
+-		burstPhase = downstroke,
++		burstPhase = 0.42,
+ 		burstEvery = 1,
+ 		burst = 7,
+ 		trickle = 1,
+@@ -31,23 +24,8 @@
+ 		layer = ctx.front,
+ 	})
+ 
+-	local function wavesPose(still: boolean)
+-		local age = (ctx.phase - downstroke) % 1
+-		for i, wave in waves do
+-			local p = if still then 0.26 + 0.13 * i else math.clamp(age * 1.22 - (i - 1) * 0.18, 0, 1)
+-			-- Equal sides keep the rounded ring a circle; a wide frame would render as a capsule.
+-			local diameter = 40 + p * 150
+-			wave.ring.Size = UDim2.fromOffset(diameter, diameter)
+-			wave.edge.Transparency = if still then 0.54 + i * 0.06 else 1 - math.sin(p * math.pi) * 0.82
+-		end
+-	end
+ 	return {
+-		frequency = 1.64,
+-		step = function()
+-			wavesPose(false)
+-		end,
+-		rest = function()
+-			wavesPose(true)
+-		end,
++		frequency = Kit.astralFrequency,
++		step = function() end,
+ 	}
+ end
+diff -ruN snap12/client/Spectacles/Feathers.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/Feathers.luau
+--- snap12/client/Spectacles/Feathers.luau	2026-12-02 18:06:37.069641600 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/Feathers.luau	2026-12-02 18:11:18.381603600 +0100
+@@ -341,7 +341,14 @@
+ 
+ local birdModels = setmetatable({} :: { [Instance]: { Wing }? }, { __mode = "kv" })
+ 
+-function Feathers.birdPair(parent: Instance, id: Bird, x: number, y: number, span: number?): { Wing }
++function Feathers.birdPair(
++	parent: Instance,
++	id: Bird,
++	x: number,
++	y: number,
++	span: number?,
++	model: Instance?
++): { Wing }
+ 	local look = BIRDS[id]
+ 	local wings: { Wing } = {}
+ 	for _, side in { -1, 1 } do
+@@ -359,7 +366,7 @@
+ 			})
+ 		)
+ 	end
+-	birdModels[parent] = wings
++	birdModels[model or parent] = wings
+ 	return wings
+ end
+ 
+@@ -456,22 +463,26 @@
+ 
+ -- Follow the visible wing at emission time. GUI positions alone omit ancestral rotations.
+ function Feathers.emitFrom(left: Wing, right: Wing): (number) -> Vector2
++	local stageBody = left.shoulder:FindFirstAncestor("StageBody")
+ 	return function(index)
+ 		local wing = if index % 2 == 0 then left else right
+ 		local point = origin(wing.tip) * (0.54 + index % 4 * 0.12)
+ 		local node = wing.tip.Parent
+-		local model = wing.shoulder.Parent
+-		local stageBody = model and model.Parent
+-		local mounted = stageBody and stageBody.Name == "StageBody"
+ 		while node and node:IsA("GuiObject") do
+-			if mounted and node == model then
+-				local scale = node:FindFirstChildOfClass("UIScale")
+-				point *= if scale then scale.Scale else 1
+-			end
+ 			local angle = math.rad(node.Rotation)
+ 			local c, s = math.cos(angle), math.sin(angle)
+-			point = origin(node) + Vector2.new(c * point.X - s * point.Y, s * point.X + c * point.Y)
+-			if node == (if mounted then stageBody else wing.shoulder) then
++			local size = Vector2.new(node.Size.X.Offset, node.Size.Y.Offset)
++			local center = size * 0.5
++			local delta = point - center
++			local scale = node:FindFirstChildOfClass("UIScale")
++			point = origin(node)
++				+ (
++						Vector2.new(c * delta.X - s * delta.Y, s * delta.X + c * delta.Y)
++						+ center
++						- size * node.AnchorPoint
++					)
++					* (if scale then scale.Scale else 1)
++			if node == (stageBody or wing.shoulder) then
+ 				break
+ 			end
+ 			node = node.Parent
+diff -ruN snap12/client/Spectacles/Kit.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/Kit.luau
+--- snap12/client/Spectacles/Kit.luau	2026-12-02 18:06:37.050527600 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/Kit.luau	2026-12-02 18:24:04.617553400 +0100
+@@ -11,7 +11,6 @@
+ Kit.drumFrequency = 1.6
+ Kit.drumStrikePhase = 0.19
+ Kit.astralFrequency = 1.64
+-Kit.astralDownstroke = 0.42
+ 
+ export type FrameBudget = { reset: () -> (), claim: (number) -> boolean }
+ 
+@@ -311,6 +310,115 @@
+ 	end
+ end
+ 
++function Kit.taperedRibbon(parent: Instance, count: number, tints: { Color3 }, name: string)
++	local segments: { Frame } = {}
++	for i = 1, count do
++		segments[i] = Screen.frame(parent, {
++			Name = name,
++			AnchorPoint = CENTER,
++			BackgroundColor3 = tints[(i - 1) % #tints + 1],
++		})
++	end
++	return function(point: (number) -> Vector2, thickness: number, opacity: number)
++		local previous = point(0)
++		for i, segment in segments do
++			local nextPoint = point(i / count)
++			local taper = math.sin(math.pi * (i - 0.5) / count) ^ 0.62
++			Kit.aim(segment, previous.X, previous.Y, nextPoint.X, nextPoint.Y, math.max(1, thickness * taper))
++			segment.BackgroundTransparency = 1 - opacity * taper
++			previous = nextPoint
++		end
++	end
++end
++
++function Kit.risingRibbon(
++	draw: ((number) -> Vector2, number, number) -> (),
++	origin: Vector2,
++	width: number,
++	height: number,
++	thickness: number,
++	life: number
++)
++	local fade = math.clamp(math.min(life / 0.19, (1 - life) / 0.21), 0, 1)
++	local swell = life * life * (3 - 2 * life)
++	draw(function(u)
++		return origin
++			+ Vector2.new(
++				width * (u - 0.5 + math.sin(life * math.pi * 2) * 0.09),
++				height * (0.48 - swell + 0.22 * math.sin(u * math.pi * 2 + life * math.pi) - u * 0.20)
++			)
++	end, thickness * (1 - 0.42 * life), 0.75 * fade * fade * (3 - 2 * fade))
++end
++
++local emberColors = {
++	Color3.fromHex("#FFFFFF"),
++	Color3.fromHex("#FEF08A"),
++	Color3.fromHex("#F97316"),
++	Color3.fromHex("#DC2626"),
++}
++
++function Kit.ember(parent: Instance): Frame
++	return Screen.frame(parent, { Name = "PhoenixEmber", AnchorPoint = CENTER, BackgroundTransparency = 1 })
++end
++
++function Kit.poseEmber(
++	frame: Frame,
++	origin: Vector2,
++	life: number,
++	seconds: number,
++	seed: number,
++	speed: number,
++	size: number
++)
++	local heat = 1 + life * (#emberColors - 1)
++	local band = math.min(math.floor(heat), #emberColors - 1)
++	local flicker = 0.82 + 0.18 * math.sin(seconds * 17 + seed)
++	local sway = (math.sin(seconds * 5 + seed) - math.sin(seed)) * (4 + size)
++	local opacity = math.min(life * 12, 1) * (1 - life) ^ 1.2 * flicker
++	local cell = math.max(1, math.round(size * (1 - life * 0.55) * flicker))
++	frame.BackgroundColor3 = emberColors[band]:Lerp(emberColors[band + 1], heat - band)
++	frame.BackgroundTransparency = 1 - opacity
++	frame.Position = UDim2.fromOffset(math.round(origin.X + sway), math.round(origin.Y - seconds * speed))
++	frame.Size = UDim2.fromOffset(cell, if size >= 4 then cell * 2 + 1 else cell)
++	frame.Rotation = math.round(sway * 0.7)
++end
++
++function Kit.cloudCrest(u: number, phase: number): number
++	return math.sin(u * math.pi * 4 - phase) * 0.72 + math.sin(u * math.pi * 8 - phase + 1.8) * 0.28
++end
++
++function Kit.pixelCrescent(parent: Instance, strips: number, tilt: number)
++	local pale, gold = Color3.fromHex("#FEF9C3"), Color3.fromHex("#FACC15")
++	local bands: { Frame } = {}
++	for i = 1, strips do
++		bands[i] = Screen.frame(parent, {
++			AnchorPoint = CENTER,
++			BackgroundColor3 = pale:Lerp(gold, (i - 1) / (strips - 1)),
++			BackgroundTransparency = 0,
++			Rotation = tilt,
++		})
++	end
++	local angle = math.rad(tilt)
++	local sine, cosine = math.sin(angle), math.cos(angle)
++	return function(x: number, y: number, diameter: number)
++		local radius = diameter / 2
++		for i, band in bands do
++			local row = (i - (strips + 1) / 2) / (strips / 2)
++			local outer = math.sqrt(1 - row * row) * radius
++			local inner = math.sqrt(math.max(0, 0.92 ^ 2 - (row + 0.24) ^ 2)) * radius
++			local cut = if inner > 0 then math.clamp(radius * 0.45 - inner, -outer, outer) else outer
++			local dx, dy = (cut - outer) / 2, row * radius
++			band.Visible = cut > -outer
++			band.Position = UDim2.fromOffset(
++				math.round(x + dx * cosine - dy * sine),
++				math.round(y + dx * sine + dy * cosine)
++			)
++			band.Size =
++				UDim2.fromOffset(math.max(1, math.round(cut + outer)), math.round(diameter / strips + 0.5))
++		end
++	end
++end
++
+ function Kit.bolt(parent: Instance, points: { Vector2 }, color: Color3, thickness: number): Frame
+ 	local bolt = Kit.group(parent, 0, 0)
+ 	for i = 2, #points do
+@@ -411,7 +519,7 @@
+ 	local pools: { Pool } = {}
+ 	local streams: { (number, number, boolean) -> () } = {}
+ 	local emitters: { (number, boolean) -> () } = {}
+-	local pending: { EmitterConfig } = {}
++	local pending: { () -> () } = {}
+ 	local function pool(layer: Instance, capacity: number, build: Build): Pool
+ 		local result = makePool(layer, capacity, build, budget)
+ 		table.insert(pools, result)
+@@ -422,28 +530,38 @@
+ 		count: number,
+ 		build: Build,
+ 		pose: (Frame, number, number, number) -> (),
+-		lifetime: number
++		lifetime: number,
++		spawn: ((number) -> ())?
+ 	)
+-		local sprites = pool(layer, count, build)
+-		local clock = 0
+-		local ages: { number } = {}
+-		local function seed(_frame: Frame, index: number)
+-			ages[index] = (index - 1) / sprites.capacity * lifetime
+-		end
+-		local function advance(frame: Frame, index: number, dt: number): boolean
+-			local age = (ages[index] + dt) % lifetime
+-			ages[index] = age
+-			pose(frame, index, age / lifetime, clock)
+-			return true
+-		end
+-		table.insert(streams, function(dt, time, start)
+-			clock = time
+-			if start then
+-				for _ = 1, sprites.capacity do
+-					sprites.emit(seed)
++		table.insert(pending, function()
++			local sprites = pool(layer, count, build)
++			local clock = 0
++			local ages: { number } = {}
++			local function seed(_frame: Frame, index: number)
++				ages[index] = (index - 1) / sprites.capacity * lifetime
++				if spawn then
++					spawn(index)
+ 				end
+ 			end
+-			sprites.step(dt, advance)
++			local function advance(frame: Frame, index: number, dt: number): boolean
++				local elapsed = ages[index] + dt
++				local age = elapsed % lifetime
++				if spawn and elapsed >= lifetime then
++					spawn(index)
++				end
++				ages[index] = age
++				pose(frame, index, age / lifetime, clock)
++				return true
++			end
++			table.insert(streams, function(dt, time, start)
++				clock = time
++				if start then
++					for _ = 1, sprites.capacity do
++						sprites.emit(seed)
++					end
++				end
++				sprites.step(dt, advance)
++			end)
+ 		end)
+ 	end
+ 	local function buildEmitter(config: EmitterConfig)
+@@ -572,11 +690,11 @@
+ 	local function finish(limit: number)
+ 		particleSlots = math.clamp(limit, 0, PARTICLE_LIMIT)
+ 		budget.frames = math.min(budget.frames, particleSlots)
+-		for i, config in pending do
++		for i, build in pending do
+ 			local remaining = budget.frames
+ 			local share = math.ceil(remaining / (#pending - i + 1))
+ 			budget.frames = share
+-			buildEmitter(config)
++			build()
+ 			budget.frames += remaining - share
+ 		end
+ 		table.clear(pending)
+@@ -601,7 +719,9 @@
+ 		return particleSlots - budget.active
+ 	end
+ 	local function emitter(config: EmitterConfig)
+-		table.insert(pending, config)
++		table.insert(pending, function()
++			buildEmitter(config)
++		end)
+ 	end
+ 	local function activeParticleCount(): number
+ 		return budget.active
+diff -ruN snap12/client/Spectacles/MoonFisher.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/MoonFisher.luau
+--- snap12/client/Spectacles/MoonFisher.luau	2026-12-02 18:06:37.054028000 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/MoonFisher.luau	2026-12-02 18:10:36.340486000 +0100
+@@ -1,5 +1,6 @@
+ --!strict
+ local Kit = require(script.Parent.Kit)
++local Screen = require(script.Parent.Parent.Screen)
+ 
+ local gold = Color3.fromHex("#FDE047")
+ local cream = Color3.fromHex("#FEF9C3")
+@@ -9,40 +10,52 @@
+ 	local rodTip = kit.bodyAnchor(ctx.body, "RodTip", ctx.front)
+ 	local lure = kit.bodyAnchor(ctx.body, "Lure", ctx.front)
+ 	local lineMid = kit.bodyAnchor(ctx.body, "LineMid", ctx.front)
++	local halo = kit.soft(ctx.front, 0, 0, 22, 22, gold, 0.76)
++	halo.Name = "MoonFisherLure"
+ 	local orbs: { Frame } = {}
+ 	for i = 1, 8 do
+ 		orbs[i] =
+-			kit.soft(ctx.front, 0, 0, 5 + i % 3 * 2, 5 + i % 3 * 2, if i % 2 == 0 then cyan else gold, 0.14)
+-		kit.soft(orbs[i], 2, 2, 2, 2, cream, 0.04)
++			kit.soft(ctx.front, 0, 0, 5 + i % 3 * 2, 5 + i % 3 * 2, if i % 2 == 0 then cyan else gold, 1)
++	end
++	local dust: { Frame } = {}
++	for i = 1, 10 do
++		dust[i] = Screen.frame(ctx.front, {
++			Name = "MoonFisherStardust",
++			AnchorPoint = Vector2.new(0.5, 0.5),
++			Size = UDim2.fromOffset(1 + i % 2, 1 + i % 2),
++			Rotation = 45,
++			BackgroundColor3 = if i % 3 == 0 then cream else cyan,
++		})
+ 	end
+ 	local time = 0
+ 	return {
+ 		frequency = 1.52,
+ 		step = function(_dt, clock)
+ 			time = clock
+-			for _, orb in orbs do
+-				orb.Visible = true
+-			end
+-		end,
+-		rest = function()
+-			for _, orb in orbs do
+-				orb.Visible = false
+-			end
+ 		end,
+ 		afterBody = function(phase)
+-			if ctx.reduceMotion() then
+-				return
+-			end
+ 			local tip, hook = rodTip(), lure()
++			local still = ctx.reduceMotion()
++			halo.Position = UDim2.fromOffset(hook.X, hook.Y)
++			halo.BackgroundTransparency = if still then 0.76 else 0.76 + 0.09 * math.sin(time * 4)
+ 			local sag = lineMid() - tip:Lerp(hook, 0.5)
+ 			local delta = hook - tip
+ 			local normal = if delta.Magnitude > 0 then Vector2.new(-delta.Y, delta.X).Unit else Vector2.zero
+ 			for i, orb in orbs do
++				orb.Visible = not still
+ 				local u = (time * 0.8 + i / #orbs) % 1
+-				local swirl = math.sin(u * 19 + phase * math.pi * 2 + i * 0.35) * 13
++				local swirl = math.sin(u * 19 + phase * math.pi * 2 + i * 0.35) * 7
+ 				local p = tip:Lerp(hook, u) + (sag + normal * swirl) * math.sin(u * math.pi)
+ 				orb.Position = UDim2.fromOffset(p.X, p.Y)
+-				orb.BackgroundTransparency = 1 - math.sin(u * math.pi) ^ 0.52
++				orb.BackgroundTransparency = 1 - math.sin(u * math.pi) ^ 0.52 * 0.88
++			end
++			for i, mote in dust do
++				mote.Visible = not still
++				local u = (time * 0.92 + i / #dust) % 1
++				local trail = math.sin(u * 14 + i * 2.4) * (6 + i % 4 * 3)
++				local p = tip:Lerp(hook, u) + (sag + normal * trail) * math.sin(u * math.pi)
++				mote.Position = UDim2.fromOffset(math.round(p.X), math.round(p.Y))
++				mote.BackgroundTransparency = 1 - math.sin(u * math.pi) * 0.72
+ 			end
+ 		end,
+ 	}
+diff -ruN snap12/client/Spectacles/Owl.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/Owl.luau
+--- snap12/client/Spectacles/Owl.luau	2026-12-02 18:06:37.056034900 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/Owl.luau	2026-12-02 18:10:11.983720800 +0100
+@@ -2,19 +2,11 @@
+ local Feathers = require(script.Parent.Feathers)
+ local Kit = require(script.Parent.Kit)
+ 
+-return function(kit: Kit.Tools, ctx: Kit.Context)
++return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+ 	local moonlight, night = Color3.fromHex("#EEE1B9"), Color3.fromHex("#A8BEEC")
+ 	local wings, _palette, flap = Feathers.birdSpectacle(ctx, "Owl", 10, -2)
+ 	local moon = kit.crescent(ctx.back, -37, -35, 28, moonlight)
+ 	moon.Rotation = -16
+-	local eyes = {
+-		kit.ring(ctx.front, -6.5, -7, 8, 8, Color3.fromHex("#FFD46C"), 1.5, 0.24),
+-		kit.ring(ctx.front, 5.5, -7, 8, 8, Color3.fromHex("#FFD46C"), 1.5, 0.24),
+-	}
+-	local wind = {
+-		kit.ring(ctx.back, -2, 14, 90, 20, night, 1.5, 0.52),
+-		kit.ring(ctx.back, 4, 26, 66, 13, moonlight, 1, 0.6),
+-	}
+ 	kit.emitter({
+ 		kind = "feather",
+ 		burstPhase = 0.42,
+@@ -33,16 +25,8 @@
+ 	return {
+ 		fullSpeed = true,
+ 		frequency = 1.4,
+-		step = function(dt: number, t: number, _alpha: number)
+-			local stroke = kit.stroke(ctx)
++		step = function(dt)
+ 			flap(dt)
+-			for _, eye in eyes do
+-				eye.Size = UDim2.fromOffset(8 + stroke, 8 + stroke)
+-			end
+-			for i, ring in wind do
+-				ring.Rotation = -10 + math.sin(t * 1.4 + i) * 4
+-				ring.Size = UDim2.fromOffset(112 - i * 22 + stroke * 7, 26 - i * 6)
+-			end
+ 		end,
+ 	}
+ end
+diff -ruN snap12/client/Spectacles/Phoenix.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/Phoenix.luau
+--- snap12/client/Spectacles/Phoenix.luau	2026-12-02 18:06:37.066137800 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/Phoenix.luau	2026-12-02 18:17:43.311865300 +0100
+@@ -2,54 +2,31 @@
+ local Feathers = require(script.Parent.Feathers)
+ local Kit = require(script.Parent.Kit)
+ 
+-local cream = Color3.fromHex("#FEF08A")
+-local orange = Color3.fromHex("#F97316")
+-local amber = Color3.fromHex("#FBBF24")
+-
+ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+ 	local wings, _, flap = Feathers.birdSpectacle(ctx, "Phoenix", 9, -10)
+-	local flames = {}
+-	for _, side in { -1, 1 } do
+-		local shell = kit.arc(ctx.back, 6, orange, 0.59)
+-		local core = kit.arc(ctx.back, 5, cream, 0.63)
+-		table.insert(flames, { shell = shell, core = core, side = side })
+-	end
+-
+-	kit.emitter({
+-		kind = "ember",
+-		burstPhase = 0.46,
+-		burstEvery = 1,
+-		burst = 6,
+-		trickle = 3,
+-		direction = Vector2.new(0, -1),
+-		speed = 115,
+-		speedRange = NumberRange.new(90, 140),
+-		spread = math.tan(math.rad(5)),
+-		gravity = 0,
+-		lifetime = 0.71,
+-		size = 6,
+-		offset = Feathers.emitFrom(wings[1], wings[2]),
+-		colors = { amber, cream },
+-	})
+-
+-	local function pose(clock: number)
+-		local stroke = kit.stroke(ctx)
+-		flap()
+-		for _, flame in flames do
+-			local side = flame.side
+-			local flare = math.sin(clock * 6) * 5 + stroke * 9
+-			local first = if side < 0 then math.pi + 0.13 else -0.13
+-			flame.shell(side * 21, 8, 74, 48 + flare, first, first + side * -1.46, 16)
+-			flame.core(side * 20, 4, 66, 41 + flare, first, first + side * -1.44, 7)
++	local wing = Feathers.emitFrom(wings[1], wings[2])
++	local body = kit.bodyAnchor(ctx.body, ctx.body or "StageBody", ctx.front, Vector2.zero)
++	local origins: { Vector2 } = {}
++	local lifetime = 0.88
++	kit.particles(
++		ctx.front,
++		16,
++		Kit.ember,
++		function(frame, i, life)
++			local speed = 55 + 75 * ((i * 0.618) % 1)
++			local size = 1.5 + 5.5 * ((i * 0.382) % 1)
++			Kit.poseEmber(frame, origins[i], life, life * lifetime, i * 2.4, speed, size)
++		end,
++		lifetime,
++		function(i)
++			origins[i] = if i % 3 == 0 then body() + Vector2.new(i % 7 - 3, 9) else wing(i)
+ 		end
+-	end
++	)
+ 	return {
+ 		frequency = 1.8,
+-		step = function(_dt, clock)
+-			pose(clock)
+-		end,
+-		rest = function()
+-			pose(0)
++		step = function()
++			flap()
+ 		end,
++		rest = flap,
+ 	}
+ end
+diff -ruN snap12/client/Spectacles/SkyDragon.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/SkyDragon.luau
+--- snap12/client/Spectacles/SkyDragon.luau	2026-12-02 18:06:37.052524700 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/SkyDragon.luau	2026-12-02 18:14:54.246788000 +0100
+@@ -7,12 +7,11 @@
+ local FREQUENCY = 1.3
+ 
+ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+-	local spirals = {}
++	local ribbons = {}
+ 	for i = 1, 3 do
+ 		local parent = if i == 1 then ctx.front else ctx.back
+-		local wind = kit.arc(parent, 10, jade, 0.48 + i * 0.05)
+-		local glint = kit.arc(parent, 5, gold, 0.30 + i * 0.08)
+-		spirals[i] = { wind = wind, glint = glint }
++		local tint = if i % 2 == 0 then gold else jade
++		ribbons[i] = Kit.taperedRibbon(parent, 12, { tint }, "DragonRibbon")
+ 	end
+ 	kit.emitter({
+ 		kind = "spark",
+@@ -30,13 +29,9 @@
+ 		colors = { gold, light },
+ 	})
+ 	local function pose(clock: number)
+-		for i, layer in spirals do
+-			local wave = clock * FREQUENCY * math.pi * 2 - i * 1.8
+-			local u = (1 + math.sin(wave)) * 0.5
+-			local phase = clock * 2.5 + i * 1.18 + 0.20 * math.cos(wave)
+-			local r, y = 58 + u * 52, 36 - u * 84
+-			layer.wind(0, y, r, 17 + 15 * u, phase, phase + math.pi * 1.18, 15)
+-			layer.glint(0, y - 4, r - 1, 18 + 15 * u, phase + 0.08, phase + math.pi * 1.12, 4)
++		for i, draw in ribbons do
++			local life = (clock * FREQUENCY * 0.45 + (i - 0.5) / #ribbons) % 1
++			Kit.risingRibbon(draw, Vector2.new(0, -4), 202 + i * 11, 140, 11 - i * 2, life)
+ 		end
+ 	end
+ 	return {
+diff -ruN snap12/client/Spectacles/StarAngler.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/StarAngler.luau
+--- snap12/client/Spectacles/StarAngler.luau	2026-12-02 18:06:37.051525200 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/StarAngler.luau	2026-12-02 18:11:08.099074200 +0100
+@@ -3,15 +3,31 @@
+ local Screen = require(script.Parent.Parent.Screen)
+ 
+ local gold = Color3.fromHex("#FDE047")
+-local cyan = Color3.fromHex("#67E8F9")
+ local cream = Color3.fromHex("#FEF9C3")
++local ink = Color3.fromHex("#17112E")
+ local center = Vector2.new(0.5, 0.5)
+ 
+ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+-	local lure = kit.bodyAnchor(ctx.body, "Lure", ctx.front)
+-	local body = kit.bodyAnchor(ctx.body, ctx.body or "StageBody", ctx.back, Vector2.zero)
+-	local globe = kit.ring(ctx.back, 0, 0, 101, 101, cyan, 1, 0.59)
++	local model = ctx.body and ctx.body:FindFirstChildWhichIsA("Frame")
++	local grip = kit.bodyAnchor(ctx.body, model or "StageBody", ctx.front, Vector2.new(9, -1))
++	local tip = kit.bodyAnchor(ctx.body, model or "StageBody", ctx.front, Vector2.new(32, -37))
++	local lure = kit.bodyAnchor(ctx.body, model or "StageBody", ctx.front, Vector2.new(61, 23))
++	local oldLure = model and model:FindFirstChild("Lure", true)
++	local stalk = oldLure and oldLure.Parent
++	local rod = Screen.frame(ctx.front, { Name = "AnglerRod", AnchorPoint = center, BackgroundColor3 = ink })
++	local ferrule = Screen.frame(ctx.front, { AnchorPoint = center, BackgroundColor3 = gold })
++	local thread: { Frame } = {}
++	for i = 1, 12 do
++		thread[i] = Screen.frame(ctx.front, {
++			Name = "AnglerLineDot",
++			AnchorPoint = center,
++			Size = UDim2.fromOffset(2, 2),
++			BackgroundColor3 = cream,
++			BackgroundTransparency = i % 3 * 0.16,
++		})
++	end
+ 	local glow = kit.soft(ctx.front, 0, 0, 20, 20, gold, 0.76)
++	glow.Name = "AnglerLure"
+ 	local horizontal = Screen.frame(ctx.front, {
+ 		AnchorPoint = center,
+ 		BackgroundColor3 = cream,
+@@ -31,22 +47,33 @@
+ 		lifetime = 0.85,
+ 		size = 6,
+ 		offset = lure,
+-		colors = { gold, cyan, cream },
++		colors = { gold, cream },
+ 		layer = ctx.front,
+ 	})
+ 	return {
+ 		frequency = 1.05,
+ 		step = function() end,
++		visibility = function(visible)
++			if stalk and stalk:IsA("Frame") then
++				stalk.Visible = not visible
++			end
++		end,
+ 		afterBody = function(phase)
+-			local point = lure()
+-			local origin = body()
++			local hand, endOfRod, point = grip(), tip(), lure()
++			Kit.aim(rod, hand.X, hand.Y, endOfRod.X, endOfRod.Y, 4)
++			local wrap = endOfRod:Lerp(hand, 0.22)
++			Kit.aim(ferrule, wrap.X, wrap.Y, endOfRod.X, endOfRod.Y, 2)
++			for i, dot in thread do
++				local u = i / (#thread + 1)
++				local p = endOfRod:Lerp(point, u) + Vector2.new(math.sin(u * math.pi) * 6, 0)
++				dot.Position = UDim2.fromOffset(math.round(p.X), math.round(p.Y))
++			end
+ 			local pulse = if ctx.reduceMotion() then 0.5 else 0.5 + 0.5 * math.sin(phase * math.pi * 2)
+ 			local size = 9 + pulse * 5
+ 			local position = UDim2.fromOffset(point.X, point.Y)
+ 			glow.Position, horizontal.Position, vertical.Position = position, position, position
+ 			horizontal.Size, vertical.Size = UDim2.fromOffset(size, 3), UDim2.fromOffset(3, size)
+ 			glow.Size = UDim2.fromOffset(size * 1.8, size * 1.8)
+-			globe.Position = UDim2.fromOffset(origin.X, origin.Y)
+ 		end,
+ 	}
+ end

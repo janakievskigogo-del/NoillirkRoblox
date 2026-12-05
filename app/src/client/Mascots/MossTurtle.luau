@@ -20,5 +20,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			clover.Rotation = math.sin(t * 2.4) * 10
 			spore.Position = UDim2.fromOffset(14, -14 - math.sin(t * 2) * 2 - lift * 4)
 			model.Rotation = -6 * lift + 8 * flinch
-		end)
+		end, { model = model, crouch = 3, rise = 2, pitch = -3, stopPitch = -9 })
 end

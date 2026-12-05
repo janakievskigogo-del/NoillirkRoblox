@@ -29,5 +29,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			model.Position = UDim2.fromOffset(0, bob - 3 * lift + 4 * flinch)
 			tail.Rotation = math.sin(t * 5) * (8 + lift * 8)
 			model.Rotation = math.sin(t * 2.2) * 5 - 11 * lift + 9 * flinch
-		end)
+		end, { model = model, crouch = 3, rise = 4, pitch = -4, stopPitch = -11 })
 end

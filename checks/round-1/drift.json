@@ -1,0 +1,83 @@
+[
+  {
+    "file": "app/src/client/init.client.luau",
+    "target": "game.StarterPlayer.StarterPlayerScripts.Client",
+    "match": false,
+    "disk_lines": 873,
+    "live_lines": 874,
+    "disk_sha": "a3879eff04",
+    "live_sha": "7eaf899f30"
+  },
+  {
+    "file": "app/src/client/Shop.luau",
+    "target": "game.StarterPlayer.StarterPlayerScripts.Client.Shop",
+    "match": false,
+    "disk_lines": 977,
+    "live_lines": 978,
+    "disk_sha": "377ccdec06",
+    "live_sha": "d65403ce7d"
+  },
+  {
+    "file": "app/src/client/Screens/Home.luau",
+    "target": "game.StarterPlayer.StarterPlayerScripts.Client.Screens.Home",
+    "match": false,
+    "disk_lines": 200,
+    "live_lines": 201,
+    "disk_sha": "77df303610",
+    "live_sha": "1e91f352e8"
+  },
+  {
+    "file": "app/src/client/Screens/Info.luau",
+    "target": "game.StarterPlayer.StarterPlayerScripts.Client.Screens.Info",
+    "match": false,
+    "disk_lines": 131,
+    "live_lines": 132,
+    "disk_sha": "2355a5c499",
+    "live_sha": "6bd24ab1c6"
+  },
+  {
+    "file": "app/src/client/Screens/Multiplayer.luau",
+    "target": "game.StarterPlayer.StarterPlayerScripts.Client.Screens.Multiplayer",
+    "match": false,
+    "disk_lines": 623,
+    "live_lines": 624,
+    "disk_sha": "b4b661ce4d",
+    "live_sha": "3074ce5d22"
+  },
+  {
+    "file": "app/src/client/Screens/Results.luau",
+    "target": "game.StarterPlayer.StarterPlayerScripts.Client.Screens.Results",
+    "match": false,
+    "disk_lines": 562,
+    "live_lines": 558,
+    "disk_sha": "782f91ee29",
+    "live_sha": "58e9c4e0e9"
+  },
+  {
+    "file": "app/src/client/Screens/Setup.luau",
+    "target": "game.StarterPlayer.StarterPlayerScripts.Client.Screens.Setup",
+    "match": false,
+    "disk_lines": 134,
+    "live_lines": 135,
+    "disk_sha": "af55f6b809",
+    "live_sha": "26241a337d"
+  },
+  {
+    "file": "app/src/client/Screens/Toolbar.luau",
+    "target": "game.StarterPlayer.StarterPlayerScripts.Client.Screens.Toolbar",
+    "match": false,
+    "disk_lines": 90,
+    "live_lines": 91,
+    "disk_sha": "1aa3179119",
+    "live_sha": "f840f01003"
+  },
+  {
+    "file": "app/src/shared/Perks.luau",
+    "target": "game.ReplicatedStorage.Shared.Perks",
+    "match": false,
+    "disk_lines": 83,
+    "live_lines": 84,
+    "disk_sha": "8db68b2826",
+    "live_sha": "5a0a920916"
+  }
+]

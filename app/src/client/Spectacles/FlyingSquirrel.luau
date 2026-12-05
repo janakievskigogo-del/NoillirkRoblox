@@ -1,51 +1,48 @@
 --!strict
 local Kit = require(script.Parent.Kit)
 
+local AIR = Color3.fromHex("#D4F4F5")
+local GOLD = Color3.fromHex("#F2C58B")
+local LEAF = Color3.fromHex("#8CC39B")
+local FREQUENCY = 1.25
+local BURST_PHASE = 0.38
+
 return function(kit: Kit.Tools, ctx: Kit.Context)
-	local amber, edge, cream = Color3.fromHex("#CA915F"), Color3.fromHex("#67493D"), Color3.fromHex("#F6D5AC")
-	local sails = {}
+	local wakes = {}
 	for _, side in { -1, 1 } do
-		local shoulder = kit.group(ctx.back, side * 7, 0)
-		-- Trace the web between the high forepaw and the trailing ankle, with a scooped outer edge.
-		local function edgeAt(u: number, upper: boolean): Vector2
-			local sag = math.sin(u * math.pi)
-			local y = if upper then -4 - 23 * u + sag * 3 else 20 - 47 * u + sag * 8
-			return Vector2.new(side * 47 * u, y)
-		end
-		for k = 1, 18 do
-			local u = (k - 0.5) / 18
-			local membrane = kit.link(shoulder, edgeAt(u, true), edgeAt(u, false), amber, 0, 3.6)
-			kit.gradient(membrane, amber:Lerp(cream, 0.25 * u), amber:Lerp(edge, 0.25), 0)
-		end
-		for k = 1, 8 do
-			for _, upper in { true, false } do
-				kit.link(shoulder, edgeAt((k - 1) / 8, upper), edgeAt(k / 8, upper), edge, 0.25, 1.6)
-			end
-		end
-		kit.link(shoulder, Vector2.new(0, 8), edgeAt(0.89, true), cream, 0.43, 2)
-		kit.soft(shoulder, side * 47, -27, 8, 6, cream)
-		table.insert(sails, { shoulder = shoulder, side = side })
+		local wake = kit.group(ctx.back, side * 30, 13)
+		local curl = kit.ribbon(wake, 0, 0, 42, 4, 2, AIR, 7)
+		table.insert(wakes, { group = wake, curl = curl, side = side })
 	end
-	local tail = kit.group(ctx.back, -4, 12)
-	for k = -1, 1 do
-		kit.soft(tail, -7 + k * 3, 15, 10, 33, if k == -1 then cream else amber).Rotation = 22 - k * 8
-	end
-	kit.particles(ctx.back, 10, function(parent: Instance, i: number)
-		local leaf =
-			kit.soft(parent, 0, 0, 10, 5, Color3.fromHex(if i % 2 == 0 then "#D5B36E" else "#81B88A"), 0.3)
-		kit.soft(leaf, 5, 2.5, 6, 1, edge, 0.5)
-		return leaf
-	end, function(leaf: Frame, i: number, life: number, t: number)
-		leaf.Position = UDim2.fromOffset(-92 + i * 33 % 184 + math.sin(t + i) * 16, -87 + life * 149)
-		leaf.Rotation = 18 + math.sin(life * 8 + i) * 62
-	end, 3.1)
+
+	kit.emitter({
+		kind = "wisp",
+		burstPhase = BURST_PHASE,
+		burstEvery = 2,
+		burst = 4,
+		trickle = 1,
+		direction = Vector2.new(-0.22, 1),
+		speed = 63,
+		lifetime = 0.72,
+		size = 4,
+		colors = { AIR, GOLD, LEAF },
+		offset = function(serial)
+			return Vector2.new(if serial % 2 == 0 then -32 else 32, 16 - ctx.power * 8)
+		end,
+	})
+
 	return {
-		step = function(_dt: number, t: number, _alpha: number)
-			local bank = math.sin(t * 1.9)
-			for _, sail in sails do
-				sail.shoulder.Rotation = bank * 7 + sail.side * math.sin(t * 2.7) * 2
+		frequency = FREQUENCY,
+		step = function(_dt, _clock, _alpha)
+			local cycle = ctx.phase * math.pi * 2
+			local spread = if ctx.state == "prep" then 0 else ctx.power
+			for _, wake in wakes do
+				local side = wake.side
+				wake.group.Position =
+					UDim2.fromOffset(side * (28 + 5 * spread + 7 * ctx.brake), 16 - 6 * spread)
+				wake.group.Rotation = (if side < 0 then 145 else 35) + side * (13 * spread - 30 * ctx.brake)
+				wake.curl(cycle + side)
 			end
-			tail.Rotation = -14 + bank * 11
 		end,
 	}
 end

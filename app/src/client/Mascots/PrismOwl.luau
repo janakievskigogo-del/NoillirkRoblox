@@ -1,11 +1,11 @@
 --!strict
 local Pixel = require(script.Parent.Pixel)
+local Feathers = require(script.Parent.Parent.Spectacles.Feathers)
 
 return function(parent: Instance): (Frame, Pixel.Animate)
-	local model, part = Pixel.rig(parent, "#8871CC", "#4E478E", "#DBAEFF", "#82F2E9")
+	local model, part = Pixel.rig(parent, "#8871CC", "#4E478E", "#DBAEFF", "#82F2E9", 1.15, nil, "scanlines")
 
-	local wing =
-		part(-16, 1, { "l.........l.", "bla.....alb.", ".bla...alb..", "..bla.alb...", "...ba.ab...." })
+	local wings = Feathers.birdPair(model, "PrismOwl", 7, 0, 27)
 	part(-12, -15, {
 		"l......a.",
 		"bl....al.",
@@ -21,12 +21,12 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	part(-3, 11, { "l..a", ".a.." }, 0.42)
 
 	return model,
-		Pixel.motion(function(t, energy, flinch, lift)
+		Pixel.motion(function(t, energy, flinch, lift, _brake, flight)
 			local bob = math.sin(t * 2.7) * 2 * energy
 			model.Position = UDim2.fromOffset(0, bob - 4 * lift + 4 * flinch)
-			Pixel.fade(wing, lift)
+			Feathers.birdMotion(wings, t, lift, flight)
 			shard.Position = UDim2.fromOffset(-22, -4 + 2 * math.sin(t * 3) - lift * 4)
 			shard.Rotation = math.sin(t * 2) * 15
 			model.Rotation = 7 * flinch
-		end)
+		end, { model = model, crouch = 5, rise = 5, pitch = -6, stopPitch = 12 })
 end

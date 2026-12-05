@@ -37,13 +37,6 @@ local Config = {
 
 	SkyClimbRounds = 7,
 	MaxAltitude = 100000, -- Moon Gate; Endless can reach every landmark
-	-- shortcut: modelled curve, not live player data; upgrade to a DataStore histogram once traffic exists
-	Percentile = {
-		CLASSIC = { mean = 3500, sd = 1800 },
-		DAILY = { mean = 3500, sd = 1800 },
-		ENDLESS = { mean = 10000, sd = 4500 },
-		PARTY = { mean = 3500, sd = 2200 },
-	} :: { [string]: { mean: number, sd: number } },
 	LimitedDropEndsUtc = 1796947200, -- December 11, 2026 at 00:00 UTC
 
 	MaxAnswerLength = 40,
@@ -110,9 +103,11 @@ local Config = {
 		{ id = "Polka", price = 600 * FEATHERS_PER_COIN, color = Color3.fromRGB(245, 160, 200) },
 		{ id = "Starlight", price = 1000 * FEATHERS_PER_COIN, color = Color3.fromRGB(250, 220, 110) },
 	},
+	DefaultMascotStageScale = 1.3,
 	Mascots = {
 		{
 			id = "Capybara",
+			flight = "balloon_assisted",
 			name = "Capybara",
 			rarity = "GROUNDED",
 			price = 0,
@@ -124,6 +119,7 @@ local Config = {
 		},
 		{
 			id = "Krill",
+			flight = "balloon_assisted",
 			name = "Krill",
 			rarity = "GROUNDED",
 			price = RARITY_PRICE["GROUNDED"],
@@ -135,6 +131,7 @@ local Config = {
 		},
 		{
 			id = "SkyFrog",
+			flight = "balloon_assisted",
 			name = "Pond Frog",
 			rarity = "GROUNDED",
 			price = RARITY_PRICE["GROUNDED"],
@@ -146,6 +143,7 @@ local Config = {
 		},
 		{
 			id = "Snail",
+			flight = "balloon_assisted",
 			name = "Garden Snail",
 			rarity = "GROUNDED",
 			price = RARITY_PRICE["GROUNDED"],
@@ -157,6 +155,7 @@ local Config = {
 		},
 		{
 			id = "Ladybug",
+			flight = "winged",
 			name = "Ladybug",
 			rarity = "GROUNDED",
 			price = RARITY_PRICE["GROUNDED"],
@@ -168,6 +167,7 @@ local Config = {
 		},
 		{
 			id = "Squirrel",
+			flight = "balloon_assisted",
 			name = "Squirrel",
 			rarity = "GROUNDED",
 			price = RARITY_PRICE["GROUNDED"],
@@ -179,6 +179,7 @@ local Config = {
 		},
 		{
 			id = "FlyingSquirrel",
+			flight = "gliding",
 			name = "Flying Squirrel",
 			rarity = "TREETOP",
 			price = RARITY_PRICE["TREETOP"],
@@ -190,6 +191,7 @@ local Config = {
 		},
 		{
 			id = "Bumblebee",
+			flight = "winged",
 			name = "Bumblebee",
 			rarity = "TREETOP",
 			price = RARITY_PRICE["TREETOP"],
@@ -201,6 +203,7 @@ local Config = {
 		},
 		{
 			id = "Balloon",
+			flight = "other_self_flying",
 			name = "Balloon",
 			rarity = "TREETOP",
 			price = RARITY_PRICE["TREETOP"],
@@ -212,6 +215,7 @@ local Config = {
 		},
 		{
 			id = "Monarch",
+			flight = "winged",
 			name = "Monarch",
 			rarity = "TREETOP",
 			price = RARITY_PRICE["TREETOP"],
@@ -223,6 +227,7 @@ local Config = {
 		},
 		{
 			id = "MossTurtle",
+			flight = "balloon_assisted",
 			name = "Moss Turtle",
 			rarity = "TREETOP",
 			price = RARITY_PRICE["TREETOP"],
@@ -234,6 +239,7 @@ local Config = {
 		},
 		{
 			id = "Macaw",
+			flight = "winged",
 			name = "Macaw",
 			rarity = "KITE",
 			price = RARITY_PRICE["KITE"],
@@ -245,6 +251,7 @@ local Config = {
 		},
 		{
 			id = "HotAirBalloon",
+			flight = "other_self_flying",
 			name = "Hot-Air Balloon",
 			rarity = "KITE",
 			price = RARITY_PRICE["KITE"],
@@ -256,6 +263,7 @@ local Config = {
 		},
 		{
 			id = "Dragonfly",
+			flight = "winged",
 			name = "Dragonfly",
 			rarity = "KITE",
 			price = RARITY_PRICE["KITE"],
@@ -266,18 +274,8 @@ local Config = {
 			vip = false,
 		},
 		{
-			id = "PaperPlane",
-			name = "Paper Plane",
-			rarity = "KITE",
-			price = RARITY_PRICE["KITE"],
-			color = Color3.fromHex("#E6E2D6"),
-			trail = { Color3.fromHex("#5CE1E6"), Color3.fromHex("#FFFFFF") },
-			blurb = "Folded from yesterday's homework. Flies anyway.",
-			motif = "wind",
-			vip = false,
-		},
-		{
 			id = "Owl",
+			flight = "winged",
 			name = "Owl",
 			rarity = "KITE",
 			price = RARITY_PRICE["KITE"],
@@ -289,6 +287,7 @@ local Config = {
 		},
 		{
 			id = "NimbusAlpaca",
+			flight = "hovering",
 			name = "Nimbus Alpaca",
 			rarity = "KITE",
 			price = RARITY_PRICE["KITE"],
@@ -300,6 +299,7 @@ local Config = {
 		},
 		{
 			id = "GoldenEagle",
+			flight = "winged",
 			name = "Golden Eagle",
 			rarity = "CLOUD NINE",
 			price = RARITY_PRICE["CLOUD NINE"],
@@ -311,6 +311,7 @@ local Config = {
 		},
 		{
 			id = "Stork",
+			flight = "winged",
 			name = "Stork",
 			rarity = "CLOUD NINE",
 			price = RARITY_PRICE["CLOUD NINE"],
@@ -322,6 +323,7 @@ local Config = {
 		},
 		{
 			id = "Airship",
+			flight = "jet",
 			name = "Airship",
 			rarity = "CLOUD NINE",
 			price = RARITY_PRICE["CLOUD NINE"],
@@ -333,6 +335,7 @@ local Config = {
 		},
 		{
 			id = "JellyPuff",
+			flight = "hovering",
 			name = "Jelly Puff",
 			rarity = "CLOUD NINE",
 			price = RARITY_PRICE["CLOUD NINE"],
@@ -344,6 +347,7 @@ local Config = {
 		},
 		{
 			id = "Axolotl",
+			flight = "other_self_flying",
 			name = "Axolotl",
 			rarity = "CLOUD NINE",
 			price = RARITY_PRICE["CLOUD NINE"],
@@ -355,6 +359,7 @@ local Config = {
 		},
 		{
 			id = "CloudShiba",
+			flight = "hovering",
 			name = "Cloud Shiba",
 			rarity = "CLOUD NINE",
 			price = RARITY_PRICE["CLOUD NINE"],
@@ -366,6 +371,7 @@ local Config = {
 		},
 		{
 			id = "PrismOwl",
+			flight = "winged",
 			name = "Prism Owl",
 			rarity = "CLOUD NINE",
 			price = RARITY_PRICE["CLOUD NINE"],
@@ -377,6 +383,7 @@ local Config = {
 		},
 		{
 			id = "Satellite",
+			flight = "jet",
 			name = "Satellite",
 			rarity = "JET STREAM",
 			price = RARITY_PRICE["JET STREAM"],
@@ -388,6 +395,7 @@ local Config = {
 		},
 		{
 			id = "Thundercloud",
+			flight = "hovering",
 			name = "Thundercloud",
 			rarity = "JET STREAM",
 			price = RARITY_PRICE["JET STREAM"],
@@ -399,6 +407,7 @@ local Config = {
 		},
 		{
 			id = "FlyingSaucer",
+			flight = "jet",
 			name = "Flying Saucer",
 			rarity = "JET STREAM",
 			price = RARITY_PRICE["JET STREAM"],
@@ -410,7 +419,8 @@ local Config = {
 		},
 		{
 			id = "Albatross",
-			name = "Jetstream Albatross",
+			flight = "winged",
+			name = "ALBATROSS",
 			rarity = "JET STREAM",
 			price = RARITY_PRICE["JET STREAM"],
 			color = Color3.fromHex("#5C7393"),
@@ -421,6 +431,7 @@ local Config = {
 		},
 		{
 			id = "SolarKoi",
+			flight = "hovering",
 			name = "Solar Koi",
 			rarity = "JET STREAM",
 			price = RARITY_PRICE["JET STREAM"],
@@ -432,6 +443,7 @@ local Config = {
 		},
 		{
 			id = "Phoenix",
+			flight = "winged",
 			name = "Phoenix",
 			rarity = "SKY HIGH",
 			price = RARITY_PRICE["SKY HIGH"],
@@ -443,7 +455,9 @@ local Config = {
 		},
 		{
 			id = "SkyWhale",
+			flight = "hovering",
 			name = "Sky Whale",
+			stageScale = 1.7,
 			rarity = "SKY HIGH",
 			price = RARITY_PRICE["SKY HIGH"],
 			color = Color3.fromHex("#5879CB"),
@@ -454,6 +468,7 @@ local Config = {
 		},
 		{
 			id = "SkyDragon",
+			flight = "hovering",
 			name = "Sky Dragon",
 			rarity = "SKY HIGH",
 			price = RARITY_PRICE["SKY HIGH"],
@@ -465,6 +480,7 @@ local Config = {
 		},
 		{
 			id = "CometGecko",
+			flight = "magical",
 			name = "Comet Gecko",
 			rarity = "SKY HIGH",
 			price = RARITY_PRICE["SKY HIGH"],
@@ -476,6 +492,7 @@ local Config = {
 		},
 		{
 			id = "VoidCore",
+			flight = "magical",
 			name = "Void Core",
 			rarity = "OVER THE MOON",
 			price = RARITY_PRICE["OVER THE MOON"],
@@ -487,6 +504,7 @@ local Config = {
 		},
 		{
 			id = "MoonFisher",
+			flight = "magical",
 			name = "Moon Fisher",
 			rarity = "OVER THE MOON",
 			price = RARITY_PRICE["OVER THE MOON"],
@@ -498,6 +516,8 @@ local Config = {
 		},
 		{
 			id = "BoneDragon",
+			flight = "winged",
+			stageScale = 1,
 			name = "Bone Dragon",
 			rarity = "OVER THE MOON",
 			price = RARITY_PRICE["OVER THE MOON"],
@@ -509,7 +529,9 @@ local Config = {
 		},
 		{
 			id = "StarAngler",
+			flight = "magical",
 			name = "Star Angler",
+			stageScale = 1.4,
 			rarity = "OVER THE MOON",
 			price = RARITY_PRICE["OVER THE MOON"],
 			color = Color3.fromHex("#6E68C5"),
@@ -520,6 +542,7 @@ local Config = {
 		},
 		{
 			id = "RedBalloon",
+			flight = "other_self_flying",
 			name = "Red Balloon",
 			rarity = "OVER THE MOON",
 			price = 0,
@@ -532,29 +555,34 @@ local Config = {
 		},
 		{
 			id = "NoillirkPrime",
+			flight = "winged",
 			name = "Noillirk Prime",
+			stageScale = 1.3,
 			rarity = "TRUE NOILLIRK",
 			price = RARITY_PRICE["TRUE NOILLIRK"],
 			color = Color3.fromHex("#EAB66D"),
 			trail = { Color3.fromHex("#FFF092"), Color3.fromHex("#E7A6FF") },
-			blurb = "The royal Krill-Capybara greets the sky with a floating rainbow crown.",
+			blurb = "A celestial cloud-leviathan that swims through storms on wings of starlight.",
 			motif = "stars",
 			vip = false,
 		},
 		{
 			id = "AstralSovereign",
+			flight = "winged",
 			name = "Astral Sovereign",
+			stageScale = 1.3,
 			rarity = "TRUE NOILLIRK",
 			price = 0,
 			color = Color3.fromHex("#7965CF"),
 			trail = { Color3.fromHex("#FFE594"), Color3.fromHex("#8CDFFF") },
-			blurb = "Pins a fallen star to its cloak for every climber who reaches the summit.",
+			blurb = "A starlight griffin with silver plumage, a comet tail and a halo of three stars.",
 			motif = "stars",
 			vip = false,
 			forSale = false,
 		},
 		{
 			id = "TungTungSahur",
+			flight = "magical",
 			name = "Tung-Tung Sahur",
 			rarity = "TRUE NOILLIRK",
 			price = 0,

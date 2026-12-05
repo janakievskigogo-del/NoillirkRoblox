@@ -12,21 +12,26 @@ return function(kit: Kit.Tools, ctx: Kit.Context)
 		kit.link(shell, last, nextPoint, colors[math.min(3, 1 + math.floor(u * 2.9))], 0.34, 2.4)
 		last = nextPoint
 	end
-	kit.particles(ctx.front, 9, function(parent: Instance, i: number)
-		local d = 7 + i % 3 * 3
-		local bubble = kit.ring(parent, 0, 0, d, d, colors[i % 3 + 1], 1.2, 0.25)
-		kit.ring(bubble, d * 0.52, d * 0.51, d * 0.42, d * 0.46, colors[(i + 1) % 3 + 1], 1, 0.45)
-		kit.soft(bubble, d * 0.28, d * 0.25, 3, 1.5, Color3.new(1, 1, 1), 0.4)
-		return bubble
-	end, function(bubble: Frame, i: number, life: number, _t: number)
-		local angle = life * 7 + i * 2.4
-		bubble.Position =
-			UDim2.fromOffset(-10 + math.cos(angle) * (24 + life * 36), 3 - life * 82 + math.sin(angle) * 12)
-		bubble.Rotation = life * 65
-	end, 3.2)
+	kit.emitter({
+		kind = "pollen",
+		burstPhase = 0.52,
+		burstEvery = 2,
+		burst = 3,
+		trickle = 0,
+		direction = Vector2.new(-0.13, -1),
+		speed = 24,
+		lifetime = 0.8,
+		size = 4,
+		offset = Vector2.new(-7, -8),
+		colors = colors,
+	})
+
 	return {
-		step = function(_dt: number, t: number, _alpha: number)
-			shell.Rotation = -10 + math.sin(t * 2) * 8
+		frequency = 0.72,
+		step = function(_dt: number, _t: number, _alpha: number)
+			local cycle = ctx.phase * math.pi * 2
+			shell.Rotation = -10 + math.sin(cycle) * 8 * ctx.power + 16 * ctx.brake
+			shell.Position = UDim2.fromOffset(-3 - 6 * ctx.brake, 1 - 3 * ctx.prep + 4 * ctx.brake)
 		end,
 	}
 end

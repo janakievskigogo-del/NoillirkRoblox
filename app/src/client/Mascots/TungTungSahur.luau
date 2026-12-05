@@ -2,7 +2,7 @@
 local Pixel = require(script.Parent.Pixel)
 
 return function(parent: Instance): (Frame, Pixel.Animate)
-	local model, part = Pixel.rig(parent, "#BD8150", "#835337", "#E5B57E", "#C86D46")
+	local model, part = Pixel.rig(parent, "#BD8150", "#835337", "#E5B57E", "#C86D46", nil, nil, true)
 	local notes: { Frame } = {}
 	for i = 1, 3 do
 		notes[i] = part(17, 0, if i == 2 then { ".gg", ".g.", "gg." } else { ".g.", "ggg", ".g." })
@@ -11,7 +11,7 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	local foot = part(4, 19, { "sb", "sb", "sb", "sss" })
 	part(-12, -15, {
 		".llllll.",
-		"lssllssl",
+		"llllllll",
 		"blbbbbbs",
 		"blbsbbbs",
 		"blbsbbbs",
@@ -25,7 +25,8 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	local eyes = part(-11, -6, { ".ww..ww.", "wkkwwkkw", ".ww..ww." })
 	part(-5, 7, { "k..k", ".kk." })
 	local arm = part(-17, 7, { "bb", "bbb", ".bb" })
-	local mallet = part(8, 7, { ".bb...", "..ll..", "...ll.", "....ss", "....bs" })
+	local mallet = Pixel.hinge(part(8, 7, { ".bb...", "..ll..", "...ll.", "....ss", "....bs" }), 8, 7)
+	mallet.Name = "Mallet"
 
 	return model,
 		Pixel.motion(function(t, energy, flinch, lift)
@@ -41,5 +42,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 				note.Rotation = age * 16
 				note.Visible = age < 0.82
 			end
-		end)
+		end, { model = model, crouch = 6, rise = 4, pitch = -5, stopPitch = 13 })
 end

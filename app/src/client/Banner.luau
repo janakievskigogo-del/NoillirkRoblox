@@ -7,9 +7,12 @@ local TextService = game:GetService("TextService")
 local Shared = game:GetService("ReplicatedStorage").Shared
 local Catalog = require(Shared.Catalog)
 local Theme = require(Shared.Theme)
+local Mascot = require(script.Parent.Mascot)
 local buildMascot = require(script.Parent.Mascots)
+local Pixel = require(script.Parent.Mascots.Pixel)
 local Screen = require(script.Parent.Screen)
 local Ui = require(script.Parent.Ui)
+local Kit = require(script.Parent.Spectacles.Kit)
 
 type Particle = {
 	frame: Frame,
@@ -25,7 +28,14 @@ type Particle = {
 	bob: number?,
 	fixed: boolean?,
 }
-type Live = { plate: Frame, particles: { Particle }, speed: number, elapsed: number }
+type Live = {
+	plate: Frame,
+	particles: { Particle },
+	speed: number,
+	elapsed: number,
+	nebula: UIGradient?,
+	poseScene: ((number) -> ())?,
+}
 
 local live: { Live } = {}
 local connection: RBXScriptConnection? = nil
@@ -54,6 +64,12 @@ local function step(dt: number)
 		end
 		entry.elapsed += dt
 		local clock = entry.elapsed
+		if entry.nebula then
+			entry.nebula.Offset = Vector2.new(math.sin(clock * 0.38) * 0.16, math.cos(clock * 0.29) * 0.11)
+		end
+		if entry.poseScene then
+			entry.poseScene(clock)
+		end
 		for i, p in entry.particles do
 			if p.fixed then
 				p.frame.BackgroundTransparency = 0.05 + 0.6 * (0.5 + 0.5 * math.sin(clock * 4 + i * 1.3))
@@ -140,9 +156,8 @@ local BACKDROPS: { [string]: { string } } = {
 	Monarch = { "#FFC9A3", "#F2A65A", "#FFE7C2" },
 	MossTurtle = { "#ABD27D", "#63A981", "#CEE999" },
 	Macaw = { "#7BC589", "#389E78", "#F6C477" },
-	HotAirBalloon = { "#EC99AD", "#F7976A", "#FFE0A8" },
+	HotAirBalloon = { "#FBE3A5", "#F5C374", "#F19C58" },
 	Dragonfly = { "#8FE3D9", "#5CC9B5", "#D9F7B8" },
-	PaperPlane = { "#CFE3FF", "#9CC2F0", "#F4F8FF" },
 	Owl = { "#324077", "#5464A8", "#8C8FD0" },
 	NimbusAlpaca = { "#B9CEFF", "#DDACEE", "#FFE0F0" },
 	GoldenEagle = { "#78AED5", "#F5BD77", "#FFE4A0" },
@@ -155,20 +170,20 @@ local BACKDROPS: { [string]: { string } } = {
 	Satellite = { "#283F92", "#4C65C5", "#7471BC" },
 	Thundercloud = { "#434F8A", "#6667A4", "#ACAEFF" },
 	FlyingSaucer = { "#30397C", "#5147A2", "#7585CB" },
-	Albatross = { "#538BC4", "#52AEC8", "#A7DFDF" },
+	Albatross = { "#377EB9", "#7CC4DF", "#FFC8A5" },
 	SolarKoi = { "#F77A60", "#E95C4E", "#FFCE6E" },
-	Phoenix = { "#E64756", "#E76736", "#FFC466" },
+	Phoenix = { "#8E1414", "#D9301C", "#FFD23F" },
 	SkyWhale = { "#334492", "#455BC1", "#876BD1" },
 	SkyDragon = { "#4AA894", "#71BA96", "#FBDB8B" },
 	CometGecko = { "#2A4B95", "#5464BB", "#83BDCF" },
 	VoidCore = { "#29205F", "#482A78", "#A04E85" },
-	MoonFisher = { "#24316B", "#344487", "#6659A1" },
+	MoonFisher = { "#090D24", "#15234A", "#242759" },
 	BoneDragon = { "#294370", "#316497", "#537CB4" },
-	StarAngler = { "#29346F", "#4A428C", "#5D65B5" },
+	StarAngler = { "#030712", "#0B1A3A", "#184357" },
 	RedBalloon = { "#5FA8E8", "#8CC6F2", "#DDF0FF" },
-	NoillirkPrime = { "#6249AA", "#9664C7", "#8CD9EA" },
-	AstralSovereign = { "#3E348A", "#6264C1", "#978AE4" },
-	TungTungSahur = { "#C8642A", "#E8A04A", "#FFE3A8" },
+	NoillirkPrime = { "#0B0B2E", "#2A1660", "#14204A" },
+	AstralSovereign = { "#000868", "#200660", "#3C0784" },
+	TungTungSahur = { "#581532", "#9D2B3D", "#BA5B36" },
 }
 
 -- { x, y (scale, centre-anchored), w, h (px), colour, alpha, round, rotation?, wobble?, bob?, outline? }
@@ -310,15 +325,6 @@ local SCENES: { [string]: { Shape } } = {
 		{ 0.7, 0.53, 15, 5, "#FDCE71", 0.1, 0.5, -32, 7 },
 		{ 0.83, 0.68, 17, 5, "#E85C57", 0.12, 0.5, 27, 6 },
 	},
-	HotAirBalloon = {
-		-- Sunset sky: big low sun, far-off balloons and a cloud wisp.
-		{ 0.86, 0.85, 56, 56, "#FFE7A8", 0.5, 0.5 },
-		{ 0.86, 0.85, 38, 38, "#FFD27A", 0.1, 0.5 },
-		{ 0.62, 0.3, 10, 12, "#5CA8E0", 0.1, 0.5, 0, 0, 2 },
-		{ 0.72, 0.18, 8, 10, "#F2C230", 0.1, 0.5, 0, 0, 2 },
-		{ 0.5, 0.35, 7, 9, "#E85A4F", 0.1, 0.5, 0, 0, 2 },
-		{ 0.7, 0.62, 60, 10, "#FFFFFF", 0.4, 0.5, 0, 0, 1 },
-	},
 	Dragonfly = {
 		-- Pond light: water band with a glint line, reeds and a lily pad.
 		{ 0.5, 1.0, 2000, 14, "#4FC3D9", 0.25, 0 },
@@ -327,19 +333,6 @@ local SCENES: { [string]: { Shape } } = {
 		{ 0.64, 0.55, 3, 40, "#3E9A5A", 0, 0, 0, 6 },
 		{ 0.92, 0.6, 3, 36, "#2E8A4A", 0, 0, 0, 6 },
 		{ 0.8, 0.9, 26, 8, "#5FB548", 0, 0.5, 0, 5, 1 },
-	},
-	PaperPlane = {
-		-- Notebook sky: ruled lines, red margin and puffy clouds.
-		{ 0.5, 0.25, 2000, 1, "#FFFFFF", 0.4, 0 },
-		{ 0.5, 0.5, 2000, 1, "#FFFFFF", 0.4, 0 },
-		{ 0.5, 0.75, 2000, 1, "#FFFFFF", 0.4, 0 },
-		{ 0.22, 0.5, 2, 200, "#FF8A8A", 0.3, 0 },
-		{ 0.7, 0.3, 46, 14, "#FFFFFF", 0.2, 0.5, 0, 0, 1 },
-		{ 0.9, 0.75, 56, 16, "#FFFFFF", 0.2, 0.5, 0, 0, 1 },
-		{ 0.75, 0.35, 22, 3, "#657EBA", 0.08, 0.5, -25, 4 },
-		{ 0.76, 0.39, 19, 3, "#657EBA", 0.08, 0.5, 4, 4 },
-		{ 0.76, 0.46, 10, 2, "#657EBA", 0.08, 0.5, -38, 4 },
-		{ 0.69, 0.53, 17, 2, "#8D9AC5", 0.4, 0.5, -15 },
 	},
 	Owl = {
 		-- Starlit branches: moon with halo, a long branch with a twig and a few leaves.
@@ -462,15 +455,6 @@ local SCENES: { [string]: { Shape } } = {
 		{ 0.72, 0.26, 40, 10, "#BDADFF", 0.03, 0.5, 12, 5 },
 		{ 0.72, 0.18, 16, 11, "#BBFFF2", 0.1, 0.5, 12, 5 },
 	},
-	Albatross = {
-		{ 0.9, 0.3, 24, 24, "#FFF0B8", 0.15, 0.5 },
-		{ 0.72, 1.0, 600, 12, "#1E4E7A", 0, 0 },
-		{ 0.6, 0.84, 30, 3, "#FFFFFF", 0.3, 0, 0, 0, 1 },
-		{ 0.85, 0.86, 26, 3, "#FFFFFF", 0.3, 0, 0, 0, 1 },
-		{ 0.5, 0.67, 210, 3, "#D0FAF8", 0.3, 0.5, -4, 2 },
-		{ 0.73, 0.54, 136, 3, "#E9FDFF", 0.34, 0.5, -4, 2 },
-		{ 0.9, 0.71, 118, 3, "#E5FDFF", 0.35, 0.5, -4, 2 },
-	},
 	SolarKoi = {
 		-- Gold ripples spreading across crimson water.
 		{ 0.5, 0.7, 2000, 4, "#FFE099", 0.5, 0.5 },
@@ -478,13 +462,6 @@ local SCENES: { [string]: { Shape } } = {
 		{ 0.87, 0.73, 125, 14, "#FFCE74", 1, 0.5, -8, 3, nil, "#FFCE74" },
 		{ 0.77, 0.48, 98, 14, "#FFE99C", 1, 0.5, 8, 3, nil, "#FFE99C" },
 		{ 0.78, 0.28, 27, 27, "#FFDC84", 0.33, 0.5 },
-	},
-	Phoenix = {
-		-- The rolling fire front under the animated plumes.
-		{ 0.52, 0.99, 2000, 19, "#E96248", 0.2, 0.5 },
-		{ 0.81, 1, 210, 27, "#FFD976", 0.35, 0.5, -9 },
-		{ 0.88, 0.75, 60, 18, "#FF9F51", 0.3, 0.5, -26, 5 },
-		{ 0.63, 0.85, 100, 16, "#FFBD54", 0.35, 0.5, -18, 4 },
 	},
 	SkyWhale = {
 		-- Cosmic-blue clouds beneath a ringed light.
@@ -515,59 +492,16 @@ local SCENES: { [string]: { Shape } } = {
 	VoidCore = {
 		{ 0.68, 0.5, 120, 46, "#FFB347", 0.75, 0.5, -14 },
 	},
-	MoonFisher = {
-		{ 0.86, 0.5, 120, 40, "#3A4AA0", 0.75, 0.5 },
-		{ 0.6, 0.85, 140, 8, "#B6BEF5", 0.59, 0.5, -7, 3 },
-	},
 	BoneDragon = {
 		{ 0.52, 0.81, 180, 17, "#83DBF7", 0.66, 0.5, -8, 2 },
 		{ 0.83, 0.72, 126, 13, "#BDF7FF", 0.72, 0.5, 8, 3 },
 		{ 0.91, 0.35, 74, 5, "#92ECFF", 0.64, 0.5, -16, 3 },
-	},
-	StarAngler = {
-		-- Deep-space nebula and a suspended lure.
-		{ 0.78, 0.54, 146, 34, "#B585E6", 0.72, 0.5, -9 },
-		{ 0.82, 0.44, 93, 19, "#878AFA", 0.75, 0.5, 10 },
-		{ 0.92, 0.3, 18, 18, "#89FBDD", 0.67, 0.5 },
-		{ 0.92, 0.3, 7, 7, "#C7FFE9", 0.05, 0.5 },
-		{ 0.9, 0.51, 2, 17, "#9EEFEA", 0.25, 0.5, 30 },
 	},
 	RedBalloon = {
 		{ 0.6, 0.85, 80, 18, "#FFFFFF", 0.1, 0.5, 0, 0, 1 },
 		{ 0.85, 0.78, 100, 22, "#FFFFFF", 0.15, 0.5, 0, 0, 1 },
 		{ 0.95, 0.25, 60, 14, "#FFFFFF", 0.3, 0.5, 0, 0, 1 },
 		{ 0.71, 0.18, 83, 14, "#F5FCFF", 0.2, 0.5, 0, 0, 2 },
-	},
-	NoillirkPrime = {
-		-- Rainbow comet bands sweeping behind a radiant crown.
-		{ 0.57, 0.86, 185, 7, "#B4F6F2", 0.35, 0.5, -11, 3 },
-		{ 0.62, 0.75, 195, 6, "#DB9CFF", 0.28, 0.5, -11, 3 },
-		{ 0.65, 0.64, 180, 5, "#FFBEAA", 0.24, 0.5, -11, 3 },
-		{ 0.69, 0.53, 160, 4, "#FFEB9C", 0.25, 0.5, -11, 3 },
-		{ 0.86, 0.52, 51, 30, "#C6F4FF", 0.58, 0.5 },
-		{ 0.86, 0.64, 27, 6, "#FFEBA0", 0.04, 0.5 },
-		{ 0.84, 0.49, 6, 14, "#FFEBA0", 0.04, 0.5, -18 },
-		{ 0.86, 0.45, 7, 17, "#FFEBA0", 0.04, 0.5 },
-		{ 0.88, 0.49, 6, 14, "#FFEBA0", 0.04, 0.5, 18 },
-		{ 0.86, 0.41, 6, 6, "#ECA8FF", 0.03, 0.5, 45, 7 },
-	},
-	AstralSovereign = {
-		-- Aurora bands, an orbit and a star-forged crown.
-		{ 0.68, 0.52, 190, 20, "#9692FA", 0.52, 0.5, -10, 3 },
-		{ 0.85, 0.47, 71, 33, "#A4A8FF", 0.48, 0.5, 0, 0, 2 },
-		{ 0.85, 0.48, 54, 25, "#FFEAAA", 1, 0.5, -12, 3, nil, "#FFEAAA" },
-		{ 0.85, 0.61, 26, 5, "#FFEAAA", 0.08, 0.5 },
-		{ 0.83, 0.49, 5, 13, "#FFEAAA", 0.08, 0.5, -24 },
-		{ 0.85, 0.43, 5, 15, "#FFEAAA", 0.08, 0.5 },
-		{ 0.87, 0.49, 5, 13, "#FFEAAA", 0.08, 0.5, 24 },
-		{ 0.85, 0.31, 6, 6, "#D2FCFF", 0.03, 0.5, 45, 5 },
-	},
-	TungTungSahur = {
-		{ 0.5, 0.15, 2000, 3, "#F2B134", 0.4, 0 },
-		{ 0.5, 0.85, 2000, 3, "#F2B134", 0.4, 0 },
-		{ 0.82, 0.5, 36, 24, "#8E2F2A", 0, 0.5 },
-		{ 0.82, 0.38, 36, 6, "#F2B134", 0, 0.5 },
-		{ 0.95, 0.4, 6, 40, "#C98A52", 0, 0.3, 30, 25 },
 	},
 }
 
@@ -613,7 +547,7 @@ local MOTIF_COLORS: { [string]: { colors: { string }, dx: number, dy: number, w:
 		dew = { colors = { "#FFFFFF", "#BDF8EF" }, dx = 0.2, dy = 0.5, w = 4, h = 5, twinkle = true },
 		acorns = { colors = { "#B06134", "#F3AD59" }, dx = 0.65, dy = 0.65, w = 4, h = 5 },
 		spores = { colors = { "#F2F9A9", "#B9FFCA" }, dx = 0.3, dy = -0.7, w = 3, h = 3, twinkle = true },
-		paper = { colors = { "#FFFFFF", "#D8E9FF" }, dx = 1.2, dy = -0.5, w = 6, h = 3 },
+
 		sunrays = { colors = { "#FFE68C", "#FFF3C1" }, dx = 0.45, dy = -0.48, w = 6, h = 3, twinkle = true },
 		steam = { colors = { "#FFFFFF", "#FFD9BF" }, dx = 0.55, dy = -0.5, w = 10, h = 5 },
 		pinkBubbles = { colors = { "#FFF5FC", "#FFB5D6" }, dx = 0.1, dy = -1, w = 5, h = 5 },
@@ -631,14 +565,6 @@ local MOTIF_COLORS: { [string]: { colors: { string }, dx: number, dy: number, w:
 		staticSparks = { colors = { "#FFE38B", "#FFF7CF" }, dx = 0.5, dy = 0.5, w = 3, h = 4, twinkle = true },
 		goldRipples = { colors = { "#FFEAAA", "#FFB372" }, dx = 1, dy = 0, w = 13, h = 2 },
 		meteors = { colors = { "#9DF6FF", "#FFFFBA" }, dx = 1.5, dy = -0.45, w = 9, h = 2, twinkle = true },
-		prism = {
-			colors = { "#E4A4FF", "#9CFFEA", "#FFF18E", "#FFB2CD" },
-			dx = 0.6,
-			dy = -0.24,
-			w = 4,
-			h = 4,
-			twinkle = true,
-		},
 	}
 
 -- Every scene has its own moving detail layer.
@@ -655,9 +581,9 @@ local BANNER_MOTIFS: { [string]: { string } } = {
 	Monarch = { "pollen", "petals" },
 	MossTurtle = { "spores", "leaves" },
 	Macaw = { "feathers", "leaves" },
-	HotAirBalloon = { "clouds", "sparkle" },
+
 	Dragonfly = { "glints", "sparkle" },
-	PaperPlane = { "wind", "paper" },
+
 	Owl = { "stars", "owlfeather" },
 	NimbusAlpaca = { "clouds", "mist" },
 	GoldenEagle = { "sunrays", "pollen" },
@@ -670,73 +596,515 @@ local BANNER_MOTIFS: { [string]: { string } } = {
 	Satellite = { "stars", "telemetry" },
 	Thundercloud = { "rain", "staticSparks" },
 	FlyingSaucer = { "stars", "beamMotes" },
-	Albatross = { "wind", "glints" },
 	SolarKoi = { "sunrays", "goldRipples" },
-	Phoenix = { "flames", "sunrays" },
 	SkyWhale = { "stars", "mist" },
 	SkyDragon = { "goldRipples", "spores" },
 	CometGecko = { "stars", "meteors" },
 	VoidCore = { "blackhole", "stars" },
-	MoonFisher = { "stars", "sparkle" },
 	BoneDragon = { "wisps", "sparkle" },
-	StarAngler = { "stars", "glints" },
 	RedBalloon = { "clouds", "sparkle" },
-	NoillirkPrime = { "prism", "meteors" },
-	AstralSovereign = { "stars", "prism" },
 	TungTungSahur = { "notes" },
 }
 
 local Banner = {}
 
--- Pixel positions keep constellation lines aligned as the banner changes width.
-local function drawConstellation(
+local CREST_GOLD = Color3.fromHex("#FFDD7C")
+local CREST_LIGHT = Color3.fromHex("#FFF4CC")
+local CREST_ROSE = Color3.fromHex("#F6A3EF")
+local CREST_CYAN = Color3.fromHex("#9DF7FF")
+local CREST_INK = Color3.fromHex("#17112E")
+local CREST_PRISM = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, CREST_GOLD),
+	ColorSequenceKeypoint.new(0.25, CREST_ROSE),
+	ColorSequenceKeypoint.new(0.5, CREST_LIGHT),
+	ColorSequenceKeypoint.new(0.78, CREST_CYAN),
+	ColorSequenceKeypoint.new(1, CREST_GOLD),
+})
+local CENTER = Vector2.new(0.5, 0.5)
+
+-- Stepped pixel cloud bank, shaded lit-top to shadowed-base. Each row packs into one gradient frame.
+local CLOUD = {
+	"......gg..........",
+	"....hhhhh...hhh...",
+	"..hhhhhhhhhhhhhhh.",
+	".hhmmhhhhhmmhhhhhh",
+	"hmmmmmmmmmmmmmmmmh",
+	"mmllmmmmmlllmmmmmm",
+	".lllllllllllllllll",
+	"...lll.lllll.lll..",
+}
+
+local FIRE_WAVE = {
+	".....................................l.",
+	"...............................llllmm..",
+	"...........................llllmmmhh...",
+	"......................llllmmhhhhmml....",
+	"...............llllllmmmhhhhmmllll.....",
+	".....lllllmmmmmmhhhhhhmmmlllll.........",
+	"llmmmmhhhhhhhhmmmmmmllllll.............",
+	"mmmmmmmmmmllllllll.....................",
+	"llllllllllll...........................",
+}
+local WIND_RIBBON = {
+	"..........................wwwwwwww.",
+	"..................wwwwccccccccccp..",
+	".........wwwwwwccccccccccccpppp....",
+	"..wwwwcccccccccccccppppppp.........",
+	"..ccccccccccpppppp.................",
+	"pppppppppp.........................",
+}
+
+local function drawFlightBanner(
 	art: Frame,
+	phoenix: boolean,
 	particles: { Particle },
-	x: number,
-	points: { Vector2 },
-	tint: string
-)
-	local sky = Screen.frame(art, { Position = UDim2.fromScale(x, 0), Size = UDim2.fromOffset(110, 44) })
-	for i = 1, #points - 1 do
-		local a, b = points[i], points[i + 1]
-		local mid, delta = (a + b) / 2, b - a
-		local line = makeBox(
-			sky,
-			UDim2.fromOffset(mid.X, mid.Y),
-			UDim2.fromOffset(delta.Magnitude, 1),
-			Color3.fromHex(tint),
-			0.35,
-			nil,
-			1
-		)
-		line.AnchorPoint = Vector2.new(0.5, 0.5)
-		line.Rotation = math.deg(math.atan2(delta.Y, delta.X))
+	rng: Random
+): (number) -> ()
+	local palette = if phoenix
+		then {
+			h = Color3.fromHex("#FFE45C"),
+			m = Color3.fromHex("#F26B1D"),
+			l = Color3.fromHex("#C2261B"),
+		}
+		else {
+			h = Color3.fromHex("#F8FAFC"),
+			m = Color3.fromHex("#CBE4EF"),
+			l = Color3.fromHex("#9BBAD0"),
+			g = Color3.fromHex("#FFFFFF"),
+			w = Color3.fromHex("#F4FDFF"),
+			c = Color3.fromHex("#A5F3FC"),
+			p = Color3.fromHex("#FFD3B1"),
+		}
+	local rig, part = Pixel.rig(art, "#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF", nil, {
+		outline = CREST_INK,
+		palette = palette,
+	}, "scanlines")
+	rig.Size = UDim2.fromScale(1, 1)
+	rig.ZIndex = 1
+	local layers = {}
+	local function add(name: string, rows: { string }, alpha: number, x: number, lane: number, speed: number)
+		local frame = part(0, 0, rows, alpha)
+		frame.Name = name
+		table.insert(layers, { frame = frame, x = x, lane = lane, speed = speed })
 	end
-	for _, point in points do
-		local star = makeBox(
-			sky,
-			UDim2.fromOffset(point.X, point.Y),
-			UDim2.fromOffset(4, 4),
-			Color3.fromHex("#FFF6C2"),
-			0,
-			0.5,
-			1
-		)
-		star.AnchorPoint = Vector2.new(0.5, 0.5)
-		table.insert(particles, {
-			frame = star,
-			seed = Vector2.new(0, 0),
-			dx = 0,
-			dy = 0,
-			baseH = 4,
-			fixed = true,
-		})
+	for i = 1, 5 do
+		local x = (i - 1) / 5
+		if phoenix then
+			add("PixelFireWave", FIRE_WAVE, 0.2, x, if i % 2 == 0 then 0.53 else 0.65, 0.055)
+		else
+			add("PixelCloud", CLOUD, 0.22, x, if i % 2 == 0 then 0.68 else 0.55, 0.026)
+			add("WindRibbon", WIND_RIBBON, 0.45, x, if i % 2 == 0 then 0.45 else 0.15, 0.08)
+		end
+	end
+	if phoenix then
+		for i = 1, 16 do
+			local size = 2 + i % 3
+			local seed = Vector2.new(rng:NextNumber(), rng:NextNumber(0.08, 0.95))
+			local tint = if i % 3 == 0 then Color3.fromHex("#FFF7C2") else Color3.fromHex("#FFB83B")
+			local ember =
+				makeBox(art, UDim2.fromScale(seed.X, seed.Y), UDim2.fromOffset(size, size), tint, 0.21)
+			ember.Name = "BannerEmber"
+			table.insert(particles, {
+				frame = ember,
+				seed = seed,
+				dx = 0.15,
+				dy = -0.75,
+				twinkle = true,
+				sway = true,
+				baseH = size,
+			})
+		end
+	end
+	return function(clock)
+		for i, layer in layers do
+			local x = (layer.x + clock * layer.speed + 0.04) % 1.25 - 0.19
+			local y = math.round(math.sin(clock * 1.3 + i * 1.4) * 2)
+			layer.frame.Position = UDim2.new(x, 0, layer.lane, y)
+		end
+	end
+end
+
+-- TRUE NOILLIRK banners: rolling 3D pixel cloud banks under a twinkling star field, with gold corner
+-- filigree. No round shapes anywhere; every form is built from square pixels.
+local function drawCosmicClouds(art: Frame, tones: { [string]: Color3 }, rng: Random): (number) -> ()
+	local rig, part = Pixel.rig(art, "#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF", nil, {
+		outline = CREST_INK,
+		palette = tones,
+	}, "scanlines")
+	-- Fill the art so each cloud's scale position spans the whole banner.
+	rig.Size = UDim2.fromScale(1, 1)
+	rig.ZIndex = 1
+	local banks = {}
+	for i = 1, 5 do
+		local layer = part(0, 0, CLOUD, 0)
+		layer.Name = "PixelCloud"
+		banks[i] = {
+			frame = layer,
+			offset = (i - 1) / 5 + rng:NextNumber(-0.04, 0.04),
+			lane = if i % 2 == 0 then 0.42 else 0.62,
+			speed = 0.035 + (i % 3) * 0.012,
+		}
+	end
+	local stars = {}
+	for i = 1, 10 do
+		local tint = tones[({ "x", "g", "c", "r" })[i % 4 + 1]] or CREST_LIGHT
+		local size = if i % 3 == 0 then 7 else 5
+		local holder = makeBox(art, UDim2.new(), UDim2.fromOffset(size, 1), tint, 0, nil, 2)
+		holder.AnchorPoint = CENTER
+		local cross = makeBox(holder, UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(1, size), tint, 0, nil, 2)
+		cross.AnchorPoint = CENTER
+		stars[i] = {
+			frame = holder,
+			cross = cross,
+			seed = Vector2.new(rng:NextNumber(0.05, 0.95), rng:NextNumber(0.08, 0.5)),
+		}
+	end
+	-- Gold filigree: a stepped bracket and a jewel in each corner.
+	for _, corner in { Vector2.new(0, 0), Vector2.new(1, 0), Vector2.new(0, 1), Vector2.new(1, 1) } do
+		local sx, sy = if corner.X == 0 then 1 else -1, if corner.Y == 0 then 1 else -1
+		local function piece(x: number, y: number, w: number, h: number, tint: Color3)
+			local box = makeBox(
+				art,
+				UDim2.new(
+					corner.X,
+					sx * x - (if sx < 0 then w else 0),
+					corner.Y,
+					sy * y - (if sy < 0 then h else 0)
+				),
+				UDim2.fromOffset(w, h),
+				tint,
+				0,
+				nil,
+				3
+			)
+			box.Name = "Filigree"
+		end
+		piece(2, 2, 12, 2, CREST_GOLD)
+		piece(2, 4, 2, 7, CREST_GOLD)
+		piece(6, 6, 3, 3, CREST_LIGHT)
+	end
+	return function(clock: number)
+		local size = art.AbsoluteSize
+		for i, bank in banks do
+			local u = (bank.offset + clock * bank.speed) % 1.25 - 0.15
+			local bob = math.sin(clock * 0.9 + i * 1.7) * 2
+			bank.frame.Position = UDim2.new(u, -27, bank.lane, -12 + bob)
+		end
+		for i, star in stars do
+			local glow = 0.5 + 0.5 * math.sin(clock * 2.4 + i * 1.9)
+			star.frame.Position =
+				UDim2.fromOffset(math.round(size.X * star.seed.X), math.round(size.Y * star.seed.Y))
+			star.frame.BackgroundTransparency = 0.75 - glow * 0.7
+			star.cross.BackgroundTransparency = 0.75 - glow * 0.7
+		end
+	end
+end
+
+local ROYAL_TONES: { [string]: { [string]: Color3 } } = {
+	-- Celestial silver-white clouds, cosmic purple shadows, golden-sun glints.
+	NoillirkPrime = {
+		h = Color3.fromHex("#FFF7E6"),
+		m = Color3.fromHex("#C9B8F0"),
+		l = Color3.fromHex("#5B34B0"),
+		g = Color3.fromHex("#FACC15"),
+		x = Color3.fromHex("#FFFFFF"),
+		c = Color3.fromHex("#FEF08A"),
+		r = Color3.fromHex("#C4B5FD"),
+	},
+	-- The 5-stripe cosmic palette: starlight tops, magenta bodies, royal purple shadow.
+	AstralSovereign = {
+		h = Color3.fromHex("#FCE7F6"),
+		m = Color3.fromHex("#DE3CD4"),
+		l = Color3.fromHex("#3C0784"),
+		g = Color3.fromHex("#FCE7F6"),
+		x = Color3.fromHex("#FFFFFF"),
+		c = Color3.fromHex("#DE3CD4"),
+		r = Color3.fromHex("#9A3FB3"),
+	},
+}
+
+local function layoutRoyal(plate: Frame, nameplate: Frame, label: TextLabel, rarity: TextLabel, mark: string)
+	local tier = Screen.label(plate, mark, {
+		Name = "Tier",
+		BackgroundTransparency = 1,
+		Font = Theme.Mono,
+		TextScaled = false,
+		TextSize = 9,
+		TextColor3 = CREST_LIGHT,
+		TextStrokeColor3 = CREST_INK,
+		TextStrokeTransparency = 0,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		ZIndex = 4,
+	})
+	label.TextScaled = false
+	label.TextWrapped = false
+	label.TextTruncate = Enum.TextTruncate.AtEnd
+	rarity.TextColor3 = CREST_CYAN
+	rarity.TextScaled = false
+	rarity.TextSize = 10
+	rarity.TextWrapped = false
+	rarity.TextTruncate = Enum.TextTruncate.AtEnd
+
+	local function layout()
+		local width = plate.AbsoluteSize.X
+		local showAltitude = rarity.Text ~= mark
+		local compact = width < 245 or showAltitude
+		local textWidth = math.max(0, width - 54)
+		nameplate.Position = UDim2.fromOffset(45, 0)
+		nameplate.Size = if compact then UDim2.new(1, -51, 1, -15) else UDim2.new(1, -125, 1, 0)
+		label.TextSize = if compact then 13 else 16
+		tier.TextSize = if compact then 8 else 9
+		tier.Position = if compact then UDim2.new(0, 47, 1, -17) else UDim2.new(1, -77, 0.5, -7)
+		-- Measure the badge so "TRUE NOILLIRK" is never clipped.
+		local badgeWidth = TextService:GetTextSize(mark, tier.TextSize, tier.Font, Vector2.new(1000, 100)).X
+			+ 4
+		tier.Size = UDim2.fromOffset(math.min(badgeWidth, textWidth), 14)
+		if not compact then
+			tier.Position = UDim2.new(1, -badgeWidth - 6, 0.5, -7)
+			nameplate.Size = UDim2.new(1, -badgeWidth - 54, 1, 0)
+		end
+		rarity.Visible = showAltitude
+		rarity.Position = UDim2.new(0, 113, 1, -17)
+		rarity.Size = UDim2.new(1, -119, 0, 14)
+	end
+	rarity:GetPropertyChangedSignal("Text"):Connect(function()
+		if rarity.Visible ~= (rarity.Text ~= mark) then
+			layout()
+		end
+	end)
+	plate:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+	layout()
+end
+
+local PIXEL_SUN = {
+	"....mmm....",
+	"..mmlldmm..",
+	".mllhhdddm.",
+	".mlhhhdddm.",
+	"mlhhhhdddm.",
+	"mlhhhdddddm",
+	"mdddddddddm",
+	".mdddddddm.",
+	".mmdddddmm.",
+	"..mmmmmmm..",
+	"....mmm....",
+}
+local LANTERN = {
+	"...kkk...",
+	"..k...k..",
+	"..kkkkk..",
+	".kdhhldk.",
+	".kdhhldk.",
+	".kdllddk.",
+	"..kkkkk..",
+}
+local MINNOW = {
+	"..aah..",
+	".alhhd.",
+	"llhlkd.",
+	".ddddd.",
+	"..ddd..",
+}
+
+local function drawSceneBanner(art: Frame, id: string, particles: { Particle }, rng: Random): (number) -> ()
+	local balloon, angler = id == "HotAirBalloon", id == "StarAngler"
+	local night = id == "MoonFisher" or angler
+	local function color(hex: string): Color3
+		return Color3.fromHex(hex)
+	end
+	local rig, part = Pixel.rig(art, "#FFFFFF", "#FFFFFF", "#FFFFFF", "#9DF7FF", nil, {
+		outline = CREST_INK,
+		palette = {
+			h = color(if angler then "#FFF8D5" elseif balloon then "#FFF9DF" else "#F9F6FF"),
+			m = color(if balloon then "#FFD36B" elseif night then "#D8CCF3" else "#E1F5FC"),
+			l = color(
+				if angler
+					then "#FDE68A"
+					elseif balloon then "#FFE9A3"
+					elseif night then "#9F90CB"
+					else "#B8DBF1"
+			),
+			g = color("#FFFFFF"),
+			d = color(if angler then "#589BBD" else "#FFE09A"),
+			k = color("#293558"),
+		},
+	}, "scanlines")
+	rig.Size = UDim2.fromScale(1, 1)
+	if night then
+		for i = 1, 15 do
+			local size = if i % 4 == 0 then 4 else 2
+			local seed = Vector2.new(rng:NextNumber(0.07, 0.96), rng:NextNumber(0.06, 0.91))
+			local tint = if i % 2 == 0 then CREST_LIGHT else CREST_CYAN
+			local point = makeBox(art, UDim2.fromScale(seed.X, seed.Y), UDim2.fromOffset(size, 1), tint, 0.2)
+			point.AnchorPoint = CENTER
+			point.Name = "BannerStar"
+			if size == 4 then
+				local cross = makeBox(point, UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(1, size), tint, 0.2)
+				cross.AnchorPoint = CENTER
+			end
+			table.insert(particles, { frame = point, seed = seed, dx = 0, dy = 0, baseH = 1, fixed = true })
+		end
+	end
+
+	if angler then
+		local lamp = part(0, 0, LANTERN, 0)
+		lamp.Name = "BannerLantern"
+		local lampLight = part(0, 0, {
+			"....aa.....",
+			"...allaaa..",
+			"..alhllaaa.",
+			".aalhllaaaa",
+			"..alllaaaa.",
+			"...aaaaaa..",
+		}, 0.61)
+		lampLight.Name = "LanternLight"
+		lamp.ZIndex = 2
+		local school = {}
+		for i = 1, 3 do
+			local body = part(0, 0, MINNOW, 0.16 + i * 0.09)
+			body.Name = "BannerFish"
+			local tail = part(-7, 0, { "l..", "aaa", ".dd" }, 0.2)
+			tail.Parent = body
+			Ui.make("UIScale", { Scale = 0.45 + i * 0.11, Parent = body })
+			school[i] = { body = body, tail = tail }
+		end
+		return function(clock)
+			local y = math.round(math.sin(clock * 1.7) * 2)
+			lamp.Position = UDim2.new(0.79, 0, 0.17, y)
+			lampLight.Position = UDim2.new(0.79, -3, 0.17, y + 5)
+			Pixel.fade(lampLight, 0.12 + 0.12 * math.sin(clock * 3))
+			for i, fish in school do
+				local x = (0.22 + i * 0.26 + clock * (0.075 + i * 0.029)) % 1.22 - 0.11
+				fish.body.Position =
+					UDim2.new(x, 0, 0.24 + i * 0.15, math.round(math.sin(clock * 1.8 + i) * 3))
+				fish.tail.Rotation = 21 * math.sin(clock * 9 + i)
+			end
+		end
+	end
+
+	if balloon then
+		local sun = part(0, 0, PIXEL_SUN, 0.07)
+		sun.Name = "PixelSun"
+		sun.Position = UDim2.new(0.88, -16, 0.48, -16)
+	end
+	local clouds: { Frame } = {}
+	for i = 1, 4 do
+		local cloud = part(0, 0, CLOUD, if night then 0.29 else 0.16)
+		cloud.Name = "PixelCloud"
+		clouds[i] = cloud
+	end
+	return function(clock)
+		for i, cloud in clouds do
+			local x = (0.11 + i * 0.29 + clock * (0.013 + i * 0.006)) % 1.30 - 0.24
+			cloud.Position =
+				UDim2.new(x, 0, if i % 2 == 0 then 0.56 else 0.22, math.round(math.sin(clock + i)))
+		end
+	end
+end
+
+local function drawBattle(art: Frame, mallet: Frame?): (number) -> ()
+	local floorGlow =
+		makeBox(art, UDim2.fromScale(0, 0.76), UDim2.fromScale(1, 0.24), CREST_GOLD, 0.67, nil, 1)
+	Ui.make("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(1, 0), Parent = floorGlow })
+	for i = 1, 3 do
+		local light =
+			makeBox(art, UDim2.fromScale(i / 4, 0.48), UDim2.fromScale(0.20, 1.4), CREST_GOLD, 0.79, nil, 1)
+		light.AnchorPoint = CENTER
+		light.Rotation = 32 * (i - 2)
+		Ui.make("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(0.06, 1), Parent = light })
+	end
+
+	local props: { Frame } = {}
+	local looks = {
+		{ rows = { "..b....", ".bbbb..", "bbwbbb.", ".bbbb..", "..w.w.." }, color = "#58C4EE" }, -- sneaker-shark
+		{ rows = { "..bbb..", ".bbkbbb", "bbbbbbs", "..bsb..", ".ss.ss." }, color = "#87B65A" }, -- bomber-croc
+		{ rows = { ".www...", ".bbbw..", ".bbw...", "..w....", ".s.s..." }, color = "#CA865C" }, -- ballerina coffee-cup
+		{ rows = { "..bb...", "b.b.b..", "bbbbb..", "..bb...", ".wwww.." }, color = "#38B78C" }, -- cactus-in-shoes
+	}
+	local palette = {
+		w = Color3.fromHex("#FFF1D2"),
+		k = Color3.fromHex("#342131"),
+		s = Color3.fromHex("#9B253F"),
+	}
+	for _, look in looks do
+		local rows, color = look.rows, look.color
+		local prop = Screen.frame(art, { AnchorPoint = CENTER, Size = UDim2.fromOffset(14, 10), ZIndex = 2 })
+		local body = Color3.fromHex(color)
+		for row, pattern in rows do
+			for first, glyph, rest in string.gmatch(pattern, "()([bwks])()") do
+				if pattern:sub(first - 1, first - 1) == glyph and first > 1 then
+					continue
+				end
+				while pattern:sub(rest, rest) == glyph do
+					rest += 1
+				end
+				makeBox(
+					prop,
+					UDim2.fromOffset((first - 1) * 2, (row - 1) * 2),
+					UDim2.fromOffset((rest - first) * 2, 2),
+					if glyph == "b" then body else palette[glyph],
+					0,
+					nil,
+					2
+				)
+			end
+		end
+		table.insert(props, prop)
+	end
+	local sparks: { Frame } = {}
+	for i = 1, 4 do
+		local spark = makeBox(art, UDim2.new(), UDim2.fromOffset(4, 4), CREST_GOLD, 0, nil, 2)
+		spark.AnchorPoint = CENTER
+		spark.Rotation = 45
+		sparks[i] = spark
+	end
+	return function(clock)
+		local strike = clock * Kit.drumFrequency - Kit.drumStrikePhase
+		local since = strike % 1
+		local contactX = 40
+		local reach = math.max(64, art.AbsoluteSize.X)
+		if mallet then
+			mallet.Rotation = -33 + 57 * math.sin(2 * math.pi * (strike + 0.15))
+		end
+		for i, prop in props do
+			local age = (strike - (i - 1) + 0.85) % #props - 0.85
+			local side = if i % 2 == 0 then -1 else 1
+			local distance = if side == -1 then contactX + 16 else reach - contactX + 16
+			prop.Visible = age < 0.74
+			if prop.Visible then
+				local u = if age < 0 then -age / 0.85 else (age / 0.74) ^ 0.68
+				local y = if age < 0 then 7 * math.sin(math.pi * u) else -27 * u * (1 - 0.46 * u)
+				prop.Position = UDim2.new(0, contactX + side * distance * u, 0.55, y)
+				prop.Rotation = side * (if age < 0 then u * -28 else u * 310)
+			end
+		end
+		for i, spark in sparks do
+			spark.Visible = since < 0.28
+			if spark.Visible then
+				local distance = since * 50 + 3
+				local angle = i * math.pi / 2 - 0.5
+				spark.Position =
+					UDim2.new(0, contactX + math.cos(angle) * distance, 0.55, math.sin(angle) * distance)
+				spark.BackgroundTransparency = since / 0.28
+			end
+		end
 	end
 end
 
 function Banner.create(parent: Instance, mascotId: string, name: string, props: { [string]: any }?): Frame
 	local def = Catalog.mascot(mascotId)
 	local rank = Catalog.rank(def.rarity)
+	local astral = def.id == "AstralSovereign"
+	local royal = def.id == "NoillirkPrime" or astral
+	local tung = def.id == "TungTungSahur"
+	local angler = def.id == "StarAngler"
+	local moon = def.id == "MoonFisher"
+	local balloon = def.id == "HotAirBalloon"
+	local daylight = balloon
+	local sceneBanner = daylight or angler or moon
+	local phoenix = def.id == "Phoenix"
+	local albatross = def.id == "Albatross"
+	local flightBanner = phoenix or albatross
 	local values: { [string]: any } = { Name = "Banner", Size = UDim2.new(1, 0, 0, 44) }
 	for key, value in (props or {}) :: { [string]: any } do
 		values[key] = value
@@ -750,8 +1118,11 @@ function Banner.create(parent: Instance, mascotId: string, name: string, props: 
 	local leftCol, midCol, rightCol =
 		Color3.fromHex(backdrop[1]), Color3.fromHex(backdrop[2]), Color3.fromHex(backdrop[3])
 
-	Ui.make("UIGradient", {
-		Rotation = 0,
+	local backdropGradient: UIGradient = Ui.make("UIGradient", {
+		Rotation = if royal
+			then (if astral then 13 else -13)
+			elseif flightBanner or sceneBanner then 12
+			else 0,
 		Color = ColorSequence.new({
 			ColorSequenceKeypoint.new(0, leftCol),
 			ColorSequenceKeypoint.new(0.52, midCol),
@@ -762,7 +1133,10 @@ function Banner.create(parent: Instance, mascotId: string, name: string, props: 
 	local stroke = plate:FindFirstChildOfClass("UIStroke")
 	if stroke then
 		stroke.Thickness = if rank >= 5 then 3 else 2
-		if Catalog.prismatic(def.rarity) then
+		if royal then
+			stroke.Color = Color3.new(1, 1, 1)
+			Ui.make("UIGradient", { Color = CREST_PRISM, Parent = stroke })
+		elseif Catalog.prismatic(def.rarity) then
 			stroke.Color = Color3.new(1, 1, 1)
 			Ui.make("UIGradient", {
 				Color = ColorSequence.new({
@@ -783,7 +1157,21 @@ function Banner.create(parent: Instance, mascotId: string, name: string, props: 
 	end
 	local rng = Random.new(rngSeed)
 
-	for _, shape in SCENES[def.id] or SCENES.Capybara do
+	local poseScene: ((number) -> ())? = nil
+	if royal then
+		poseScene = drawCosmicClouds(art, ROYAL_TONES[def.id], rng)
+	elseif sceneBanner then
+		poseScene = drawSceneBanner(art, def.id, particles, rng)
+	elseif flightBanner then
+		poseScene = drawFlightBanner(art, phoenix, particles, rng)
+	end
+	local shapes: { Shape } = if royal
+			or tung
+			or sceneBanner
+			or flightBanner
+		then {}
+		else SCENES[def.id] or SCENES.Capybara
+	for _, shape in shapes do
 		local x, y, w, h, hex, alpha, round, rot, wobble, bob =
 			shape[1],
 			shape[2],
@@ -825,61 +1213,7 @@ function Banner.create(parent: Instance, mascotId: string, name: string, props: 
 		end
 	end
 
-	if def.id == "Phoenix" then
-		-- Blazing fire waves across the bottom & right + rising glowing embers.
-		local flamePalette = {
-			Color3.fromHex("#FF4D8D"),
-			Color3.fromHex("#F06A2A"),
-			Color3.fromHex("#FFD15A"),
-			Color3.fromHex("#FFF6C2"),
-		}
-		for i = 1, 22 do
-			local x = (i - 1) / 21
-			local baseH = 12 + (i % 4) * 5
-			local flame = makeBox(
-				art,
-				UDim2.fromScale(x, 0.88),
-				UDim2.fromOffset(14, baseH + 6),
-				flamePalette[i % #flamePalette + 1],
-				0.22,
-				0.5,
-				1
-			)
-			flame.AnchorPoint = Vector2.new(0.5, 0.5)
-			Ui.make("UIGradient", {
-				Rotation = 90,
-				Color = ColorSequence.new(Color3.fromHex("#FFF6C2"), flamePalette[i % #flamePalette + 1]),
-				Transparency = NumberSequence.new(0.5, 0),
-				Parent = flame,
-			})
-			table.insert(particles, {
-				frame = flame,
-				seed = Vector2.new(x, 0.88),
-				dx = 0,
-				dy = 0,
-				baseH = baseH,
-				pulse = true,
-			})
-		end
-		for i = 1, 16 do
-			local sz = 3 + (i % 3) * 2
-			local ember = makeBox(
-				art,
-				UDim2.fromScale(0, 0),
-				UDim2.fromOffset(sz, sz),
-				flamePalette[i % #flamePalette + 1],
-				0.15,
-				nil,
-				1
-			)
-			local seed = Vector2.new(rng:NextNumber(), rng:NextNumber())
-			ember.Position = UDim2.fromScale(seed.X, seed.Y)
-			table.insert(
-				particles,
-				{ frame = ember, seed = seed, dx = 0.2, dy = -1.4, twinkle = true, sway = true, baseH = sz }
-			)
-		end
-	elseif def.id == "VoidCore" then
+	if def.id == "VoidCore" then
 		-- Illustrated glowing orange-gold accretion disk & dark event horizon + twinkling starfield.
 		local glow = makeBox(
 			art,
@@ -1092,147 +1426,9 @@ function Banner.create(parent: Instance, mascotId: string, name: string, props: 
 				{ frame = wisp, seed = seed, dx = 0.05, dy = -0.5, twinkle = true, sway = true, baseH = 5 }
 			)
 		end
-	elseif def.id == "MoonFisher" then
-		-- Crescent moon silhouette + twinkling starfield.
-		local moon = makeBox(
-			art,
-			UDim2.fromScale(0.76, 0.5),
-			UDim2.fromOffset(26, 26),
-			Color3.fromHex("#F4E7A1"),
-			0.18,
-			0.5,
-			1
-		)
-		moon.AnchorPoint = Vector2.new(0.5, 0.5)
-		local cutout = makeBox(moon, UDim2.fromOffset(8, -2), UDim2.fromOffset(22, 22), rightCol, 0, 0.5, 1)
-		cutout.ZIndex = 1
-		for i = 1, 18 do
-			local sz = if i % 4 == 0 then 4 else 2
-			local star = makeBox(
-				art,
-				UDim2.fromScale(0, 0),
-				UDim2.fromOffset(sz, sz),
-				Color3.fromHex(if i % 2 == 0 then "#F4E7A1" else "#9FB7FF"),
-				0.2,
-				nil,
-				1
-			)
-			local seed = Vector2.new(rng:NextNumber(), rng:NextNumber())
-			star.Position = UDim2.fromScale(seed.X, seed.Y)
-			table.insert(
-				particles,
-				{ frame = star, seed = seed, dx = 0.15, dy = 0, twinkle = true, baseH = sz }
-			)
-		end
-		drawConstellation(art, particles, 0.46, {
-			Vector2.new(6, 30),
-			Vector2.new(28, 12),
-			Vector2.new(52, 22),
-			Vector2.new(76, 8),
-			Vector2.new(100, 18),
-		}, "#9FB7FF")
-		-- Dangling star lantern swinging on a thread from the top edge.
-		local lantern = Screen.frame(art, {
-			AnchorPoint = Vector2.new(0.5, 0),
-			Position = UDim2.fromScale(0.9, 0),
-			Size = UDim2.fromOffset(12, 34),
-		})
-		makeBox(
-			lantern,
-			UDim2.fromOffset(5, 0),
-			UDim2.fromOffset(1, 22),
-			Color3.fromHex("#E8E4FF"),
-			0.3,
-			nil,
-			1
-		)
-		local bulb = makeBox(
-			lantern,
-			UDim2.fromOffset(0, 21),
-			UDim2.fromOffset(12, 12),
-			Color3.fromHex("#FFE38A"),
-			0,
-			0.5,
-			1
-		)
-		Ui.stroke(Color3.fromHex("#FFF6C2"), 2).Parent = bulb
-		table.insert(particles, {
-			frame = lantern,
-			seed = Vector2.new(0.9, 0),
-			dx = 0,
-			dy = 0,
-			baseH = 34,
-			wobble = 14,
-		})
-	elseif def.id == "StarAngler" then
-		drawConstellation(art, particles, 0.45, {
-			Vector2.new(8, 30),
-			Vector2.new(25, 16),
-			Vector2.new(46, 19),
-			Vector2.new(63, 5),
-			Vector2.new(87, 13),
-		}, "#A0EBF6")
-	elseif def.id == "TungTungSahur" then
-		for i, look in
-			{
-				{ color = "#F2D24B", width = 16, height = 7 },
-				{ color = "#7FB7E8", width = 16, height = 9 },
-				{ color = "#E85A4F", width = 14, height = 8 },
-				{ color = "#8E9AA8", width = 16, height = 10 },
-			}
-		do
-			local prop = makeBox(
-				art,
-				UDim2.fromScale(0, 0),
-				UDim2.fromOffset(look.width, look.height),
-				Color3.fromHex(look.color),
-				0,
-				0.5,
-				1
-			)
-			Ui.stroke(Color3.fromHex("#1A1012"), 1).Parent = prop
-			makeBox(
-				prop,
-				UDim2.fromOffset(3, 2),
-				UDim2.fromOffset(2, 2),
-				Color3.fromHex("#1A1012"),
-				0,
-				nil,
-				1
-			)
-			makeBox(
-				prop,
-				UDim2.fromOffset(look.width - 6, 2),
-				UDim2.fromOffset(2, 2),
-				Color3.fromHex("#1A1012"),
-				0,
-				nil,
-				1
-			)
-			local seed = Vector2.new(0.4 + i * 0.12, 0.3 + (i % 2) * 0.35)
-			prop.Position = UDim2.fromScale(seed.X, seed.Y)
-			-- They bob in place and spin, as if just smacked.
-			table.insert(
-				particles,
-				{ frame = prop, seed = seed, dx = 0, dy = 0, baseH = look.height, wobble = 40, bob = 4 }
-			)
-		end
-		for i = 1, 3 do
-			local burst = makeBox(
-				art,
-				UDim2.fromScale(0.5 + i * 0.12, 0.5),
-				UDim2.fromOffset(14, 14),
-				Color3.new(),
-				1,
-				0.5,
-				1
-			)
-			burst.AnchorPoint = Vector2.new(0.5, 0.5)
-			Ui.stroke(Color3.fromHex("#F2B134"), 1.5).Parent = burst
-		end
 	end
 
-	do
+	if not royal and not tung and not sceneBanner and not flightBanner then
 		local mix = BANNER_MOTIFS[def.id] or BANNER_MOTIFS.Capybara
 		local total = if #particles >= 18 then 8 else 10 + rank * 2
 		for _, motifName in mix do
@@ -1273,20 +1469,49 @@ function Banner.create(parent: Instance, mascotId: string, name: string, props: 
 		end
 	end
 
-	track({ plate = plate, particles = particles, speed = 0.6 + rank * 0.12, elapsed = 0 })
-
 	local badge = Screen.frame(plate, {
 		Name = "Badge",
 		Position = UDim2.fromOffset(4, 0),
 		Size = UDim2.new(0, 44, 1, 0),
+		ClipsDescendants = royal,
 		BackgroundTransparency = 1,
 		ZIndex = 3,
 	})
-	local holder =
-		Screen.frame(badge, { Position = UDim2.fromScale(0.5, 0.56), Size = UDim2.fromOffset(1, 1) })
-	local _, animate = buildMascot(holder, def.id)
+	local holder = Screen.frame(badge, {
+		Position = UDim2.fromScale(
+			0.5,
+			if phoenix
+				then 0.5
+				elseif royal or balloon then 0.5 -- Center the taller badge art.
+				elseif moon or angler then 0.61
+				else 0.56
+		),
+		Size = UDim2.fromOffset(1, 1),
+	})
+	local model, animate = buildMascot(holder, def.id)
 	animate(0, "idle")
-	Ui.make("UIScale", { Scale = 0.44, Parent = holder })
+	local badgeScale: UIScale = Ui.make("UIScale", {
+		Scale = if phoenix
+			then 0.19
+			elseif albatross then 0.20
+			elseif moon then 0.33
+			elseif balloon then 0.51
+			else 0.44,
+		Parent = holder,
+	})
+	local bounds = Mascot.royalIdleBounds(def.id)
+	if bounds then
+		local center = (bounds.Min + bounds.Max) / 2
+		model.Position -= UDim2.fromOffset(center.X, center.Y)
+		local function fitBadge()
+			local size = badge.AbsoluteSize
+			local width, height = if size.X > 0 then size.X else 44, if size.Y > 0 then size.Y else 40
+			badgeScale.Scale =
+				math.min(math.max(1, width - 4) / bounds.Width, math.max(1, height - 4) / bounds.Height)
+		end
+		fitBadge()
+		badge:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitBadge)
+	end
 
 	-- Reserve a proportional column for the altitude or rarity label on narrow room rows.
 	local nameplate = Screen.frame(plate, {
@@ -1297,45 +1522,86 @@ function Banner.create(parent: Instance, mascotId: string, name: string, props: 
 		BackgroundTransparency = 1,
 		ZIndex = 4,
 	})
+	if tung then
+		local handle = model:FindFirstChild("Mallet")
+		poseScene = drawBattle(art, if handle and handle:IsA("Frame") then handle else nil)
+	end
+	if poseScene then
+		poseScene(if tung then Kit.drumStrikePhase / Kit.drumFrequency else 0)
+	end
+	track({
+		plate = plate,
+		particles = particles,
+		speed = 0.6 + rank * 0.12,
+		elapsed = 0,
+		nebula = if royal then backdropGradient else nil,
+		poseScene = poseScene,
+	})
+
 	local nameColor = tierColor:Lerp(Color3.new(1, 1, 1), 0.5)
 	local label = Screen.label(nameplate, name, {
 		AnchorPoint = Vector2.new(0, 0.5),
 		Position = UDim2.new(0, 2, 0.5, 0),
-		Size = UDim2.new(1, -4, 0, 20),
+		Size = if royal then UDim2.new(1, -4, 1, 0) else UDim2.new(1, -4, 0, 20),
 		TextXAlignment = Enum.TextXAlignment.Left,
-		TextColor3 = nameColor,
+		TextColor3 = if daylight
+			then CREST_INK
+			elseif royal or flightBanner or sceneBanner then Color3.new(1, 1, 1)
+			elseif tung then CREST_LIGHT
+			else nameColor,
 		Font = Theme.Title,
 		MaxTextSize = 16,
 		ZIndex = 4,
 	})
-	local minNameSize = 12
+	local minNameSize = if royal then 9 else 12
 	local nameSize = label:FindFirstChildOfClass("UITextSizeConstraint")
 	if nameSize then
 		nameSize.MinTextSize = minNameSize
 	end
-	-- Roblox couples TextScaled with wrapping and disables it for truncation.
-	-- The 20 px label fits one line while scaled. Overflow uses the minimum size and an ellipsis.
-	local function fitName()
-		local width = label.AbsoluteSize.X
-		local textWidth =
-			TextService:GetTextSize(label.Text, minNameSize, label.Font, Vector2.new(10000, 10000)).X
-		local overflow = width > 0 and textWidth > width
-		label.TextSize = minNameSize
-		label.TextTruncate = if overflow then Enum.TextTruncate.AtEnd else Enum.TextTruncate.None
-		label.TextScaled = not overflow
-		label.TextWrapped = not overflow
+	if royal then
+		label.TextWrapped = true
+	else
+		local function fitName()
+			local width = label.AbsoluteSize.X
+			local textWidth =
+				TextService:GetTextSize(label.Text, minNameSize, label.Font, Vector2.new(10000, 10000)).X
+			local overflow = width > 0 and textWidth > width
+			label.TextSize = minNameSize
+			label.TextTruncate = if overflow then Enum.TextTruncate.AtEnd else Enum.TextTruncate.None
+			label.TextScaled = not overflow
+			label.TextWrapped = not overflow
+		end
+		label:GetPropertyChangedSignal("Text"):Connect(fitName)
+		label:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitName)
+		fitName()
 	end
-	label:GetPropertyChangedSignal("Text"):Connect(fitName)
-	label:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitName)
-	fitName()
 	Ui.make("UIStroke", {
-		Color = tierColor:Lerp(Color3.fromHex("#101022"), 0.82),
+		Color = if phoenix
+			then Color3.fromHex("#3A0A06")
+			elseif albatross then Color3.fromHex("#1E293B")
+			elseif royal then CREST_INK
+			elseif daylight then Color3.fromHex("#FFF5DC")
+			else tierColor:Lerp(Color3.fromHex("#101022"), 0.82),
 		Thickness = 2,
 		ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual,
 		Parent = label,
 	})
+	if royal then
+		Ui.make("UIGradient", {
+			Rotation = 12,
+			Color = if astral
+				then ColorSequence.new(Color3.fromHex("#FCE7F6"), Color3.fromHex("#F0A3EC"))
+				else ColorSequence.new(Color3.fromHex("#FFF7E6"), CREST_GOLD),
+			Parent = label,
+		})
+	elseif flightBanner then
+		local high = if phoenix then Color3.fromHex("#FFE45C") else Color3.fromHex("#FFFFFF")
+		local low = if phoenix then Color3.fromHex("#FF9A1F") else Color3.fromHex("#BAEAFF")
+		Ui.make("UIGradient", { Rotation = 90, Color = ColorSequence.new(high, low), Parent = label })
+	end
 
-	local rarity = Screen.label(plate, Catalog.mark(def.rarity), {
+	local mark = if royal then def.rarity else Catalog.mark(def.rarity)
+	local rarity = Screen.label(plate, mark, {
 		Name = "Rarity",
 		Position = UDim2.fromScale(0.75, 0),
 		Size = UDim2.new(0.25, -6, 1, 0),
@@ -1348,6 +1614,40 @@ function Banner.create(parent: Instance, mascotId: string, name: string, props: 
 	})
 	rarity.TextStrokeTransparency = 0.15
 	rarity.TextStrokeColor3 = Color3.fromHex("#070A12")
+	if royal then
+		layoutRoyal(plate, nameplate, label, rarity, mark)
+	elseif flightBanner or sceneBanner then
+		rarity.TextColor3 = if daylight
+			then CREST_INK
+			elseif phoenix then Color3.fromHex("#FFF7C2")
+			else Color3.fromHex("#FFFFFF")
+		if daylight then
+			rarity.TextStrokeColor3 = Color3.fromHex("#FFF5DC")
+		end
+		rarity.TextWrapped = false
+		local badgeSize = rarity:FindFirstChildOfClass("UITextSizeConstraint")
+		if badgeSize then
+			badgeSize.MinTextSize = 1
+		end
+		local function layoutBadge()
+			local width = plate.AbsoluteSize.X
+			local badgeWidth = TextService:GetTextSize(rarity.Text, 12, rarity.Font, Vector2.new(1000, 100)).X
+				+ 6
+			local compact = width < 48 + 64 + badgeWidth
+			-- Narrow room rows stack the two labels beside the mascot icon.
+			nameplate.Size = if compact
+				then UDim2.new(1, -54, 1, -14)
+				else UDim2.new(1, -54 - badgeWidth, 1, 0)
+			rarity.Position = if compact
+				then UDim2.new(0, 50, 1, -15)
+				else UDim2.new(1, -badgeWidth - 5, 0, 0)
+			rarity.Size = if compact then UDim2.new(1, -56, 0, 14) else UDim2.new(0, badgeWidth, 1, 0)
+			rarity.TextXAlignment = if compact then Enum.TextXAlignment.Left else Enum.TextXAlignment.Right
+		end
+		plate:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutBadge)
+		rarity:GetPropertyChangedSignal("Text"):Connect(layoutBadge)
+		layoutBadge()
+	end
 	return plate
 end
 

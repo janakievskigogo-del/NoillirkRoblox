@@ -26,21 +26,30 @@ return function(kit: Kit.Tools, ctx: Kit.Context)
 			12
 		)
 	end
-	kit.particles(ctx.front, 11, function(parent: Instance, i: number)
-		return kit.soft(parent, 0, 0, 3 + i % 3, 3 + i % 3, if i % 2 == 0 then gold else cream, 0.34)
-	end, function(f: Frame, i: number, life: number)
-		f.Position =
-			UDim2.fromOffset(-23 - life * (51 + i % 4 * 13), 14 + math.sin(life * 6 + i) * (5 + life * 13))
-		f.BackgroundTransparency = 1 - 0.77 * math.sin(math.pi * life)
-	end, 1.75)
+	kit.emitter({
+		kind = "ember",
+		burstPhase = 0.47,
+		burstEvery = 1,
+		burst = 4,
+		trickle = 1,
+		direction = Vector2.new(-1, 0.28),
+		speed = 57,
+		lifetime = 0.87,
+		size = 5,
+		offset = Vector2.new(-34, 12),
+		colors = { gold, tangerine, cream },
+	})
+
 	return {
-		step = function(_dt: number, clock: number, _alpha: number)
-			local swim = clock * 2.5
+		frequency = 1.21,
+		step = function(_dt: number, _clock: number, _alpha: number)
+			local swim = ctx.phase * math.pi * 2
 			body(swim)
 			scales(swim)
-			tail.Rotation = 163 + math.sin(swim) * 5
+			tail.Rotation = 163 + math.sin(swim) * (4 + 8 * ctx.power) - 28 * ctx.brake
+			tail.Position = UDim2.fromOffset(-8, 7 + 8 * ctx.brake + 3 * ctx.prep)
 			for i, current in currents do
-				current(-swim * 0.65 + i * 1.65)
+				current(-swim + i * 1.65 + ctx.brake * i)
 			end
 		end,
 	}

@@ -4,15 +4,19 @@ local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local Catalog = require(Shared.Catalog)
 local Config = require(Shared.Config)
 local Remotes = require(Shared.Remotes)
 local RunSettings = require(Shared.RunSettings)
+local SkyTakeoverOwner = require(Shared.SkyTakeoverOwner)
 local Theme = require(Shared.Theme)
 local AltitudeBar = require(script.AltitudeBar)
 local Mascot = require(script.Mascot)
+local MascotSpectacle = require(script.MascotSpectacle)
 local Preview = require(script.Preview)
 local Screen = require(script.Screen)
 local Shop = require(script.Shop)
+local SkyTakeover = require(script.SkyTakeover)
 local Sounds = require(script.Sounds)
 local Home = require(script.Screens.Home)
 local Hud = require(script.Screens.Hud)
@@ -24,12 +28,14 @@ local Results = require(script.Screens.Results)
 local Round = require(script.Screens.Round)
 local Settings = require(script.Screens.Settings)
 local Setup = require(script.Screens.Setup)
+local Toolbar = require(script.Screens.Toolbar)
 local Waiting = require(script.Screens.Waiting)
 local RankedUi = require(script.Screens.RankedUi)
 local World = require(script.World)
 local Ui = require(script.Ui)
 local EmoteBar = require(script.EmoteBar)
 local RoomPanel = require(script.RoomPanel)
+local Kit = require(script.Spectacles.Kit)
 
 local player = Players.LocalPlayer
 local gui = Ui.make("ScreenGui", {
@@ -45,6 +51,8 @@ local mascotLayer = Screen.frame(gui, { Name = "MascotLayer", Size = UDim2.fromS
 local phaseLayer = Screen.frame(gui, { Name = "CurrentScreen", Size = UDim2.fromScale(1, 1), ZIndex = 3 })
 local hudLayer = Screen.frame(gui, { Name = "Controls", Size = UDim2.fromScale(1, 1), ZIndex = 4 })
 local overlays = Screen.frame(gui, { Name = "Overlays", Size = UDim2.fromScale(1, 1), ZIndex = 5 })
+local settingsLayer = Screen.frame(gui, { Name = "SettingsLayer", Size = UDim2.fromScale(1, 1), ZIndex = 6 })
+local topbar = Screen.frame(gui, { Name = "Topbar", Size = UDim2.fromScale(1, 1), ZIndex = 7 })
 
 local selection = RunSettings.defaults()
 local preferences: Settings.Values = { sfx = true, reduceMotion = false, tradeRequests = false }
@@ -60,7 +68,10 @@ local revealToken = 0
 local mascotScale = 1
 -- Vertical stage line the mascot holds from the prompt card through the reveal (no jump between beats).
 local stageCenter: number? = nil
+local stageScale, stageWidth, stageHeight = 1, 0, 0
+local stageShelf = 0
 local modal: Frame? = nil
+local settingsModal: Frame? = nil
 local lastCode: string? = nil
 local applySelection: (RunSettings.Settings) -> ()
 local dailySelected = false
@@ -90,7 +101,6 @@ end
 -- over that trigger inside the modal's shade (under its panel) so pressing it again closes.
 local openKey: string? = nil
 local claimShown: string? = nil -- season whose SEASON REWARDS CLAIMED! modal is already up
-local pendingRankedTab = false -- reopen PLAY MULTIPLAYER on RANKED once Home arrives
 local catcher: TextButton? = nil
 
 local function closeModal()
@@ -103,9 +113,9 @@ local function closeModal()
 		catcher = nil
 	end
 	openKey = nil
-	refreshInventory, refreshSettings = nil, nil
+	refreshInventory = nil
 	Shop.close()
-	phaseLayer.Interactable, hudLayer.Interactable = true, true
+	phaseLayer.Interactable, hudLayer.Interactable = settingsModal == nil, settingsModal == nil
 	phaseLayer.Visible, mascotLayer.Visible, hudLayer.Visible = true, true, true
 end
 
@@ -131,8 +141,7 @@ local function openSetup()
 	end)
 end
 
--- BEGIN ASCENT: Daily starts (or resumes) today's run directly; Classic opens the solo setup. Ranked is
--- only reachable from PLAY MULTIPLAYER.
+-- BEGIN ASCENT: Daily starts (or resumes) today's run directly; Classic opens the solo setup.
 local function beginAscent()
 	if dailySelected then
 		join("Daily", { scoring = "Crowd", length = 7, topic = "All" })
@@ -149,14 +158,9 @@ local function openShop(tab: string?)
 	Shop.open(tab, if phase == "Round" then { roomId = room, promptId = promptId } else nil)
 end
 
-local rankedQueue: { since: number }? = nil
-local multiContext: Multiplayer.Context? = nil
-local function openMultiplayer(tab: string?)
+local function openMultiplayer()
 	startOverlay()
-	local context: Multiplayer.Context
-	context = {
-		tab = tab,
-		queue = rankedQueue,
+	local context: Multiplayer.Context = {
 		info = info,
 		profile = profile,
 		lastCode = lastCode,
@@ -180,12 +184,6 @@ local function openMultiplayer(tab: string?)
 		joinRoom = function(id: number)
 			Remotes.JoinRoom:FireServer(id)
 		end,
-		findMatch = function()
-			Remotes.Ranked:FireServer("queue")
-		end,
-		cancelQueue = function()
-			Remotes.Ranked:FireServer("cancel")
-		end,
 		shop = function()
 			openShop()
 		end,
@@ -193,7 +191,6 @@ local function openMultiplayer(tab: string?)
 			toggleSound()
 		end,
 	}
-	multiContext = context
 	modal = Multiplayer.open(overlays, closeModal, context)
 	-- Full-screen view over the scenery: the lobby and mascot step aside until it closes.
 	phaseLayer.Visible, mascotLayer.Visible = false, false
@@ -209,8 +206,25 @@ end, function(hidden: boolean)
 	phaseLayer.Visible, mascotLayer.Visible, hudLayer.Visible = not hidden, not hidden, not hidden
 end)
 
+local function closeSettings()
+	if settingsModal then
+		settingsModal:Destroy()
+		settingsModal, refreshSettings = nil, nil
+	end
+	overlays.Interactable = true
+	local unobstructed = not modal and not Shop.isOpen()
+	phaseLayer.Interactable, hudLayer.Interactable = unobstructed, unobstructed
+	if unobstructed and roundView then
+		roundView.focus()
+	end
+end
+
 -- Closes whatever is open the way its own close button would.
 local function dismiss()
+	if settingsModal then
+		closeSettings()
+		return
+	end
 	if paused then
 		resume()
 		return
@@ -279,19 +293,24 @@ local function openInfo(close: () -> ())
 	modal = Info.open(overlays, close)
 end
 
-local function openSettings(close: () -> ())
-	startOverlay()
-	modal, refreshSettings = Settings.open(overlays, preferences, changeSetting, close)
+local function openSettings()
+	if settingsModal then
+		closeSettings()
+		return
+	end
+	settingsModal, refreshSettings = Settings.open(settingsLayer, preferences, changeSetting, closeSettings)
+	overlays.Interactable, phaseLayer.Interactable, hudLayer.Interactable = false, false, false
+	if roundView then
+		roundView.releaseFocus()
+	end
 end
 
+local settingsGear = Toolbar.control(topbar, "Settings", openSettings)
 local home = Home.create(phaseLayer, {
 	solo = toggle("solo", beginAscent),
 	multiplayer = toggle("multiplayer", openMultiplayer),
 	help = toggle("help", function()
 		openInfo(closeModal)
-	end),
-	settings = toggle("settings", function()
-		openSettings(closeModal)
 	end),
 	sound = toggleSound,
 	shop = toggle("shop", function()
@@ -305,7 +324,7 @@ local home = Home.create(phaseLayer, {
 		end
 		applySelection(nextSelection)
 	end,
-})
+}, gui)
 applySelection = function(selected: RunSettings.Settings)
 	selection = selected
 	home.selection(selection, dailySelected)
@@ -316,7 +335,32 @@ local ruler = AltitudeBar.create(phaseLayer)
 local emoteBar = EmoteBar.create(hudLayer)
 local emotesMuted = false
 local roomPanel: any = nil
-local mascot = Mascot.create(mascotLayer)
+local playersOpen = false
+local localStage = Screen.frame(mascotLayer, { Name = "LocalStage", Size = UDim2.fromScale(1, 1) })
+local mascot = Mascot.create(localStage)
+
+local REVEAL_ROW = 31
+local takeoverPill = Screen.panel(hudLayer, {
+	Name = "TakeoverOwner",
+	AnchorPoint = Vector2.new(0.5, 0),
+	Size = UDim2.new(1, -32, 0, 25),
+	BackgroundColor3 = Theme.Slate,
+	Interactable = false,
+	Visible = false,
+}, Theme.GoldEdge)
+local takeoverCorner = takeoverPill:FindFirstChildOfClass("UICorner")
+if takeoverCorner then
+	takeoverCorner.CornerRadius = UDim.new(0.5, 0)
+end
+local takeoverEdge = takeoverPill:FindFirstChildOfClass("UIStroke")
+Ui.make("UISizeConstraint", { MaxSize = Vector2.new(415, 25), Parent = takeoverPill })
+local takeoverLabel = Screen.label(takeoverPill, "", {
+	Position = UDim2.fromOffset(8, 0),
+	Size = UDim2.new(1, -16, 1, 0),
+	TextColor3 = Theme.Gold,
+	MaxTextSize = 14,
+	TextTruncate = Enum.TextTruncate.AtEnd,
+})
 -- Clean dark pill shown beneath the mascot during the post-answer ascent showing the submitted answer.
 local answerPill = Screen.panel(mascotLayer, {
 	Name = "AscentAnswerPill",
@@ -361,12 +405,34 @@ local noticeText = Screen.label(notice, "", {
 	TextColor3 = Theme.Gold,
 })
 local noticeId = 0
+local renderTakeover: (number, number, number?, number) -> () = function() end
+local ascentAt: number? = nil
+local localAscentSeconds = 0
+local STILL_SECONDS = 1.5
+
+local function flightAlpha(age: number, duration: number): number
+	return math.clamp(math.min(age / 0.18, (duration - age) / 0.38), 0, 1)
+end
 
 local world = World.create(scene, function(altitude, climb, dt, time, center)
 	if not Screen.reduceMotion then
 		Preview.update(dt)
 	end
-	mascot.update(climb, dt, time, center)
+	local startsAt = ascentAt
+	local age = if startsAt
+		then workspace:GetServerTimeNow() - startsAt + (if Screen.reduceMotion
+			then Config.CenterGlideSeconds
+			else 0)
+		else nil
+	local alpha: number? = nil
+	if age then
+		local duration = if Screen.reduceMotion and localAscentSeconds > 0
+			then STILL_SECONDS
+			else localAscentSeconds
+		alpha = flightAlpha(age, duration)
+	end
+	mascot.update(climb, dt, time, center, nil, age, alpha)
+	renderTakeover(dt, time, age, center)
 	if answerPill.Visible then
 		answerPill.Position =
 			UDim2.new(0.5, math.round(mascot.offset()), 0, math.round(center + 44 * mascotScale))
@@ -385,6 +451,117 @@ local world = World.create(scene, function(altitude, climb, dt, time, center)
 		waitingUpdate()
 	end
 end)
+
+type RoundFlight = { userId: number, ascentSeconds: number }
+type SceneFlight = RoundFlight & { mascot: string }
+local sky = SkyTakeover.create(world.layer, 2)
+local frameBudget = Kit.frameBudget(SkyTakeover.activeLimit + Kit.mascotLimit + Config.PartyCapacity - 1)
+local owner: SceneFlight? = nil
+local roomFlights: { RoundFlight } = {}
+local auraAlphas: { [number]: number } = {}
+
+local function roomFlightAlpha(flight: RoundFlight, age: number): number
+	return flightAlpha(age, if Screen.reduceMotion then STILL_SECONDS else flight.ascentSeconds)
+end
+
+local function startTakeover(payload: { [string]: any }, ascentDuration: number)
+	local candidates: { SkyTakeoverOwner.Climber } = {}
+	if payload.kind ~= "Party" then
+		local id = Catalog.mascot(profile.equippedMascot).id
+		if ascentDuration > 0 and SkyTakeover.supports(id) then
+			owner = { userId = player.UserId, mascot = id, ascentSeconds = ascentDuration }
+			sky.prepare(id)
+		end
+		return
+	end
+
+	local entries: { [number]: any } = {}
+	for _, entry in payload.players or {} do
+		local def = Catalog.mascot(entry.mascot)
+		entries[entry.userId] = entry
+		table.insert(candidates, {
+			userId = entry.userId,
+			rarity = def.rarity,
+			points = entry.points,
+			submittedAt = entry.submittedAt,
+		})
+		if entry.lift > 0 and entry.userId ~= player.UserId then
+			table.insert(roomFlights, {
+				userId = entry.userId,
+				ascentSeconds = if entry.ascentSeconds > 0
+					then entry.ascentSeconds
+					else World.climbDuration(entry.lift),
+			})
+		end
+	end
+	local userId = SkyTakeoverOwner.select(candidates)
+	local winner = userId and entries[userId]
+	if not winner then
+		return
+	end
+	local def = Catalog.mascot(winner.mascot)
+	local tint = Catalog.color(def.rarity)
+	takeoverLabel.Text = `★ BEST ANSWER: {winner.name} • {def.name}`
+	takeoverLabel.TextColor3 = tint:Lerp(Color3.new(1, 1, 1), 0.22)
+	takeoverPill.BackgroundColor3 = Theme.Slate:Lerp(tint, 0.16)
+	if takeoverEdge then
+		takeoverEdge.Color = tint
+	end
+	takeoverPill.Visible = true
+	if SkyTakeover.supports(def.id) then
+		owner = {
+			userId = winner.userId,
+			mascot = def.id,
+			ascentSeconds = if winner.ascentSeconds > 0
+				then winner.ascentSeconds
+				elseif winner.lift > 0 then World.climbDuration(winner.lift)
+				else STILL_SECONDS,
+		}
+		sky.prepare(def.id)
+	end
+end
+
+renderTakeover = function(dt, time, elapsed, center)
+	local age = elapsed or 0
+	local selected = owner
+	local alpha = if selected then roomFlightAlpha(selected, age) else 0
+	if selected and alpha > 0 then
+		local frequency = if selected.mascot == "AstralSovereign"
+			then Kit.astralFrequency
+			else Kit.drumFrequency
+		local localAnchor = if selected.userId == player.UserId
+			then MascotSpectacle.anchor(localStage, selected.mascot)
+			else nil
+		local stageAnchor = mascotLayer.AbsolutePosition + Vector2.new(mascotLayer.AbsoluteSize.X / 2, center)
+		local cycles = MascotSpectacle.timedCycles(age, frequency)
+		local impact: Vector2? = nil
+		if localAnchor then
+			cycles = MascotSpectacle.cycles(localStage, selected.mascot) or cycles
+			impact = MascotSpectacle.impactAnchor(localStage, selected.mascot)
+		elseif selected.mascot == "TungTungSahur" then
+			-- Spectators keep their own mascot; the props are smacked in the sky above it instead.
+			stageAnchor -= Vector2.new(0, mascotLayer.AbsoluteSize.Y * 0.3)
+			impact = stageAnchor
+		end
+		sky.play(selected.mascot, alpha, localAnchor or stageAnchor, cycles, age, impact)
+	else
+		sky.stop()
+	end
+	sky.update(dt)
+	local active = sky.activeCount()
+	world.takeover(active > 1)
+
+	frameBudget.reset()
+	frameBudget.claim(mascot.activeEffects())
+	frameBudget.claim(active)
+	table.clear(auraAlphas)
+	for _, flight in roomFlights do
+		auraAlphas[flight.userId] = roomFlightAlpha(flight, age)
+	end
+	if roomPanel then
+		roomPanel.climbs(auraAlphas, time, frameBudget)
+	end
+end
 
 local function applyPreferences()
 	Sounds.setEnabled(preferences.sfx)
@@ -431,15 +608,24 @@ local function setClimb(
 	lift: number,
 	seconds: number?,
 	tier: string?,
-	delay: number?
+	startsAt: number?
 )
 	targetAltitude, balloons = altitude, count
 	local level = if lift > 0 then TIER_LEVEL[tier or ""] or 1 else 0
-	world.setAltitude(altitude, seconds, if level > 0 then level else nil, delay)
+	world.setAltitude(
+		altitude,
+		seconds,
+		if level > 0 then level else nil,
+		startsAt,
+		if startsAt then altitude - lift else nil
+	)
 	if popped then
 		world.shake()
 	end
-	mascot.setCount(count, popped, level)
+	local expired = startsAt ~= nil
+		and workspace:GetServerTimeNow() - startsAt
+			>= (if Screen.reduceMotion then STILL_SECONDS - Config.CenterGlideSeconds else seconds or 0)
+	mascot.setCount(count, popped, if expired then 0 else level)
 end
 
 local function updateStats()
@@ -451,7 +637,7 @@ local function updateStats()
 	end
 end
 
--- True Noillirk arrival: a brief golden light-burst (never blinding) over the whole screen.
+-- Screen-space reward effects share one overlay across reveals.
 local burst = Screen.frame(overlays, {
 	Name = "TrueNoillirkBurst",
 	Size = UDim2.fromScale(1, 1),
@@ -460,28 +646,82 @@ local burst = Screen.frame(overlays, {
 	Visible = false,
 	ZIndex = 40,
 })
-local function trueNoillirkBurst()
-	Sounds.play("sting")
-	mascot.crown(true)
-	if Screen.reduceMotion then
+local function trueNoillirkBurst(
+	tier: string,
+	payload: { [string]: any },
+	view: typeof(Reveal.create(phaseLayer, {})),
+	beforeArrival: boolean?
+)
+	local TierFx = require(script.TierFx)
+	local duration = TierFx.duration(tier)
+	if not duration then
 		return
 	end
-	world.shimmer()
-	burst.Visible = true
-	burst.BackgroundTransparency = 0.45
-	local tween = game:GetService("TweenService"):Create(
-		burst,
-		TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-		{ BackgroundTransparency = 1 }
-	)
-	tween.Completed:Once(function()
-		burst.Visible = false
-	end)
-	tween:Play()
+
+	local isTrue = tier == "True Noillirk"
+	local finalSolo = payload.kind == "Solo" and payload.finished
+	local function current(): boolean
+		return phase == "Reveal" and promptId == payload.promptId and view.root.Parent ~= nil
+	end
+
+	local function showArrival()
+		if beforeArrival then
+			answerPill.Visible = false
+			view.reveal()
+		end
+		if isTrue then
+			mascot.crown(true)
+		end
+	end
+
+	local function play()
+		if not current() then
+			return
+		end
+		local compact = payload.kind == "Party"
+		local started = TierFx.play(burst, tier, payload.room, payload.round, {
+			compact = compact,
+			current = current,
+			origin = function()
+				local size = burst.AbsoluteSize
+				return burst.AbsolutePosition
+					+ Vector2.new(size.X * 0.5 + mascot.offset(), stageCenter or size.Y * 0.42)
+			end,
+			climax = function()
+				showArrival()
+				if isTrue then
+					Sounds.play("sting")
+				end
+			end,
+			title = view.rewardTitle,
+			secondsAvailable = if finalSolo or compact
+				then payload.endsAt - workspace:GetServerTimeNow()
+				else nil,
+		})
+		if not started then
+			-- A replay rebuilds the reveal and resets the crown, but its reward has already played.
+			showArrival()
+		end
+	end
+
+	if beforeArrival then
+		-- The last solo reveal switches to Results as soon as its ascent ends.
+		task.delay(math.max(0, payload.endsAt - workspace:GetServerTimeNow() - duration - 0.1), play)
+	else
+		play()
+	end
 end
 
 local function clearPrompt()
 	revealToken += 1
+	ascentAt, localAscentSeconds = nil, 0
+	owner = nil
+	table.clear(roomFlights)
+	table.clear(auraAlphas)
+	roomPanel.climbs(auraAlphas, 0, frameBudget)
+	takeoverPill.Visible = false
+	sky.stop()
+	world.takeover(false)
 	answerPill.Visible = false
 	mascot.crown(false)
 	if roundView then
@@ -497,6 +737,9 @@ local function clearPrompt()
 end
 
 local function clearClimb()
+	stageCenter = nil
+	playersOpen = false
+	emoteBar.root.Visible = false
 	for _, connection in climbConnections do
 		connection:Disconnect()
 	end
@@ -507,6 +750,9 @@ local function clearClimb()
 	end
 	ruler.root.Visible = false
 	ruler.players({})
+	if roomPanel then
+		roomPanel.set({})
+	end
 end
 
 local function goHome()
@@ -516,8 +762,11 @@ local function goHome()
 	leaving = true
 	paused = false
 	closeModal()
+	world.cancelAscent()
+	mascot.cancelFlight()
 	clearPrompt()
 	clearClimb()
+	layout()
 	Remotes.Leave:FireServer()
 	-- Retry until the server answers with Home, in case a Leave was dropped.
 	task.spawn(function()
@@ -535,6 +784,18 @@ roomPanel = RoomPanel.create(hudLayer, function()
 end, function(muted: boolean)
 	emotesMuted = muted
 end)
+local playersToggle = Screen.button(hudLayer, "Players", function()
+	playersOpen = not playersOpen
+	if playersOpen and roundView then
+		roundView.releaseFocus()
+	end
+	layout()
+end, {
+	Name = "PlayersToggle",
+	AnchorPoint = Vector2.new(1, 0),
+	Size = UDim2.fromOffset(80, 44),
+	Visible = false,
+})
 
 local function openPause()
 	if not hud or leaving then
@@ -551,9 +812,7 @@ local function openPause()
 		function()
 			openInfo(openPause)
 		end,
-		function()
-			openSettings(openPause)
-		end,
+		openSettings,
 		goHome,
 		if phase == "Round"
 				and roundView
@@ -630,42 +889,94 @@ layout = function()
 	end
 	local left, right = math.max(topLeft.X, 12), math.max(bottomRight.X, 12)
 	local top, bottom = math.max(topLeft.Y, 60) + 8, math.max(bottomRight.Y, 12) + 4
+	local bar = GuiService.TopbarInset
+	local gearX = if bar.Width > 0 then bar.Min.X + 8 else left + 210
+	local barY = if bar.Height >= 44 then bar.Max.Y - 44 - math.max(0, (bar.Height - 44) / 2 - 5) else 6
+	local barRight = if bar.Width > 0 then bar.Max.X else width - right
+	settingsGear.Position = UDim2.fromOffset(gearX, barY)
+	local showPlayers = hud ~= nil and emoteBar.root.Visible
+	local compactPlayers = showPlayers and not Round.sideBySide(width)
+	if not compactPlayers then
+		playersOpen = false
+	end
+	playersToggle.Visible = compactPlayers
+	playersToggle.Text = if playersOpen then "Close" else "Players"
+	local panelW = math.min(250, math.max(180, width * 0.28))
+	local panelX = math.max(left, width - right - (if compactPlayers then 0 else 102) - panelW)
 	local center, scale = height * 0.54, 1
 	local bandY = top
+	local contentTop = top + 50
 	if phase == "Home" then
-		center, scale = home.layout(width, height, left, top, right, bottom)
+		center, scale = home.layout(
+			width,
+			height,
+			left,
+			top,
+			right,
+			bottom,
+			gearX,
+			barY,
+			barRight,
+			mascot.showcaseBounds(false, true)
+		)
 	elseif hud then
 		local hudBottom = hud.layout(width, left, top, right)
 		bandY = hudBottom + 7
-		local stage = bandY + 31
+		playersToggle.Position = UDim2.new(1, -right, 0, hudBottom + 2)
+		local firstRow = bandY + (if compactPlayers then 42 else REVEAL_ROW)
+		takeoverPill.Position = UDim2.new(0.5, (left - right) / 2, 0, firstRow)
+		takeoverPill.Size = UDim2.fromOffset(math.max(1, width - left - right - 8), 25)
+		local stage = firstRow + (if takeoverPill.Visible then REVEAL_ROW else 0)
+		contentTop = stage
 		if roundView then
-			center, scale = roundView.layout(width, height, left, bottom, right, stage)
-			stageCenter = center
+			center, scale = roundView.layout(
+				width,
+				height,
+				left,
+				bottom,
+				right,
+				stage,
+				if showPlayers and not compactPlayers then panelX else nil
+			)
+			stageCenter, stageScale, stageWidth, stageHeight = center, scale, width, height
+			stageShelf = stage
 		elseif revealView then
-			revealView.layout(width, height, top, bottom)
-			-- Hold the prompt's stage line so the world stays still while the mascot glides to center.
-			center = stageCenter or height * 0.42
+			revealView.layout(width, height, top, bottom, stage)
+			if stageCenter == nil or width ~= stageWidth or height ~= stageHeight or stage ~= stageShelf then
+				stageCenter, stageScale = Round.fit(width, height, bottom, stage)
+				stageWidth, stageHeight = width, height
+				stageShelf = stage
+			end
+			center, scale = stageCenter or center, stageScale
 		end
 		local rulerBottom = height - bottom - (if roundView then 100 else 0)
 		ruler.layout(width, right, stage, rulerBottom - stage)
 	end
 	mascotScale = scale
-	mascot.layout(scale)
+	mascot.layout(scale, phase == "Home")
 	-- Left resting perch (~14%) while the prompt card is open; center stage for the ascent and reveal.
 	-- Beat 1 glides to center in CenterGlideSeconds; NEXT glides back to the perch a touch slower.
 	mascot.perch(
-		if roundView then math.max(width * 0.14, left + 64 * scale) - width / 2 else 0,
-		if roundView then 0.4 else Config.CenterGlideSeconds
+		if phase == "Home"
+			then (left - right) / 2
+			elseif roundView then math.max(width * 0.14, left + 64 * scale) - width / 2
+			else 0,
+		if roundView then 0.4 else Config.CenterGlideSeconds,
+		if ascentAt
+			then math.max(0, workspace:GetServerTimeNow() - ascentAt + Config.CenterGlideSeconds)
+			else nil
 	)
-	local barTop = top + (if hud then 150 else 110)
 	emoteBar.layout(width, height, bottom)
 	if roomPanel then
-		local panelW = math.min(250, math.max(180, width * 0.28))
-		local panelX = math.max(left, width - right - 102 - panelW)
-		roomPanel.layout(panelX, barTop, panelW, height - barTop - bottom - 86)
+		roomPanel.root.Visible = showPlayers and (not compactPlayers or playersOpen)
+		if roomPanel.root.Visible then
+			local panelTop = if compactPlayers then bandY + 42 else top + 150
+			roomPanel.root.BackgroundTransparency = if compactPlayers then 0 else 0.15
+			roomPanel.layout(panelX, panelTop, panelW, height - panelTop - bottom - 96)
+		end
 	end
 	world.layout(center, height, bandY, hud ~= nil)
-	notice.Position = UDim2.new(0.5, 0, 0, if hud then bandY + 29 else top + 50)
+	notice.Position = UDim2.new(0.5, 0, 0, contentTop)
 end
 
 local function show(nextPhase: string, payload: { [string]: any })
@@ -705,15 +1016,11 @@ local function show(nextPhase: string, payload: { [string]: any })
 	phase, room, promptId = nextPhase, newRoom, payload.promptId or ""
 	-- Emotes belong to multiplayer rooms only, never the lobby or a solo climb.
 	emoteBar.root.Visible = climbing and payload.kind == "Party"
-	roomPanel.root.Visible = emoteBar.root.Visible
+	playersOpen = false
 	home.root.Visible = phase == "Home"
 	if phase == "Home" then
 		info, score = payload, 0
 		setClimb(0, 3, false, 0)
-		if pendingRankedTab then
-			pendingRankedTab = false
-			task.defer(openMultiplayer, "ranked")
-		end
 	elseif phase == "Gather" or phase == "Queued" then
 		score = 0
 		setClimb(0, 3, false, 0)
@@ -724,11 +1031,27 @@ local function show(nextPhase: string, payload: { [string]: any })
 		end
 		score, roundNumber, roundTotal = payload.score, payload.round, payload.total
 		tierHistory = payload.tierHistory or {}
-		local ascentDuration = 0
-		if phase == "Reveal" and (payload.lift or 0) > 0 and not Screen.reduceMotion then
-			ascentDuration = payload.ascentSeconds or World.climbDuration(payload.lift or 0)
+		local lift = payload.lift or 0
+		if phase == "Reveal" then
+			localAscentSeconds = if lift > 0
+				then (if (payload.ascentSeconds or 0) > 0
+					then payload.ascentSeconds
+					else World.climbDuration(lift))
+				else 0
+			ascentAt = payload.ascentAt
+				or (
+					if payload.kind == "Party"
+						then payload.endsAt - Config.RevealSeconds + Config.CenterGlideSeconds
+						elseif (payload.ascentSeconds or 0) > 0 then payload.endsAt - localAscentSeconds
+						else payload.endsAt - 0.4 + Config.CenterGlideSeconds
+				)
 		end
-		if phase == "Round" or ascentDuration > 0 then
+		local startsAt = ascentAt
+		local ascentDuration = if Screen.reduceMotion then 0 else localAscentSeconds
+		local remainingAscent = if startsAt and ascentDuration > 0
+			then math.max(0, startsAt + ascentDuration - workspace:GetServerTimeNow())
+			else 0
+		if phase == "Round" or remainingAscent > 0 then
 			-- Keep the active prompt square unfilled/white during Round and Ascent until climb finishes.
 			revealedHistory = {}
 			for i = 1, math.max(0, roundNumber - 1) do
@@ -742,15 +1065,14 @@ local function show(nextPhase: string, payload: { [string]: any })
 			lastTier = payload.lastTier or payload.tier
 		end
 		-- Two beats: the mascot glides to center first, then the world scrolls beneath it.
-		local glide = if ascentDuration > 0 then Config.CenterGlideSeconds else 0
 		setClimb(
 			payload.altitude,
 			payload.balloons,
 			payload.popped == true,
-			payload.lift or 0,
+			lift,
 			ascentDuration,
 			payload.tier,
-			glide
+			if lift > 0 then startsAt else nil
 		)
 		if phase == "Round" then
 			local view = Round.create(
@@ -760,22 +1082,31 @@ local function show(nextPhase: string, payload: { [string]: any })
 					openShop("Boosts")
 				end),
 				function()
-					return not paused and not leaving and not Shop.isOpen()
+					return not paused
+						and not leaving
+						and not playersOpen
+						and not settingsModal
+						and not Shop.isOpen()
 				end
 			)
 			roundView = view
 			view.theme(profile.equippedTheme or "Parchment")
+			view.mascotFrame(profile.equippedMascot)
 		else
-			local view = Reveal.create(phaseLayer, payload, ascentDuration > 0)
+			local view = Reveal.create(phaseLayer, payload, remainingAscent > 0)
 			revealView = view
-			if ascentDuration > 0 then
+			startTakeover(payload, localAscentSeconds)
+			if remainingAscent > 0 then
 				local pillLabel = payload.guess or payload.canonical or ""
 				if pillLabel ~= "" then
 					setAnswerPill(pillLabel)
 					answerPill.Visible = true
 				end
+				if payload.tier and payload.kind == "Solo" and payload.finished then
+					trueNoillirkBurst(payload.tier, payload, view, true)
+				end
 				local token = revealToken
-				task.delay(glide + ascentDuration, function()
+				task.delay(remainingAscent, function()
 					if revealToken ~= token or phase ~= "Reveal" then
 						return
 					end
@@ -785,13 +1116,13 @@ local function show(nextPhase: string, payload: { [string]: any })
 					if hud then
 						hud.progress(roundNumber, roundTotal, balloons, lastTier, revealedHistory)
 					end
-					if payload.tier == "True Noillirk" then
-						trueNoillirkBurst()
+					if payload.tier and (payload.kind ~= "Solo" or not payload.finished) then
+						trueNoillirkBurst(payload.tier, payload, view)
 					end
 					view.reveal()
 				end)
-			elseif payload.tier == "True Noillirk" then
-				trueNoillirkBurst()
+			elseif payload.tier then
+				trueNoillirkBurst(payload.tier, payload, view)
 			end
 		end
 	elseif phase == "Results" then
@@ -800,14 +1131,8 @@ local function show(nextPhase: string, payload: { [string]: any })
 			phaseLayer,
 			payload,
 			goHome,
-			if payload.daily
+			if payload.daily or payload.ranked
 				then nil
-				elseif payload.ranked then function()
-					-- Ranked "again" re-queues and shows the RANKED tab with the live search.
-					pendingRankedTab = true
-					Remotes.Ranked:FireServer("queue")
-					goHome()
-				end
 				else function()
 					join(payload.kind, rematch)
 				end
@@ -820,7 +1145,7 @@ end
 observe(UserInputService.InputBegan:Connect(function(input: InputObject)
 	if
 		(input.KeyCode == Enum.KeyCode.Escape or input.KeyCode == Enum.KeyCode.ButtonB)
-		and (modal or Shop.isOpen())
+		and (settingsModal or modal or Shop.isOpen())
 	then
 		dismiss()
 	end
@@ -829,6 +1154,7 @@ observe(scene:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout))
 observe(GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(layout))
 observe(Remotes.State.OnClientEvent:Connect(show))
 observe(Remotes.Profile.OnClientEvent:Connect(function(value: { [string]: any })
+	local previousMascot = profile.equippedMascot
 	profile = value
 	local saved = value.settings
 	if saved then
@@ -850,14 +1176,16 @@ observe(Remotes.Profile.OnClientEvent:Connect(function(value: { [string]: any })
 		refreshInventory(profile)
 	end
 	mascot.colors(profile.equippedSkin or "Sunrise", profile.equippedMascot or "Capybara")
+	if phase == "Home" then
+		layout()
+	end
 	emoteBar.mascot(profile.equippedMascot or "Capybara")
 	emoteBar.set(profile.emoteBar)
 	if roundView then
 		roundView.theme(profile.equippedTheme or "Parchment")
-	end
-	if multiContext then
-		multiContext.profile = profile
-		Multiplayer.ranked()
+		if profile.equippedMascot ~= previousMascot then
+			roundView.mascotFrame(profile.equippedMascot)
+		end
 	end
 	-- Last month's ranked rewards: shown once, until the server hears the acknowledgement.
 	local claim = value.seasonClaim
@@ -870,15 +1198,6 @@ observe(Remotes.Profile.OnClientEvent:Connect(function(value: { [string]: any })
 		end)
 	end
 	updateStats()
-end))
-observe(Remotes.Ranked.OnClientEvent:Connect(function(kind: string, data: any)
-	if kind == "queue" then
-		rankedQueue = data
-		if multiContext then
-			multiContext.queue = data
-			Multiplayer.ranked()
-		end
-	end
 end))
 observe(Remotes.Emote.OnClientEvent:Connect(function(userId: number, id: string)
 	if userId == player.UserId then
@@ -903,6 +1222,7 @@ gui.Destroying:Once(function()
 		connection:Disconnect()
 	end
 	clearClimb()
+	sky.destroy()
 	world.destroy()
 end)
 

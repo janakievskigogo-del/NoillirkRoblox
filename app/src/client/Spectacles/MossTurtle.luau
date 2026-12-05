@@ -17,25 +17,27 @@ return function(kit: Kit.Tools, ctx: Kit.Context)
 		local leaf = kit.soft(clover, -8 + 5 * math.cos(a), -21 + 5 * math.sin(a), 12, 9, mint)
 		leaf.Rotation = math.deg(a)
 	end
-	kit.particles(ctx.back, 11, function(parent: Instance, i: number)
-		if i % 3 ~= 0 then
-			return kit.soft(parent, 0, 0, 4, 4, spore, 0.37)
-		end
-		local tuft = kit.group(parent, 0, 0)
-		for k = 1, 3 do
-			local a = k * math.pi * 2 / 3
-			kit.soft(tuft, math.cos(a) * 2.4, math.sin(a) * 2.4, 5, 4, mint, 0.32).Rotation = math.deg(a)
-		end
-		return tuft
-	end, function(sprite: Frame, i: number, life: number, t: number)
-		sprite.Position =
-			UDim2.fromOffset(-7 + math.sin(i * 2.4) * (13 + life * 35) + math.sin(t + i) * 9, -10 - life * 90)
-		sprite.Rotation = i * 31 + life * 95
-	end, 3)
+	kit.emitter({
+		kind = "pollen",
+		burstPhase = 0.44,
+		burstEvery = 2,
+		burst = 3,
+		trickle = 0,
+		direction = Vector2.new(-0.48, -1),
+		speed = 27,
+		lifetime = 0.82,
+		size = 4,
+		offset = Vector2.new(-14, -24),
+		colors = { mint, spore },
+	})
+
 	return {
-		step = function(_dt: number, t: number, _alpha: number)
-			shell.Rotation = math.sin(t * 1.7) * 9
-			clover.Rotation = math.sin(t * 2.4) * 11
+		frequency = 0.85,
+		step = function(_dt: number, _t: number, _alpha: number)
+			local cycle = ctx.phase * math.pi * 2
+			shell.Rotation = math.sin(cycle) * 9 * ctx.power + 12 * ctx.brake
+			shell.Position = UDim2.fromOffset(-3 - 5 * ctx.brake, 5 + 4 * ctx.prep)
+			clover.Rotation = math.sin(cycle + 1) * 14 * ctx.power - 20 * ctx.brake
 		end,
 	}
 end

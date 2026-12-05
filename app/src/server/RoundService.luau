@@ -41,6 +41,7 @@ type State = {
 	summit: boolean,
 	guess: string?,
 	lastSubmit: number,
+	submittedAt: number?,
 	answerDuration: number,
 	answerEndsAt: number,
 	action: string?,
@@ -153,7 +154,8 @@ local function newState(room: Room, player: Player): State
 	local perk: Perks.Perk? = nil
 	if data and Perks.enabled(if room.ranked then "Ranked" else room.kind) then
 		local mascot = if room.daily then data.daily.perkMascot else data.equippedMascot
-		perk = Perks.forMascot(mascot)
+		local tier = if room.daily then data.daily.perkTier else nil
+		perk = if tier then Perks.forTier(tier) else Perks.forMascot(mascot)
 	end
 	local counts = {}
 	for _, tier in Scoring.Tiers do
@@ -425,6 +427,7 @@ function RoundService.submit(player: Player, promptId: any, text: any)
 	state.rank = rank
 	state.tier = Scoring.tier(room.settings.scoring, answer.share, rank, #answers)
 	state.guess = text
+	state.submittedAt = submittedAt
 	state.action = "submit"
 	Remotes.State:FireClient(
 		player,
@@ -681,6 +684,7 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 		lastTier = state.lastTier,
 		tierHistory = table.clone(state.tierHistory),
 		guess = state.guess,
+		submittedAt = state.submittedAt,
 		canonical = canonical,
 		lift = lift,
 		ascentSeconds = ascentSeconds,
@@ -758,21 +762,34 @@ local function reveal(room: Room, prompt: Prompts.Prompt)
 		DataService.sendProfile(player)
 	end
 	local soloWait = if maxAscent > 0 then Config.CenterGlideSeconds + maxAscent else 0.4
-	room.endsAt = now() + (if room.kind == "Party" then Config.RevealSeconds else soloWait)
+	local ascentAt = now() + Config.CenterGlideSeconds
+	room.endsAt = ascentAt
+		- Config.CenterGlideSeconds
+		+ (if room.kind == "Party" then Config.RevealSeconds else soloWait)
+	for _, state in room.states do
+		if state.view then
+			state.view.ascentAt = ascentAt
+		end
+	end
 	if room.kind == "Party" then
 		-- Reveal table: every climber's answer, tier and points for this prompt, best first.
 		local table_ = {}
 		for player, state in room.states do
 			local data = DataService.get(player)
 			table.insert(table_, {
+				userId = player.UserId,
+				username = player.Name,
 				name = player.DisplayName,
 				mascot = if data then data.equippedMascot else Config.Mascots[1].id,
+				lift = (state.view :: { [string]: any }).lift,
+				ascentSeconds = (state.view :: { [string]: any }).ascentSeconds,
 				answer = if state.rank
 					then prompt.answers[state.rank].text
 					elseif state.action == "pass" or state.action == "skip" then "Passed"
 					else "No answer",
 				tier = if state.tier then state.tier.name else nil,
 				points = (state.view :: { [string]: any }).gained,
+				submittedAt = state.submittedAt,
 			})
 		end
 		table.sort(table_, function(a, b)
@@ -825,7 +842,7 @@ local function playRound(room: Room)
 		room.endsAt = math.max(room.endsAt, state.answerEndsAt)
 		room.states[player] = state
 		state.rank, state.action, state.hinted, state.reported = nil, nil, false, false
-		state.tier, state.guess = nil, nil
+		state.tier, state.guess, state.submittedAt = nil, nil, nil
 	end
 	broadcast(room)
 	altitude(room)
@@ -915,7 +932,6 @@ local function results(room: Room)
 		elseif room.settings.length == 0 then "ENDLESS"
 		elseif room.kind == "Party" then "PARTY"
 		else "CLASSIC"
-	local curve = Config.Percentile[mode] or Config.Percentile.PARTY
 	for player in room.members do
 		local state = room.states[player]
 		if not state and room.ranked then
@@ -941,8 +957,8 @@ local function results(room: Room)
 			feathers += rankedView.feathers
 		end
 		local profile = DataService.get(player)
-		local prompts = if room.daily then room.round else #state.rounds
-		local percentile, z = Percentile.calculate(state.altitude, curve.mean, curve.sd)
+		local prompts = if room.daily then Daily.Count else #state.rounds
+		local percentile, z = Percentile.calculate(state.score, prompts)
 		state.view = {
 			mode = mode,
 			prompts = prompts,
@@ -1151,7 +1167,9 @@ function RoundService.joinDaily(player: Player)
 		Remotes.Notice:FireClient(player, "You've climbed today's Daily. A new one starts at 00:00 UTC.")
 		return
 	end
-	progress.perkMascot = progress.perkMascot or data.equippedMascot
+	if not progress.perkTier then
+		progress.perkMascot = progress.perkMascot or data.equippedMascot
+	end
 	local bestBeforeRun: number = progress.bestBeforeRun or data.bestAltitude
 	progress.bestBeforeRun = bestBeforeRun
 	nextRoomId += 1

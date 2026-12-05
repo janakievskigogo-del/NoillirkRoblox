@@ -30,5 +30,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			eyes.Position = UDim2.fromOffset(math.round(math.sin(t) * 1.5), 5)
 			leg.Rotation = math.sin(t * (4 + lift * 3)) * 13 * energy
 			foot.Rotation = -leg.Rotation
-		end)
+		end, { model = model, crouch = 4, rise = 3, pitch = -3, stopPitch = 7 })
 end

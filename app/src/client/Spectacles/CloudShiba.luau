@@ -27,15 +27,35 @@ return function(kit: Kit.Tools, ctx: Kit.Context)
 			0.08
 		)
 	end
+	kit.emitter({
+		kind = "wisp",
+		burstPhase = 0.36,
+		burstEvery = 1,
+		burst = 4,
+		trickle = 1,
+		direction = Vector2.new(-0.65, 0.55),
+		speed = 49,
+		lifetime = 0.8,
+		size = 5,
+		offset = Vector2.new(-33, 30),
+		colors = { white, mist, blue },
+	})
+
 	return {
+		frequency = 1.25,
 		step = function(_dt: number, clock: number, _alpha: number)
-			nimbus.Position = UDim2.fromOffset(math.sin(clock) * 1.5, math.sin(clock * 2.2) * 3)
-			glow.Size = UDim2.fromOffset(151 + math.sin(clock * 2.1) * 5, 51)
+			local cycle = ctx.phase * math.pi * 2
+			nimbus.Position = UDim2.fromOffset(
+				math.sin(clock) * 1.5 + 9 * ctx.brake,
+				math.sin(cycle) * 4 * ctx.power + 4 * ctx.prep
+			)
+			nimbus.Rotation = -7 * ctx.power + 13 * ctx.brake
+			glow.Size = UDim2.fromOffset(151 + 15 * ctx.power - 20 * ctx.brake, 51 + 8 * ctx.brake)
 			for i, puff in puffs do
 				puff.Rotation = math.sin(clock * 1.6 + i) * 4
 			end
 			for i, wave in waves do
-				wave(clock * 3 + i * 0.7)
+				wave(cycle + i * 0.7)
 			end
 		end,
 	}

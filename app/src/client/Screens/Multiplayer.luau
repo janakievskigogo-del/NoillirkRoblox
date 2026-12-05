@@ -1,6 +1,6 @@
 --!strict
 -- PLAY TOGETHER: full-screen multiplayer lobby over the scenery. ROOMS (create, join by code, quick join,
--- open public rooms busiest first), LEADERBOARD and RANKED (1v1 queue) tabs, plus a CREATE A ROOM view.
+-- open public rooms busiest first) and LEADERBOARD tabs, plus a CREATE A ROOM view.
 -- The server validates every action; the client only pre-checks input.
 
 local GuiService = game:GetService("GuiService")
@@ -24,17 +24,12 @@ export type Context = {
 	create: (length: number, seconds: number, private: boolean) -> (),
 	joinCode: (string) -> (),
 	joinRoom: (number) -> (),
-	findMatch: () -> (),
-	cancelQueue: () -> (),
-	queue: { since: number }?,
-	tab: string?,
 	shop: () -> (),
 	sound: () -> (),
 }
 
 local Multiplayer = {}
 local refresher: ((info: { [string]: any }) -> ())? = nil
-local rankedRefresher: (() -> ())? = nil
 
 local function text(parent: Instance, value: string, props: { [string]: any }?): TextLabel
 	local values: { [string]: any } = {
@@ -168,8 +163,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	local tabRow = Screen.frame(main, { Position = UDim2.fromOffset(0, 52), Size = UDim2.new(1, 0, 0, 44) })
 	local roomsTab = Screen.button(tabRow, "ROOMS", function() end, { Name = "RoomsTab" })
 	local boardTab = Screen.button(tabRow, "LEADERBOARD", function() end, { Name = "LeaderboardTab" })
-	local rankedTab = Screen.button(tabRow, "RANKED", function() end, { Name = "RankedTab" })
-	Screen.columns(tabRow, { roomsTab, boardTab, rankedTab }, 8)
+	Screen.columns(tabRow, { roomsTab, boardTab }, 8)
 	local body = Screen.scroll(main, UDim2.new(1, 0, 1, -104), UDim2.fromOffset(0, 104))
 	Screen.stack(body, 2, 8)
 
@@ -181,16 +175,16 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		Visible = false,
 	})
 	local createScroll = Screen.scroll(create, UDim2.fromScale(1, 1))
-	Screen.stack(createScroll, 2, 8)
+	local createGap = 12
+	Screen.stack(createScroll, 2, createGap)
 
-	local tab = context.tab or "rooms"
+	local tab = "rooms"
 	local info = context.info
 	local board = "altitude"
-	local showRewards = false
-	local cleanup: (() -> ())? = nil
 
+	local tabs: { [string]: TextButton } = { rooms = roomsTab, board = boardTab }
 	local function paintTabs()
-		for name, button in { rooms = roomsTab, board = boardTab, ranked = rankedTab } do
+		for name, button in tabs do
 			Screen.buttonColors(
 				button,
 				if tab == name then Theme.LobbyCyan else Theme.LobbyNavy,
@@ -201,31 +195,12 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 
 	local renderBody: () -> ()
 	function renderBody()
-		if cleanup then
-			cleanup()
-			cleanup = nil
-		end
 		for _, child in body:GetChildren() do
 			if child:IsA("GuiObject") then
 				child:Destroy()
 			end
 		end
 		paintTabs()
-		if tab == "ranked" then
-			cleanup = RankedUi.tab(body, {
-				ranked = context.profile and context.profile.ranked,
-				queue = context.queue,
-				showRewards = showRewards,
-				findMatch = context.findMatch,
-				cancel = context.cancelQueue,
-				toggleRewards = function()
-					showRewards = not showRewards
-					renderBody()
-				end,
-				primary = primary,
-			})
-			return
-		end
 		if tab == "board" then
 			local switch = Screen.row(body, 44)
 			local altitudeButton = Screen.button(switch, "TOP ALTITUDES", function()
@@ -237,7 +212,8 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 				renderBody()
 			end, { Name = "RankedTop" })
 			Screen.columns(switch, { altitudeButton, rankedButton }, 8)
-			for name, button in { altitude = altitudeButton, ranked = rankedButton } do
+			local boardTabs: { [string]: TextButton } = { altitude = altitudeButton, ranked = rankedButton }
+			for name, button in boardTabs do
 				Screen.buttonColors(
 					button,
 					if board == name then Theme.LobbyCoral else Theme.LobbyNavy,
@@ -282,7 +258,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 				text(
 					body,
 					if board == "ranked"
-						then "No ranked matches this season yet. Win one to take #1."
+						then "No ranked matches this season yet."
 						else "No best altitudes yet.",
 					{ Size = UDim2.new(1, 0, 0, 44) }
 				)
@@ -400,10 +376,6 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		tab = "board"
 		renderBody()
 	end)
-	rankedTab.Activated:Connect(function()
-		tab = "ranked"
-		renderBody()
-	end)
 
 	-- CREATE A ROOM: prompt count, round timer, public or private.
 	local length, seconds, private = 7, 25, false
@@ -436,7 +408,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 			lengthButtons[value] = button
 			table.insert(children, button)
 		end
-		Screen.columns(row, children, 6)
+		Screen.columns(row, children, createGap)
 	end
 	for v, b in lengthButtons do
 		Screen.buttonColors(
@@ -451,32 +423,54 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		"SECONDS PER PROMPT",
 		{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Theme.LobbyCoral }
 	)
-	local sliderRow = Screen.row(createScroll, 48)
+	local stepSize, badgeWidth = 44, 64
+	local sliderRow = Screen.row(createScroll, stepSize)
 	local minus = Screen.button(
 		sliderRow,
 		"−",
 		function() end,
-		{ Name = "Less", Size = UDim2.fromOffset(44, 44), BackgroundColor3 = Theme.LobbyNavy }
+		{ Name = "Less", Size = UDim2.fromOffset(stepSize, stepSize), BackgroundColor3 = Theme.LobbyNavy }
 	)
+	local plusRight = badgeWidth + createGap
 	local plus = Screen.button(sliderRow, "+", function() end, {
 		Name = "More",
 		AnchorPoint = Vector2.new(1, 0),
-		Position = UDim2.fromScale(1, 0),
-		Size = UDim2.fromOffset(44, 44),
+		Position = UDim2.new(1, -plusRight, 0, 0),
+		Size = UDim2.fromOffset(stepSize, stepSize),
 		BackgroundColor3 = Theme.LobbyNavy,
 	})
-	local track = Screen.panel(sliderRow, {
+	local secondsBadge = Screen.label(sliderRow, `{seconds}s`, {
+		Name = "SecondsBadge",
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.fromScale(1, 0),
+		Size = UDim2.fromOffset(badgeWidth, stepSize),
+		BackgroundColor3 = Theme.LobbyNavy,
+		BackgroundTransparency = 0,
+		TextColor3 = Theme.LobbyCyan,
+		TextWrapped = false,
+		MaxTextSize = 20,
+	})
+	secondsBadge.FontFace = Font.new(Font.fromEnum(Theme.Mono).Family, Enum.FontWeight.Bold)
+	Ui.corner(stepSize / 2).Parent = secondsBadge
+	Ui.stroke(Theme.LobbyCyan, 2).Parent = secondsBadge
+	local trackLeft = stepSize + createGap
+	local trackRight = plusRight + stepSize + createGap
+	local track = Screen.frame(sliderRow, {
 		Name = "Track",
-		Position = UDim2.new(0, 52, 0.5, -5),
-		Size = UDim2.new(1, -104, 0, 10),
+		Position = UDim2.fromOffset(trackLeft, 0),
+		Size = UDim2.new(1, -trackLeft - trackRight, 1, 0),
+		Active = true,
+	})
+	local rail = Screen.panel(track, {
+		Position = UDim2.new(0, 0, 0.5, -5),
+		Size = UDim2.new(1, 0, 0, 10),
 		BackgroundColor3 = Theme.LobbyNavy,
 	}, Theme.PromptEdge)
-	track.Active = true
 	local fill = Screen.frame(
-		track,
+		rail,
 		{ Size = UDim2.fromScale(0.5, 1), BackgroundTransparency = 0, BackgroundColor3 = Theme.LobbyCyan }
 	)
-	local knob = Screen.panel(track, {
+	local knob = Screen.panel(rail, {
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Size = UDim2.fromOffset(22, 22),
 		BackgroundColor3 = Color3.new(1, 1, 1),
@@ -484,6 +478,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	local start: TextButton
 	local function setSeconds(value: number)
 		seconds = math.clamp(math.round(value), RunSettings.MinSeconds, RunSettings.MaxSeconds)
+		secondsBadge.Text = `{seconds}s`
 		local t = (seconds - RunSettings.MinSeconds) / (RunSettings.MaxSeconds - RunSettings.MinSeconds)
 		fill.Size = UDim2.fromScale(t, 1)
 		knob.Position = UDim2.fromScale(t, 0.5)
@@ -497,42 +492,52 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	plus.Activated:Connect(function()
 		setSeconds(seconds + 5)
 	end)
-	local dragging = false
+	local dragInput: InputObject? = nil
+	local dragStateConnection: RBXScriptConnection? = nil
+	local function endDrag()
+		dragInput = nil
+		if dragStateConnection then
+			dragStateConnection:Disconnect()
+			dragStateConnection = nil
+		end
+	end
 	local function fromX(x: number)
 		local t = math.clamp((x - track.AbsolutePosition.X) / math.max(1, track.AbsoluteSize.X), 0, 1)
 		setSeconds(RunSettings.MinSeconds + t * (RunSettings.MaxSeconds - RunSettings.MinSeconds))
 	end
 	track.InputBegan:Connect(function(input)
 		if
-			input.UserInputType == Enum.UserInputType.MouseButton1
-			or input.UserInputType == Enum.UserInputType.Touch
-		then
-			dragging = true
-			fromX(input.Position.X)
-		end
-	end)
-	local moveConnection = UserInputService.InputChanged:Connect(function(input)
-		if
-			dragging
+			not dragInput
 			and (
-				input.UserInputType == Enum.UserInputType.MouseMovement
+				input.UserInputType == Enum.UserInputType.MouseButton1
 				or input.UserInputType == Enum.UserInputType.Touch
 			)
 		then
+			dragInput = input
+			dragStateConnection = input:GetPropertyChangedSignal("UserInputState"):Connect(function()
+				local state = input.UserInputState
+				if state == Enum.UserInputState.End or state == Enum.UserInputState.Cancel then
+					endDrag()
+				end
+			end)
 			fromX(input.Position.X)
 		end
 	end)
-	local endConnection = UserInputService.InputEnded:Connect(function(input)
-		if
-			input.UserInputType == Enum.UserInputType.MouseButton1
-			or input.UserInputType == Enum.UserInputType.Touch
-		then
-			dragging = false
+	local moveConnection = UserInputService.InputChanged:Connect(function(input: InputObject)
+		local activeInput = dragInput
+		if not activeInput then
+			return
+		end
+		local matching = if activeInput.UserInputType == Enum.UserInputType.Touch
+			then input == activeInput
+			else input.UserInputType == Enum.UserInputType.MouseMovement
+		if matching then
+			fromX(input.Position.X)
 		end
 	end)
 	root.Destroying:Once(function()
 		moveConnection:Disconnect()
-		endConnection:Disconnect()
+		endDrag()
 	end)
 
 	text(
@@ -543,7 +548,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	local accessRow = Screen.row(createScroll, 48)
 	local publicButton = Screen.button(accessRow, "PUBLIC", function() end, { Name = "Public" })
 	local privateButton = Screen.button(accessRow, "PRIVATE", function() end, { Name = "Private" })
-	Screen.columns(accessRow, { publicButton, privateButton }, 6)
+	Screen.columns(accessRow, { publicButton, privateButton }, createGap)
 	local function paintAccess()
 		Screen.buttonColors(
 			publicButton,
@@ -613,25 +618,10 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 			renderBody()
 		end
 	end
-	rankedRefresher = function()
-		if main.Visible and tab == "ranked" then
-			renderBody()
-		end
-	end
 	root.Destroying:Once(function()
-		refresher, rankedRefresher = nil, nil
-		if cleanup then
-			cleanup()
-		end
+		refresher = nil
 	end)
 	return root
-end
-
--- The queue and the ranked record change while the screen is open; re-render the RANKED tab.
-function Multiplayer.ranked()
-	if rankedRefresher then
-		rankedRefresher()
-	end
 end
 
 function Multiplayer.refresh(info: { [string]: any })

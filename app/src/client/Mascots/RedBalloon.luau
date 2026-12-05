@@ -33,5 +33,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 				local base = if i == 1 then UDim2.fromOffset(-30, -18) else UDim2.fromOffset(21, -9)
 				balloon.Position = base + UDim2.fromOffset(0, math.sin(t * 1.4 + i * 2) * 3 + lift * i * 4)
 			end
-		end)
+		end, { model = model, crouch = 2, rise = 4, pitch = -3, stopPitch = -9 })
 end

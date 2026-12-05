@@ -29,5 +29,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			body.Position = UDim2.fromOffset(1, 6 + math.sin(t * 1.6) * (2 + 2 * lift) - flinch * 3)
 			body.Rotation = math.sin(t * 1.1) * (5 + 4 * lift)
 			tether.Rotation = -body.Rotation * 1.5
-		end)
+		end, { model = model, crouch = 1, rise = 4, pitch = -2, stopPitch = 8 })
 end

@@ -22,10 +22,12 @@ local patterns: { [string]: { { number } } } = {
 	Starlight = { { -1, -11, 3, 17 }, { -7, -5, 15, 3 }, { -4, -7, 9, 7 } },
 }
 return function(root: Frame)
+	local bundle = Screen.frame(root, { Name = "BalloonBundle", Size = UDim2.fromOffset(1, 1) })
 	local balloons = {}
 	for i = 1, 4 do
-		local form = Screen.frame(root, { Size = UDim2.fromOffset(1, 1) })
-		local stringLine = Art.box(root, 0, 0, 1, 1, Color3.fromHex("#EBDBBD"))
+		local form = Screen.frame(bundle, { Size = UDim2.fromOffset(1, 1), Visible = false })
+		local stringLine = Art.box(bundle, 0, 0, 1, 1, Color3.fromHex("#EBDBBD"))
+		stringLine.Visible = false
 		stringLine.AnchorPoint = Vector2.new(0.5, 0.5)
 
 		Art.box(form, -15, -18, 30, 31, OUTLINE)
@@ -97,10 +99,14 @@ return function(root: Frame)
 		end
 	end
 	return {
+		root = bundle,
 		skin = skin,
 		update = update,
 		position = function(index: number)
 			return balloons[index].form.Position
+		end,
+		destroy = function()
+			bundle:Destroy()
 		end,
 	}
 end

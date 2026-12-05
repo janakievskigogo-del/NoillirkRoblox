@@ -22,23 +22,28 @@ return function(kit: Kit.Tools, ctx: Kit.Context)
 		return group
 	end
 	local clouds = { cloud(ctx.back, 1), cloud(ctx.back, 2) }
-	kit.particles(ctx.back, 6, cloud, function(group: Frame, i: number, life: number, clock: number)
-		local side = if i % 2 == 0 then 1 else -1
-		group.Position =
-			UDim2.fromOffset(side * (66 + i % 3 * 20) + math.sin(clock * 1.1 + i) * 9, 66 - life * 183)
-	end, 4.4)
-	kit.particles(ctx.front, 6, function(parent: Instance, i: number)
-		return kit.soft(parent, 0, 0, 5, 5, if i % 2 == 0 then white else Color3.fromHex("#FFE38A"), 0.36)
-	end, function(mote: Frame, i: number, life: number, clock: number)
-		local size = 5 * math.sin(life * math.pi)
-		mote.Size = UDim2.fromOffset(size, size)
-		mote.Position = UDim2.fromOffset(math.sin(i * 2.4 + clock * 0.7) * 70, 45 - life * 116)
-	end, 2.8)
+	kit.emitter({
+		kind = "pollen",
+		burstPhase = 0.51,
+		burstEvery = 2,
+		burst = 3,
+		trickle = 0,
+		direction = Vector2.new(0.15, 1),
+		speed = 23,
+		lifetime = 0.75,
+		size = 4,
+		offset = Vector2.new(2, 9),
+		colors = { white, mist },
+	})
+
 	return {
+		frequency = 0.65,
 		step = function(_dt: number, clock: number, _alpha: number)
-			local sway = math.sin(clock * 1.1) * 6
-			clouds[1].Position = UDim2.fromOffset(-48 + sway, 17 + math.cos(clock * 1.3) * 4)
-			clouds[2].Position = UDim2.fromOffset(55 + sway, -39 + math.sin(clock * 1.3) * 4)
+			local cycle = ctx.phase * math.pi * 2
+			local sway = math.sin(cycle) * (3 + 8 * ctx.power)
+			local float = 8 * ctx.power - 9 * ctx.brake
+			clouds[1].Position = UDim2.fromOffset(-48 + sway, 17 + math.cos(clock * 1.3) * 4 + float)
+			clouds[2].Position = UDim2.fromOffset(55 + sway, -39 + math.sin(clock * 1.3) * 4 + float * 1.6)
 		end,
 	}
 end

@@ -1,0 +1,10 @@
+2026-12-01T16:16:10.892100Z  WARN studio_mcp_proxy::ws_server::server: No studio available for proxy 1524e268-0737-447f-82c6-ca297dbce460
+2026-12-01T16:16:10.892497Z  WARN studio_mcp_proxy::ws_server::server: No studio available for proxy 1524e268-0737-447f-82c6-ca297dbce460
+2026-12-01T16:16:10.892826Z  WARN studio_mcp_proxy::ws_server::server: No studio available for proxy 1524e268-0737-447f-82c6-ca297dbce460
+2026-12-01T16:16:10.893159Z  WARN studio_mcp_proxy::ws_server::server: No studio available for proxy 1524e268-0737-447f-82c6-ca297dbce460
+2026-12-01T16:16:10.893450Z  WARN studio_mcp_proxy::ws_server::server: No studio available for proxy 1524e268-0737-447f-82c6-ca297dbce460
+2026-12-01T16:16:10.893752Z  WARN studio_mcp_proxy::ws_server::server: No studio available for proxy 1524e268-0737-447f-82c6-ca297dbce460
+2026-12-01T16:16:10.894074Z  WARN studio_mcp_proxy::ws_server::server: No studio available for proxy 1524e268-0737-447f-82c6-ca297dbce460
+2026-12-01T16:16:10.894412Z  WARN studio_mcp_proxy::ws_server::server: No studio available for proxy 1524e268-0737-447f-82c6-ca297dbce460
+2026-12-01T16:16:10.894717Z  WARN studio_mcp_proxy::ws_server::server: No studio available for proxy 1524e268-0737-447f-82c6-ca297dbce460
+2026-12-01T16:16:10.895294Z  WARN studio_mcp_proxy::ws_server::server: WebSocket error from proxy 1524e268-0737-447f-82c6-ca297dbce460: WebSocket protocol error: Connection reset without closing handshake

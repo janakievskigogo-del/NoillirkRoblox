@@ -23,5 +23,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			gondola.Rotation = math.sin(t * 2.6) * (5 + 6 * lift)
 			fan.Rotation = t * 90
 			model.Rotation = -4 * lift + 8 * flinch
-		end)
+		end, { model = model, crouch = 3, rise = 4, pitch = -4, stopPitch = 10 })
 end

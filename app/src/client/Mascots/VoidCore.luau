@@ -53,5 +53,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 				local ry = 14 + lift * 8
 				mote.Position = UDim2.fromOffset(math.cos(angle) * rx - 3, math.sin(angle) * ry - 3)
 			end
-		end)
+		end, { model = model, crouch = 4, rise = 3, pitch = -4, stopPitch = -11 })
 end

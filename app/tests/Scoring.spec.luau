@@ -2,6 +2,7 @@
 -- lune run tests/Scoring.spec
 local Scoring = require("../src/shared/Scoring")
 local AltitudeCurve = require("../src/shared/AltitudeCurve")
+local Percentile = require("../src/shared/Percentile")
 
 local expected = {
 	{ "Grounded", "#6488EA", 4 },
@@ -10,7 +11,7 @@ local expected = {
 	{ "Cloud Nine", "#F59E0B", 32 },
 	{ "Jet Stream", "#EF4444", 64 },
 	{ "Sky High", "#FACC15", 100 },
-	{ "True Noillirk", "#FACC15", 150 },
+	{ "True Noillirk", "#FACC15", 200 },
 }
 assert(#Scoring.Tiers == #expected)
 for i, t in Scoring.Tiers do
@@ -44,8 +45,8 @@ end
 -- Share only matters at #1: >= 60% consensus upgrades Sky High to True Noillirk (Crowd only).
 assert(Scoring.tier("Crowd", 1, 1, 20).name == "Sky High")
 assert(Scoring.tier("Crowd", 59, 1, 20).name == "Sky High")
-assert(Scoring.tier("Crowd", 60, 1, 20).name == "True Noillirk")
-assert(Scoring.tier("Crowd", 60, 1, 20).surge == 1.5)
+local topConsensus = Scoring.tier("Crowd", 60, 1, 20)
+assert(topConsensus.name == "True Noillirk" and topConsensus.points == 200 and topConsensus.surge == 1.5)
 assert(Scoring.tier("Crowd", 99, 2, 20).name == "Jet Stream")
 assert(Scoring.tier("Crowd", 99, 20, 20).name == "Grounded")
 assert(Scoring.tier("Rare", 70, 20, 20).name == "Sky High")
@@ -63,9 +64,14 @@ for count = 18, 30 do
 		assert(seen[expected[i][1]], `{count}-answer board misses {expected[i][1]}`)
 	end
 end
--- A perfect 7-prompt run is 700 points = 14,000 m on the progressive curve.
+-- Seven base Sky High scores set the 700-point percentile benchmark and the 14,000 m curve anchor.
 local top = Scoring.tier("Crowd", 0, 1, 20)
 assert(top.points * 7 == 700 and AltitudeCurve.altitude(700) == 14000)
+local benchmark = top.points * 7
+local aboveBenchmark = top.points * 6 + topConsensus.points
+local maxPercentile, maxZ = Percentile.calculate(benchmark, 7)
+local bonusPercentile, bonusZ = Percentile.calculate(aboveBenchmark, 7)
+assert(aboveBenchmark == 800 and bonusPercentile == maxPercentile and bonusZ == maxZ)
 -- Calibration anchors and pacing.
 local function near(a, b, tolerance)
 	return math.abs(a - b) <= tolerance

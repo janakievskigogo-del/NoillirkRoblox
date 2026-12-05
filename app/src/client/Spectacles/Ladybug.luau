@@ -1,36 +1,61 @@
 --!strict
+local Feathers = require(script.Parent.Feathers)
 local Kit = require(script.Parent.Kit)
 
 return function(kit: Kit.Tools, ctx: Kit.Context)
 	local glass, ruby, ink = Color3.fromHex("#D8EFFA"), Color3.fromHex("#E63D42"), Color3.fromHex("#231D30")
+	local body = assert(ctx.body, "Ladybug wings need a stage body")
+	local model = assert(body:FindFirstChildWhichIsA("Frame"), "Ladybug wings need the shell rig") :: Frame
 	local wings = {}
 	for _, side in { -1, 1 } do
-		local hind = kit.group(ctx.back, side * 5, 2)
-		local membrane = kit.soft(hind, side * 22, 0, 46, 16, glass, 0.47)
-		kit.soft(membrane, 23, 8, 35, 1.5, Color3.new(1, 1, 1), 0.42)
-		local shoulder = kit.group(ctx.back, side * 5, -4)
-		local cover = kit.soft(shoulder, side * 21, -2, 44, 28, ruby)
-		kit.gradient(cover, ruby, Color3.fromHex("#AE282E"), if side == 1 then 0 else 180)
-		for _, dot in { Vector2.new(0.3, 0.38), Vector2.new(0.65, 0.32), Vector2.new(0.52, 0.72) } do
-			local spot = kit.soft(cover, 0, 0, 6, 6, ink, 0.1)
-			spot.Position = UDim2.fromScale(if side > 0 then dot.X else 1 - dot.X, dot.Y)
-		end
-		local glint = kit.soft(cover, 0, 0, 9, 2.5, Color3.fromHex("#FFB8AD"), 0.38)
-		glint.Position = UDim2.fromScale(0.49, 0.16)
-		table.insert(wings, { side = side, hind = hind, shoulder = shoulder })
+		local hind = Feathers.insect(ctx.back, 0, 0, {
+			side = side,
+			length = 36,
+			width = 14,
+			cell = 2,
+			color = glass,
+			vein = Color3.fromHex("#7195AE"),
+		})
+		local shell = Feathers.insect(ctx.back, 0, 0, {
+			side = side,
+			length = 23,
+			width = 17,
+			color = ruby,
+			vein = ink,
+			pattern = "shell",
+		})
+		local shoulder = kit.bodyAnchor(body, model, ctx.back, Vector2.new(side * 9, 2))
+		table.insert(wings, { hind = hind, shell = shell, shoulder = shoulder, side = side })
 	end
-	kit.particles(ctx.back, 9, function(parent: Instance, i: number)
-		local d = 2 + i % 3
-		return kit.soft(parent, 0, 0, d, d, Color3.fromHex(if i % 2 == 0 then "#FFE289" else "#FFF1BA"), 0.32)
-	end, function(pollen: Frame, i: number, life: number, t: number)
-		pollen.Position =
-			UDim2.fromOffset(math.sin(i * 2.4) * (18 + 37 * life) + math.sin(t + i) * 6, 10 - life * 73)
-	end, 2.3)
+
+	kit.emitter({
+		kind = "pollen",
+		burstPhase = 0.36,
+		burstEvery = 3,
+		burst = 4,
+		trickle = 1.2,
+		direction = Vector2.new(0, 1),
+		speed = 49,
+		lifetime = 0.65,
+		size = 6,
+		offset = Feathers.emitFrom(wings[1].hind, wings[2].hind),
+		stateScale = { sustain = 0.6, decel = 0.22 },
+		colors = { ruby, Color3.fromHex("#FFE289"), Color3.fromHex("#FFF1BA") },
+	})
+
 	return {
-		step = function(_dt: number, t: number, _alpha: number)
+		frequency = 6.1,
+		step = function() end,
+		afterBody = function()
+			local stroke = kit.stroke(ctx)
+			local tilt = body.Rotation + model.Rotation
 			for _, wing in wings do
-				wing.shoulder.Rotation = wing.side * (-37 + math.sin(t * 6.5) * 9)
-				wing.hind.Rotation = wing.side * (18 + math.sin(t * 16) * 17)
+				local p = wing.shoulder()
+				local position = UDim2.fromOffset(p.X, p.Y)
+				wing.shell.shoulder.Position, wing.hind.shoulder.Position = position, position
+				local turn = wing.side * tilt
+				Feathers.pose(wing.shell, turn - 31 + stroke * 6 + ctx.prep * 14 - ctx.brake * 10, 0, 0)
+				Feathers.pose(wing.hind, turn + 23 + stroke * 22 + ctx.brake * 18, -8 * ctx.brake, 0)
 			end
 		end,
 	}

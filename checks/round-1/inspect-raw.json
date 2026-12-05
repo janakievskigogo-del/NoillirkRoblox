@@ -1,0 +1,150 @@
+[
+  {
+    "step": "initialize",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {
+          "tools": {
+            "listChanged": true
+          }
+        },
+        "serverInfo": {
+          "name": "RobloxStudio",
+          "version": "1.0.0"
+        },
+        "instructions": "Studio MCP Proxy - bridges MCP clients with Roblox Studio"
+      }
+    }
+  },
+  {
+    "tool": "get_studio_state",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "No Roblox Studio instances are connected. Ask the user to confirm that Studio is running with a place open and the MCP server enabled in Assistant settings."
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  {
+    "tool": "get_console_output",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "No Roblox Studio instances are connected. Ask the user to confirm that Studio is running with a place open and the MCP server enabled in Assistant settings."
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  {
+    "tool": "search_game_tree",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "No Roblox Studio instances are connected. Ask the user to confirm that Studio is running with a place open and the MCP server enabled in Assistant settings."
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  {
+    "tool": "search_game_tree",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "No Roblox Studio instances are connected. Ask the user to confirm that Studio is running with a place open and the MCP server enabled in Assistant settings."
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  {
+    "tool": "search_game_tree",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "No Roblox Studio instances are connected. Ask the user to confirm that Studio is running with a place open and the MCP server enabled in Assistant settings."
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  {
+    "tool": "search_game_tree",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "No Roblox Studio instances are connected. Ask the user to confirm that Studio is running with a place open and the MCP server enabled in Assistant settings."
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  {
+    "tool": "search_game_tree",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "No Roblox Studio instances are connected. Ask the user to confirm that Studio is running with a place open and the MCP server enabled in Assistant settings."
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  {
+    "tool": "search_game_tree",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "No Roblox Studio instances are connected. Ask the user to confirm that Studio is running with a place open and the MCP server enabled in Assistant settings."
+          }
+        ],
+        "isError": true
+      }
+    }
+  }
+]

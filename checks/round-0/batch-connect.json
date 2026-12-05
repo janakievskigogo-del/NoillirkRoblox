@@ -1,0 +1,8 @@
+{
+  "out": "C:\\MONEY\\NoillirkRoblox\\checks\\round-0\\mcp-connect.json",
+  "stderr": "C:\\MONEY\\NoillirkRoblox\\checks\\round-0\\mcp-connect.stderr.log",
+  "wait_for_studio": { "timeout": 120, "interval": 3 },
+  "calls": [
+    { "tool": "list_roblox_studios", "args": {} }
+  ]
+}

@@ -1,6 +1,8 @@
 --!strict
 local Kit = require(script.Parent.Kit)
 
+local BURST_PHASE = 0.34
+
 return function(kit: Kit.Tools, ctx: Kit.Context)
 	local blush, shell, glass =
 		Color3.fromHex("#FFAFC6"), Color3.fromHex("#D96385"), Color3.fromHex("#C1F6F5")
@@ -17,23 +19,32 @@ return function(kit: Kit.Tools, ctx: Kit.Context)
 		local fin = kit.soft(parent, -6, i * 4, 14, 6, blush, 0.35)
 		fin.Rotation = -i * 27
 	end
-	kit.particles(ctx.back, 10, function(layer: Instance, i: number)
-		local d = 4 + i % 4 * 2
-		local bubble = kit.ring(layer, 0, 0, d, d, glass, 1, 0.36)
-		kit.soft(bubble, d * 0.32, d * 0.29, 2, 1, Color3.new(1, 1, 1), 0.45)
-		return bubble
-	end, function(bubble: Frame, i: number, life: number, t: number)
-		bubble.Position = UDim2.fromOffset(
-			-25 - life * (24 + i % 4 * 8) + math.sin(t * 2 + i) * 5,
-			14 - life * (60 + i % 3 * 15)
-		)
-	end, 1.7)
+	kit.emitter({
+		kind = "spark",
+		burstPhase = BURST_PHASE,
+		burstEvery = 2,
+		burst = 3,
+		trickle = 0,
+		direction = Vector2.new(-0.9, 0.55),
+		speed = 41,
+		lifetime = 0.63,
+		size = 3,
+		offset = Vector2.new(-26, 16),
+		colors = { glass, blush },
+	})
+
 	return {
+		frequency = 1.55,
 		step = function(_dt: number, t: number, _alpha: number)
-			local flick = math.max(0, math.sin(t * 4)) ^ 3
-			tail.Position = UDim2.fromOffset(-13, 7 + math.sin(t * 3) * 2)
+			local cycle = ctx.phase * math.pi * 2
+			local flick = math.max(0, math.cos(cycle - BURST_PHASE * math.pi * 2)) ^ 3 * ctx.power
+			tail.Position = UDim2.fromOffset(-13, 7 + math.sin(t * 3) * 2 + 4 * ctx.prep - 3 * ctx.brake)
 			for i, joint in joints do
-				joint.Rotation = 9 + i * 2 + math.sin(t * 4 - i * 0.45) * 6 - flick * (5 + i)
+				joint.Rotation = 9
+					+ i * 2
+					+ math.sin(cycle - i * 0.45) * 6 * ctx.power
+					- flick * (5 + i)
+					+ ctx.brake * (9 + i * 3)
 			end
 		end,
 	}

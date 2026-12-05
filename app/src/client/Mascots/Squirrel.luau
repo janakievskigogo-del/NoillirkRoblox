@@ -32,5 +32,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			head.Position = UDim2.fromOffset(-6 + lift * 2, -15 + math.sin(t * 2.4) + flinch * 2)
 			paws.Position = UDim2.fromOffset(6 - lift * 3, 6 - lift * 3)
 			feet.Rotation = math.sin(t * 4) * 6 * energy * (1 - lift)
-		end)
+		end, { model = model, crouch = 5, rise = 5, pitch = -5, stopPitch = 15 })
 end

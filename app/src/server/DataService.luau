@@ -19,6 +19,7 @@ export type DailyProgress = {
 	altitude: number,
 	bestBeforeRun: number?,
 	perkMascot: string?,
+	perkTier: string?,
 	cushionUsed: boolean,
 	feathers: number,
 	done: boolean,
@@ -75,6 +76,9 @@ local shutdownDeadline: number?
 local studioOffline = RunService:IsStudio() and not Config.StudioSaves
 local jobId = if game.JobId ~= "" then game.JobId else HttpService:GenerateGUID(false)
 local lockLifetime = 30 * 60
+local RETIRED_MASCOTS: { [string]: { price: number, rarity: string } } = {
+	PaperPlane = { price = 25000, rarity = "KITE" },
+}
 
 local function numberOr(value: any, fallback: number): number
 	return if type(value) == "number"
@@ -105,10 +109,17 @@ local function migrate(raw: any): Data
 		raw = {}
 	end
 	local mascots = { Config.Mascots[1].id }
+	local refund = 0
 	if type(raw.ownedMascots) == "table" then
 		for index, item in Config.Mascots do
 			if index > 1 and table.find(raw.ownedMascots, item.id) then
 				table.insert(mascots, item.id)
+			end
+		end
+		-- The persisted list excludes retired IDs, so a saved refund cannot be applied again.
+		for id, retired in RETIRED_MASCOTS do
+			if table.find(raw.ownedMascots, id) then
+				refund += retired.price
 			end
 		end
 	end
@@ -150,6 +161,15 @@ local function migrate(raw: any): Data
 	local streak = numberOr(raw.streak, 0)
 	local settings = if type(raw.settings) == "table" then raw.settings else {}
 	local rawDaily = if type(raw.daily) == "table" then raw.daily else {}
+	local perkMascot = if type(rawDaily.perkMascot) == "string" then rawDaily.perkMascot else nil
+	local retired = perkMascot and RETIRED_MASCOTS[perkMascot]
+	local perkTier = if type(rawDaily.perkTier) == "string" then rawDaily.perkTier else nil
+	if retired then
+		perkMascot = nil
+		if rawDaily.done ~= true then
+			perkTier = retired.rarity
+		end
+	end
 	local dailyCounts = {}
 	if type(rawDaily.tierCounts) == "table" then
 		for name, count in rawDaily.tierCounts do
@@ -167,7 +187,7 @@ local function migrate(raw: any): Data
 		feathers = legacyCoins * Config.FeathersPerCoin
 	end
 	return {
-		feathers = feathers,
+		feathers = feathers + refund,
 		legacyCoins = legacyCoins,
 		schema = 2,
 		bestAltitude = numberOr(raw.bestAltitude, 0),
@@ -200,7 +220,8 @@ local function migrate(raw: any): Data
 			bestBeforeRun = if type(rawDaily.bestBeforeRun) == "number"
 				then numberOr(rawDaily.bestBeforeRun, 0)
 				else nil,
-			perkMascot = if type(rawDaily.perkMascot) == "string" then rawDaily.perkMascot else nil,
+			perkMascot = perkMascot,
+			perkTier = perkTier,
 			cushionUsed = rawDaily.cushionUsed == true,
 			feathers = numberOr(rawDaily.feathers, numberOr(rawDaily.altitude, 0)),
 			done = rawDaily.done == true,

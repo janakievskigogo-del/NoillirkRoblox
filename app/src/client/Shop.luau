@@ -16,8 +16,10 @@ local Banner = require(script.Parent.Banner)
 local EmoteArt = require(script.Parent.EmoteArt)
 local Emotes = require(script.Parent.Emotes)
 local Mascot = require(script.Parent.Mascot)
+local MascotSpectacle = require(script.Parent.MascotSpectacle)
 local Preview = require(script.Parent.Preview)
 local Screen = require(script.Parent.Screen)
+local SkyTakeover = require(script.Parent.SkyTakeover)
 local Ui = require(script.Parent.Ui)
 local Toolbar = require(script.Parent.Screens.Toolbar)
 local buildMascot = require(script.Parent.Mascots)
@@ -248,18 +250,25 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		Visible = false,
 		ZIndex = 50,
 	})
+	local hudZ = 3
 
 	-- Top bar.
-	local back = Screen.button(holder, "◄ BACK", function()
-		Shop.close()
-		onClose()
-	end, { Name = "Back", Size = UDim2.fromOffset(104, 44), BackgroundColor3 = Theme.LobbyNavy })
+	local back = Screen.button(
+		holder,
+		"◄ BACK",
+		function()
+			Shop.close()
+			onClose()
+		end,
+		{ Name = "Back", Size = UDim2.fromOffset(104, 44), BackgroundColor3 = Theme.LobbyNavy, ZIndex = hudZ }
+	)
 	local title = Screen.label(holder, "SHOP", {
 		AnchorPoint = Vector2.new(0.5, 0),
 		Size = UDim2.fromOffset(300, 34),
 		Font = Theme.Title,
 		TextColor3 = Color3.new(1, 1, 1),
 		MaxTextSize = 30,
+		ZIndex = hudZ,
 	})
 	title.TextStrokeTransparency = 0.4
 	local subtitle = Screen.label(holder, "EVERY METRE CLIMBED EARNS A FEATHER", {
@@ -268,11 +277,12 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		Font = Theme.Mono,
 		TextColor3 = Color3.new(1, 1, 1),
 		MaxTextSize = 12,
+		ZIndex = hudZ,
 	})
 	subtitle.TextStrokeTransparency = 0.4
 	local pill = Screen.panel(
 		holder,
-		{ AnchorPoint = Vector2.new(1, 0), BackgroundColor3 = Theme.LobbyNavy },
+		{ AnchorPoint = Vector2.new(1, 0), BackgroundColor3 = Theme.LobbyNavy, ZIndex = hudZ },
 		Theme.LobbyCyan
 	)
 	Toolbar.symbol(pill, "Feather", Theme.Gold, UDim2.new(0, 18, 0.5, 0))
@@ -284,25 +294,29 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	})
 
 	-- Centre stage.
-	local stage = Screen.frame(holder, { Name = "Stage", ClipsDescendants = true })
+	local stage = Screen.frame(holder, { Name = "Stage", ClipsDescendants = true, ZIndex = 2 })
+	local sky = SkyTakeover.create(holder, 1, stage)
 	local spectacle = Screen.frame(stage, { Name = "Spectacle", Size = UDim2.fromScale(1, 1) })
 	local showcase = Screen.frame(stage, { Name = "Showcase", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
 	local controls = Screen.frame(stage, { Name = "Controls", AnchorPoint = Vector2.new(0.5, 1), ZIndex = 3 })
-	local idleButton = Screen.button(controls, "IDLE", function() end, { Size = UDim2.fromOffset(90, 44) })
+	local idleButton = Screen.button(controls, "IDLE", function() end, { Size = UDim2.new(0.5, -3, 1, 0) })
 	local climbButton = Screen.button(controls, "CLIMB", function() end, {
-		Position = UDim2.fromOffset(96, 0),
-		Size = UDim2.fromOffset(90, 44),
+		Position = UDim2.new(0.5, 3, 0, 0),
+		Size = UDim2.new(0.5, -3, 1, 0),
 	})
 	local playButton = Screen.button(
 		controls,
 		"PREVIEW: PLAY",
 		function() end,
-		{ Size = UDim2.fromOffset(186, 44) }
+		{ Size = UDim2.fromScale(1, 1) }
 	)
 
 	-- Right panel.
-	local panel =
-		Screen.panel(holder, { Name = "Details", BackgroundColor3 = Theme.LobbyNavy }, Theme.LobbyCyan)
+	local panel = Screen.panel(
+		holder,
+		{ Name = "Details", BackgroundColor3 = Theme.LobbyNavy, ZIndex = hudZ },
+		Theme.LobbyCyan
+	)
 	local panelScroll = Screen.scroll(panel, UDim2.fromScale(1, 1))
 	local panelAccent = accentBar(panel, 2)
 	local panelGradient = Instance.new("UIGradient")
@@ -378,12 +392,12 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	})
 	local extra = Screen.frame(panelScroll, { Name = "Extra", Size = UDim2.new(1, 0, 0, 120) })
 
-	-- Keep the shelf above the shop-opening toggle catcher, which is a ZIndex 1 sibling.
-	local shelf = Screen.panel(
-		holder,
-		{ Name = "Shelf", AnchorPoint = Vector2.new(0.5, 1), BackgroundColor3 = Theme.LobbyNavy, ZIndex = 2 },
-		Theme.PromptEdge
-	)
+	local shelf = Screen.panel(holder, {
+		Name = "Shelf",
+		AnchorPoint = Vector2.new(0.5, 1),
+		BackgroundColor3 = Theme.LobbyNavy,
+		ZIndex = hudZ,
+	}, Theme.PromptEdge)
 	local tabs = Screen.frame(shelf, { Position = UDim2.fromOffset(8, 6), Size = UDim2.new(1, -16, 0, 44) })
 	local strip = Ui.make("ScrollingFrame", {
 		Name = "Strip",
@@ -430,11 +444,12 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	end)
 
 	-- Stage state.
-	local stageMascot: any = nil
+	local stageMascot: typeof(Mascot.create(showcase))? = nil
+	local stageSky: string? = nil
 	local stageMode = "idle"
 	local stageClock = 0
+	local nextStageLaunch = 0
 	local streaks: { Frame } = {}
-	local rays: { Frame } = {}
 	for i = 1, 28 do
 		local streak = Instance.new("Frame")
 		streak.BorderSizePixel = 0
@@ -442,30 +457,24 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		streak.Parent = spectacle
 		streaks[i] = streak
 	end
-	for i = 1, 12 do
-		local ray = Instance.new("Frame")
-		ray.BorderSizePixel = 0
-		ray.AnchorPoint = Vector2.new(0.5, 0)
-		ray.Visible = false
-		ray.Parent = spectacle
-		rays[i] = ray
-	end
 	local emoteTick: ((number) -> ())? = nil
 	local emoteModel: { animate: any, holder: Frame }? = nil
 	local emoteDef: any = nil
 	local emoteInStaticPose = false
 
 	local function clearStage()
+		if stageMascot then
+			stageMascot.destroy()
+		end
 		for _, child in showcase:GetChildren() do
 			child:Destroy()
 		end
 		stageMascot, emoteTick, emoteModel, emoteDef = nil, nil, nil, nil
+		stageSky = nil
+		sky.reset()
 		emoteInStaticPose = false
 		for _, s in streaks do
 			s.Visible = false
-		end
-		for _, r in rays do
-			r.Visible = false
 		end
 	end
 
@@ -484,20 +493,22 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 
 	local function showStage(item: Item)
 		clearStage()
-		stageClock = 0
+		stageClock, nextStageLaunch = 0, 0
 		idleButton.Visible = item.kind == "Mascot"
 		climbButton.Visible = item.kind == "Mascot"
 		playButton.Visible = item.kind == "Emote"
 		if item.kind == "Mascot" then
-			stageMascot = Mascot.create(showcase)
-			stageMascot.colors(if profile then profile.equippedSkin or "Sunrise" else "Sunrise", item.id)
+			local mascot = Mascot.create(showcase)
+			mascot.colors(if profile then profile.equippedSkin or "Sunrise" else "Sunrise", item.id)
+			stageMascot = mascot
+			if SkyTakeover.supports(item.id) then
+				stageSky = item.id
+				sky.prepare(item.id)
+			end
 			local def = Catalog.mascot(item.id)
 			local trail = def.trail or { def.color }
 			for i, s in streaks do
 				s.BackgroundColor3 = if i % 3 == 0 then trail[1] else Color3.new(1, 1, 1)
-			end
-			for i, r in rays do
-				r.BackgroundColor3 = trail[(i % #trail) + 1]
 			end
 			paintToggle()
 		elseif item.kind == "Emote" then
@@ -552,7 +563,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	end)
 	climbButton.Activated:Connect(function()
 		stageMode = "climb"
-		stageClock = 0
+		nextStageLaunch = stageClock
 		paintToggle()
 	end)
 	playButton.Activated:Connect(function()
@@ -677,8 +688,11 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	end
 
 	local tabButtons: { [string]: TextButton } = {}
-	local function renderShelf(preserveSelection: boolean?)
-		local previousSelection = if preserveSelection then selected else nil
+	local function clearShelf()
+		local pressed = Screen.pressed
+		if pressed and pressed:IsDescendantOf(strip) then
+			Screen.pressed = nil
+		end
 		for _, child in strip:GetChildren() do
 			if child:IsA("GuiObject") then
 				child:Destroy()
@@ -687,6 +701,10 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		table.clear(cards)
 		table.clear(shelfGradients)
 		strip.CanvasPosition = Vector2.zero
+	end
+	local function renderShelf(preserveSelection: boolean?)
+		local previousSelection = if preserveSelection then selected else nil
+		clearShelf()
 		for name, button in tabButtons do
 			Screen.buttonColors(
 				button,
@@ -717,20 +735,17 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 				ClipsDescendants = true,
 				ZIndex = 4,
 			})
-			local art = Screen.frame(card, {
-				Size = UDim2.fromScale(1, 1),
-				Active = false,
-				Interactable = false,
-			})
-			if item.kind == "Emote" then
-				local mini =
-					Screen.frame(art, { Position = UDim2.fromOffset(46, 42), Size = UDim2.fromOffset(1, 1) })
-				Ui.make("UIScale", { Scale = 0.55, Parent = mini })
-				local _, animate =
-					buildMascot(mini, if profile then profile.equippedMascot or "Capybara" else "Capybara")
-				animate(0, "idle")
-				EmoteArt.draw(mini, item.id)(0.3)
+			local art: Frame
+			if item.kind == "Mascot" then
+				art = Preview.addMascotTile(card, holder, item.id)
+			elseif item.kind == "Emote" then
+				art = Preview.addMascotTile(card, holder, Preview.emoteMascot, item.id)
 			else
+				art = Screen.frame(card, {
+					Size = UDim2.fromScale(1, 1),
+					Active = false,
+					Interactable = false,
+				})
 				Preview.add(art, holder, item.kind, item.id, UDim2.fromOffset(46, 38))
 			end
 			for _, child in art:GetDescendants() do
@@ -796,13 +811,13 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 			refreshPanel()
 		end
 	end
-	for i, name in FILTERS do
+	for _, name in FILTERS do
 		local button = Screen.button(tabs, name, function()
 			if filter ~= name then
 				filter = name
 				renderShelf()
 			end
-		end, { Name = name, Size = UDim2.fromOffset(96, 40), Position = UDim2.fromOffset((i - 1) * 102, 0) })
+		end, { Name = name })
 		tabButtons[name] = button
 	end
 	Shop.renderShelf = renderShelf
@@ -812,6 +827,19 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		refreshPanel()
 		refreshCards()
 	end
+
+	local function layoutTabs()
+		local gap = 6
+		local width = math.floor((tabs.AbsoluteSize.X - (#FILTERS - 1) * gap) / #FILTERS)
+		width = math.clamp(width, Theme.MinTouch, 96)
+		for i, name in FILTERS do
+			local button = tabButtons[name]
+			button.Size = UDim2.fromOffset(width, 40)
+			button.Position = UDim2.fromOffset((i - 1) * (width + gap), 0)
+		end
+	end
+	tabs:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutTabs)
+	layoutTabs()
 
 	local function layout()
 		local size = holder.AbsoluteSize
@@ -836,9 +864,10 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		panel.Position = UDim2.new(1, -12 - panelWidth, 0, bodyTop)
 		panel.Size = UDim2.fromOffset(panelWidth, bodyHeight)
 		stage.Position = UDim2.fromOffset(12, bodyTop)
-		stage.Size = UDim2.fromOffset(size.X - panelWidth - 36, bodyHeight)
+		local stageWidth = size.X - panelWidth - 36
+		stage.Size = UDim2.fromOffset(stageWidth, bodyHeight)
 		controls.Position = UDim2.new(0.5, 0, 1, -4)
-		controls.Size = UDim2.fromOffset(186, 44)
+		controls.Size = UDim2.fromOffset(math.min(186, math.max(0, stageWidth - 8)), 44)
 	end
 	holder:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
 	local insetConnection = GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(layout)
@@ -848,6 +877,8 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	local frameConnection: RBXScriptConnection? = nil
 	holder.Destroying:Once(function()
 		insetConnection:Disconnect()
+		clearStage()
+		sky.destroy()
 		if frameConnection then
 			frameConnection:Disconnect()
 		end
@@ -858,6 +889,8 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 			frameConnection = nil
 		end
 		if not on then
+			clearStage()
+			clearShelf()
 			return
 		end
 		local accentClock = 0
@@ -875,22 +908,37 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 				stageClock += dt
 			end
 			local stageSize = stage.AbsoluteSize
-			local center = stageSize.Y * 0.62
 			if stageMascot then
 				local def = selected and Catalog.mascot(selected.id)
 				local rank = if def then Catalog.rank(def.rarity) else 1
 				-- Reduce Motion still shows the static climb pose; only the moving wind streaks stop.
 				local climbing = stageMode == "climb"
-				local cycle = stageClock % 3.2
-				if climbing and not Screen.reduceMotion and cycle < dt then
+				if climbing and not Screen.reduceMotion and stageClock >= nextStageLaunch then
 					stageMascot.setCount(3, false, 4)
+					nextStageLaunch = stageClock + 3.2
 				end
-				-- Keep stage scale balanced so wide spectacles (Phoenix wings, Void Core disk) fill the sky cleanly.
-				stageMascot.layout(math.clamp(stageSize.Y / 270, 0.9, 1.85))
-				stageMascot.update(if climbing then 400 else 0, dt, stageClock, center, climbing)
-				-- Wind streaks stream downward; character-specific climb spectacles run inside stageMascot.
-				local streakCount = if climbing and not Screen.reduceMotion
-					then math.min(#streaks, 8 + rank * 3)
+				local scale, pivot = Mascot.fitShowcase(stageMascot.showcaseBounds(climbing), stageSize)
+				stageMascot.layout(scale)
+				stageMascot.perch(pivot.X, 0)
+				local remaining =
+					stageMascot.update(if climbing then 400 else 0, dt, stageClock, pivot.Y, climbing)
+				if stageSky and climbing then
+					sky.play(
+						stageSky,
+						1,
+						MascotSpectacle.anchor(showcase, stageSky),
+						MascotSpectacle.cycles(showcase, stageSky),
+						nil,
+						MascotSpectacle.impactAnchor(showcase, stageSky),
+						controls.AbsolutePosition.Y
+					)
+				else
+					sky.stop()
+				end
+				local streakCount = if climbing
+						and not Screen.reduceMotion
+						and not stageSky
+					then math.min(#streaks, 8 + rank * 3, remaining)
 					else 0
 				for i, s in streaks do
 					s.Visible = i <= streakCount
@@ -903,9 +951,6 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 						s.BackgroundTransparency = 0.35
 					end
 				end
-				for _, r in rays do
-					r.Visible = false
-				end
 			elseif emoteModel and emoteDef then
 				if Screen.reduceMotion then
 					if not emoteInStaticPose then
@@ -917,6 +962,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 						end
 						emoteInStaticPose = true
 					end
+					sky.update(dt)
 					return
 				end
 				emoteInStaticPose = false
@@ -937,6 +983,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 					stageClock = 0 -- loop the preview
 				end
 			end
+			sky.update(dt)
 		end)
 	end
 end

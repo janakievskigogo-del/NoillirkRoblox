@@ -27,7 +27,7 @@ local roster: { Tier } = {
 	{
 		rarity = "KITE",
 		price = 25000,
-		ids = { "Macaw", "HotAirBalloon", "Dragonfly", "PaperPlane", "Owl", "NimbusAlpaca" },
+		ids = { "Macaw", "HotAirBalloon", "Dragonfly", "Owl", "NimbusAlpaca" },
 	},
 	{
 		rarity = "CLOUD NINE",
@@ -58,9 +58,25 @@ for _, rarity in Config.Rarities do
 end
 
 local byId = {}
+local validFlights = {
+	balloon_assisted = true,
+	winged = true,
+	gliding = true,
+	jet = true,
+	magical = true,
+	hovering = true,
+	other_self_flying = true,
+}
+local balloonAssisted =
+	{ Capybara = true, Krill = true, SkyFrog = true, Snail = true, Squirrel = true, MossTurtle = true }
 for _, mascot in Config.Mascots do
 	assert(not byId[mascot.id], `Duplicate mascot id {mascot.id}`)
 	assert(knownRarities[mascot.rarity], `Unknown rarity {mascot.rarity} for {mascot.id}`)
+	assert(validFlights[mascot.flight], `Invalid flight class for {mascot.id}: {mascot.flight}`)
+	assert(
+		(mascot.flight == "balloon_assisted") == (balloonAssisted[mascot.id] == true),
+		`Unexpected balloon bundle for {mascot.id}`
+	)
 	byId[mascot.id] = mascot
 end
 
@@ -81,6 +97,7 @@ for _, tier in roster do
 	end
 end
 assert(#Config.Mascots == index, `Expected {index} mascots, got {#Config.Mascots}`)
+assert(byId.FlyingSquirrel.flight == "gliding", "Flying Squirrel must glide")
 assert(byId.RedBalloon.forSale == false, "Red Balloon must remain a showcase")
 assert(byId.AstralSovereign.forSale == false, "Astral Sovereign must remain an unlock")
 assert(byId.TungTungSahur.vip, "Tung-Tung Sahur must remain VIP")

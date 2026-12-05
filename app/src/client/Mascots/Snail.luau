@@ -4,7 +4,7 @@
 local Pixel = require(script.Parent.Pixel)
 
 return function(parent: Instance): (Frame, Pixel.Animate)
-	local model, part = Pixel.rig(parent, "#9DB37A", "#5E7A45", "#F2CF8A", "#C9822E")
+	local model, part = Pixel.rig(parent, "#9DB37A", "#5E7A45", "#F2CF8A", "#C9822E", nil, nil, "scanlines")
 
 	local foot = part(-21, 12, { ".bbbbbbbbbbbbb.", "bbbbbbbbbbbbbbb", ".sssssssssssss." })
 	local stretch = Instance.new("UIScale")
@@ -33,5 +33,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			shell.Rotation = math.sin(t * 3) * 4 * lift
 			stretch.Scale = 1 + 0.07 * lift * (0.5 + 0.5 * math.sin(t * 4))
 			head.Position = UDim2.fromOffset(12 + lift * 3, flinch * 2)
-		end)
+		end, { model = model, crouch = 2, rise = 2, pitch = 3, stopPitch = -6 })
 end

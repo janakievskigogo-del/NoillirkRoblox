@@ -1,6 +1,8 @@
 --!strict
 
 local Kit = require(script.Parent.Kit)
+
+local BURST_PHASE = 0.29
 local cyan = Color3.fromHex("#64F4EE")
 local pearl = Color3.fromHex("#DBFFF8")
 local violet = Color3.fromHex("#AA99EB")
@@ -17,29 +19,39 @@ return function(kit: Kit.Tools, ctx: Kit.Context)
 		local ring = kit.ring(ctx.back, 0, 0, 1, 1, cyan, 1.6, 0.25)
 		rings[i] = { ring = ring, stroke = ring:FindFirstChildOfClass("UIStroke") }
 	end
-	kit.particles(ctx.back, 12, function(parent: Instance, i: number)
-		local spark = kit.soft(parent, 0, 0, 2, 7, if i % 2 == 0 then cyan else pearl, 0.34)
-		kit.soft(spark, 1, 3.5, 5, 2, pearl, 0.44)
-		return spark
-	end, function(f: Frame, i: number, life: number)
-		local side = if i % 2 == 0 then 1 else -1
-		f.Position = UDim2.fromOffset(side * (18 + life * (23 + i % 3 * 12)), 7 + life * (43 + i % 4 * 7))
-		f.Rotation = side * life * 55
-	end, 1.4)
+	kit.emitter({
+		kind = "spark",
+		burstPhase = BURST_PHASE,
+		burstEvery = 1,
+		burst = 5,
+		trickle = 2,
+		direction = Vector2.new(0, 1),
+		speed = 94,
+		lifetime = 0.72,
+		size = 5,
+		offset = Vector2.new(0, 12),
+		colors = { cyan, pearl, violet },
+	})
+
 	return {
+		frequency = 1.95,
 		step = function(_dt: number, clock: number, _alpha: number)
-			disc.Rotation = math.sin(clock * 1.6) * 7
+			local cycle = ctx.phase * math.pi * 2
+			local throttle = math.max(0, math.cos(cycle - BURST_PHASE * math.pi * 2)) * ctx.power
+			disc.Rotation = math.sin(clock * 1.6) * 7 + 14 * ctx.brake
 			for i, lamp in lights do
 				local angle = clock * 2 + i * math.pi * 2 / #lights
-				lamp.Position = UDim2.fromOffset(math.cos(angle) * 41, math.sin(angle) * 4)
+				lamp.Position = UDim2.fromOffset(math.cos(angle) * 41, math.sin(angle) * (4 + 4 * ctx.brake))
 				lamp.BackgroundTransparency = 0.45 - 0.24 * math.sin(angle)
 			end
 			for i, wave in rings do
-				local phase = (clock * 0.53 + (i - 0.5) / #rings) % 1
+				local phase = (ctx.phase + (i - 0.5) / #rings) % 1
 				wave.ring.Position = UDim2.fromOffset(math.sin(clock * 1.6) * phase * 8, 9 + 58 * phase)
-				wave.ring.Size = UDim2.fromOffset(22 + phase * 57, 5 + phase * 11)
+				wave.ring.Size =
+					UDim2.fromOffset(22 + phase * (57 + 20 * throttle) + 42 * ctx.brake, 5 + phase * 11)
 				if wave.stroke then
-					wave.stroke.Transparency = 1 - 0.65 * math.sin(phase * math.pi)
+					wave.stroke.Transparency = 1
+						- (0.3 + 0.35 * ctx.power + 0.35 * ctx.brake) * math.sin(phase * math.pi)
 				end
 			end
 		end,

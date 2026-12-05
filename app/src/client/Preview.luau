@@ -2,6 +2,7 @@
 local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
 local buildMascot = require(script.Parent.Mascots)
 local buildBalloons = require(script.Parent.Balloons)
+local EmoteArt = require(script.Parent.EmoteArt)
 local Emotes = require(script.Parent.Emotes)
 local Screen = require(script.Parent.Screen)
 local Art = require(script.Parent.World.Art)
@@ -10,6 +11,56 @@ local Ui = require(script.Parent.Ui)
 local Preview = { emoteMascot = "Capybara" }
 type Entry = { owner: GuiObject, root: Frame, scroll: ScrollingFrame?, tick: (number) -> () }
 local entries: { [Frame]: Entry } = {}
+local CARD_SWAY = 4
+local CARD_SWEEP = math.sin(math.rad(CARD_SWAY))
+local CARD_FILL = 0.85
+local CARD_MARGIN = 2
+
+-- Measure the posed pixels in model space before the card applies its own scale.
+-- Showcase bounds include space for flight effects and leave long idle wings undersized.
+local function idleArtBounds(model: Frame): Rect
+	local left, top, right, bottom = math.huge, math.huge, -math.huge, -math.huge
+	local function visit(frame: Frame, origin: Vector2, parentSize: Vector2, xAxis: Vector2, yAxis: Vector2)
+		if not frame.Visible then
+			return
+		end
+		local position, size = frame.Position, frame.Size
+		local offset = Vector2.new(position.X.Offset, position.Y.Offset)
+			+ parentSize * Vector2.new(position.X.Scale, position.Y.Scale)
+		local dimensions = Vector2.new(size.X.Offset, size.Y.Offset)
+			+ parentSize * Vector2.new(size.X.Scale, size.Y.Scale)
+		local zoom = frame:FindFirstChildOfClass("UIScale")
+		local scale = if zoom then zoom.Scale else 1
+		local angle = math.rad(frame.Rotation)
+		local cos, sin = math.cos(angle), math.sin(angle)
+		local x = (xAxis * cos + yAxis * sin) * scale
+		local y = (yAxis * cos - xAxis * sin) * scale
+		local pivot = offset + dimensions * (Vector2.new(0.5, 0.5) - frame.AnchorPoint) * scale
+		local center = origin + xAxis * pivot.X + yAxis * pivot.Y
+		if frame.BackgroundTransparency < 1 then
+			local halfX = (math.abs(x.X) * dimensions.X + math.abs(y.X) * dimensions.Y) / 2
+			local halfY = (math.abs(x.Y) * dimensions.X + math.abs(y.Y) * dimensions.Y) / 2
+			left, right = math.min(left, center.X - halfX), math.max(right, center.X + halfX)
+			top, bottom = math.min(top, center.Y - halfY), math.max(bottom, center.Y + halfY)
+		end
+		local corner = center - (x * dimensions.X + y * dimensions.Y) / 2
+		for _, child in frame:GetChildren() do
+			if child:IsA("Frame") then
+				visit(child, corner, dimensions, x, y)
+			end
+		end
+	end
+	visit(model, Vector2.zero, Vector2.one, Vector2.new(1, 0), Vector2.new(0, 1))
+	return Rect.new(left, top, right, bottom)
+end
+
+local function fitMascotTile(bounds: Rect, size: Vector2): (number, Vector2)
+	local available = size - Vector2.one * (2 * CARD_MARGIN)
+	local sweptWidth = bounds.Width + bounds.Height * CARD_SWEEP
+	local sweptHeight = bounds.Height + bounds.Width * CARD_SWEEP
+	local scale = math.min(available.X / sweptWidth, available.Y / sweptHeight) * CARD_FILL
+	return scale, (bounds.Min + bounds.Max) * (scale / 2)
+end
 
 local icons: { [string]: { string } } = {
 	ExtraBalloon = { ".ggg.", "ggggg", "ggggg", ".ggg.", "..g..", "..w..", "...w." },
@@ -30,6 +81,15 @@ local function icon(parent: Frame, id: string)
 		end
 	end
 end
+local function register(root: Frame, owner: GuiObject, tick: (number) -> ())
+	local scroll = root:FindFirstAncestorWhichIsA("ScrollingFrame") :: ScrollingFrame?
+	entries[root] = { owner = owner, root = root, scroll = scroll, tick = tick }
+	root.Destroying:Once(function()
+		entries[root] = nil
+	end)
+	tick(0)
+end
+
 function Preview.add(parent: Instance, owner: GuiObject, kind: string, id: string, position: UDim2)
 	local root = Screen.frame(parent, { Size = UDim2.fromOffset(1, 1), Position = position })
 	local content = Screen.frame(root, { Size = UDim2.fromOffset(1, 1) })
@@ -61,7 +121,7 @@ function Preview.add(parent: Instance, owner: GuiObject, kind: string, id: strin
 		tickFrame = function(dt)
 			t += dt
 			animate(dt, "idle")
-			content.Rotation = math.sin(t * 1.6) * 4
+			content.Rotation = math.sin(t * 1.6) * CARD_SWAY
 		end
 	elseif kind == "Skin" then
 		Ui.make("UIScale", { Scale = 0.45, Parent = content })
@@ -90,13 +150,46 @@ function Preview.add(parent: Instance, owner: GuiObject, kind: string, id: strin
 			content.Rotation = math.sin(t) * 4
 		end
 	end
-	local scroll = root:FindFirstAncestorWhichIsA("ScrollingFrame") :: ScrollingFrame?
-	entries[root] = { owner = owner, root = root, scroll = scroll, tick = tickFrame }
-	root.Destroying:Once(function()
-		entries[root] = nil
-	end)
-	tickFrame(0)
+	register(root, owner, tickFrame)
 end
+
+function Preview.addMascotTile(card: GuiObject, owner: GuiObject, id: string, emoteId: string?): Frame
+	-- Reserve the space between the perk badge and the name row for the art.
+	local top, height = 17, 45
+	local width = card.Size.X.Offset
+	local viewport = Screen.frame(card, {
+		Name = "MascotIcon",
+		Position = UDim2.fromOffset(0, top),
+		Size = UDim2.new(1, 0, 0, height),
+		ClipsDescendants = true,
+		Active = false,
+		Interactable = false,
+	})
+	local root = Screen.frame(viewport, {
+		Size = UDim2.fromOffset(1, 1),
+		Position = UDim2.fromScale(0.5, 0.5),
+		AnchorPoint = Vector2.new(0.5, 0.5),
+	})
+	local content = Screen.frame(root, { Size = UDim2.fromOffset(1, 1) })
+	local _, animate = buildMascot(content, id)
+	animate(0, "idle")
+	if emoteId then
+		EmoteArt.draw(content, emoteId)(0.3)
+	end
+	local scale, center = fitMascotTile(idleArtBounds(content), Vector2.new(width, height))
+	content.Position = UDim2.fromOffset(0.5 - center.X, 0.5 - center.Y)
+	Ui.make("UIScale", { Scale = scale, Parent = content })
+	if not emoteId then
+		-- Keep the idle silhouette readable while the centered card portrait sways.
+		local t = 0
+		register(root, owner, function(dt)
+			t += dt
+			root.Rotation = if Screen.reduceMotion then 0 else math.sin(t * 1.6) * CARD_SWAY
+		end)
+	end
+	return viewport
+end
+
 function Preview.update(dt: number)
 	for _, entry in entries do
 		if entry.owner.Visible then

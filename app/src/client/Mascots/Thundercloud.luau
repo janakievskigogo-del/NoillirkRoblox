@@ -32,5 +32,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			bolt.Position = UDim2.fromOffset(-4, 2 + 2 * math.sin(t * 5))
 			Pixel.fade(glow, 0.5 + 0.5 * math.cos(t * 7))
 			model.Rotation = math.sin(t * 2.5) * 3 + flinch * 10
-		end)
+		end, { model = model, crouch = 5, rise = 4, pitch = -2, stopPitch = -8 })
 end

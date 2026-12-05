@@ -1,0 +1,2919 @@
+Reading additional input from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: C:\MONEY\NoillirkRoblox\app
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a23340-2e7e-7772-857b-89dfa2dd825e
+--------
+user
+Read docs/CODEX_GOAL_8.md. Implement ONLY Part A. Another worker is implementing Part B1 in this same checkout right now: never edit files Part A does not own, never revert changes you did not make. Run the gates and finish with a summary of changed files and gate results.
+codex
+I’ll read the goal and check the working tree, then implement Part A within its file boundaries and run the specified gates.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw -LiteralPath docs/CODEX_GOAL_8.md' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 328ms:
+# CODEX GOAL 8 â€” Percentile calibration, CREATE A ROOM polish, sculpted feathered wings, showpiece remodels
+
+Game title is always **Noillirk**. Never run rojo. Only touch files under `app/`. Keep `--!strict`, tabs, house helpers
+(`Screen.*`, `Ui.make`, `Theme`, `Pixel.*`, `Spectacles/Kit`). All art ORIGINAL. Smallest complete diff. Edit ONLY the
+files your part owns; never revert changes you did not make. Finish by running `stylua src tests`,
+`stylua --check src tests`, `selene src` and every `tests/*.spec.luau` with lune, and report results verbatim.
+
+## Part A â€” percentile + CREATE A ROOM
+Owns: `src/shared/Percentile.luau`, `tests/Percentile.spec.luau`, the percentile lines in `src/server/RoundService.luau`
+(`results()` only), `src/client/Screens/Multiplayer.luau` (CREATE A ROOM view only), `src/client/Screens/Results.luau`
+(only if the bell-curve marker needs it).
+
+1. Today `Percentile.calculate(altitude, mean, sd)` gives 99% for a 940/1,500 Classic run. Replace the ranking basis with
+   **score efficiency** `f = score / (prompts * 100)` (prompts = prompts actually played; Daily = 7; Endless and Ranked use
+   prompts played too). Map `f` through piecewise-linear anchors
+   `(0,10) (0.35,38) (0.55,60) (0.65,72) (0.75,82) (0.85,92) (0.93,96) (1,99)` â†’ integer percentile clamped 1..99.
+   Return the matching `z` (inverse normal CDF of percentile/100, clamped -3..3; Acklam or a bisection over the existing
+   CDF is fine) so the existing cyan curve and coral `YOU` marker sit at the right spot. Keep the old altitude function
+   only if something else still calls it; otherwise delete it and the now-unused `Config.Percentile` table.
+2. Spec: 940/1500 â†’ 60..72; 500/1500 â†’ â‰¤38 band edge behaviour; 1200/1500 (0.8) â†’ 82..92; 1450/1500 â†’ 96..99;
+   0 â†’ 10; z monotonic in f.
+3. CREATE A ROOM (`Multiplayer.luau`): 12 px gaps between every PROMPTS PER CLIMB button (both axes), between PUBLIC and
+   PRIVATE, and between `OPEN â€¦ ROOM` and `â—„ BACK TO ROOMS`; every button â‰¥ 44x44 and still fits at 375 px wide. Add a
+   live seconds badge right of the slider: layout `[âˆ’] [track] [+] [30s]`, badge ~64x44 dark navy pill, 2 px cyan
+   (`#5CE1E6`) stroke, bold cyan monospace `{seconds}s`, `TextWrapped = false` + `UITextSizeConstraint`; it updates on
+   every drag move and every âˆ’/+ press (hook `setSeconds`).
+
+## Part B1 â€” sculpted feathered wings (all winged mascots)
+Owns: new `src/client/Spectacles/Feathers.luau`, `src/client/Spectacles/Kit.luau`, `src/client/MascotSpectacle.luau`,
+and the Spectacles + Mascots files for Phoenix, GoldenEagle, Stork, Macaw, Owl, PrismOwl, Albatross, Bumblebee, Monarch,
+Dragonfly. Do NOT touch SkyWhale, BoneDragon, StarAngler, NoillirkPrime, AstralSovereign (Part B2 owns those).
+
+1. `Feathers.luau` public API (Part B2 will call it exactly like this):
+   ```lua
+   export type Palette = { core: Color3, mid: Color3, tip: Color3, quill: Color3, outline: Color3? }
+   export type WingOptions = { span: number, rows: number?, side: number, palette: Palette, glow: number?, tattered: boolean? }
+   Feathers.wing(parent: Instance, x: number, y: number, options: WingOptions) -> Wing   -- side = -1 left, 1 right
+   Feathers.pose(wing: Wing, shoulder: number, wrist: number, lag: number) -> ()      -- degrees; lag 0..1 trailing
+   Feathers.insect(parent, x, y, options: { side: number, length: number, width: number, color: Color3, vein: Color3, pattern: string? }) -> Wing
+   ```
+   A wing = shoulder pivot â†’ arm segment â†’ wrist pivot (two joints). Three tiers: short rounded **coverts** at the
+   shoulder, medium **secondaries** along the arm, long tapered **primaries** fanning from the wrist with notched tips.
+   Each feather: rounded tapered body (UICorner), multi-stop `UIGradient` coreâ†’midâ†’tip, a thin lighter **rachis** line
+   down its length, 2â€“3 short barb notches, 1 px dark `UIStroke` outline (Transparency ~0.3). Overlap so it reads as
+   one sculpted wing, not a fan of paddles. `pose` rotates shoulder and wrist and gives each primary a small trailing
+   lag. Reduce Motion: static spread pose.
+2. Replace every flat paddle / fan-blade / stick-arrow wing in the owned spectacles with `Feathers.wing` (birds,
+   phoenix) or `Feathers.insect` (Bumblebee fast translucent blur pair, Monarch patterned orange-black rounded wings
+   with white dots, Dragonfly 4 slim veined iridescent wings). Upstroke sweep / downstroke spread with feather lag;
+   shed feathers / embers / pollen from the pool.
+3. Budget in `MascotSpectacle`/`Kit`: pooled particle sprites â‰¤ 65 active per stage (raise the old 34/60 caps
+   accordingly), no `Instance.new` in step functions, wings built once. Keep each spectacle under ~260 total instances.
+4. Delete `Kit.featherWing`/`Kit.flapWing` once nothing uses them (B2 recipes still using them will be migrated by B2;
+   if any B2-owned file still references them when you finish, keep them and say so).
+
+## Part B2 â€” Sky Whale, Bone Dragon, Star Angler, True Noillirk (runs AFTER B1; use `Feathers.luau`)
+Owns: Spectacles + Mascots files for SkyWhale, BoneDragon, StarAngler, NoillirkPrime, AstralSovereign;
+`src/client/Banner.luau`; `src/client/Mascot.luau`; `src/shared/Config.luau` (add optional mascot `stageScale`).
+
+1. Per-mascot `stageScale` in Config (SkyWhale 1.7, StarAngler 1.4, NoillirkPrime 1.3, AstralSovereign 1.3) applied by
+   `Mascot.luau` to the body AND its spectacle on stage and in ascents (not in Shop cards / banners / ruler).
+2. Sky Whale: ONE unified cosmic-blue body with a single wide crescent fluke (delete the second tail), grooved belly
+   ridges, pectoral fin, pixel outline. Spectacle: sinusoidal swim undulation, billowing golden-white cloud wakes,
+   expanding cyan-gold aurora pressure rings, starlight blowhole mist fountain, drifting motes.
+3. Bone Dragon: horned skull with glowing cyan eye sockets and hinged jaw, cervical vertebrae, curved ribcage, clawed
+   forelimbs, notched tail vertebrae, spiked tail tip â€” zero plain circles. Wings: skeletal finger bones lined with
+   tattered spectral-blue soul-flame feathers (`Feathers.wing{ tattered = true }`), layered ghost-blue flames, spirit
+   wisps, bone-ash embers.
+4. Star Angler: pulsing supernova lantern lure swinging on its esca stalk with a wide cyan-gold light cone; large
+   golden-cyan constellations behind it whose lines draw in sequentially, twinkle and slowly rotate; nebula currents
+   and starlight burst ripples. Must be unmistakable at a glance.
+5. Noillirk Prime: Ascended Royal Cosmic Sovereign â€” indigo & gold mantle, floating jeweled prismatic crown with light
+   beams, starlight eyes, grand multi-layer prismatic seraphim wings (Gold #FACC15 / Magenta #EC4899 / Cyan #38BDF8
+   gradients). CLIMB: counter-rotating golden astrolabe rings, multi-ribbon prismatic comet contrails, vertical aurora
+   pillars, expanding starlight shockwave halos â€” full stage, clearly bigger than any OVER THE MOON spectacle.
+6. Astral Sovereign: Celestial Star-Cloaked Archon / astral phoenix-serpent â€” starry nebula cloak with constellation
+   brooches, halo crest, sweeping astral-nebula feathered wings full of twinkling stars, violet/cyan plumage. CLIMB:
+   dimensional star-rift behind it, prismatic star bursts, twin aurora-cyan & magenta nebula ribbons spiralling up,
+   orbiting mini stars/moons, nova flashes.
+7. Banners for NoillirkPrime and AstralSovereign: most ornate in the game â€” full-bleed animated nebula, golden-prismatic
+   comet waves, multi-colour twinkling starfield, ornate gold+prismatic crest border (UIStroke + corner star filigree),
+   a padded `TRUE NOILLIRK` crown pill that never clips the right edge, glowing prismatic-gold username readable at
+   375 px. Use the existing shared animator; honour Reduce Motion.
+8. Same budget rules as B1 (â‰¤ 65 active pooled sprites, no per-frame allocation, Reduce Motion static pose).
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git status --short; rg --files -g AGENTS.md -g '*toml' -g 'package.json' -g '*8*' " in C:\MONEY\NoillirkRoblox\app
+ succeeded in 140ms:
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+A  docs/CODEX_GOAL_8.md
+?? ../.claude/settings.local.json
+?? ../checks/__pycache__/
+?? ../checks/codex-goal7-A.log
+?? ../checks/codex-goal7-A2.log
+?? ../checks/codex-goal7-A3.log
+?? ../checks/codex-goal7-B.log
+?? ../checks/codex-goal7-B2.log
+?? ../checks/codex-goal7-fix.log
+?? ../checks/codex-goal7-review.log
+?? ../checks/codex-goal8-A.log
+?? ../checks/codex-goal8-B1.log
+?? ../checks/round-0/batch-connect.json
+?? ../checks/round-0/batch-probe.json
+?? ../checks/round-0/batch-state.json
+?? ../checks/round-0/mcp-connect.json
+?? ../checks/round-0/mcp-connect.stderr.log
+?? ../checks/round-0/mcp-probe.json
+?? ../checks/round-0/mcp-probe.stderr.log
+?? ../checks/round-0/mcp-state.stderr.log
+?? ../checks/round-0/state-raw.txt
+?? ../checks/round-0/studio-state.json
+?? ../checks/round-1/
+?? ../checks/round-2/sync_studio.py
+?? ../checks/studio_mcp.py
+selene.toml
+stylua.toml
+rokit.toml
+docs\CODEX_GOAL_8.md
+tools\prompt_spec\08_animals.tsv
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n 'Percentile|function.*results|promptsPlayed' src tests; Get-Content -LiteralPath src/shared/Percentile.luau, tests/Percentile.spec.luau" in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command stylua, selene, lune | Select-Object Name, Source; rg --files tests; Get-Content -Encoding utf8 -LiteralPath docs/CODEX_GOAL_8.md -TotalCount 29; Get-ChildItem -Force -Name' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 283ms:
+src\shared\Config.luau:41:	Percentile = {
+tests\Percentile.spec.luau:2:local Percentile = require("../src/shared/Percentile")
+tests\Percentile.spec.luau:4:local function check(altitude: number, expectedPercentile: number, expectedZ: number)
+tests\Percentile.spec.luau:5:	local percentile, z = Percentile.calculate(altitude, 5000, 1000)
+tests\Percentile.spec.luau:7:		percentile == expectedPercentile and z == expectedZ,
+tests\Percentile.spec.luau:22:print("Percentile: all checks pass")
+src\shared\Percentile.luau:2:local Percentile = {}
+src\shared\Percentile.luau:5:function Percentile.calculate(altitude: number, mean: number, sd: number): (number, number)
+src\shared\Percentile.luau:6:	assert(sd > 0, "Percentile standard deviation must be positive")
+src\shared\Percentile.luau:17:return Percentile
+src\server\RoundService.luau:15:local Percentile = require(Shared.Percentile)
+src\server\RoundService.luau:910:local function results(room: Room)
+src\server\RoundService.luau:918:	local curve = Config.Percentile[mode] or Config.Percentile.PARTY
+src\server\RoundService.luau:945:		local percentile, z = Percentile.calculate(state.altitude, curve.mean, curve.sd)
+src\client\Screens\Results.luau:76:	section.Name = "Percentile"
+--!strict
+local Percentile = {}
+
+-- Standard normal CDF using Abramowitz and Stegun 26.2.17.
+function Percentile.calculate(altitude: number, mean: number, sd: number): (number, number)
+	assert(sd > 0, "Percentile standard deviation must be positive")
+	local z = math.clamp((altitude - mean) / sd, -3, 3)
+	local t = 1 / (1 + 0.2316419 * math.abs(z))
+	local polynomial = (
+		(((1.330274429 * t - 1.821255978) * t + 1.781477937) * t - 0.356563782) * t + 0.319381530
+	) * t
+	local tail = polynomial * math.exp(-0.5 * z * z) / math.sqrt(2 * math.pi)
+	local probability = if z < 0 then tail else 1 - tail
+	return math.clamp(math.round(probability * 100), 0, 99), z
+end
+
+return Percentile
+--!strict
+local Percentile = require("../src/shared/Percentile")
+
+local function check(altitude: number, expectedPercentile: number, expectedZ: number)
+	local percentile, z = Percentile.calculate(altitude, 5000, 1000)
+	assert(
+		percentile == expectedPercentile and z == expectedZ,
+		`{altitude} m gave percentile {percentile}, z={z}`
+	)
+end
+
+check(0, 0, -3)
+check(3000, 2, -2)
+check(4000, 16, -1)
+check(4500, 31, -0.5)
+check(5000, 50, 0)
+check(5500, 69, 0.5)
+check(6000, 84, 1)
+check(7000, 98, 2)
+check(25000, 99, 3)
+
+print("Percentile: all checks pass")
+
+ succeeded in 390ms:
+
+tests\Scoring.spec.luau
+tests\Ranked.spec.luau
+tests\Prompts.spec.luau
+tests\Percentile.spec.luau
+tests\FuzzyMatcher.spec.luau
+tests\Daily.spec.luau
+tests\Catalog.spec.luau
+Name       Source                              
+----       ------                              
+stylua.exe C:\Users\janak\.rokit\bin\stylua.exe
+selene.exe C:\Users\janak\.rokit\bin\selene.exe
+lune.exe   C:\Users\janak\.rokit\bin\lune.exe  
+# CODEX GOAL 8 — Percentile calibration, CREATE A ROOM polish, sculpted feathered wings, showpiece remodels
+
+Game title is always **Noillirk**. Never run rojo. Only touch files under `app/`. Keep `--!strict`, tabs, house helpers
+(`Screen.*`, `Ui.make`, `Theme`, `Pixel.*`, `Spectacles/Kit`). All art ORIGINAL. Smallest complete diff. Edit ONLY the
+files your part owns; never revert changes you did not make. Finish by running `stylua src tests`,
+`stylua --check src tests`, `selene src` and every `tests/*.spec.luau` with lune, and report results verbatim.
+
+## Part A — percentile + CREATE A ROOM
+Owns: `src/shared/Percentile.luau`, `tests/Percentile.spec.luau`, the percentile lines in `src/server/RoundService.luau`
+(`results()` only), `src/client/Screens/Multiplayer.luau` (CREATE A ROOM view only), `src/client/Screens/Results.luau`
+(only if the bell-curve marker needs it).
+
+1. Today `Percentile.calculate(altitude, mean, sd)` gives 99% for a 940/1,500 Classic run. Replace the ranking basis with
+   **score efficiency** `f = score / (prompts * 100)` (prompts = prompts actually played; Daily = 7; Endless and Ranked use
+   prompts played too). Map `f` through piecewise-linear anchors
+   `(0,10) (0.35,38) (0.55,60) (0.65,72) (0.75,82) (0.85,92) (0.93,96) (1,99)` → integer percentile clamped 1..99.
+   Return the matching `z` (inverse normal CDF of percentile/100, clamped -3..3; Acklam or a bisection over the existing
+   CDF is fine) so the existing cyan curve and coral `YOU` marker sit at the right spot. Keep the old altitude function
+   only if something else still calls it; otherwise delete it and the now-unused `Config.Percentile` table.
+2. Spec: 940/1500 → 60..72; 500/1500 → ≤38 band edge behaviour; 1200/1500 (0.8) → 82..92; 1450/1500 → 96..99;
+   0 → 10; z monotonic in f.
+3. CREATE A ROOM (`Multiplayer.luau`): 12 px gaps between every PROMPTS PER CLIMB button (both axes), between PUBLIC and
+   PRIVATE, and between `OPEN … ROOM` and `◄ BACK TO ROOMS`; every button ≥ 44x44 and still fits at 375 px wide. Add a
+   live seconds badge right of the slider: layout `[−] [track] [+] [30s]`, badge ~64x44 dark navy pill, 2 px cyan
+   (`#5CE1E6`) stroke, bold cyan monospace `{seconds}s`, `TextWrapped = false` + `UITextSizeConstraint`; it updates on
+   every drag move and every −/+ press (hook `setSeconds`).
+
+## Part B1 — sculpted feathered wings (all winged mascots)
+Owns: new `src/client/Spectacles/Feathers.luau`, `src/client/Spectacles/Kit.luau`, `src/client/MascotSpectacle.luau`,
+build
+docs
+src
+tests
+tools
+.gitignore
+.styluaignore
+default.project.json
+rokit.toml
+selene.toml
+sourcemap.json
+stylua.toml
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -LiteralPath src/client/Screens/Multiplayer.luau' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 256ms:
+--!strict
+-- PLAY TOGETHER: full-screen multiplayer lobby over the scenery. ROOMS (create, join by code, quick join,
+-- open public rooms busiest first), LEADERBOARD and RANKED (1v1 queue) tabs, plus a CREATE A ROOM view.
+-- The server validates every action; the client only pre-checks input.
+
+local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local Shared = game:GetService("ReplicatedStorage").Shared
+local Config = require(Shared.Config)
+local RunSettings = require(Shared.RunSettings)
+local Theme = require(Shared.Theme)
+local Screen = require(script.Parent.Parent.Screen)
+local Ui = require(script.Parent.Parent.Ui)
+local Toolbar = require(script.Parent.Toolbar)
+local RankedUi = require(script.Parent.RankedUi)
+local Ranked = require(Shared.Ranked)
+
+export type Context = {
+	info: { [string]: any },
+	profile: { [string]: any },
+	lastCode: string?,
+	quickJoin: () -> (),
+	create: (length: number, seconds: number, private: boolean) -> (),
+	joinCode: (string) -> (),
+	joinRoom: (number) -> (),
+	findMatch: () -> (),
+	cancelQueue: () -> (),
+	queue: { since: number }?,
+	tab: string?,
+	shop: () -> (),
+	sound: () -> (),
+}
+
+local Multiplayer = {}
+local refresher: ((info: { [string]: any }) -> ())? = nil
+local rankedRefresher: (() -> ())? = nil
+
+local function text(parent: Instance, value: string, props: { [string]: any }?): TextLabel
+	local values: { [string]: any } = {
+		Size = UDim2.new(1, 0, 0, 20),
+		TextColor3 = Color3.new(1, 1, 1),
+		Font = Theme.Mono,
+		MaxTextSize = 13,
+	}
+	for key, v in (props or {}) :: { [string]: any } do
+		values[key] = v
+	end
+	local label = Screen.label(parent, value, values)
+	-- Text-only contrast. A UIStroke here would draw a thin box around the label bounds,
+	-- which is exactly what this screen must not have.
+	label.TextStrokeColor3 = Color3.fromHex("#0D1320")
+	label.TextStrokeTransparency = 0.55
+	return label
+end
+
+local function primary(
+	parent: Instance,
+	value: string,
+	action: () -> (),
+	props: { [string]: any }?
+): TextButton
+	local values: { [string]: any } = { Size = UDim2.new(1, 0, 0, 50), Font = Theme.Title }
+	for key, v in (props or {}) :: { [string]: any } do
+		values[key] = v
+	end
+	local button = Screen.button(parent, value, action, values)
+	Screen.buttonColors(button, Theme.LobbyCoral, Color3.new(1, 1, 1))
+	return button
+end
+
+-- Soft rounded card over the scenery: a translucent navy fill, no outline and no divider.
+local function card(parent: Instance, props: { [string]: any }?): Frame
+	local frame = Screen.frame(parent, props)
+	frame.BackgroundColor3 = Theme.LobbyNavy
+	frame.BackgroundTransparency = if props and props.BackgroundTransparency ~= nil
+		then props.BackgroundTransparency
+		else 0.35
+	Ui.corner(10).Parent = frame
+	return frame
+end
+
+-- Section header over the scenery: crisp bold body font in coral. The blocky title font is
+-- too thin at 15-16px once a dark text stroke is added, so headers stay stroke-free.
+local function header(parent: Instance, value: string, props: { [string]: any }?): TextLabel
+	local values: { [string]: any } = {
+		Size = UDim2.new(1, 0, 0, 24),
+		Font = Theme.BodyBold,
+		MaxTextSize = 15,
+		TextColor3 = Theme.LobbyCoral,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextStrokeTransparency = 1,
+	}
+	for key, v in (props or {}) :: { [string]: any } do
+		values[key] = v
+	end
+	return text(parent, value, values)
+end
+
+function Multiplayer.open(parent: Instance, close: () -> (), context: Context): Frame
+	local root = Screen.frame(parent, {
+		Name = "Multiplayer",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = Theme.LobbyNavy,
+		BackgroundTransparency = 0.45,
+		Active = true,
+		ZIndex = 50,
+	})
+
+	-- Top bar.
+	local corner = Screen.frame(root, { Name = "TopLeft" })
+	local pill = Screen.panel(
+		corner,
+		{ Size = UDim2.fromOffset(110, 44), BackgroundColor3 = Theme.LobbyNavy },
+		Theme.LobbyCyan
+	)
+	Toolbar.symbol(pill, "Feather", Theme.Gold, UDim2.new(0, 18, 0.5, 0))
+	text(pill, Screen.format((context.profile and context.profile.feathers) or 0), {
+		Position = UDim2.fromOffset(32, 0),
+		Size = UDim2.new(1, -38, 1, 0),
+		MaxTextSize = 14,
+	})
+	local shop = Screen.button(
+		corner,
+		"SHOP",
+		context.shop,
+		{ Position = UDim2.fromOffset(116, 0), Size = UDim2.fromOffset(70, 44) }
+	)
+	Screen.buttonColors(shop, Theme.LobbyCoral, Color3.new(1, 1, 1))
+	local sound = Toolbar.control(root, "Sound", context.sound)
+	sound.AnchorPoint = Vector2.new(1, 0)
+
+	local column = Screen.frame(root, { Name = "Column", AnchorPoint = Vector2.new(0.5, 0) })
+	local title = text(column, "PLAY TOGETHER", {
+		Size = UDim2.new(1, 0, 0, 34),
+		Font = Theme.Title,
+		MaxTextSize = 30,
+		TextColor3 = Theme.LobbyCoral,
+	})
+	local subtitle = text(column, "Everyone answers the same prompt on the same clock.", {
+		Position = UDim2.fromOffset(0, 36),
+		Size = UDim2.new(1, 0, 0, 18),
+		MaxTextSize = 13,
+		TextColor3 = Color3.new(1, 1, 1),
+	})
+
+	-- Main view: player name, tabs, rooms / leaderboard.
+	local main = Screen.frame(
+		column,
+		{ Name = "Main", Position = UDim2.fromOffset(0, 62), Size = UDim2.new(1, 0, 1, -62) }
+	)
+	local nameBox = card(main, { Size = UDim2.new(1, 0, 0, 44) })
+	text(nameBox, "PLAYING AS", {
+		Position = UDim2.fromOffset(10, 0),
+		Size = UDim2.fromScale(0.35, 1),
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextColor3 = Theme.LobbyCoral,
+		MaxTextSize = 12,
+	})
+	-- The Roblox username, so a friend can find the exact account in the room.
+	text(nameBox, Players.LocalPlayer.Name, {
+		Position = UDim2.fromScale(0.35, 0),
+		Size = UDim2.new(0.65, -10, 1, 0),
+		TextXAlignment = Enum.TextXAlignment.Right,
+		Font = Theme.Title,
+		MaxTextSize = 16,
+	})
+	local tabRow = Screen.frame(main, { Position = UDim2.fromOffset(0, 52), Size = UDim2.new(1, 0, 0, 44) })
+	local roomsTab = Screen.button(tabRow, "ROOMS", function() end, { Name = "RoomsTab" })
+	local boardTab = Screen.button(tabRow, "LEADERBOARD", function() end, { Name = "LeaderboardTab" })
+	local rankedTab = Screen.button(tabRow, "RANKED", function() end, { Name = "RankedTab" })
+	Screen.columns(tabRow, { roomsTab, boardTab, rankedTab }, 8)
+	local body = Screen.scroll(main, UDim2.new(1, 0, 1, -104), UDim2.fromOffset(0, 104))
+	Screen.stack(body, 2, 8)
+
+	-- Create view.
+	local create = Screen.frame(column, {
+		Name = "Create",
+		Position = UDim2.fromOffset(0, 62),
+		Size = UDim2.new(1, 0, 1, -62),
+		Visible = false,
+	})
+	local createScroll = Screen.scroll(create, UDim2.fromScale(1, 1))
+	Screen.stack(createScroll, 2, 8)
+
+	local tab = context.tab or "rooms"
+	local info = context.info
+	local board = "altitude"
+	local showRewards = false
+	local cleanup: (() -> ())? = nil
+
+	local function paintTabs()
+		for name, button in { rooms = roomsTab, board = boardTab, ranked = rankedTab } do
+			Screen.buttonColors(
+				button,
+				if tab == name then Theme.LobbyCyan else Theme.LobbyNavy,
+				if tab == name then Theme.LobbyNavy else Theme.InkOnDark
+			)
+		end
+	end
+
+	local renderBody: () -> ()
+	function renderBody()
+		if cleanup then
+			cleanup()
+			cleanup = nil
+		end
+		for _, child in body:GetChildren() do
+			if child:IsA("GuiObject") then
+				child:Destroy()
+			end
+		end
+		paintTabs()
+		if tab == "ranked" then
+			cleanup = RankedUi.tab(body, {
+				ranked = context.profile and context.profile.ranked,
+				queue = context.queue,
+				showRewards = showRewards,
+				findMatch = context.findMatch,
+				cancel = context.cancelQueue,
+				toggleRewards = function()
+					showRewards = not showRewards
+					renderBody()
+				end,
+				primary = primary,
+			})
+			return
+		end
+		if tab == "board" then
+			local switch = Screen.row(body, 44)
+			local altitudeButton = Screen.button(switch, "TOP ALTITUDES", function()
+				board = "altitude"
+				renderBody()
+			end, { Name = "TopAltitudes" })
+			local rankedButton = Screen.button(switch, "RANKED TOP 100", function()
+				board = "ranked"
+				renderBody()
+			end, { Name = "RankedTop" })
+			Screen.columns(switch, { altitudeButton, rankedButton }, 8)
+			for name, button in { altitude = altitudeButton, ranked = rankedButton } do
+				Screen.buttonColors(
+					button,
+					if board == name then Theme.LobbyCoral else Theme.LobbyNavy,
+					Color3.new(1, 1, 1)
+				)
+			end
+			local rows = ((info.boards or {}) :: any)[board] or {}
+			for rank, entry in rows do
+				local mine = entry.userId == Players.LocalPlayer.UserId
+				local row = card(
+					body,
+					{ Size = UDim2.new(1, -4, 0, 40), BackgroundTransparency = if mine then 0.1 else 0.35 }
+				)
+				row.Name = "Row" .. rank
+				text(row, tostring(rank), { Size = UDim2.fromOffset(40, 40), TextColor3 = Theme.LobbyCoral })
+				local nameLeft = 42
+				if board == "ranked" then
+					RankedUi.emblem(row, Ranked.tierIndex(entry.value), 33).Position = UDim2.fromOffset(42, 4)
+					nameLeft = 80
+				end
+				text(row, tostring(entry.name), {
+					Position = UDim2.fromOffset(nameLeft, 0),
+					Size = UDim2.new(1, -nameLeft - 128, 1, 0),
+					TextXAlignment = Enum.TextXAlignment.Left,
+					Font = Theme.BodyBold,
+					MaxTextSize = 16,
+					TextColor3 = if mine then Theme.Gold else Color3.new(1, 1, 1),
+				})
+				text(
+					row,
+					if board == "ranked"
+						then `{Screen.format(entry.value)} RP`
+						else `{Screen.format(entry.value)} m`,
+					{
+						AnchorPoint = Vector2.new(1, 0),
+						Position = UDim2.new(1, -8, 0, 0),
+						Size = UDim2.fromOffset(118, 40),
+					}
+				)
+			end
+			if #rows == 0 then
+				text(
+					body,
+					if board == "ranked"
+						then "No ranked matches this season yet. Win one to take #1."
+						else "No best altitudes yet.",
+					{ Size = UDim2.new(1, 0, 0, 44) }
+				)
+			end
+			return
+		end
+		primary(body, "CREATE A ROOM +", function()
+			main.Visible, create.Visible = false, true
+		end, { Name = "CreateRoom" })
+		header(body, "JOIN A PRIVATE ROOM")
+		local codeRow = Screen.row(body, 50)
+		local input = Ui.make("TextBox", {
+			Name = "CodeInput",
+			Parent = codeRow,
+			Size = UDim2.new(1, -96, 1, 0),
+			BackgroundColor3 = Theme.LobbyNavy,
+			BorderSizePixel = 0,
+			TextColor3 = Color3.new(1, 1, 1),
+			PlaceholderText = "6-digit code",
+			PlaceholderColor3 = Theme.MutedOnDark,
+			Text = "",
+			TextSize = 20,
+			Font = Theme.Mono,
+			ClearTextOnFocus = false,
+		}) :: TextBox
+		Ui.corner(8).Parent = input
+		Ui.stroke(Theme.LobbyCyan, 2).Parent = input
+		local problem =
+			text(body, "", { TextColor3 = Theme.Danger, TextXAlignment = Enum.TextXAlignment.Left })
+		input:GetPropertyChangedSignal("Text"):Connect(function()
+			local digits = input.Text:gsub("%D", ""):sub(1, 6)
+			if digits ~= input.Text then
+				input.Text = digits
+			end
+			problem.Text = ""
+		end)
+		local join = Screen.button(codeRow, "JOIN", function()
+			if #input.Text ~= 6 then
+				problem.Text = "Enter all six digits."
+				return
+			end
+			context.joinCode(input.Text)
+		end, {
+			Name = "JoinCode",
+			AnchorPoint = Vector2.new(1, 0),
+			Position = UDim2.fromScale(1, 0),
+			Size = UDim2.new(0, 88, 1, 0),
+		})
+		Screen.buttonColors(join, Theme.LobbyCyan, Theme.LobbyNavy)
+		if context.lastCode then
+			text(
+				body,
+				`Your last private code: {context.lastCode}`,
+				{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.new(1, 1, 1) }
+			)
+		end
+		header(body, "OPEN ROOMS")
+		local listed = 0
+		for _, room in info.rooms or {} do
+			listed += 1
+			local row = card(body, { Size = UDim2.new(1, -4, 0, 54) })
+			text(row, `{string.upper(room.host)}'S ROOM`, {
+				Position = UDim2.fromOffset(10, 6),
+				Size = UDim2.new(1, -200, 0, 22),
+				Font = Theme.Title,
+				TextXAlignment = Enum.TextXAlignment.Left,
+				MaxTextSize = 15,
+			})
+			text(row, `{room.length} prompts Â· {room.seconds}s each`, {
+				Position = UDim2.fromOffset(10, 28),
+				Size = UDim2.new(1, -200, 0, 18),
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextColor3 = Color3.new(1, 1, 1),
+				MaxTextSize = 12,
+			})
+			text(row, `{room.players}/{room.capacity} PLAYING`, {
+				AnchorPoint = Vector2.new(1, 0),
+				Position = UDim2.new(1, -100, 0, 0),
+				Size = UDim2.fromOffset(96, 54),
+				TextColor3 = Theme.LobbyCoral,
+				MaxTextSize = 12,
+			})
+			local roomId = room.id
+			local enter = Screen.button(row, "JOIN â–º", function()
+				context.joinRoom(roomId)
+			end, {
+				Name = "Join" .. roomId,
+				AnchorPoint = Vector2.new(1, 0.5),
+				Position = UDim2.new(1, -6, 0.5, 0),
+				Size = UDim2.fromOffset(88, 44),
+			})
+			Screen.buttonColors(enter, Theme.LobbyCoral, Color3.new(1, 1, 1))
+		end
+		if listed == 0 then
+			text(body, "No open rooms right now. Create one, or quick-join to start one.", {
+				Size = UDim2.new(1, 0, 0, 40),
+				TextWrapped = true,
+				TextColor3 = Color3.new(1, 1, 1),
+			})
+		end
+		local quick = Screen.button(
+			body,
+			"QUICK JOIN",
+			context.quickJoin,
+			{ Name = "QuickJoin", BackgroundColor3 = Theme.LobbyNavy }
+		)
+		Screen.accent(quick, Theme.LobbyCyan)
+	end
+
+	roomsTab.Activated:Connect(function()
+		tab = "rooms"
+		renderBody()
+	end)
+	boardTab.Activated:Connect(function()
+		tab = "board"
+		renderBody()
+	end)
+	rankedTab.Activated:Connect(function()
+		tab = "ranked"
+		renderBody()
+	end)
+
+	-- CREATE A ROOM: prompt count, round timer, public or private.
+	local length, seconds, private = 7, 25, false
+	text(
+		createScroll,
+		"CREATE A ROOM",
+		{ Size = UDim2.new(1, 0, 0, 28), Font = Theme.Title, MaxTextSize = 24 }
+	)
+	text(
+		createScroll,
+		"PROMPTS PER CLIMB",
+		{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Theme.LobbyCoral }
+	)
+	local lengthButtons: { [number]: TextButton } = {}
+	for rowIndex = 0, 1 do
+		local row = Screen.row(createScroll, 48)
+		local children: { GuiObject } = {}
+		for i = 1, 3 do
+			local value = RunSettings.RoomLengths[rowIndex * 3 + i]
+			local button = Screen.button(row, `{value}`, function()
+				length = value
+				for v, b in lengthButtons do
+					Screen.buttonColors(
+						b,
+						if v == length then Theme.LobbyCyan else Theme.LobbyNavy,
+						if v == length then Theme.LobbyNavy else Theme.InkOnDark
+					)
+				end
+			end, { Name = `Prompts{value}`, Font = Theme.Title })
+			lengthButtons[value] = button
+			table.insert(children, button)
+		end
+		Screen.columns(row, children, 6)
+	end
+	for v, b in lengthButtons do
+		Screen.buttonColors(
+			b,
+			if v == length then Theme.LobbyCyan else Theme.LobbyNavy,
+			if v == length then Theme.LobbyNavy else Theme.InkOnDark
+		)
+	end
+
+	text(
+		createScroll,
+		"SECONDS PER PROMPT",
+		{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Theme.LobbyCoral }
+	)
+	local sliderRow = Screen.row(createScroll, 48)
+	local minus = Screen.button(
+		sliderRow,
+		"âˆ’",
+		function() end,
+		{ Name = "Less", Size = UDim2.fromOffset(44, 44), BackgroundColor3 = Theme.LobbyNavy }
+	)
+	local plus = Screen.button(sliderRow, "+", function() end, {
+		Name = "More",
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.fromScale(1, 0),
+		Size = UDim2.fromOffset(44, 44),
+		BackgroundColor3 = Theme.LobbyNavy,
+	})
+	local track = Screen.panel(sliderRow, {
+		Name = "Track",
+		Position = UDim2.new(0, 52, 0.5, -5),
+		Size = UDim2.new(1, -104, 0, 10),
+		BackgroundColor3 = Theme.LobbyNavy,
+	}, Theme.PromptEdge)
+	track.Active = true
+	local fill = Screen.frame(
+		track,
+		{ Size = UDim2.fromScale(0.5, 1), BackgroundTransparency = 0, BackgroundColor3 = Theme.LobbyCyan }
+	)
+	local knob = Screen.panel(track, {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Size = UDim2.fromOffset(22, 22),
+		BackgroundColor3 = Color3.new(1, 1, 1),
+	}, Theme.LobbyNavy)
+	local start: TextButton
+	local function setSeconds(value: number)
+		seconds = math.clamp(math.round(value), RunSettings.MinSeconds, RunSettings.MaxSeconds)
+		local t = (seconds - RunSettings.MinSeconds) / (RunSettings.MaxSeconds - RunSettings.MinSeconds)
+		fill.Size = UDim2.fromScale(t, 1)
+		knob.Position = UDim2.fromScale(t, 0.5)
+		if start then
+			start.Text = `OPEN {if private then "PRIVATE" else "PUBLIC"} ROOM Â· {seconds}s`
+		end
+	end
+	minus.Activated:Connect(function()
+		setSeconds(seconds - 5)
+	end)
+	plus.Activated:Connect(function()
+		setSeconds(seconds + 5)
+	end)
+	local dragging = false
+	local function fromX(x: number)
+		local t = math.clamp((x - track.AbsolutePosition.X) / math.max(1, track.AbsoluteSize.X), 0, 1)
+		setSeconds(RunSettings.MinSeconds + t * (RunSettings.MaxSeconds - RunSettings.MinSeconds))
+	end
+	track.InputBegan:Connect(function(input)
+		if
+			input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.UserInputType == Enum.UserInputType.Touch
+		then
+			dragging = true
+			fromX(input.Position.X)
+		end
+	end)
+	local moveConnection = UserInputService.InputChanged:Connect(function(input)
+		if
+			dragging
+			and (
+				input.UserInputType == Enum.UserInputType.MouseMovement
+				or input.UserInputType == Enum.UserInputType.Touch
+			)
+		then
+			fromX(input.Position.X)
+		end
+	end)
+	local endConnection = UserInputService.InputEnded:Connect(function(input)
+		if
+			input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.UserInputType == Enum.UserInputType.Touch
+		then
+			dragging = false
+		end
+	end)
+	root.Destroying:Once(function()
+		moveConnection:Disconnect()
+		endConnection:Disconnect()
+	end)
+
+	text(
+		createScroll,
+		"WHO CAN JOIN",
+		{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Theme.LobbyCoral }
+	)
+	local accessRow = Screen.row(createScroll, 48)
+	local publicButton = Screen.button(accessRow, "PUBLIC", function() end, { Name = "Public" })
+	local privateButton = Screen.button(accessRow, "PRIVATE", function() end, { Name = "Private" })
+	Screen.columns(accessRow, { publicButton, privateButton }, 6)
+	local function paintAccess()
+		Screen.buttonColors(
+			publicButton,
+			if private then Theme.LobbyNavy else Theme.LobbyCyan,
+			if private then Theme.InkOnDark else Theme.LobbyNavy
+		)
+		Screen.buttonColors(
+			privateButton,
+			if private then Theme.LobbyCyan else Theme.LobbyNavy,
+			if private then Theme.LobbyNavy else Theme.InkOnDark
+		)
+		setSeconds(seconds)
+	end
+	publicButton.Activated:Connect(function()
+		private = false
+		paintAccess()
+	end)
+	privateButton.Activated:Connect(function()
+		private = true
+		paintAccess()
+	end)
+	text(createScroll, `Up to {Config.PartyCapacity} players. Private rooms get a six-digit code.`, {
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextColor3 = Color3.new(1, 1, 1),
+	})
+	start = primary(createScroll, "", function()
+		context.create(length, seconds, private)
+	end, { Name = "OpenRoom" })
+	Screen.button(createScroll, "â—„ BACK TO ROOMS", function()
+		main.Visible, create.Visible = true, false
+	end, { Name = "BackToRooms", BackgroundColor3 = Theme.LobbyNavy })
+	paintAccess()
+
+	-- Bottom: back to the solo lobby.
+	local solo = Screen.button(root, "â—„ CLIMB SOLO", close, {
+		Name = "ClimbSolo",
+		AnchorPoint = Vector2.new(0.5, 1),
+		Size = UDim2.fromOffset(240, 44),
+		BackgroundColor3 = Theme.LobbyNavy,
+	})
+
+	local function layout()
+		local size = root.AbsoluteSize
+		if size.X <= 0 then
+			return
+		end
+		local inset = GuiService:GetGuiInset()
+		local top = math.max(inset.Y, 60) + 8
+		corner.Position = UDim2.fromOffset(12, top)
+		corner.Size = UDim2.fromOffset(186, 44)
+		sound.Position = UDim2.new(1, -12, 0, top)
+		local width = math.min(size.X - 24, 440)
+		local narrow = size.X < 640
+		column.Position = UDim2.new(0.5, 0, 0, top + (if narrow then 52 else 0))
+		column.Size = UDim2.fromOffset(width, size.Y - top - (if narrow then 52 else 0) - 64)
+		solo.Position = UDim2.new(0.5, 0, 1, -10)
+		subtitle.Visible = not narrow
+		title.Visible = true
+	end
+	root:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+	layout()
+
+	renderBody()
+	refresher = function(latest)
+		info = latest
+		if main.Visible then
+			renderBody()
+		end
+	end
+	rankedRefresher = function()
+		if main.Visible and tab == "ranked" then
+			renderBody()
+		end
+	end
+	root.Destroying:Once(function()
+		refresher, rankedRefresher = nil, nil
+		if cleanup then
+			cleanup()
+		end
+	end)
+	return root
+end
+
+-- The queue and the ranked record change while the screen is open; re-render the RANKED tab.
+function Multiplayer.ranked()
+	if rankedRefresher then
+		rankedRefresher()
+	end
+end
+
+function Multiplayer.refresh(info: { [string]: any })
+	if refresher then
+		refresher(info)
+	end
+end
+
+return Multiplayer
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n 'function Screen\\.(row|columns|stack|label|button|panel|scroll)|function Ui\\.(corner|stroke)|Mono|LobbyCyan|LobbyNavy|Percentile' src/client/Screen.luau src/client/Ui.luau src/shared/Theme.luau src/shared/Config.luau; Get-Content -Encoding utf8 -LiteralPath src/client/Screens/Results.luau -TotalCount 180; Get-Content -LiteralPath .styluaignore, stylua.toml, rokit.toml" in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$lines = Get-Content -Encoding utf8 -LiteralPath src/server/RoundService.luau; $lines[865..1040]; rg -n '"'promptIndex|roundIndex|promptsPlayed|room\\.length|state\\.score|mode == \"DAILY\"|function.*end' src/server/RoundService.luau" in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short --untracked-files=all -- src tests; Get-ChildItem -Force -LiteralPath .. -Filter AGENTS.md; rg --files -g AGENTS.md --hidden src tests docs' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 288ms:
+
+local function finishRun(room: Room, player: Player, state: State): (number, boolean)
+	local first = room.standings[1]
+	local won = room.kind == "Party" and first ~= nil and state.score == first.score
+	local data = DataService.get(player)
+	if data and room.daily and data.daily.day == room.daily.day then
+		data.daily.done = true
+	end
+	local feathers = state.feathers + DataService.addFeathers(player, Config.RunFinishFeathers)
+	-- Feather perks pay a share of the run's climb and finish Feathers at the end.
+	local perk = state.perk
+	if perk and perk.feathers then
+		-- `feathers` already includes any 2x pass; halve the share so addFeathers doesn't double it twice.
+		local share = feathers * perk.feathers / (if DataService.hasPass(player, "DoubleCoins") then 2 else 1)
+		feathers += DataService.addFeathers(player, math.floor(share))
+	end
+	feathers += DataService.finishRun(player, room.settings.scoring, state.score, state.best, won)
+	return feathers, won
+end
+
+-- Ranked outcome for one climber: a forfeit decides it, otherwise the higher score wins.
+local function rankedOutcome(room: Room, player: Player): (string, number, string)
+	local opponent = { userId = 0, rp = Ranked.START_RP, name = "Opponent" }
+	for _, entry in room.ranked or {} do
+		if entry.userId ~= player.UserId then
+			opponent = { userId = entry.userId, rp = entry.rp, name = entry.name }
+		end
+	end
+	if room.forfeit then
+		return if room.forfeit == player then "loss" else "win", opponent.rp, opponent.name
+	end
+	local mine, theirs = 0, 0
+	for _, row in room.standings do
+		if row.userId == player.UserId then
+			mine = row.score
+		elseif row.userId == opponent.userId then
+			theirs = row.score
+		end
+	end
+	return if mine > theirs then "win" elseif mine < theirs then "loss" else "draw",
+		opponent.rp,
+		opponent.name
+end
+
+local function results(room: Room)
+	room.phase = "Results"
+	local mode: "DAILY" | "ENDLESS" | "PARTY" | "CLASSIC" | "RANKED" = if room.ranked
+		then "RANKED"
+		elseif room.daily then "DAILY"
+		elseif room.settings.length == 0 then "ENDLESS"
+		elseif room.kind == "Party" then "PARTY"
+		else "CLASSIC"
+	local curve = Config.Percentile[mode] or Config.Percentile.PARTY
+	for player in room.members do
+		local state = room.states[player]
+		if not state and room.ranked then
+			-- The opponent forfeited before the first prompt: still a ranked win.
+			state = newState(room, player)
+			room.states[player] = state
+		end
+		if not state then
+			continue
+		end
+		local rankedView: { [string]: any }? = nil
+		if room.ranked and not (room.rankedSettled or {})[player] then
+			local result, opponentRp, opponentName = rankedOutcome(room, player)
+			rankedView = RankedService.settle(player, opponentRp, result)
+			if rankedView then
+				rankedView.opponent = opponentName
+				rankedView.forfeit = room.forfeit ~= nil
+			end
+		end
+		local feathers, won = finishRun(room, player, state)
+		if rankedView then
+			won = rankedView.result == "win"
+			feathers += rankedView.feathers
+		end
+		local profile = DataService.get(player)
+		local prompts = if room.daily then room.round else #state.rounds
+		local percentile, z = Percentile.calculate(state.altitude, curve.mean, curve.sd)
+		state.view = {
+			mode = mode,
+			prompts = prompts,
+			maxScore = if mode == "ENDLESS" then nil else prompts * 100,
+			newBest = state.altitude > state.bestBeforeRun,
+			percentile = percentile,
+			percentileZ = z,
+			rounds = state.rounds,
+			milestones = state.milestones,
+			summit = state.summit,
+			spoilerSafe = room.daily == nil or room.daily.day ~= Daily.today(),
+			title = Scoring.titleFromCounts(room.settings.scoring, state.tierCounts),
+			score = state.score,
+			altitude = state.altitude,
+			bestAltitude = if profile then profile.bestAltitude else state.best,
+			tierCounts = state.tierCounts,
+			standings = if room.kind == "Party" then room.standings else nil,
+			outcomes = state.outcomes,
+			feathers = feathers,
+			won = won,
+			daily = room.daily ~= nil,
+			ranked = rankedView,
+		}
+		RankedService.publish(player)
+		send(room, player)
+		DataService.sendProfile(player)
+		task.defer(DataService.save, player)
+	end
+	local queued = {}
+	for player in room.members do
+		if not room.states[player] and not room.ranked then
+			table.insert(queued, player)
+		end
+	end
+	close(room)
+	for _, player in queued do
+		RoundService.join(player, "Party", room.settings)
+	end
+	RoundService.refreshHome()
+end
+
+local function play(room: Room)
+	if room.kind == "Party" then
+		waitFor(room, function()
+			return now() >= room.endsAt or room.forfeit ~= nil
+		end)
+	end
+	while
+		not room.closed
+		and not room.forfeit
+		and (room.settings.length == 0 or room.round < room.settings.length)
+	do
+		playRound(room)
+		if room.finish then
+			break
+		end
+	end
+	if not room.closed then
+		results(room)
+	end
+end
+
+function RoundService.join(player: Player, kind: any, rawSettings: any)
+	RankedService.cancel(player)
+	local settings = RunSettings.read(rawSettings)
+	if
+		not settings
+		or (kind ~= "Party" and kind ~= "Solo" and kind ~= "Private" and kind ~= "Public" and kind ~= "Daily")
+	then
+		return
+	end
+	-- Private and Public are custom rooms (their own prompt count and timer); Party is quick-join.
+	local isPrivate = kind == "Private"
+	local isCustom = isPrivate or kind == "Public"
+	if isCustom then
+		if not table.find(RunSettings.RoomLengths, settings.length) then
+			return
+		end
+		kind = "Party"
+	end
+	if not DataService.get(player) then
+		Remotes.Notice:FireClient(player, "Your profile is still loading. Try again in a moment.")
+		return
+	end
+	if rooms[player] then
+		return
+	end
+	if kind == "Daily" then
+		RoundService.joinDaily(player)
+		return
+	end
+	-- Quick-join: pick the highest-population open public room (under capacity), or create one.
+	local existing: Room? = nil
+	if kind == "Party" and not isCustom then
+		local bestCount = -1
+		for _, candidate in publicRooms do
+271:local function send(room: Room, player: Player)
+291:		payload.altitude, payload.score, payload.balloons = state.altitude, state.score, state.balloons
+317:			score = state.score,
+621:	state.score += points
+665:		data.daily.score, data.daily.altitude = state.score, state.altitude
+690:		score = state.score,
+713:			score = state.score,
+869:	local won = room.kind == "Party" and first ~= nil and state.score == first.score
+882:	feathers += DataService.finishRun(player, room.settings.scoring, state.score, state.best, won)
+958:			score = state.score,
+1183:		state.score, state.altitude, state.best = progress.score, progress.altitude, progress.altitude
+
+ succeeded in 320ms:
+src/shared/Theme.luau:31:	LobbyNavy = Color3.fromHex("#141E30"),
+src/shared/Theme.luau:33:	LobbyCyan = Color3.fromHex("#5CE1E6"),
+src/shared/Theme.luau:38:	Mono = Enum.Font.RobotoMono,
+src/shared/Config.luau:41:	Percentile = {
+src/client/Ui.luau:27:function Ui.corner(radius: number?): Instance
+src/client/Ui.luau:31:function Ui.stroke(color: Color3?, thickness: number?): Instance
+src/client/Screen.luau:21:function Screen.panel(parent: Instance, props: { [string]: any }?, edge: Color3?): Frame
+src/client/Screen.luau:30:function Screen.label(parent: Instance, text: string, props: { [string]: any }?): TextLabel
+src/client/Screen.luau:50:function Screen.button(
+src/client/Screen.luau:187:function Screen.buttonColors(button: TextButton, background: Color3, text: Color3)
+src/client/Screen.luau:200:function Screen.scroll(parent: Instance, size: UDim2, pos: UDim2?): ScrollingFrame
+src/client/Screen.luau:215:function Screen.stack(parent: Instance, padding: number?, gap: number?): UIListLayout
+src/client/Screen.luau:225:function Screen.row(parent: Instance, height: number): Frame
+src/client/Screen.luau:229:function Screen.columns(row: GuiObject, children: { GuiObject }, gap: number?)
+--!strict
+
+local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Shared = game:GetService("ReplicatedStorage").Shared
+local Scoring = require(Shared.Scoring)
+local Theme = require(Shared.Theme)
+local Bands = require(script.Parent.Parent.World.Bands)
+local Screen = require(script.Parent.Parent.Screen)
+local Ui = require(script.Parent.Parent.Ui)
+local RankedUi = require(script.Parent.RankedUi)
+local Toolbar = require(script.Parent.Toolbar)
+
+type RoundResult = { n: number, prompt: string, tier: string?, answer: string?, points: number }
+type Standing = { userId: number, name: string, rank: number, score: number, altitude: number }
+
+local Results = {}
+local ANSWER_BATCH_SIZE = 30
+local CYAN = Theme.LobbyCyan
+local PINK = Theme.LobbyCoral
+local PRISM = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromHex("#FACC15")),
+	ColorSequenceKeypoint.new(0.5, Color3.fromHex("#EC4899")),
+	ColorSequenceKeypoint.new(1, Color3.fromHex("#38BDF8")),
+})
+local TIER_LETTERS: { [string]: string } = {
+	Grounded = "G",
+	Treetop = "T",
+	Kite = "K",
+	["Cloud Nine"] = "C",
+	["Jet Stream"] = "J",
+	["Sky High"] = "S",
+	["Over the Moon"] = "O",
+	["True Noillirk"] = "N",
+}
+
+local function tierStrip(parent: Instance, rounds: { RoundResult }): { UIGradient }
+	local prisms: { UIGradient } = {}
+	local width = math.max(0, #rounds * 16 - 4)
+	local strip = Screen.scroll(parent, UDim2.new(1, 0, 0, 22))
+	strip.Name = "TierStrip"
+	strip.AutomaticCanvasSize = Enum.AutomaticSize.None
+	strip.CanvasSize = UDim2.fromOffset(width, 0)
+	strip.ScrollingDirection = Enum.ScrollingDirection.X
+	strip.ScrollBarThickness = 3
+	strip.Visible = #rounds > 0
+	local track = Screen.frame(strip, { Size = UDim2.new(1, 0, 1, -4) })
+	Ui.make("UISizeConstraint", { Parent = track, MinSize = Vector2.new(width, 0) })
+	Ui.list(Enum.FillDirection.Horizontal, 4).Parent = track
+	for i, round in rounds do
+		local rare = round.tier == "True Noillirk"
+		local square = Screen.frame(track, {
+			LayoutOrder = i,
+			Size = UDim2.fromOffset(12, 12),
+			BackgroundColor3 = if rare
+				then Color3.new(1, 1, 1)
+				else Color3.fromHex(Scoring.colorHex(round.tier)),
+			BackgroundTransparency = 0,
+		})
+		Ui.corner(2).Parent = square
+		Ui.stroke(Color3.fromHex("#10182B"), 1).Parent = square
+		if rare then
+			table.insert(prisms, Ui.make("UIGradient", { Parent = square, Color = PRISM, Rotation = 35 }))
+		end
+	end
+	return prisms
+end
+
+local function density(z: number): number
+	return math.exp(-0.5 * z * z)
+end
+
+local function bellCurve(parent: Instance, percentile: number, z: number)
+	local section = Screen.row(parent, 107)
+	section.Name = "Percentile"
+	local plot = Screen.frame(section, {
+		Position = UDim2.fromOffset(23, 26),
+		Size = UDim2.new(1, -46, 1, -50),
+	})
+	local samples = 48
+	local fill = NumberSequence.new(0.65, 0.98)
+	local traces: { { line: Frame, glow: Frame } } = {}
+	for i = 1, samples do
+		local x = (i - 1) / samples
+		local column = Screen.frame(plot, {
+			AnchorPoint = Vector2.new(0, 1),
+			Position = UDim2.fromScale(x, 1),
+			Size = UDim2.new(1 / samples, 1, density((x + 0.5 / samples) * 6 - 3), 0),
+			BackgroundColor3 = CYAN,
+			BackgroundTransparency = 0,
+		})
+		Ui.make("UIGradient", { Parent = column, Rotation = 90, Transparency = fill })
+		traces[i] = {
+			glow = Screen.frame(plot, {
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				BackgroundColor3 = CYAN,
+				BackgroundTransparency = 0.73,
+				ZIndex = 2,
+			}),
+			line = Screen.frame(plot, {
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				BackgroundColor3 = CYAN,
+				BackgroundTransparency = 0,
+				ZIndex = 3,
+			}),
+		}
+	end
+	local function layoutTrace()
+		local size = plot.AbsoluteSize
+		local dx = size.X / samples
+		for i, trace in traces do
+			local y1 = (1 - density((i - 1) / samples * 6 - 3)) * size.Y
+			local y2 = (1 - density(i / samples * 6 - 3)) * size.Y
+			local dy = y2 - y1
+			local position = UDim2.fromOffset((i - 0.5) * dx, (y1 + y2) / 2)
+			local rotation = math.deg(math.atan2(dy, dx))
+			local length = math.sqrt(dx * dx + dy * dy) + 1
+			trace.line.Position, trace.glow.Position = position, position
+			trace.line.Rotation, trace.glow.Rotation = rotation, rotation
+			trace.line.Size, trace.glow.Size = UDim2.fromOffset(length, 2), UDim2.fromOffset(length, 5)
+		end
+	end
+	plot:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutTrace)
+	layoutTrace()
+
+	local markerZ = math.clamp(z, -3, 3)
+	local x = (markerZ + 3) / 6
+	local height = density(markerZ)
+	Screen.frame(plot, {
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.fromScale(x, 1),
+		Size = UDim2.new(0, 2, height, 0),
+		BackgroundColor3 = PINK,
+		BackgroundTransparency = 0,
+		ZIndex = 4,
+	})
+	for _, diameter in { 17, 9 } do
+		local dot = Screen.frame(plot, {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(x, 1 - height),
+			Size = UDim2.fromOffset(diameter, diameter),
+			BackgroundColor3 = PINK,
+			BackgroundTransparency = if diameter == 17 then 0.65 else 0,
+			ZIndex = 5,
+		})
+		Ui.corner(diameter).Parent = dot
+	end
+	Screen.label(plot, "YOU", {
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.new(x, 0, 1 - height, -9),
+		Size = UDim2.fromOffset(44, 16),
+		TextColor3 = PINK,
+		TextStrokeTransparency = 0.35,
+		MaxTextSize = 13,
+		ZIndex = 6,
+	})
+	Screen.label(section, `HIGHER THAN {percentile}% OF CLIMBERS`, {
+		Position = UDim2.new(0, 0, 1, -21),
+		Size = UDim2.new(1, 0, 0, 21),
+		TextColor3 = CYAN,
+		TextStrokeTransparency = 0.45,
+		Font = Theme.Mono,
+		MaxTextSize = 15,
+	})
+	return section
+end
+
+local function standingsList(parent: Instance, standings: { Standing }, won: boolean): Frame
+	local rowHeight = 34
+	local listHeight = math.min(#standings, 2) * rowHeight
+	local section = Screen.row(parent, listHeight + 18)
+	Screen.label(section, if won then "PARTY WIN  •  STANDINGS" else "PARTY STANDINGS", {
+		Size = UDim2.new(1, 0, 0, 18),
+		Font = Theme.Title,
+		TextColor3 = Theme.Gold,
+		MaxTextSize = 14,
+	})
+	local list = Screen.scroll(section, UDim2.new(1, 0, 0, listHeight), UDim2.fromOffset(0, 18))
+	Screen.stack(list, nil, 0)
+src/shared/Prompts/*.luau
+!src/shared/Prompts/init.luau
+syntax = "Luau"
+column_width = 110
+indent_type = "Tabs"
+indent_width = 4
+quote_style = "AutoPreferDouble"
+[tools]
+rojo = "rojo-rbx/rojo@7.7.1"
+stylua = "johnnymorganz/stylua@2.5.2"
+selene = "kampfkarren/selene@0.31.0"
+lune = "lune-org/lune@0.10.5"
+luau-lsp = "johnnymorganz/luau-lsp@1.70.1"
+
+ exited 1 in 351ms:
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+
+
+    Directory: C:\MONEY\NoillirkRoblox
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----         12/1/2026   1:25 PM           1974 AGENTS.md                                                            
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 -LiteralPath ../AGENTS.md; git ls-files --eol src/shared/Percentile.luau tests/Percentile.spec.luau src/server/RoundService.luau src/client/Screens/Multiplayer.luau; Get-Command luau-lsp | Select-Object Name, Source; Get-Content -LiteralPath selene.toml' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$lines = Get-Content -Encoding utf8 -LiteralPath src/server/RoundService.luau; $lines[607..852]; $lines[1120..1224]; Get-Content -LiteralPath src/shared/RunSettings.luau -TotalCount 80' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$lines = Get-Content -Encoding utf8 -LiteralPath src/client/Screen.luau; $lines[0..91]; $lines[195..251]; Get-Content -LiteralPath src/client/Ui.luau -TotalCount 85; rg -n '"'Font\\.from(Enum|Name)|RobotoMono|UIPadding.*Bottom|UIGridLayout' src/client src/shared/Theme.luau" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 314ms:
+		state.lastTier = tier.name
+	end
+	table.insert(state.tierHistory, if tier then tier.name else "Miss")
+	local canonical = if rank then prompt.answers[rank].text else nil
+	table.insert(state.rounds, {
+		n = room.round,
+		prompt = prompt.text,
+		tier = if tier then tier.name else nil,
+		answer = canonical,
+		points = points,
+	})
+	local previousAltitude = state.altitude
+	state.altitude += lift
+	state.score += points
+	state.best = math.max(state.best, state.altitude)
+	local data = DataService.get(player)
+	local leaderboardChanged = data ~= nil and state.best > data.bestAltitude
+	if data then
+		data.bestAltitude = math.max(data.bestAltitude, state.best)
+	end
+	local popped = room.settings.length == 0 and (not state.action or state.action == "pass")
+	local saved, usedReserve = false, false
+	if popped and perk and perk.cushion and state.action == "pass" and not state.cushionUsed then
+		state.cushionUsed, popped = true, false
+		perkNote = "Cloud Cushion: free pass, no balloon lost"
+	elseif popped and perk and perk.shield and not state.shieldUsed then
+		state.shieldUsed, popped = true, false
+		perkNote = `{perk.name}: shield absorbed the miss`
+	end
+	if popped then
+		if state.balloons == 1 and state.reserveBalloon then
+			state.reserveBalloon, usedReserve = false, true
+		elseif state.balloons == 1 and data and (data.tokens.ReInflateRevive or 0) > 0 then
+			data.tokens.ReInflateRevive -= 1
+			saved = true
+		else
+			state.balloons -= 1
+		end
+	end
+	-- Endless: a Sky High (or True Noillirk) answer gives back one lost balloon.
+	local restored = room.settings.length == 0
+		and tier ~= nil
+		and tier.points >= 100
+		and state.balloons < Config.StartBalloons
+	if restored then
+		state.balloons += 1
+	end
+	local endless = room.kind == "Solo" and room.settings.length == 0
+	local feathersGained = DataService.addFeathers(
+		player,
+		if endless then math.floor(lift * Config.EndlessFeathersPerMetre) else lift
+	)
+	state.feathers += feathersGained
+	if endless then
+		grantMilestones(player, state, previousAltitude)
+	end
+	if data and room.daily and data.daily.day == room.daily.day then
+		data.daily.score, data.daily.altitude = state.score, state.altitude
+		data.daily.tierCounts = table.clone(state.tierCounts)
+		data.daily.cushionUsed = state.cushionUsed
+		data.daily.feathers = state.feathers
+	end
+	local reduceMotion = data ~= nil and data.settings ~= nil and data.settings.reduceMotion == true
+	-- Glide length follows the tier, not the metres, so a high-altitude Sky High is no slower to watch.
+	local ascentSeconds = if lift > 0 and not reduceMotion
+		then (if points >= 150 then 4.6 elseif points >= 64 then 4.0 elseif points >= 16 then 2.5 else 1.8)
+		else 0
+	state.view = {
+		text = prompt.text,
+		category = Prompts.Labels[prompt.topic],
+		rank = rank,
+		tier = if tier then tier.name else nil,
+		band = if tier then tier.name else nil,
+		lastTier = state.lastTier,
+		tierHistory = table.clone(state.tierHistory),
+		guess = state.guess,
+		canonical = canonical,
+		lift = lift,
+		ascentSeconds = ascentSeconds,
+		gained = points,
+		feathersGained = feathersGained,
+		altitude = state.altitude,
+		score = state.score,
+		balloons = state.balloons,
+		popped = popped,
+		restored = restored,
+		usedReserve = usedReserve,
+		saved = saved,
+		perkNote = perkNote,
+		outcome = outcome,
+	}
+	return leaderboardChanged
+end
+
+local function finalRound(room: Room): boolean
+	return room.finish or (room.settings.length > 0 and room.round == room.settings.length)
+end
+
+local function partyStandings(room: Room): { Standing }
+	local standings: { Standing } = {}
+	for player, state in room.states do
+		table.insert(standings, {
+			rank = 0,
+			name = player.DisplayName,
+			userId = player.UserId,
+			score = state.score,
+			altitude = state.altitude,
+			mascot = (DataService.get(player) or {} :: any).equippedMascot or Config.Mascots[1].id,
+		})
+	end
+	table.sort(standings, function(a, b)
+		return if a.score == b.score then a.userId < b.userId else a.score > b.score
+	end)
+	for i, row in standings do
+		local previous = standings[i - 1]
+		row.rank = if previous and previous.score == row.score then previous.rank else i
+	end
+	return standings
+end
+
+local function reveal(room: Room, prompt: Prompts.Prompt)
+	room.phase = "Reveal"
+	room.advance = false
+	local board = {}
+	for rank, answer in prompt.answers do
+		board[rank] = { rank = rank, text = answer.text, share = answer.share, names = {} :: { string } }
+	end
+	local count = #room.departed
+	for _, entry in room.departed do
+		if entry.rank then
+			table.insert(board[entry.rank].names, entry.name)
+		end
+	end
+	for player, state in room.states do
+		count += 1
+		if state.rank then
+			table.insert(board[state.rank].names, player.DisplayName)
+		end
+	end
+	local leaderboardChanged = false
+	local maxAscent = 0
+	for player, state in room.states do
+		leaderboardChanged = settleRound(room, prompt, player, state) or leaderboardChanged
+		local view = state.view :: { [string]: any }
+		maxAscent = math.max(maxAscent, view.ascentSeconds or 0)
+		view.board, view.participants = board, count
+		if state.balloons == 0 then
+			room.finish = true
+		end
+		view.finished = finalRound(room)
+		DataService.sendProfile(player)
+	end
+	local soloWait = if maxAscent > 0 then Config.CenterGlideSeconds + maxAscent else 0.4
+	room.endsAt = now() + (if room.kind == "Party" then Config.RevealSeconds else soloWait)
+	if room.kind == "Party" then
+		-- Reveal table: every climber's answer, tier and points for this prompt, best first.
+		local table_ = {}
+		for player, state in room.states do
+			local data = DataService.get(player)
+			table.insert(table_, {
+				name = player.DisplayName,
+				mascot = if data then data.equippedMascot else Config.Mascots[1].id,
+				answer = if state.rank
+					then prompt.answers[state.rank].text
+					elseif state.action == "pass" or state.action == "skip" then "Passed"
+					else "No answer",
+				tier = if state.tier then state.tier.name else nil,
+				points = (state.view :: { [string]: any }).gained,
+			})
+		end
+		table.sort(table_, function(a, b)
+			return if a.points == b.points then a.name < b.name else a.points > b.points
+		end)
+		for _, state in room.states do
+			if state.view then
+				state.view.players = table_
+			end
+		end
+	end
+	if room.kind == "Party" and finalRound(room) then
+		-- A disconnect during the final reveal cannot change placements or winners.
+		room.standings = partyStandings(room)
+	end
+	broadcast(room)
+	altitude(room)
+	if leaderboardChanged then
+		RoundService.refreshHome()
+	end
+	waitFor(room, function()
+		return room.advance
+			or room.forfeit ~= nil
+			or ((room.kind == "Party" or finalRound(room)) and now() >= room.endsAt)
+	end)
+end
+
+local function playRound(room: Room)
+	room.round += 1
+	table.clear(room.departed)
+	room.phase = "Round"
+	local startedAt = now()
+	room.endsAt = startedAt
+	local prompt = nextPrompt(room)
+	room.prompt = prompt
+	room.promptId = tostring(room.id) .. "/" .. tostring(room.round) .. "/" .. prompt.id
+	if room.daily then
+		-- Record the prompt as shown before anyone sees it, and save, so leaving cannot reroll it.
+		for player in room.members do
+			local data = DataService.get(player)
+			if data and data.daily.day == room.daily.day then
+				data.daily.round = math.max(data.daily.round, room.round)
+				task.defer(DataService.save, player)
+			end
+		end
+	end
+	for player in room.members do
+		local state = room.states[player] or newState(room, player)
+		state.answerEndsAt = startedAt + state.answerDuration
+		room.endsAt = math.max(room.endsAt, state.answerEndsAt)
+		room.states[player] = state
+		state.rank, state.action, state.hinted, state.reported = nil, nil, false, false
+		state.tier, state.guess = nil, nil
+	end
+	broadcast(room)
+	altitude(room)
+	-- Send the first-letter hint once, when HINT_SECONDS remain on the wearer's clock.
+	local promptId, letter = room.promptId, string.upper(string.sub(prompt.answers[1].text, 1, 1))
+	for player, state in room.states do
+		local perk = state.perk
+		if perk and perk.hint then
+			task.delay(math.max(0, state.answerEndsAt - Perks.HINT_SECONDS - now()), function()
+				if
+					room.promptId == promptId
+					and room.phase == "Round"
+					and room.states[player] == state
+					and not state.action
+					and now() < state.answerEndsAt
+				then
+					Remotes.Notice:FireClient(player, `{perk.name}: the #1 answer starts with "{letter}"`)
+				end
+			end)
+		end
+	end
+	waitFor(room, function()
+		if room.forfeit then
+			return true
+		end
+	if kind == "Party" then
+		broadcast(room)
+	end
+	RoundService.refreshHome()
+	local worker = coroutine.create(play)
+	room.worker = worker
+	task.spawn(worker, room)
+end
+
+-- Daily: fixed seven prompts for the UTC day, one attempt, resumable after leaving.
+function RoundService.joinDaily(player: Player)
+	local data = DataService.get(player)
+	if not data or rooms[player] then
+		return
+	end
+	local day = Daily.today()
+	if data.daily.day ~= day then
+		data.daily = {
+			day = day,
+			round = 0,
+			score = 0,
+			altitude = 0,
+			feathers = 0,
+			cushionUsed = false,
+			done = false,
+			tierCounts = {},
+		}
+	end
+	local progress = data.daily
+	if progress.done then
+		Remotes.Notice:FireClient(player, "You've climbed today's Daily. A new one starts at 00:00 UTC.")
+		return
+	end
+	progress.perkMascot = progress.perkMascot or data.equippedMascot
+	local bestBeforeRun: number = progress.bestBeforeRun or data.bestAltitude
+	progress.bestBeforeRun = bestBeforeRun
+	nextRoomId += 1
+	local room: Room = {
+		id = nextRoomId,
+		kind = "Solo",
+		code = nil,
+		host = player.DisplayName,
+		daily = { day = day, prompts = dailyPrompts(day) },
+		settings = { scoring = "Crowd", length = Daily.Count, topic = "All" },
+		members = { [player] = true },
+		states = {},
+		departed = {},
+		deck = soloDeck(player), -- Daily prompts are fixed; the deck stays shared with the player's runs
+		phase = "Starting",
+		endsAt = now(),
+		round = progress.round,
+		prompt = nil,
+		promptId = "",
+		advance = false,
+		finish = false,
+		closed = false,
+		standings = {},
+		worker = nil,
+	}
+	if progress.round > 0 then
+		local state = newState(room, player)
+		state.bestBeforeRun = bestBeforeRun
+		state.score, state.altitude, state.best = progress.score, progress.altitude, progress.altitude
+		state.cushionUsed, state.feathers = progress.cushionUsed, progress.feathers
+		for name, count in progress.tierCounts do
+			if state.tierCounts[name] then
+				state.tierCounts[name] = count
+			end
+		end
+		room.states[player] = state
+	end
+	rooms[player] = room
+	RoundService.refreshHome()
+	local worker = coroutine.create(play)
+	room.worker = worker
+	task.spawn(worker, room)
+end
+
+-- Joins an open public room picked from the room list.
+function RoundService.joinRoom(player: Player, id: any)
+	RankedService.cancel(player)
+	if type(id) ~= "number" or not DataService.get(player) or rooms[player] then
+		return
+	end
+	local room = publicRooms[id]
+	if not room or room.closed then
+		Remotes.Notice:FireClient(player, "That room has closed.")
+		return
+	end
+	local count = 0
+	for _ in room.members do
+		count += 1
+	end
+	if count >= Config.PartyCapacity then
+		Remotes.Notice:FireClient(player, "That room is full.")
+		return
+	end
+	rooms[player], room.members[player] = room, true
+	syncRoomDirectory(room)
+	if room.phase == "Gather" then
+		broadcast(room)
+	else
+		send(room, player)
+	end
+	altitude(room, player)
+--!strict
+
+local Topics = require(script.Parent.Topics)
+local Scoring = require(script.Parent.Scoring)
+
+export type Settings = {
+	scoring: Scoring.Mode,
+	length: number,
+	topic: string,
+	seconds: number?, -- room round timer; solo runs use Config.RoundSeconds
+}
+
+local RunSettings = {
+	Lengths = { 7, 10, 15, 20, 0 },
+	RoomLengths = { 5, 7, 10, 15, 25, 50 },
+	MinSeconds = 10,
+	MaxSeconds = 60,
+}
+
+function RunSettings.defaults(): Settings
+	return { scoring = "Crowd", length = 7, topic = "All" }
+end
+
+function RunSettings.read(value: any): Settings?
+	if type(value) ~= "table" then
+		return nil
+	end
+	local scoring, length, topic, seconds = value.scoring, value.length, value.topic, value.seconds
+	if
+		(scoring ~= "Crowd" and scoring ~= "Rare")
+		or type(length) ~= "number"
+		or (not table.find(RunSettings.Lengths, length) and not table.find(RunSettings.RoomLengths, length))
+		or type(topic) ~= "string"
+		or #topic > 24
+		or not Topics.Labels[topic]
+	then
+		return nil
+	end
+	if seconds ~= nil then
+		if type(seconds) ~= "number" or seconds ~= seconds then
+			return nil
+		end
+		seconds = math.clamp(math.floor(seconds), RunSettings.MinSeconds, RunSettings.MaxSeconds)
+	end
+	return { scoring = scoring, length = length, topic = topic, seconds = seconds }
+end
+
+return RunSettings
+
+ succeeded in 373ms:
+# Noillirk Roblox — Boss + Two-Model Codex Router Rules
+
+## Strict Branding & Studio Sync Rules
+- **Game Title:** Always **Noillirk** across all UI, logos, badges, DataStore keys, and scripts. NEVER use `"DIG DEEP"`, `"Krillion"`, `"Crowdict"`, or `"Norical"`.
+- **Roblox Studio MCP ONLY (NO ROJO):** Never run `rojo serve` or `rojo build`. Sync all scripts and assets into the open Roblox Studio place (`Edit` mode) exclusively via `Roblox_Studio` MCP in yielding `task.wait()` chunks.
+- **Topbar Safe-Area:** Always query `GuiService:GetGuiInset()` so Roblox top-left core buttons never overlap HUD elements.
+
+## Role Split (Claude = Boss, Codex = Two-Model Subtask Router)
+- **Claude Code (Boss / Architect / Studio MCP Playtester):** Inspects the repo, sets the architecture & `/goal`, audits `git diff`, syncs into Roblox Studio (`Edit` mode) via `Roblox_Studio` MCP, and executes live Studio playtests. Does NOT write bulky Luau files itself.
+- **Codex CLI (Lead Worker & Subtask Router):** Receives Claude's `/goal` and routes each subtask by difficulty:
+  1. **Hard / High-Risk Subtasks (`--model gpt-6.2-astra -c model_reasoning_effort="high"`):** Server-authoritative scoring/perks/persistence, altitude/percentile curve math, custom animation state machines, and read-only adversarial reviews.
+  2. **Standard Multi-File Subtasks (`--model gpt-6.2-sol -c model_reasoning_effort="medium"`):** Shop UI, End Summary screen, mascot art/banner builders, and catalog expansion.
+  3. **Quick / Light Subtasks (`--model gpt-6.2-sol -c model_reasoning_effort="low"`):** Narrow isolated fixes, formatting (`stylua`), and small test updates.
+- **Windows Execution Guardrail:** Keep the automatic review gate disabled (`/codex:setup --disable-review-gate`), pass `--sandbox workspace-write --ask-for-approval never`, close stdin (`< NUL`) on `codex exec` calls so Windows never hangs waiting for input, and cap reviews to **1 review + 1 targeted fix pass** per prompt.
+i/lf    w/lf    attr/                 	src/client/Screens/Multiplayer.luau
+i/lf    w/lf    attr/                 	src/server/RoundService.luau
+i/lf    w/lf    attr/                 	src/shared/Percentile.luau
+i/lf    w/lf    attr/                 	tests/Percentile.spec.luau
+
+Name         Source                                
+----         ------                                
+luau-lsp.exe C:\Users\janak\.rokit\bin\luau-lsp.exe
+std = "roblox"
+
+
+
+ succeeded in 342ms:
+--!strict
+
+local GuiService = game:GetService("GuiService")
+local UserInputService = game:GetService("UserInputService")
+local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
+local Sounds = require(script.Parent.Sounds)
+local Ui = require(script.Parent.Ui)
+
+-- pressed: the last Screen.button activated, so a modal can find the trigger that opened it.
+local Screen = { reduceMotion = false, pressed = nil :: TextButton? }
+local buttonColors: { [TextButton]: (Color3) -> () } = {}
+
+function Screen.frame(parent: Instance, props: { [string]: any }?): Frame
+	local values: { [string]: any } = { Parent = parent, BackgroundTransparency = 1, BorderSizePixel = 0 }
+	for key, value in (props or {}) :: { [string]: any } do
+		values[key] = value
+	end
+	return Ui.make("Frame", values)
+end
+
+function Screen.panel(parent: Instance, props: { [string]: any }?, edge: Color3?): Frame
+	local frame = Screen.frame(parent, props)
+	frame.BackgroundTransparency = 0
+	frame.BackgroundColor3 = if props and props.BackgroundColor3 then props.BackgroundColor3 else Theme.Panel
+	Ui.corner(8).Parent = frame
+	Ui.stroke(edge or Theme.PanelEdge, 2).Parent = frame
+	return frame
+end
+
+function Screen.label(parent: Instance, text: string, props: { [string]: any }?): TextLabel
+	local values: { [string]: any } = {
+		Text = text,
+		Parent = parent,
+		TextColor3 = Theme.InkOnDark,
+		TextWrapped = false,
+		TextScaled = true,
+		Font = Theme.BodyBold,
+		Size = UDim2.new(1, 0, 0, 24),
+	}
+	for key, value in (props or {}) :: { [string]: any } do
+		values[key] = value
+	end
+	local max = values.MaxTextSize or 20
+	values.MaxTextSize = nil
+	local label = Ui.text(values)
+	Ui.make("UITextSizeConstraint", { MinTextSize = 9, MaxTextSize = max, Parent = label })
+	return label
+end
+
+function Screen.button(
+	parent: Instance,
+	text: string,
+	action: () -> (),
+	props: { [string]: any }?
+): TextButton
+	local values: { [string]: any } = {
+		Text = text,
+		Parent = parent,
+		Size = UDim2.new(1, 0, 0, 44),
+		BackgroundColor3 = Theme.PanelDeep,
+		TextColor3 = Theme.InkOnDark,
+		TextScaled = true,
+		TextWrapped = false,
+		Font = Theme.BodyBold,
+		AutoButtonColor = false,
+		BorderSizePixel = 0,
+	}
+	for key, value in (props or {}) :: { [string]: any } do
+		values[key] = value
+	end
+	local outlined = values.Outlined ~= false
+	values.Outlined = nil
+	local button: TextButton = Ui.make("TextButton", values)
+	Ui.corner(if outlined then nil else Theme.MinTouch / 2).Parent = button
+	if outlined then
+		Ui.stroke().Parent = button
+	end
+	Ui.make("UISizeConstraint", { MinSize = Vector2.new(Theme.MinTouch, Theme.MinTouch), Parent = button })
+	Ui.make("UITextSizeConstraint", { MinTextSize = 9, MaxTextSize = 16, Parent = button })
+	local baseColor, baseTransparency = button.BackgroundColor3, button.BackgroundTransparency
+	local hovered, selected = false, false
+	local held: InputObject? = nil
+	local release: RBXScriptConnection? = nil
+	local gamepad: RBXScriptConnection? = nil
+
+	local function paint()
+		local over = button.Interactable and (hovered or selected)
+		local pressed = button.Interactable
+			and held ~= nil
+			and (held.UserInputType ~= Enum.UserInputType.MouseButton1 or hovered)
+		button.BackgroundColor3 = if pressed
+			then baseColor:Lerp(Color3.new(), 0.24)
+		stroke.Color = if color == Theme.Gold then Theme.GoldEdge else Theme.Ink
+	end
+end
+
+function Screen.scroll(parent: Instance, size: UDim2, pos: UDim2?): ScrollingFrame
+	return Ui.make("ScrollingFrame", {
+		Parent = parent,
+		Size = size,
+		Position = pos or UDim2.fromOffset(0, 0),
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		CanvasSize = UDim2.fromOffset(0, 0),
+		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		ScrollingDirection = Enum.ScrollingDirection.Y,
+		ScrollBarThickness = 4,
+		ScrollBarImageColor3 = Theme.PanelEdge,
+	})
+end
+
+function Screen.stack(parent: Instance, padding: number?, gap: number?): UIListLayout
+	local layout = Ui.list(Enum.FillDirection.Vertical, gap or 8) :: UIListLayout
+	layout.VerticalAlignment = Enum.VerticalAlignment.Top
+	layout.Parent = parent
+	if padding then
+		Ui.padding(padding).Parent = parent
+	end
+	return layout
+end
+
+function Screen.row(parent: Instance, height: number): Frame
+	return Screen.frame(parent, { Size = UDim2.new(1, 0, 0, height) })
+end
+
+function Screen.columns(row: GuiObject, children: { GuiObject }, gap: number?)
+	local spacing = gap or 6
+	for index, child in children do
+		child.AnchorPoint = Vector2.zero
+		child.Position = UDim2.new((index - 1) / #children, (index - 1) * spacing / #children, 0, 0)
+		child.Size = UDim2.new(1 / #children, -spacing * (#children - 1) / #children, 1, 0)
+		child.Parent = row
+	end
+end
+
+function Screen.modal(parent: Instance, title: string, close: (() -> ())?, size: Vector2?): (Frame, Frame)
+	local shade = Screen.frame(parent, {
+		Name = "Modal",
+		Size = UDim2.fromScale(1, 1),
+		Active = true,
+		BackgroundTransparency = 0.35,
+		BackgroundColor3 = Theme.PanelDeep,
+		ZIndex = 50,
+	})
+	local dims = size or Vector2.new(570, 560)
+	local panel = Screen.panel(shade, {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundColor3 = Theme.Slate,
+		Active = true, -- sinks clicks so a toggle catcher under the panel only fires outside it
+--!strict
+-- Noillirk UI building blocks: chunky ink-outlined cards, gold buttons, labels. Colours come from Theme.
+
+local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local Theme = require(Shared.Theme)
+
+local Ui = {}
+
+function Ui.make(class: string, props: { [string]: any }, children: { any }?): any
+	local inst = Instance.new(class)
+	for k, v in props do
+		if k ~= "Parent" then
+			(inst :: any)[k] = v
+		end
+	end
+	if children then
+		for _, child in children do
+			child.Parent = inst
+		end
+	end
+	if props.Parent then
+		inst.Parent = props.Parent
+	end
+	return inst
+end
+
+function Ui.corner(radius: number?): Instance
+	return Ui.make("UICorner", { CornerRadius = UDim.new(0, radius or Theme.Corner) })
+end
+
+function Ui.stroke(color: Color3?, thickness: number?): Instance
+	return Ui.make("UIStroke", {
+		Color = color or Theme.Ink,
+		Thickness = thickness or Theme.Stroke,
+		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+	})
+end
+
+function Ui.padding(px: number): Instance
+	local u = UDim.new(0, px)
+	return Ui.make("UIPadding", { PaddingTop = u, PaddingBottom = u, PaddingLeft = u, PaddingRight = u })
+end
+
+function Ui.list(dir: Enum.FillDirection, gap: number, align: Enum.HorizontalAlignment?): Instance
+	return Ui.make("UIListLayout", {
+		FillDirection = dir,
+		Padding = UDim.new(0, gap),
+		SortOrder = Enum.SortOrder.LayoutOrder,
+		HorizontalAlignment = align or Enum.HorizontalAlignment.Center,
+		VerticalAlignment = Enum.VerticalAlignment.Center,
+	})
+end
+
+function Ui.text(props: { [string]: any }): TextLabel
+	local label = Ui.make("TextLabel", {
+		BackgroundTransparency = 1,
+		Font = Theme.Body,
+		TextColor3 = Theme.Ink,
+		TextSize = 18,
+		TextWrapped = true,
+		Size = UDim2.new(1, 0, 0, 24),
+	})
+	for k, v in props do
+		if k ~= "Parent" then
+			(label :: any)[k] = v
+		end
+	end
+	label.Parent = props.Parent
+	return label
+end
+
+return Ui
+src/shared/Theme.luau:38:	Mono = Enum.Font.RobotoMono,
+src/client\Ui.luau:41:	return Ui.make("UIPadding", { PaddingTop = u, PaddingBottom = u, PaddingLeft = u, PaddingRight = u })
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n 'room\\.finish|Daily.Count|function.*forfeit|room\\.forfeit' src/server/RoundService.luau src/shared/Daily.luau; Get-Content -Encoding utf8 -LiteralPath src/shared/Config.luau -TotalCount 66; rg -n 'percentileZ|percentile' src/client/Screens/Results.luau; Get-ChildItem -LiteralPath build -Name" in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'stylua --version; selene --version; lune --version; git status --short -- src tests' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 137ms:
+ERROR home directory not found
+ERROR home directory not found
+ERROR home directory not found
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+
+ succeeded in 282ms:
+src/shared/Daily.luau:24:	for i = 1, math.min(count or Daily.Count, #list) do
+src/server/RoundService.luau:458:		room.finish, room.advance = true, true
+src/server/RoundService.luau:703:	return room.finish or (room.settings.length > 0 and room.round == room.settings.length)
+src/server/RoundService.luau:755:			room.finish = true
+src/server/RoundService.luau:798:			or room.forfeit ~= nil
+src/server/RoundService.luau:851:		if room.forfeit then
+src/server/RoundService.luau:862:	if not room.closed and not room.forfeit then
+src/server/RoundService.luau:894:	if room.forfeit then
+src/server/RoundService.luau:895:		return if room.forfeit == player then "loss" else "win", opponent.rp, opponent.name
+src/server/RoundService.luau:935:				rankedView.forfeit = room.forfeit ~= nil
+src/server/RoundService.luau:990:			return now() >= room.endsAt or room.forfeit ~= nil
+src/server/RoundService.luau:995:		and not room.forfeit
+src/server/RoundService.luau:999:		if room.finish then
+src/server/RoundService.luau:1164:		settings = { scoring = "Crowd", length = Daily.Count, topic = "All" },
+src/server/RoundService.luau:1312:	if room.ranked and not room.closed and room.phase ~= "Results" and not room.forfeit then
+src/server/RoundService.luau:1323:			room.forfeit = player
+src/server/RoundService.luau:1324:			room.finish = true
+--!strict
+-- Noillirk: every tunable number lives here.
+
+-- Conversion rate for saved Sky Coin balances and legacy catalog prices.
+local FEATHERS_PER_COIN = 50
+-- Feather prices for purchasable mascots, by rarity.
+local RARITY_PRICE = {
+	GROUNDED = 6000,
+	TREETOP = 15000,
+	KITE = 25000,
+	["CLOUD NINE"] = 40000,
+	["JET STREAM"] = 60000,
+	["SKY HIGH"] = 90000,
+	["OVER THE MOON"] = 120000,
+	["TRUE NOILLIRK"] = 250000,
+}
+
+-- Feather prices for emotes by rarity. Tunable; GROUNDED emotes are free.
+local EMOTE_PRICE = {
+	TREETOP = 5000,
+	KITE = 10000,
+	["CLOUD NINE"] = 20000,
+}
+
+local Config = {
+	GameName = "Noillirk",
+
+	GatherSeconds = 10,
+	PrivateGatherSeconds = 45, -- friends need time to type the code; late joiners also enter at the next prompt
+	RoomGatherSeconds = 30, -- custom public rooms wait this long for others to join
+	PartyCapacity = 8, -- shortcut: private-party cap is untested under load; raise only after a multi-client test
+	RoundSeconds = 25,
+	RevealSeconds = 9,
+	RankedVsSeconds = 6, -- Ranked 1v1 VS face-off before the first prompt
+	-- Beat 1 of every ascent: the mascot glides to center stage before the world starts scrolling.
+	CenterGlideSeconds = 0.28,
+
+	SkyClimbRounds = 7,
+	MaxAltitude = 100000, -- Moon Gate; Endless can reach every landmark
+	-- shortcut: modelled curve, not live player data; upgrade to a DataStore histogram once traffic exists
+	Percentile = {
+		CLASSIC = { mean = 3500, sd = 1800 },
+		DAILY = { mean = 3500, sd = 1800 },
+		ENDLESS = { mean = 10000, sd = 4500 },
+		PARTY = { mean = 3500, sd = 2200 },
+	} :: { [string]: { mean: number, sd: number } },
+	LimitedDropEndsUtc = 1796947200, -- December 11, 2026 at 00:00 UTC
+
+	MaxAnswerLength = 40,
+	SubmitDebounce = 0.4,
+
+	StartBalloons = 3,
+
+	-- Rate limit for every client -> server call: a bucket of 5, refilled over 3 s.
+	RateBurst = 5,
+	RateWindow = 3,
+
+	-- Fixed-length runs grant one Feather per metre. Endless uses its own rate and milestone bonuses.
+	FeathersPerCoin = FEATHERS_PER_COIN,
+	EndlessFeathersPerMetre = 0.25,
+	EndlessMilestones = {
+		{ metres = 5000, feathers = 500 },
+		{ metres = 12000, feathers = 1200 },
+		{ metres = 25000, feathers = 3000, summit = true },
+	} :: { { metres: number, feathers: number, summit: boolean? } },
+	RunFinishFeathers = 10 * FEATHERS_PER_COIN,
+74:local function bellCurve(parent: Instance, percentile: number, z: number)
+158:	Screen.label(section, `HIGHER THAN {percentile}% OF CLIMBERS`, {
+271:	percentile: number?,
+277:			.. (if percentile then ` • Higher than {percentile}% of climbers` else ""),
+365:	-- The server still calls the open-ended climb ENDLESS (it keys the percentile table);
+506:	if payload.percentile ~= nil and payload.percentileZ ~= nil then
+507:		bellCurve(header, payload.percentile, payload.percentileZ).LayoutOrder = 6
+558:				shareText(mode, altitude, payload.percentile, rounds, payload.spoilerSafe == true)
+globalTypes.d.luau
+Noillirk.rbxlx
+phase1-check.luau
+phase1-sourcemap.json
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$lines = Get-Content -Encoding utf8 -LiteralPath src/server/RoundService.luau; $lines[430..467]; $lines[844..866]; rg -n '"'declare class Font|fromEnum|local Font:' build/globalTypes.d.luau" in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Force -LiteralPath C:/Users/janak/.rokit -Name; rg --files --hidden C:/Users/janak/.rokit -g stylua.exe -g selene.exe -g lune.exe; Get-ChildItem Env: | Where-Object Name -Match 'PROFILE|HOMEDRIVE|HOMEPATH|ROKIT' | Format-Table -AutoSize" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 260ms:
+		"Locked",
+		{ room = room.id, promptId = room.promptId, text = "Locked in" }
+	)
+end
+
+function RoundService.pass(player: Player, promptId: any)
+	local room, state = active(player, promptId, "Round")
+	if room and state and not state.action and now() < state.answerEndsAt then
+		state.action = "pass"
+		Remotes.State:FireClient(
+			player,
+			"Locked",
+			{ room = room.id, promptId = room.promptId, text = "Passed" }
+		)
+	end
+end
+
+function RoundService.next(player: Player, promptId: any)
+	local room, state = active(player, promptId, "Reveal")
+	if room and state and room.kind == "Solo" and now() >= room.endsAt - 0.25 then
+		room.advance = true
+	end
+end
+
+function RoundService.finish(player: Player, promptId: any)
+	local room, state = active(player, promptId, "Reveal")
+	if room and state and room.kind == "Solo" and room.settings.length == 0 then
+		room.finish, room.advance = true, true
+	end
+end
+
+function RoundService.report(player: Player, promptId: any)
+	local room, state = active(player, promptId, "Round")
+	if not room or not state then
+		room, state = active(player, promptId, "Reveal")
+	end
+	if not room or not state or not room.prompt or state.reported then
+		return
+					Remotes.Notice:FireClient(player, `{perk.name}: the #1 answer starts with "{letter}"`)
+				end
+			end)
+		end
+	end
+	waitFor(room, function()
+		if room.forfeit then
+			return true
+		end
+		local time = now()
+		for _, state in room.states do
+			if not state.action and time < state.answerEndsAt then
+				return false
+			end
+		end
+		return true
+	end)
+	if not room.closed and not room.forfeit then
+		reveal(room, prompt)
+	end
+end
+
+local function finishRun(room: Room, player: Player, state: State): (number, boolean)
+17711:	fromEnum: ((font: EnumFont) -> Font),
+
+ succeeded in 325ms:
+bin
+tool-storage
+auth.toml
+rokit.toml
+C:/Users/janak/.rokit\tool-storage\lune-org\lune\0.10.5\lune.exe
+C:/Users/janak/.rokit\bin\stylua.exe
+C:/Users/janak/.rokit\bin\selene.exe
+C:/Users/janak/.rokit\bin\lune.exe
+C:/Users/janak/.rokit\tool-storage\johnnymorganz\stylua\2.5.2\stylua.exe
+C:/Users/janak/.rokit\tool-storage\kampfkarren\selene\0.31.0\selene.exe
+
+Name                      Value         
+----                      -----         
+ALLUSERSPROFILE           C:\ProgramData
+HOMEDRIVE                 C:            
+HOMEPATH                  \Users\janak  
+USERDOMAIN_ROAMINGPROFILE GOGO          
+USERPROFILE               C:\Users\janak
+
+
+
+codex
+The results screen already positions the marker from the server’s z-score. I’ll keep that path and use completed prompt counts, including all seven prompts for a resumed Daily. The goal assigns `Config.luau` to Part B2, so its unused percentile table will need cleanup there.
+apply patch
+patch: completed
+C:\MONEY\NoillirkRoblox\app\src\server\RoundService.luau
+C:\MONEY\NoillirkRoblox\app\src\shared\Percentile.luau
+C:\MONEY\NoillirkRoblox\app\tests\Percentile.spec.luau
+diff --git a/app/src/server/RoundService.luau b/app/src/server/RoundService.luau
+index 262a0a0cbfca5c91bd271e019cecbcb27b2e7d4d..d8e2eae75aabe43db58ee563dd115058c75dccc6
+--- a/app/src/server/RoundService.luau
++++ b/app/src/server/RoundService.luau
+@@ -915,7 +915,6 @@
+ 		elseif room.settings.length == 0 then "ENDLESS"
+ 		elseif room.kind == "Party" then "PARTY"
+ 		else "CLASSIC"
+-	local curve = Config.Percentile[mode] or Config.Percentile.PARTY
+ 	for player in room.members do
+ 		local state = room.states[player]
+ 		if not state and room.ranked then
+@@ -941,8 +940,8 @@
+ 			feathers += rankedView.feathers
+ 		end
+ 		local profile = DataService.get(player)
+-		local prompts = if room.daily then room.round else #state.rounds
+-		local percentile, z = Percentile.calculate(state.altitude, curve.mean, curve.sd)
++		local prompts = if room.daily then Daily.Count else #state.rounds
++		local percentile, z = Percentile.calculate(state.score, prompts)
+ 		state.view = {
+ 			mode = mode,
+ 			prompts = prompts,
+diff --git a/app/src/shared/Percentile.luau b/app/src/shared/Percentile.luau
+index f4503a0d88e7e097297322d8547d36b85ff733a7..fab9ecc79828be713ca174185db9b9c6ae12a327
+--- a/app/src/shared/Percentile.luau
++++ b/app/src/shared/Percentile.luau
+@@ -1,17 +1,54 @@
+ --!strict
+ local Percentile = {}
+ 
++local ANCHORS = {
++	{ 0, 10 },
++	{ 0.35, 38 },
++	{ 0.55, 60 },
++	{ 0.65, 72 },
++	{ 0.75, 82 },
++	{ 0.85, 92 },
++	{ 0.93, 96 },
++	{ 1, 99 },
++}
++
+ -- Standard normal CDF using Abramowitz and Stegun 26.2.17.
+-function Percentile.calculate(altitude: number, mean: number, sd: number): (number, number)
+-	assert(sd > 0, "Percentile standard deviation must be positive")
+-	local z = math.clamp((altitude - mean) / sd, -3, 3)
++local function normalCdf(z: number): number
+ 	local t = 1 / (1 + 0.2316419 * math.abs(z))
+ 	local polynomial = (
+ 		(((1.330274429 * t - 1.821255978) * t + 1.781477937) * t - 0.356563782) * t + 0.319381530
+ 	) * t
+ 	local tail = polynomial * math.exp(-0.5 * z * z) / math.sqrt(2 * math.pi)
+-	local probability = if z < 0 then tail else 1 - tail
+-	return math.clamp(math.round(probability * 100), 0, 99), z
++	return if z < 0 then tail else 1 - tail
++end
++
++local function inverseNormalCdf(probability: number): number
++	local low, high = -3, 3
++	for _ = 1, 24 do
++		local mid = (low + high) / 2
++		if normalCdf(mid) < probability then
++			low = mid
++		else
++			high = mid
++		end
++	end
++	return (low + high) / 2
++end
++
++-- Calibrated score efficiency curve for every run mode.
++function Percentile.calculate(score: number, prompts: number): (number, number)
++	local efficiency = if prompts > 0 then math.clamp(score / (prompts * 100), 0, 1) else 0
++	local percentile = 99
++	for i = 2, #ANCHORS do
++		local upper = ANCHORS[i]
++		if efficiency <= upper[1] then
++			local lower = ANCHORS[i - 1]
++			local t = (efficiency - lower[1]) / (upper[1] - lower[1])
++			percentile = math.clamp(math.round(lower[2] + (upper[2] - lower[2]) * t), 1, 99)
++			break
++		end
++	end
++	return percentile, inverseNormalCdf(percentile / 100)
+ end
+ 
+ return Percentile
+diff --git a/app/tests/Percentile.spec.luau b/app/tests/Percentile.spec.luau
+index e01c0958c465fb6f7cc710918b76d9494e5db568..b4a89b8d25b090933a1519851116a5832cb0fa21
+--- a/app/tests/Percentile.spec.luau
++++ b/app/tests/Percentile.spec.luau
+@@ -1,22 +1,34 @@
+ --!strict
+ local Percentile = require("../src/shared/Percentile")
+ 
+-local function check(altitude: number, expectedPercentile: number, expectedZ: number)
+-	local percentile, z = Percentile.calculate(altitude, 5000, 1000)
+-	assert(
+-		percentile == expectedPercentile and z == expectedZ,
+-		`{altitude} m gave percentile {percentile}, z={z}`
+-	)
++local function check(score: number, prompts: number, expectedPercentile: number, expectedZ: number?)
++	local percentile, z = Percentile.calculate(score, prompts)
++	assert(percentile == expectedPercentile, `{score}/{prompts * 100} gave percentile {percentile}`)
++	if expectedZ then
++		assert(math.abs(z - expectedZ) < 0.00001, `Percentile {percentile} gave z={z}, expected {expectedZ}`)
++	end
++end
++
++check(940, 15, 69, 0.495850)
++check(500, 15, 37, -0.331853)
++check(1200, 15, 87, 1.126391)
++check(1450, 15, 98, 2.053749)
++check(0, 15, 10, -1.281552)
++check(0, 0, 10, -1.281552) -- Ranked forfeit before a prompt settles.
++check(350, 7, 55)
++check(500, 10, 55) -- Same efficiency with a different number of prompts.
++check(1600, 15, 99, 2.326348)
++
++for _, anchor in { { 35, 38 }, { 55, 60 }, { 65, 72 }, { 75, 82 }, { 85, 92 }, { 93, 96 }, { 100, 99 } } do
++	check(anchor[1], 1, anchor[2])
+ end
+ 
+-check(0, 0, -3)
+-check(3000, 2, -2)
+-check(4000, 16, -1)
+-check(4500, 31, -0.5)
+-check(5000, 50, 0)
+-check(5500, 69, 0.5)
+-check(6000, 84, 1)
+-check(7000, 98, 2)
+-check(25000, 99, 3)
++local previousPercentile, previousZ = Percentile.calculate(0, 15)
++for score = 1, 1500 do
++	local percentile, z = Percentile.calculate(score, 15)
++	assert(percentile >= previousPercentile and z >= previousZ, `Ranking decreased at score {score}`)
++	assert(percentile == previousPercentile or z > previousZ, `z did not increase at percentile {percentile}`)
++	previousPercentile, previousZ = percentile, z
++end
+ 
+ print("Percentile: all checks pass")
+
+apply patch
+patch: completed
+C:\MONEY\NoillirkRoblox\app\src\client\Screens\Multiplayer.luau
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$stylua = '"'C:/Users/janak/.rokit/tool-storage/johnnymorganz/stylua/2.5.2/stylua.exe'
+"'$lune = '"'C:/Users/janak/.rokit/tool-storage/lune-org/lune/0.10.5/lune.exe'
+& "'$stylua src/shared/Percentile.luau tests/Percentile.spec.luau src/server/RoundService.luau src/client/Screens/Multiplayer.luau
+$formatExit = $LASTEXITCODE
+Write-Output "Scoped StyLua exit $formatExit"
+& $lune run tests/Percentile.spec.luau
+$specExit = $LASTEXITCODE
+Write-Output "Focused Lune exit $specExit"
+if ($formatExit -ne 0) { exit $formatExit }
+exit $specExit' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 342ms:
+Scoped StyLua exit 0
+Percentile: all checks pass
+Focused Lune exit 0
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git diff --check; git diff --stat -- src/shared/Percentile.luau tests/Percentile.spec.luau src/server/RoundService.luau src/client/Screens/Multiplayer.luau; git diff -- src/server/RoundService.luau src/client/Screens/Multiplayer.luau' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Recurse -File -LiteralPath src,tests | Measure-Object -Property Length -Sum | Select-Object Count,Sum; Get-ChildItem -Force -Name '*roblox*'; Get-Content -Encoding utf8 -LiteralPath src/shared/Daily.luau -TotalCount 12; git status --short -- src tests" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 138ms:
+warning: in the working copy of 'app/src/client/Screens/Multiplayer.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/server/RoundService.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/shared/Percentile.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/tests/Percentile.spec.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Screens/Multiplayer.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/server/RoundService.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/shared/Percentile.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/tests/Percentile.spec.luau', LF will be replaced by CRLF the next time Git touches it
+ app/src/client/Screens/Multiplayer.luau | 48 ++++++++++++++++++++++++---------
+ app/src/server/RoundService.luau        |  5 ++--
+ app/src/shared/Percentile.luau          | 47 ++++++++++++++++++++++++++++----
+ app/tests/Percentile.spec.luau          | 42 ++++++++++++++++++-----------
+ 4 files changed, 107 insertions(+), 35 deletions(-)
+warning: in the working copy of 'app/src/client/Screens/Multiplayer.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/server/RoundService.luau', LF will be replaced by CRLF the next time Git touches it
+diff --git a/app/src/client/Screens/Multiplayer.luau b/app/src/client/Screens/Multiplayer.luau
+index d744aa8..e695a5c 100644
+--- a/app/src/client/Screens/Multiplayer.luau
++++ b/app/src/client/Screens/Multiplayer.luau
+@@ -181,7 +181,8 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context):
+ 		Visible = false,
+ 	})
+ 	local createScroll = Screen.scroll(create, UDim2.fromScale(1, 1))
+-	Screen.stack(createScroll, 2, 8)
++	local createGap = 12
++	Screen.stack(createScroll, 2, createGap)
+ 
+ 	local tab = context.tab or "rooms"
+ 	local info = context.info
+@@ -436,7 +437,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context):
+ 			lengthButtons[value] = button
+ 			table.insert(children, button)
+ 		end
+-		Screen.columns(row, children, 6)
++		Screen.columns(row, children, createGap)
+ 	end
+ 	for v, b in lengthButtons do
+ 		Screen.buttonColors(
+@@ -451,32 +452,54 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context):
+ 		"SECONDS PER PROMPT",
+ 		{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Theme.LobbyCoral }
+ 	)
+-	local sliderRow = Screen.row(createScroll, 48)
++	local stepSize, badgeWidth = 44, 64
++	local sliderRow = Screen.row(createScroll, stepSize)
+ 	local minus = Screen.button(
+ 		sliderRow,
+ 		"−",
+ 		function() end,
+-		{ Name = "Less", Size = UDim2.fromOffset(44, 44), BackgroundColor3 = Theme.LobbyNavy }
++		{ Name = "Less", Size = UDim2.fromOffset(stepSize, stepSize), BackgroundColor3 = Theme.LobbyNavy }
+ 	)
++	local plusRight = badgeWidth + createGap
+ 	local plus = Screen.button(sliderRow, "+", function() end, {
+ 		Name = "More",
+ 		AnchorPoint = Vector2.new(1, 0),
++		Position = UDim2.new(1, -plusRight, 0, 0),
++		Size = UDim2.fromOffset(stepSize, stepSize),
++		BackgroundColor3 = Theme.LobbyNavy,
++	})
++	local secondsBadge = Screen.label(sliderRow, `{seconds}s`, {
++		Name = "SecondsBadge",
++		AnchorPoint = Vector2.new(1, 0),
+ 		Position = UDim2.fromScale(1, 0),
+-		Size = UDim2.fromOffset(44, 44),
++		Size = UDim2.fromOffset(badgeWidth, stepSize),
+ 		BackgroundColor3 = Theme.LobbyNavy,
++		BackgroundTransparency = 0,
++		TextColor3 = Theme.LobbyCyan,
++		TextWrapped = false,
++		MaxTextSize = 20,
+ 	})
+-	local track = Screen.panel(sliderRow, {
++	secondsBadge.FontFace = Font.new(Font.fromEnum(Theme.Mono).Family, Enum.FontWeight.Bold)
++	Ui.corner(stepSize / 2).Parent = secondsBadge
++	Ui.stroke(Theme.LobbyCyan, 2).Parent = secondsBadge
++	local trackLeft = stepSize + createGap
++	local trackRight = plusRight + stepSize + createGap
++	local track = Screen.frame(sliderRow, {
+ 		Name = "Track",
+-		Position = UDim2.new(0, 52, 0.5, -5),
+-		Size = UDim2.new(1, -104, 0, 10),
++		Position = UDim2.fromOffset(trackLeft, 0),
++		Size = UDim2.new(1, -trackLeft - trackRight, 1, 0),
++		Active = true,
++	})
++	local rail = Screen.panel(track, {
++		Position = UDim2.new(0, 0, 0.5, -5),
++		Size = UDim2.new(1, 0, 0, 10),
+ 		BackgroundColor3 = Theme.LobbyNavy,
+ 	}, Theme.PromptEdge)
+-	track.Active = true
+ 	local fill = Screen.frame(
+-		track,
++		rail,
+ 		{ Size = UDim2.fromScale(0.5, 1), BackgroundTransparency = 0, BackgroundColor3 = Theme.LobbyCyan }
+ 	)
+-	local knob = Screen.panel(track, {
++	local knob = Screen.panel(rail, {
+ 		AnchorPoint = Vector2.new(0.5, 0.5),
+ 		Size = UDim2.fromOffset(22, 22),
+ 		BackgroundColor3 = Color3.new(1, 1, 1),
+@@ -484,6 +507,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context):
+ 	local start: TextButton
+ 	local function setSeconds(value: number)
+ 		seconds = math.clamp(math.round(value), RunSettings.MinSeconds, RunSettings.MaxSeconds)
++		secondsBadge.Text = `{seconds}s`
+ 		local t = (seconds - RunSettings.MinSeconds) / (RunSettings.MaxSeconds - RunSettings.MinSeconds)
+ 		fill.Size = UDim2.fromScale(t, 1)
+ 		knob.Position = UDim2.fromScale(t, 0.5)
+@@ -543,7 +567,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context):
+ 	local accessRow = Screen.row(createScroll, 48)
+ 	local publicButton = Screen.button(accessRow, "PUBLIC", function() end, { Name = "Public" })
+ 	local privateButton = Screen.button(accessRow, "PRIVATE", function() end, { Name = "Private" })
+-	Screen.columns(accessRow, { publicButton, privateButton }, 6)
++	Screen.columns(accessRow, { publicButton, privateButton }, createGap)
+ 	local function paintAccess()
+ 		Screen.buttonColors(
+ 			publicButton,
+diff --git a/app/src/server/RoundService.luau b/app/src/server/RoundService.luau
+index 262a0a0..d8e2eae 100644
+--- a/app/src/server/RoundService.luau
++++ b/app/src/server/RoundService.luau
+@@ -915,7 +915,6 @@ local function results(room: Room)
+ 		elseif room.settings.length == 0 then "ENDLESS"
+ 		elseif room.kind == "Party" then "PARTY"
+ 		else "CLASSIC"
+-	local curve = Config.Percentile[mode] or Config.Percentile.PARTY
+ 	for player in room.members do
+ 		local state = room.states[player]
+ 		if not state and room.ranked then
+@@ -941,8 +940,8 @@ local function results(room: Room)
+ 			feathers += rankedView.feathers
+ 		end
+ 		local profile = DataService.get(player)
+-		local prompts = if room.daily then room.round else #state.rounds
+-		local percentile, z = Percentile.calculate(state.altitude, curve.mean, curve.sd)
++		local prompts = if room.daily then Daily.Count else #state.rounds
++		local percentile, z = Percentile.calculate(state.score, prompts)
+ 		state.view = {
+ 			mode = mode,
+ 			prompts = prompts,
+
+ succeeded in 331ms:
+
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+ M src/client/Screens/Multiplayer.luau
+ M src/server/RoundService.luau
+ M src/shared/Percentile.luau
+ M tests/Percentile.spec.luau
+?? src/client/Spectacles/Feathers.luau
+Count     Sum
+-----     ---
+  162 1084193
+--!strict
+-- Daily climb: the same prompts, in the same order, for everyone on a UTC day. Resets at 00:00 UTC.
+-- Pure Luau (its own seeded generator, no Random) so servers and Lune tests agree exactly.
+
+local Daily = { Count = 7 }
+
+function Daily.today(time: number?): number
+	return (time or os.time()) // 86400
+end
+
+-- Picks `count` entries from `prompts` for `day`. Ids are sorted first so module load order never matters.
+function Daily.pick(prompts: { any }, day: number, count: number?): { any }
+
+
+
+codex
+The focused percentile spec passes. I’ll run the repository-wide formatter on a disposable copy and check the shared checkout read-only so the formatter can’t overwrite Part B1’s work.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference = '"'Stop'
+"'$toolBinDirs = '"'C:/Users/janak/.rokit/tool-storage/johnnymorganz/stylua/2.5.2;C:/Users/janak/.rokit/tool-storage/kampfkarren/selene/0.31.0;C:/Users/janak/.rokit/tool-storage/lune-org/lune/0.10.5'
+"'$env:Path = "$toolBinDirs;$env:Path"
+$appPath = (Get-Location).Path
+$gateName = '"'.goal8-part-a-gates-' + [Guid]::NewGuid().ToString('N')
+"'$gatePath = Join-Path $appPath $gateName
+$null = New-Item -ItemType Directory -Path $gatePath
+$failed = $false
+try {
+    Copy-Item -LiteralPath src, tests, .styluaignore, stylua.toml, selene.toml -Destination $gatePath -Recurse
+    Push-Location -LiteralPath $gatePath
+    try {
+        Write-Output '"'> stylua src tests'
+        stylua src tests
+        Write-Output \"Exit "'$LASTEXITCODE"
+        $failed = $failed -or $LASTEXITCODE -ne 0
+        Write-Output '"'> stylua --check src tests'
+        stylua --check src tests
+        Write-Output \"Exit "'$LASTEXITCODE"
+        $failed = $failed -or $LASTEXITCODE -ne 0
+        Write-Output '"'> selene src'
+        selene src
+        Write-Output \"Exit "'$LASTEXITCODE"
+        $failed = $failed -or $LASTEXITCODE -ne 0
+        foreach ($spec in Get-ChildItem -LiteralPath tests -Filter '"'*.spec.luau' -File | Sort-Object Name) {
+            "'$specPath = "tests/$($spec.Name)"
+            Write-Output "> lune run $specPath"
+            lune run $specPath
+            Write-Output "Exit $LASTEXITCODE"
+            $failed = $failed -or $LASTEXITCODE -ne 0
+        }
+    } finally {
+        Pop-Location
+    }
+} finally {
+    $resolvedGatePath = (Resolve-Path -LiteralPath $gatePath).ProviderPath
+    if ($resolvedGatePath -eq $gatePath -and (Split-Path -Parent $resolvedGatePath) -eq $appPath) {
+        Remove-Item -Recurse -Force -LiteralPath $resolvedGatePath
+    }
+}
+if ($failed) { exit 1 }' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$stylua = '"'C:/Users/janak/.rokit/tool-storage/johnnymorganz/stylua/2.5.2/stylua.exe'
+Write-Output '> stylua --check src tests (shared checkout)'
+& "'$stylua --check src tests
+Write-Output "Exit $LASTEXITCODE"
+exit $LASTEXITCODE' in C:\MONEY\NoillirkRoblox\app
+ exited 1 in 470ms:
+> stylua --check src tests (shared checkout)
+Diff in src\client\Spectacles\Feathers.luau:
+9   9    | local CENTER = Vector2.new(0.5, 0.5)
+10  10   | 
+11  11   | export type Palette = { core: Color3, mid: Color3, tip: Color3, quill: Color3, outline: Color3? }
+12       |-export type WingOptions = { span: number, rows: number?, side: number, palette: Palette, glow: number?, tattered: boolean? }
+13       |-type InsectOptions = { side: number, length: number, width: number, color: Color3, vein: Color3, pattern: string? }
+    12   |+export type WingOptions = {
+    13   |+	span: number,
+    14   |+	rows: number?,
+    15   |+	side: number,
+    16   |+	palette: Palette,
+    17   |+	glow: number?,
+    18   |+	tattered: boolean?,
+    19   |+}
+    20   |+type InsectOptions = {
+    21   |+	side: number,
+    22   |+	length: number,
+    23   |+	width: number,
+    24   |+	color: Color3,
+    25   |+	vein: Color3,
+    26   |+	pattern: string?,
+    27   |+}
+14  28   | type Primary = { root: Frame, angle: number }
+15  29   | export type Wing = { shoulder: Frame, wrist: Frame, primaries: { Primary }, side: number, tip: Frame }
+16  30   | 
+17       |-local function oval(parent: Instance, x: number, y: number, w: number, h: number, color: Color3, alpha: number): Frame
+    31   |+local function oval(
+    32   |+	parent: Instance,
+    33   |+	x: number,
+    34   |+	y: number,
+    35   |+	w: number,
+    36   |+	h: number,
+    37   |+	color: Color3,
+    38   |+	alpha: number
+    39   |+): Frame
+18  40   | 	local frame = Screen.frame(parent, {
+19  41   | 		AnchorPoint = CENTER,
+20  42   | 		Position = UDim2.fromOffset(x, y),
+--------------------------------------------------------------------------------
+32  54   | 	edge.Parent = frame
+33  55   | end
+34  56   | 
+35       |-local function line(parent: Instance, x: number, y: number, width: number, angle: number, tint: Color3, alpha: number)
+    57   |+local function line(
+    58   |+	parent: Instance,
+    59   |+	x: number,
+    60   |+	y: number,
+    61   |+	width: number,
+    62   |+	angle: number,
+    63   |+	tint: Color3,
+    64   |+	alpha: number
+    65   |+)
+36  66   | 	Screen.frame(parent, {
+37  67   | 		AnchorPoint = CENTER,
+38  68   | 		Position = UDim2.fromOffset(x, y),
+--------------------------------------------------------------------------------
+59  89   | 	if notched then
+60  90   | 		-- The offset lobe narrows the blade and breaks the lower edge at the tip.
+61  91   | 		local lobeLength = length * (if tattered then 0.38 else 0.32)
+62       |-		local lobe = oval(parent, side * (length - lobeLength / 2), tipY, lobeLength, width * 0.55, palette.tip, if tattered then 0.27 else 0)
+    92   |+		local lobe = oval(
+    93   |+			parent,
+    94   |+			side * (length - lobeLength / 2),
+    95   |+			tipY,
+    96   |+			lobeLength,
+    97   |+			width * 0.55,
+    98   |+			palette.tip,
+    99   |+			if tattered then 0.27 else 0
+    100  |+		)
+63  101  | 		outline(lobe, edge, 0.3)
+64  102  | 	end
+65  103  | 	local blade = oval(parent, side * bodyLength / 2, 0, bodyLength, width, WHITE, 0)
+--------------------------------------------------------------------------------
+68  106  | 	Ui.make("UIGradient", {
+69  107  | 		Color = gradient,
+70  108  | 		Rotation = if side > 0 then 0 else 180,
+71       |-		Transparency = if tattered then NumberSequence.new({
+72       |-			NumberSequenceKeypoint.new(0, 0),
+73       |-			NumberSequenceKeypoint.new(0.66, 0.06),
+74       |-			NumberSequenceKeypoint.new(1, 0.42),
+75       |-		}) else NumberSequence.new(0),
+    109  |+		Transparency = if tattered
+    110  |+			then NumberSequence.new({
+    111  |+				NumberSequenceKeypoint.new(0, 0),
+    112  |+				NumberSequenceKeypoint.new(0.66, 0.06),
+    113  |+				NumberSequenceKeypoint.new(1, 0.42),
+    114  |+			})
+    115  |+			else NumberSequence.new(0),
+76  116  | 		Parent = blade,
+77  117  | 	})
+78  118  | 	local center = bodyLength / 2
+79  119  | 	line(blade, center, width * 0.44, bodyLength * 0.73, 0, palette.quill, 0.41)
+80  120  | 	for i = 1, 2 do
+81  121  | 		local u = 0.43 + i * 0.15
+82       |-		line(blade, center + side * (u - 0.5) * bodyLength, width * 0.68, width * 0.38, -side * 43, edge, 0.56)
+    122  |+		line(
+    123  |+			blade,
+    124  |+			center + side * (u - 0.5) * bodyLength,
+    125  |+			width * 0.68,
+    126  |+			width * 0.38,
+    127  |+			-side * 43,
+    128  |+			edge,
+    129  |+			0.56
+    130  |+		)
+83  131  | 	end
+84  132  | 	return if notched then tipY else 0
+85  133  | end
+--------------------------------------------------------------------------------
+105 153  | 		ColorSequenceKeypoint.new(0.57, palette.core:Lerp(palette.mid, 0.7)),
+106 154  | 		ColorSequenceKeypoint.new(1, palette.mid:Lerp(tipColor, 0.25)),
+107 155  | 	})
+108      |-	local leadingEdge = oval(arm, side * span * 0.24, -span * 0.035, span * 0.54, span * 0.16, palette.core, 0)
+    156  |+	local leadingEdge =
+    157  |+		oval(arm, side * span * 0.24, -span * 0.035, span * 0.54, span * 0.16, palette.core, 0)
+109 158  | 	leadingEdge.Rotation = -side * 12
+110 159  | 	leadingEdge.ZIndex = 3
+111 160  | 	outline(leadingEdge, palette.outline or INK, 0.3)
+--------------------------------------------------------------------------------
+160 209  | 	local monarch = options.pattern == "monarch"
+161 210  | 	local blur = options.pattern == "blur"
+162 211  | 	local alpha = if monarch then 0 elseif blur then 0.82 else 0.36
+163      |-	local panel = oval(wrist, side * length / 2, 0, length, width, if monarch then options.vein else WHITE, alpha)
+    212  |+	local panel =
+    213  |+		oval(wrist, side * length / 2, 0, length, width, if monarch then options.vein else WHITE, alpha)
+164 214  | 	if monarch then
+165 215  | 		for i = 1, 3 do
+166 216  | 			local middle = i == 2
+167      |-			local cell = oval(panel, length * (0.5 + side * 0.02), width * (0.5 + (i - 2) * 0.235),
+168      |-				length * (if middle then 0.72 else 0.56), width * 0.21, WHITE, 0)
+    217  |+			local cell = oval(
+    218  |+				panel,
+    219  |+				length * (0.5 + side * 0.02),
+    220  |+				width * (0.5 + (i - 2) * 0.235),
+    221  |+				length * (if middle then 0.72 else 0.56),
+    222  |+				width * 0.21,
+    223  |+				WHITE,
+    224  |+				0
+    225  |+			)
+169 226  | 			cell.Rotation = side * (i - 2) * 9
+170 227  | 			Kit.gradient(cell, options.color:Lerp(WHITE, 0.28), options.color, if side > 0 then 0 else 180)
+171 228  | 		end
+172 229  | 		for i = 1, 5 do
+173 230  | 			local u = (i - 3) / 2
+174 231  | 			local diameter = math.max(2, width * (0.09 - math.abs(u) * 0.023))
+175      |-			oval(panel, length * (0.5 + side * (0.425 - u * u * 0.075)), width * (0.5 + u * 0.32),
+176      |-				diameter, diameter, Color3.fromHex("#FFF3DD"), 0.08)
+    232  |+			oval(
+    233  |+				panel,
+    234  |+				length * (0.5 + side * (0.425 - u * u * 0.075)),
+    235  |+				width * (0.5 + u * 0.32),
+    236  |+				diameter,
+    237  |+				diameter,
+    238  |+				Color3.fromHex("#FFF3DD"),
+    239  |+				0.08
+    240  |+			)
+177 241  | 		end
+178 242  | 	else
+179 243  | 		local iridescent = options.pattern == "iridescent"
+--------------------------------------------------------------------------------
+192 256  | 			line(panel, length * 0.5, width * 0.5, length * 0.86, 0, options.vein, 0.35)
+193 257  | 			for i = 1, 3 do
+194 258  | 				local u = i / 4
+195      |-				line(panel, length * u, width * 0.5, width * 0.83, side * (if i % 2 == 0 then -37 else 37), options.vein, 0.53)
+    259  |+				line(
+    260  |+					panel,
+    261  |+					length * u,
+    262  |+					width * 0.5,
+    263  |+					width * 0.83,
+    264  |+					side * (if i % 2 == 0 then -37 else 37),
+    265  |+					options.vein,
+    266  |+					0.53
+    267  |+				)
+196 268  | 			end
+197 269  | 		end
+198 270  | 	end
+199      |-	return { shoulder = shoulder, wrist = wrist, primaries = {}, side = side, tip = Kit.group(wrist, side * length, 0) }
+    271  |+	return {
+    272  |+		shoulder = shoulder,
+    273  |+		wrist = wrist,
+    274  |+		primaries = {},
+    275  |+		side = side,
+    276  |+		tip = Kit.group(wrist, side * length, 0),
+    277  |+	}
+200 278  | end
+201 279  | 
+202 280  | return Feathers
+Exit 1
+
+ succeeded in 15074ms:
+> stylua src tests
+Exit 0
+> stylua --check src tests
+Exit 0
+> selene src
+Results:
+0 errors
+0 warnings
+0 parse errors
+Exit 0
+> lune run tests/Catalog.spec.luau
+Catalog: 41 mascots verified
+Exit 0
+> lune run tests/Daily.spec.luau
+Daily: all checks pass
+Exit 0
+> lune run tests/FuzzyMatcher.spec.luau
+FuzzyMatcher: all 131 cases pass
+Exit 0
+> lune run tests/Percentile.spec.luau
+Percentile: all checks pass
+Exit 0
+> lune run tests/Prompts.spec.luau
+  note: survey boards #1 / #9 share 8 answers
+  note: survey boards #81 / #84 share 10 answers
+650 prompts | TikTok / Gen Z 77, Brainrot & Viral Memes 39, Roblox 61, Gaming & Streamers 81, Everyday & School 154, Food & Snacks 48, Animals 48, Movies & Cartoons 89, Sports 53
+0 answer label(s) that resolve to another rank on the same board (shared wording)
+Survey bank OK: no duplicate titles, no recycled boards, shuffle bag never repeats
+Exit 0
+> lune run tests/Ranked.spec.luau
+Ranked.spec passed
+Exit 0
+> lune run tests/Scoring.spec.luau
+Scoring: all checks pass
+Exit 0
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git -c core.safecrlf=false diff --check -- src/shared/Percentile.luau tests/Percentile.spec.luau src/server/RoundService.luau src/client/Screens/Multiplayer.luau; Get-ChildItem -Force -Directory -Filter '.goal8-part-a-gates-*'; rg -n 'function Percentile.calculate|local prompts = if room.daily|local createGap|local secondsBadge|local function setSeconds|local function check' src/shared/Percentile.luau src/server/RoundService.luau src/client/Screens/Multiplayer.luau tests/Percentile.spec.luau" in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$stylua = '"'C:/Users/janak/.rokit/tool-storage/johnnymorganz/stylua/2.5.2/stylua.exe'
+& "'$stylua --check src/shared/Percentile.luau tests/Percentile.spec.luau src/server/RoundService.luau src/client/Screens/Multiplayer.luau
+Write-Output "Part A StyLua check exit $LASTEXITCODE"
+exit $LASTEXITCODE' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 288ms:
+tests/Percentile.spec.luau:4:local function check(score: number, prompts: number, expectedPercentile: number, expectedZ: number?)
+src/client/Screens/Multiplayer.luau:184:	local createGap = 12
+src/client/Screens/Multiplayer.luau:471:	local secondsBadge = Screen.label(sliderRow, `{seconds}s`, {
+src/client/Screens/Multiplayer.luau:508:	local function setSeconds(value: number)
+src/server/RoundService.luau:943:		local prompts = if room.daily then Daily.Count else #state.rounds
+src/shared/Percentile.luau:39:function Percentile.calculate(score: number, prompts: number): (number, number)
+
+ succeeded in 348ms:
+Part A StyLua check exit 0
+
+codex
+Implemented Part A. A 940/1,500 run now lands at the 69th percentile, and CREATE A ROOM shows a live seconds badge that updates during drags and on `−` / `+` presses.
+
+- [Percentile.luau](C:/MONEY/NoillirkRoblox/app/src/shared/Percentile.luau:39) interpolates the score-efficiency anchors and returns the matching bell-curve z-score.
+- [RoundService.luau](C:/MONEY/NoillirkRoblox/app/src/server/RoundService.luau:943) ranks runs using prompts played, with seven prompts for Daily.
+- [Multiplayer.luau](C:/MONEY/NoillirkRoblox/app/src/client/Screens/Multiplayer.luau:184) adds the 12 px gaps, 44 px minimum button dimensions, and the cyan timer badge. Studio playtesting at 375 px remains pending.
+- [Percentile.spec.luau](C:/MONEY/NoillirkRoblox/app/tests/Percentile.spec.luau:4) covers the requested scores, anchor boundaries, zero prompts, and monotonic z-scores.
+
+The unused `Config.Percentile` table is pending cleanup in Part B2’s `Config.luau`.
+
+All requested gates exited `0` on a disposable copy. The scoped StyLua check also passed in the shared checkout. The full shared-checkout check exited `1` and reported a formatting diff in Part B1’s `Feathers.luau`.
+
+```text
+> stylua src tests
+Exit 0
+> stylua --check src tests
+Exit 0
+> selene src
+Results:
+0 errors
+0 warnings
+0 parse errors
+Exit 0
+> lune run tests/Catalog.spec.luau
+Catalog: 41 mascots verified
+Exit 0
+> lune run tests/Daily.spec.luau
+Daily: all checks pass
+Exit 0
+> lune run tests/FuzzyMatcher.spec.luau
+FuzzyMatcher: all 131 cases pass
+Exit 0
+> lune run tests/Percentile.spec.luau
+Percentile: all checks pass
+Exit 0
+> lune run tests/Prompts.spec.luau
+  note: survey boards #1 / #9 share 8 answers
+  note: survey boards #81 / #84 share 10 answers
+650 prompts | TikTok / Gen Z 77, Brainrot & Viral Memes 39, Roblox 61, Gaming & Streamers 81, Everyday & School 154, Food & Snacks 48, Animals 48, Movies & Cartoons 89, Sports 53
+0 answer label(s) that resolve to another rank on the same board (shared wording)
+Survey bank OK: no duplicate titles, no recycled boards, shuffle bag never repeats
+Exit 0
+> lune run tests/Ranked.spec.luau
+Ranked.spec passed
+Exit 0
+> lune run tests/Scoring.spec.luau
+Scoring: all checks pass
+Exit 0
+```
+tokens used
+68,466
+Implemented Part A. A 940/1,500 run now lands at the 69th percentile, and CREATE A ROOM shows a live seconds badge that updates during drags and on `−` / `+` presses.
+
+- [Percentile.luau](C:/MONEY/NoillirkRoblox/app/src/shared/Percentile.luau:39) interpolates the score-efficiency anchors and returns the matching bell-curve z-score.
+- [RoundService.luau](C:/MONEY/NoillirkRoblox/app/src/server/RoundService.luau:943) ranks runs using prompts played, with seven prompts for Daily.
+- [Multiplayer.luau](C:/MONEY/NoillirkRoblox/app/src/client/Screens/Multiplayer.luau:184) adds the 12 px gaps, 44 px minimum button dimensions, and the cyan timer badge. Studio playtesting at 375 px remains pending.
+- [Percentile.spec.luau](C:/MONEY/NoillirkRoblox/app/tests/Percentile.spec.luau:4) covers the requested scores, anchor boundaries, zero prompts, and monotonic z-scores.
+
+The unused `Config.Percentile` table is pending cleanup in Part B2’s `Config.luau`.
+
+All requested gates exited `0` on a disposable copy. The scoped StyLua check also passed in the shared checkout. The full shared-checkout check exited `1` and reported a formatting diff in Part B1’s `Feathers.luau`.
+
+```text
+> stylua src tests
+Exit 0
+> stylua --check src tests
+Exit 0
+> selene src
+Results:
+0 errors
+0 warnings
+0 parse errors
+Exit 0
+> lune run tests/Catalog.spec.luau
+Catalog: 41 mascots verified
+Exit 0
+> lune run tests/Daily.spec.luau
+Daily: all checks pass
+Exit 0
+> lune run tests/FuzzyMatcher.spec.luau
+FuzzyMatcher: all 131 cases pass
+Exit 0
+> lune run tests/Percentile.spec.luau
+Percentile: all checks pass
+Exit 0
+> lune run tests/Prompts.spec.luau
+  note: survey boards #1 / #9 share 8 answers
+  note: survey boards #81 / #84 share 10 answers
+650 prompts | TikTok / Gen Z 77, Brainrot & Viral Memes 39, Roblox 61, Gaming & Streamers 81, Everyday & School 154, Food & Snacks 48, Animals 48, Movies & Cartoons 89, Sports 53
+0 answer label(s) that resolve to another rank on the same board (shared wording)
+Survey bank OK: no duplicate titles, no recycled boards, shuffle bag never repeats
+Exit 0
+> lune run tests/Ranked.spec.luau
+Ranked.spec passed
+Exit 0
+> lune run tests/Scoring.spec.luau
+Scoring: all checks pass
+Exit 0
+```
+EXIT 0

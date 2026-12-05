@@ -20,23 +20,32 @@ return function(kit: Kit.Tools, ctx: Kit.Context)
 		gust.Rotation = if side > 0 then -17 else -163
 		table.insert(wind, kit.ribbon(gust, 0, 0, 52, 6, 2, sky, 7))
 	end
-	kit.particles(ctx.back, 9, function(parent: Instance, i: number)
-		local tuft = kit.soft(parent, 0, 0, 10 + i % 3 * 3, 6, shadow, 0.53)
-		kit.soft(tuft, 5, 1, 7, 5, vapor, 0.49)
-		return tuft
-	end, function(puff: Frame, i: number, life: number, _t: number)
-		local side = if i % 2 == 0 then -1 else 1
-		puff.Position = UDim2.fromOffset(
-			side * (23 + life * (50 + i % 4 * 7)),
-			24 + life * 22 + math.sin(life * 4 + i) * 5
-		)
-	end, 2.1)
+	kit.emitter({
+		kind = "wisp",
+		burstPhase = 0.39,
+		burstEvery = 2,
+		burst = 4,
+		trickle = 1,
+		direction = Vector2.new(-0.83, 0.5),
+		speed = 47,
+		lifetime = 0.86,
+		size = 5,
+		offset = Vector2.new(-24, 26),
+		colors = { vapor, shadow, sky },
+	})
+
 	return {
+		frequency = 1.25,
 		step = function(_dt: number, t: number, _alpha: number)
-			cloud.Position = UDim2.fromOffset(0, 27 + math.sin(t * 2) * 2)
+			local cycle = ctx.phase * math.pi * 2
+			local compression = 4 * ctx.prep + 6 * ctx.brake
+			cloud.Position = UDim2.fromOffset(-5 * ctx.brake, 27 + math.sin(cycle) * 3 * ctx.power)
+			scarf.Rotation = -164 - 12 * ctx.power + 25 * ctx.brake
 			for i, puff in puffs do
-				puff.Position =
-					UDim2.fromOffset((i - 3) * 15, math.abs(i - 3) * 1.3 + math.sin(t * 2 - i * 0.6) * 2)
+				puff.Position = UDim2.fromOffset(
+					(i - 3) * (15 + compression),
+					math.abs(i - 3) * 1.3 + math.sin(t * 2 - i * 0.6) * 2 + compression
+				)
 			end
 			silk(t * 4)
 			hem(t * 4)

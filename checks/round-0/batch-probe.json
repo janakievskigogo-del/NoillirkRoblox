@@ -1,0 +1,8 @@
+{
+  "out": "C:\\MONEY\\NoillirkRoblox\\checks\\round-0\\mcp-probe.json",
+  "stderr": "C:\\MONEY\\NoillirkRoblox\\checks\\round-0\\mcp-probe.stderr.log",
+  "list_tools": false,
+  "calls": [
+    { "tool": "list_roblox_studios", "args": {} }
+  ]
+}

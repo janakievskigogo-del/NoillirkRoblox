@@ -6,21 +6,29 @@ return function(kit: Kit.Tools, ctx: Kit.Context)
 	kit.soft(yuzu, 4, 4, 4, 2, Color3.fromHex("#FFEA9A"), 0.32)
 	kit.soft(yuzu, 8, -1, 8, 4, Color3.fromHex("#559344")).Rotation = -28
 	local ripple = kit.ring(ctx.back, 0, 36, 66, 11, Color3.fromHex("#A8E3EC"), 1.5, 0.38)
-	kit.particles(ctx.front, 8, function(parent: Instance, i: number)
-		local color = Color3.fromHex(if i % 3 == 0 then "#E7BA54" else "#74BF78")
-		local leaf = kit.soft(parent, 0, 0, 10, 5, color, 0.3)
-		kit.soft(leaf, 5, 2.5, 6, 1, Color3.fromHex("#467B53"), 0.4)
-		return leaf
-	end, function(leaf: Frame, i: number, life: number, t: number)
-		leaf.Position = UDim2.fromOffset(-102 + life * 204, -45 + (i % 4) * 19 + math.sin(t * 1.8 + i) * 9)
-		leaf.Rotation = 22 + math.sin(life * 9 + i) * 40
-	end, 3)
+	kit.emitter({
+		kind = "pollen",
+		burstPhase = 0.42,
+		burstEvery = 2,
+		burst = 3,
+		trickle = 0,
+		direction = Vector2.new(-0.18, 1),
+		speed = 26,
+		lifetime = 0.62,
+		size = 4,
+		offset = Vector2.new(-4, 17),
+		colors = { Color3.fromHex("#74BF78"), Color3.fromHex("#E7BA54") },
+	})
+
 	return {
+		frequency = 1.05,
 		step = function(_dt: number, t: number, _alpha: number)
-			local bounce = (1 - math.cos(t * 3.2)) * 0.5
-			yuzu.Position = UDim2.fromOffset(-1 + math.sin(t * 1.6) * 2, -10 - 5 * bounce)
-			yuzu.Rotation = math.sin(t * 1.6) * 8
-			ripple.Size = UDim2.fromOffset(66 + bounce * 18, 11 + bounce * 4)
+			local cycle = ctx.phase * math.pi * 2
+			local bounce = (1 - math.cos(cycle)) * 0.5 * ctx.power
+			yuzu.Position =
+				UDim2.fromOffset(-1 + math.sin(t * 1.6) * 2, -10 - 5 * bounce + 4 * ctx.prep + 6 * ctx.brake)
+			yuzu.Rotation = math.sin(t * 1.6) * 8 - 14 * ctx.brake
+			ripple.Size = UDim2.fromOffset(66 + bounce * 18 + 23 * ctx.brake, 11 + bounce * 4 - 4 * ctx.brake)
 		end,
 	}
 end

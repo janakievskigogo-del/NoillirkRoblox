@@ -1,0 +1,4965 @@
+Reading additional input from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: C:\MONEY\NoillirkRoblox\app
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a24248-7fbc-75f3-a51c-6c8213ebcd4b
+--------
+user
+Implement ONLY Package B (Noillirk Prime slither, distinct pixel clouds, full-lifecycle cloud waves, Astral black starry CLIMB backdrop). Read docs/CODEX_GOAL_18.md and look at its docs/ref18_* images. A previous run of this package hit the usage limit mid-task, so your owned files are partially edited: inspect them (git diff) and finish the work rather than starting over. Other packages run concurrently: never edit files or hunks they own, never revert changes you did not make. Package C is already done. Run the gates and finish with the report the goal asks for.
+codex
+I’ll read the Package B brief, check its reference images, and inspect the existing diff before editing. I’ll use the ownership boundaries in the brief to keep the other packages’ work intact.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files --hidden -g AGENTS.md -g '"'!**/.git/**'"'" in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files docs -g 'ref18_*'" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 382ms:
+docs\ref18_6_snake_wave.webp
+docs\ref18_5_snake_model.webp
+docs\ref18_4_prime_clouds_now.png
+docs\ref18_3_coming_soon.png
+docs\ref18_2_griffin_sheet.png
+docs\ref18_1_astral_now.webp
+
+ exited 1 in 1204ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw docs/CODEX_GOAL_18.md' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 229ms:
+# CODEX GOAL 18 â€” anatomical Astral Sovereign + black starry CLIMB, Prime slither + distinct pixel clouds + full-lifecycle cloud waves, Coming soon X
+
+Game title is always **Noillirk**. Never run rojo. Only touch files under `app/`. Keep `--!strict`, tabs, house
+helpers (`Pixel`, `Plumage`, `Kit`, `Screen`, `Ui`, `Theme`). Procedural pixel GUI only, no new asset ids. Smallest
+complete diff in YOUR package's owned files only â€” other workers edit other packages concurrently in this checkout;
+never revert changes you did not make. Finish with `stylua` on changed files, `selene src`, and every
+`tests/*.spec.luau` via lune; report changed files and verbatim results. Keep CLIMB size = IDLE size, pooled caps
+(`Kit.mascotLimit` 240 active GUI objects per mascot incl. spectacle, `PARTICLE_LIMIT` 65, `SkyTakeover.activeLimit`
+90 per scene), Reduce Motion fallbacks, 1px dark outlines, 3D pixel shading (hi/main/lo ramps). Zero circles
+(`UICorner` 0.5), zero stair-step rectangle slabs. `ColorSequence` max 20 keypoints. Every object pooled and released
+on teardown. Must fit Shop stage (desktop + 375px), the bottom-strip card (`tests/ShopCards.spec.luau`) and the 44Ã—40
+badge.
+
+References in `docs/`: `ref18_1_astral_now.webp` (Astral now â€” BROKEN: both wings merged into a tall purple blob
+above the head, snowman-puff chest, giant yellow L-shaped boots, blurry purple rectangle CLIMB backdrop),
+`ref18_2_griffin_sheet.png` (anatomy target: side-view griffin poses â€” eagle head, white neck ruff, lion body, wings
+rising from the shoulders, folded/spread/glide), `ref18_3_coming_soon.png` (Home "Coming soon..." card),
+`ref18_4_prime_clouds_now.png` (Prime CLIMB now â€” flat merged white wall floor, small waves; red marks = wrong),
+`ref18_5_snake_model.webp` + `ref18_6_snake_wave.webp` (snake locomotion: travelling curvature wave along the body,
+crests moving headâ†’tail).
+
+## Package A â€” Astral Sovereign griffin (model gpt-6.2-astra)
+Owned: `src/client/Mascots/AstralSovereign.luau`, `src/client/Spectacles/AstralSovereign.luau`,
+`src/client/Mascot.luau` (ONLY AstralSovereign entries), `src/client/Banner.luau` (ONLY the AstralSovereign entries),
+`tests/Royal16.spec.luau` (ONLY Astral asserts), new `tests/Astral18.spec.luau`.
+
+A1. Delete the current Astral body build and rebuild a fierce side-view griffin per ref18_2: eagle head with sharp
+golden beak, glowing eye, feathered neck ruff (starlight white-pink); deep feathered chest flowing into a lean,
+muscular lion torso and rounded haunch (NOT a round puff); 4 properly proportioned legs (~40% body height): front =
+scaly eagle legs with small sharp gold talons, back = lion legs with bent hock and paws (no L-shaped boots, gold only
+on the claws); long lion tail with tuft.
+A2. Two clearly separate wings: Left (far) wing and Right (near) wing, each rooted at its own shoulder socket on the
+back, behind/over the shoulders â€” never merged, never stacked above the head. Each wing = shoulder arm + outer
+feather panel (outer placed from the arm's rotated wrist every frame, 0 px seam), layered 3D-pixel feathers
+(coverts/secondaries/primaries). Flap spreads them wide up and back; glide tucks them. Far wing darker and offset so
+both read separately at all times.
+A3. Palette `#000868 #3C0784 #9A3FB3 #DE3CD4 #FCE7F6`, 1px dark outline, scattered glowing stars on plumage,
+luminous comet tail streaming stardust, orbiting 3-star halo above the head. IDLE gentle breathing + slow flap;
+CLIMB strong flaps, legs tucked.
+A4. Spec: wing sockets distinct (left/right shoulder x differ â‰¥ 6 px, neither wing's top above the head top by more
+than its own span), seam gap 0 px, 4 legs present, bounds fit card/badge/stage, teardown releases everything.
+
+## Package B â€” Noillirk Prime slither + CLIMB scenes (model gpt-6.2-astra)
+Owned: `src/client/Mascots/NoillirkPrime.luau`, `src/client/Spectacles/NoillirkPrime.luau`,
+`src/client/Mascot.luau` (ONLY NoillirkPrime entries), `src/client/SkyTakeover.luau` (`prime` and `astral` scenes +
+their recipe entries only), `src/client/Spectacles/Kit.luau` (cloud helpers only), `tests/Royal16.spec.luau` (ONLY
+Prime asserts), `tests/Scenes16.spec.luau`, `tests/SkyTakeoverScenes.spec.luau` (prime/astral only), new
+`tests/Prime18.spec.luau`.
+
+B1. **Travelling-wave slither.** Prime's body from neck to tail tip is a chain of 10-14 segments placed along a spine
+whose lateral offset is `A(s) * sin(k*s - w*t)` (s = arc length from the head, crests travel headâ†’tail as in
+ref18_5/6; amplitude grows slightly toward the tail; each segment rotated to the local tangent). Every frame re-pose ALL
+segments so the wave visibly travels; IDLE ~0.5 Hz small A, CLIMB faster with larger A and full tail-tip whip. Head
+counter-sways (small opposite phase). Wings ride on the shoulder segment as single rigid pieces flapping in sync with
+the wave (no split, 0 px seam). Spec: sample two times and assert the crest index moved toward the tail, and that
+every segment moved.
+B2. **Distinct pixel clouds** replace the flat white wall/single-line floor (`Kit.cloudSea`): 3 depth layers
+(back/mid/front) of separate overlapping cumulus puffs, each a pixel sprite with 1px darker outline, bright white
+sunlit top highlight, `#CBD5E1`/`#94A3B8` shaded underbelly; back layer smaller/dimmer, front larger. Gaps between
+puffs so each shape reads against the dark `#090D26` night sky. Slow parallax drift per layer.
+B3. **Cloud waves**: noticeably larger (â‰ˆ1.6-2Ã— current), spawned at seeded-random x and random 0.6-3 s gaps, each
+animating the full lifecycle: form/swell (mound grows out of the cloud layer) â†’ rise & pitch (crest rises and leans
+forward) â†’ curl (crest hooks over into a barrel) â†’ break & collapse (crest falls forward and sinks back into the
+clouds) â†’ pool/respawn. Implement as a multi-frame pixel sprite sequence or per-column height profile â€” not a single
+sprite bobbing. Reduce Motion: static clouds + 2 static waves. Budget â‰¤ 90.
+B4. **Astral CLIMB backdrop**: remove the nebula mist/cloud rectangles entirely. Clean black `#05070D` background
+(opaque) with ~25-35 crisp twinkling pixel stars (1-3 px, a few 4-point crosses), balanced density. Spec asserts no
+NebulaMist/NebulaClouds remain and base color is `#05070D`.
+
+## Package C â€” Coming soon X button (model gpt-6.2-sol)
+Owned: `src/client/Screens/Home.luau` (the `openRanked` modal only), `tests/HomeRanked.spec.luau`.
+
+C1. Add a gray `X` TextButton in the top-right corner inside the "Coming soon..." card: glyph colour `#94A3B8`,
+background `#64748B` at partial transparency, hover/press feedback (lighter/darker), hit area â‰¥ 44Ã—44 px (may overhang
+the 100 px card visually as a 28 px glyph inside a 44 px transparent hit box), ZIndex above the full-screen Dismiss
+button. Clicking X OR anywhere else closes the overlay through the same `close()` (dots loop disconnected). Spec: X
+exists, â‰¥44Ã—44, inside the card's top-right quadrant, activating it closes and disconnects; full-screen dismiss still
+works.
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 62ms:
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\janak/.config/git/ignore': Permission denied
+ M ../AGENTS.md
+ M ../CLAUDE.md
+A  docs/CODEX_GOAL_8.md
+ M src/client/Balloons.luau
+ M src/client/Banner.luau
+ M src/client/Mascot.luau
+ M src/client/MascotSpectacle.luau
+ M src/client/Mascots/Airship.luau
+ M src/client/Mascots/Albatross.luau
+ M src/client/Mascots/AstralSovereign.luau
+ M src/client/Mascots/Axolotl.luau
+ M src/client/Mascots/Balloon.luau
+ M src/client/Mascots/BoneDragon.luau
+ M src/client/Mascots/Bumblebee.luau
+ M src/client/Mascots/Capybara.luau
+ M src/client/Mascots/CloudShiba.luau
+ M src/client/Mascots/CometGecko.luau
+ M src/client/Mascots/Dragonfly.luau
+ M src/client/Mascots/FlyingSaucer.luau
+ M src/client/Mascots/FlyingSquirrel.luau
+ M src/client/Mascots/GoldenEagle.luau
+ M src/client/Mascots/HotAirBalloon.luau
+ M src/client/Mascots/JellyPuff.luau
+ M src/client/Mascots/Krill.luau
+ M src/client/Mascots/Ladybug.luau
+ M src/client/Mascots/Macaw.luau
+ M src/client/Mascots/Monarch.luau
+ M src/client/Mascots/MoonFisher.luau
+ M src/client/Mascots/MossTurtle.luau
+ M src/client/Mascots/NimbusAlpaca.luau
+ M src/client/Mascots/NoillirkPrime.luau
+ M src/client/Mascots/Owl.luau
+ D src/client/Mascots/PaperPlane.luau
+ M src/client/Mascots/Phoenix.luau
+ M src/client/Mascots/Pixel.luau
+ M src/client/Mascots/PrismOwl.luau
+ M src/client/Mascots/RedBalloon.luau
+ M src/client/Mascots/Satellite.luau
+ M src/client/Mascots/SkyDragon.luau
+ M src/client/Mascots/SkyFrog.luau
+ M src/client/Mascots/SkyWhale.luau
+ M src/client/Mascots/Snail.luau
+ M src/client/Mascots/SolarKoi.luau
+ M src/client/Mascots/Squirrel.luau
+ M src/client/Mascots/StarAngler.luau
+ M src/client/Mascots/Stork.luau
+ M src/client/Mascots/Thundercloud.luau
+ M src/client/Mascots/TungTungSahur.luau
+ M src/client/Mascots/VoidCore.luau
+ M src/client/Mascots/init.luau
+ M src/client/Preview.luau
+ M src/client/RoomPanel.luau
+ M src/client/Screens/Home.luau
+ M src/client/Screens/Info.luau
+ M src/client/Screens/Multiplayer.luau
+ M src/client/Screens/Reveal.luau
+ M src/client/Screens/Round.luau
+ M src/client/Screens/Toolbar.luau
+ M src/client/Shop.luau
+ M src/client/Spectacles/Airship.luau
+ M src/client/Spectacles/Albatross.luau
+ M src/client/Spectacles/AstralSovereign.luau
+ M src/client/Spectacles/Axolotl.luau
+ M src/client/Spectacles/Balloon.luau
+ M src/client/Spectacles/BoneDragon.luau
+ M src/client/Spectacles/Bumblebee.luau
+ M src/client/Spectacles/Capybara.luau
+ M src/client/Spectacles/CloudShiba.luau
+ M src/client/Spectacles/CometGecko.luau
+ M src/client/Spectacles/Dragonfly.luau
+ M src/client/Spectacles/FlyingSaucer.luau
+ M src/client/Spectacles/FlyingSquirrel.luau
+ M src/client/Spectacles/GoldenEagle.luau
+ M src/client/Spectacles/HotAirBalloon.luau
+ M src/client/Spectacles/JellyPuff.luau
+ M src/client/Spectacles/Kit.luau
+ M src/client/Spectacles/Krill.luau
+ M src/client/Spectacles/Ladybug.luau
+ M src/client/Spectacles/Macaw.luau
+ M src/client/Spectacles/Monarch.luau
+ M src/client/Spectacles/MoonFisher.luau
+ M src/client/Spectacles/MossTurtle.luau
+ M src/client/Spectacles/NimbusAlpaca.luau
+ M src/client/Spectacles/NoillirkPrime.luau
+ M src/client/Spectacles/Owl.luau
+ D src/client/Spectacles/PaperPlane.luau
+ M src/client/Spectacles/Phoenix.luau
+ M src/client/Spectacles/PrismOwl.luau
+ M src/client/Spectacles/RedBalloon.luau
+ M src/client/Spectacles/Satellite.luau
+ M src/client/Spectacles/SkyDragon.luau
+ M src/client/Spectacles/SkyFrog.luau
+ M src/client/Spectacles/SkyWhale.luau
+ M src/client/Spectacles/Snail.luau
+ M src/client/Spectacles/SolarKoi.luau
+ M src/client/Spectacles/Squirrel.luau
+ M src/client/Spectacles/StarAngler.luau
+ M src/client/Spectacles/Stork.luau
+ M src/client/Spectacles/Thundercloud.luau
+ M src/client/Spectacles/TungTungSahur.luau
+ M src/client/Spectacles/VoidCore.luau
+ M src/client/World/init.luau
+ M src/client/init.client.luau
+ M src/server/DataService.luau
+ M src/server/RoundService.luau
+ M src/shared/Config.luau
+ M src/shared/Percentile.luau
+ M src/shared/Scoring.luau
+ M tests/Catalog.spec.luau
+ M tests/Percentile.spec.luau
+ M tests/Scoring.spec.luau
+?? ../.claude/settings.local.json
+?? docs/CODEX_DIFF_11.patch
+?? docs/CODEX_DIFF_12.patch
+?? docs/CODEX_DIFF_14.patch
+?? docs/CODEX_DIFF_15.patch
+?? docs/CODEX_DIFF_16.patch
+?? docs/CODEX_FIX_11.md
+?? docs/CODEX_FIX_12.md
+?? docs/CODEX_FIX_14.md
+?? docs/CODEX_FIX_15.md
+?? docs/CODEX_FIX_15B.md
+?? docs/CODEX_FIX_16.md
+?? docs/CODEX_FIX_9.md
+?? docs/CODEX_GOAL_10.md
+?? docs/CODEX_GOAL_11.md
+?? docs/CODEX_GOAL_12.md
+?? docs/CODEX_GOAL_14.md
+?? docs/CODEX_GOAL_15.md
+?? docs/CODEX_GOAL_16.md
+?? docs/CODEX_GOAL_17.md
+?? docs/CODEX_GOAL_18.md
+?? docs/CODEX_GOAL_9.md
+?? docs/CODEX_POLISH_10.md
+?? docs/CODEX_POLISH_14.md
+?? docs/CODEX_POLISH_16.md
+?? docs/CODEX_REVIEW_10.md
+?? docs/CODEX_REVIEW_11.md
+?? docs/CODEX_REVIEW_12.md
+?? docs/CODEX_REVIEW_14.md
+?? docs/CODEX_REVIEW_15.md
+?? docs/CODEX_REVIEW_16.md
+?? docs/CODEX_REVIEW_8.md
+?? docs/MASCOT_AUDIT.md
+?? docs/ref11_10_flyingsquirrel.webp
+?? docs/ref11_1_skydragon.png
+?? docs/ref11_2_blackhole.webp
+?? docs/ref11_3_bonedragon.png
+?? docs/ref11_4_starangler.webp
+?? docs/ref11_5_astral_old.webp
+?? docs/ref11_6_wings.png
+?? docs/ref11_7_tungtung.webp
+?? docs/ref11_8_prime_old.webp
+?? docs/ref11_9_macaw_ghost.webp
+?? docs/ref12_10_prime_boomerang.webp
+?? docs/ref12_1_moonfisher_now.png
+?? docs/ref12_2_nightsky_for_moonfisher.png
+?? docs/ref12_3_voidcore_now.webp
+?? docs/ref12_3b_blackhole_ref.webp
+?? docs/ref12_4_skydragon_ribbons.webp
+?? docs/ref12_5_phoenix_arch.webp
+?? docs/ref12_6_owl_eyes.webp
+?? docs/ref12_7_bonedragon_keep.png
+?? docs/ref12_8_starangler_classic.png
+?? docs/ref12_9_astral_wings.webp
+?? docs/ref13_astral_palette.png
+?? docs/ref13_griffin_sheet.png
+?? docs/ref13_leviathan.webp
+?? docs/ref14_1_home.png
+?? docs/ref14_2_ranked_feedback.webp
+?? docs/ref14_3_prime_circles.png
+?? docs/ref14_4_macaw_flat.png
+?? docs/ref14_5_phoenix_ref.webp
+?? docs/ref14_6_albatross_now.png
+?? docs/ref14_7_albatross_photos.png
+?? docs/ref15_1_monarch_glitch.png
+?? docs/ref15_2_hotair_ref.png
+?? docs/ref15_3_paperplane_now.png
+?? docs/ref15_4_squirrel_now.png
+?? docs/ref15_5_frog_ladybug_bugs.webp
+?? docs/ref15_6_angler_moonfisher.webp
+?? docs/ref16_1_prime_now.webp
+?? docs/ref16_2_prime_climb_blocky.png
+?? docs/ref16_3_curl_cloud.png
+?? docs/ref16_4_curl_waves.webp
+?? docs/ref16_5_astral_now.webp
+?? docs/ref16_6_nebula.webp
+?? docs/ref16_7_serpent.webp
+?? docs/ref16_8_griffin_sprite.png
+?? docs/ref16_9_boss_preview.png
+?? docs/ref17_1_phoenix_target.png
+?? docs/ref17_2_phoenix_now.png
+?? docs/ref17_3_albatross_photos.png
+?? docs/ref17_4_albatross_now.png
+?? docs/ref17_5_angler_climb_now.png
+?? docs/ref17_6_prime_card_overflow.webp
+?? docs/ref18_1_astral_now.webp
+?? docs/ref18_2_griffin_sheet.png
+?? docs/ref18_3_coming_soon.png
+?? docs/ref18_4_prime_clouds_now.png
+?? docs/ref18_5_snake_model.webp
+?? docs/ref18_6_snake_wave.webp
+?? docs/ref_wings_image9.png
+?? src/client/Mascots/Plumage.luau
+?? src/client/PromptFrame.luau
+?? src/client/SkyTakeover.luau
+?? src/client/Spectacles/Feathers.luau
+?? src/client/TierFx.luau
+?? src/shared/SkyTakeoverOwner.luau
+?? tests/Flight15.spec.luau
+?? tests/Grounded15.spec.luau
+?? tests/HomeRanked.spec.luau
+?? tests/MascotFlight.spec.luau
+?? tests/Moon15.spec.luau
+?? tests/PhoenixAlbatross.spec.luau
+?? tests/RetiredMascot.spec.luau
+?? tests/RoundLayout.spec.luau
+?? tests/Royal16.spec.luau
+?? tests/Scenes16.spec.luau
+?? tests/ShopCards.spec.luau
+?? tests/SkyTakeover.spec.luau
+?? tests/SkyTakeoverScenes.spec.luau
+?? tests/TierFx.spec.luau
+?? ../checks/__pycache__/
+?? ../checks/codex-fix9.log
+?? ../checks/codex-goal17-A.log
+?? ../checks/codex-goal17-B.log
+?? ../checks/codex-goal17-fix.log
+?? ../checks/codex-goal17-review.log
+?? ../checks/codex-goal18-A.log
+?? ../checks/codex-goal18-A2.log
+?? ../checks/codex-goal18-B.log
+?? ../checks/codex-goal18-B2.log
+?? ../checks/codex-goal18-C.log
+?? ../checks/codex-goal7-A.log
+?? ../checks/codex-goal7-A2.log
+?? ../checks/codex-goal7-A3.log
+?? ../checks/codex-goal7-B.log
+?? ../checks/codex-goal7-B2.log
+?? ../checks/codex-goal7-fix.log
+?? ../checks/codex-goal7-review.log
+?? ../checks/codex-goal8-A.log
+?? ../checks/codex-goal8-B1.log
+?? ../checks/codex-goal8-B2.log
+?? ../checks/codex-goal8-fix.log
+?? ../checks/codex-goal8-review.log
+?? ../checks/codex-goal9-W1.log
+?? ../checks/codex-goal9-W2.log
+?? ../checks/codex-goal9-W3.log
+?? ../checks/codex-goal9-W4.log
+?? ../checks/round-0/batch-connect.json
+?? ../checks/round-0/batch-probe.json
+?? ../checks/round-0/batch-state.json
+?? ../checks/round-0/mcp-connect.json
+?? ../checks/round-0/mcp-connect.stderr.log
+?? ../checks/round-0/mcp-probe.json
+?? ../checks/round-0/mcp-probe.stderr.log
+?? ../checks/round-0/mcp-state.stderr.log
+?? ../checks/round-0/state-raw.txt
+?? ../checks/round-0/studio-state.json
+?? ../checks/round-1/
+?? ../checks/round-2/bisect.py
+?? ../checks/round-2/sync_studio.py
+?? ../checks/studio_mcp.py
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command stylua,selene,lune,python,magick -ErrorAction SilentlyContinue | Select-Object Name,Source; Get-Content -Encoding UTF8 -Raw ../AGENTS.md' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw src/client/Spectacles/NoillirkPrime.luau' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw src/client/Mascots/NoillirkPrime.luau' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -i 'prime|astral|cloud|wave|nebula|spine' src/client/SkyTakeover.luau src/client/Spectacles/Kit.luau src/client/Mascot.luau" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 0ms:
+--!strict
+-- Noillirk Prime climb: seraphim wing comets, golden-sun and cosmic-purple comet ribbons, two counter-rotating
+-- golden starlight arcs around the leviathan and rising cosmic sparkles. The wings live on the body rig.
+local Kit = require(script.Parent.Kit)
+
+local gold = Color3.fromHex("#FACC15")
+local sun = Color3.fromHex("#FEF08A")
+local purple = Color3.fromHex("#8A6BE0")
+local silver = Color3.fromHex("#F1F5F9")
+local downstroke = 0.44
+
+return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+	local wingTips = {
+		kit.bodyAnchor(ctx.body, "LeftWingTip", ctx.back),
+		kit.bodyAnchor(ctx.body, "RightWingTip", ctx.back),
+	}
+	local core = kit.bodyAnchor(ctx.body, "Coil", ctx.back)
+	local ribbons = {
+		Kit.taperedRibbon(ctx.back, 6, { sun, gold, purple }, "PrimeComet"),
+		Kit.taperedRibbon(ctx.back, 6, { purple, silver, gold }, "PrimeComet"),
+	}
+	local rings = { kit.arc(ctx.back, 3, gold, 0.3), kit.arc(ctx.back, 3, sun, 0.45) }
+	kit.emitter({
+		kind = "comet",
+		burstPhase = downstroke,
+		burstEvery = 1,
+		burst = 3,
+		trickle = 1,
+		direction = Vector2.new(0.1, 1),
+		speed = 100,
+		lifetime = 0.68,
+		size = 9,
+		offset = function(i)
+			return wingTips[i % #wingTips + 1]()
+		end,
+		colors = { gold, purple, silver },
+	})
+	kit.emitter({
+		kind = "crystal",
+		burstPhase = downstroke,
+		burstEvery = 1,
+		burst = 4,
+		trickle = 1,
+		direction = Vector2.new(-0.16, -1),
+		speed = 55,
+		gravity = 0,
+		lifetime = 0.8,
+		size = 7,
+		offset = function(i)
+			return core() + Vector2.new((i % 5 - 2) * 14, 8)
+		end,
+		colors = { sun, purple, silver },
+		layer = ctx.front,
+	})
+	local function pose(clock: number, energy: number)
+		local center = core()
+		for i, draw in ribbons do
+			local spin = clock * 0.9 + i * math.pi
+			draw(function(u)
+				local a = spin + u * 2.6
+				local r = 46 + 16 * u
+				return center + Vector2.new(math.cos(a) * r, math.sin(a) * r * 0.42 - u * 22)
+			end, 4 * energy + 1, 0.7 * energy)
+		end
+		for i, draw in rings do
+			local turn = if i == 1 then clock * 0.8 else -clock * 0.65
+			local rx = 58 + i * 12
+			draw(center.X, center.Y, rx, rx * 0.36, turn, turn + 2.2, 2.5)
+		end
+	end
+	return {
+		frequency = 1.4,
+		step = function(_dt, clock, alpha)
+			pose(clock, alpha)
+		end,
+		rest = function(alpha)
+			pose(0, alpha * 0.6)
+		end,
+	}
+end
+
+
+ succeeded in 0ms:
+src/client/Mascot.luau:37:	AstralSovereign = Rect.new(-116, -128, 94, 86),
+src/client/Mascot.luau:39:	NoillirkPrime = Rect.new(-128, -148, 111, 85),
+src/client/Mascot.luau:44:	AstralSovereign = Rect.new(-106, -62, 66, 57),
+src/client/Mascot.luau:45:	NoillirkPrime = Rect.new(-81, -96, 81, 57),
+src/client/Mascot.luau:49:	AstralSovereign = true,
+src/client/Mascot.luau:55:	NoillirkPrime = true,
+src/client/Spectacles/Kit.luau:15:Kit.astralFrequency = 1.64
+src/client/Spectacles/Kit.luau:448:-- Pack each cloud bank as a transparent strip of separate sprites. The gaps and the
+src/client/Spectacles/Kit.luau:450:local CLOUD_PALETTE = {
+src/client/Spectacles/Kit.luau:457:local function cloudSprite(parent: Instance, name: string, rows: { string }, palette: { [string]: Color3 }, depth: number): Frame
+src/client/Spectacles/Kit.luau:477:local CLOUD_BANKS = {
+src/client/Spectacles/Kit.luau:492:function Kit.cloudSea(parent: Instance)
+src/client/Spectacles/Kit.luau:494:	for i, spec in CLOUD_BANKS do
+src/client/Spectacles/Kit.luau:507:		for key, tint in CLOUD_PALETTE do
+src/client/Spectacles/Kit.luau:510:		banks[i] = cloudSprite(parent, spec.name, rows, palette, spec.depth)
+src/client/Spectacles/Kit.luau:532:local WAVE_FRAMES = {
+src/client/Spectacles/Kit.luau:565:type WaveRow = { position: UDim2, size: UDim2, color: ColorSequence, alpha: NumberSequence }
+src/client/Spectacles/Kit.luau:566:local waveDrawings: { { WaveRow } } = {}
+src/client/Spectacles/Kit.luau:568:function Kit.cloudWave(parent: Instance): (Frame, (number) -> ())
+src/client/Spectacles/Kit.luau:569:	-- Compile the pixel art once. All three live waves reuse the immutable sequences.
+src/client/Spectacles/Kit.luau:570:	if #waveDrawings == 0 then
+src/client/Spectacles/Kit.luau:571:		for index, drawing in WAVE_FRAMES do
+src/client/Spectacles/Kit.luau:576:			local template = cloudSprite(parent, "WaveTemplate", rows, CLOUD_PALETTE, 3)
+src/client/Spectacles/Kit.luau:584:			waveDrawings[index] = strips
+src/client/Spectacles/Kit.luau:589:	local root = Screen.frame(parent, { Name = "CloudWave", AnchorPoint = Vector2.new(0.5, 1), ZIndex = 3 })
+src/client/Spectacles/Kit.luau:592:	for _, frame in waveDrawings do
+src/client/Spectacles/Kit.luau:601:		local index = math.clamp(1 + math.floor(life * #waveDrawings), 1, #waveDrawings)
+src/client/Spectacles/Kit.luau:607:			local row = waveDrawings[index][i]
+src/client/SkyTakeover.luau:251:		local cloud = rect(canvas.root, ice, 0)
+src/client/SkyTakeover.luau:254:			local pixel = rect(cloud, if j % 2 == 0 then color("#E0F2FE") else ice, 0.31 + i * 0.075)
+src/client/SkyTakeover.luau:258:		banks[i] = cloud
+src/client/SkyTakeover.luau:594:	local clouds: { Frame } = {}
+src/client/SkyTakeover.luau:596:		clouds[i] = ray(canvas.root, color("#500724"), 0.8)
+src/client/SkyTakeover.luau:613:		for i, cloud in clouds do
+src/client/SkyTakeover.luau:616:			place(cloud, x, h * i * 0.26, width, h * 0.31, -3)
+src/client/SkyTakeover.luau:639:			local wave = math.sin(t * 0.82 + i * 1.4)
+src/client/SkyTakeover.luau:643:				h * (0.28 + i * 0.12) + wave * 22,
+src/client/SkyTakeover.luau:646:				angle + wave * 8
+src/client/SkyTakeover.luau:652:local function prime(canvas: Canvas): Pose
+src/client/SkyTakeover.luau:660:		frame.Name = "PrimeStar"
+src/client/SkyTakeover.luau:668:	local driftClouds = Kit.cloudSea(canvas.root)
+src/client/SkyTakeover.luau:669:	local waves = {}
+src/client/SkyTakeover.luau:671:		local frame, draw = Kit.cloudWave(canvas.root)
+src/client/SkyTakeover.luau:672:		waves[i] = { frame = frame, draw = draw }
+src/client/SkyTakeover.luau:678:	-- A single seeded timetable bounds gaps between waves across the whole sky.
+src/client/SkyTakeover.luau:701:		local left, surface, spanX = driftClouds(w, h, t)
+src/client/SkyTakeover.luau:704:		-- Start mid-cycle, so the first CLIMB frame already contains a rising wave.
+src/client/SkyTakeover.luau:712:			local slot = (index - 1) % #waves + 1
+src/client/SkyTakeover.luau:713:			local wave, spawn = waves[slot], spawns[index]
+src/client/SkyTakeover.luau:720:			wave.frame.Visible = if still then slot <= 2 else life < 1
+src/client/SkyTakeover.luau:721:			if wave.frame.Visible then
+src/client/SkyTakeover.luau:726:				place(wave.frame, cx, surface, size * (0.84 + 0.16 * swell), size * 0.78 * swell)
+src/client/SkyTakeover.luau:727:				wave.draw(life)
+src/client/SkyTakeover.luau:733:local function astral(canvas: Canvas): Pose
+src/client/SkyTakeover.luau:812:	shock.Name = "ImpactWave"
+src/client/SkyTakeover.luau:915:	NoillirkPrime = { base = color("#090D26"), opacity = 0.92, build = prime },
+src/client/SkyTakeover.luau:916:	AstralSovereign = { base = color("#05070D"), opacity = 1, build = astral },
+
+ succeeded in 0ms:
+--!strict
+-- Noillirk Prime faces forward, with mirrored seraphim wings and a long, plated S-coil.
+local Pixel = require(script.Parent.Pixel)
+local Plumage = require(script.Parent.Plumage)
+local Screen = require(script.Parent.Parent.Screen)
+
+local CELL = 3
+local WIDTH, HEIGHT = 60, 56
+local LEFT, TOP = -90, -102
+local SPINE = {
+	Vector2.new(30, 20),
+	Vector2.new(25, 22),
+	Vector2.new(20, 26),
+	Vector2.new(19, 32),
+	Vector2.new(25, 36),
+	Vector2.new(33, 36),
+	Vector2.new(40, 39),
+	Vector2.new(41, 44),
+	Vector2.new(35, 48),
+	Vector2.new(27, 49),
+	Vector2.new(19, 48),
+}
+local SEGMENTS = #SPINE - 1
+local LIGHT = Vector3.new(-0.35, -0.75, 0.55).Unit
+local INK = "o"
+
+-- Gold horns frame the brow, with bright eyes, whiskered silver cheeks and a dark open jaw.
+local HEAD = {
+	".y................y.",
+	".yg..............gy.",
+	"..yg............gy..",
+	"...ygh........hgy...",
+	"....ygh..yy..hgy....",
+	"..e..hggrrrrggh..e..",
+	".eww.vrrrqqrrrv.wwe.",
+	".ewcrrrqqqqqqrrrcwe.",
+	"ewcvqixpppppxiqvcwe",
+	"ewcqqioxrrrxoiqqcwe",
+	".ewccewrrrrweccwe..",
+	".ewwwccvvvvccwwwe..",
+	"..ewcccoooooeccwe..",
+	"...eccxommmoxcce...",
+	"....eecccccccee....",
+	".....evwwwwve......",
+	".......eeee........",
+}
+
+local PALETTE: { [string]: Color3 } = {
+	o = Color3.fromHex("#0B101B"),
+	d = Color3.fromHex("#1E1442"),
+	p = Color3.fromHex("#3B1F7A"),
+	q = Color3.fromHex("#5B34B0"),
+	r = Color3.fromHex("#8A6BE0"),
+	v = Color3.fromHex("#C4B5FD"),
+	w = Color3.fromHex("#F1F5F9"),
+	c = Color3.fromHex("#FFF7E6"),
+	e = Color3.fromHex("#A9B4CC"),
+	u = Color3.fromHex("#F2E3B3"),
+	y = Color3.fromHex("#FEF08A"),
+	g = Color3.fromHex("#FACC15"),
+	h = Color3.fromHex("#D99A1E"),
+	i = Color3.fromHex("#FDAB39"),
+	x = Color3.fromHex("#FFFFFF"),
+	t = Color3.fromHex("#67E8F9"),
+	m = Color3.fromHex("#F0ABFC"),
+}
+local STARS = { "x", "t", "y", "m" }
+local SCALE_TONES = { "d", "p", "q", "r" }
+local ARM = Vector2.new(-0.74, -0.67).Unit
+local SHOULDER = Vector2.new(24, 18)
+local REACH = 13
+local WAVE_AXIS = Vector2.new(1, 0.26)
+
+type Sample = { point: Vector2, normal: Vector2, along: number, travel: number }
+
+local function toPixels(cell: Vector2): Vector2
+	return Vector2.new(LEFT + cell.X * CELL, TOP + cell.Y * CELL)
+end
+
+local function rotate(offset: Vector2, angle: number): Vector2
+	local c, s = math.cos(angle), math.sin(angle)
+	return Vector2.new(offset.X * c - offset.Y * s, offset.X * s + offset.Y * c)
+end
+
+local function sampleSpine(): { Sample }
+	local points: { Vector2 } = {}
+	local steps = 10
+	for i = 1, SEGMENTS do
+		local a, b = SPINE[math.max(1, i - 1)], SPINE[i]
+		local c, d = SPINE[i + 1], SPINE[math.min(#SPINE, i + 2)]
+		for step = 0, steps - 1 do
+			local t = step / steps
+			points[#points + 1] = b
+				+ 0.5
+					* ((c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ^ 2 + (3 * b - a - 3 * c + d) * t ^ 3)
+		end
+	end
+	points[#points + 1] = SPINE[#SPINE]
+	local samples, travel = {}, 0
+	for i, point in points do
+		local before, after = points[math.max(1, i - 1)], points[math.min(#points, i + 1)]
+		local tangent = (after - before).Unit
+		travel += (point - before).Magnitude
+		samples[i] = {
+			point = point,
+			normal = Vector2.new(tangent.Y, -tangent.X),
+			along = (i - 1) / steps,
+			travel = travel,
+		}
+	end
+	return samples
+end
+
+local function radius(along: number): number
+	return 1.35 + 2.5 * (1 - (along / SEGMENTS) ^ 1.45)
+end
+
+local function skin(side: number, r: number, sample: Sample, x: number, y: number): string
+	local v = side / r
+	local normal = sample.normal
+	local light = normal.X * v * LIGHT.X
+		+ normal.Y * v * LIGHT.Y
+		+ math.sqrt(math.max(0, 1 - v * v)) * LIGHT.Z
+	if v > 0.07 then
+		local plate = sample.travel / 2.4 + v ^ 2 * 0.32
+		if plate % 1 < 0.24 then
+			return if v > 0.55 then "e" else "u"
+		end
+		return if light > 0.5 then "c" elseif light > 0.24 then "w" else "e"
+	end
+	local row = math.floor((side + r) / 1.25)
+	local scale = sample.travel / 1.8 + row * 0.5
+	local tone = if light > 0.63 then 4 elseif light > 0.39 then 3 elseif light > 0.16 then 2 else 1
+	if scale % 1 < 0.24 then
+		tone = math.max(1, tone - 1)
+	end
+	if tone >= 2 and Plumage.hash(x, y, 3) < 0.08 then
+		return STARS[(x + y) % #STARS + 1]
+	end
+	return SCALE_TONES[tone]
+end
+
+-- Assign each cell to the nearest spine slice. Overlapping slices keep a continuous
+-- silhouette as their rigid centers and tangents follow the travelling wave.
+local function sculptBody(): (Plumage.Grid, { { Sample? } })
+	local samples = sampleSpine()
+	local body = Plumage.grid(WIDTH, HEIGHT)
+	local owners: { { Sample? } } = {}
+	for y = 1, HEIGHT do
+		owners[y] = {}
+		for x = 1, WIDTH do
+			local point = Vector2.new(x - 0.5, y - 0.5)
+			local best, distance = samples[1], math.huge
+			for _, sample in samples do
+				local d = (point - sample.point).Magnitude
+				if d < distance then
+					best, distance = sample, d
+				end
+			end
+			local r = radius(best.along)
+			local side = (point - best.point):Dot(best.normal)
+			local fin = (1 - (best.travel / 3.7) % 1) * 2 * (1 - best.along / SEGMENTS)
+			if distance <= r then
+				body.cells[y][x] = skin(side, r, best, x, y)
+				owners[y][x] = best
+			elseif side < 0 and best.along > 0.7 and best.along < SEGMENTS - 1 and distance < r + fin then
+				body.cells[y][x] = if distance > r + fin - 0.7 then "g" else "v"
+				owners[y][x] = best
+			end
+		end
+	end
+	local tip = samples[#samples]
+	local back = (SPINE[#SPINE] - SPINE[#SPINE - 1]).Unit
+	for _, lobe in { { -43, 6 }, { 43, 6 }, { -23, 7.5 }, { 23, 7.5 }, { 0, 8.5 } } do
+		Plumage.feather(
+			body,
+			tip.point - back,
+			rotate(back, math.rad(lobe[1])),
+			lobe[2],
+			1.6,
+			function(along, across)
+				if along > 0.75 or (along > 0.36 and math.abs(across) > 0.73) then
+					return if across < 0 then "y" else "g"
+				end
+				return if along < 0.32 then "q" elseif across < -0.22 then "v" else "r"
+			end
+		)
+	end
+	for y = 1, HEIGHT do
+		for x = 1, WIDTH do
+			if body.cells[y][x] ~= "." and not owners[y][x] then
+				owners[y][x] = tip
+			end
+		end
+	end
+	Plumage.outline(body, INK)
+	return body, owners
+end
+
+local function sculptWing(): Plumage.Grid
+	local wing = Plumage.grid(WIDTH, HEIGHT)
+	Plumage.wing(wing, {
+		x = SHOULDER.X,
+		y = SHOULDER.Y,
+		arm = ARM,
+		reach = REACH,
+		feathers = 9,
+		root = { hi = "y", main = "g", lo = "h" },
+		rootAlt = { hi = "c", main = "w", lo = "e" },
+		mid = { hi = "c", main = "u", lo = "e" },
+		tip = { hi = "v", main = "r", lo = "q" },
+		stars = STARS,
+		starDensity = 0.045,
+		seed = 24,
+		spread = { 35, 121 },
+	})
+	Plumage.outline(wing, INK)
+	return wing
+end
+
+return function(parent: Instance): (Frame, Pixel.Animate)
+	local model, part = Pixel.rig(parent, "#3B1F7A", "#1E1442", "#FFF7E6", "#FACC15", nil, {
+		outline = PALETTE.o,
+		palette = PALETTE,
+	}, "scanlines")
+
+	-- Center the anchor on Roblox's rotation pivot. Marker positions use the same pivot.
+	local center = Vector2.one
+	local function hinged(rows: { string }, at: Vector2, name: string): Frame
+		local layer = Pixel.hinge(part(LEFT, TOP, rows, 0), at.X, at.Y, true)
+		layer.Name = name
+		layer.Size = UDim2.fromOffset(2, 2)
+		layer.AnchorPoint = center / 2
+		for _, child in layer:GetChildren() do
+			if child:IsA("GuiObject") then
+				child.Position += UDim2.fromOffset(center.X, center.Y)
+			end
+		end
+		return layer
+	end
+
+	local function marker(layer: Frame, name: string, at: Vector2)
+		Screen.frame(layer, { Name = name, Position = UDim2.fromOffset(at.X + center.X, at.Y + center.Y) })
+	end
+
+	local wingRows = Plumage.rows(sculptWing())
+	local mirrored = {}
+	for y, row in wingRows do
+		mirrored[y] = row:reverse()
+	end
+	local leftSocket = toPixels(SHOULDER)
+	local rightSocket = toPixels(Vector2.new(WIDTH - SHOULDER.X, SHOULDER.Y))
+	local leftWing = hinged(wingRows, leftSocket, "LeftWing")
+	local rightWing = hinged(mirrored, rightSocket, "RightWing")
+	local featherTip = Vector2.new(-18.5, -15) * CELL
+	marker(leftWing, "LeftWingTip", featherTip)
+	marker(rightWing, "RightWingTip", Vector2.new(-featherTip.X, featherTip.Y))
+
+	local body, owners = sculptBody()
+	local segments: { Frame } = {}
+	local pivots: { Vector2 } = {}
+	local joints: { Vector2 } = {}
+	local distance = { 0 }
+	for i, point in SPINE do
+		joints[i] = toPixels(point)
+		if i > 1 then
+			distance[i] = distance[i - 1] + (joints[i] - joints[i - 1]).Magnitude
+		end
+	end
+	for i = SEGMENTS, 1, -1 do
+		local slice = Plumage.grid(WIDTH, HEIGHT)
+		for y = 1, HEIGHT do
+			for x = 1, WIDTH do
+				local glyph = body.cells[y][x]
+				local owner = owners[y][x]
+				if glyph == INK then
+					for dy = -1, 1 do
+						for dx = -1, 1 do
+							local neighbor = owners[y + dy] and owners[y + dy][x + dx]
+							if neighbor and neighbor.along >= i - 1.19 and neighbor.along <= i + 0.19 then
+								owner = neighbor
+							end
+						end
+					end
+				end
+				if owner and owner.along >= i - 1.19 and owner.along <= i + 0.19 then
+					slice.cells[y][x] = glyph
+				end
+			end
+		end
+		local midpoint = (joints[i] + joints[i + 1]) * 0.5
+		pivots[i] = Vector2.new(math.round(midpoint.X), math.round(midpoint.Y))
+		segments[i] = hinged(Plumage.rows(slice), pivots[i], "Spine" .. i)
+	end
+	marker(segments[1], "LeftShoulder", leftSocket - pivots[1])
+	marker(segments[1], "RightShoulder", rightSocket - pivots[1])
+	marker(segments[5], "Coil", Vector2.zero)
+	marker(segments[SEGMENTS], "Fluke", joints[#joints] - pivots[SEGMENTS])
+
+	local face = Plumage.grid(WIDTH, HEIGHT)
+	Plumage.stamp(face, 21, 4, HEAD)
+	Plumage.outline(face, INK)
+	local head = hinged(Plumage.rows(face), joints[1], "Head")
+	local glints: { Frame } = {}
+	for i, cell in { Vector2.new(21.5, 3.5), Vector2.new(38.5, 3.5) } do
+		local at = toPixels(cell) - joints[1] + center
+		glints[i] = Screen.frame(head, {
+			Name = "HornGlint",
+			AnchorPoint = center / 2,
+			Position = UDim2.fromOffset(at.X, at.Y),
+			Size = UDim2.fromOffset(4, 4),
+			Rotation = 45,
+			BackgroundColor3 = PALETTE.y,
+			BackgroundTransparency = 1,
+			ZIndex = 3,
+		})
+	end
+
+	local posedJoints: { Vector2 } = {}
+	local function poseLayer(layer: Frame, at: Vector2, angle: number)
+		layer.Position = UDim2.fromOffset(math.round(at.X), math.round(at.Y))
+		layer.Rotation = math.deg(angle)
+	end
+
+	local function pose(wave: number, amplitude: number, sweep: number, glow: number)
+		for i, joint in joints do
+			local s = distance[i] / distance[#joints]
+			local offset = amplitude * (1 + 0.45 * s) * math.sin(2 * math.pi * 1.15 * s - wave)
+			posedJoints[i] = joint + WAVE_AXIS * offset
+		end
+		local neck, tilt = pivots[1], 0
+		for i, segment in segments do
+			local a, b = posedJoints[i], posedJoints[i + 1]
+			local rest, chord = joints[i + 1] - joints[i], b - a
+			local angle = math.atan2(rest.X * chord.Y - rest.Y * chord.X, rest:Dot(chord))
+			local midpoint = pivots[i] + (a + b - joints[i] - joints[i + 1]) * 0.5
+			midpoint = Vector2.new(math.round(midpoint.X), math.round(midpoint.Y))
+			poseLayer(segment, midpoint, angle)
+			if i == 1 then
+				neck, tilt = midpoint, angle
+			end
+		end
+		local counterSway = amplitude * math.sin(wave) * 0.40
+		poseLayer(head, neck + rotate(joints[1] - pivots[1], tilt) + WAVE_AXIS * counterSway,
+			tilt + math.rad(counterSway))
+		poseLayer(leftWing, neck + rotate(leftSocket - pivots[1], tilt), tilt + sweep)
+		poseLayer(rightWing, neck + rotate(rightSocket - pivots[1], tilt), tilt - sweep)
+		for i, glint in glints do
+			glint.BackgroundTransparency = 1 - glow * (0.55 + 0.45 * math.sin(wave + i * 1.7))
+		end
+	end
+	pose(0, 0, 0, 0)
+
+	local wave, lastClock = 0, 0
+	return model,
+		Pixel.motion(function(_t, _energy, flinch, lift, _brake, flight, clock)
+			if clock == 0 then
+				pose(0, 0, 0, 0)
+			else
+				local power = if flight then flight.power else 0
+				local strength = math.max(lift, power)
+				wave += (clock - lastClock) * math.pi * 2 * (0.5 + 0.9 * strength)
+				local sweep = math.rad((7 + 20 * strength) * math.sin(wave) + 4 * lift)
+				pose(wave, 3.2 + 3.8 * strength, sweep, 0.65 + 0.35 * lift)
+				lastClock = clock
+			end
+			model.Position = UDim2.fromOffset(0, math.sin(clock * 1.6) * 2.5 - 3 * lift + 4 * flinch)
+			model.Rotation = -4 * lift + 6 * flinch
+		end, { model = model, crouch = 4, rise = 5, pitch = -5, stopPitch = 10 })
+end
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git diff --stat -- src/client/Mascots/NoillirkPrime.luau src/client/Spectacles/NoillirkPrime.luau src/client/Mascot.luau src/client/Spectacles/Kit.luau; git diff -U1 -- src/client/Mascot.luau src/client/Spectacles/Kit.luau | rg -i 'prime|cloud|spine|astral|"'^@@'"'" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 429ms:
+warning: in the working copy of 'app/src/client/Mascot.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Mascots/NoillirkPrime.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Spectacles/Kit.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Spectacles/NoillirkPrime.luau', LF will be replaced by CRLF the next time Git touches it
+ app/src/client/Mascot.luau                   | 246 +++++++--
+ app/src/client/Mascots/NoillirkPrime.luau    | 394 +++++++++++--
+ app/src/client/Spectacles/Kit.luau           | 795 ++++++++++++++++++++++++---
+ app/src/client/Spectacles/NoillirkPrime.luau | 153 +++---
+ 4 files changed, 1337 insertions(+), 251 deletions(-)
+warning: in the working copy of 'app/src/client/Mascot.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Spectacles/Kit.luau', LF will be replaced by CRLF the next time Git touches it
+@@ -13,2 +13,3 @@ local Screen = require(script.Parent.Screen)
+@@ -23,15 +24,33 @@ local DEFAULT_BALLOONS = {
++	AstralSovereign = Rect.new(-116, -128, 94, 86),
++	NoillirkPrime = Rect.new(-128, -148, 111, 85),
++	AstralSovereign = Rect.new(-106, -62, 66, 57),
++	NoillirkPrime = Rect.new(-81, -96, 81, 57),
++	AstralSovereign = true,
++	NoillirkPrime = true,
+@@ -39,2 +58,3 @@ local FOLDED_WINGS: { [string]: boolean } = {
+@@ -42,2 +62,11 @@ local FOLDED_WINGS: { [string]: boolean } = {
+@@ -57,2 +86,17 @@ end
+@@ -60,6 +104,11 @@ function Mascot.create(parent: Instance)
+@@ -79,2 +128,6 @@ function Mascot.create(parent: Instance)
+@@ -85,6 +138,20 @@ function Mascot.create(parent: Instance)
+@@ -108,4 +175,10 @@ function Mascot.create(parent: Instance)
+@@ -113,19 +186,34 @@ function Mascot.create(parent: Instance)
+@@ -145,4 +233,7 @@ function Mascot.create(parent: Instance)
+@@ -152,7 +243,22 @@ function Mascot.create(parent: Instance)
+@@ -176,11 +282,15 @@ function Mascot.create(parent: Instance)
+@@ -192,3 +302,14 @@ function Mascot.create(parent: Instance)
+@@ -202,3 +323,5 @@ function Mascot.create(parent: Instance)
+@@ -210,4 +333,4 @@ function Mascot.create(parent: Instance)
+@@ -217,15 +340,20 @@ function Mascot.create(parent: Instance)
+@@ -233,3 +361,3 @@ function Mascot.create(parent: Instance)
+@@ -260,15 +388,23 @@ function Mascot.create(parent: Instance)
+@@ -287,2 +423,4 @@ function Mascot.create(parent: Instance)
+@@ -1,2 +1,3 @@
+@@ -7,3 +8,39 @@ local INK = Color3.fromHex("#0B0B12")
++Kit.astralFrequency = 1.64
+@@ -11,2 +48,3 @@ export type Context = {
+@@ -15,16 +53,92 @@ export type Context = {
+@@ -86,3 +200,3 @@ end
+@@ -93,2 +207,57 @@ end
+@@ -102,3 +271,3 @@ function Kit.link(
+@@ -163,3 +332,10 @@ function Kit.ribbon(
+@@ -171,19 +347,42 @@ end
+@@ -191,30 +390,267 @@ end
++-- Pack each cloud bank as a transparent strip of separate sprites. The gaps and the
++local CLOUD_PALETTE = {
++local function cloudSprite(parent: Instance, name: string, rows: { string }, palette: { [string]: Color3 }, depth: number): Frame
++local CLOUD_BANKS = {
++function Kit.cloudSea(parent: Instance)
++	for i, spec in CLOUD_BANKS do
++		for key, tint in CLOUD_PALETTE do
++		banks[i] = cloudSprite(parent, spec.name, rows, palette, spec.depth)
++function Kit.cloudWave(parent: Instance): (Frame, (number) -> ())
++			local template = cloudSprite(parent, "WaveTemplate", rows, CLOUD_PALETTE, 3)
++	local root = Screen.frame(parent, { Name = "CloudWave", AnchorPoint = Vector2.new(0.5, 1), ZIndex = 3 })
+@@ -222,3 +658,3 @@ end
+@@ -233,10 +669,6 @@ local function makePool(layer: Instance, capacity: number, build: Build, budget:
+@@ -247,4 +679,4 @@ local function makePool(layer: Instance, capacity: number, build: Build, budget:
+@@ -260,2 +692,5 @@ local function makePool(layer: Instance, capacity: number, build: Build, budget:
+@@ -266,2 +701,3 @@ local function makePool(layer: Instance, capacity: number, build: Build, budget:
+@@ -271,2 +707,5 @@ local function makePool(layer: Instance, capacity: number, build: Build, budget:
+@@ -279,10 +718,33 @@ end
+@@ -297,26 +759,171 @@ function Kit.new(rank: number)
+@@ -327,3 +934,3 @@ function Kit.new(rank: number)
+@@ -332,5 +939,23 @@ function Kit.new(rank: number)
+@@ -338,3 +963,3 @@ end
+
+ succeeded in 862ms:
+
+Name       Source                              
+----       ------                              
+stylua.exe C:\Users\janak\.rokit\bin\stylua.exe
+selene.exe C:\Users\janak\.rokit\bin\selene.exe
+lune.exe   C:\Users\janak\.rokit\bin\lune.exe  
+# Noillirk Roblox — Boss + Two-Model Codex Router Rules
+
+## Strict Branding & Studio Sync Rules
+- **Game Title:** Always **Noillirk** across all UI, logos, badges, DataStore keys, and scripts. NEVER use `"DIG DEEP"`, `"Krillion"`, `"Crowdict"`, or `"Norical"`.
+- **Roblox Studio MCP ONLY (NO ROJO):** Never run `rojo serve` or `rojo build`. Sync all scripts and assets into the open Roblox Studio place (`Edit` mode) exclusively via `Roblox_Studio` MCP in yielding `task.wait()` chunks.
+- **Topbar Safe-Area:** Always query `GuiService:GetGuiInset()` so Roblox top-left core buttons never overlap HUD elements.
+
+## Role Split (Claude = Boss, Codex = Two-Model Subtask Router)
+- **Claude Code (Boss / Architect / Studio MCP Playtester):** Inspects the repo, sets the architecture & `/goal`, audits `git diff`, syncs into Roblox Studio (`Edit` mode) via `Roblox_Studio` MCP, and executes live Studio playtests. Does NOT write bulky Luau files itself.
+- **Codex CLI (Lead Worker & Subtask Router):** Receives Claude's `/goal` and routes each subtask by difficulty (Adaptive Two-Model Routing):
+  1. **Primary Worker (`--model gpt-6.2-sol -c model_reasoning_effort="high"` or `"medium"`):** Default for UI fixes, cloud/backdrop layers, Shop/catalog work, routine code, and read-only reviews, so usage stays balanced. Use `"low"` for narrow fixes, `stylua` and small test updates.
+  2. **Hard-Task Escalation (`--model gpt-6.2-astra -c model_reasoning_effort="high"`):** Only for genuinely hard tasks: high-precision pixel anatomy remodels, multi-jointed wing separation, sinusoidal snake/spine kinematics, and complex animation physics. Return to `gpt-6.2-sol` for everything else.
+- **Windows Execution Guardrail:** Keep the automatic review gate disabled (`/codex:setup --disable-review-gate`), pass `--ask-for-approval never` BEFORE `exec` (`codex --ask-for-approval never exec --sandbox workspace-write ...`), close stdin (`< NUL`) on `codex exec` calls so Windows never hangs waiting for input, and cap reviews to **1 review + 1 targeted fix pass** per prompt.
+
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding UTF8 -Raw tests/Scenes16.spec.luau' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding UTF8 src/client/Spectacles/Kit.luau | Select-Object -Skip 447 -First 177' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding UTF8 src/client/SkyTakeover.luau | Select-Object -First 160; Get-Content -Encoding UTF8 src/client/SkyTakeover.luau | Select-Object -Skip 917' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Command py*,ffmpeg*,cwebp*,node.exe -ErrorAction SilentlyContinue | Select-Object Name,Source; rg -n 'scanlines|Gradient|keypoint' src/client/Mascots/Pixel.luau" in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding UTF8 -Raw tests/SkyTakeoverScenes.spec.luau' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 0ms:
+--!strict
+local fs = require("@lune/fs")
+local luau = require("@lune/luau")
+local roblox = require("@lune/roblox")
+
+local modules: { [string]: any } = { Sounds = {} }
+local shared = { Theme = "Theme", AltitudeCurve = "AltitudeCurve" }
+local client = {
+	Ui = "Ui",
+	Screen = "Screen",
+	Sounds = "Sounds",
+	World = { Art = "Art" },
+	Mascots = { Pixel = "Pixel" },
+	Spectacles = { Kit = "Kit" },
+}
+
+local function loadModule(name: string, path: string, parent: any?)
+	local env: { [string]: any } = table.clone(roblox)
+	env.script = { Parent = parent or client }
+	env.require = function(id: string)
+		return assert(modules[id], id)
+	end
+	env.game = {
+		GetService = function()
+			return {
+				Shared = shared,
+				WaitForChild = function()
+					return shared
+				end,
+			}
+		end,
+	}
+	env.Random = {
+		new = function(seed: number)
+			local state = seed
+			local function nextNumber(_self: any, low: number?, high: number?)
+				local a, b = low or 0, high or 1
+				state = state * 48271 % 2147483647
+				return a + (b - a) * state / 2147483647
+			end
+			return {
+				NextNumber = nextNumber,
+				NextInteger = function(self: any, low: number, high: number)
+					return math.floor(nextNumber(self, low, high + 1))
+				end,
+			}
+		end,
+	}
+	modules[name] = luau.load(fs.readFile(path), { debugName = name, environment = env })()
+end
+
+loadModule("Theme", "src/shared/Theme.luau")
+loadModule("AltitudeCurve", "src/shared/AltitudeCurve.luau")
+loadModule("Ui", "src/client/Ui.luau")
+loadModule("Screen", "src/client/Screen.luau")
+loadModule("Bands", "src/client/World/Bands.luau")
+loadModule("Art", "src/client/World/Art.luau", { Bands = "Bands" })
+loadModule("Pixel", "src/client/Mascots/Pixel.luau", { Parent = client })
+loadModule("Kit", "src/client/Spectacles/Kit.luau", { Parent = client })
+loadModule("SkyTakeover", "src/client/SkyTakeover.luau")
+
+local function named(root: any, name: string): { any }
+	local matches = {}
+	for _, node in root:GetDescendants() do
+		if node.Name == name then
+			table.insert(matches, node)
+		end
+	end
+	return matches
+end
+
+local function palette(root: any): ({ [string]: boolean }, boolean)
+	local colors: { [string]: boolean } = {}
+	local gap = false
+	for _, node in root:GetDescendants() do
+		assert(not node:IsA("UICorner"), "The new scenes use square pixel art")
+		if node:IsA("UIGradient") then
+			local keys = node.Color.Keypoints
+			assert(#keys <= 20 and #node.Transparency.Keypoints <= 20)
+			for _, key in keys do
+				colors[key.Value:ToHex():upper()] = true
+			end
+			for _, key in node.Transparency.Keypoints do
+				gap = gap or (key.Time > 0 and key.Time < 1 and key.Value == 1)
+			end
+		end
+	end
+	return colors, gap
+end
+
+local function assertPalette(colors: { [string]: boolean }, expected: { string })
+	for _, hex in expected do
+		assert(colors[hex], "Missing pixel shade " .. hex)
+	end
+end
+
+local function leftEdge(wave: any): number
+	local x = 1
+	for _, row in wave:FindFirstChildWhichIsA("Frame"):GetChildren() do
+		if row.Position.Y.Scale < 0.29 then
+			x = math.min(x, row.Position.X.Scale)
+		end
+	end
+	return x
+end
+
+local function opaqueSeaTop(sea: any, height: number): number
+	local first = 1
+	for _, row in sea:FindFirstChildWhichIsA("Frame"):GetChildren() do
+		if row.Position.X.Scale ~= 0 or row.Size.X.Scale < 1 or row.BackgroundTransparency ~= 0 then
+			continue
+		end
+		local solid = true
+		for _, key in row:FindFirstChildWhichIsA("UIGradient").Transparency.Keypoints do
+			solid = solid and key.Value == 0
+		end
+		if solid then
+			first = math.min(first, row.Position.Y.Scale)
+		end
+	end
+	assert(first < 1, "The sea has a fully opaque row beneath its dithered edge")
+	return (sea.Position.Y.Scale + sea.Size.Y.Scale * first) * height
+end
+
+local Kit, Screen, SkyTakeover = modules.Kit, modules.Screen, modules.SkyTakeover
+local host = roblox.Instance.new("Frame")
+local sky = SkyTakeover.create(host, 2)
+local root = host:FindFirstChild("SkyTakeover") :: any
+root.AbsolutePosition = roblox.Vector2.zero
+for _, width in { 375, 1600 } do
+	root.AbsoluteSize = roblox.Vector2.new(width, 650)
+	local anchor = roblox.Vector2.new(width / 2, 325)
+	local function seek(id: string, seconds: number)
+		sky.play(id, 1, anchor, nil, seconds)
+		sky.update(1 / 60)
+	end
+
+	local prime = "NoillirkPrime"
+	seek(prime, 0)
+	local night = root:FindFirstChild(prime) :: any
+	local sea = night.CloudSea
+	assert(night.BackgroundColor3 == roblox.Color3.fromHex("#090D26") and night.BackgroundTransparency < 0.1)
+	assert(sea.Position == roblox.UDim2.fromScale(0, 0.58) and sea.Size == roblox.UDim2.fromScale(1, 0.42))
+	assert(sea.BackgroundTransparency == 1 and not night:FindFirstChild("CloudDome", true))
+	local seaColors, seaGaps = palette(sea)
+	assertPalette(seaColors, { "FFFFFF", "F1F5F9", "C7D2FE", "A5B4FC" })
+	assert(seaGaps, "The sea has a dithered edge over the night sky")
+	local stars, waves = named(night, "PrimeStar"), named(night, "CloudWave")
+	assert(#stars == 15 and #waves >= 3 and #waves <= 5)
+	for _, star in stars do
+		assert(star.ZIndex < waves[1].ZIndex and star.Position.Y.Scale < sea.Position.Y.Scale)
+		assert(star.BackgroundColor3.R >= 0.8 and star.BackgroundColor3.G >= 0.85, "Use pale starlight")
+	end
+	local wave = waves[1]
+	local crestColors, crestGaps = palette(wave)
+	assertPalette(crestColors, { "FFFFFF", "C7D2FE", "8B9BD8", "6F7FC2", "48558E" })
+	assert(crestGaps, "The crest curls around open sky")
+	local primeCount = sky.activeCount()
+	assert(primeCount == Kit.guiCount(root) + 1 and primeCount <= SkyTakeover.activeLimit)
+	local submerged, initialFade = wave.Position.Y.Offset, stars[1].BackgroundTransparency
+	local solidSeaY = opaqueSeaTop(sea, root.AbsoluteSize.Y)
+	local function assertCellCap(sprite: any)
+		assert(
+			sprite.Size.X.Offset <= Kit.cloudWaveCells.X * 6
+				and sprite.Size.Y.Offset <= Kit.cloudWaveCells.Y * 6,
+			"Each wave cell is at most six pixels on either axis"
+		)
+	end
+
+	seek(prime, 0.85)
+	local apex, upright = wave.Position.Y.Offset, leftEdge(wave)
+	assert(wave.Visible and apex < submerged - 25, "The first second raises a full wave from the sea")
+	assert(math.abs(apex - solidSeaY) <= 2, "The apex sits in the raised sea edge")
+	assert(apex < root.AbsoluteSize.Y - 168, "The wave reaches its apex above the Shop shelf")
+	seek(prime, 1.85)
+	assert(
+		wave.Position.Y.Offset == apex and leftEdge(wave) < upright - 0.06,
+		"The crest tips over at its apex"
+	)
+	seek(prime, 2.75)
+	assert(wave.Position.Y.Offset > apex and wave.Visible, "The curling crest sinks in the third second")
+	seek(prime, 2.86)
+	assert(not wave.Visible, "The wave waits after sinking")
+	assert(stars[1].BackgroundTransparency ~= initialFade, "Prime stars twinkle")
+
+	for _, sprite in waves do
+		assert(sea.ZIndex > sprite.ZIndex, "The sea draws over the waves")
+		seek(prime, 0)
+		local previous = sprite.Visible
+		local sank, spawned = false, false
+		for tick = 1, 70 do
+			local second = tick / 10
+			seek(prime, second)
+			local visible = sprite.Visible
+			if visible then
+				assertCellCap(sprite)
+			end
+			if visible ~= previous then
+				local low, high = second - 0.1, second
+				for _ = 1, 12 do
+					local mid = (low + high) / 2
+					seek(prime, mid)
+					if sprite.Visible == previous then
+						low = mid
+					else
+						high = mid
+					end
+				end
+				-- Sample the first or last visible instant, before the slot toggles visibility.
+				seek(prime, if visible then high else low)
+				assert(sprite.Visible)
+				for _, row in sprite:FindFirstChildWhichIsA("Frame"):GetChildren() do
+					local crestY = sprite.Position.Y.Offset
+						+ (row.Position.Y.Scale - sprite.AnchorPoint.Y) * sprite.Size.Y.Offset
+					assert(crestY >= solidSeaY, "The solid sea hides every crest pixel at spawn and sink")
+				end
+				sank, spawned = sank or not visible, spawned or visible
+			end
+			previous = visible
+		end
+		assert(sank and spawned, "Every slot was sampled at both ends of its visible cycle")
+	end
+
+	seek(prime, 2.86)
+	local wasVisible = false
+	local respawns = 0
+	local hiddenAt = 2.86
+	local oldX, oldWidth = wave.Position.X.Offset, wave.Size.X.Offset
+	for tick = 29, 540 do
+		local second = tick / 10
+		seek(prime, second)
+		if wave.Visible then
+			if not wasVisible then
+				respawns += 1
+				local gap = second - hiddenAt
+				assert(gap >= 0.43 and gap <= 3.11, "Wave respawn gaps are between 0.5 and 3 seconds")
+			end
+			assertCellCap(wave)
+			local referenceWidth = math.min(width * 0.29, 650 * 0.33, Kit.cloudWaveCells.X * 6 / 1.3)
+			assert(
+				wave.Size.X.Offset >= referenceWidth * 0.7 - 1
+					and wave.Size.X.Offset <= referenceWidth * 1.3 + 1
+			)
+		elseif wasVisible then
+			hiddenAt = second
+		end
+		wasVisible = wave.Visible
+	end
+	assert(respawns >= 8 and (wave.Position.X.Offset ~= oldX or wave.Size.X.Offset ~= oldWidth))
+	seek(prime, 1.85)
+	local wavePos, waveWidth = wave.Position, wave.Size
+	seek(prime, 45)
+	seek(prime, 1.85)
+	assert(wave.Position == wavePos and wave.Size == waveWidth, "Seeking a seeded wave is deterministic")
+
+	Screen.reduceMotion = true
+	seek(prime, 22)
+	local staticPositions = {}
+	local hiddenCost, visible = 0, 0
+	for i, sprite in waves do
+		staticPositions[i] = sprite.Position
+		if sprite.Visible then
+			assertCellCap(sprite)
+			visible += 1
+		else
+			hiddenCost += 1 + Kit.guiCount(sprite)
+		end
+	end
+	assert(visible == 2 and sky.activeCount() == primeCount - hiddenCost)
+	local seaPos = sea.Position
+	local stillFade = stars[1].BackgroundTransparency
+	seek(prime, 90)
+	for i, sprite in waves do
+		assert(sprite.Position == staticPositions[i])
+	end
+	assert(sea.Position == seaPos and stars[1].BackgroundTransparency == stillFade)
+	assert(Kit.guiCount(root) + 1 == primeCount, "Wave playback and Reduce Motion reuse the pool")
+	Screen.reduceMotion = false
+	seek(prime, 1.85)
+	assert(wave.Visible and wave.Position == wavePos, "Exiting Reduce Motion restores the scheduled pose")
+
+	local astral = "AstralSovereign"
+	seek(astral, 0)
+	local skyCanvas = root:FindFirstChild(astral) :: any
+	assert(night.Parent == nil and wave.Parent == nil, "Changing scenes releases the cloud pool")
+	assert(skyCanvas.BackgroundTransparency == 1, "The map shows through outside the nebula")
+	local mist, clouds, core = skyCanvas.NebulaMist, skyCanvas.NebulaClouds, skyCanvas.NebulaCore
+	local mistColors, mistGaps = palette(mist)
+	local cloudColors, cloudGaps = palette(clouds)
+	assertPalette(mistColors, { "4C1D95", "6D28D9", "C026D3" })
+	assertPalette(cloudColors, { "6D28D9", "C026D3", "E879F9", "F9A8D4" })
+	assert(mistGaps and cloudGaps, "Both layers have dithered openings")
+	assert(clouds.BackgroundTransparency == 1 and mist.BackgroundTransparency == 1)
+	local topX, bottomX = 0, 1
+	for _, row in mist:FindFirstChildWhichIsA("Frame"):GetChildren() do
+		if row.Position.Y.Scale < 0.23 then
+			topX = math.max(topX, row.Position.X.Scale)
+		elseif row.Position.Y.Scale > 0.73 then
+			bottomX = math.min(bottomX, row.Position.X.Scale)
+		end
+	end
+	assert(topX > 0.7 and bottomX < 0.3, "The nebula runs diagonally from lower left to upper right")
+
+	local flares, astralStars = named(skyCanvas, "NebulaFlare"), named(skyCanvas, "SkyStar")
+	assert(#flares == 2 and #astralStars <= 12 and #astralStars > 0)
+	assert(core.BackgroundColor3 == roblox.Color3.fromHex("#FFF1FA") and core.BackgroundTransparency == 0)
+	assert(core.Size.X.Offset >= 7 and flares[1].Size.X.Offset >= (if width == 375 then 42 else 125))
+	assert(flares[1].Size.X.Offset > flares[1].Size.Y.Offset * 5 and flares[1].Position == core.Position)
+	assert(flares[2].Size.Y.Offset > flares[2].Size.X.Offset * 5 and flares[2].Position == core.Position)
+	local corePos, coreSize = core.Position, flares[1].Size
+	local mistStrip = mist:FindFirstChildWhichIsA("Frame"):FindFirstChildWhichIsA("Frame")
+	local mistOpacity, astralFade = mistStrip.BackgroundTransparency, astralStars[1].BackgroundTransparency
+	for _, second in { 1.6, 3.2, 5.4, 8.5, 13.5 } do
+		seek(astral, second)
+		for _, layer in { mist, clouds } do
+			local min, max = if layer == mist then 0.35 else 0.1, if layer == mist then 0.5 else 0.25
+			for _, strip in layer:FindFirstChildWhichIsA("Frame"):GetChildren() do
+				local transparency = strip.BackgroundTransparency
+				assert(transparency >= min and transparency <= max, layer.Name .. " has its intended density")
+			end
+		end
+	end
+	assert(
+		core.Position ~= corePos
+			and flares[1].Size ~= coreSize
+			and mistStrip.BackgroundTransparency ~= mistOpacity
+	)
+	assert(astralStars[1].BackgroundTransparency ~= astralFade)
+	local astralCount = sky.activeCount()
+	assert(astralCount == Kit.guiCount(root) + 1 and astralCount <= SkyTakeover.activeLimit)
+	Screen.reduceMotion = true
+	seek(astral, 21)
+	assert(
+		core.Position == corePos
+			and flares[1].Size == coreSize
+			and mistStrip.BackgroundTransparency == mistOpacity
+	)
+	seek(astral, 99)
+	assert(core.Position == corePos and sky.activeCount() == astralCount)
+	Screen.reduceMotion = false
+
+	sky.reset()
+	assert(skyCanvas.Parent == nil and mist.Parent == nil and #root:GetChildren() == 0)
+end
+sky.destroy()
+assert(#host:GetChildren() == 0)
+print("Prime cloud sea, curled wave phase and pooling, and transparent Astral nebula passed")
+
+
+ succeeded in 0ms:
+-- Pack each cloud bank as a transparent strip of separate sprites. The gaps and the
+-- coloured pixels share scanlines, so parallax costs one transform per depth.
+local CLOUD_PALETTE = {
+	o = Color3.fromHex("#536277"),
+	w = Color3.fromHex("#FFFFFF"),
+	m = Color3.fromHex("#CBD5E1"),
+	s = Color3.fromHex("#94A3B8"),
+}
+
+local function cloudSprite(parent: Instance, name: string, rows: { string }, palette: { [string]: Color3 }, depth: number): Frame
+	local holder, part = Pixel.rig(parent, "#FFFFFF", "#94A3B8", "#FFFFFF", "#CBD5E1", nil, {
+		palette = palette, outline = INK,
+	}, "scanlines")
+	local sprite = part(0, 0, rows, 0)
+	sprite.Name = name
+	sprite.ZIndex = depth
+	local width, height = #rows[1] * 3, #rows * 3
+	for _, strip in sprite:GetChildren() do
+		if strip:IsA("Frame") then
+			strip.Position = UDim2.fromScale(strip.Position.X.Offset / width, strip.Position.Y.Offset / height)
+			strip.Size = UDim2.fromScale(strip.Size.X.Offset / width, strip.Size.Y.Offset / height)
+			strip.ZIndex = depth
+		end
+	end
+	sprite.Parent = parent
+	holder:Destroy()
+	return sprite
+end
+
+local CLOUD_BANKS = {
+	{ name = "BackPuffs", count = 3, gap = 10, depth = 1, dim = 0.37, rows = {
+		"....ooo.....", "..oowwwo.oo.", ".owwwwmwoowo", "ommmmmssmmso", ".oooooooooo.",
+	} },
+	{ name = "MiddlePuffs", count = 2, gap = 9, depth = 2, dim = 0.18, rows = {
+		".....ooo........", "...oowwwo.ooo...", ".oowwwwwwowwwo..", "owwwmmmmmwwwmmoo",
+		"ommmsssssmmmmsso", ".ooosssssssoooo.", "....ooooooo.....",
+	} },
+	{ name = "FrontPuffs", count = 2, gap = 13, depth = 4, dim = 0, rows = {
+		"......oooo.........", "....oowwwwo..oo....", "..oowwwwwwwoowwo...", ".owwwwwmmwwwwwmmoo.",
+		"owwwwmmmmmmmwmmmwwo", "ommmmssmmmmmwwwmmso", ".oosssssmmmsssssso.", "...ooooossssooooo..",
+		"........oooo.......",
+	} },
+}
+
+function Kit.cloudSea(parent: Instance)
+	local banks = {}
+	for i, spec in CLOUD_BANKS do
+		local rows = {}
+		local blank = string.rep(".", #spec.rows[1])
+		local gap = string.rep(".", spec.gap)
+		for y = 1, #spec.rows + 1 do
+			local puffs = {}
+			for j = 1, spec.count do
+				-- Alternate the lobes and the height of neighboring puffs.
+				puffs[j] = if j % 2 == 0 then (spec.rows[y - 1] or blank):reverse() else spec.rows[y] or blank
+			end
+			rows[y] = table.concat(puffs, gap)
+		end
+		local palette = {}
+		for key, tint in CLOUD_PALETTE do
+			palette[key] = tint:Lerp(Color3.fromHex("#52627C"), spec.dim)
+		end
+		banks[i] = cloudSprite(parent, spec.name, rows, palette, spec.depth)
+	end
+
+	return function(w: number, h: number, t: number): (number, number, number)
+		local frontX, frontY, frontWidth = 0, 0, 0
+		for i, bank in banks do
+			local width = w * (if i == 2 then 0.90 else 1.02)
+			local height = math.min(width * (0.050 + i * 0.024), h * (0.04 + i * 0.044))
+			local drift = math.sin(t * (0.08 + i * 0.035) + i) * w * (0.008 + i * 0.009)
+			local x = w * (if i == 2 then 0.13 else -0.01) + drift
+			local y = h * (0.56 + 0.036 * i) - height * 0.27
+			bank.Position = UDim2.fromOffset(math.round(x), math.round(y))
+			bank.Size = UDim2.fromOffset(math.round(width), math.round(height))
+			frontX, frontY, frontWidth = x, y + height * 0.57, width
+		end
+		return frontX, frontY, frontWidth
+	end
+end
+
+-- Nine scanlines are enough to show the lip folding over an actual opening.
+-- Each drawing shares a baseline and a 24-cell box; the last frames throw the lip
+-- forward, leave detached spray, then spread the foam along the surface.
+local WAVE_FRAMES = {
+	{
+		"", "", "", "", "", "", "       oooo", "   ooowwwwwooo", " oommmmssssmmmooo",
+	},
+	{
+		"", "", "", "", "       ooo", "     oowwwo", "   oowwwmmmo", " oowwwmmmssmoo", "ommmmsssssssmmmoo",
+	},
+	{
+		"", "         ooo", "       oowwwo", "      owwwmmmo", "     owwmmmsoo",
+		"    owwmmsso", "   owwmmsso", " oowwmmssoo", "ommmmssssmmmoooo",
+	},
+	{
+		"         ooooo", "       oowwwwwoo", "      owwmmmwwmmo", "     owwmmssoowwmo",
+		"    owwmmsoo   oso", "   owwmmso      o", "  owwmmso", " owwmmssoo", "ommmmssssmmmoooo",
+	},
+	{
+		"          oooooo", "        oowwwwwwoo", "      oowwmmmmmwwmo", "     owwmmsooooowwmo",
+		"    owwmsso     owmo", "   owwmsso      omso", "  owwmsso      osso", " owwmmmsoo      oo",
+		"ommmmmsssmmmooo",
+	},
+	{
+		"", "           ooooo", "        ooowwwwmoo", "      oowwwmmmmmwmo", "     owwmssoooooowmo",
+		"    owmmsso      omso", "   owmmsso       owmo", " oowmmmssoo     owmmso", "ommmmssssmmmooossssso",
+	},
+	{
+		"", "", "                  oo", "             oo   wo", "       oooo   w      o",
+		"     oowwwmoo    oowoo", "   oowwmmmsssowwwmmmo", " oowwwmmssssmmmwwmmssoo", "ommmmmsssssssssssmmmmmmo",
+	},
+	{
+		"", "", "", "", "", "                 ow", "      oooo   oo",
+		"   ooowwwwmoowwwmoo", " oommssssmmmssssmmmoooo",
+	},
+}
+type WaveRow = { position: UDim2, size: UDim2, color: ColorSequence, alpha: NumberSequence }
+local waveDrawings: { { WaveRow } } = {}
+
+function Kit.cloudWave(parent: Instance): (Frame, (number) -> ())
+	-- Compile the pixel art once. All three live waves reuse the immutable sequences.
+	if #waveDrawings == 0 then
+		for index, drawing in WAVE_FRAMES do
+			local rows = {}
+			for y, row in drawing do
+				rows[y] = string.gsub(row .. string.rep(" ", 24 - #row), " ", ".")
+			end
+			local template = cloudSprite(parent, "WaveTemplate", rows, CLOUD_PALETTE, 3)
+			local strips = {}
+			for _, strip in template:GetChildren() do
+				if strip:IsA("Frame") then
+					local gradient = assert(strip:FindFirstChildOfClass("UIGradient"))
+					table.insert(strips, { position = strip.Position, size = strip.Size, color = gradient.Color, alpha = gradient.Transparency })
+				end
+			end
+			waveDrawings[index] = strips
+			template:Destroy()
+		end
+	end
+
+	local root = Screen.frame(parent, { Name = "CloudWave", AnchorPoint = Vector2.new(0.5, 1), ZIndex = 3 })
+	local pool = {}
+	local capacity = 0
+	for _, frame in waveDrawings do
+		capacity = math.max(capacity, #frame)
+	end
+	for i = 1, capacity do
+		local strip = Screen.frame(root, { BackgroundTransparency = 0, BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 3 })
+		pool[i] = { strip = strip, gradient = Ui.make("UIGradient", { Parent = strip }) }
+	end
+	local last = 0
+	return root, function(life: number)
+		local index = math.clamp(1 + math.floor(life * #waveDrawings), 1, #waveDrawings)
+		if last == index then
+			return
+		end
+		last = index
+		for i, slot in pool do
+			local row = waveDrawings[index][i]
+			slot.strip.Visible = row ~= nil
+			if row then
+				slot.strip.Position, slot.strip.Size = row.position, row.size
+				slot.gradient.Color, slot.gradient.Transparency = row.color, row.alpha
+			end
+		end
+	end
+end
+
+function Kit.pixelCrescent(parent: Instance, strips: number, tilt: number)
+	local pale, gold = Color3.fromHex("#FEF9C3"), Color3.fromHex("#FACC15")
+	local bands: { Frame } = {}
+	for i = 1, strips do
+		bands[i] = Screen.frame(parent, {
+			AnchorPoint = CENTER,
+			BackgroundColor3 = pale:Lerp(gold, (i - 1) / (strips - 1)),
+			BackgroundTransparency = 0,
+
+ succeeded in 0ms:
+--!strict
+local Kit = require(script.Parent.Spectacles.Kit)
+local Screen = require(script.Parent.Screen)
+local Ui = require(script.Parent.Ui)
+
+local SkyTakeover = {}
+SkyTakeover.activeLimit = 90
+
+local color = Color3.fromHex
+local gold = color("#FACC15")
+local cream = color("#FEF08A")
+local cyan = color("#38BDF8")
+local ice = color("#BAE6FD")
+local white = color("#FFFFFF")
+local ink = color("#0B101B")
+local center = Vector2.new(0.5, 0.5)
+local tau = math.pi * 2
+
+type Pose = (number, number, number, number, boolean, number, number, Vector2?, number?) -> ()
+type FieldPose = (number, number, number) -> ()
+type Canvas = { root: CanvasGroup, moving: { GuiObject } }
+type Recipe = { base: Color3, opacity: number, tip: Color3?, fadeRate: number?, build: (Canvas) -> Pose }
+type Scene = {
+	canvas: Canvas,
+	pose: Pose,
+	count: number,
+	dynamicCount: number,
+	fadeRate: number?,
+	size: Vector2,
+	anchor: Vector2?,
+	ovalBottom: number?,
+	still: boolean?,
+}
+
+local function rect(parent: Instance, tint: Color3, opacity: number, border: boolean?): Frame
+	local frame = Screen.frame(parent, {
+		AnchorPoint = center,
+		BackgroundColor3 = tint,
+		BackgroundTransparency = 1 - opacity,
+	})
+	if border then
+		Ui.stroke(ink, 1).Parent = frame
+	end
+	return frame
+end
+
+local function place(frame: GuiObject, x: number, y: number, w: number, h: number, degrees: number?)
+	frame.Position = UDim2.fromOffset(math.round(x), math.round(y))
+	frame.Size = UDim2.fromOffset(math.max(1, math.round(w)), math.max(1, math.round(h)))
+	frame.Rotation = degrees or 0
+end
+
+local function moving(canvas: Canvas, frame: Frame): Frame
+	table.insert(canvas.moving, frame)
+	return frame
+end
+
+local function span(w: number, h: number): number
+	return math.sqrt(w * w + h * h) + 20
+end
+
+local function ray(parent: Instance, tint: Color3, opacity: number): Frame
+	local frame = rect(parent, tint, opacity)
+	local gradient = Kit.gradient(frame, tint, tint, 90)
+	gradient.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.36, 0.32),
+		NumberSequenceKeypoint.new(0.53, 0),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	return frame
+end
+
+local function trail(parent: Instance, tint: Color3, opacity: number, reverse: boolean?): Frame
+	local frame = rect(parent, tint, opacity)
+	local grad = Kit.gradient(frame, tint, tint, 0)
+	grad.Transparency = if reverse then NumberSequence.new(1, 0) else NumberSequence.new(0, 1)
+	return frame
+end
+
+local function star(parent: Instance, tint: Color3, size: number, cross: boolean): (Frame, { Frame })
+	local root = rect(parent, tint, 1)
+	local bars = { root }
+	root.Size = UDim2.fromOffset(size, math.max(1, math.floor(size / 3)))
+	if cross then
+		local vertical = rect(root, tint, 1)
+		vertical.Position = UDim2.fromScale(0.5, 0.5)
+		vertical.Size = UDim2.fromOffset(math.max(1, math.floor(size / 3)), size)
+		table.insert(bars, vertical)
+	end
+	return root, bars
+end
+
+local function starfield(
+	parent: Instance,
+	count: number,
+	crosses: number,
+	seed: number,
+	opacity: number?
+): FieldPose
+	local random = Random.new(seed)
+	local palette = { white, ice, gold }
+	local stars = {}
+	for i = 1, count do
+		local size = if i <= crosses then random:NextInteger(4, 9) else random:NextInteger(1, 3)
+		local frame, bars = star(parent, palette[i % #palette + 1], size, i <= crosses)
+		frame.Name = "SkyStar"
+		frame.Position = UDim2.fromScale(random:NextNumber(), random:NextNumber())
+		table.insert(stars, {
+			bars = bars,
+			phase = random:NextNumber(0, tau),
+			speed = random:NextNumber(1, 3),
+		})
+	end
+	return function(_w, _h, t)
+		for _, point in stars do
+			local fade = 0.32 + 0.26 * math.sin(point.phase + point.speed * t)
+			for _, bar in point.bars do
+				bar.BackgroundTransparency = 1 - (1 - fade) * (opacity or 1)
+			end
+		end
+	end
+end
+
+local function constellation(parent: Instance, points: { Vector2 }, tint: Color3, accent: Color3?): FieldPose
+	local edges: { Frame } = {}
+	local nodes: { Frame } = {}
+	for i = 1, #points do
+		nodes[i] = rect(parent, white, 0.92)
+		nodes[i].Name = "ConstellationStar"
+		if i > 1 then
+			edges[i - 1] = rect(parent, if accent and i % 3 == 0 then accent else tint, 0.72)
+			edges[i - 1].Name = "ConstellationEdge"
+		end
+	end
+	return function(w, h, t)
+		local x = math.sin(t * 0.42) * w * 0.025
+		local y = math.sin(t * 0.54) * h * 0.023
+		for i, point in points do
+			local a = Vector2.new(point.X * w + x, point.Y * h + y)
+			local size = if i % 3 == 1 then 5 else 3
+			place(nodes[i], a.X, a.Y, size, size, 45)
+			nodes[i].BackgroundTransparency = 0.23 + 0.19 * math.sin(t * 3 + i)
+			if i > 1 then
+				local previous = points[i - 1]
+				Kit.aim(edges[i - 1], previous.X * w + x, previous.Y * h + y, a.X, a.Y, 2)
+				edges[i - 1].BackgroundTransparency = 0.28 + 0.14 * math.sin(t * 1.4 + i)
+			end
+		end
+	end
+end
+
+local function disc(parent: Instance, tint: Color3, opacity: number): Frame
+	local frame = rect(parent, tint, opacity)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = frame })
+	return frame
+end
+
+-- Build a sprite once from flat pixel runs, merging identical runs across adjacent rows.
+local function pixelSprite(parent: Instance, grid: { string }, palette: { [string]: Color3 }): Frame
+}
+
+function SkyTakeover.supports(mascotId: string): boolean
+	return recipes[mascotId] ~= nil
+end
+
+local function buildScene(parent: GuiObject, mascotId: string, recipe: Recipe): Scene
+	local root: CanvasGroup = Ui.make("CanvasGroup", {
+		Name = mascotId,
+		Size = UDim2.fromScale(1, 1),
+		BackgroundTransparency = if recipe.tip then 1 else 1 - recipe.opacity,
+		BackgroundColor3 = recipe.base,
+		BorderSizePixel = 0,
+		ClipsDescendants = true,
+		GroupTransparency = 1,
+		Interactable = false,
+		Visible = false,
+		Parent = parent,
+	})
+	if recipe.tip then
+		local backdrop = Screen.frame(root, {
+			Size = UDim2.fromScale(1, 1),
+			BackgroundTransparency = 1 - recipe.opacity,
+		})
+		Kit.gradient(backdrop, recipe.base, recipe.tip, 90)
+	end
+	local canvas: Canvas = { root = root, moving = {} }
+	local pose = recipe.build(canvas)
+	local count = 2 + Kit.guiCount(root) -- includes scene canvas and the takeover container
+	assert(count <= SkyTakeover.activeLimit, mascotId .. " exceeds the takeover GUI budget")
+	local dynamicCount = 0
+	for _, frame in canvas.moving do
+		dynamicCount += 1 + Kit.guiCount(frame)
+	end
+	return {
+		canvas = canvas,
+		pose = pose,
+		count = count,
+		size = Vector2.zero,
+		dynamicCount = dynamicCount,
+		fadeRate = recipe.fadeRate,
+	}
+end
+
+export type Controller = {
+	prepare: (string) -> (),
+	play: (string, number, Vector2?, number?, number?, Vector2?, number?) -> (),
+	stop: () -> (),
+	reset: () -> (),
+	update: (number) -> (),
+	activeCount: () -> number,
+	destroy: () -> (),
+}
+
+function SkyTakeover.create(parent: GuiObject, zIndex: number): Controller
+	local root = Screen.frame(parent, {
+		Name = "SkyTakeover",
+		Size = UDim2.fromScale(1, 1),
+		ZIndex = zIndex,
+		Interactable = false,
+	})
+	local scene: Scene? = nil
+	local time, opacity, target = 0, 0, 0
+	local cycles: number? = nil
+	local elapsed: number? = nil
+	local anchor: Vector2? = nil
+	local contact: Vector2? = nil
+	local ovalBottom: number? = nil
+	local active = false
+
+	local function clear()
+		if active and scene then
+			scene.canvas.root.Visible = false
+			scene.still = nil
+		end
+		active = false
+		time, opacity, target = 0, 0, 0
+		cycles, elapsed, anchor, contact = nil, nil, nil, nil
+		ovalBottom = nil
+	end
+
+	local function stop()
+		if scene and scene.fadeRate and active and opacity > 0.005 and not Screen.reduceMotion then
+			target = 0
+		else
+			clear()
+		end
+	end
+
+	local function reset()
+		clear()
+		if scene then
+			scene.canvas.root:Destroy()
+			scene = nil
+		end
+	end
+
+	local function prepare(mascotId: string)
+		local recipe = recipes[mascotId]
+		if not recipe or (scene and scene.canvas.root.Name == mascotId) then
+			return
+		end
+		reset()
+		scene = buildScene(root, mascotId, recipe)
+	end
+
+	return {
+		prepare = prepare,
+		play = function(mascotId, alpha, pivot, beat, age, impact, bottom)
+			if not recipes[mascotId] or not pivot or alpha <= 0 then
+				stop()
+				return
+			end
+			prepare(mascotId)
+			target = math.clamp(alpha, 0, 1)
+			anchor, cycles, elapsed, contact, ovalBottom = pivot, beat, age, impact, bottom
+			if not active then
+				opacity = if age then target else 0
+				local fadeRate = scene and scene.fadeRate
+				if fadeRate and age and not Screen.reduceMotion then
+					opacity *= 1 - math.exp(-fadeRate * age)
+				end
+				active = true
+			end
+		end,
+		stop = stop,
+		reset = reset,
+		update = function(dt)
+			local selected, pivot = scene, anchor
+			if not active or not selected or not pivot then
+				return
+			end
+			local still = Screen.reduceMotion
+			opacity = if selected.fadeRate and still
+				then target
+				else opacity + (target - opacity) * (1 - math.exp(-(selected.fadeRate or 14) * dt))
+			if target == 0 and opacity <= 0.005 then
+				clear()
+				return
+			end
+			local size = root.AbsoluteSize
+			local visible = opacity > 0.005 and size.X > 0 and size.Y > 0
+			selected.canvas.root.Visible = visible
+			if not visible then
+				return
+			end
+			local motionChanged = still ~= selected.still
+			if motionChanged then
+				for _, frame in selected.canvas.moving do
+					frame.Visible = not still
+				end
+			end
+			if not still then
+				time = elapsed or (time + dt)
+			end
+			if
+				not still
+				or motionChanged
+				or size ~= selected.size
+				or pivot ~= selected.anchor
+				or ovalBottom ~= selected.ovalBottom
+			then
+				local clock = if still then 0 else time
+				local offset = root.AbsolutePosition
+				local origin = pivot - offset
+				local impact = if contact then contact - offset else nil
+				selected.pose(
+					size.X,
+					size.Y,
+					clock,
+					cycles or clock * Kit.drumFrequency,
+					still,
+					origin.X,
+					origin.Y,
+					impact,
+					if ovalBottom then ovalBottom - offset.Y else nil
+				)
+				selected.size, selected.still, selected.anchor, selected.ovalBottom =
+					size, still, pivot, ovalBottom
+			end
+			selected.canvas.root.GroupTransparency = 1 - opacity
+		end,
+		activeCount = function()
+			local selected = scene
+			if selected and selected.canvas.root.Visible then
+				return selected.count - (if selected.still then selected.dynamicCount else 0)
+			end
+			return 1
+		end,
+		destroy = function()
+			reset()
+			root:Destroy()
+		end,
+	}
+end
+
+return SkyTakeover
+
+ succeeded in 0ms:
+--!strict
+local fs = require("@lune/fs")
+local luau = require("@lune/luau")
+local roblox = require("@lune/roblox")
+
+-- Run the real recipes against Roblox instances. Lune needs the module paths, services
+-- and viewport coordinates supplied by the test since there is no running DataModel.
+local modules: { [string]: any } = { Sounds = {} }
+local paths = {
+	Ui = "Ui",
+	Screen = "Screen",
+	Sounds = "Sounds",
+	Bands = "Bands",
+	World = { Art = "Art" },
+	Mascots = { Pixel = "Pixel" },
+	Spectacles = { Kit = "Kit" },
+}
+local function load(name: string, path: string)
+	local env: { [string]: any } = table.clone(roblox)
+	env.script = {
+		Parent = if name == "Kit"
+				or name == "Phoenix"
+				or name == "Pixel"
+			then { Parent = paths, Kit = "Kit" }
+			else paths,
+	}
+	local shared = { Theme = "Theme", AltitudeCurve = "AltitudeCurve" }
+	env.game = {
+		GetService = function()
+			return {
+				Shared = shared,
+				WaitForChild = function()
+					return shared
+				end,
+			}
+		end,
+	}
+	env.require = function(id: string)
+		return assert(modules[id], id)
+	end
+	env.Random = {
+		new = function(seed: number)
+			local state = seed
+			local function nextNumber(_self: any, low: number?, high: number?)
+				local a, b = low or 0, high or 1
+				state = state * 48271 % 2147483647
+				return a + (b - a) * (state / 2147483647)
+			end
+			return {
+				NextNumber = nextNumber,
+				NextInteger = function(self: any, low: number, high: number)
+					return math.floor(nextNumber(self, low, high + 1))
+				end,
+			}
+		end,
+	}
+	modules[name] = luau.load(fs.readFile(path), { debugName = name, environment = env })()
+end
+
+load("Theme", "src/shared/Theme.luau")
+load("AltitudeCurve", "src/shared/AltitudeCurve.luau")
+load("Ui", "src/client/Ui.luau")
+load("Screen", "src/client/Screen.luau")
+load("Bands", "src/client/World/Bands.luau")
+load("Art", "src/client/World/Art.luau")
+load("Pixel", "src/client/Mascots/Pixel.luau")
+load("Kit", "src/client/Spectacles/Kit.luau")
+load("Phoenix", "src/client/Spectacles/Phoenix.luau")
+load("SkyTakeover", "src/client/SkyTakeover.luau")
+
+local SkyTakeover, Kit, Screen = modules.SkyTakeover, modules.Kit, modules.Screen
+local host = roblox.Instance.new("Frame")
+local sky = SkyTakeover.create(host, 2)
+local root = host:FindFirstChild("SkyTakeover") :: any
+root.AbsolutePosition = roblox.Vector2.new(9, 15)
+local profile = {
+	{ "Phoenix", "EmberTint" },
+	{ "SkyWhale" },
+	{ "SkyDragon" },
+	{ "CometGecko" },
+	{ "MoonFisher" },
+	{ "VoidCore", "EventHorizon" },
+	{ "BoneDragon" },
+	{ "StarAngler" },
+	{ "RedBalloon" },
+	{ "NoillirkPrime", "CloudSea" },
+	{ "AstralSovereign", "NebulaCore" },
+	{ "TungTungSahur", "ImpactWave" },
+}
+local anchored = { VoidCore = true, TungTungSahur = true }
+
+local function named(parent: any, name: string): { any }
+	local found = {}
+	for _, child in parent:GetChildren() do
+		if child.Name == name then
+			table.insert(found, child)
+		end
+	end
+	return found
+end
+
+local function assertEmbers(embers: { any }, width: number?, height: number?)
+	local bright, tongues = 0, 0
+	for _, ember in embers do
+		local x, y = ember.Size.X.Offset, ember.Size.Y.Offset
+		assert(x >= 3 and y >= 3 and x <= 9 and y <= 9, "Embers use 3 to 9 pixel silhouettes")
+		if y == x * 2 then
+			tongues += 1
+		end
+		if ember.BackgroundTransparency < 0.4 then
+			bright += 1
+		end
+		if width and height then
+			assert(ember.Position.X.Offset >= 0 and ember.Position.X.Offset <= width)
+			assert(ember.Position.Y.Offset >= 0 and ember.Position.Y.Offset <= height)
+		end
+	end
+	assert(bright >= #embers * 0.65 and tongues >= #embers / 2, "The field reads as bright fire")
+end
+
+local previousCanvas: any
+for _, width in { 375, 1607 } do
+	root.AbsoluteSize = roblox.Vector2.new(width, 650)
+	local anchor = roblox.Vector2.new(width * 0.32, 240)
+	local localAnchor = anchor - root.AbsolutePosition
+	local position = roblox.UDim2.fromOffset(math.round(localAnchor.X), math.round(localAnchor.Y))
+	for _, entry in profile do
+		local id = entry[1]
+		assert(SkyTakeover.supports(id), id .. " has a scene")
+		sky.play(id, 1, anchor, 1.23, 0.64)
+		sky.update(1 / 60)
+		local canvas = root:FindFirstChild(id) :: any
+		assert(canvas and canvas.Visible and not canvas.Interactable, id .. " renders behind controls")
+		if previousCanvas then
+			assert(previousCanvas.Parent == nil, "Changing scenes releases the previous canvas")
+		end
+		previousCanvas = canvas
+		local allocated = Kit.guiCount(root) + 1
+		assert(
+			sky.activeCount() == allocated
+				and allocated <= SkyTakeover.activeLimit
+				and #root:GetChildren() == 1,
+			id .. " fits the pool"
+		)
+		if anchored[id] then
+			assert(canvas:FindFirstChild(entry[2]).Position == position, id .. " follows the mascot anchor")
+		end
+		local moving: { any } = {}
+		if id == "Phoenix" then
+			moving = named(canvas, "PhoenixEmber")
+			assert(
+				#moving == 24 and #named(canvas, "EmberRay") == 6,
+				"The screen has a bounded ember field and warm rays"
+			)
+			assert(canvas.EmberTint.Size == roblox.UDim2.fromScale(1, 1), "The tint spans the screen")
+			assertEmbers(moving, width, 650)
+			local positions, transparency = {}, canvas.EmberTint.BackgroundTransparency
+			for i, ember in moving do
+				positions[i] = ember.Position
+				assert(ember.Visible and ember.BackgroundTransparency < 1)
+			end
+			sky.play(id, 1, anchor, 1.41, 0.73)
+			sky.update(1 / 60)
+			local rose = 0
+			for i, ember in moving do
+				if ember.Position.Y.Offset < positions[i].Y.Offset then
+					rose += 1
+				end
+			end
+			assert(rose > #moving / 2 and canvas.EmberTint.BackgroundTransparency ~= transparency)
+		elseif id == "SkyDragon" then
+			local segments = named(canvas, "DragonRibbon")
+			assert(#segments == 60)
+			local beforeWrap = (1 - 0.5 / 4) / (0.42 * 0.45)
+			for _, offset in { -0.008, 0.008 } do
+				sky.play(id, 1, anchor, 2.4, beforeWrap + offset)
+				sky.update(1 / 60)
+				for i = 1, 15 do
+					assert(segments[i].BackgroundTransparency > 0.99, "The first ribbon recycles fully faded")
+				end
+				assert(segments[23].BackgroundTransparency < 0.5, "Other ribbons remain visible")
+			end
+		elseif id == "MoonFisher" then
+			assert(canvas.BackgroundColor3 == roblox.Color3.fromHex("#090D24"))
+			assert(math.abs(canvas.BackgroundTransparency - 0.18) < 0.01)
+			assert(not canvas:FindFirstChild("NightCrescent", true), "The crescent lives on the mascot")
+			local crosses = 0
+			for _, point in named(canvas, "SkyStar") do
+				if #point:GetChildren() > 0 then
+					crosses += 1
+				end
+			end
+			assert(
+				crosses == 18 and #named(canvas, "ConstellationEdge") == 12,
+				"Moon Fisher owns the full night sky"
+			)
+		elseif id == "StarAngler" then
+			local field = canvas.AbyssStars
+			local gradient = canvas:FindFirstChildWhichIsA("Frame"):FindFirstChildOfClass("UIGradient")
+			local colors = gradient.Color.Keypoints
+			assert(colors[1].Value == roblox.Color3.fromHex("#030712"))
+			assert(colors[#colors].Value == roblox.Color3.fromHex("#0B1A3A"))
+			assert(canvas:FindFirstChildWhichIsA("Frame").Size == roblox.UDim2.fromScale(1, 1))
+			assert(field.Size == roblox.UDim2.fromScale(1, 1) and #named(field, "SkyStar") == 30)
+			for _, node in canvas:GetDescendants() do
+				assert(not node:IsA("UICorner"), "Abyss scenery uses pixel silhouettes")
+			end
+			local point = field.SkyStar
+			local fade = point.BackgroundTransparency
+			sky.play(id, 1, anchor, 1.41, 0.98)
+			sky.update(1 / 60)
+			assert(point.BackgroundTransparency ~= fade, "Stars twinkle during the climb")
+		elseif id == "VoidCore" then
+			local left, right = canvas.PlasmaLeft, canvas.PlasmaRight
+			assert(math.abs(canvas.BackgroundTransparency - 0.08) < 0.01, "The backdrop covers the world")
+			assert(canvas.EventHorizon.Size.X == canvas.EventHorizon.Size.Y, "The horizon stays round")
+			local first, last = math.huge, -math.huge
+			local widest = 0
+			local rings: { [string]: boolean } = {}
+			for _, child in canvas:GetChildren() do
+				if child.Name == "AccretionBand" then
+					first = math.min(first, child.Position.Y.Offset - child.Size.Y.Offset / 2)
+					last = math.max(last, child.Position.Y.Offset + child.Size.Y.Offset / 2)
+					widest = math.max(widest, child.Size.X.Offset)
+				elseif child.Name:match("^LensingRing") then
+					rings[child.Name] = true
+					assert(child.BackgroundTransparency <= 0.4, "Lensing dots remain visible")
+				end
+			end
+			assert(math.abs((last - first) / widest - 1.6) < 0.06, "The accretion bands make a tall oval")
+			local oldHeight = math.clamp(math.min(width, 650) * 0.43, 116, 278)
+			assert((last - first) / oldHeight >= 1.25 and (last - first) / oldHeight <= 1.35)
+			for i = 1, 4 do
+				assert(rings[`LensingRing{i}`], "The scene has four dotted ellipses")
+			end
+			local arcs = named(canvas, "GravityArc")
+			assert(#arcs == 32, "Every gravity filament has eight segments")
+			for i = 1, #arcs, 8 do
+				local a, b, c = arcs[i], arcs[i + 4], arcs[i + 7]
+				assert(math.abs(a.Rotation - b.Rotation) > 20 and math.abs(b.Rotation - c.Rotation) > 9)
+			end
+			assert(
+				left.Position.Y == position.Y and right.Position.Y == position.Y,
+				"Plasma goes through the horizon"
+			)
+			assert(left.Position.X.Offset - left.Size.X.Offset / 2 <= 0, "Plasma reaches the left edge")
+			assert(
+				right.Position.X.Offset + right.Size.X.Offset / 2 >= width,
+				"Plasma reaches the right edge"
+			)
+			local controlsTop = anchor.Y + 104
+			sky.play(id, 1, anchor, 1.23, 0.64, nil, controlsTop)
+			sky.update(1 / 60)
+			for _, band in named(canvas, "AccretionBand") do
+				local bandBottom = root.AbsolutePosition.Y + band.Position.Y.Offset + band.Size.Y.Offset / 2
+				assert(bandBottom <= controlsTop - 16, "The oval clears the Shop stage controls by 16 pixels")
+			end
+			Screen.reduceMotion = true
+			sky.update(1 / 60)
+			local horizonSize = canvas.EventHorizon.Size
+			sky.play(id, 1, anchor, 1.23, 0.64, nil, controlsTop - 36)
+			sky.update(1 / 60)
+			assert(
+				canvas.EventHorizon.Size.Y.Offset < horizonSize.Y.Offset,
+				"Static scenes follow HUD relayout"
+			)
+			Screen.reduceMotion = false
+			sky.play(id, 1, anchor, 1.23, 0.64)
+			sky.update(1 / 60)
+		elseif id == "NoillirkPrime" then
+			assert(#named(canvas, "PrimeStar") == 15 and #named(canvas, "CloudWave") == 3)
+		elseif id == "AstralSovereign" then
+			assert(canvas.BackgroundTransparency == 1, "The nebula overlays the live world")
+		elseif id == "TungTungSahur" then
+			assert(
+				canvas.ImpactWave.Visible and canvas.BomberCroc.Rotation ~= 0,
+				"The strike sends the incoming prop spinning"
+			)
+			assert(#canvas.SneakerShark:GetChildren() > 1, "Props use visible pixel runs")
+			local impact = anchor + roblox.Vector2.new(30, -12)
+			sky.play(id, 1, anchor, Kit.drumStrikePhase, 0.32, impact)
+			sky.update(1 / 60)
+			local point = impact - root.AbsolutePosition
+			assert(
+				canvas.SneakerShark.Position
+					== roblox.UDim2.fromOffset(math.round(point.X), math.round(point.Y)),
+				"The prop reaches the animated bat on the strike"
+			)
+		end
+
+		Screen.reduceMotion = true
+		sky.update(1 / 60)
+		assert(Kit.guiCount(root) + 1 == allocated, "Updates reuse the prepared GUI")
+		if #moving > 0 then
+			assert(sky.activeCount() == allocated - #moving, id .. " accounts for hidden motion")
+		end
+		if id == "StarAngler" then
+			assert(
+				not canvas.AbyssStars.Visible and sky.activeCount() == 3,
+				"Reduce Motion holds the abyss tint"
+			)
+		end
+		for _, effect in moving do
+			assert(not effect.Visible, id .. " hides moving particles in Reduce Motion")
+		end
+		if id == "TungTungSahur" then
+			assert(not canvas.ImpactWave.Visible, "Reduce Motion suppresses impact pulses")
+		end
+		if entry[2] then
+			local feature = canvas:FindFirstChild(entry[2])
+			local frozenSize, frozenPosition = feature.Size, feature.Position
+			sky.play(id, 1, anchor, 3.8, 2.64)
+			sky.update(1 / 60)
+			assert(
+				feature.Size == frozenSize and feature.Position == frozenPosition,
+				id .. " holds a static pose"
+			)
+		end
+		Screen.reduceMotion = false
+		sky.stop()
+		if id == "StarAngler" then
+			sky.update(1.2)
+		end
+		assert(not canvas.Visible and sky.activeCount() == 1, id .. " hides on exit")
+	end
+end
+
+-- Shop repeatedly calls stop while IDLE. The repeated calls leave the fade in progress.
+local anchor = roblox.Vector2.new(180, 210)
+sky.play("StarAngler", 1, anchor)
+sky.update(1 / 60)
+local abyss = root:FindFirstChild("StarAngler") :: any
+local first = abyss.GroupTransparency
+assert(abyss.Visible and first > 0.85, "The abyss starts faint")
+for _ = 1, 60 do
+	sky.update(1 / 60)
+end
+assert(abyss.GroupTransparency < 0.02, "The abyss reaches full darkness in about a second")
+sky.stop()
+sky.update(0.2)
+assert(abyss.Visible and abyss.GroupTransparency > 0.5, "The abyss fades on stop")
+for _ = 1, 60 do
+	sky.stop()
+	sky.update(1 / 60)
+end
+assert(not abyss.Visible and sky.activeCount() == 1, "The released sky clears its active budget")
+sky.play("StarAngler", 1, anchor)
+sky.update(0.2)
+sky.stop()
+sky.prepare("MoonFisher")
+assert(abyss.Parent == nil and #root:GetChildren() == 1, "Changing selection releases the fading sky")
+
+-- Selection changes to an ordinary mascot and Shop close have no follow-up scene update.
+sky.play("StarAngler", 1, anchor)
+sky.update(0.2)
+abyss = root:FindFirstChild("StarAngler")
+assert(abyss and abyss.Visible)
+sky.reset()
+sky.reset()
+assert(abyss.Parent == nil and #root:GetChildren() == 0, "Reset releases the abyss before the next frame")
+sky.update(1 / 60)
+assert(sky.activeCount() == 1)
+sky.play("StarAngler", 1, anchor)
+sky.update(1 / 60)
+local reopened = root:FindFirstChild("StarAngler") :: any
+assert(reopened and reopened.Visible and reopened.GroupTransparency > 0.85, "Reopening starts a fresh fade")
+sky.reset()
+
+local physics = roblox.Instance.new("Frame")
+local back, front = Kit.group(physics, 0, 0), Kit.group(physics, 0, 0)
+local ctx = {
+	back = back,
+	front = front,
+	def = {},
+	rank = 4,
+	trail = {},
+	reduceMotion = function()
+		return Screen.reduceMotion
+	end,
+	state = "sustain",
+	phase = 0.25,
+	power = 1,
+	prep = 0,
+	brake = 0,
+}
+local kit, stepParticles, _, finish, activeParticles = Kit.new(ctx)
+local attached = modules.Phoenix(kit, ctx)
+assert(#named(front, "PhoenixEmber") == 0, "Attached embers wait for the combined mascot budget")
+finish(16)
+local attachedEmbers = named(front, "PhoenixEmber")
+attached.step(0, 0, 1)
+stepParticles(1 / 60, 1 / 60, true)
+assert(#attachedEmbers == 16 and activeParticles() == 16, "Phoenix has 40 pooled embers across both layers")
+assertEmbers(attachedEmbers)
+assert(attachedEmbers[1].Position.X.Offset ~= attachedEmbers[2].Position.X.Offset, "Embers leave both wings")
+stepParticles(0, 0, false)
+assert(activeParticles() == 0)
+for _, ember in attachedEmbers do
+	assert(not ember.Visible, "Disabling the attached stream clears its particles")
+end
+physics:Destroy()
+
+assert(not SkyTakeover.supports("Capybara"), "A grounded winner has no background scene")
+assert(Kit.guiCount(root) <= SkyTakeover.activeLimit, "The retained pool stays bounded")
+sky.destroy()
+assert(#host:GetChildren() == 0, "The takeover root is destroyed with its pool")
+print("Sky takeover scene anchors, motion and budgets passed")
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding UTF8 src/client/SkyTakeover.luau | Select-Object -Skip 651 -First 126' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 277ms:
+local function prime(canvas: Canvas): Pose
+	local random = Random.new(714)
+	local frost = color("#D9DEFF")
+	local stars = {}
+	for i = 1, 15 do
+		local cross = i % 6 == 0
+		local size = if cross then 5 else random:NextInteger(1, 3)
+		local frame, bars = star(canvas.root, if i % 3 == 0 then frost else white, size, cross)
+		frame.Name = "PrimeStar"
+		frame.Position = UDim2.fromScale(
+			((i - 1) % 5 + random:NextNumber(0.2, 0.8)) / 5,
+			0.05 + (math.floor((i - 1) / 5) + random:NextNumber(0.2, 0.8)) * 0.18
+		)
+		stars[i] = { bars = bars, phase = random:NextNumber(0, tau), speed = random:NextNumber(1.6, 3.2) }
+	end
+
+	local driftClouds = Kit.cloudSea(canvas.root)
+	local waves = {}
+	for i = 1, 3 do
+		local frame, draw = Kit.cloudWave(canvas.root)
+		waves[i] = { frame = frame, draw = draw }
+		if i == 3 then
+			moving(canvas, frame)
+		end
+	end
+
+	-- A single seeded timetable bounds gaps between waves across the whole sky.
+	-- Every third interval leaves enough room for the oldest of three slots to finish.
+	local lifetime = 2.6
+	local spawns = {}
+	local period = 0
+	for i = 1, 48 do
+		local bank = random:NextInteger(0, 1)
+		spawns[i] = {
+			start = period,
+			x = (bank * 32 + random:NextNumber(5.6, 14.2)) / 51,
+			scale = random:NextNumber(0.90, 1.08),
+		}
+		period += random:NextNumber(if i % 3 == 0 then lifetime - 1.2 else 0.6, 3)
+	end
+
+	return function(w, h, t, _cycles, still)
+		for _, point in stars do
+			local fade = if still then 0.22 else 0.30 + 0.23 * math.sin(point.phase + point.speed * t)
+			for _, bar in point.bars do
+				bar.BackgroundTransparency = fade
+			end
+		end
+
+		local left, surface, spanX = driftClouds(w, h, t)
+		local width = 1.8 * math.min(w * 0.29, h * 0.33, 18 * 6 / 1.3)
+		local clock = t % period
+		-- Start mid-cycle, so the first CLIMB frame already contains a rising wave.
+		clock = (clock + lifetime * 0.38) % period
+		local latest = #spawns
+		while clock < spawns[latest].start do
+			latest -= 1
+		end
+		for back = 0, 2 do
+			local index = (latest - back - 1) % #spawns + 1
+			local slot = (index - 1) % #waves + 1
+			local wave, spawn = waves[slot], spawns[index]
+			local life = ((clock - spawn.start) % period) / lifetime
+			local x = spawn.x
+			if still then
+				life = if slot == 1 then 0.42 else 0.59
+				x = if slot == 1 then 0.21 else 0.82
+			end
+			wave.frame.Visible = if still then slot <= 2 else life < 1
+			if wave.frame.Visible then
+				local swell = math.sin(math.pi * life)
+				local size = width * (if still then 1 else spawn.scale)
+				local advance = size * (life - 0.4) * 0.13
+				local cx = math.clamp(left + spanX * x + advance, size / 2, w - size / 2)
+				place(wave.frame, cx, surface, size * (0.84 + 0.16 * swell), size * 0.78 * swell)
+				wave.draw(life)
+			end
+		end
+	end
+end
+
+local function astral(canvas: Canvas): Pose
+	local random = Random.new(496)
+	local stars = {}
+	-- Jitter one point within each tile to leave open black sky between constellations.
+	for i = 1, 30 do
+		local cross = i % 8 == 0
+		local size = if cross then 3 else random:NextInteger(1, 3)
+		local frame, bars = star(canvas.root, if i % 4 == 0 then ice else white, size, cross)
+		frame.Name = "SkyStar"
+		frame.Position = UDim2.fromScale(
+			((i - 1) % 6 + random:NextNumber(0.12, 0.88)) / 6,
+			(math.floor((i - 1) / 6) + random:NextNumber(0.12, 0.88)) / 5
+		)
+		stars[i] = { bars = bars, phase = random:NextNumber(0, tau), speed = random:NextNumber(0.8, 2) }
+	end
+	return function(_w, _h, t)
+		for _, point in stars do
+			local fade = 0.28 + 0.22 * math.sin(point.phase + t * point.speed)
+			for _, bar in point.bars do
+				bar.BackgroundTransparency = fade
+			end
+		end
+	end
+end
+
+local props = {
+	{
+		name = "SneakerShark",
+		grid = { "..kk...", ".kbbkk.", "kbbblbk", ".ssskb.", "..ww.ww" },
+		body = color("#51B6DA"),
+		light = color("#DFEFF6"),
+		shade = color("#32577C"),
+		shoes = color("#F43F5E"),
+	},
+	{
+		name = "BomberCroc",
+		grid = { "..kk...", "kkbbbk.", "kbbbbbk", ".kblksk", "..kskk.", ".ss..ss" },
+		body = color("#8FAD52"),
+		light = color("#FACC15"),
+		shade = color("#32472C"),
+		shoes = color("#9A3412"),
+	},
+	{
+		name = "BallerinaCoffeeCup",
+		grid = { ".l.l..", "kkkk..", "kbkkk.", "kbbksk", ".ssss.", "ww..ww" },
+
+ succeeded in 822ms:
+
+93:			Ui.make("UIGradient", {
+110:	compact: (boolean | "scanlines")?
+156:		local packed = compact == "scanlines"
+Name     Source                          
+----     ------                          
+node.exe C:\Program Files\nodejs\node.exe
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command stylua,selene,lune | Select-Object Name,Source; lune run tests/SkyTakeoverScenes.spec.luau' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content src/client/SkyTakeover.luau | Select-Object -First 135; Get-Content src/client/SkyTakeover.luau | Select-Object -Skip 921' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content src/client/Mascots/Pixel.luau | Select-Object -First 250' in C:\MONEY\NoillirkRoblox\app
+ exited 1 in 0ms:
+
+ERROR home directory not found
+Name       Source                              
+----       ------                              
+stylua.exe C:\Users\janak\.rokit\bin\stylua.exe
+selene.exe C:\Users\janak\.rokit\bin\selene.exe
+lune.exe   C:\Users\janak\.rokit\bin\lune.exe  
+
+
+
+ succeeded in 0ms:
+--!strict
+local Art = require(script.Parent.Parent.World.Art)
+local Screen = require(script.Parent.Parent.Screen)
+local Ui = require(script.Parent.Parent.Ui)
+
+local Pixel = {}
+local OUTLINE = Color3.fromHex("#0B0B12")
+export type State = "idle" | "climb" | "pop" | "cheer"
+export type Animate = (number, State) -> ()
+export type Builder = (Instance) -> (Frame, Animate)
+
+export type FlightPose = {
+	lift: number,
+	prep: number,
+	brake: number,
+	bob: number,
+	phase: number,
+	power: number,
+}
+type BodyFlight = { model: Frame, crouch: number, rise: number, pitch: number, stopPitch: number }
+local flightPoses = setmetatable({} :: { [Instance]: FlightPose? }, { __mode = "k" })
+
+function Pixel.setFlight(stage: Instance, pose: FlightPose?)
+	flightPoses[stage] = pose
+end
+
+type FadePixel = { frame: Frame, base: number }
+type FadeStroke = { stroke: UIStroke, base: number }
+type FadeLayer = { pixels: { FadePixel }, strokes: { FadeStroke }, used: boolean, amount: number? }
+local fadeLayers = setmetatable({} :: { [Instance]: FadeLayer? }, { __mode = "k" })
+
+local function cacheLayer(layer: Instance): FadeLayer
+	local pixels: { FadePixel } = {}
+	local strokes: { FadeStroke } = {}
+	for _, child in layer:GetDescendants() do
+		if child:IsA("Frame") then
+			table.insert(pixels, { frame = child, base = child.BackgroundTransparency })
+		elseif child:IsA("UIStroke") then
+			table.insert(strokes, { stroke = child, base = child.Transparency })
+		end
+	end
+	local cached = { pixels = pixels, strokes = strokes, used = false }
+	fadeLayers[layer] = cached
+	return cached
+end
+
+-- A scanline packs both color and gaps into the gradient. Long runs are split
+-- before they reach the engine's 20-key limit.
+local function packedRow(
+	parent: Frame,
+	row: number,
+	pattern: string,
+	palette: { [string]: Color3 },
+	alpha: number
+)
+	for first, span in string.gmatch(pattern, "()([^.].*)") do
+		local last = #span
+		while span:sub(last, last) == "." do
+			last -= 1
+		end
+		local start = 1
+		while start <= last do
+			local stop, changes = start + 1, 0
+			while stop <= last do
+				if span:sub(stop, stop) ~= span:sub(stop - 1, stop - 1) then
+					changes += 1
+					if changes == 10 then
+						break
+					end
+				end
+				stop += 1
+			end
+			local width = stop - start
+			local fill =
+				Art.box(parent, (first + start - 2) * 3, (row - 1) * 3, width * 3, 3, Color3.new(1, 1, 1))
+			fill.BackgroundTransparency = alpha
+			local colors: { ColorSequenceKeypoint } = {}
+			local opacity: { NumberSequenceKeypoint } = {}
+			local function key(at: number, glyph: string)
+				table.insert(colors, ColorSequenceKeypoint.new(at, palette[glyph] or Color3.new()))
+				table.insert(opacity, NumberSequenceKeypoint.new(at, if glyph == "." then 1 else 0))
+			end
+			key(0, span:sub(start, start))
+			for i = start + 1, stop - 1 do
+				local before, after = span:sub(i - 1, i - 1), span:sub(i, i)
+				if before ~= after then
+					local at = (i - start) / width
+					key(at - 0.001, before)
+					key(at, after)
+				end
+			end
+			key(1, span:sub(stop - 1, stop - 1))
+			Ui.make("UIGradient", {
+				Color = ColorSequence.new(colors),
+				Transparency = NumberSequence.new(opacity),
+				Parent = fill,
+			})
+			start = stop
+		end
+	end
+end
+function Pixel.rig(
+	parent: Instance,
+	body: string,
+	shade: string,
+	light: string,
+	accent: string,
+	scale: number?,
+	style: { palette: { [string]: Color3 }, outline: Color3 }?,
+	compact: (boolean | "scanlines")?
+)
+	local model = Screen.frame(parent, { Size = UDim2.fromOffset(1, 1) })
+	if scale then
+		Ui.make("UIScale", { Scale = scale, Parent = model })
+	end
+	local palette = {
+		b = Color3.fromHex(body),
+		s = Color3.fromHex(shade),
+		l = Color3.fromHex(light),
+		a = Color3.fromHex(accent),
+		k = Color3.fromHex("#362B35"),
+		w = Color3.fromHex("#FFF3DD"),
+		g = Color3.fromHex("#F2B134"),
+		m = Color3.fromHex("#78B87C"),
+	} :: { [string]: Color3 }
+	local outline = if style then style.outline else OUTLINE
+	if style then
+		for key, tint in style.palette do
+			palette[key] = tint
+		end
+	end
+	-- Each character covers a 3 px square. Merge horizontal runs within each layer.
+	local function part(x: number, y: number, rows: { string }, alpha: number?): Frame
+		local layer =
+			Screen.frame(model, { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(1, 1) })
+		local runs: { { x: number, y: number, width: number, height: number, tint: Color3 } } = {}
+		local last: { [string]: number } = {}
+		-- Compacted bodies merge vertically adjacent runs of the same color.
+		local function draw(left: number, top: number, w: number, h: number, tint: Color3)
+			if not compact then
+				Art.box(layer, left, top, w, h, tint).BackgroundTransparency = alpha or 0
+				return
+			end
+			local key = `{left}/{w}/{tint}/{h}`
+			local index = last[key]
+			local run = if index then runs[index] else nil
+			if run and run.y + run.height + 3 - h == top then
+				run.height += 3
+			else
+				table.insert(runs, { x = left, y = top, width = w, height = h, tint = tint })
+				last[key] = #runs
+			end
+		end
+		-- Opaque parts get a 1 px black silhouette: every run's outline is drawn first so neighbouring
+		-- rows never cut lines through the fill. Translucent parts (flames, glows) stay soft.
+		local packed = compact == "scanlines"
+		for pass = if alpha then 2 else 1, if packed then 1 else 2 do
+			for row, pattern in rows do
+				local col = 1
+				while col <= #pattern do
+					local key = pattern:sub(col, col)
+					local stop = col + 1
+					-- Advance over a whole solid span (or a whole gap of dots).
+					while stop <= #pattern and (pattern:sub(stop, stop) == ".") == (key == ".") do
+						stop += 1
+					end
+					if key ~= "." then
+						if pass == 1 then
+							draw((col - 1) * 3 - 1, (row - 1) * 3 - 1, (stop - col) * 3 + 2, 5, outline)
+						else
+							-- Colour runs split per key inside the solid span.
+							local run = col
+							while run < stop do
+								local tint = pattern:sub(run, run)
+								local finish = run + 1
+								while finish < stop and pattern:sub(finish, finish) == tint do
+									finish += 1
+								end
+								draw((run - 1) * 3, (row - 1) * 3, (finish - run) * 3, 3, palette[tint])
+								run = finish
+							end
+						end
+					end
+					col = stop
+				end
+			end
+		end
+		for _, run in runs do
+			Art.box(layer, run.x, run.y, run.width, run.height, run.tint).BackgroundTransparency = alpha or 0
+		end
+		if packed then
+			for row, pattern in rows do
+				packedRow(layer, row, pattern, palette, alpha or 0)
+			end
+		end
+		cacheLayer(layer)
+		return layer
+	end
+	return model, part
+end
+
+-- Set the pivot in place for rigs that need to save one frame per joint.
+function Pixel.hinge(layer: Frame, x: number, y: number, inPlace: boolean?): Frame
+	if inPlace then
+		local pivot = UDim2.fromOffset(x, y)
+		local shift = layer.Position - pivot
+		for _, child in layer:GetChildren() do
+			if child:IsA("GuiObject") then
+				child.Position += shift
+			end
+		end
+		layer.Position = pivot
+		return layer
+	end
+
+	-- A separate pivot preserves the entire layer for callers that move or fade it independently.
+	local pivot = Screen.frame(
+		layer.Parent :: Instance,
+		{ Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(1, 1) }
+	)
+	layer.Position = UDim2.fromOffset(layer.Position.X.Offset - x, layer.Position.Y.Offset - y)
+	layer.Parent = pivot
+	return pivot
+end
+
+-- Cross-fades a static pixel layer (e.g. folded wings) out while the organic spectacle wings fade in.
+-- amount 0 = as drawn, 1 = hidden.
+function Pixel.fade(layer: Instance, amount: number)
+	local cached = fadeLayers[layer] or cacheLayer(layer)
+	cached.used = true
+	local alpha = math.clamp(amount, 0, 1)
+	if cached.amount == alpha then
+		return
+	end
+	cached.amount = alpha
+	for _, pixel in cached.pixels do
+		pixel.frame.BackgroundTransparency = pixel.base + (1 - pixel.base) * alpha
+	end
+	for _, edge in cached.strokes do
+		edge.stroke.Transparency = edge.base + (1 - edge.base) * alpha
+	end
+end
+
+-- Capture the layers the builder fades after applying its static idle pose.
+function Pixel.frozenFade(model: Frame): (number) -> ()
+	local layers: { Instance } = {}
+	for _, layer in model:GetDescendants() do
+		local cached = fadeLayers[layer]
+		if cached and cached.used then
+			table.insert(layers, layer)
+
+ succeeded in 0ms:
+--!strict
+local Kit = require(script.Parent.Spectacles.Kit)
+local Screen = require(script.Parent.Screen)
+local Ui = require(script.Parent.Ui)
+
+local SkyTakeover = {}
+SkyTakeover.activeLimit = 90
+
+local color = Color3.fromHex
+local gold = color("#FACC15")
+local cream = color("#FEF08A")
+local cyan = color("#38BDF8")
+local ice = color("#BAE6FD")
+local white = color("#FFFFFF")
+local ink = color("#0B101B")
+local center = Vector2.new(0.5, 0.5)
+local tau = math.pi * 2
+
+type Pose = (number, number, number, number, boolean, number, number, Vector2?, number?) -> ()
+type FieldPose = (number, number, number) -> ()
+type Canvas = { root: CanvasGroup, moving: { GuiObject } }
+type Recipe = { base: Color3, opacity: number, tip: Color3?, fadeRate: number?, build: (Canvas) -> Pose }
+type Scene = {
+	canvas: Canvas,
+	pose: Pose,
+	count: number,
+	dynamicCount: number,
+	fadeRate: number?,
+	size: Vector2,
+	anchor: Vector2?,
+	ovalBottom: number?,
+	still: boolean?,
+}
+
+local function rect(parent: Instance, tint: Color3, opacity: number, border: boolean?): Frame
+	local frame = Screen.frame(parent, {
+		AnchorPoint = center,
+		BackgroundColor3 = tint,
+		BackgroundTransparency = 1 - opacity,
+	})
+	if border then
+		Ui.stroke(ink, 1).Parent = frame
+	end
+	return frame
+end
+
+local function place(frame: GuiObject, x: number, y: number, w: number, h: number, degrees: number?)
+	frame.Position = UDim2.fromOffset(math.round(x), math.round(y))
+	frame.Size = UDim2.fromOffset(math.max(1, math.round(w)), math.max(1, math.round(h)))
+	frame.Rotation = degrees or 0
+end
+
+local function moving(canvas: Canvas, frame: Frame): Frame
+	table.insert(canvas.moving, frame)
+	return frame
+end
+
+local function span(w: number, h: number): number
+	return math.sqrt(w * w + h * h) + 20
+end
+
+local function ray(parent: Instance, tint: Color3, opacity: number): Frame
+	local frame = rect(parent, tint, opacity)
+	local gradient = Kit.gradient(frame, tint, tint, 90)
+	gradient.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.36, 0.32),
+		NumberSequenceKeypoint.new(0.53, 0),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	return frame
+end
+
+local function trail(parent: Instance, tint: Color3, opacity: number, reverse: boolean?): Frame
+	local frame = rect(parent, tint, opacity)
+	local grad = Kit.gradient(frame, tint, tint, 0)
+	grad.Transparency = if reverse then NumberSequence.new(1, 0) else NumberSequence.new(0, 1)
+	return frame
+end
+
+local function star(parent: Instance, tint: Color3, size: number, cross: boolean): (Frame, { Frame })
+	local root = rect(parent, tint, 1)
+	local bars = { root }
+	root.Size = UDim2.fromOffset(size, math.max(1, math.floor(size / 3)))
+	if cross then
+		local vertical = rect(root, tint, 1)
+		vertical.Position = UDim2.fromScale(0.5, 0.5)
+		vertical.Size = UDim2.fromOffset(math.max(1, math.floor(size / 3)), size)
+		table.insert(bars, vertical)
+	end
+	return root, bars
+end
+
+local function starfield(
+	parent: Instance,
+	count: number,
+	crosses: number,
+	seed: number,
+	opacity: number?
+): FieldPose
+	local random = Random.new(seed)
+	local palette = { white, ice, gold }
+	local stars = {}
+	for i = 1, count do
+		local size = if i <= crosses then random:NextInteger(4, 9) else random:NextInteger(1, 3)
+		local frame, bars = star(parent, palette[i % #palette + 1], size, i <= crosses)
+		frame.Name = "SkyStar"
+		frame.Position = UDim2.fromScale(random:NextNumber(), random:NextNumber())
+		table.insert(stars, {
+			bars = bars,
+			phase = random:NextNumber(0, tau),
+			speed = random:NextNumber(1, 3),
+		})
+	end
+	return function(_w, _h, t)
+		for _, point in stars do
+			local fade = 0.32 + 0.26 * math.sin(point.phase + point.speed * t)
+			for _, bar in point.bars do
+				bar.BackgroundTransparency = 1 - (1 - fade) * (opacity or 1)
+			end
+		end
+	end
+end
+
+local function constellation(parent: Instance, points: { Vector2 }, tint: Color3, accent: Color3?): FieldPose
+	local edges: { Frame } = {}
+	local nodes: { Frame } = {}
+	for i = 1, #points do
+		nodes[i] = rect(parent, white, 0.92)
+		nodes[i].Name = "ConstellationStar"
+		if i > 1 then
+			edges[i - 1] = rect(parent, if accent and i % 3 == 0 then accent else tint, 0.72)
+			edges[i - 1].Name = "ConstellationEdge"
+		end
+	end
+end
+
+local function buildScene(parent: GuiObject, mascotId: string, recipe: Recipe): Scene
+	local root: CanvasGroup = Ui.make("CanvasGroup", {
+		Name = mascotId,
+		Size = UDim2.fromScale(1, 1),
+		BackgroundTransparency = if recipe.tip then 1 else 1 - recipe.opacity,
+		BackgroundColor3 = recipe.base,
+		BorderSizePixel = 0,
+		ClipsDescendants = true,
+		GroupTransparency = 1,
+		Interactable = false,
+		Visible = false,
+		Parent = parent,
+	})
+	if recipe.tip then
+		local backdrop = Screen.frame(root, {
+			Size = UDim2.fromScale(1, 1),
+			BackgroundTransparency = 1 - recipe.opacity,
+		})
+		Kit.gradient(backdrop, recipe.base, recipe.tip, 90)
+	end
+	local canvas: Canvas = { root = root, moving = {} }
+	local pose = recipe.build(canvas)
+	local count = 2 + Kit.guiCount(root) -- includes scene canvas and the takeover container
+	assert(count <= SkyTakeover.activeLimit, mascotId .. " exceeds the takeover GUI budget")
+	local dynamicCount = 0
+	for _, frame in canvas.moving do
+		dynamicCount += 1 + Kit.guiCount(frame)
+	end
+	return {
+		canvas = canvas,
+		pose = pose,
+		count = count,
+		size = Vector2.zero,
+		dynamicCount = dynamicCount,
+		fadeRate = recipe.fadeRate,
+	}
+end
+
+export type Controller = {
+	prepare: (string) -> (),
+	play: (string, number, Vector2?, number?, number?, Vector2?, number?) -> (),
+	stop: () -> (),
+	reset: () -> (),
+	update: (number) -> (),
+	activeCount: () -> number,
+	destroy: () -> (),
+}
+
+function SkyTakeover.create(parent: GuiObject, zIndex: number): Controller
+	local root = Screen.frame(parent, {
+		Name = "SkyTakeover",
+		Size = UDim2.fromScale(1, 1),
+		ZIndex = zIndex,
+		Interactable = false,
+	})
+	local scene: Scene? = nil
+	local time, opacity, target = 0, 0, 0
+	local cycles: number? = nil
+	local elapsed: number? = nil
+	local anchor: Vector2? = nil
+	local contact: Vector2? = nil
+	local ovalBottom: number? = nil
+	local active = false
+
+	local function clear()
+		if active and scene then
+			scene.canvas.root.Visible = false
+			scene.still = nil
+		end
+		active = false
+		time, opacity, target = 0, 0, 0
+		cycles, elapsed, anchor, contact = nil, nil, nil, nil
+		ovalBottom = nil
+	end
+
+	local function stop()
+		if scene and scene.fadeRate and active and opacity > 0.005 and not Screen.reduceMotion then
+			target = 0
+		else
+			clear()
+		end
+	end
+
+	local function reset()
+		clear()
+		if scene then
+			scene.canvas.root:Destroy()
+			scene = nil
+		end
+	end
+
+	local function prepare(mascotId: string)
+		local recipe = recipes[mascotId]
+		if not recipe or (scene and scene.canvas.root.Name == mascotId) then
+			return
+		end
+		reset()
+		scene = buildScene(root, mascotId, recipe)
+	end
+
+	return {
+		prepare = prepare,
+		play = function(mascotId, alpha, pivot, beat, age, impact, bottom)
+			if not recipes[mascotId] or not pivot or alpha <= 0 then
+				stop()
+				return
+			end
+			prepare(mascotId)
+			target = math.clamp(alpha, 0, 1)
+			anchor, cycles, elapsed, contact, ovalBottom = pivot, beat, age, impact, bottom
+			if not active then
+				opacity = if age then target else 0
+				local fadeRate = scene and scene.fadeRate
+				if fadeRate and age and not Screen.reduceMotion then
+					opacity *= 1 - math.exp(-fadeRate * age)
+				end
+				active = true
+			end
+		end,
+		stop = stop,
+		reset = reset,
+		update = function(dt)
+			local selected, pivot = scene, anchor
+			if not active or not selected or not pivot then
+				return
+			end
+			local still = Screen.reduceMotion
+			opacity = if selected.fadeRate and still
+				then target
+				else opacity + (target - opacity) * (1 - math.exp(-(selected.fadeRate or 14) * dt))
+			if target == 0 and opacity <= 0.005 then
+				clear()
+				return
+			end
+			local size = root.AbsoluteSize
+			local visible = opacity > 0.005 and size.X > 0 and size.Y > 0
+			selected.canvas.root.Visible = visible
+			if not visible then
+				return
+			end
+			local motionChanged = still ~= selected.still
+			if motionChanged then
+				for _, frame in selected.canvas.moving do
+					frame.Visible = not still
+				end
+			end
+			if not still then
+				time = elapsed or (time + dt)
+			end
+			if
+				not still
+				or motionChanged
+				or size ~= selected.size
+				or pivot ~= selected.anchor
+				or ovalBottom ~= selected.ovalBottom
+			then
+				local clock = if still then 0 else time
+				local offset = root.AbsolutePosition
+				local origin = pivot - offset
+				local impact = if contact then contact - offset else nil
+				selected.pose(
+					size.X,
+					size.Y,
+					clock,
+					cycles or clock * Kit.drumFrequency,
+					still,
+					origin.X,
+					origin.Y,
+					impact,
+					if ovalBottom then ovalBottom - offset.Y else nil
+				)
+				selected.size, selected.still, selected.anchor, selected.ovalBottom =
+					size, still, pivot, ovalBottom
+			end
+			selected.canvas.root.GroupTransparency = 1 - opacity
+		end,
+		activeCount = function()
+			local selected = scene
+			if selected and selected.canvas.root.Visible then
+				return selected.count - (if selected.still then selected.dynamicCount else 0)
+			end
+			return 1
+		end,
+		destroy = function()
+			reset()
+			root:Destroy()
+		end,
+	}
+end
+
+return SkyTakeover
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n 'cloudWaveCells|CloudSea|NebulaCore|NebulaMist|C7D2FE|cloudWave' tests src/client" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 68ms:
+tests\SkyTakeoverScenes.spec.luau:86:	{ "NoillirkPrime", "CloudSea" },
+tests\SkyTakeoverScenes.spec.luau:87:	{ "AstralSovereign", "NebulaCore" },
+src/client\SkyTakeover.luau:671:		local frame, draw = Kit.cloudWave(canvas.root)
+tests\Scenes16.spec.luau:141:	local sea = night.CloudSea
+tests\Scenes16.spec.luau:146:	assertPalette(seaColors, { "FFFFFF", "F1F5F9", "C7D2FE", "A5B4FC" })
+tests\Scenes16.spec.luau:156:	assertPalette(crestColors, { "FFFFFF", "C7D2FE", "8B9BD8", "6F7FC2", "48558E" })
+tests\Scenes16.spec.luau:164:			sprite.Size.X.Offset <= Kit.cloudWaveCells.X * 6
+tests\Scenes16.spec.luau:165:				and sprite.Size.Y.Offset <= Kit.cloudWaveCells.Y * 6,
+tests\Scenes16.spec.luau:239:			local referenceWidth = math.min(width * 0.29, 650 * 0.33, Kit.cloudWaveCells.X * 6 / 1.3)
+tests\Scenes16.spec.luau:287:	local mist, clouds, core = skyCanvas.NebulaMist, skyCanvas.NebulaClouds, skyCanvas.NebulaCore
+src/client\Spectacles\Kit.luau:568:function Kit.cloudWave(parent: Instance): (Frame, (number) -> ())
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Force -Name; Get-Content -Tail 50 ../checks/codex-goal18-B.log | Select-String 'exe|budget|error|Lune' | Select-Object -Last 15" in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem -Path C:/Users/janak/.rokit -Filter *.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git diff -- src/client/Mascots/NoillirkPrime.luau src/client/Spectacles/NoillirkPrime.luau | Select-Object -First 70; rg -n 'cloudWaveCells|cloudSea|cloudWave' docs/CODEX_DIFF_16.patch" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 377ms:
+C:\Users\janak\.rokit\bin\luau-lsp.exe
+C:\Users\janak\.rokit\bin\lune.exe
+C:\Users\janak\.rokit\bin\rojo.exe
+C:\Users\janak\.rokit\bin\selene.exe
+C:\Users\janak\.rokit\bin\stylua.exe
+C:\Users\janak\.rokit\bin\wally.exe
+C:\Users\janak\.rokit\tool-storage\johnnymorganz\luau-lsp\1.70.1\luau-lsp.exe
+C:\Users\janak\.rokit\tool-storage\johnnymorganz\stylua\2.5.2\stylua.exe
+C:\Users\janak\.rokit\tool-storage\kampfkarren\selene\0.31.0\selene.exe
+C:\Users\janak\.rokit\tool-storage\lune-org\lune\0.10.5\lune.exe
+C:\Users\janak\.rokit\tool-storage\rojo-rbx\rojo\7.7.1\rojo.exe
+C:\Users\janak\.rokit\tool-storage\upliftgames\wally\0.3.2\wally.exe
+
+ succeeded in 403ms:
+build
+docs
+src
+tests
+tools
+.gitignore
+.styluaignore
+default.project.json
+rokit.toml
+selene.toml
+sourcemap.json
+stylua.toml
+
+ERROR: Youâ€™ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit 
+https://chatgpt.com/settings/usage to purchase more credits or try again at 6:16 PM.
+ERROR: Youâ€™ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit 
+https://chatgpt.com/settings/usage to purchase more credits or try again at 6:16 PM.
+
+
+
+ succeeded in 461ms:
+warning: in the working copy of 'app/src/client/Mascots/NoillirkPrime.luau', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/client/Spectacles/NoillirkPrime.luau', LF will be replaced by CRLF the next time Git touches it
+diff --git a/app/src/client/Mascots/NoillirkPrime.luau b/app/src/client/Mascots/NoillirkPrime.luau
+index f511fdc..bca56a4 100644
+--- a/app/src/client/Mascots/NoillirkPrime.luau
++++ b/app/src/client/Mascots/NoillirkPrime.luau
+@@ -1,38 +1,370 @@
+ --!strict
++-- Noillirk Prime faces forward, with mirrored seraphim wings and a long, plated S-coil.
+ local Pixel = require(script.Parent.Pixel)
++local Plumage = require(script.Parent.Plumage)
++local Screen = require(script.Parent.Parent.Screen)
+ 
+-return function(parent: Instance): (Frame, Pixel.Animate)
+-	local model, part = Pixel.rig(parent, "#D7A065", "#764B68", "#FFE1A1", "#C279D6")
+-
+-	local cape = part(-22, -7, {
+-		"....laaaa.....",
+-		"...laaaaas....",
+-		"..laaaassss...",
+-		".laaaassaass..",
+-		".aaasss..aas..",
+-		"aas.......ss..",
+-	})
+-	part(-16, -9, {
+-		"......llbsll..",
+-		".....lbblbbbl.",
+-		"..lbbblbkwbkl.",
+-		".lbbbbbbwwlww.",
+-		"lbbabbbllwlll.",
+-		"sbbblsbbbbbbb.",
+-		".ssssbblssss..",
+-		"...ssaas.s....",
+-		"....s.a.......",
++local CELL = 3
++local WIDTH, HEIGHT = 60, 56
++local LEFT, TOP = -90, -102
++local SPINE = {
++	Vector2.new(30, 20),
++	Vector2.new(25, 22),
++	Vector2.new(20, 26),
++	Vector2.new(19, 32),
++	Vector2.new(25, 36),
++	Vector2.new(33, 36),
++	Vector2.new(40, 39),
++	Vector2.new(41, 44),
++	Vector2.new(35, 48),
++	Vector2.new(27, 49),
++	Vector2.new(19, 48),
++}
++local SEGMENTS = #SPINE - 1
++local LIGHT = Vector3.new(-0.35, -0.75, 0.55).Unit
++local INK = "o"
++
++-- Gold horns frame the brow, with bright eyes, whiskered silver cheeks and a dark open jaw.
++local HEAD = {
++	".y................y.",
++	".yg..............gy.",
++	"..yg............gy..",
++	"...ygh........hgy...",
++	"....ygh..yy..hgy....",
++	"..e..hggrrrrggh..e..",
++	".eww.vrrrqqrrrv.wwe.",
++	".ewcrrrqqqqqqrrrcwe.",
++	"ewcvqixpppppxiqvcwe",
++	"ewcqqioxrrrxoiqqcwe",
++	".ewccewrrrrweccwe..",
++	".ewwwccvvvvccwwwe..",
++	"..ewcccoooooeccwe..",
++	"...eccxommmoxcce...",
++	"....eecccccccee....",
++	".....evwwwwve......",
+983:+	Kit.cloudSea(canvas.root)
+986:-		waves[i] = Kit.cloudWave(canvas.root, {
+1004:+		local frame, curl = Kit.cloudWave(canvas.root)
+1354:-function Kit.cloudWave(parent: Instance, palette: { [string]: Color3 }, layer: number)
+1461:+function Kit.cloudSea(parent: Instance): Frame
+1491:+function Kit.cloudWave(parent: Instance): (Frame, (number) -> ())
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '& C:/Users/janak/.rokit/tool-storage/lune-org/lune/0.10.5/lune.exe run tests/SkyTakeoverScenes.spec.luau' in C:\MONEY\NoillirkRoblox\app
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '& C:/Users/janak/.rokit/tool-storage/kampfkarren/selene/0.31.0/selene.exe src' in C:\MONEY\NoillirkRoblox\app
+ exited 1 in 0ms:
+C:\MONEY\NoillirkRoblox\app\tests/SkyTakeoverScenes.spec:311: attempt to index nil with 'Size'
+[Stack Begin]
+    Script 'C:\MONEY\NoillirkRoblox\app\tests/SkyTakeoverScenes.spec', Line 311
+[Stack End]
+
+
+ succeeded in 0ms:
+Results:
+0 errors
+0 warnings
+0 parse errors
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw stylua.toml; Get-Content -Raw .styluaignore; Get-Content -Raw selene.toml; Get-Content docs/CODEX_DIFF_16.patch | Select-Object -Skip 970 -First 89' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 372ms:
+syntax = "Luau"
+column_width = 110
+indent_type = "Tabs"
+indent_width = 4
+quote_style = "AutoPreferDouble"
+
+src/shared/Prompts/*.luau
+!src/shared/Prompts/init.luau
+
+std = "roblox"
+
++		local cross = i % 6 == 0
++		local size = if cross then 5 else random:NextInteger(1, 3)
++		local frame, bars = star(canvas.root, if i % 3 == 0 then frost else white, size, cross)
+ 		frame.Name = "PrimeStar"
+ 		frame.Position = UDim2.fromScale(
+ 			((i - 1) % 5 + random:NextNumber(0.2, 0.8)) / 5,
+-			0.05 + (math.floor((i - 1) / 5) + random:NextNumber(0.2, 0.8)) * 0.14
++			0.05 + (math.floor((i - 1) / 5) + random:NextNumber(0.2, 0.8)) * 0.19
+ 		)
+ 		stars[i] = { bars = bars, phase = random:NextNumber(0, tau), speed = random:NextNumber(1.6, 3.2) }
+ 	end
+ 
++	Kit.cloudSea(canvas.root)
+ 	local waves = {}
+-	for i = 1, 3 do
+-		waves[i] = Kit.cloudWave(canvas.root, {
+-			w = if i == 3 then white else color("#F8FAFC"),
+-			l = color(if i == 1 then "#F8FAFC" else "#E2E8F0"),
+-			m = color(if i == 1 then "#E2E8F0" else "#CBD5E1"),
+-			s = color(if i == 1 then "#CBD5E1" elseif i == 2 then "#A8B6C8" else "#94A3B8"),
+-			e = color(if i == 1 then "#94A3B8" else "#64748B"),
+-		}, i)
+-	end
+-
+-	-- A seeded schedule keeps the same crests when a preview is restarted or its clock jumps.
+-	local crestRandom = Random.new(7183)
+-	local crests = {}
+-	local period = 0
+-	for i = 1, 12 do
+-		crests[i] = { start = period, reverse = crestRandom:NextInteger(0, 1) == 1 }
+-		period += crestRandom:NextNumber(3, 6)
++	local waveCount = 3
++	for i = 1, waveCount do
++		local frame, curl = Kit.cloudWave(canvas.root)
++		if i > 2 then
++			moving(canvas, frame)
++		end
++
++		-- Each slot has a deterministic schedule so seeking or restarting returns the same waves.
++		local waveRandom = Random.new(7183 + i * 7919)
++		local spawns = {}
++		local period = 0
++		for j = 1, 16 do
++			spawns[j] = {
++				start = period,
++				x = (i - 1 + waveRandom:NextNumber(0.24, 0.83)) / waveCount,
++				scale = waveRandom:NextNumber(0.7, 1.3),
++			}
++			period += 3 + waveRandom:NextNumber(0.5, 3)
++		end
++		waves[i] =
++			{ frame = frame, curl = curl, spawns = spawns, period = period, phase = 0.15 + (i - 1) * 0.81 }
++	end
++
++	local function ease(a: number): number
++		return a * a * (3 - 2 * a)
+ 	end
++
+ 	return function(w, h, t, _cycles, still)
+-		local crest: number? = nil
+-		if not still then
+-			local clock = t % period
+-			for i = #crests, 1, -1 do
+-				local wave = crests[i]
+-				if clock >= wave.start then
+-					local progress = (clock - wave.start) / 2.7
+-					if progress < 1 then
+-						local x = -0.5 + 2 * progress
+-						crest = if wave.reverse then 1 - x else x
+-					end
+-					break
+-				end
+-			end
+-		end
+ 		for _, point in stars do
+ 			local fade = if still then 0.22 else 0.30 + 0.23 * math.sin(point.phase + point.speed * t)
+ 			for _, bar in point.bars do
+ 				bar.BackgroundTransparency = fade
+ 			end
+ 		end
+-		for i, draw in waves do
+-			draw(w, h, h * (0.445 + i * 0.115), t, crest)
++
++		local baseWidth = math.min(w * 0.29, h * 0.33)
++		local surface = h * 0.81
++		for i, wave in waves do
++			if still then
++				wave.frame.Visible = i <= 2
++				if i <= 2 then
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$runner = '"'C:/Users/janak/.rokit/tool-storage/lune-org/lune/0.10.5/lune.exe'
+"'$code = Get-Content -Raw tests/Scenes16.spec.luau
+$bootstrap = $code.Substring(0,$code.IndexOf('"'for _, width in { 375, 1600 } do'))
+"'$probe = @'"'
+root.AbsoluteSize = roblox.Vector2.new(1600,650)
+sky.play(\"NoillirkPrime\",1,roblox.Vector2.zero,nil,0)
+sky.update(1/60)
+local night = root.NoillirkPrime
+print(\"scene count\",sky.activeCount())
+for _,child in night:GetChildren() do
+ if child.Name ~= \"PrimeStar\" then
+ print(child.Name, Kit.guiCount(child),child.Position,child.Size,child.AnchorPoint,child.Visible)
+ end
+end
+'@
+("'$bootstrap + $probe) | & $runner run -' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 311ms:
+scene count 89
+BackPuffs 11 <UDim2(0, 7, 0, 373)> <UDim2(0, 1632, 0, 55)> <Vector2(0, 0)> true
+MiddlePuffs 11 <UDim2(0, 246, 0, 388)> <UDim2(0, 1440, 0, 83)> <Vector2(0, 0)> true
+FrontPuffs 15 <UDim2(0, -8, 0, 404)> <UDim2(0, 1632, 0, 112)> <Vector2(0, 0)> true
+CloudWave 9 <UDim2(0, 362, 0, 468)> <UDim2(0, 150, 0, 110)> <Vector2(0.5, 1)> true
+CloudWave 9 <UDim2(0, 0, 0, 0)> <UDim2(0, 0, 0, 0)> <Vector2(0.5, 1)> false
+CloudWave 9 <UDim2(0, 0, 0, 0)> <UDim2(0, 0, 0, 0)> <Vector2(0.5, 1)> false
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content docs/CODEX_DIFF_16.patch | Select-Object -Skip 1470 -First 54; rg -n 'cloudWaveCells|referenceWidth' ../checks/codex-goal18-B.log | Select-Object -Last 12" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 589ms:
++end
++
++-- The dark pixel contour wraps the inside of the hook as well as the outer crest.
++local CLOUD_CREST = {
++	"....eeeeeee.......",
++	"...ewwwwwlle......",
++	"..ewwllwwmmlee....",
++	".ewwlmmeellmmlee..",
++	".ewwme....ewwlsee.",
++	".else......ewlme..",
++	"..else.....ewwlmee",
++	"...eee....ewwllmse",
++	".........ellwmmsse",
++	"........ewwwlmmse.",
++	".....ewlmmessmwme.",
++	"...eewwwllmwwlmse.",
++	"ellllmmmdmmdddde..",
++	".eeeeeeeeeeeeee...",
++}
++
++function Kit.cloudWave(parent: Instance): (Frame, (number) -> ())
++	local wave, strips = Kit.cloudSprite(parent, "CloudWave", CLOUD_CREST, {
++		w = Color3.fromHex("#FFFFFF"),
++		l = Color3.fromHex("#F1F5F9"),
++		m = Color3.fromHex("#C7D2FE"),
++		s = Color3.fromHex("#8B9BD8"),
++		d = Color3.fromHex("#6F7FC2"),
++		e = Color3.fromHex("#48558E"),
++	}, 3)
++	wave.AnchorPoint = Vector2.new(0.5, 1)
++	local positions: { UDim2 } = {}
++	for i, strip in strips do
++		positions[i] = strip.Position
++	end
++	return wave,
++		function(curl)
++			for i, strip in strips do
++				local origin = positions[i]
++				local crest = math.max(0, 1 - origin.Y.Scale / 0.72)
++				local flex = math.round(8 * curl * crest ^ 2) / (2 * #CLOUD_CREST[1])
++				strip.Position = UDim2.fromScale(origin.X.Scale - flex, origin.Y.Scale)
+ 			end
+ 		end
+-		lastWidth, lastHeight = width, height
+-	end
+ end
+ 
+ function Kit.pixelCrescent(parent: Instance, strips: number, tilt: number)
+--- /c/Users/janak/AppData/Local/Temp/claude/s/131726452727/scratchpad/snap13/client/Spectacles/NoillirkPrime.luau	2026-12-03 16:45:40.931058400 +0100
++++ src/client/Spectacles/NoillirkPrime.luau	2026-12-03 22:57:47.409873900 +0100
+@@ -10,13 +10,16 @@
+ local downstroke = 0.44
+ 
+ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+2755:tests\Scenes16.spec.luau:239:			local referenceWidth = math.min(width * 0.29, 650 * 0.33, Kit.cloudWaveCells.X * 6 / 1.3)
+4573:Kit.cloudWaveCells = Vector2.new(#CLOUD_CREST[1], #CLOUD_CREST)
+4594:				local flex = math.round(8 * curl * crest ^ 2) / (2 * Kit.cloudWaveCells.X)
+5209:-Kit.cloudWaveCells = Vector2.new(#CLOUD_CREST[1], #CLOUD_CREST)
+5250:-				local flex = math.round(8 * curl * crest ^ 2) / (2 * Kit.cloudWaveCells.X)
+5991:		local cells = Kit.cloudWaveCells
+6630:-		local cells = Kit.cloudWaveCells
+7029:-Kit.cloudWaveCells = Vector2.new(#CLOUD_CREST[1], #CLOUD_CREST)
+7070:-				local flex = math.round(8 * curl * crest ^ 2) / (2 * Kit.cloudWaveCells.X)
+7225:-		local cells = Kit.cloudWaveCells
+7633:-Kit.cloudWaveCells = Vector2.new(#CLOUD_CREST[1], #CLOUD_CREST)
+7674:-				local flex = math.round(8 * curl * crest ^ 2) / (2 * Kit.cloudWaveCells.X)
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Tail 80 ../checks/codex-goal18-B.log; Get-Content -Tail 12 ../checks/codex-goal18-B2.log' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 337ms:
+
+local function rgb(hex: string): Color3
+	return Color3.fromHex(hex)
+end
+
+function Art.box(parent: Instance, x: number, y: number, w: number, h: number, color: Color3): Frame
+	local block = Instance.new("Frame")
+	block.BorderSizePixel = 0
+	block.BackgroundColor3 = color
+	block.Position = UDim2.fromOffset(x, y)
+	block.Size = UDim2.fromOffset(w, h)
+	block.Parent = parent
+	return block
+end
+
+local function shape(parent: Frame, x: number, y: number, scale: number?): Frame
+	local part = Art.box(parent, 0, 0, 1, 1, Color3.new())
+	part.BackgroundTransparency = 1
+	part.Position = UDim2.fromScale(x, y)
+	if scale then
+		local zoom = Instance.new("UIScale")
+		zoom.Scale = scale
+		zoom.Parent = part
+	end
+	return part
+end
+
+local function strip(parent: Frame, y: number, h: number, color: string): Frame
+	local block = Art.box(parent, 0, 0, 0, h, rgb(color))
+	block.Position = UDim2.fromScale(0, y)
+	block.Size = UDim2.new(1, 0, 0, h)
+	return block
+end
+
+local function pixels(parent: Frame, color: string, rectangles: { { number } })
+	local c = rgb(color)
+	for _, r in rectangles do
+		Art.box(parent, r[1], r[2], r[3], r[4], c)
+	end
+end
+
+local function cloud(
+	parent: Frame,
+	motion: { Motion },
+	x: number,
+	y: number,
+	scale: number,
+	color: string,
+	speed: number,
+	storm: boolean?
+)
+	local form = shape(parent, x, y, scale)
+	pixels(form, color, {
+		{ -60, 0, 122, 22 },
+Catalog.spec
+Daily.spec
+Flight15.spec
+FuzzyMatcher.spec
+Grounded15.spec
+HomeRanked.spec
+MascotFlight.spec
+Moon15.spec
+Percentile.spec
+PhoenixAlbatross.spec
+Prompts.spec
+Ranked.spec
+RetiredMascot.spec
+RoundLayout.spec
+Royal16.spec
+Scenes16.spec
+Scoring.spec
+ShopCards.spec
+SkyTakeover.spec
+SkyTakeoverScenes.spec
+TierFx.spec
+
+ERROR: Youâ€™ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:16 PM.
+ERROR: Youâ€™ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:16 PM.
+tokens used
+83,052
+5209:-Kit.cloudWaveCells = Vector2.new(#CLOUD_CREST[1], #CLOUD_CREST)
+5250:-				local flex = math.round(8 * curl * crest ^ 2) / (2 * Kit.cloudWaveCells.X)
+5991:		local cells = Kit.cloudWaveCells
+6630:-		local cells = Kit.cloudWaveCells
+7029:-Kit.cloudWaveCells = Vector2.new(#CLOUD_CREST[1], #CLOUD_CREST)
+7070:-				local flex = math.round(8 * curl * crest ^ 2) / (2 * Kit.cloudWaveCells.X)
+7225:-		local cells = Kit.cloudWaveCells
+7633:-Kit.cloudWaveCells = Vector2.new(#CLOUD_CREST[1], #CLOUD_CREST)
+7674:-				local flex = math.round(8 * curl * crest ^ 2) / (2 * Kit.cloudWaveCells.X)
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Tail 80 ../checks/codex-goal18-B.log; Get-Content -Tail 12 ../checks/codex-goal18-B2.log' in C:\MONEY\NoillirkRoblox\app
+
+codex
+The previous run left a ten-segment Prime rig, three cloud layers, an eight-frame wave animation, and a 30-star Astral backdrop. The scene tests still expect the old white floor and purple nebula. I’m updating those tests to check the rendered shapes, timing, and pool reuse at phone and desktop widths.
+apply patch
+patch: completed
+C:\MONEY\NoillirkRoblox\app\src\client\Spectacles\Kit.luau
+diff --git a/app/src/client/Spectacles/Kit.luau b/app/src/client/Spectacles/Kit.luau
+index a0265a287ca913d4c43cbc416e528be931842ed0..86ca9e5ccd92472d3751c2c5f488cff442787f69
+--- a/app/src/client/Spectacles/Kit.luau
++++ b/app/src/client/Spectacles/Kit.luau
+@@ -475,14 +475,14 @@
+ end
+ 
+ local CLOUD_BANKS = {
+-	{ name = "BackPuffs", count = 3, gap = 10, depth = 1, dim = 0.37, rows = {
++	{ name = "BackPuffs", count = 3, gap = 10, depth = 1, dim = 0.37, align = 0.06, rows = {
+ 		"....ooo.....", "..oowwwo.oo.", ".owwwwmwoowo", "ommmmmssmmso", ".oooooooooo.",
+ 	} },
+-	{ name = "MiddlePuffs", count = 2, gap = 9, depth = 2, dim = 0.18, rows = {
++	{ name = "MiddlePuffs", count = 2, gap = 9, depth = 2, dim = 0.18, align = 0.94, rows = {
+ 		".....ooo........", "...oowwwo.ooo...", ".oowwwwwwowwwo..", "owwwmmmmmwwwmmoo",
+ 		"ommmsssssmmmmsso", ".ooosssssssoooo.", "....ooooooo.....",
+ 	} },
+-	{ name = "FrontPuffs", count = 2, gap = 13, depth = 4, dim = 0, rows = {
++	{ name = "FrontPuffs", count = 2, gap = 13, depth = 4, dim = 0, align = 0.42, rows = {
+ 		"......oooo.........", "....oowwwwo..oo....", "..oowwwwwwwoowwo...", ".owwwwwmmwwwwwmmoo.",
+ 		"owwwwmmmmmmmwmmmwwo", "ommmmssmmmmmwwwmmso", ".oosssssmmmsssssso.", "...ooooossssooooo..",
+ 		"........oooo.......",
+@@ -491,6 +491,7 @@
+ 
+ function Kit.cloudSea(parent: Instance)
+ 	local banks = {}
++	local surfaceRows = {}
+ 	for i, spec in CLOUD_BANKS do
+ 		local rows = {}
+ 		local blank = string.rep(".", #spec.rows[1])
+@@ -507,23 +508,50 @@
+ 		for key, tint in CLOUD_PALETTE do
+ 			palette[key] = tint:Lerp(Color3.fromHex("#52627C"), spec.dim)
+ 		end
+-		banks[i] = cloudSprite(parent, spec.name, rows, palette, spec.depth)
++		banks[i] = {
++			sprite = cloudSprite(parent, spec.name, rows, palette, spec.depth),
++			aspect = #rows[1] / #rows,
++		}
++		if i == #CLOUD_BANKS then
++			for x = 1, #rows[1] do
++				for y, row in rows do
++					if row:sub(x, x) ~= "." then
++						surfaceRows[x] = (y - 1) / #rows
++						break
++					end
++				end
++			end
++		end
+ 	end
+ 
+-	return function(w: number, h: number, t: number): (number, number, number)
+-		local frontX, frontY, frontWidth = 0, 0, 0
++	local function drift(w: number, h: number, t: number)
+ 		for i, bank in banks do
+-			local width = w * (if i == 2 then 0.90 else 1.02)
+-			local height = math.min(width * (0.050 + i * 0.024), h * (0.04 + i * 0.044))
+-			local drift = math.sin(t * (0.08 + i * 0.035) + i) * w * (0.008 + i * 0.009)
+-			local x = w * (if i == 2 then 0.13 else -0.01) + drift
++			local span = w * (if i == 2 then 0.90 else 1.02)
++			local height = math.min(span * (0.050 + i * 0.024), h * (0.04 + i * 0.044))
++			-- Limit pixel aspect on wide displays to retain the rounded cumulus lobes.
++			local width = math.min(span, height * bank.aspect * 1.5)
++			local offset = math.sin(t * (0.08 + i * 0.035) + i) * width * (0.008 + i * 0.009)
++			local x = (w - width) * CLOUD_BANKS[i].align + offset
+ 			local y = h * (0.56 + 0.036 * i) - height * 0.27
+-			bank.Position = UDim2.fromOffset(math.round(x), math.round(y))
+-			bank.Size = UDim2.fromOffset(math.round(width), math.round(height))
+-			frontX, frontY, frontWidth = x, y + height * 0.57, width
++			bank.sprite.Position = UDim2.fromOffset(math.round(x), math.round(y))
++			bank.sprite.Size = UDim2.fromOffset(math.round(width), math.round(height))
+ 		end
+-		return frontX, frontY, frontWidth
+ 	end
++
++	-- Follow the actual upper edge as the front bank drifts. A wave can form on
++	-- either puff, but never in the open sky between them.
++	local front = banks[#banks].sprite
++	local spec = CLOUD_BANKS[#banks]
++	local puffWidth = #spec.rows[1]
++	local columns = spec.count * puffWidth + (spec.count - 1) * spec.gap
++	return drift, function(u: number): Vector2
++		local puff = math.min(math.floor(u * spec.count), spec.count - 1)
++		local x = puff * (puffWidth + spec.gap) + (0.3 + (u * spec.count - puff) * 0.4) * puffWidth
++		return Vector2.new(
++			front.Position.X.Offset + front.Size.X.Offset * x / columns,
++			front.Position.Y.Offset + front.Size.Y.Offset * surfaceRows[math.floor(x) + 1] + 2
++		)
++	end
+ end
+ 
+ -- Nine scanlines are enough to show the lip folding over an actual opening.
+
+apply patch
+patch: completed
+C:\MONEY\NoillirkRoblox\app\src\client\SkyTakeover.luau
+diff --git a/app/src/client/SkyTakeover.luau b/app/src/client/SkyTakeover.luau
+index f1f7d95e9723018fc1a7fb1f629c1d615e5b7d35..07df502a6bc30a2fa3619ec4d8cd122508f74565
+--- a/app/src/client/SkyTakeover.luau
++++ b/app/src/client/SkyTakeover.luau
+@@ -665,7 +665,7 @@
+ 		stars[i] = { bars = bars, phase = random:NextNumber(0, tau), speed = random:NextNumber(1.6, 3.2) }
+ 	end
+ 
+-	local driftClouds = Kit.cloudSea(canvas.root)
++	local driftClouds, cloudSurface = Kit.cloudSea(canvas.root)
+ 	local waves = {}
+ 	for i = 1, 3 do
+ 		local frame, draw = Kit.cloudWave(canvas.root)
+@@ -681,10 +681,9 @@
+ 	local spawns = {}
+ 	local period = 0
+ 	for i = 1, 48 do
+-		local bank = random:NextInteger(0, 1)
+ 		spawns[i] = {
+ 			start = period,
+-			x = (bank * 32 + random:NextNumber(5.6, 14.2)) / 51,
++			x = random:NextNumber(),
+ 			scale = random:NextNumber(0.90, 1.08),
+ 		}
+ 		period += random:NextNumber(if i % 3 == 0 then lifetime - 1.2 else 0.6, 3)
+@@ -698,11 +697,10 @@
+ 			end
+ 		end
+ 
+-		local left, surface, spanX = driftClouds(w, h, t)
+-		local width = 1.8 * math.min(w * 0.29, h * 0.33, 18 * 6 / 1.3)
+-		local clock = t % period
++		driftClouds(w, h, t)
++		local width = math.min(w * 0.56, h * 0.64, 174)
+ 		-- Start mid-cycle, so the first CLIMB frame already contains a rising wave.
+-		clock = (clock + lifetime * 0.38) % period
++		local clock = (t + lifetime * 0.38) % period
+ 		local latest = #spawns
+ 		while clock < spawns[latest].start do
+ 			latest -= 1
+@@ -721,9 +719,10 @@
+ 			if wave.frame.Visible then
+ 				local swell = math.sin(math.pi * life)
+ 				local size = width * (if still then 1 else spawn.scale)
+-				local advance = size * (life - 0.4) * 0.13
+-				local cx = math.clamp(left + spanX * x + advance, size / 2, w - size / 2)
+-				place(wave.frame, cx, surface, size * (0.84 + 0.16 * swell), size * 0.78 * swell)
++				local surface = cloudSurface(x)
++				local advance = size * life * 0.09
++				local cx = math.clamp(surface.X + advance, size / 2, w - size / 2)
++				place(wave.frame, cx, surface.Y, size * (0.84 + 0.16 * swell), size * 0.78 * swell)
+ 				wave.draw(life)
+ 			end
+ 		end
+@@ -738,6 +737,9 @@
+ 		local cross = i % 8 == 0
+ 		local size = if cross then 3 else random:NextInteger(1, 3)
+ 		local frame, bars = star(canvas.root, if i % 4 == 0 then ice else white, size, cross)
++		if not cross then
++			frame.Size = UDim2.fromOffset(size, size)
++		end
+ 		frame.Name = "SkyStar"
+ 		frame.Position = UDim2.fromScale(
+ 			((i - 1) % 6 + random:NextNumber(0.12, 0.88)) / 6,
+diff --git a/app/src/client/Spectacles/Kit.luau b/app/src/client/Spectacles/Kit.luau
+index a0265a287ca913d4c43cbc416e528be931842ed0..86ca9e5ccd92472d3751c2c5f488cff442787f69
+--- a/app/src/client/Spectacles/Kit.luau
++++ b/app/src/client/Spectacles/Kit.luau
+@@ -475,14 +475,14 @@
+ end
+ 
+ local CLOUD_BANKS = {
+-	{ name = "BackPuffs", count = 3, gap = 10, depth = 1, dim = 0.37, rows = {
++	{ name = "BackPuffs", count = 3, gap = 10, depth = 1, dim = 0.37, align = 0.06, rows = {
+ 		"....ooo.....", "..oowwwo.oo.", ".owwwwmwoowo", "ommmmmssmmso", ".oooooooooo.",
+ 	} },
+-	{ name = "MiddlePuffs", count = 2, gap = 9, depth = 2, dim = 0.18, rows = {
++	{ name = "MiddlePuffs", count = 2, gap = 9, depth = 2, dim = 0.18, align = 0.94, rows = {
+ 		".....ooo........", "...oowwwo.ooo...", ".oowwwwwwowwwo..", "owwwmmmmmwwwmmoo",
+ 		"ommmsssssmmmmsso", ".ooosssssssoooo.", "....ooooooo.....",
+ 	} },
+-	{ name = "FrontPuffs", count = 2, gap = 13, depth = 4, dim = 0, rows = {
++	{ name = "FrontPuffs", count = 2, gap = 13, depth = 4, dim = 0, align = 0.42, rows = {
+ 		"......oooo.........", "....oowwwwo..oo....", "..oowwwwwwwoowwo...", ".owwwwwmmwwwwwmmoo.",
+ 		"owwwwmmmmmmmwmmmwwo", "ommmmssmmmmmwwwmmso", ".oosssssmmmsssssso.", "...ooooossssooooo..",
+ 		"........oooo.......",
+@@ -491,6 +491,7 @@
+ 
+ function Kit.cloudSea(parent: Instance)
+ 	local banks = {}
++	local surfaceRows = {}
+ 	for i, spec in CLOUD_BANKS do
+ 		local rows = {}
+ 		local blank = string.rep(".", #spec.rows[1])
+@@ -507,23 +508,50 @@
+ 		for key, tint in CLOUD_PALETTE do
+ 			palette[key] = tint:Lerp(Color3.fromHex("#52627C"), spec.dim)
+ 		end
+-		banks[i] = cloudSprite(parent, spec.name, rows, palette, spec.depth)
++		banks[i] = {
++			sprite = cloudSprite(parent, spec.name, rows, palette, spec.depth),
++			aspect = #rows[1] / #rows,
++		}
++		if i == #CLOUD_BANKS then
++			for x = 1, #rows[1] do
++				for y, row in rows do
++					if row:sub(x, x) ~= "." then
++						surfaceRows[x] = (y - 1) / #rows
++						break
++					end
++				end
++			end
++		end
+ 	end
+ 
+-	return function(w: number, h: number, t: number): (number, number, number)
+-		local frontX, frontY, frontWidth = 0, 0, 0
++	local function drift(w: number, h: number, t: number)
+ 		for i, bank in banks do
+-			local width = w * (if i == 2 then 0.90 else 1.02)
+-			local height = math.min(width * (0.050 + i * 0.024), h * (0.04 + i * 0.044))
+-			local drift = math.sin(t * (0.08 + i * 0.035) + i) * w * (0.008 + i * 0.009)
+-			local x = w * (if i == 2 then 0.13 else -0.01) + drift
++			local span = w * (if i == 2 then 0.90 else 1.02)
++			local height = math.min(span * (0.050 + i * 0.024), h * (0.04 + i * 0.044))
++			-- Limit pixel aspect on wide displays to retain the rounded cumulus lobes.
++			local width = math.min(span, height * bank.aspect * 1.5)
++			local offset = math.sin(t * (0.08 + i * 0.035) + i) * width * (0.008 + i * 0.009)
++			local x = (w - width) * CLOUD_BANKS[i].align + offset
+ 			local y = h * (0.56 + 0.036 * i) - height * 0.27
+-			bank.Position = UDim2.fromOffset(math.round(x), math.round(y))
+-			bank.Size = UDim2.fromOffset(math.round(width), math.round(height))
+-			frontX, frontY, frontWidth = x, y + height * 0.57, width
++			bank.sprite.Position = UDim2.fromOffset(math.round(x), math.round(y))
++			bank.sprite.Size = UDim2.fromOffset(math.round(width), math.round(height))
+ 		end
+-		return frontX, frontY, frontWidth
+ 	end
++
++	-- Follow the actual upper edge as the front bank drifts. A wave can form on
++	-- either puff, but never in the open sky between them.
++	local front = banks[#banks].sprite
++	local spec = CLOUD_BANKS[#banks]
++	local puffWidth = #spec.rows[1]
++	local columns = spec.count * puffWidth + (spec.count - 1) * spec.gap
++	return drift, function(u: number): Vector2
++		local puff = math.min(math.floor(u * spec.count), spec.count - 1)
++		local x = puff * (puffWidth + spec.gap) + (0.3 + (u * spec.count - puff) * 0.4) * puffWidth
++		return Vector2.new(
++			front.Position.X.Offset + front.Size.X.Offset * x / columns,
++			front.Position.Y.Offset + front.Size.Y.Offset * surfaceRows[math.floor(x) + 1] + 2
++		)
++	end
+ end
+ 
+ -- Nine scanlines are enough to show the lip folding over an actual opening.
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$runner = '"'C:/Users/janak/.rokit/tool-storage/lune-org/lune/0.10.5/lune.exe'
+"'$code = Get-Content -Raw tests/Scenes16.spec.luau
+$bootstrap = $code.Substring(0,$code.IndexOf('"'for _, width in { 375, 1600 } do'))
+"'$probe = @'"'
+root.AbsoluteSize = roblox.Vector2.new(1600,650)
+sky.play(\"NoillirkPrime\",1,roblox.Vector2.zero,nil,0.35)
+sky.update(1/60)
+local night=root.NoillirkPrime
+local nodes = night:GetChildren()
+table.sort(nodes,function(a,b) return a.ZIndex<b.ZIndex end)
+for _,node in nodes do
+ if node.Visible and node.Name ~= \"PrimeStar\" then
+  local w,h=node.Size.X.Offset,node.Size.Y.Offset
+  local left,top=node.Position.X.Offset-w*node.AnchorPoint.X,node.Position.Y.Offset-h*node.AnchorPoint.Y
+  for _,row in node:GetChildren() do
+   if not row.Visible then continue end
+   local grad = row:FindFirstChildOfClass(\"UIGradient\")
+   local colors,alpha=grad.Color.Keypoints,grad.Transparency.Keypoints
+   local x=left+w*row.Position.X.Scale
+   local y=top+h*row.Position.Y.Scale
+   local dx=w*row.Size.X.Scale
+   for j=1,#colors-1,2 do
+    if alpha[j].Value==0 then
+     print(math.round(x+dx*colors[j].Time),math.round(y),math.round(x+dx*colors[j+1].Time)-math.round(x+dx*colors[j].Time),math.round(y+h*row.Size.Y.Scale)-math.round(y),colors[j].Value:ToHex())
+    end
+   end
+  end
+ end
+end
+'@
+"'$rects = ($bootstrap + $probe) | & $runner run -
+Add-Type -AssemblyName System.Drawing
+$bitmap = [Drawing.Bitmap]::new(1600,650)
+$g = [Drawing.Graphics]::FromImage($bitmap)
+$g.Clear([Drawing.ColorTranslator]::FromHtml('"'#090D26'))
+foreach ("'$line in $rects) {
+ $c = $line.Split('"' ',[StringSplitOptions]::RemoveEmptyEntries)
+ "'$brush = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('"'#'+"'$c[4]))
+ $g.FillRectangle($brush,[int]$c[0],[int]$c[1],[int]$c[2],[int]$c[3])
+ $brush.Dispose()
+}
+$previewFile = Join-Path ([IO.Path]::GetTempPath()) '"'noillirk-B-cloud-inspection.png'
+"'$bitmap.Save($previewFile)
+$g.Dispose()
+$bitmap.Dispose()
+$previewFile' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 910ms:
+C:\Users\janak\AppData\Local\Temp\noillirk-B-cloud-inspection.png
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n 'Path2D|EditableImage' src tests; Get-ChildItem -Force -Name tools; Get-ChildItem -Name ../checks | Select-String 'api|dump'" in C:\MONEY\NoillirkRoblox\app
+ succeeded in 1280ms:
+prompt_spec
+__pycache__
+build_prompts.py
+sync_prompts.luau
+
+apply patch
+patch: completed
+C:\MONEY\NoillirkRoblox\app\tests\SkyTakeoverScenes.spec.luau
+diff --git a/app/src/client/SkyTakeover.luau b/app/src/client/SkyTakeover.luau
+index f1f7d95e9723018fc1a7fb1f629c1d615e5b7d35..07df502a6bc30a2fa3619ec4d8cd122508f74565
+--- a/app/src/client/SkyTakeover.luau
++++ b/app/src/client/SkyTakeover.luau
+@@ -665,7 +665,7 @@
+ 		stars[i] = { bars = bars, phase = random:NextNumber(0, tau), speed = random:NextNumber(1.6, 3.2) }
+ 	end
+ 
+-	local driftClouds = Kit.cloudSea(canvas.root)
++	local driftClouds, cloudSurface = Kit.cloudSea(canvas.root)
+ 	local waves = {}
+ 	for i = 1, 3 do
+ 		local frame, draw = Kit.cloudWave(canvas.root)
+@@ -681,10 +681,9 @@
+ 	local spawns = {}
+ 	local period = 0
+ 	for i = 1, 48 do
+-		local bank = random:NextInteger(0, 1)
+ 		spawns[i] = {
+ 			start = period,
+-			x = (bank * 32 + random:NextNumber(5.6, 14.2)) / 51,
++			x = random:NextNumber(),
+ 			scale = random:NextNumber(0.90, 1.08),
+ 		}
+ 		period += random:NextNumber(if i % 3 == 0 then lifetime - 1.2 else 0.6, 3)
+@@ -698,11 +697,10 @@
+ 			end
+ 		end
+ 
+-		local left, surface, spanX = driftClouds(w, h, t)
+-		local width = 1.8 * math.min(w * 0.29, h * 0.33, 18 * 6 / 1.3)
+-		local clock = t % period
++		driftClouds(w, h, t)
++		local width = math.min(w * 0.56, h * 0.64, 174)
+ 		-- Start mid-cycle, so the first CLIMB frame already contains a rising wave.
+-		clock = (clock + lifetime * 0.38) % period
++		local clock = (t + lifetime * 0.38) % period
+ 		local latest = #spawns
+ 		while clock < spawns[latest].start do
+ 			latest -= 1
+@@ -721,9 +719,10 @@
+ 			if wave.frame.Visible then
+ 				local swell = math.sin(math.pi * life)
+ 				local size = width * (if still then 1 else spawn.scale)
+-				local advance = size * (life - 0.4) * 0.13
+-				local cx = math.clamp(left + spanX * x + advance, size / 2, w - size / 2)
+-				place(wave.frame, cx, surface, size * (0.84 + 0.16 * swell), size * 0.78 * swell)
++				local surface = cloudSurface(x)
++				local advance = size * life * 0.09
++				local cx = math.clamp(surface.X + advance, size / 2, w - size / 2)
++				place(wave.frame, cx, surface.Y, size * (0.84 + 0.16 * swell), size * 0.78 * swell)
+ 				wave.draw(life)
+ 			end
+ 		end
+@@ -738,6 +737,9 @@
+ 		local cross = i % 8 == 0
+ 		local size = if cross then 3 else random:NextInteger(1, 3)
+ 		local frame, bars = star(canvas.root, if i % 4 == 0 then ice else white, size, cross)
++		if not cross then
++			frame.Size = UDim2.fromOffset(size, size)
++		end
+ 		frame.Name = "SkyStar"
+ 		frame.Position = UDim2.fromScale(
+ 			((i - 1) % 6 + random:NextNumber(0.12, 0.88)) / 6,
+diff --git a/app/src/client/Spectacles/Kit.luau b/app/src/client/Spectacles/Kit.luau
+index a0265a287ca913d4c43cbc416e528be931842ed0..86ca9e5ccd92472d3751c2c5f488cff442787f69
+--- a/app/src/client/Spectacles/Kit.luau
++++ b/app/src/client/Spectacles/Kit.luau
+@@ -475,14 +475,14 @@
+ end
+ 
+ local CLOUD_BANKS = {
+-	{ name = "BackPuffs", count = 3, gap = 10, depth = 1, dim = 0.37, rows = {
++	{ name = "BackPuffs", count = 3, gap = 10, depth = 1, dim = 0.37, align = 0.06, rows = {
+ 		"....ooo.....", "..oowwwo.oo.", ".owwwwmwoowo", "ommmmmssmmso", ".oooooooooo.",
+ 	} },
+-	{ name = "MiddlePuffs", count = 2, gap = 9, depth = 2, dim = 0.18, rows = {
++	{ name = "MiddlePuffs", count = 2, gap = 9, depth = 2, dim = 0.18, align = 0.94, rows = {
+ 		".....ooo........", "...oowwwo.ooo...", ".oowwwwwwowwwo..", "owwwmmmmmwwwmmoo",
+ 		"ommmsssssmmmmsso", ".ooosssssssoooo.", "....ooooooo.....",
+ 	} },
+-	{ name = "FrontPuffs", count = 2, gap = 13, depth = 4, dim = 0, rows = {
++	{ name = "FrontPuffs", count = 2, gap = 13, depth = 4, dim = 0, align = 0.42, rows = {
+ 		"......oooo.........", "....oowwwwo..oo....", "..oowwwwwwwoowwo...", ".owwwwwmmwwwwwmmoo.",
+ 		"owwwwmmmmmmmwmmmwwo", "ommmmssmmmmmwwwmmso", ".oosssssmmmsssssso.", "...ooooossssooooo..",
+ 		"........oooo.......",
+@@ -491,6 +491,7 @@
+ 
+ function Kit.cloudSea(parent: Instance)
+ 	local banks = {}
++	local surfaceRows = {}
+ 	for i, spec in CLOUD_BANKS do
+ 		local rows = {}
+ 		local blank = string.rep(".", #spec.rows[1])
+@@ -507,23 +508,50 @@
+ 		for key, tint in CLOUD_PALETTE do
+ 			palette[key] = tint:Lerp(Color3.fromHex("#52627C"), spec.dim)
+ 		end
+-		banks[i] = cloudSprite(parent, spec.name, rows, palette, spec.depth)
++		banks[i] = {
++			sprite = cloudSprite(parent, spec.name, rows, palette, spec.depth),
++			aspect = #rows[1] / #rows,
++		}
++		if i == #CLOUD_BANKS then
++			for x = 1, #rows[1] do
++				for y, row in rows do
++					if row:sub(x, x) ~= "." then
++						surfaceRows[x] = (y - 1) / #rows
++						break
++					end
++				end
++			end
++		end
+ 	end
+ 
+-	return function(w: number, h: number, t: number): (number, number, number)
+-		local frontX, frontY, frontWidth = 0, 0, 0
++	local function drift(w: number, h: number, t: number)
+ 		for i, bank in banks do
+-			local width = w * (if i == 2 then 0.90 else 1.02)
+-			local height = math.min(width * (0.050 + i * 0.024), h * (0.04 + i * 0.044))
+-			local drift = math.sin(t * (0.08 + i * 0.035) + i) * w * (0.008 + i * 0.009)
+-			local x = w * (if i == 2 then 0.13 else -0.01) + drift
++			local span = w * (if i == 2 then 0.90 else 1.02)
++			local height = math.min(span * (0.050 + i * 0.024), h * (0.04 + i * 0.044))
++			-- Limit pixel aspect on wide displays to retain the rounded cumulus lobes.
++			local width = math.min(span, height * bank.aspect * 1.5)
++			local offset = math.sin(t * (0.08 + i * 0.035) + i) * width * (0.008 + i * 0.009)
++			local x = (w - width) * CLOUD_BANKS[i].align + offset
+ 			local y = h * (0.56 + 0.036 * i) - height * 0.27
+-			bank.Position = UDim2.fromOffset(math.round(x), math.round(y))
+-			bank.Size = UDim2.fromOffset(math.round(width), math.round(height))
+-			frontX, frontY, frontWidth = x, y + height * 0.57, width
++			bank.sprite.Position = UDim2.fromOffset(math.round(x), math.round(y))
++			bank.sprite.Size = UDim2.fromOffset(math.round(width), math.round(height))
+ 		end
+-		return frontX, frontY, frontWidth
+ 	end
++
++	-- Follow the actual upper edge as the front bank drifts. A wave can form on
++	-- either puff, but never in the open sky between them.
++	local front = banks[#banks].sprite
++	local spec = CLOUD_BANKS[#banks]
++	local puffWidth = #spec.rows[1]
++	local columns = spec.count * puffWidth + (spec.count - 1) * spec.gap
++	return drift, function(u: number): Vector2
++		local puff = math.min(math.floor(u * spec.count), spec.count - 1)
++		local x = puff * (puffWidth + spec.gap) + (0.3 + (u * spec.count - puff) * 0.4) * puffWidth
++		return Vector2.new(
++			front.Position.X.Offset + front.Size.X.Offset * x / columns,
++			front.Position.Y.Offset + front.Size.Y.Offset * surfaceRows[math.floor(x) + 1] + 2
++		)
++	end
+ end
+ 
+ -- Nine scanlines are enough to show the lip folding over an actual opening.
+diff --git a/app/tests/SkyTakeoverScenes.spec.luau b/app/tests/SkyTakeoverScenes.spec.luau
+index a3dd2bfa9e98a8b72164ac6aee76e28ab6cc28af..a06d42d2120d932b6efe7dce62b36e2e70e0fd19
+--- a/app/tests/SkyTakeoverScenes.spec.luau
++++ b/app/tests/SkyTakeoverScenes.spec.luau
+@@ -83,8 +83,8 @@
+ 	{ "BoneDragon" },
+ 	{ "StarAngler" },
+ 	{ "RedBalloon" },
+-	{ "NoillirkPrime", "CloudSea" },
+-	{ "AstralSovereign", "NebulaCore" },
++	{ "NoillirkPrime", "FrontPuffs" },
++	{ "AstralSovereign", "SkyStar" },
+ 	{ "TungTungSahur", "ImpactWave" },
+ }
+ local anchored = { VoidCore = true, TungTungSahur = true }
+@@ -270,7 +270,7 @@
+ 		elseif id == "NoillirkPrime" then
+ 			assert(#named(canvas, "PrimeStar") == 15 and #named(canvas, "CloudWave") == 3)
+ 		elseif id == "AstralSovereign" then
+-			assert(canvas.BackgroundTransparency == 1, "The nebula overlays the live world")
++			assert(canvas.BackgroundTransparency == 0 and canvas.BackgroundColor3 == roblox.Color3.fromHex("#05070D"))
+ 		elseif id == "TungTungSahur" then
+ 			assert(
+ 				canvas.ImpactWave.Visible and canvas.BomberCroc.Rotation ~= 0,
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw -Encoding UTF8 tests/Scenes16.spec.luau' in C:\MONEY\NoillirkRoblox\app
+ succeeded in 882ms:
+--!strict
+local fs = require("@lune/fs")
+local luau = require("@lune/luau")
+local roblox = require("@lune/roblox")
+
+local modules: { [string]: any } = { Sounds = {} }
+local shared = { Theme = "Theme", AltitudeCurve = "AltitudeCurve" }
+local client = {
+	Ui = "Ui",
+	Screen = "Screen",
+	Sounds = "Sounds",
+	World = { Art = "Art" },
+	Mascots = { Pixel = "Pixel" },
+	Spectacles = { Kit = "Kit" },
+}
+
+local function loadModule(name: string, path: string, parent: any?)
+	local env: { [string]: any } = table.clone(roblox)
+	env.script = { Parent = parent or client }
+	env.require = function(id: string)
+		return assert(modules[id], id)
+	end
+	env.game = {
+		GetService = function()
+			return {
+				Shared = shared,
+				WaitForChild = function()
+					return shared
+				end,
+			}
+		end,
+	}
+	env.Random = {
+		new = function(seed: number)
+			local state = seed
+			local function nextNumber(_self: any, low: number?, high: number?)
+				local a, b = low or 0, high or 1
+				state = state * 48271 % 2147483647
+				return a + (b - a) * state / 2147483647
+			end
+			return {
+				NextNumber = nextNumber,
+				NextInteger = function(self: any, low: number, high: number)
+					return math.floor(nextNumber(self, low, high + 1))
+				end,
+			}
+		end,
+	}
+	modules[name] = luau.load(fs.readFile(path), { debugName = name, environment = env })()
+end
+
+loadModule("Theme", "src/shared/Theme.luau")
+loadModule("AltitudeCurve", "src/shared/AltitudeCurve.luau")
+loadModule("Ui", "src/client/Ui.luau")
+loadModule("Screen", "src/client/Screen.luau")
+loadModule("Bands", "src/client/World/Bands.luau")
+loadModule("Art", "src/client/World/Art.luau", { Bands = "Bands" })
+loadModule("Pixel", "src/client/Mascots/Pixel.luau", { Parent = client })
+loadModule("Kit", "src/client/Spectacles/Kit.luau", { Parent = client })
+loadModule("SkyTakeover", "src/client/SkyTakeover.luau")
+
+local function named(root: any, name: string): { any }
+	local matches = {}
+	for _, node in root:GetDescendants() do
+		if node.Name == name then
+			table.insert(matches, node)
+		end
+	end
+	return matches
+end
+
+local function palette(root: any): ({ [string]: boolean }, boolean)
+	local colors: { [string]: boolean } = {}
+	local gap = false
+	for _, node in root:GetDescendants() do
+		assert(not node:IsA("UICorner"), "The new scenes use square pixel art")
+		if node:IsA("UIGradient") then
+			local keys = node.Color.Keypoints
+			assert(#keys <= 20 and #node.Transparency.Keypoints <= 20)
+			for _, key in keys do
+				colors[key.Value:ToHex():upper()] = true
+			end
+			for _, key in node.Transparency.Keypoints do
+				gap = gap or (key.Time > 0 and key.Time < 1 and key.Value == 1)
+			end
+		end
+	end
+	return colors, gap
+end
+
+local function assertPalette(colors: { [string]: boolean }, expected: { string })
+	for _, hex in expected do
+		assert(colors[hex], "Missing pixel shade " .. hex)
+	end
+end
+
+local function leftEdge(wave: any): number
+	local x = 1
+	for _, row in wave:FindFirstChildWhichIsA("Frame"):GetChildren() do
+		if row.Position.Y.Scale < 0.29 then
+			x = math.min(x, row.Position.X.Scale)
+		end
+	end
+	return x
+end
+
+local function opaqueSeaTop(sea: any, height: number): number
+	local first = 1
+	for _, row in sea:FindFirstChildWhichIsA("Frame"):GetChildren() do
+		if row.Position.X.Scale ~= 0 or row.Size.X.Scale < 1 or row.BackgroundTransparency ~= 0 then
+			continue
+		end
+		local solid = true
+		for _, key in row:FindFirstChildWhichIsA("UIGradient").Transparency.Keypoints do
+			solid = solid and key.Value == 0
+		end
+		if solid then
+			first = math.min(first, row.Position.Y.Scale)
+		end
+	end
+	assert(first < 1, "The sea has a fully opaque row beneath its dithered edge")
+	return (sea.Position.Y.Scale + sea.Size.Y.Scale * first) * height
+end
+
+local Kit, Screen, SkyTakeover = modules.Kit, modules.Screen, modules.SkyTakeover
+local host = roblox.Instance.new("Frame")
+local sky = SkyTakeover.create(host, 2)
+local root = host:FindFirstChild("SkyTakeover") :: any
+root.AbsolutePosition = roblox.Vector2.zero
+for _, width in { 375, 1600 } do
+	root.AbsoluteSize = roblox.Vector2.new(width, 650)
+	local anchor = roblox.Vector2.new(width / 2, 325)
+	local function seek(id: string, seconds: number)
+		sky.play(id, 1, anchor, nil, seconds)
+		sky.update(1 / 60)
+	end
+
+	local prime = "NoillirkPrime"
+	seek(prime, 0)
+	local night = root:FindFirstChild(prime) :: any
+	local sea = night.CloudSea
+	assert(night.BackgroundColor3 == roblox.Color3.fromHex("#090D26") and night.BackgroundTransparency < 0.1)
+	assert(sea.Position == roblox.UDim2.fromScale(0, 0.58) and sea.Size == roblox.UDim2.fromScale(1, 0.42))
+	assert(sea.BackgroundTransparency == 1 and not night:FindFirstChild("CloudDome", true))
+	local seaColors, seaGaps = palette(sea)
+	assertPalette(seaColors, { "FFFFFF", "F1F5F9", "C7D2FE", "A5B4FC" })
+	assert(seaGaps, "The sea has a dithered edge over the night sky")
+	local stars, waves = named(night, "PrimeStar"), named(night, "CloudWave")
+	assert(#stars == 15 and #waves >= 3 and #waves <= 5)
+	for _, star in stars do
+		assert(star.ZIndex < waves[1].ZIndex and star.Position.Y.Scale < sea.Position.Y.Scale)
+		assert(star.BackgroundColor3.R >= 0.8 and star.BackgroundColor3.G >= 0.85, "Use pale starlight")
+	end
+	local wave = waves[1]
+	local crestColors, crestGaps = palette(wave)
+	assertPalette(crestColors, { "FFFFFF", "C7D2FE", "8B9BD8", "6F7FC2", "48558E" })
+	assert(crestGaps, "The crest curls around open sky")
+	local primeCount = sky.activeCount()
+	assert(primeCount == Kit.guiCount(root) + 1 and primeCount <= SkyTakeover.activeLimit)
+	local submerged, initialFade = wave.Position.Y.Offset, stars[1].BackgroundTransparency
+	local solidSeaY = opaqueSeaTop(sea, root.AbsoluteSize.Y)
+	local function assertCellCap(sprite: any)
+		assert(
+			sprite.Size.X.Offset <= Kit.cloudWaveCells.X * 6
+				and sprite.Size.Y.Offset <= Kit.cloudWaveCells.Y * 6,
+			"Each wave cell is at most six pixels on either axis"
+		)
+	end
+
+	seek(prime, 0.85)
+	local apex, upright = wave.Position.Y.Offset, leftEdge(wave)
+	assert(wave.Visible and apex < submerged - 25, "The first second raises a full wave from the sea")
+	assert(math.abs(apex - solidSeaY) <= 2, "The apex sits in the raised sea edge")
+	assert(apex < root.AbsoluteSize.Y - 168, "The wave reaches its apex above the Shop shelf")
+	seek(prime, 1.85)
+	assert(
+		wave.Position.Y.Offset == apex and leftEdge(wave) < upright - 0.06,
+		"The crest tips over at its apex"
+	)
+	seek(prime, 2.75)
+	assert(wave.Position.Y.Offset > apex and wave.Visible, "The curling crest sinks in the third second")
+	seek(prime, 2.86)
+	assert(not wave.Visible, "The wave waits after sinking")
+	assert(stars[1].BackgroundTransparency ~= initialFade, "Prime stars twinkle")
+
+	for _, sprite in waves do
+		assert(sea.ZIndex > sprite.ZIndex, "The sea draws over the waves")
+		seek(prime, 0)
+		local previous = sprite.Visible
+		local sank, spawned = false, false
+		for tick = 1, 70 do
+			local second = tick / 10
+			seek(prime, second)
+			local visible = sprite.Visible
+			if visible then
+				assertCellCap(sprite)
+			end
+			if visible ~= previous then
+				local low, high = second - 0.1, second
+				for _ = 1, 12 do
+					local mid = (low + high) / 2
+					seek(prime, mid)
+					if sprite.Visible == previous then
+						low = mid
+					else
+						high = mid
+					end
+				end
+				-- Sample the first or last visible instant, before the slot toggles visibility.
+				seek(prime, if visible then high else low)
+				assert(sprite.Visible)
+				for _, row in sprite:FindFirstChildWhichIsA("Frame"):GetChildren() do
+					local crestY = sprite.Position.Y.Offset
+						+ (row.Position.Y.Scale - sprite.AnchorPoint.Y) * sprite.Size.Y.Offset
+					assert(crestY >= solidSeaY, "The solid sea hides every crest pixel at spawn and sink")
+				end
+				sank, spawned = sank or not visible, spawned or visible
+			end
+			previous = visible
+		end
+		assert(sank and spawned, "Every slot was sampled at both ends of its visible cycle")
+	end
+
+	seek(prime, 2.86)
+	local wasVisible = false
+	local respawns = 0
+	local hiddenAt = 2.86
+	local oldX, oldWidth = wave.Position.X.Offset, wave.Size.X.Offset
+	for tick = 29, 540 do
+		local second = tick / 10
+		seek(prime, second)
+		if wave.Visible then
+			if not wasVisible then
+				respawns += 1
+				local gap = second - hiddenAt
+				assert(gap >= 0.43 and gap <= 3.11, "Wave respawn gaps are between 0.5 and 3 seconds")
+			end
+			assertCellCap(wave)
+			local referenceWidth = math.min(width * 0.29, 650 * 0.33, Kit.cloudWaveCells.X * 6 / 1.3)
+			assert(
+				wave.Size.X.Offset >= referenceWidth * 0.7 - 1
+					and wave.Size.X.Offset <= referenceWidth * 1.3 + 1
+			)
+		elseif wasVisible then
+			hiddenAt = second
+		end
+		wasVisible = wave.Visible
+	end
+	assert(respawns >= 8 and (wave.Position.X.Offset ~= oldX or wave.Size.X.Offset ~= oldWidth))
+	seek(prime, 1.85)
+	local wavePos, waveWidth = wave.Position, wave.Size
+	seek(prime, 45)
+	seek(prime, 1.85)
+	assert(wave.Position == wavePos and wave.Size == waveWidth, "Seeking a seeded wave is deterministic")
+
+	Screen.reduceMotion = true
+	seek(prime, 22)
+	local staticPositions = {}
+	local hiddenCost, visible = 0, 0
+	for i, sprite in waves do
+		staticPositions[i] = sprite.Position
+		if sprite.Visible then
+			assertCellCap(sprite)
+			visible += 1
+		else
+			hiddenCost += 1 + Kit.guiCount(sprite)
+		end
+	end
+	assert(visible == 2 and sky.activeCount() == primeCount - hiddenCost)
+	local seaPos = sea.Position
+	local stillFade = stars[1].BackgroundTransparency
+	seek(prime, 90)
+	for i, sprite in waves do
+		assert(sprite.Position == staticPositions[i])
+	end
+	assert(sea.Position == seaPos and stars[1].BackgroundTransparency == stillFade)
+	assert(Kit.guiCount(root) + 1 == primeCount, "Wave playback and Reduce Motion reuse the pool")
+	Screen.reduceMotion = false
+	seek(prime, 1.85)
+	assert(wave.Visible and wave.Position == wavePos, "Exiting Reduce Motion restores the scheduled pose")
+
+	local astral = "AstralSovereign"
+	seek(astral, 0)
+	local skyCanvas = root:FindFirstChild(astral) :: any
+	assert(night.Parent == nil and wave.Parent == nil, "Changing scenes releases the cloud pool")
+	assert(skyCanvas.BackgroundTransparency == 1, "The map shows through outside the nebula")
+	local mist, clouds, core = skyCanvas.NebulaMist, skyCanvas.NebulaClouds, skyCanvas.NebulaCore
+	local mistColors, mistGaps = palette(mist)
+	local cloudColors, cloudGaps = palette(clouds)
+	assertPalette(mistColors, { "4C1D95", "6D28D9", "C026D3" })
+	assertPalette(cloudColors, { "6D28D9", "C026D3", "E879F9", "F9A8D4" })
+	assert(mistGaps and cloudGaps, "Both layers have dithered openings")
+	assert(clouds.BackgroundTransparency == 1 and mist.BackgroundTransparency == 1)
+	local topX, bottomX = 0, 1
+	for _, row in mist:FindFirstChildWhichIsA("Frame"):GetChildren() do
+		if row.Position.Y.Scale < 0.23 then
+			topX = math.max(topX, row.Position.X.Scale)
+		elseif row.Position.Y.Scale > 0.73 then
+			bottomX = math.min(bottomX, row.Position.X.Scale)
+		end
+	end
+	assert(topX > 0.7 and bottomX < 0.3, "The nebula runs diagonally from lower left to upper right")
+
+	local flares, astralStars = named(skyCanvas, "NebulaFlare"), named(skyCanvas, "SkyStar")
+	assert(#flares == 2 and #astralStars <= 12 and #astralStars > 0)
+	assert(core.BackgroundColor3 == roblox.Color3.fromHex("#FFF1FA") and core.BackgroundTransparency == 0)
+	assert(core.Size.X.Offset >= 7 and flares[1].Size.X.Offset >= (if width == 375 then 42 else 125))
+	assert(flares[1].Size.X.Offset > flares[1].Size.Y.Offset * 5 and flares[1].Position == core.Position)
+	assert(flares[2].Size.Y.Offset > flares[2].Size.X.Offset * 5 and flares[2].Position == core.Position)
+	local corePos, coreSize = core.Position, flares[1].Size
+	local mistStrip = mist:FindFirstChildWhichIsA("Frame"):FindFirstChildWhichIsA("Frame")
+	local mistOpacity, astralFade = mistStrip.BackgroundTransparency, astralStars[1].BackgroundTransparency
+	for _, second in { 1.6, 3.2, 5.4, 8.5, 13.5 } do
+		seek(astral, second)
+		for _, layer in { mist, clouds } do
+			local min, max = if layer == mist then 0.35 else 0.1, if layer == mist then 0.5 else 0.25
+			for _, strip in layer:FindFirstChildWhichIsA("Frame"):GetChildren() do
+				local transparency = strip.BackgroundTransparency
+				assert(transparency >= min and transparency <= max, layer.Name .. " has its intended density")
+			end
+		end
+	end
+	assert(
+		core.Position ~= corePos
+			and flares[1].Size ~= coreSize
+			and mistStrip.BackgroundTransparency ~= mistOpacity
+	)
+	assert(astralStars[1].BackgroundTransparency ~= astralFade)
+	local astralCount = sky.activeCount()
+	assert(astralCount == Kit.guiCount(root) + 1 and astralCount <= SkyTakeover.activeLimit)
+	Screen.reduceMotion = true
+	seek(astral, 21)
+	assert(
+		core.Position == corePos
+			and flares[1].Size == coreSize
+			and mistStrip.BackgroundTransparency == mistOpacity
+	)
+	seek(astral, 99)
+	assert(core.Position == corePos and sky.activeCount() == astralCount)
+	Screen.reduceMotion = false
+
+	sky.reset()
+	assert(skyCanvas.Parent == nil and mist.Parent == nil and #root:GetChildren() == 0)
+end
+sky.destroy()
+assert(#host:GetChildren() == 0)
+print("Prime cloud sea, curled wave phase and pooling, and transparent Astral nebula passed")
+
+
+apply patch
+patch: completed
+C:\MONEY\NoillirkRoblox\app\tests\Scenes16.spec.luau
+diff --git a/app/src/client/SkyTakeover.luau b/app/src/client/SkyTakeover.luau
+index f1f7d95e9723018fc1a7fb1f629c1d615e5b7d35..07df502a6bc30a2fa3619ec4d8cd122508f74565
+--- a/app/src/client/SkyTakeover.luau
++++ b/app/src/client/SkyTakeover.luau
+@@ -665,7 +665,7 @@
+ 		stars[i] = { bars = bars, phase = random:NextNumber(0, tau), speed = random:NextNumber(1.6, 3.2) }
+ 	end
+ 
+-	local driftClouds = Kit.cloudSea(canvas.root)
++	local driftClouds, cloudSurface = Kit.cloudSea(canvas.root)
+ 	local waves = {}
+ 	for i = 1, 3 do
+ 		local frame, draw = Kit.cloudWave(canvas.root)
+@@ -681,10 +681,9 @@
+ 	local spawns = {}
+ 	local period = 0
+ 	for i = 1, 48 do
+-		local bank = random:NextInteger(0, 1)
+ 		spawns[i] = {
+ 			start = period,
+-			x = (bank * 32 + random:NextNumber(5.6, 14.2)) / 51,
++			x = random:NextNumber(),
+ 			scale = random:NextNumber(0.90, 1.08),
+ 		}
+ 		period += random:NextNumber(if i % 3 == 0 then lifetime - 1.2 else 0.6, 3)
+@@ -698,11 +697,10 @@
+ 			end
+ 		end
+ 
+-		local left, surface, spanX = driftClouds(w, h, t)
+-		local width = 1.8 * math.min(w * 0.29, h * 0.33, 18 * 6 / 1.3)
+-		local clock = t % period
++		driftClouds(w, h, t)
++		local width = math.min(w * 0.56, h * 0.64, 174)
+ 		-- Start mid-cycle, so the first CLIMB frame already contains a rising wave.
+-		clock = (clock + lifetime * 0.38) % period
++		local clock = (t + lifetime * 0.38) % period
+ 		local latest = #spawns
+ 		while clock < spawns[latest].start do
+ 			latest -= 1
+@@ -721,9 +719,10 @@
+ 			if wave.frame.Visible then
+ 				local swell = math.sin(math.pi * life)
+ 				local size = width * (if still then 1 else spawn.scale)
+-				local advance = size * (life - 0.4) * 0.13
+-				local cx = math.clamp(left + spanX * x + advance, size / 2, w - size / 2)
+-				place(wave.frame, cx, surface, size * (0.84 + 0.16 * swell), size * 0.78 * swell)
++				local surface = cloudSurface(x)
++				local advance = size * life * 0.09
++				local cx = math.clamp(surface.X + advance, size / 2, w - size / 2)
++				place(wave.frame, cx, surface.Y, size * (0.84 + 0.16 * swell), size * 0.78 * swell)
+ 				wave.draw(life)
+ 			end
+ 		end
+@@ -738,6 +737,9 @@
+ 		local cross = i % 8 == 0
+ 		local size = if cross then 3 else random:NextInteger(1, 3)
+ 		local frame, bars = star(canvas.root, if i % 4 == 0 then ice else white, size, cross)
++		if not cross then
++			frame.Size = UDim2.fromOffset(size, size)
++		end
+ 		frame.Name = "SkyStar"
+ 		frame.Position = UDim2.fromScale(
+ 			((i - 1) % 6 + random:NextNumber(0.12, 0.88)) / 6,
+diff --git a/app/src/client/Spectacles/Kit.luau b/app/src/client/Spectacles/Kit.luau
+index a0265a287ca913d4c43cbc416e528be931842ed0..86ca9e5ccd92472d3751c2c5f488cff442787f69
+--- a/app/src/client/Spectacles/Kit.luau
++++ b/app/src/client/Spectacles/Kit.luau
+@@ -475,14 +475,14 @@
+ end
+ 
+ local CLOUD_BANKS = {
+-	{ name = "BackPuffs", count = 3, gap = 10, depth = 1, dim = 0.37, rows = {
++	{ name = "BackPuffs", count = 3, gap = 10, depth = 1, dim = 0.37, align = 0.06, rows = {
+ 		"....ooo.....", "..oowwwo.oo.", ".owwwwmwoowo", "ommmmmssmmso", ".oooooooooo.",
+ 	} },
+-	{ name = "MiddlePuffs", count = 2, gap = 9, depth = 2, dim = 0.18, rows = {
++	{ name = "MiddlePuffs", count = 2, gap = 9, depth = 2, dim = 0.18, align = 0.94, rows = {
+ 		".....ooo........", "...oowwwo.ooo...", ".oowwwwwwowwwo..", "owwwmmmmmwwwmmoo",
+ 		"ommmsssssmmmmsso", ".ooosssssssoooo.", "....ooooooo.....",
+ 	} },
+-	{ name = "FrontPuffs", count = 2, gap = 13, depth = 4, dim = 0, rows = {
++	{ name = "FrontPuffs", count = 2, gap = 13, depth = 4, dim = 0, align = 0.42, rows = {
+ 		"......oooo.........", "....oowwwwo..oo....", "..oowwwwwwwoowwo...", ".owwwwwmmwwwwwmmoo.",
+ 		"owwwwmmmmmmmwmmmwwo", "ommmmssmmmmmwwwmmso", ".oosssssmmmsssssso.", "...ooooossssooooo..",
+ 		"........oooo.......",
+@@ -491,6 +491,7 @@
+ 
+ function Kit.cloudSea(parent: Instance)
+ 	local banks = {}
++	local surfaceRows = {}
+ 	for i, spec in CLOUD_BANKS do
+ 		local rows = {}
+ 		local blank = string.rep(".", #spec.rows[1])
+@@ -507,23 +508,50 @@
+ 		for key, tint in CLOUD_PALETTE do
+ 			palette[key] = tint:Lerp(Color3.fromHex("#52627C"), spec.dim)
+ 		end
+-		banks[i] = cloudSprite(parent, spec.name, rows, palette, spec.depth)
++		banks[i] = {
++			sprite = cloudSprite(parent, spec.name, rows, palette, spec.depth),
++			aspect = #rows[1] / #rows,
++		}
++		if i == #CLOUD_BANKS then
++			for x = 1, #rows[1] do
++				for y, row in rows do
++					if row:sub(x, x) ~= "." then
++						surfaceRows[x] = (y - 1) / #rows
++						break
++					end
++				end
++			end
++		end
+ 	end
+ 
+-	return function(w: number, h: number, t: number): (number, number, number)
+-		local frontX, frontY, frontWidth = 0, 0, 0
++	local function drift(w: number, h: number, t: number)
+ 		for i, bank in banks do
+-			local width = w * (if i == 2 then 0.90 else 1.02)
+-			local height = math.min(width * (0.050 + i * 0.024), h * (0.04 + i * 0.044))
+-			local drift = math.sin(t * (0.08 + i * 0.035) + i) * w * (0.008 + i * 0.009)
+-			local x = w * (if i == 2 then 0.13 else -0.01) + drift
++			local span = w * (if i == 2 then 0.90 else 1.02)
++			local height = math.min(span * (0.050 + i * 0.024), h * (0.04 + i * 0.044))
++			-- Limit pixel aspect on wide displays to retain the rounded cumulus lobes.
++			local width = math.min(span, height * bank.aspect * 1.5)
++			local offset = math.sin(t * (0.08 + i * 0.035) + i) * width * (0.008 + i * 0.009)
++			local x = (w - width) * CLOUD_BANKS[i].align + offset
+ 			local y = h * (0.56 + 0.036 * i) - height * 0.27
+-			bank.Position = UDim2.fromOffset(math.round(x), math.round(y))
+-			bank.Size = UDim2.fromOffset(math.round(width), math.round(height))
+-			frontX, frontY, frontWidth = x, y + height * 0.57, width
++			bank.sprite.Position = UDim2.fromOffset(math.round(x), math.round(y))
++			bank.sprite.Size = UDim2.fromOffset(math.round(width), math.round(height))
+ 		end
+-		return frontX, frontY, frontWidth
+ 	end
++
++	-- Follow the actual upper edge as the front bank drifts. A wave can form on
++	-- either puff, but never in the open sky between them.
++	local front = banks[#banks].sprite
++	local spec = CLOUD_BANKS[#banks]
++	local puffWidth = #spec.rows[1]
++	local columns = spec.count * puffWidth + (spec.count - 1) * spec.gap
++	return drift, function(u: number): Vector2
++		local puff = math.min(math.floor(u * spec.count), spec.count - 1)
++		local x = puff * (puffWidth + spec.gap) + (0.3 + (u * spec.count - puff) * 0.4) * puffWidth
++		return Vector2.new(
++			front.Position.X.Offset + front.Size.X.Offset * x / columns,
++			front.Position.Y.Offset + front.Size.Y.Offset * surfaceRows[math.floor(x) + 1] + 2
++		)
++	end
+ end
+ 
+ -- Nine scanlines are enough to show the lip folding over an actual opening.
+diff --git a/app/tests/Scenes16.spec.luau b/app/tests/Scenes16.spec.luau
+index 95d970446b234719454927509f951f57ee75c108..74095989cd0fe7fcb3910cfa55096017df59da8a
+--- a/app/tests/Scenes16.spec.luau
++++ b/app/tests/Scenes16.spec.luau
+@@ -94,32 +94,60 @@
+ 	end
+ end
+ 
+-local function leftEdge(wave: any): number
+-	local x = 1
+-	for _, row in wave:FindFirstChildWhichIsA("Frame"):GetChildren() do
+-		if row.Position.Y.Scale < 0.29 then
+-			x = math.min(x, row.Position.X.Scale)
++-- Sample the visible scanlines in sprite space. Transparent gradient stops and
++-- hidden pool rows must remain holes in the silhouette.
++local function silhouette(sprite: any, width: number, height: number)
++	local rows = table.create(height)
++	for y = 1, height do
++		rows[y] = table.create(width, false)
++	end
++	for _, row in sprite:GetChildren() do
++		if not row.Visible then
++			continue
+ 		end
++		local keys = row:FindFirstChildOfClass("UIGradient").Transparency.Keypoints
++		local y0 = math.round(row.Position.Y.Scale * height) + 1
++		local y1 = math.round((row.Position.Y.Scale + row.Size.Y.Scale) * height)
++		for i = 1, #keys - 1 do
++			if keys[i].Value ~= 0 or keys[i + 1].Value ~= 0 then
++				continue
++			end
++			local function column(t: number)
++				return math.round((row.Position.X.Scale + t * row.Size.X.Scale) * width)
++			end
++			for x = column(keys[i].Time) + 1, column(keys[i + 1].Time) do
++				for y = y0, y1 do
++					rows[y][x] = true
++				end
++			end
++		end
+ 	end
+-	return x
++	return rows
+ end
+ 
+-local function opaqueSeaTop(sea: any, height: number): number
+-	local first = 1
+-	for _, row in sea:FindFirstChildWhichIsA("Frame"):GetChildren() do
+-		if row.Position.X.Scale ~= 0 or row.Size.X.Scale < 1 or row.BackgroundTransparency ~= 0 then
+-			continue
+-		end
+-		local solid = true
+-		for _, key in row:FindFirstChildWhichIsA("UIGradient").Transparency.Keypoints do
+-			solid = solid and key.Value == 0
++local function runs(row: { boolean }): number
++	local count = 0
++	for x, solid in row do
++		if solid and not row[x - 1] then
++			count += 1
+ 		end
+-		if solid then
+-			first = math.min(first, row.Position.Y.Scale)
++	end
++	return count
++end
++
++local function waveShape(wave: any)
++	local grid = silhouette(wave, 24, 9)
++	local top, right, spans = 10, 0, 0
++	for y, row in grid do
++		top = if table.find(row, true) then math.min(top, y) else top
++		spans = math.max(spans, runs(row))
++		for x, solid in row do
++			if solid then
++				right = math.max(right, x)
++			end
+ 		end
+ 	end
+-	assert(first < 1, "The sea has a fully opaque row beneath its dithered edge")
+-	return (sea.Position.Y.Scale + sea.Size.Y.Scale * first) * height
++	return { top = top, right = right, spans = spans, height = wave.Size.Y.Offset * (10 - top) / 9 }
+ end
+ 
+ local Kit, Screen, SkyTakeover = modules.Kit, modules.Screen, modules.SkyTakeover
+@@ -138,210 +166,166 @@
+ 	local prime = "NoillirkPrime"
+ 	seek(prime, 0)
+ 	local night = root:FindFirstChild(prime) :: any
+-	local sea = night.CloudSea
+ 	assert(night.BackgroundColor3 == roblox.Color3.fromHex("#090D26") and night.BackgroundTransparency < 0.1)
+-	assert(sea.Position == roblox.UDim2.fromScale(0, 0.58) and sea.Size == roblox.UDim2.fromScale(1, 0.42))
+-	assert(sea.BackgroundTransparency == 1 and not night:FindFirstChild("CloudDome", true))
+-	local seaColors, seaGaps = palette(sea)
+-	assertPalette(seaColors, { "FFFFFF", "F1F5F9", "C7D2FE", "A5B4FC" })
+-	assert(seaGaps, "The sea has a dithered edge over the night sky")
+-	local stars, waves = named(night, "PrimeStar"), named(night, "CloudWave")
+-	assert(#stars == 15 and #waves >= 3 and #waves <= 5)
+-	for _, star in stars do
+-		assert(star.ZIndex < waves[1].ZIndex and star.Position.Y.Scale < sea.Position.Y.Scale)
+-		assert(star.BackgroundColor3.R >= 0.8 and star.BackgroundColor3.G >= 0.85, "Use pale starlight")
++	local banks = { night.BackPuffs, night.MiddlePuffs, night.FrontPuffs }
++	local positions = {}
++	local previousHeight, previousLight = 0, 0
++	for i, bank in banks do
++		local mask = silhouette(bank, 200, 80)
++		local columns = table.create(200, false)
++		for _, row in mask do
++			for x, solid in row do
++				columns[x] = columns[x] or solid
++			end
++		end
++		assert(runs(columns) >= 2, bank.Name .. " has sky gaps from top to bottom")
++		local colors = palette(bank)
++		local brightest = 0
++		for hex in colors do
++			brightest = math.max(brightest, roblox.Color3.fromHex(hex).R)
++		end
++		assert(brightest > previousLight and bank.Size.Y.Offset > previousHeight, "Nearer puffs are brighter and larger")
++		assert(bank.BackgroundTransparency == 1)
++		previousHeight, previousLight = bank.Size.Y.Offset, brightest
++		positions[i] = bank.Position.X.Offset
+ 	end
+-	local wave = waves[1]
+-	local crestColors, crestGaps = palette(wave)
+-	assertPalette(crestColors, { "FFFFFF", "C7D2FE", "8B9BD8", "6F7FC2", "48558E" })
+-	assert(crestGaps, "The crest curls around open sky")
+-	local primeCount = sky.activeCount()
+-	assert(primeCount == Kit.guiCount(root) + 1 and primeCount <= SkyTakeover.activeLimit)
+-	local submerged, initialFade = wave.Position.Y.Offset, stars[1].BackgroundTransparency
+-	local solidSeaY = opaqueSeaTop(sea, root.AbsoluteSize.Y)
+-	local function assertCellCap(sprite: any)
+-		assert(
+-			sprite.Size.X.Offset <= Kit.cloudWaveCells.X * 6
+-				and sprite.Size.Y.Offset <= Kit.cloudWaveCells.Y * 6,
+-			"Each wave cell is at most six pixels on either axis"
+-		)
++	assertPalette(palette(banks[3]), { "FFFFFF", "CBD5E1", "94A3B8", "536277" })
++	local stars, waves = named(night, "PrimeStar"), named(night, "CloudWave")
++	assert(#stars == 15 and #waves == 3)
++	assert(banks[1].ZIndex < banks[2].ZIndex and banks[2].ZIndex < waves[1].ZIndex and waves[1].ZIndex < banks[3].ZIndex)
++	local allocated = sky.activeCount()
++	assert(allocated == Kit.guiCount(root) + 1 and allocated <= SkyTakeover.activeLimit)
++	local fade = stars[1].BackgroundTransparency
++	seek(prime, 5)
++	local speeds = {}
++	for i, bank in banks do
++		local delta = bank.Position.X.Offset - positions[i]
++		assert(delta ~= 0 and not speeds[delta], "The three depths drift independently")
++		speeds[delta] = true
+ 	end
++	assert(stars[1].BackgroundTransparency ~= fade)
+ 
+-	seek(prime, 0.85)
+-	local apex, upright = wave.Position.Y.Offset, leftEdge(wave)
+-	assert(wave.Visible and apex < submerged - 25, "The first second raises a full wave from the sea")
+-	assert(math.abs(apex - solidSeaY) <= 2, "The apex sits in the raised sea edge")
+-	assert(apex < root.AbsoluteSize.Y - 168, "The wave reaches its apex above the Shop shelf")
+-	seek(prime, 1.85)
+-	assert(
+-		wave.Position.Y.Offset == apex and leftEdge(wave) < upright - 0.06,
+-		"The crest tips over at its apex"
+-	)
+-	seek(prime, 2.75)
+-	assert(wave.Position.Y.Offset > apex and wave.Visible, "The curling crest sinks in the third second")
+-	seek(prime, 2.86)
+-	assert(not wave.Visible, "The wave waits after sinking")
+-	assert(stars[1].BackgroundTransparency ~= initialFade, "Prime stars twinkle")
+-
+-	for _, sprite in waves do
+-		assert(sea.ZIndex > sprite.ZIndex, "The sea draws over the waves")
+-		seek(prime, 0)
+-		local previous = sprite.Visible
+-		local sank, spawned = false, false
+-		for tick = 1, 70 do
+-			local second = tick / 10
+-			seek(prime, second)
+-			local visible = sprite.Visible
+-			if visible then
+-				assertCellCap(sprite)
+-			end
+-			if visible ~= previous then
+-				local low, high = second - 0.1, second
+-				for _ = 1, 12 do
+-					local mid = (low + high) / 2
+-					seek(prime, mid)
+-					if sprite.Visible == previous then
+-						low = mid
+-					else
+-						high = mid
+-					end
++	-- Observe the shared spawn cadence across the seeded schedule, including its wrap.
++	local visible, born = {}, {}
++	local starts, xValues = {}, {}
++	local firstBirth, firstWave
++	seek(prime, 0)
++	for i, wave in waves do
++		visible[i] = wave.Visible
++	end
++	for tick = 1, 2200 do
++		local t = tick / 20
++		seek(prime, t)
++		for i, wave in waves do
++			if wave.Visible and not visible[i] then
++				born[i] = t
++				table.insert(starts, t)
++				xValues[wave.Position.X.Offset] = true
++				if not firstBirth then
++					firstBirth, firstWave = t, wave
+ 				end
+-				-- Sample the first or last visible instant, before the slot toggles visibility.
+-				seek(prime, if visible then high else low)
+-				assert(sprite.Visible)
+-				for _, row in sprite:FindFirstChildWhichIsA("Frame"):GetChildren() do
+-					local crestY = sprite.Position.Y.Offset
+-						+ (row.Position.Y.Scale - sprite.AnchorPoint.Y) * sprite.Size.Y.Offset
+-					assert(crestY >= solidSeaY, "The solid sea hides every crest pixel at spawn and sink")
+-				end
+-				sank, spawned = sank or not visible, spawned or visible
++			elseif not wave.Visible and visible[i] and born[i] then
++				assert(math.abs(t - born[i] - 2.6) <= 0.051, "Each pooled slot finishes its lifecycle")
+ 			end
+-			previous = visible
++			visible[i] = wave.Visible
+ 		end
+-		assert(sank and spawned, "Every slot was sampled at both ends of its visible cycle")
+ 	end
++	assert(#starts >= 36 and firstBirth and firstWave)
++	local minGap, maxGap, uniqueX = math.huge, 0, 0
++	for i = 2, #starts do
++		local gap = starts[i] - starts[i - 1]
++		assert(gap >= 0.6 - 0.051 and gap <= 3 + 0.051, "Every start is 0.6 to 3 seconds after the last")
++		minGap, maxGap = math.min(minGap, gap), math.max(maxGap, gap)
++	end
++	for _ in xValues do
++		uniqueX += 1
++	end
++	assert(maxGap - minGap > 1 and uniqueX > 10, "Spawns vary in position and time")
+ 
+-	seek(prime, 2.86)
+-	local wasVisible = false
+-	local respawns = 0
+-	local hiddenAt = 2.86
+-	local oldX, oldWidth = wave.Position.X.Offset, wave.Size.X.Offset
+-	for tick = 29, 540 do
+-		local second = tick / 10
+-		seek(prime, second)
+-		if wave.Visible then
+-			if not wasVisible then
+-				respawns += 1
+-				local gap = second - hiddenAt
+-				assert(gap >= 0.43 and gap <= 3.11, "Wave respawn gaps are between 0.5 and 3 seconds")
+-			end
+-			assertCellCap(wave)
+-			local referenceWidth = math.min(width * 0.29, 650 * 0.33, Kit.cloudWaveCells.X * 6 / 1.3)
+-			assert(
+-				wave.Size.X.Offset >= referenceWidth * 0.7 - 1
+-					and wave.Size.X.Offset <= referenceWidth * 1.3 + 1
+-			)
+-		elseif wasVisible then
+-			hiddenAt = second
+-		end
+-		wasVisible = wave.Visible
++	local function sample(fraction: number)
++		seek(prime, firstBirth + 2.6 * fraction)
++		assert(firstWave.Visible)
++		return waveShape(firstWave)
+ 	end
+-	assert(respawns >= 8 and (wave.Position.X.Offset ~= oldX or wave.Size.X.Offset ~= oldWidth))
+-	seek(prime, 1.85)
+-	local wavePos, waveWidth = wave.Position, wave.Size
+-	seek(prime, 45)
+-	seek(prime, 1.85)
+-	assert(wave.Position == wavePos and wave.Size == waveWidth, "Seeking a seeded wave is deterministic")
++	local mound, rising, barrel = sample(0.05), sample(0.30), sample(0.53)
++	local barrelPosition, barrelSize = firstWave.Position, firstWave.Size
++	local breaking, foam = sample(0.78), sample(0.94)
++	assert(mound.top > rising.top and rising.top > barrel.top and mound.height < rising.height)
++	assert(rising.spans == 1 and barrel.spans == 2 and barrel.right > rising.right, "The lip pitches forward and hooks over open sky")
++	assert(barrel.height > 90 and barrelSize.X.Offset >= 145, "The expanded crest clears the cloud layer")
++	assert(breaking.spans >= 3 and breaking.right > barrel.right and breaking.height < barrel.height, "The breaking lip separates into forward spray")
++	assert(foam.height < mound.height + 12 and foam.top > breaking.top, "The foam collapses into the bank")
++	assertPalette(palette(firstWave), { "FFFFFF", "CBD5E1", "94A3B8", "536277" })
++	sample(0.53)
++	assert(firstWave.Position == barrelPosition and firstWave.Size == barrelSize, "Seeking restores the same seeded crest")
+ 
+ 	Screen.reduceMotion = true
+ 	seek(prime, 22)
+-	local staticPositions = {}
+-	local hiddenCost, visible = 0, 0
+-	for i, sprite in waves do
+-		staticPositions[i] = sprite.Position
+-		if sprite.Visible then
+-			assertCellCap(sprite)
+-			visible += 1
++	local stillWaves, hiddenCost, staticCount = {}, 0, 0
++	for i, wave in waves do
++		stillWaves[i] = { wave.Visible, wave.Position, wave.Size }
++		if wave.Visible then
++			staticCount += 1
++			assert(waveShape(wave).height > 75)
+ 		else
+-			hiddenCost += 1 + Kit.guiCount(sprite)
++			hiddenCost += 1 + Kit.guiCount(wave)
+ 		end
+ 	end
+-	assert(visible == 2 and sky.activeCount() == primeCount - hiddenCost)
+-	local seaPos = sea.Position
++	assert(staticCount == 2 and sky.activeCount() == allocated - hiddenCost)
++	for i, bank in banks do
++		positions[i] = bank.Position
++	end
+ 	local stillFade = stars[1].BackgroundTransparency
+ 	seek(prime, 90)
+-	for i, sprite in waves do
+-		assert(sprite.Position == staticPositions[i])
++	for i, wave in waves do
++		local saved = stillWaves[i]
++		assert(wave.Visible == saved[1] and wave.Position == saved[2] and wave.Size == saved[3])
++	end
++	for i, bank in banks do
++		assert(bank.Position == positions[i])
+ 	end
+-	assert(sea.Position == seaPos and stars[1].BackgroundTransparency == stillFade)
+-	assert(Kit.guiCount(root) + 1 == primeCount, "Wave playback and Reduce Motion reuse the pool")
++	assert(stars[1].BackgroundTransparency == stillFade and Kit.guiCount(root) + 1 == allocated)
+ 	Screen.reduceMotion = false
+-	seek(prime, 1.85)
+-	assert(wave.Visible and wave.Position == wavePos, "Exiting Reduce Motion restores the scheduled pose")
++	sample(0.53)
++	assert(firstWave.Position == barrelPosition and firstWave.Size == barrelSize)
+ 
+ 	local astral = "AstralSovereign"
+ 	seek(astral, 0)
+-	local skyCanvas = root:FindFirstChild(astral) :: any
+-	assert(night.Parent == nil and wave.Parent == nil, "Changing scenes releases the cloud pool")
+-	assert(skyCanvas.BackgroundTransparency == 1, "The map shows through outside the nebula")
+-	local mist, clouds, core = skyCanvas.NebulaMist, skyCanvas.NebulaClouds, skyCanvas.NebulaCore
+-	local mistColors, mistGaps = palette(mist)
+-	local cloudColors, cloudGaps = palette(clouds)
+-	assertPalette(mistColors, { "4C1D95", "6D28D9", "C026D3" })
+-	assertPalette(cloudColors, { "6D28D9", "C026D3", "E879F9", "F9A8D4" })
+-	assert(mistGaps and cloudGaps, "Both layers have dithered openings")
+-	assert(clouds.BackgroundTransparency == 1 and mist.BackgroundTransparency == 1)
+-	local topX, bottomX = 0, 1
+-	for _, row in mist:FindFirstChildWhichIsA("Frame"):GetChildren() do
+-		if row.Position.Y.Scale < 0.23 then
+-			topX = math.max(topX, row.Position.X.Scale)
+-		elseif row.Position.Y.Scale > 0.73 then
+-			bottomX = math.min(bottomX, row.Position.X.Scale)
++	local canvas = root:FindFirstChild(astral) :: any
++	assert(night.Parent == nil and firstWave.Parent == nil and banks[3].Parent == nil, "Switching releases the cloud pool")
++	assert(canvas.BackgroundTransparency == 0 and canvas.BackgroundColor3 == roblox.Color3.fromHex("#05070D"))
++	assert(not canvas:FindFirstChild("NebulaMist", true) and not canvas:FindFirstChild("NebulaClouds", true))
++	local astralStars = named(canvas, "SkyStar")
++	assert(#astralStars >= 25 and #astralStars <= 35 and #canvas:GetChildren() == #astralStars)
++	local quadrants = { 0, 0, 0, 0 }
++	local crosses = 0
++	for _, star in astralStars do
++		assert(star.Size.X.Offset >= 1 and star.Size.X.Offset <= 3)
++		local vertical = star:FindFirstChildWhichIsA("Frame")
++		if vertical then
++			crosses += 1
++			assert(star.Size.Y.Offset == 1 and vertical.Size.X.Offset == 1 and vertical.Size.Y.Offset == 3)
++		else
++			assert(star.Size.X == star.Size.Y)
+ 		end
++		local quadrant = 1 + (if star.Position.X.Scale >= 0.5 then 1 else 0) + (if star.Position.Y.Scale >= 0.5 then 2 else 0)
++		quadrants[quadrant] += 1
+ 	end
+-	assert(topX > 0.7 and bottomX < 0.3, "The nebula runs diagonally from lower left to upper right")
+-
+-	local flares, astralStars = named(skyCanvas, "NebulaFlare"), named(skyCanvas, "SkyStar")
+-	assert(#flares == 2 and #astralStars <= 12 and #astralStars > 0)
+-	assert(core.BackgroundColor3 == roblox.Color3.fromHex("#FFF1FA") and core.BackgroundTransparency == 0)
+-	assert(core.Size.X.Offset >= 7 and flares[1].Size.X.Offset >= (if width == 375 then 42 else 125))
+-	assert(flares[1].Size.X.Offset > flares[1].Size.Y.Offset * 5 and flares[1].Position == core.Position)
+-	assert(flares[2].Size.Y.Offset > flares[2].Size.X.Offset * 5 and flares[2].Position == core.Position)
+-	local corePos, coreSize = core.Position, flares[1].Size
+-	local mistStrip = mist:FindFirstChildWhichIsA("Frame"):FindFirstChildWhichIsA("Frame")
+-	local mistOpacity, astralFade = mistStrip.BackgroundTransparency, astralStars[1].BackgroundTransparency
+-	for _, second in { 1.6, 3.2, 5.4, 8.5, 13.5 } do
+-		seek(astral, second)
+-		for _, layer in { mist, clouds } do
+-			local min, max = if layer == mist then 0.35 else 0.1, if layer == mist then 0.5 else 0.25
+-			for _, strip in layer:FindFirstChildWhichIsA("Frame"):GetChildren() do
+-				local transparency = strip.BackgroundTransparency
+-				assert(transparency >= min and transparency <= max, layer.Name .. " has its intended density")
+-			end
+-		end
+-	end
+-	assert(
+-		core.Position ~= corePos
+-			and flares[1].Size ~= coreSize
+-			and mistStrip.BackgroundTransparency ~= mistOpacity
+-	)
+-	assert(astralStars[1].BackgroundTransparency ~= astralFade)
++	assert(crosses >= 2 and crosses <= 5 and math.min(table.unpack(quadrants)) >= 5)
++	local point = astralStars[1]
++	local initialFade, initialPosition = point.BackgroundTransparency, point.Position
++	seek(astral, 2.3)
++	assert(point.Position == initialPosition and point.BackgroundTransparency ~= initialFade)
+ 	local astralCount = sky.activeCount()
+ 	assert(astralCount == Kit.guiCount(root) + 1 and astralCount <= SkyTakeover.activeLimit)
+ 	Screen.reduceMotion = true
+-	seek(astral, 21)
+-	assert(
+-		core.Position == corePos
+-			and flares[1].Size == coreSize
+-			and mistStrip.BackgroundTransparency == mistOpacity
+-	)
+-	seek(astral, 99)
+-	assert(core.Position == corePos and sky.activeCount() == astralCount)
++	seek(astral, 20)
++	seek(astral, 90)
++	assert(point.BackgroundTransparency == initialFade and point.Position == initialPosition)
+ 	Screen.reduceMotion = false
+-
+ 	sky.reset()
+-	assert(skyCanvas.Parent == nil and mist.Parent == nil and #root:GetChildren() == 0)
++	assert(canvas.Parent == nil and point.Parent == nil and #root:GetChildren() == 0)
+ end
+ sky.destroy()
+ assert(#host:GetChildren() == 0)
+-print("Prime cloud sea, curled wave phase and pooling, and transparent Astral nebula passed")
++print("Prime parallax puffs, seeded full-lifecycle waves, Astral stars, Reduce Motion and scene pooling passed")
+diff --git a/app/tests/SkyTakeoverScenes.spec.luau b/app/tests/SkyTakeoverScenes.spec.luau
+index a3dd2bfa9e98a8b72164ac6aee76e28ab6cc28af..a06d42d2120d932b6efe7dce62b36e2e70e0fd19
+--- a/app/tests/SkyTakeoverScenes.spec.luau
++++ b/app/tests/SkyTakeoverScenes.spec.luau
+@@ -83,8 +83,8 @@
+ 	{ "BoneDragon" },
+ 	{ "StarAngler" },
+ 	{ "RedBalloon" },
+-	{ "NoillirkPrime", "CloudSea" },
+-	{ "AstralSovereign", "NebulaCore" },
++	{ "NoillirkPrime", "FrontPuffs" },
++	{ "AstralSovereign", "SkyStar" },
+ 	{ "TungTungSahur", "ImpactWave" },
+ }
+ local anchored = { VoidCore = true, TungTungSahur = true }
+@@ -270,7 +270,7 @@
+ 		elseif id == "NoillirkPrime" then
+ 			assert(#named(canvas, "PrimeStar") == 15 and #named(canvas, "CloudWave") == 3)
+ 		elseif id == "AstralSovereign" then
+-			assert(canvas.BackgroundTransparency == 1, "The nebula overlays the live world")
++			assert(canvas.BackgroundTransparency == 0 and canvas.BackgroundColor3 == roblox.Color3.fromHex("#05070D"))
+ 		elseif id == "TungTungSahur" then
+ 			assert(
+ 				canvas.ImpactWave.Visible and canvas.BomberCroc.Rotation ~= 0,
+
+ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 5th, 2026 12:19 AM.
+ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 5th, 2026 12:19 AM.
+tokens used
+67,563

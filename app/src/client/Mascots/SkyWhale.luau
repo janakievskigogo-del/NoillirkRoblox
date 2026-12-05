@@ -2,35 +2,55 @@
 local Pixel = require(script.Parent.Pixel)
 
 return function(parent: Instance): (Frame, Pixel.Animate)
-	local model, part = Pixel.rig(parent, "#547BC8", "#304780", "#92B9EE", "#85E5F0")
+	local model, part = Pixel.rig(parent, "#345EA9", "#20386F", "#89B5E1", "#98F6F6", nil, nil, true)
 
-	local tail = part(-24, -17, {
-		"l......l",
-		"bl....lb",
-		".bl..lb.",
-		"..bbbb..",
-		"...bb...",
-		"...bs...",
+	-- Both tips, the crescent notch and the tapered peduncle belong to this single fluke.
+	local fluke = Pixel.hinge(
+		part(-51, -13, {
+			"l...........",
+			"lbl.........",
+			".lbl........",
+			".lblbb......",
+			"..lbbbbbbbbb",
+			"...bbbbbbbbb",
+			"..bbbs......",
+			".bbs........",
+			"ls..........",
+		}),
+		-22,
+		1
+	)
+	local fin = Pixel.hinge(
+		part(-14, 6, {
+			"....llbb.",
+			"...lbbbs.",
+			"..lbbbss.",
+			".lbbs....",
+			"lss......",
+		}),
+		5,
+		9
+	)
+	part(-27, -15, {
+		".......llklaall...",
+		".....llbbbbbbbbll.",
+		"...lbbblbblbbbbbbll",
+		"..lbbblabbbbbbbkbbl",
+		"lllbbbbbbbbbbblkbbl",
+		"bbbbbbbbabbbbbbbbbbb",
+		"sbbbbbbbbblblllllls.",
+		"..sbbbblllssllssll.",
+		"....sslssllsslls...",
+		"......ssllsslls....",
+		".........ssss......",
 	})
-	part(-6, 3, { ".bbbb", "abbbs", ".bss." })
-	part(-16, -11, {
-		"......lllla....",
-		"....lbbbbbbll..",
-		"...lbblabbbbbb.",
-		"..lbbbbbbbbkbbl",
-		".lbbalbbbbbbbbbl",
-		"bbbbbbbbbbaalbs",
-		".ssblbblllllls.",
-		"...ssssssssss..",
-	})
-	local mist = part(11, -21, { ".a..a", "..aa.", "..a.." }, 0.46)
 
-	return model,
-		Pixel.motion(function(t, energy, flinch, lift)
-			local bob = math.sin(t * 1.5) * 2.8 * energy
-			model.Position = UDim2.fromOffset(0, bob - 3 * lift + 4 * flinch)
-			tail.Rotation = math.sin(t * 2.5) * (7 + 4 * lift)
-			mist.Position = UDim2.fromOffset(11, -21 - 2 * math.sin(t * 2) - 3 * lift)
-			model.Rotation = 7 * flinch - 5 * lift
-		end)
+	local function pose(t: number, energy: number, flinch: number, lift: number)
+		local swim = t * 2.2
+		model.Position = UDim2.fromOffset(0, math.sin(swim) * 2.5 * energy - 3 * lift + 4 * flinch)
+		model.Rotation = math.sin(swim) * 3 + 7 * flinch - 5 * lift
+		fluke.Rotation = math.sin(swim - 0.8) * (11 + 4 * lift)
+		fin.Rotation = math.sin(swim - 0.4) * 6
+	end
+	return model, Pixel.motion(pose, { model = model, crouch = 3, rise = 3, pitch = -3, stopPitch = 9 })
 end

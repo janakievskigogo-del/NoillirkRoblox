@@ -19,5 +19,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			dish.Rotation = math.sin(t * 2) * 10 - 8 * lift
 			Pixel.fade(signal, 0.5 + 0.5 * math.cos(t * 6))
 			model.Rotation = math.sin(t * 2) * 4 - lift * 8 + flinch * 12
-		end)
+		end, { model = model, crouch = 2, rise = 3, pitch = -6, stopPitch = 15 })
 end

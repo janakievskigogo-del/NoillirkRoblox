@@ -142,9 +142,12 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 
 	local picked = payload.rank and payload.board and payload.board[payload.rank]
 	local tierName: string? = payload.tier
+	local isTrue = tierName == TRUE_NAME
+	local gainedPts = payload.gained or 0
 	local tierColor = Color3.fromHex(Scoring.colorHex(tierName))
-	local titleText = if tierName
-		then string.upper(tierName)
+	local titleText = if isTrue
+		then `TRUE NOILLIRK +{Screen.format(gainedPts)}`
+		elseif tierName then string.upper(tierName)
 		elseif payload.outcome == "passed" then "PASSED"
 		elseif payload.outcome == "timeout" then "TIME'S UP"
 		else "NOT LISTED"
@@ -158,11 +161,11 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 		ZIndex = 2,
 	})
 	Ui.make("UISizeConstraint", { MaxSize = Vector2.new(540, 320), Parent = centerGroup })
+	local fitStack: UIScale = Ui.make("UIScale", { Parent = centerGroup })
 	local stack = Screen.stack(centerGroup, 0, 8)
 	stack.HorizontalAlignment = Enum.HorizontalAlignment.Center
 
-	-- 1. Rarity icon (True Noillirk: a bigger prismatic crown with orbiting starlight sparkles).
-	local isTrue = tierName == TRUE_NAME
+	-- 1. Rarity icon (True Noillirk uses a larger prismatic crown).
 	local iconWrap = Screen.frame(
 		centerGroup,
 		{ Size = UDim2.fromOffset(if isTrue then 56 else 36, if isTrue then 46 else 32), LayoutOrder = 1 }
@@ -170,7 +173,6 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 	local iconPattern = TIER_ICONS[tierName or "Miss"] or TIER_ICONS.Miss
 	local icon =
 		Toolbar.pixel(iconWrap, iconPattern, tierColor, UDim2.fromScale(0.5, 0.5), if isTrue then 6 else 4)
-	local sparkles: { Frame } = {}
 	if isTrue then
 		for _, pixel in icon:GetChildren() do
 			if pixel:IsA("Frame") then
@@ -178,28 +180,25 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 				pixel.BackgroundColor3 = PRISM[math.floor(band * #PRISM) + 1]
 			end
 		end
-		for i = 1, 6 do
-			local spark = Screen.frame(iconWrap, {
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Size = UDim2.fromOffset(if i % 2 == 0 then 4 else 3, if i % 2 == 0 then 4 else 3),
-				Rotation = 45,
-				BackgroundTransparency = 0,
-				BackgroundColor3 = PRISM[i % #PRISM + 1],
-			})
-			sparkles[i] = spark
-		end
 	end
 
 	-- 2. Bold rarity-colored tier title.
-	local title = makeFloatingText(centerGroup, titleText, {
-		Name = "TierTitle",
+	local titleSlot = Screen.frame(centerGroup, {
 		LayoutOrder = 2,
+		Size = UDim2.new(1, 0, 0, 40),
+	})
+	local title = makeFloatingText(titleSlot, titleText, {
+		Name = "TierTitle",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromScale(1, 1),
 		Font = Theme.Title,
 		TextColor3 = if tierName then tierColor else Theme.InkOnDark,
-		Size = UDim2.new(1, 0, 0, 40),
 		MaxTextSize = 38,
 	})
+	local titleScale: UIScale? = nil
 	if isTrue then
+		titleScale = Ui.make("UIScale", { Parent = title })
 		title.TextColor3 = Color3.new(1, 1, 1)
 		Ui.make("UIGradient", {
 			Color = ColorSequence.new({
@@ -295,20 +294,22 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 	readoutList.VerticalAlignment = Enum.VerticalAlignment.Center
 	readoutList.Parent = readoutRow
 
-	local gainedPts = payload.gained or 0
 	local feathersGained = if payload.feathersGained ~= nil
 		then payload.feathersGained
 		else (payload.lift or 0)
-	local ptsLabel = makeFloatingText(readoutRow, `+{Screen.format(gainedPts)} PTS`, {
-		AutomaticSize = Enum.AutomaticSize.X,
-		Size = UDim2.fromOffset(0, 22),
-		Font = Theme.Mono,
-		TextColor3 = if tierName then tierColor else Theme.MutedOnDark,
-		MaxTextSize = 16,
-	})
-	ptsLabel.LayoutOrder = 1
+	if not isTrue then
+		makeFloatingText(readoutRow, `+{Screen.format(gainedPts)} PTS`, {
+			AutomaticSize = Enum.AutomaticSize.X,
+			Size = UDim2.fromOffset(0, 22),
+			Font = Theme.Mono,
+			TextColor3 = if tierName then tierColor else Theme.MutedOnDark,
+			MaxTextSize = 16,
+			LayoutOrder = 1,
+		})
+	end
 
-	local altLabel = makeFloatingText(readoutRow, `•  +{Screen.format(payload.lift or 0)}m`, {
+	local altPrefix = if isTrue then "" else "•  "
+	local altLabel = makeFloatingText(readoutRow, `{altPrefix}+{Screen.format(payload.lift or 0)}m`, {
 		AutomaticSize = Enum.AutomaticSize.X,
 		Size = UDim2.fromOffset(0, 22),
 		Font = Theme.Mono,
@@ -482,6 +483,14 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 
 	return {
 		root = root,
+		rewardTitle = function(scale: number, opacity: number)
+			if titleScale then
+				titleScale.Scale = scale
+				title.TextTransparency = 1 - opacity
+				title.TextStrokeTransparency = 1 - 0.86 * opacity
+				icon.Visible = opacity > 0
+			end
+		end,
 		reveal = function()
 			if root.Visible then
 				return
@@ -502,14 +511,6 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 			if not root.Visible then
 				return
 			end
-			if #sparkles > 0 then
-				local t = os.clock()
-				for i, spark in sparkles do
-					local angle = t * 1.6 + i * math.pi / 3
-					spark.Position = UDim2.new(0.5, math.cos(angle) * 40, 0.5, math.sin(angle) * 22)
-					spark.BackgroundTransparency = 0.2 + 0.4 * (0.5 + 0.5 * math.sin(t * 5 + i))
-				end
-			end
 			local remaining = math.max(0, payload.endsAt - workspace:GetServerTimeNow())
 			if nextButton then
 				nextButton.Visible = remaining <= 0.15
@@ -521,14 +522,28 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 				countdown.Text = `{label} in {math.max(1, math.ceil(remaining))}s`
 			end
 		end,
-		layout = function(width: number, height: number, top: number, bottom: number)
+		layout = function(width: number, height: number, top: number, bottom: number, contentTop: number)
 			local narrow = width < 640
-			local drawerW = math.clamp(width - 40, 260, 420)
+			local footerInset = math.max(14, bottom)
+			local drawerW = math.clamp(width - 40, 1, 420)
 			local drawerH = math.clamp(height - top - bottom - 180, 130, 220)
-			boardDrawer.Size = UDim2.fromOffset(drawerW, drawerH)
-			boardDrawer.Position = UDim2.new(0.5, 0, 1, -math.max(18, bottom) - 98)
-			footer.Position = UDim2.new(0.5, 0, 1, -math.max(14, bottom))
+			local drawerBottom = height - math.max(18, bottom) - 98
+			fitStack.Scale = 1
 			centerGroup.Position = UDim2.new(0.5, if narrow then -16 else 0, 0.45, 0)
+			if boardOpen then
+				-- Leave separate bands for the reveal content, scrollable board and countdown.
+				local first = contentTop + 6
+				drawerBottom = height - footerInset - 48
+				local available = math.max(2, drawerBottom - first)
+				drawerH = math.min(drawerH, math.floor(available * 0.40))
+				local stackSpace = math.max(1, available - drawerH - 6)
+				local contentHeight = if isTrue then 248 else 234
+				fitStack.Scale = math.min(1, stackSpace / contentHeight)
+				centerGroup.Position = UDim2.fromOffset(width / 2, first + 145 * fitStack.Scale)
+			end
+			boardDrawer.Size = UDim2.fromOffset(drawerW, drawerH)
+			boardDrawer.Position = UDim2.new(0.5, 0, 0, drawerBottom)
+			footer.Position = UDim2.new(0.5, 0, 1, -footerInset)
 		end,
 	}
 end

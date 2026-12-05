@@ -2,7 +2,7 @@
 -- Noillirk lobby: one idle screen over the pond clearing. Nothing here starts a round by itself; the
 -- player picks a mode and presses BEGIN ASCENT (solo) or PLAY MULTIPLAYER (rooms).
 
-local GuiService = game:GetService("GuiService")
+local RunService = game:GetService("RunService")
 local Shared = game:GetService("ReplicatedStorage").Shared
 local RunSettings = require(Shared.RunSettings)
 local Theme = require(Shared.Theme)
@@ -15,7 +15,6 @@ type Actions = {
 	solo: () -> (),
 	multiplayer: () -> (),
 	help: () -> (),
-	settings: () -> (),
 	sound: () -> (),
 	shop: () -> (),
 	mode: (string) -> (),
@@ -23,18 +22,112 @@ type Actions = {
 
 local Home = {}
 local GAP = 12 -- px between the dock's pills and between each of its rows
+local PILL_HEIGHT = 44
+local COMING_SOON = { "Coming soon.", "Coming soon..", "Coming soon..." }
+local DOT_INTERVAL = 0.45
 
 local function shadowed(label: TextLabel)
 	label.TextStrokeTransparency = 0.35
 	label.TextStrokeColor3 = Theme.LobbyNavy
 end
 
-function Home.create(parent: Instance, actions: Actions)
+function Home.create(parent: GuiObject, actions: Actions, overlayParent: Instance)
 	local root = Screen.frame(parent, { Name = "Home", Size = UDim2.fromScale(1, 1) })
 
-	-- Topbar row: settings gear right after Roblox's own [Roblox][Menu][Chat][Mic] icons, and the
-	-- how-to-play + sound buttons flush in the top-right corner. Balance + SHOP sit below the strip.
-	local gear = Toolbar.control(root, "Settings", actions.settings)
+	local closeRanked: (() -> ())? = nil
+	local function openRanked()
+		if closeRanked or not root.Visible or not parent.Visible then
+			return
+		end
+		local modal = Screen.frame(overlayParent, {
+			Name = "RankedComingSoon",
+			Size = UDim2.fromScale(1, 1),
+			BackgroundColor3 = Theme.PanelDeep,
+			BackgroundTransparency = 0.35,
+			Active = true,
+			ZIndex = 8,
+		})
+		local card = Screen.panel(modal, {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.new(1, -32, 0, 100),
+			BackgroundColor3 = Theme.Slate,
+			ZIndex = 3,
+		})
+		Ui.make("UISizeConstraint", { MaxSize = Vector2.new(320, 100), Parent = card })
+		local label = Screen.label(card, if Screen.reduceMotion then COMING_SOON[3] else COMING_SOON[1], {
+			Position = UDim2.fromOffset(12, 0),
+			Size = UDim2.new(1, -24, 1, 0),
+			Font = Theme.Title,
+			MaxTextSize = 24,
+		})
+		local dismiss: TextButton = Ui.make("TextButton", {
+			Name = "Dismiss",
+			Size = UDim2.fromScale(1, 1),
+			Text = "",
+			BackgroundTransparency = 1,
+			AutoButtonColor = false,
+			Active = true,
+			ZIndex = 2,
+			Parent = modal,
+		})
+		local elapsed = 0
+		local dots = RunService.Heartbeat:Connect(function(dt)
+			local message = COMING_SOON[3]
+			if not Screen.reduceMotion then
+				elapsed = (elapsed + dt) % (DOT_INTERVAL * #COMING_SOON)
+				message = COMING_SOON[math.floor(elapsed / DOT_INTERVAL) + 1]
+			end
+			if label.Text ~= message then
+				label.Text = message
+			end
+		end)
+		local function close()
+			if closeRanked ~= close then
+				return
+			end
+			closeRanked = nil
+			dots:Disconnect()
+			modal:Destroy()
+		end
+		closeRanked = close
+		dismiss.Activated:Connect(close)
+		local button = Screen.button(card, "X", close, {
+			Name = "Close",
+			AnchorPoint = Vector2.new(1, 0),
+			Position = UDim2.new(1, -4, 0, 4),
+			Size = UDim2.fromOffset(Theme.MinTouch, Theme.MinTouch),
+			BackgroundColor3 = Color3.fromHex("#64748B"),
+			BackgroundTransparency = 0.5,
+			TextColor3 = Color3.fromHex("#94A3B8"),
+			ZIndex = 4,
+		})
+		button.Destroying:Once(function()
+			if Screen.pressed == button then
+				Screen.pressed = nil
+			end
+		end)
+		modal.Destroying:Once(function()
+			if closeRanked == close then
+				closeRanked = nil
+				dots:Disconnect()
+			end
+		end)
+	end
+	local function closeIfHidden()
+		if closeRanked and (not root.Visible or not parent.Visible) then
+			closeRanked()
+		end
+	end
+	root:GetPropertyChangedSignal("Visible"):Connect(closeIfHidden)
+	local parentVisibility = parent:GetPropertyChangedSignal("Visible"):Connect(closeIfHidden)
+	root.Destroying:Once(function()
+		parentVisibility:Disconnect()
+		if closeRanked then
+			closeRanked()
+		end
+	end)
+
 	local help = Toolbar.control(root, "Help", actions.help)
 	local left = Screen.frame(root, { Name = "LobbyShop" })
 	local pill = Screen.panel(left, { BackgroundColor3 = Theme.LobbyNavy }, Theme.LobbyCyan)
@@ -75,13 +168,16 @@ function Home.create(parent: Instance, actions: Actions)
 	shadowed(subtitle)
 
 	local dock = Screen.frame(root, { Name = "LobbyActions", AnchorPoint = Vector2.new(0.5, 1) })
-	local pills = Screen.row(dock, 44)
+	local pills = Screen.row(dock, PILL_HEIGHT)
 	local pillButtons: { [string]: TextButton } = {}
 	local pillList: { GuiObject } = {}
-	for _, mode in { "Daily", "Classic" } do
-		local button = Screen.button(pills, string.upper(mode), function()
-			actions.mode(mode)
-		end, { Name = mode })
+	for _, mode in { "Daily", "Ranked", "Classic" } do
+		local action = if mode == "Ranked"
+			then openRanked
+			else function()
+				actions.mode(mode)
+			end
+		local button = Screen.button(pills, string.upper(mode), action, { Name = mode })
 		pillButtons[mode] = button
 		table.insert(pillList, button)
 	end
@@ -150,27 +246,24 @@ function Home.create(parent: Instance, actions: Actions)
 			leftInset: number,
 			topInset: number,
 			rightInset: number,
-			bottom: number
+			bottom: number,
+			gearX: number,
+			barY: number,
+			barRight: number,
+			mascotBounds: Rect
 		): (number, number)
 			local usable = width - leftInset - rightInset
 			local compact = height < 520
 			local pillWidth = math.clamp(usable * 0.22, 92, 130)
-			-- TopbarInset is the free strip between Roblox's left and right core icons; centre our 44px
-			-- icons on the same row as Roblox's (they share the strip's height and bottom margin).
-			local bar = GuiService.TopbarInset
-			local barY = if bar.Height >= 44
-				then bar.Max.Y - 44 - math.max(0, (bar.Height - 44) / 2 - 5)
-				else 6
-			local barLeft = if bar.Width > 0 then bar.Min.X + 8 else leftInset + 210
-			local barRight = if bar.Width > 0 then bar.Max.X else width - rightInset
-			gear.Size, gear.Position = UDim2.fromOffset(44, 44), UDim2.fromOffset(barLeft, barY)
 			left.Size = UDim2.fromOffset(pillWidth + 6 + 70, 44)
 			left.Position = UDim2.fromOffset(leftInset, topInset)
 			pill.Size, pill.Position = UDim2.fromOffset(pillWidth, 44), UDim2.fromOffset(0, 0)
 			shop.Size, shop.Position = UDim2.fromOffset(70, 44), UDim2.fromOffset(pillWidth + 6, 0)
-			-- 44px help button, 8px gap, then the 44px sound button flush in the corner.
-			sound.Position = UDim2.fromOffset(barRight - 4, barY)
-			help.Size, help.Position = UDim2.fromOffset(44, 44), UDim2.fromOffset(barRight - 4 - 96, barY)
+			local controlsFit = barRight - gearX >= 152
+			local controlsRight = if controlsFit then barRight - 4 else width - rightInset
+			local controlsY = if controlsFit then barY else topInset
+			sound.Position = UDim2.fromOffset(controlsRight, controlsY)
+			help.Position = UDim2.fromOffset(controlsRight - 96, controlsY)
 
 			local centerX = (leftInset - rightInset) / 2
 			local narrow = usable < 640
@@ -185,14 +278,11 @@ function Home.create(parent: Instance, actions: Actions)
 			subtitle.Position = UDim2.new(0.5, centerX, 0, logoTop + logoHeight)
 			subtitle.Size = UDim2.fromOffset(math.min(usable, 440), 20)
 
-			local pillHeight = if compact then 38 else 44
-			-- Four separated rows: DAILY | CLASSIC, BEGIN ASCENT, PLAY MULTIPLAYER, then BEST / WINS.
-			local dockHeight = pillHeight + GAP + 50 + GAP + 44 + GAP + 20
+			local dockHeight = PILL_HEIGHT + GAP + 50 + GAP + 44 + GAP + 20
 			local dockWidth = math.min(usable, 420)
 			dock.Size = UDim2.fromOffset(dockWidth, dockHeight)
 			dock.Position = UDim2.new(0.5, centerX, 1, -bottom)
-			pills.Position, pills.Size = UDim2.fromOffset(0, 0), UDim2.new(1, 0, 0, pillHeight)
-			local soloTop = pillHeight + GAP
+			local soloTop = PILL_HEIGHT + GAP
 			local multiTop = soloTop + 50 + GAP
 			solo.Position, solo.Size = UDim2.fromOffset(0, soloTop), UDim2.new(1, 0, 0, 50)
 			multi.Position, multi.Size = UDim2.fromOffset(0, multiTop), UDim2.new(1, 0, 0, 44)
@@ -200,9 +290,11 @@ function Home.create(parent: Instance, actions: Actions)
 
 			local mascotTop = logoTop + logoHeight + 24
 			local mascotBottom = height - bottom - dockHeight - 10
-			local space = mascotBottom - mascotTop
-			return math.max(mascotTop + 30, mascotBottom - math.max(24, space * 0.25)),
-				math.clamp(space / 150, 0.32, 1.2)
+			local space = math.max(0, mascotBottom - mascotTop)
+			local scale =
+				math.min(1.2, math.max(0, usable - 20) / mascotBounds.Width, space / mascotBounds.Height)
+			local center = mascotTop + space / 2 - (mascotBounds.Min.Y + mascotBounds.Max.Y) * scale / 2
+			return center, scale
 		end,
 	}
 end

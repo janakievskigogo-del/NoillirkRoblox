@@ -1,0 +1,85 @@
+--!strict
+local fs = require("@lune/fs")
+local luau = require("@lune/luau")
+local roblox = require("@lune/roblox")
+
+local shared = {
+	Config = luau.load(fs.readFile("src/shared/Config.luau"), {
+		environment = { Color3 = roblox.Color3 },
+	})(),
+	Ranked = require("../src/shared/Ranked"),
+	Remotes = {},
+}
+local services = {
+	ReplicatedStorage = {
+		WaitForChild = function()
+			return shared
+		end,
+	},
+	RunService = {
+		IsStudio = function()
+			return false
+		end,
+	},
+	DataStoreService = {},
+	HttpService = {},
+	Players = {},
+}
+local DataService = luau.load(fs.readFile("src/server/DataService.luau"), {
+	debugName = "DataService",
+	environment = {
+		game = {
+			JobId = "migration-spec",
+			GetService = function(_, name)
+				return assert(services[name])
+			end,
+		},
+		require = function(module)
+			return module
+		end,
+	},
+})()
+
+local retired = "PaperPlane"
+local starter = shared.Config.Mascots[1].id
+local current = shared.Config.Mascots[2].id
+local raw = {
+	schema = 2,
+	feathers = 1540,
+	ownedMascots = { retired, retired, current, "UnknownMascot" },
+	equippedMascot = retired,
+	daily = { day = 20791, round = 3, perkMascot = retired, done = false },
+}
+local migrated = DataService.migrate(raw)
+assert(migrated.feathers == 26540, "The last catalog price is refunded once, even with duplicate ownership")
+assert(
+	#migrated.ownedMascots == 2
+		and migrated.ownedMascots[1] == starter
+		and migrated.ownedMascots[2] == current
+)
+assert(migrated.equippedMascot == starter, "A removed selection falls back to the free mascot")
+assert(
+	migrated.daily.perkTier == "KITE" and migrated.daily.perkMascot == nil,
+	"An unfinished Daily keeps the retired mascot's KITE perk tier"
+)
+assert(raw.feathers == 1540 and #raw.ownedMascots == 4, "Migration leaves the input record intact")
+
+local reloaded = DataService.migrate(migrated)
+assert(reloaded.feathers == migrated.feathers and #reloaded.ownedMascots == 2)
+assert(reloaded.equippedMascot == starter)
+assert(reloaded.daily.perkTier == "KITE" and reloaded.daily.round == 3)
+
+local legacy = DataService.migrate({
+	coins = 19,
+	ownedMascots = { retired, current },
+	equippedMascot = current,
+})
+assert(legacy.feathers == 19 * shared.Config.FeathersPerCoin + 25000 and legacy.legacyCoins == 19)
+assert(legacy.equippedMascot == current, "A valid owned selection survives the refund")
+
+local unowned = DataService.migrate({ schema = 2, feathers = 41, equippedMascot = retired })
+assert(unowned.feathers == 41 and unowned.equippedMascot == starter)
+
+print(
+	"Retired mascot refund, catalog filtering, equipped fallback, Daily perk tier and repeat-load idempotence passed"
+)

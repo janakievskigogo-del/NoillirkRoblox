@@ -10,7 +10,6 @@ local builders: { [string]: Pixel.Builder } = {
 	Monarch = require(script.Monarch),
 	Bumblebee = require(script.Bumblebee),
 	Owl = require(script.Owl),
-	PaperPlane = require(script.PaperPlane),
 	JellyPuff = require(script.JellyPuff),
 	Axolotl = require(script.Axolotl),
 	Dragonfly = require(script.Dragonfly),

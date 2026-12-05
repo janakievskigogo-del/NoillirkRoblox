@@ -33,5 +33,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			tail.Rotation = math.sin(t * 4) * (9 + 4 * lift)
 			Pixel.fade(sparks, 0.5 + math.sin(t * 6) * 0.4)
 			model.Rotation = -9 * lift + 10 * flinch
-		end)
+		end, { model = model, crouch = 5, rise = 6, pitch = -5, stopPitch = 17 })
 end

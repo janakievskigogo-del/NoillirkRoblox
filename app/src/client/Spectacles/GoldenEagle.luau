@@ -1,50 +1,31 @@
 --!strict
 
+local Feathers = require(script.Parent.Feathers)
 local Kit = require(script.Parent.Kit)
 
-local ochre = Color3.fromHex("#AE612B")
-local gold = Color3.fromHex("#E5A63F")
-local amber = Color3.fromHex("#CC8230")
-local straw = Color3.fromHex("#FFE3A1")
-
 return function(kit: Kit.Tools, ctx: Kit.Context)
-	local primaries, coverts = {}, {}
-	for _, side in { -1, 1 } do
-		table.insert(
-			primaries,
-			kit.featherWing(ctx.back, side * 13, -4, side, {
-				count = 8,
-				length = 104,
-				thick = 16,
-				spread = 46,
-				tilt = -16,
-				colors = { gold, amber, ochre },
-				tip = ochre,
-				tipAlpha = 0.04,
-			})
-		)
-		table.insert(
-			coverts,
-			kit.featherWing(ctx.back, side * 12, -5, side, {
-				count = 5,
-				length = 65,
-				thick = 14,
-				spread = 34,
-				tilt = -24,
-				colors = { straw, gold },
-				tip = amber,
-				tipAlpha = 0.06,
-			})
-		)
-	end
+	local wings, palette, flap = Feathers.birdSpectacle(ctx, "GoldenEagle", 10, -5)
+
+	kit.emitter({
+		kind = "feather",
+		burstPhase = 0.4,
+		burstEvery = 2,
+		burst = 5,
+		trickle = 1.3,
+		direction = Vector2.new(0, 1),
+		speed = 91,
+		lifetime = 0.79,
+		size = 6,
+		offset = Feathers.emitFrom(wings[1], wings[2]),
+		stateScale = { sustain = 0.58, decel = 0.18 },
+		colors = { palette.mid, palette.tip, palette.quill },
+	})
+
 	return {
-		step = function(_dt: number, clock: number, _alpha: number)
-			local stroke = math.sin(clock * 1.65)
-			local ripple = if ctx.reduceMotion() then 0 else 2.3
-			for i, wing in primaries do
-				kit.flapWing(wing, clock, stroke * 11, ripple)
-				kit.flapWing(coverts[i], clock, stroke * 9, ripple * 0.4)
-			end
+		fullSpeed = true,
+		frequency = 1.6,
+		step = function(dt: number, _clock: number, _alpha: number)
+			flap(dt)
 		end,
 	}
 end

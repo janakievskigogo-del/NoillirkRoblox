@@ -1,0 +1,1 @@
+2026-12-01T16:04:46.291072Z  WARN studio_mcp_proxy::ws_server::server: WebSocket error from proxy d7e7d75a-880f-4b30-8409-ef636f4ae7be: WebSocket protocol error: Connection reset without closing handshake

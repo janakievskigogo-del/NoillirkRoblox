@@ -1,0 +1,2 @@
+2026-12-01T16:05:54.192731Z  WARN studio_mcp_proxy::ws_server::server: No proxy found waiting for response init-tools-8b8b3b85-2c7f-430c-a1b8-0e726c0ef8b8-05863709-1707-403e-b872-845193c5759b
+2026-12-01T16:05:54.775500Z  WARN studio_mcp_proxy::ws_server::server: WebSocket error from proxy 43fbf0e4-0061-4242-8c3c-dfc023639fea: WebSocket protocol error: Connection reset without closing handshake

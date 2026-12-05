@@ -1,0 +1,4678 @@
+diff -ruN snap11/client/Banner.luau /c/MONEY/NoillirkRoblox/app/src/client/Banner.luau
+--- snap11/client/Banner.luau	2026-12-02 16:49:59.481916900 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Banner.luau	2026-12-02 17:02:54.576211400 +0100
+@@ -10,6 +10,7 @@
+ local buildMascot = require(script.Parent.Mascots)
+ local Screen = require(script.Parent.Screen)
+ local Ui = require(script.Parent.Ui)
++local Kit = require(script.Parent.Spectacles.Kit)
+ 
+ type Particle = {
+ 	frame: Frame,
+@@ -26,7 +27,14 @@
+ 	fixed: boolean?,
+ 	comet: boolean?,
+ }
+-type Live = { plate: Frame, particles: { Particle }, speed: number, elapsed: number, nebula: UIGradient? }
++type Live = {
++	plate: Frame,
++	particles: { Particle },
++	speed: number,
++	elapsed: number,
++	nebula: UIGradient?,
++	battle: ((number) -> ())?,
++}
+ 
+ local live: { Live } = {}
+ local connection: RBXScriptConnection? = nil
+@@ -58,6 +66,9 @@
+ 		if entry.nebula then
+ 			entry.nebula.Offset = Vector2.new(math.sin(clock * 0.38) * 0.16, math.cos(clock * 0.29) * 0.11)
+ 		end
++		if entry.battle then
++			entry.battle(clock)
++		end
+ 		for i, p in entry.particles do
+ 			if p.fixed then
+ 				p.frame.BackgroundTransparency = 0.05 + 0.6 * (0.5 + 0.5 * math.sin(clock * 4 + i * 1.3))
+@@ -178,9 +189,9 @@
+ 	BoneDragon = { "#294370", "#316497", "#537CB4" },
+ 	StarAngler = { "#29346F", "#4A428C", "#5D65B5" },
+ 	RedBalloon = { "#5FA8E8", "#8CC6F2", "#DDF0FF" },
+-	NoillirkPrime = { "#100C30", "#673486", "#102C56" },
+-	AstralSovereign = { "#11082D", "#232B63", "#391445" },
+-	TungTungSahur = { "#C8642A", "#E8A04A", "#FFE3A8" },
++	NoillirkPrime = { "#090D26", "#1E3564", "#12274B" },
++	AstralSovereign = { "#09041E", "#272658", "#371454" },
++	TungTungSahur = { "#581532", "#9D2B3D", "#BA5B36" },
+ }
+ 
+ -- { x, y (scale, centre-anchored), w, h (px), colour, alpha, round, rotation?, wobble?, bob?, outline? }
+@@ -550,13 +561,6 @@
+ 		{ 0.95, 0.25, 60, 14, "#FFFFFF", 0.3, 0.5, 0, 0, 1 },
+ 		{ 0.71, 0.18, 83, 14, "#F5FCFF", 0.2, 0.5, 0, 0, 2 },
+ 	},
+-	TungTungSahur = {
+-		{ 0.5, 0.15, 2000, 3, "#F2B134", 0.4, 0 },
+-		{ 0.5, 0.85, 2000, 3, "#F2B134", 0.4, 0 },
+-		{ 0.82, 0.5, 36, 24, "#8E2F2A", 0, 0.5 },
+-		{ 0.82, 0.38, 36, 6, "#F2B134", 0, 0.5 },
+-		{ 0.95, 0.4, 6, 40, "#C98A52", 0, 0.3, 30, 25 },
+-	},
+ }
+ 
+ local MOTIF_COLORS: { [string]: { colors: { string }, dx: number, dy: number, w: number, h: number, twinkle: boolean? } } =
+@@ -679,58 +683,13 @@
+ 	ColorSequenceKeypoint.new(1, CREST_GOLD),
+ })
+ local STAR_COLORS = { CREST_LIGHT, CREST_ROSE, CREST_CYAN, CREST_GOLD }
++local SILVER = Color3.fromHex("#E0F2FE")
+ local CENTER = Vector2.new(0.5, 0.5)
+ 
+-local function drawCrest(plate: Frame)
+-	local inset = Screen.frame(plate, {
+-		Name = "Crest",
+-		Position = UDim2.fromOffset(4, 4),
+-		Size = UDim2.new(1, -8, 1, -8),
+-		ZIndex = 3,
+-	})
+-	Ui.corner(6).Parent = inset
+-	Ui.stroke(CREST_GOLD, 1).Parent = inset
+-
+-	for _, x in { 0, 1 } do
+-		for _, y in { 0, 1 } do
+-			local dx, dy = 1 - 2 * x, 1 - 2 * y
+-			local gem = makeBox(
+-				plate,
+-				UDim2.new(x, 7 * dx, y, 7 * dy),
+-				UDim2.fromOffset(5, 5),
+-				Color3.new(1, 1, 1),
+-				0,
+-				nil,
+-				5
+-			)
+-			gem.AnchorPoint = CENTER
+-			gem.Rotation = 45
+-			Ui.make("UIGradient", { Color = CREST_PRISM, Parent = gem })
+-			makeBox(plate, UDim2.new(x, 7 * dx, y, 7 * dy), UDim2.fromOffset(11, 1), CREST_LIGHT, 0, nil, 5).AnchorPoint =
+-				CENTER
+-			makeBox(plate, UDim2.new(x, 7 * dx, y, 7 * dy), UDim2.fromOffset(1, 11), CREST_LIGHT, 0, nil, 5).AnchorPoint =
+-				CENTER
+-			for petal = 1, 2 do
+-				local jewel = makeBox(
+-					plate,
+-					UDim2.new(x, (12 + petal * 4) * dx, y, 5 * dy),
+-					UDim2.fromOffset(4 - petal, 4 - petal),
+-					if petal == 1 then CREST_CYAN else CREST_ROSE,
+-					0,
+-					nil,
+-					5
+-				)
+-				jewel.AnchorPoint = CENTER
+-				jewel.Rotation = 45
+-			end
+-		end
+-	end
+-end
+-
+ local function drawRoyalSky(art: Frame, particles: { Particle }, rng: Random, astral: boolean)
+ 	local clouds: { string } = if astral
+ 		then { "#6A40D1", "#38BDF8", "#CA6CE4", "#5D77ED" }
+-		else { "#494CDC", "#EC4899", "#9586FF", "#48BAD9" }
++		else { "#E0F2FE", "#A3BAE0", "#C1D5E8", "#70B8DE" }
+ 	local cloudFade = NumberSequence.new({
+ 		NumberSequenceKeypoint.new(0, 1),
+ 		NumberSequenceKeypoint.new(0.37, 0.22),
+@@ -768,7 +727,7 @@
+ 		NumberSequenceKeypoint.new(0.58, 0.45),
+ 		NumberSequenceKeypoint.new(1, 0),
+ 	})
+-	for i = 1, 3 do
++	for i = 1, if astral then 2 else 3 do
+ 		local seed = Vector2.new(0.31 + i * 0.22, 0.2 + (i - 1) * 0.29)
+ 		local comet = Screen.frame(art, {
+ 			AnchorPoint = Vector2.new(1, 0.5),
+@@ -777,7 +736,10 @@
+ 			Rotation = if astral then 5 else -6,
+ 			ZIndex = 2,
+ 		})
+-		for j, color in { CREST_ROSE, CREST_GOLD, CREST_CYAN } do
++		local strands = if astral
++			then { CREST_ROSE, SILVER, CREST_CYAN }
++			else { SILVER, CREST_GOLD, CREST_CYAN }
++		for j, color in strands do
+ 			local strand = makeBox(
+ 				comet,
+ 				UDim2.fromOffset(0, j * 2),
+@@ -804,8 +766,11 @@
+ 		})
+ 	end
+ 
+-	for i = 1, 30 do
+-		local seed = Vector2.new(rng:NextNumber(0.025, 0.975), rng:NextNumber(0.08, 0.92))
++	for i = 1, if astral then 21 else 14 do
++		local x = if astral
++			then 0.12 + (i % 3) * 0.36 + rng:NextNumber(-0.10, 0.10)
++			else rng:NextNumber(0.025, 0.975)
++		local seed = Vector2.new(x, rng:NextNumber(0.08, 0.92))
+ 		local size = if i % 6 == 0 then 4 else i % 2 + 1
+ 		local star = makeBox(
+ 			art,
+@@ -822,55 +787,9 @@
+ 	end
+ end
+ 
+-local function drawAstralCrown(art: Frame, particles: { Particle })
+-	local seed = Vector2.new(0.87, 0.48)
+-	local crown = Screen.frame(art, {
+-		Name = "StarCrown",
+-		AnchorPoint = CENTER,
+-		Position = UDim2.fromScale(seed.X, seed.Y),
+-		Size = UDim2.fromOffset(38, 22),
+-		ZIndex = 2,
+-	})
+-	local palette = { g = CREST_GOLD, w = CREST_LIGHT, c = CREST_CYAN, s = Color3.fromHex("#C17A36") }
+-	local pixels = {
+-		".........w.........",
+-		"..w.....wgw.....w..",
+-		".wgw.....g.....wgw.",
+-		"..g...gggcggg...g..",
+-		"..gggggcccccggggg..",
+-		"...gsggggcgggsgg...",
+-		"....gggggsggggg....",
+-		".....sssssssss.....",
+-	}
+-	for row, pattern in pixels do
+-		local col = 1
+-		while col <= #pattern do
+-			local glyph = pattern:sub(col, col)
+-			local stop = col + 1
+-			while stop <= #pattern and pattern:sub(stop, stop) == glyph do
+-				stop += 1
+-			end
+-			local tint = palette[glyph]
+-			if tint then
+-				makeBox(
+-					crown,
+-					UDim2.fromOffset((col - 1) * 2, (row - 1) * 2 + 3),
+-					UDim2.fromOffset((stop - col) * 2, 2),
+-					tint,
+-					0.27,
+-					nil,
+-					2
+-				)
+-			end
+-			col = stop
+-		end
+-	end
+-	table.insert(particles, { frame = crown, seed = seed, dx = 0, dy = 0, baseH = 22, bob = 2, wobble = 4 })
+-end
+-
+-local function layoutAstral(plate: Frame, nameplate: Frame, label: TextLabel, rarity: TextLabel, mark: string)
++local function layoutRoyal(plate: Frame, nameplate: Frame, label: TextLabel, rarity: TextLabel, mark: string)
+ 	local tier = Screen.label(plate, mark, {
+-		Name = "CrownPill",
++		Name = "Tier",
+ 		BackgroundTransparency = 1,
+ 		Font = Theme.Mono,
+ 		TextScaled = false,
+@@ -884,7 +803,6 @@
+ 	label.TextScaled = false
+ 	label.TextWrapped = false
+ 	label.TextTruncate = Enum.TextTruncate.AtEnd
+-	label.TextColor3 = CREST_LIGHT
+ 	rarity.TextColor3 = CREST_CYAN
+ 	rarity.TextScaled = false
+ 	rarity.TextSize = 10
+@@ -915,87 +833,6 @@
+ 	layout()
+ end
+ 
+-local function addCrownPill(plate: Frame, badge: Frame, nameplate: Frame, rarity: TextLabel, mark: string)
+-	local pill = Screen.label(plate, mark, {
+-		Name = "CrownPill",
+-		AnchorPoint = Vector2.new(1, 0.5),
+-		BackgroundColor3 = CREST_INK,
+-		BackgroundTransparency = 0.06,
+-		TextColor3 = CREST_LIGHT,
+-		TextScaled = false,
+-		TextSize = 10,
+-		Font = Theme.Mono,
+-		ZIndex = 4,
+-	})
+-	Ui.corner(9).Parent = pill
+-	local edge = Ui.stroke(Color3.new(1, 1, 1), 1.2)
+-	edge.Parent = pill
+-	Ui.make("UIGradient", { Color = CREST_PRISM, Parent = edge })
+-	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 22), PaddingRight = UDim.new(0, 6), Parent = pill })
+-	local crown = Screen.frame(pill, {
+-		AnchorPoint = Vector2.new(0, 0.5),
+-		Position = UDim2.new(0, 6, 0.5, 0),
+-		Size = UDim2.fromOffset(11, 9),
+-		ZIndex = 5,
+-	})
+-	makeBox(crown, UDim2.fromOffset(0, 6), UDim2.fromOffset(11, 2), CREST_GOLD, 0, nil, 5)
+-	for i = 0, 2 do
+-		local height = if i == 1 then 7 else 4
+-		makeBox(
+-			crown,
+-			UDim2.fromOffset(4 * i, 7 - height),
+-			UDim2.fromOffset(3, height),
+-			CREST_GOLD,
+-			0,
+-			nil,
+-			5
+-		)
+-		makeBox(crown, UDim2.fromOffset(4 * i + 1, 7 - height), UDim2.fromOffset(1, 1), CREST_ROSE, 0, nil, 5)
+-	end
+-
+-	rarity.TextColor3 = CREST_LIGHT
+-	rarity.TextWrapped = false
+-	rarity.TextXAlignment = Enum.TextXAlignment.Center
+-	rarity.TextScaled = false
+-	rarity.TextSize = 9
+-	rarity.TextTruncate = Enum.TextTruncate.AtEnd
+-	rarity.BackgroundColor3 = CREST_INK
+-	rarity.BackgroundTransparency = 0.18
+-	Ui.corner(6).Parent = rarity
+-
+-	local function layout()
+-		-- Room rows repurpose the direct Rarity label for altitude.
+-		local showAltitude = rarity.Text ~= mark
+-		local width = plate.AbsoluteSize.X
+-		local stacked = showAltitude or width < 300
+-		local textSize = if stacked then 9 else 10
+-		local markWidth = TextService:GetTextSize(mark, textSize, Theme.Mono, Vector2.new(1000, 100)).X
+-		local pillWidth = math.ceil(markWidth) + 30
+-		local pillHeight = if stacked then 16 else 21
+-		pill.TextSize = textSize
+-		pill.Size = UDim2.fromOffset(pillWidth, pillHeight)
+-		pill.Position = if stacked then UDim2.new(1, -8, 1, -11) else UDim2.new(1, -8, 0.5, 0)
+-		local showBadge = not showAltitude or width >= pillWidth + 106
+-		badge.Visible = showBadge
+-		badge.Position = if stacked then UDim2.new(0, 4, 1, -20) else UDim2.fromOffset(4, 0)
+-		badge.Size = if stacked then UDim2.fromOffset(34, 17) else UDim2.new(0, 44, 1, 0)
+-		rarity.Visible = showAltitude
+-		rarity.AnchorPoint = Vector2.new(0, 0.5)
+-		local altitudeX = if showBadge then 42 else 8
+-		rarity.Position = UDim2.new(0, altitudeX, 1, -11)
+-		rarity.Size = UDim2.fromOffset(math.clamp(width - pillWidth - altitudeX - 14, 0, 80), 14)
+-		nameplate.Position = UDim2.fromOffset(if stacked then 6 else 48, 0)
+-		nameplate.Size = if stacked then UDim2.new(1, -12, 1, -19) else UDim2.new(1, -64 - pillWidth, 1, 0)
+-	end
+-	rarity:GetPropertyChangedSignal("Text"):Connect(function()
+-		if rarity.Visible ~= (rarity.Text ~= mark) then
+-			layout()
+-		end
+-	end)
+-	plate:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+-	layout()
+-end
+-
+ -- Pixel positions keep constellation lines aligned as the banner changes width.
+ local function drawConstellation(
+ 	art: Frame,
+@@ -1042,11 +879,101 @@
+ 	end
+ end
+ 
++local function drawBattle(art: Frame, mallet: Frame?): (number) -> ()
++	local floorGlow =
++		makeBox(art, UDim2.fromScale(0, 0.76), UDim2.fromScale(1, 0.24), CREST_GOLD, 0.67, nil, 1)
++	Ui.make("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(1, 0), Parent = floorGlow })
++	for i = 1, 3 do
++		local light =
++			makeBox(art, UDim2.fromScale(i / 4, 0.48), UDim2.fromScale(0.20, 1.4), CREST_GOLD, 0.79, nil, 1)
++		light.AnchorPoint = CENTER
++		light.Rotation = 32 * (i - 2)
++		Ui.make("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(0.06, 1), Parent = light })
++	end
++
++	local props: { Frame } = {}
++	local looks = {
++		{ rows = { "..b....", ".bbbb..", "bbwbbb.", ".bbbb..", "..w.w.." }, color = "#58C4EE" }, -- sneaker-shark
++		{ rows = { "..bbb..", ".bbkbbb", "bbbbbbs", "..bsb..", ".ss.ss." }, color = "#87B65A" }, -- bomber-croc
++		{ rows = { ".www...", ".bbbw..", ".bbw...", "..w....", ".s.s..." }, color = "#CA865C" }, -- ballerina coffee-cup
++		{ rows = { "..bb...", "b.b.b..", "bbbbb..", "..bb...", ".wwww.." }, color = "#38B78C" }, -- cactus-in-shoes
++	}
++	local palette = {
++		w = Color3.fromHex("#FFF1D2"),
++		k = Color3.fromHex("#342131"),
++		s = Color3.fromHex("#9B253F"),
++	}
++	for _, look in looks do
++		local rows, color = look.rows, look.color
++		local prop = Screen.frame(art, { AnchorPoint = CENTER, Size = UDim2.fromOffset(14, 10), ZIndex = 2 })
++		local body = Color3.fromHex(color)
++		for row, pattern in rows do
++			for first, glyph, rest in string.gmatch(pattern, "()([bwks])()") do
++				if pattern:sub(first - 1, first - 1) == glyph and first > 1 then
++					continue
++				end
++				while pattern:sub(rest, rest) == glyph do
++					rest += 1
++				end
++				makeBox(
++					prop,
++					UDim2.fromOffset((first - 1) * 2, (row - 1) * 2),
++					UDim2.fromOffset((rest - first) * 2, 2),
++					if glyph == "b" then body else palette[glyph],
++					0,
++					nil,
++					2
++				)
++			end
++		end
++		table.insert(props, prop)
++	end
++	local sparks: { Frame } = {}
++	for i = 1, 4 do
++		local spark = makeBox(art, UDim2.new(), UDim2.fromOffset(4, 4), CREST_GOLD, 0, nil, 2)
++		spark.AnchorPoint = CENTER
++		spark.Rotation = 45
++		sparks[i] = spark
++	end
++	return function(clock)
++		local strike = clock * Kit.drumFrequency - Kit.drumStrikePhase
++		local since = strike % 1
++		local contactX = 40
++		local reach = math.max(64, art.AbsoluteSize.X)
++		if mallet then
++			mallet.Rotation = -33 + 57 * math.sin(2 * math.pi * (strike + 0.15))
++		end
++		for i, prop in props do
++			local age = (strike - (i - 1) + 0.85) % #props - 0.85
++			local side = if i % 2 == 0 then -1 else 1
++			local distance = if side == -1 then contactX + 16 else reach - contactX + 16
++			prop.Visible = age < 0.74
++			if prop.Visible then
++				local u = if age < 0 then -age / 0.85 else (age / 0.74) ^ 0.68
++				local y = if age < 0 then 7 * math.sin(math.pi * u) else -27 * u * (1 - 0.46 * u)
++				prop.Position = UDim2.new(0, contactX + side * distance * u, 0.55, y)
++				prop.Rotation = side * (if age < 0 then u * -28 else u * 310)
++			end
++		end
++		for i, spark in sparks do
++			spark.Visible = since < 0.28
++			if spark.Visible then
++				local distance = since * 50 + 3
++				local angle = i * math.pi / 2 - 0.5
++				spark.Position =
++					UDim2.new(0, contactX + math.cos(angle) * distance, 0.55, math.sin(angle) * distance)
++				spark.BackgroundTransparency = since / 0.28
++			end
++		end
++	end
++end
++
+ function Banner.create(parent: Instance, mascotId: string, name: string, props: { [string]: any }?): Frame
+ 	local def = Catalog.mascot(mascotId)
+ 	local rank = Catalog.rank(def.rarity)
+ 	local astral = def.id == "AstralSovereign"
+ 	local royal = def.id == "NoillirkPrime" or astral
++	local tung = def.id == "TungTungSahur"
+ 	local values: { [string]: any } = { Name = "Banner", Size = UDim2.new(1, 0, 0, 44) }
+ 	for key, value in (props or {}) :: { [string]: any } do
+ 		values[key] = value
+@@ -1098,13 +1025,8 @@
+ 
+ 	if royal then
+ 		drawRoyalSky(art, particles, rng, astral)
+-		if astral then
+-			drawAstralCrown(art, particles)
+-		else
+-			drawCrest(plate)
+-		end
+ 	end
+-	local shapes: { Shape } = if royal then {} else SCENES[def.id] or SCENES.Capybara
++	local shapes: { Shape } = if royal or tung then {} else SCENES[def.id] or SCENES.Capybara
+ 	for _, shape in shapes do
+ 		local x, y, w, h, hex, alpha, round, rot, wobble, bob =
+ 			shape[1],
+@@ -1494,67 +1416,9 @@
+ 			Vector2.new(63, 5),
+ 			Vector2.new(87, 13),
+ 		}, "#A0EBF6")
+-	elseif def.id == "TungTungSahur" then
+-		for i, look in
+-			{
+-				{ color = "#F2D24B", width = 16, height = 7 },
+-				{ color = "#7FB7E8", width = 16, height = 9 },
+-				{ color = "#E85A4F", width = 14, height = 8 },
+-				{ color = "#8E9AA8", width = 16, height = 10 },
+-			}
+-		do
+-			local prop = makeBox(
+-				art,
+-				UDim2.fromScale(0, 0),
+-				UDim2.fromOffset(look.width, look.height),
+-				Color3.fromHex(look.color),
+-				0,
+-				0.5,
+-				1
+-			)
+-			Ui.stroke(Color3.fromHex("#1A1012"), 1).Parent = prop
+-			makeBox(
+-				prop,
+-				UDim2.fromOffset(3, 2),
+-				UDim2.fromOffset(2, 2),
+-				Color3.fromHex("#1A1012"),
+-				0,
+-				nil,
+-				1
+-			)
+-			makeBox(
+-				prop,
+-				UDim2.fromOffset(look.width - 6, 2),
+-				UDim2.fromOffset(2, 2),
+-				Color3.fromHex("#1A1012"),
+-				0,
+-				nil,
+-				1
+-			)
+-			local seed = Vector2.new(0.4 + i * 0.12, 0.3 + (i % 2) * 0.35)
+-			prop.Position = UDim2.fromScale(seed.X, seed.Y)
+-			-- They bob in place and spin, as if just smacked.
+-			table.insert(
+-				particles,
+-				{ frame = prop, seed = seed, dx = 0, dy = 0, baseH = look.height, wobble = 40, bob = 4 }
+-			)
+-		end
+-		for i = 1, 3 do
+-			local burst = makeBox(
+-				art,
+-				UDim2.fromScale(0.5 + i * 0.12, 0.5),
+-				UDim2.fromOffset(14, 14),
+-				Color3.new(),
+-				1,
+-				0.5,
+-				1
+-			)
+-			burst.AnchorPoint = Vector2.new(0.5, 0.5)
+-			Ui.stroke(Color3.fromHex("#F2B134"), 1.5).Parent = burst
+-		end
+ 	end
+ 
+-	if not royal then
++	if not royal and not tung then
+ 		local mix = BANNER_MOTIFS[def.id] or BANNER_MOTIFS.Capybara
+ 		local total = if #particles >= 18 then 8 else 10 + rank * 2
+ 		for _, motifName in mix do
+@@ -1595,14 +1459,6 @@
+ 		end
+ 	end
+ 
+-	track({
+-		plate = plate,
+-		particles = particles,
+-		speed = 0.6 + rank * 0.12,
+-		elapsed = 0,
+-		nebula = if royal then backdropGradient else nil,
+-	})
+-
+ 	local badge = Screen.frame(plate, {
+ 		Name = "Badge",
+ 		Position = UDim2.fromOffset(4, 0),
+@@ -1612,9 +1468,9 @@
+ 	})
+ 	local holder =
+ 		Screen.frame(badge, { Position = UDim2.fromScale(0.5, 0.56), Size = UDim2.fromOffset(1, 1) })
+-	local _, animate = buildMascot(holder, def.id)
++	local model, animate = buildMascot(holder, def.id)
+ 	animate(0, "idle")
+-	Ui.make("UIScale", { Scale = if astral then 0.33 else 0.44, Parent = holder })
++	Ui.make("UIScale", { Scale = if royal then 0.35 else 0.44, Parent = holder })
+ 
+ 	-- Reserve a proportional column for the altitude or rarity label on narrow room rows.
+ 	local nameplate = Screen.frame(plate, {
+@@ -1625,13 +1481,28 @@
+ 		BackgroundTransparency = 1,
+ 		ZIndex = 4,
+ 	})
++	local battle: ((number) -> ())? = nil
++	if tung then
++		local handle = model:FindFirstChild("Mallet")
++		battle = drawBattle(art, if handle and handle:IsA("Frame") then handle else nil)
++		battle(Kit.drumStrikePhase / Kit.drumFrequency)
++	end
++	track({
++		plate = plate,
++		particles = particles,
++		speed = 0.6 + rank * 0.12,
++		elapsed = 0,
++		nebula = if royal then backdropGradient else nil,
++		battle = battle,
++	})
++
+ 	local nameColor = tierColor:Lerp(Color3.new(1, 1, 1), 0.5)
+ 	local label = Screen.label(nameplate, name, {
+ 		AnchorPoint = Vector2.new(0, 0.5),
+ 		Position = UDim2.new(0, 2, 0.5, 0),
+ 		Size = if royal then UDim2.new(1, -4, 1, 0) else UDim2.new(1, -4, 0, 20),
+ 		TextXAlignment = Enum.TextXAlignment.Left,
+-		TextColor3 = if royal then Color3.new(1, 1, 1) else nameColor,
++		TextColor3 = if royal then Color3.new(1, 1, 1) elseif tung then CREST_LIGHT else nameColor,
+ 		Font = Theme.Title,
+ 		MaxTextSize = 16,
+ 		ZIndex = 4,
+@@ -1664,10 +1535,10 @@
+ 		ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual,
+ 		Parent = label,
+ 	})
+-	if royal and not astral then
++	if royal then
+ 		Ui.make("UIGradient", {
+ 			Rotation = 12,
+-			Color = CREST_PRISM,
++			Color = ColorSequence.new(CREST_CYAN, if astral then SILVER else CREST_GOLD),
+ 			Parent = label,
+ 		})
+ 	end
+@@ -1686,10 +1557,8 @@
+ 	})
+ 	rarity.TextStrokeTransparency = 0.15
+ 	rarity.TextStrokeColor3 = Color3.fromHex("#070A12")
+-	if astral then
+-		layoutAstral(plate, nameplate, label, rarity, mark)
+-	elseif royal then
+-		addCrownPill(plate, badge, nameplate, rarity, mark)
++	if royal then
++		layoutRoyal(plate, nameplate, label, rarity, mark)
+ 	end
+ 	return plate
+ end
+diff -ruN snap11/client/Mascot.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascot.luau
+--- snap11/client/Mascot.luau	2026-12-02 16:49:59.495429000 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascot.luau	2026-12-02 16:59:16.192271600 +0100
+@@ -24,26 +24,31 @@
+ local HOME_SCALE = 1.45
+ local BODY_ART = Rect.new(-75, -60, 75, 52)
+ local MOON_IDLE_ART = Rect.new(-83, -105, 104, 55)
+-local STATIC_CLIMB_BODY: { [string]: boolean } =
+-	{ BoneDragon = true, FlyingSquirrel = true, MoonFisher = true }
+-
+--- These builders cross-fade folded wings or a gliding membrane. Other builders
+--- use Pixel.fade for lamps, exhaust or sparks, which keep their own static pose.
+-local FOLDED_WINGS: { [string]: boolean } = {
++local STATIC_CLIMB_BODY: { [string]: boolean } = {
+ 	Albatross = true,
+-	Bumblebee = true,
+-	Dragonfly = true,
++	AstralSovereign = true,
++	BoneDragon = true,
+ 	FlyingSquirrel = true,
+ 	GoldenEagle = true,
+-	Ladybug = true,
+ 	Macaw = true,
+-	Monarch = true,
++	MoonFisher = true,
++	NoillirkPrime = true,
+ 	Owl = true,
+ 	Phoenix = true,
+ 	PrismOwl = true,
++	SkyDragon = true,
+ 	Stork = true,
+ }
+ 
++-- These builders cross-fade folded insect wings. Other builders
++-- use Pixel.fade for lamps, exhaust or sparks, which keep their own static pose.
++local FOLDED_WINGS: { [string]: boolean } = {
++	Bumblebee = true,
++	Dragonfly = true,
++	Ladybug = true,
++	Monarch = true,
++}
++
+ local function frozenWings(model: Frame, id: string): ((number) -> ())?
+ 	if id == "Satellite" then
+ 		local arrays = model:FindFirstChild("SolarArrays")
+diff -ruN snap11/client/MascotSpectacle.luau /c/MONEY/NoillirkRoblox/app/src/client/MascotSpectacle.luau
+--- snap11/client/MascotSpectacle.luau	2026-12-02 16:49:59.647426500 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/MascotSpectacle.luau	2026-12-02 17:06:14.609920100 +0100
+@@ -8,12 +8,30 @@
+ local Kit = require(Spectacles.Kit)
+ 
+ local MascotSpectacle = {}
+-type Flight = { phase: () -> number, poseBody: () -> (), mascotId: string }
++type Flight = {
++	cycles: () -> number,
++	poseBody: () -> (),
++	mascotId: string,
++	body: Frame?,
++	impact: (() -> Vector2)?,
++}
+ local flights = setmetatable({} :: { [Instance]: Flight? }, { __mode = "k" })
+ 
+-function MascotSpectacle.phase(parent: Instance, mascotId: string): number?
++function MascotSpectacle.cycles(parent: Instance, mascotId: string): number?
++	local flight = flights[parent]
++	return if flight and flight.mascotId == mascotId then flight.cycles() else nil
++end
++
++function MascotSpectacle.anchor(parent: Instance): Vector2?
+ 	local flight = flights[parent]
+-	return if flight and flight.mascotId == mascotId then flight.phase() else nil
++	local body = flight and flight.body
++	return if body then body.AbsolutePosition else nil
++end
++
++function MascotSpectacle.impactAnchor(parent: Instance, mascotId: string): Vector2?
++	local flight = flights[parent]
++	local impact = if flight and flight.mascotId == mascotId then flight.impact else nil
++	return if impact then impact() else nil
+ end
+ 
+ function MascotSpectacle.poseBody(parent: Instance)
+@@ -33,11 +51,11 @@
+ local loadRecipe: (ModuleScript) -> Builder = require
+ 
+ local PREP_SECONDS = 0.15
+-function MascotSpectacle.timedPhase(age: number, frequency: number): number
++function MascotSpectacle.timedCycles(age: number, frequency: number): number
+ 	local time = math.max(0, age - PREP_SECONDS)
+ 	local ramp = 0.18
+ 	local eased = if time < ramp then time ^ 2 / (2 * ramp) else time - ramp / 2
+-	return (eased * frequency) % 1
++	return eased * frequency
+ end
+ 
+ local STOP_SECONDS = 0.32
+@@ -128,7 +146,7 @@
+ 	local frequency = math.clamp(recipe.frequency or 1.1, 0.1, 10)
+ 	local ascentSeconds = math.clamp(0.5 / frequency + 0.08, 0.26, 0.65)
+ 	local clock, stateTime, previousAlpha, rate, visibility = 0, 0, 0, 0, 0
+-	local cadence = 0
++	local cadence, cycles = 0, 0
+ 	local hover = def.flight == "hovering"
+ 	local bodyPose: Pixel.FlightPose = { lift = 0, prep = 0, brake = 0, bob = 0, phase = 0, power = 0 }
+ 	local particleStep = 0
+@@ -139,10 +157,17 @@
+ 	local destroyed = false
+ 	local pivot = root.Parent
+ 	local container = pivot and pivot.Parent
++	local impact = recipe.impactAnchor
+ 	local flight: Flight = {
+ 		mascotId = def.id,
+-		phase = function()
+-			return ctx.phase
++		body = body,
++		impact = if impact
++			then function()
++				return front.AbsolutePosition + impact() * front.AbsoluteSize.X
++			end
++			else nil,
++		cycles = function()
++			return cycles
+ 		end,
+ 		poseBody = function()
+ 			local bodyMotion = recipe.bodyMotion
+@@ -167,7 +192,7 @@
+ 				while cursor < age do
+ 					local step = math.min(0.05, age - cursor)
+ 					cursor += step
+-					ctx.phase = MascotSpectacle.timedPhase(cursor, frequency)
++					ctx.phase = MascotSpectacle.timedCycles(cursor, frequency) % 1
+ 					updateParticles(step, cursor, true)
+ 				end
+ 				ctx.phase = phase
+@@ -280,7 +305,7 @@
+ 				ctx.phase, ctx.prep, ctx.brake, ctx.power, visibility = 0, 0, 0, 0, 0
+ 				bodyPose.lift, bodyPose.prep, bodyPose.brake, bodyPose.bob = 0, 0, 0, 0
+ 				bodyPose.phase, bodyPose.power = 0, 0
+-				cadence = 0
++				cadence, cycles = 0, 0
+ 				show(0)
+ 				Pixel.setFlight(root, bodyPose)
+ 				updateParticles(0, clock, false)
+@@ -299,7 +324,7 @@
+ 				ease(ctx.brake, if state == "stop" then 1 else 0, step, if state == "stop" then 15 else 10)
+ 			if age then
+ 				clock = age
+-				ctx.phase = MascotSpectacle.timedPhase(age, frequency)
++				cycles = MascotSpectacle.timedCycles(age, frequency)
+ 				if age - (previousParticleAge or 0) > 0.1 then
+ 					visibility = alpha
+ 					ctx.power = POWER[state]
+@@ -312,8 +337,9 @@
+ 				if math.abs(cadence - targetCadence) < 0.005 then
+ 					cadence = targetCadence
+ 				end
+-				ctx.phase = (ctx.phase + step * frequency * cadence) % 1
++				cycles += step * frequency * cadence
+ 			end
++			ctx.phase = cycles % 1
+ 			local targetBob = if hover and (state == "stop" or state == "settle")
+ 				then math.sin((stateTime + (if state == "settle" then STOP_SECONDS else 0)) * 19) * ctx.brake * -9
+ 				else 0
+diff -ruN snap11/client/Mascots/Albatross.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/Albatross.luau
+--- snap11/client/Mascots/Albatross.luau	2026-12-02 16:49:59.693445100 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/Albatross.luau	2026-12-02 16:53:31.093065500 +0100
+@@ -6,14 +6,12 @@
+ return function(parent: Instance): (Frame, Pixel.Animate)
+ 	local model, part = Pixel.rig(parent, "#5C7393", "#33465F", "#F4F6F8", "#E8D7A2", 1.5)
+ 
+-	local wings = Feathers.birdPair(model, "Albatross", 7, -5, 27)
++	local wings = Feathers.birdPair(model, "Albatross", 7, -5, 33)
+ 	part(-12, -6, { "..lllll...", ".lllllkaa.", "llllllll.a", ".ssllll...", "..ss.s...." })
+ 	part(-15, 6, { "ss.", ".s." })
+ 
+ 	return model,
+-		Pixel.motion(function(_t, _energy, _flinch, lift)
+-			for _, wing in wings do
+-				Pixel.fade(wing.shoulder, lift)
+-			end
++		Pixel.motion(function(_t, _energy, _flinch, lift, _brake, flight)
++			Feathers.birdMotion(wings, _t, lift, flight)
+ 		end, { model = model, crouch = 4, rise = 4, pitch = -3, stopPitch = 10 })
+ end
+diff -ruN snap11/client/Mascots/AstralSovereign.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/AstralSovereign.luau
+--- snap11/client/Mascots/AstralSovereign.luau	2026-12-02 16:49:59.665468000 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/AstralSovereign.luau	2026-12-02 17:00:35.244858100 +0100
+@@ -1,176 +1,94 @@
+ --!strict
+--- The builder returns the model, its animator and { upper, lower } for spectacle callers.
+--- Each pair contains left and right Feathers.Wing handles in that order.
+--- The shoulder Frames are also named UpperWingLeft/Right and LowerWingLeft/Right on the model.
+-
+ local Pixel = require(script.Parent.Pixel)
+ local Feathers = require(script.Parent.Parent.Spectacles.Feathers)
+-local Screen = require(script.Parent.Parent.Screen)
+ 
+-local BODY_SPAN = 36
+ local INK = Color3.fromHex("#0B101B")
+-local CYAN = Color3.fromHex("#38BDF8")
+-local GOLD = Color3.fromHex("#FDE047")
+-local palette: Feathers.Palette = {
+-	core = Color3.fromHex("#7C3AED"),
+-	mid = CYAN,
+-	tip = GOLD,
+-	quill = Color3.fromHex("#BAE6FD"),
+-	outline = INK,
++local WING_PALETTE: Feathers.Palette = {
++	core = Color3.fromHex("#F8FAFC"),
++	mid = Color3.fromHex("#38BDF8"),
++	tip = Color3.fromHex("#312E81"),
++	quill = Color3.fromHex("#E0F2FE"),
+ }
+ 
+-return function(
+-	parent: Instance
+-): (Frame, Pixel.Animate, { upper: { Feathers.Wing }, lower: { Feathers.Wing } })
+-	local model, part = Pixel.rig(parent, "#2E1065", "#1E1B4B", "#FEF08A", "#38BDF8", nil, {
++return function(parent: Instance): (Frame, Pixel.Animate)
++	local model, part = Pixel.rig(parent, "#3B0764", "#1E1B4B", "#E0F2FE", "#38BDF8", nil, {
+ 		outline = INK,
+ 		palette = {
+-			g = GOLD,
+-			h = Color3.fromHex("#FACC15"),
+-			c = Color3.fromHex("#22D3EE"),
+-			v = Color3.fromHex("#6366F1"),
+-			p = Color3.fromHex("#EC4899"),
+-			w = Color3.fromHex("#FFFFFF"),
++			w = Color3.fromHex("#F8FAFC"),
++			g = Color3.fromHex("#FEF08A"),
++			m = Color3.fromHex("#6751A9"),
+ 		},
+-	}, true)
+-	local tail = {
+-		Pixel.hinge(
+-			part(-13, 16, {
+-				".vv..",
+-				".vv..",
+-				"vvv..",
+-				"pp...",
+-				"pp...",
+-				".pp..",
+-				".pp..",
+-				"..gg.",
+-				"..gg.",
+-			}),
+-			-6,
+-			18
+-		),
+-		Pixel.hinge(
+-			part(3, 16, {
+-				"..vv.",
+-				"..vv.",
+-				"..vvv",
+-				"...pp",
+-				"...pp",
+-				"..pp.",
+-				"..pp.",
+-				".gg..",
+-				".gg..",
+-			}),
+-			6,
+-			18
+-		),
+-		Pixel.hinge(
+-			part(-8, 17, {
+-				".vvvv.",
+-				".vvvv.",
+-				"..vvv.",
+-				"..vvv.",
+-				"...pp.",
+-				"...pp.",
+-				"...pp.",
+-				"..pp..",
+-				"..pp..",
+-				".gg...",
+-				".gg...",
+-			}),
+-			0,
+-			18
+-		),
+-	}
+-
+-	local upper: { Feathers.Wing } = {}
+-	local lower: { Feathers.Wing } = {}
++	}, "scanlines")
++	local wings: { Feathers.Wing } = {}
+ 	for _, side in { -1, 1 } do
+-		local suffix = if side < 0 then "Left" else "Right"
+-		local winglet = Feathers.wing(model, side * 10, 6, {
+-			span = BODY_SPAN * 0.75,
+-			rows = 2,
+-			side = side,
+-			palette = palette,
+-			glow = 0.25,
+-		})
+-		winglet.shoulder.Name = "LowerWing" .. suffix
+-		winglet.wrist.Name = "Wrist"
+-		table.insert(lower, winglet)
+-	end
+-	for _, side in { -1, 1 } do
+-		local suffix = if side < 0 then "Left" else "Right"
+-		local wing = Feathers.wing(model, side * 12, -7, {
+-			span = BODY_SPAN * 1.25,
+-			side = side,
+-			palette = palette,
+-			glow = 0.35,
+-		})
+-		wing.shoulder.Name = "UpperWing" .. suffix
+-		wing.wrist.Name = "Wrist"
+-		table.insert(upper, wing)
++		local wing = Feathers.wing(model, side * 11, -4, { span = 45, side = side, palette = WING_PALETTE })
++		wing.shoulder.Name = if side < 0 then "UpperWingLeft" else "UpperWingRight"
++		table.insert(wings, wing)
+ 	end
+ 
+-	part(-18, -10, {
+-		"..bbbbbbbb..",
+-		"..bbbbbbbb..",
+-		".bbbbgbbbbb.",
+-		".bbbbgbbbbb.",
+-		".bbbcwcbbbb.",
+-		".bbbcwcbbbb.",
+-		"..bbbbbbbb..",
+-		"..bbbbbbbb..",
+-		"...sssss....",
+-		"...sssss....",
+-		"....g.g.....",
++	local tail = Pixel.hinge(
++		part(-49, -10, {
++			".a..........",
++			"lal.........",
++			".lams.......",
++			"..ams.......",
++			"...ms.......",
++			"...sbb.....b",
++			"....sbbbbbbb",
++			"......ssbbb.",
++		}),
++		-20,
++		6
++	)
++	part(-22, 10, {
++		"bb..s..",
++		".bb.bs.",
++		".bbsbbs",
++		".mmsms.",
+ 	})
+-	part(-15, -32, {
+-		"..ll........",
+-		"..lll.......",
+-		"...lll......",
+-		"..ssssss....",
+-		"..ssssss....",
+-		".ssswassl...",
+-		".ssssaaallll",
+-		"..ssss...ll.",
+-		"..ssss......",
++	part(-27, -8, {
++		"...mmmmmmmml.....",
++		".mmbbbbbbbbllll..",
++		"mbbbbbbbbbbblll..",
++		"bbbbbsbbbbblllll.",
++		"bbbsbbbbbbblwlll.",
++		".bbssbbbbbbllwl..",
++		"..ssbsbbbbbbll...",
++		"...sssssbbbbb....",
+ 	})
+-	local crown = part(-16, -55, {
+-		".....h.....",
+-		".h...a...h.",
+-		".hhhhhhhhh.",
+-		"...ggggg...",
+-		"...ggggg...",
++	local paw = Pixel.hinge(
++		part(3, 7, {
++			"bb..ss.",
++			".bb..ss",
++			".bb..ss",
++			".bmmlms",
++			".mmsls.",
++		}),
++		10,
++		9
++	)
++	part(8, -31, {
++		"w..wl........",
++		".lwwll.......",
++		"..awllll.....",
++		"...lwwwwl....",
++		"..llwawwwgg..",
++		"..wlwaall.ggg",
++		".lllwwwlll.sg",
++		".lwllwll.....",
++		"..llwlll.....",
++		"...lll.......",
++		"....l........",
+ 	})
+ 
+-	local animate = Pixel.motion(function(t, energy, flinch, lift)
+-		local phase = t * 5.1
+-		for i, wing in upper do
+-			local orbit = phase + (i - 1) * 0.34
+-			Feathers.pose(wing, 5 + (8 + 15 * lift) * math.sin(orbit), 5 * math.sin(2 * orbit - 0.4), 0)
+-			Feathers.pose(
+-				lower[i],
+-				25 + (6 + 12 * lift) * math.sin(orbit - 0.6),
+-				4 * math.sin(2 * orbit + 0.25),
+-				0
+-			)
+-		end
+-		for i, plume in tail do
+-			local spread = if i == 3 then 0 else (3 - 2 * i) * 12
+-			plume.Rotation = spread + math.sin(phase * 0.54 - i * 0.68) * (3 + lift * 3)
+-		end
+-		crown.Position = UDim2.fromOffset(-16, -55 + math.sin(t * 2.1) * 2)
+-		model.Position = UDim2.fromOffset(0, math.sin(t * 2.1) * 1.8 * energy - 2 * lift + 3 * flinch)
+-		model.Rotation = math.sin(t * 1.6) * 2 - 4 * lift + 5 * flinch
+-	end, { model = model, crouch = 6, rise = 5, pitch = -5, stopPitch = 12 })
+-
++	local halo = part(11, -43, { ".....g.....", "aaa.gwg.aaa", ".....g....." }, 0.05)
+ 	return model,
+-		function(dt, state)
+-			if Screen.reduceMotion then
+-				animate(0, "idle")
+-			else
+-				animate(dt, state)
+-			end
+-		end,
+-		{ upper = upper, lower = lower }
++		Pixel.motion(function(t, energy, flinch, lift, _brake, flight)
++			Feathers.birdMotion(wings, t, lift, flight)
++			tail.Rotation = math.sin(t * 3.1 - 0.45) * (8 + 8 * lift)
++			paw.Rotation = math.sin(t * 3.1 + 0.55) * (4 + 5 * lift) - 10 * lift
++			halo.Position = UDim2.fromOffset(11, -43 + math.sin(t * 2.1) * 2)
++			model.Position = UDim2.fromOffset(0, math.sin(t * 2.1) * 1.8 * energy - 2 * lift + 3 * flinch)
++			model.Rotation = -4 * lift + 5 * flinch
++		end, { model = model, crouch = 6, rise = 5, pitch = -5, stopPitch = 12 })
+ end
+diff -ruN snap11/client/Mascots/BoneDragon.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/BoneDragon.luau
+--- snap11/client/Mascots/BoneDragon.luau	2026-12-02 16:49:59.693445100 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/BoneDragon.luau	2026-12-02 17:00:35.243858000 +0100
+@@ -1,19 +1,14 @@
+ --!strict
+ local Pixel = require(script.Parent.Pixel)
+ local Feathers = require(script.Parent.Parent.Spectacles.Feathers)
+-local Ui = require(script.Parent.Parent.Ui)
+ 
+ return function(parent: Instance): (Frame, Pixel.Animate)
+-	local model, part = Pixel.rig(parent, "#EFE7CF", "#A19B91", "#4DE8FF", "#286DC7", nil, nil, true)
++	local model, part = Pixel.rig(parent, "#EFE7CF", "#A19B91", "#4DE8FF", "#286DC7", nil, nil, "scanlines")
+ 
+ 	local wings = {
+-		Feathers.bone(model, -7, -12, { span = 32, side = -1, glow = 0.35 }),
+-		Feathers.bone(model, 7, -12, { span = 32, side = 1, glow = 0.35 }),
++		Feathers.bone(model, -7, -12, { span = 45, side = -1, glow = 0.35 }),
++		Feathers.bone(model, 7, -12, { span = 45, side = 1, glow = 0.35 }),
+ 	}
+-	local wingScales: { UIScale } = {}
+-	for i, wing in wings do
+-		wingScales[i] = Ui.make("UIScale", { Parent = wing.shoulder })
+-	end
+ 	local tail = Pixel.hinge(
+ 		part(-36, -1, {
+ 			"......b.b...",
+@@ -37,16 +32,6 @@
+ 	tip.Parent = tail
+ 	tip.Position = UDim2.fromOffset(-20, 5)
+ 
+-	local farClaw = Pixel.hinge(
+-		part(0, 2, {
+-			".ss...",
+-			"..ss..",
+-			"...ss.",
+-			"...ss.",
+-		}),
+-		3,
+-		3
+-	)
+ 	part(-18, -10, {
+ 		"...b..b..b......",
+ 		"..bbbbbbbbbbb...",
+@@ -66,14 +51,7 @@
+ 		-1,
+ 		4
+ 	)
+-	part(6, -25, {
+-		"...bb..",
+-		"...bb..",
+-		"..bbb..",
+-		"..bbb..",
+-		".bbbb..",
+-		".bbbb..",
+-	})
++	part(9, -22, { "..bb.", ".bb..", "bbb.." })
+ 	local skull = Pixel.hinge(
+ 		part(13, -38, {
+ 			".b...b.....",
+@@ -86,8 +64,8 @@
+ 			"..bbbbsssb.",
+ 			"...b.b.b...",
+ 		}),
+-		13,
+-		-18
++		15,
++		-19
+ 	)
+ 	local jaw = Pixel.hinge(
+ 		part(15, -17, {
+@@ -99,8 +77,9 @@
+ 		18,
+ 		-15
+ 	)
++	jaw.Name = "Jaw"
+ 	jaw.Parent = skull
+-	jaw.Position = UDim2.fromOffset(5, 3)
++	jaw.Position = UDim2.fromOffset(3, 4)
+ 
+ 	local function pose(t: number, flinch: number, lift: number, flight: Pixel.FlightPose?)
+ 		local phase = t * (1.7 + lift * 1.1)
+@@ -110,13 +89,11 @@
+ 		skull.Rotation = math.sin(phase + 0.55) * 5 + flinch * 7 - lift * 7
+ 		jaw.Rotation = 8 + math.sin(phase * 1.65) * 4 + lift * 14 + flinch * 10
+ 		claw.Rotation = -wave * 9 - lift * 19
+-		farClaw.Rotation = math.sin(phase - 0.5) * 8 - lift * 14
+ 		local cycle = if flight then flight.phase * math.pi * 2 else 0
+ 		local power = if flight then flight.power else 0
+ 		local stroke = -math.cos(cycle) * power
+ 		local lag = -math.cos(cycle - math.pi * 0.24) * power
+-		for i, wing in wings do
+-			wingScales[i].Scale = 1 + lift * 35 / 32
++		for _, wing in wings do
+ 			Feathers.pose(wing, lift * 2 + 26 * stroke, lift * 5 + 17 * lag, lift * (1 + lag) * 0.5)
+ 		end
+ 	end
+diff -ruN snap11/client/Mascots/FlyingSquirrel.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/FlyingSquirrel.luau
+--- snap11/client/Mascots/FlyingSquirrel.luau	2026-12-02 16:49:59.668433400 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/FlyingSquirrel.luau	2026-12-02 16:59:16.190250500 +0100
+@@ -24,27 +24,7 @@
+ }
+ 
+ return function(parent: Instance): (Frame, Pixel.Animate)
+-	local model, part = Pixel.rig(parent, "#A96239", "#774735", "#E3A66A", "#CE8754")
+-
+-	local tail = Pixel.hinge(
+-		part(-47, 12, {
+-			"..llw...........",
+-			".lwwll..........",
+-			"lwwllbl.........",
+-			"lwlbbbbb........",
+-			"llbbbbbbbs......",
+-			".lbbblbbbbs.....",
+-			"..lbbllbbbbs....",
+-			"...lbbblbbbbs...",
+-			"....slbbbbbbbs..",
+-			".....ssbbbbbbbs.",
+-			".......ssbbbbbbs",
+-			".........sssbbbs",
+-			"...........sssss",
+-		}),
+-		-3,
+-		29
+-	)
++	local model, part = Pixel.rig(parent, "#A96239", "#774735", "#E3A66A", "#CE8754", 0.78, nil, "scanlines")
+ 
+ 	local leftRows: { string } = {}
+ 	for i, row in RIGHT_MEMBRANE do
+@@ -55,16 +35,22 @@
+ 	local leftSpan: UIScale = Ui.make("UIScale", { Parent = left })
+ 	local rightSpan: UIScale = Ui.make("UIScale", { Parent = right })
+ 
+-	part(-12, -4, {
+-		"..sbbbs..",
+-		".bllllbs.",
+-		"bllwwllbs",
+-		"bllwwllbs",
+-		"bllwllbbs",
+-		".blwlbbs.",
+-		".bbbbbs..",
+-		"..bbbs...",
+-		"...ss....",
++	-- The belly and the curled tail share the same silhouette.
++	part(-39, -4, {
++		"...........sbbbs..",
++		"..........bllllbs.",
++		".........bllwwllbs",
++		".........bllwwllbs",
++		".........bllwllbbs",
++		".........bllwlbbs.",
++		"..lwl....blbbbbs..",
++		".lwlbb...lbbbs....",
++		"lwlbbbl.lbbs......",
++		"llbbbbllbbbs......",
++		".lbbbbbbbbbs......",
++		"..lbbbbsbbs.......",
++		"...sbbssbs........",
++		"....sssss.........",
+ 	})
+ 	local head = Pixel.hinge(
+ 		part(-15, -26, {
+@@ -94,7 +80,6 @@
+ 			left.Rotation, right.Rotation = -flare + billow, flare - billow
+ 			leftSpan.Scale = 1 + 0.045 * lift + 0.035 * wave + 0.1 * brake
+ 			rightSpan.Scale = 1 + 0.045 * lift - 0.035 * wave + 0.1 * brake
+-			tail.Rotation = -11 * lift - 11 * bank
+ 			head.Rotation = 4 * lift - bank * 2
+ 		end, { model = model, crouch = 4, rise = 8, pitch = -13, stopPitch = 24 })
+ end
+diff -ruN snap11/client/Mascots/GoldenEagle.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/GoldenEagle.luau
+--- snap11/client/Mascots/GoldenEagle.luau	2026-12-02 16:49:59.695444900 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/GoldenEagle.luau	2026-12-02 16:53:31.100133500 +0100
+@@ -5,7 +5,7 @@
+ return function(parent: Instance): (Frame, Pixel.Animate)
+ 	local model, part = Pixel.rig(parent, "#B17A44", "#664538", "#E2AF58", "#D69044", 1.2)
+ 
+-	local wings = Feathers.birdPair(model, "GoldenEagle", 6, -6, 22)
++	local wings = Feathers.birdPair(model, "GoldenEagle", 6, -6, 32)
+ 	part(-14, -3, { "..ssss....", "ssbbbbss..", ".bbbbbbss.", "....bss...", ".....g.gg." })
+ 	part(0, -17, {
+ 		"...ll..",
+@@ -17,12 +17,10 @@
+ 	})
+ 
+ 	return model,
+-		Pixel.motion(function(t, energy, flinch, lift)
++		Pixel.motion(function(t, energy, flinch, lift, _brake, flight)
+ 			local bob = math.sin(t * 1.8) * 2.4 * energy
+ 			model.Position = UDim2.fromOffset(0, bob - 5 * lift + 4 * flinch)
+-			for _, wing in wings do
+-				Pixel.fade(wing.shoulder, lift)
+-			end
++			Feathers.birdMotion(wings, t, lift, flight)
+ 			model.Rotation = math.sin(t * 1.6) * 3 - lift * 9 + flinch * 10
+ 		end, { model = model, crouch = 6, rise = 4, pitch = -4, stopPitch = 13 })
+ end
+diff -ruN snap11/client/Mascots/Macaw.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/Macaw.luau
+--- snap11/client/Mascots/Macaw.luau	2026-12-02 16:49:59.696444300 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/Macaw.luau	2026-12-02 16:53:31.094063100 +0100
+@@ -6,16 +6,14 @@
+ return function(parent: Instance): (Frame, Pixel.Animate)
+ 	local model, part = Pixel.rig(parent, "#D8352A", "#2F64C8", "#F2C230", "#3FA34D", 1.5)
+ 
+-	local wings = Feathers.birdPair(model, "Macaw", 6, -6, 20)
++	local wings = Feathers.birdPair(model, "Macaw", 6, -6, 27)
+ 	local tail = Pixel.hinge(part(-6, 9, { ".bs", ".bs", "bs.", "bs.", "s..", "s.." }), 0, 9)
+ 	part(-9, -6, { ".bbbb.", "bbbbbb", "bbbbbb", ".bbbb." })
+ 	local head = part(0, -18, { ".bbb..", "bwwkb.", "bbwwkk", "..bbkk", "....k." })
+ 
+ 	return model,
+-		Pixel.motion(function(t, _energy, flinch, lift)
+-			for _, wing in wings do
+-				Pixel.fade(wing.shoulder, lift)
+-			end
++		Pixel.motion(function(t, _energy, flinch, lift, _brake, flight)
++			Feathers.birdMotion(wings, t, lift, flight)
+ 			tail.Rotation = math.sin(t * 1.3) * 5 + lift * 10
+ 			head.Position = UDim2.fromOffset(0, -18 + math.round(math.sin(t * 2.2)) + flinch * 2)
+ 		end, { model = model, crouch = 6, rise = 6, pitch = -8, stopPitch = 17 })
+diff -ruN snap11/client/Mascots/NoillirkPrime.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/NoillirkPrime.luau
+--- snap11/client/Mascots/NoillirkPrime.luau	2026-12-02 16:49:59.662469300 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/NoillirkPrime.luau	2026-12-02 16:59:16.187253300 +0100
+@@ -1,73 +1,88 @@
+ --!strict
+ local Pixel = require(script.Parent.Pixel)
+-local Kit = require(script.Parent.Parent.Spectacles.Kit)
+-local Art = require(script.Parent.Parent.World.Art)
++local Feathers = require(script.Parent.Parent.Spectacles.Feathers)
+ 
+ return function(parent: Instance): (Frame, Pixel.Animate)
+-	local model, part = Pixel.rig(parent, "#51449D", "#251C58", "#FACC15", "#38BDF8", nil, nil, true)
++	local model, part = Pixel.rig(parent, "#312E81", "#1E1B4B", "#BAE6FD", "#38BDF8", nil, {
++		outline = Color3.fromHex("#0B101B"),
++		palette = { w = Color3.fromHex("#F8FAFC"), g = Color3.fromHex("#FACC15") },
++	}, "scanlines")
++	local wings = Feathers.birdPair(model, "NoillirkPrime", 10, -5)
+ 
+-	local mantle = Pixel.hinge(
+-		part(-30, -8, {
+-			"......llggggll......",
+-			"....llbbbbbbbbll....",
+-			"...lbbbbbbbbbbbl...",
+-			"..lbbbbssssbbbbl..",
+-			"..lbbbbssssbbbbl..",
+-			".lbbbbgbssbgbbbbl.",
+-			".lbbbbgbssbgbbbbl.",
+-			"lbbbbbbssssbbbbbbl",
+-			"lbbbbbbss..ssbbbbl",
+-			"llllsss......sssllll",
+-			".gs..............sg.",
++	local tail = Pixel.hinge(
++		part(-40, 1, {
++			".....lbbb.",
++			"..lbbsbbb.",
++			"lbbbssww..",
++			"bbslll....",
++			"lll.......",
+ 		}),
+-		0,
+-		-8
++		-15,
++		6
++	)
++	local fluke = Pixel.hinge(
++		part(-55, -8, {
++			"a........",
++			"aa.......",
++			"lba......",
++			".lbbl....",
++			"..bbbbbbb",
++			"...lbbbl.",
++			"..llws...",
++			".awls....",
++			"a........",
++		}),
++		-37,
++		9
+ 	)
+-	part(-21, -22, {
+-		"..ll.......ll..",
+-		".lbbllgggllbbl.",
+-		".lbbllgggllbbl.",
+-		"..bbbbbbbbbbb..",
+-		".lbbwbbbbkwbbl.",
+-		".lbbkbbbbkkbbl.",
+-		".lbbbbgbbbbbbl.",
+-		"..bbbbwgwbbbb..",
+-		"...ggggggggg...",
+-		"....lllalll....",
+-		"....lllalll....",
+-		"......ggg......",
+-	})
+-	local crown = part(-16, -42, {
+-		".....w.....",
+-		"l...lll...l",
+-		"ll..lll..ll",
+-		".lllllllg.",
+-		".llggglll.",
+-		"..lllllll..",
+-	})
+-	Art.box(crown, 13, 10, 5, 5, Color3.fromHex("#EC4899")).Rotation = 45
++	fluke.Parent = tail
++	fluke.Position = UDim2.fromOffset(-22, 3)
+ 
+-	local beams: { Frame } = {}
+-	if parent.Name == "StageBody" then
+-		for i = -1, 1 do
+-			local ray = Kit.soft(crown, 16 + i * 13, -8, 5, 24, Color3.new(1, 1, 1), 0.46)
+-			ray.Rotation = i * 34
+-			local gradient = Kit.gradient(ray, Color3.fromHex("#EC4899"), Color3.fromHex("#FFF0A3"), 90)
+-			gradient.Transparency = NumberSequence.new(1, 0)
+-			table.insert(beams, ray)
+-		end
+-	end
++	local coils = Pixel.hinge(
++		part(-24, -13, {
++			"......a...a........",
++			"....aabllbblla.....",
++			"....blblbbbbbbll...",
++			"...blbbbbsbbbbbbb..",
++			"..bbbbbsbbbsbbbbbl.",
++			".bbbbssbbbsbbbbbll.",
++			"bbbbbssblbbbbbbllw.",
++			"bbbsslllllwwwwwww..",
++			".sllllwwwwwwwwll...",
++			"...lllllll.........",
++		}),
++		0,
++		3
++	)
++	local head = Pixel.hinge(
++		part(10, -31, {
++			".g..g.......",
++			".gg.gg......",
++			"..gbgbbl....",
++			".wlbbbbbb...",
++			".wblbwabb...",
++			"wlbbbaabbb..",
++			".wbbbbbbbsbb",
++			".lbbbbbllll.",
++			"..lwlllllww.",
++			"..wwwllll...",
++			".wlwl.......",
++			"..l.........",
++		}),
++		20,
++		-5
++	)
+ 
+-	local function pose(t: number, energy: number, flinch: number, lift: number)
+-		local bob = math.sin(t * 1.9) * 2.4 * energy
+-		model.Position = UDim2.fromOffset(0, bob - lift * 4 + flinch * 4)
+-		model.Rotation = flinch * 7 - lift * 4
+-		mantle.Rotation = math.sin(t * 2.7 - 0.65) * 6 * energy
+-		crown.Position = UDim2.fromOffset(-16, -42 - math.sin(t * 2.4) * 3 - lift * 4)
+-		crown.Rotation = math.sin(t * 1.85) * 7
+-		for i, ray in beams do
+-			ray.BackgroundTransparency = 0.42 + 0.18 * math.sin(t * 2.4 + i)
+-		end
+-	end
+-	return model, Pixel.motion(pose, { model = model, crouch = 7, rise = 7, pitch = -7, stopPitch = 13 })
++	return model,
++		Pixel.motion(function(t, _energy, flinch, lift, _brake, flight, clock)
++			local phase = clock * 1.1 * math.pi * 2
++			local amplitude = 0.55 + 0.45 * lift
++			Feathers.birdMotion(wings, t, lift, flight)
++			coils.Rotation = 5 * math.sin(phase) * amplitude
++			head.Rotation = 7 * math.sin(phase + 0.55) * amplitude
++			tail.Rotation = 14 * math.sin(phase - 0.75) * amplitude
++			fluke.Rotation = 23 * math.sin(phase - 1.55) * amplitude
++			model.Position = UDim2.fromOffset(0, math.sin(phase) * 2.5 - 3 * lift + 4 * flinch)
++			model.Rotation = -5 * lift + 7 * flinch
++		end, { model = model, crouch = 4, rise = 5, pitch = -5, stopPitch = 10 })
+ end
+diff -ruN snap11/client/Mascots/Owl.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/Owl.luau
+--- snap11/client/Mascots/Owl.luau	2026-12-02 16:49:59.697953800 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/Owl.luau	2026-12-02 16:53:31.096064200 +0100
+@@ -7,7 +7,7 @@
+ return function(parent: Instance): (Frame, Pixel.Animate)
+ 	local model, part = Pixel.rig(parent, "#8A6440", "#5A3E27", "#E9D9B8", "#F2B134")
+ 
+-	local wings = Feathers.birdPair(model, "Owl", 9, -4, 18)
++	local wings = Feathers.birdPair(model, "Owl", 9, -4, 25)
+ 	part(-14, -21, { "s.......s", "ss.....ss" })
+ 	part(-14, -15, {
+ 		".bbbbbbb.",
+@@ -24,10 +24,8 @@
+ 	local lids = part(-14, -12, { "bbb...bbb" })
+ 
+ 	return model,
+-		Pixel.motion(function(t, _energy, flinch, lift)
+-			for _, wing in wings do
+-				Pixel.fade(wing.shoulder, lift)
+-			end
++		Pixel.motion(function(t, _energy, flinch, lift, _brake, flight)
++			Feathers.birdMotion(wings, t, lift, flight)
+ 			lids.Visible = t % 4.2 < 0.16 or flinch > 0
+ 		end, { model = model, crouch = 4, rise = 3, pitch = -3, stopPitch = 8 })
+ end
+diff -ruN snap11/client/Mascots/Phoenix.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/Phoenix.luau
+--- snap11/client/Mascots/Phoenix.luau	2026-12-02 16:49:59.671479300 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/Phoenix.luau	2026-12-02 16:53:31.127677600 +0100
+@@ -1,33 +1,20 @@
+ --!strict
+ -- Phoenix (SKY HIGH): original long-winged firebird, swept coral crest, layered orange/gold feathers.
+ local Pixel = require(script.Parent.Pixel)
++local Feathers = require(script.Parent.Parent.Spectacles.Feathers)
+ 
+ return function(parent: Instance): (Frame, Pixel.Animate)
+ 	local model, part = Pixel.rig(parent, "#F06A2A", "#B8321E", "#FFD15A", "#FF4D8D", 1.5, nil, true)
+ 
+-	local left = part(-36, -15, {
+-		"......ggll",
+-		"...ggllbbb",
+-		"ggllbbbbbs",
+-		"..llbbbss.",
+-		"....bss...",
+-	})
+-	local right = part(6, -15, {
+-		"llgg......",
+-		"bbbllgg...",
+-		"sbbbbbllgg",
+-		".ssbbbll..",
+-		"...ssb....",
+-	})
++	local wings = Feathers.birdPair(model, "Phoenix", 6, -7)
+ 	local flames = part(-6, 6, { ".lal.", "llaal", ".lal.", "..a.." }, 0.15)
+ 	local flamePixels = flames:GetChildren()
+ 	part(-12, -8, { "..bbbb..", ".bbllbb.", "bbbllbbb", "bbllllbb", ".bbbbbb.", "..bbbb.." })
+ 	local crest = part(-3, -21, { "a.a..", ".aaa.", "..bb.", ".bkbg", "..bbg" })
+ 
+ 	return model,
+-		Pixel.motion(function(t, _energy, flinch, lift)
+-			Pixel.fade(left, lift)
+-			Pixel.fade(right, lift)
++		Pixel.motion(function(t, _energy, flinch, lift, _brake, flight)
++			Feathers.birdMotion(wings, t, lift, flight)
+ 			flames.Position = UDim2.fromOffset(-6, 6 + math.sin(t * 8) * (1 + lift))
+ 			local transparency = 0.1 + 0.3 * (0.5 + 0.5 * math.sin(t * 11))
+ 			for _, pixel in flamePixels do
+diff -ruN snap11/client/Mascots/Pixel.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/Pixel.luau
+--- snap11/client/Mascots/Pixel.luau	2026-12-02 16:49:59.662469300 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/Pixel.luau	2026-12-02 17:02:54.475232600 +0100
+@@ -25,21 +25,80 @@
+ end
+ 
+ type FadePixel = { frame: Frame, base: number }
+-type FadeLayer = { pixels: { FadePixel }, used: boolean, amount: number? }
++type FadeStroke = { stroke: UIStroke, base: number }
++type FadeLayer = { pixels: { FadePixel }, strokes: { FadeStroke }, used: boolean, amount: number? }
+ local fadeLayers = setmetatable({} :: { [Instance]: FadeLayer? }, { __mode = "k" })
+ 
+ local function cacheLayer(layer: Instance): FadeLayer
+ 	local pixels: { FadePixel } = {}
++	local strokes: { FadeStroke } = {}
+ 	for _, child in layer:GetDescendants() do
+ 		if child:IsA("Frame") then
+ 			table.insert(pixels, { frame = child, base = child.BackgroundTransparency })
++		elseif child:IsA("UIStroke") then
++			table.insert(strokes, { stroke = child, base = child.Transparency })
+ 		end
+ 	end
+-	local cached = { pixels = pixels, used = false }
++	local cached = { pixels = pixels, strokes = strokes, used = false }
+ 	fadeLayers[layer] = cached
+ 	return cached
+ end
+ 
++-- A scanline packs both color and gaps into the gradient. Long runs are split
++-- before they reach the engine's 20-key limit.
++local function packedRow(
++	parent: Frame,
++	row: number,
++	pattern: string,
++	palette: { [string]: Color3 },
++	alpha: number
++)
++	for first, span in string.gmatch(pattern, "()([^.].*)") do
++		local last = #span
++		while span:sub(last, last) == "." do
++			last -= 1
++		end
++		local start = 1
++		while start <= last do
++			local stop, changes = start + 1, 0
++			while stop <= last do
++				if span:sub(stop, stop) ~= span:sub(stop - 1, stop - 1) then
++					changes += 1
++					if changes == 10 then
++						break
++					end
++				end
++				stop += 1
++			end
++			local width = stop - start
++			local fill =
++				Art.box(parent, (first + start - 2) * 3, (row - 1) * 3, width * 3, 3, Color3.new(1, 1, 1))
++			fill.BackgroundTransparency = alpha
++			local colors: { ColorSequenceKeypoint } = {}
++			local opacity: { NumberSequenceKeypoint } = {}
++			local function key(at: number, glyph: string)
++				table.insert(colors, ColorSequenceKeypoint.new(at, palette[glyph] or Color3.new()))
++				table.insert(opacity, NumberSequenceKeypoint.new(at, if glyph == "." then 1 else 0))
++			end
++			key(0, span:sub(start, start))
++			for i = start + 1, stop - 1 do
++				local before, after = span:sub(i - 1, i - 1), span:sub(i, i)
++				if before ~= after then
++					local at = (i - start) / width
++					key(at - 0.001, before)
++					key(at, after)
++				end
++			end
++			key(1, span:sub(stop - 1, stop - 1))
++			Ui.make("UIGradient", {
++				Color = ColorSequence.new(colors),
++				Transparency = NumberSequence.new(opacity),
++				Parent = fill,
++			})
++			start = stop
++		end
++	end
++end
+ function Pixel.rig(
+ 	parent: Instance,
+ 	body: string,
+@@ -48,7 +107,7 @@
+ 	accent: string,
+ 	scale: number?,
+ 	style: { palette: { [string]: Color3 }, outline: Color3 }?,
+-	compact: boolean?
++	compact: (boolean | "scanlines")?
+ )
+ 	local model = Screen.frame(parent, { Size = UDim2.fromOffset(1, 1) })
+ 	if scale then
+@@ -94,7 +153,8 @@
+ 		end
+ 		-- Opaque parts get a 1 px black silhouette: every run's outline is drawn first so neighbouring
+ 		-- rows never cut lines through the fill. Translucent parts (flames, glows) stay soft.
+-		for pass = if alpha then 2 else 1, 2 do
++		local packed = compact == "scanlines"
++		for pass = if alpha then 2 else 1, if packed then 1 else 2 do
+ 			for row, pattern in rows do
+ 				local col = 1
+ 				while col <= #pattern do
+@@ -128,6 +188,11 @@
+ 		for _, run in runs do
+ 			Art.box(layer, run.x, run.y, run.width, run.height, run.tint).BackgroundTransparency = alpha or 0
+ 		end
++		if packed then
++			for row, pattern in rows do
++				packedRow(layer, row, pattern, palette, alpha or 0)
++			end
++		end
+ 		cacheLayer(layer)
+ 		return layer
+ 	end
+@@ -158,6 +223,9 @@
+ 	for _, pixel in cached.pixels do
+ 		pixel.frame.BackgroundTransparency = pixel.base + (1 - pixel.base) * alpha
+ 	end
++	for _, edge in cached.strokes do
++		edge.stroke.Transparency = edge.base + (1 - edge.base) * alpha
++	end
+ end
+ 
+ -- Capture the layers the builder fades after applying its static idle pose.
+@@ -179,10 +247,10 @@
+ -- pose(phase, energy, flinch, lift): lift eases 0 -> 1 while climbing or cheering so each mascot can
+ -- play its own ascent pose without a hard snap.
+ function Pixel.motion(
+-	pose: (number, number, number, number, number, FlightPose?) -> (),
++	pose: (number, number, number, number, number, FlightPose?, number) -> (),
+ 	bodyFlight: BodyFlight?
+ ): Animate
+-	local phase, lift = 0, 0
++	local phase, lift, clock = 0, 0, 0
+ 	local model = if bodyFlight then bodyFlight.model else nil
+ 	local basePosition: UDim2? = nil
+ 	local baseRotation = 0
+@@ -193,7 +261,7 @@
+ 		end
+ 		local climbing = state == "climb"
+ 		if model and dt == 0 and (state == "idle" or climbing) then
+-			pose(0, 1, 0, if climbing then 1 else 0, 0, nil)
++			pose(0, 1, 0, if climbing then 1 else 0, 0, nil, 0)
+ 			return
+ 		end
+ 		local energy = if state == "cheer"
+@@ -202,6 +270,7 @@
+ 			elseif state == "pop" then 0.45
+ 			else 1
+ 		phase += dt * energy
++		clock += dt
+ 		local target = if climbing or state == "cheer" then 1 else 0
+ 		lift += (target - lift) * (1 - math.exp(-dt * 6))
+ 		local parent = if model then model.Parent else nil
+@@ -213,7 +282,8 @@
+ 			if state == "pop" then 1 else 0,
+ 			if flight then flight.lift else lift,
+ 			if flight then flight.brake else 0,
+-			flight
++			flight,
++			clock
+ 		)
+ 		if model and bodyFlight and flight then
+ 			basePosition, baseRotation = model.Position, model.Rotation
+diff -ruN snap11/client/Mascots/PrismOwl.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/PrismOwl.luau
+--- snap11/client/Mascots/PrismOwl.luau	2026-12-02 16:49:59.651952400 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/PrismOwl.luau	2026-12-02 17:02:48.003888900 +0100
+@@ -3,9 +3,9 @@
+ local Feathers = require(script.Parent.Parent.Spectacles.Feathers)
+ 
+ return function(parent: Instance): (Frame, Pixel.Animate)
+-	local model, part = Pixel.rig(parent, "#8871CC", "#4E478E", "#DBAEFF", "#82F2E9", 1.15)
++	local model, part = Pixel.rig(parent, "#8871CC", "#4E478E", "#DBAEFF", "#82F2E9", 1.15, nil, "scanlines")
+ 
+-	local wings = Feathers.birdPair(model, "PrismOwl", 7, 0, 18)
++	local wings = Feathers.birdPair(model, "PrismOwl", 7, 0, 27)
+ 	part(-12, -15, {
+ 		"l......a.",
+ 		"bl....al.",
+@@ -21,12 +21,10 @@
+ 	part(-3, 11, { "l..a", ".a.." }, 0.42)
+ 
+ 	return model,
+-		Pixel.motion(function(t, energy, flinch, lift)
++		Pixel.motion(function(t, energy, flinch, lift, _brake, flight)
+ 			local bob = math.sin(t * 2.7) * 2 * energy
+ 			model.Position = UDim2.fromOffset(0, bob - 4 * lift + 4 * flinch)
+-			for _, wing in wings do
+-				Pixel.fade(wing.shoulder, lift)
+-			end
++			Feathers.birdMotion(wings, t, lift, flight)
+ 			shard.Position = UDim2.fromOffset(-22, -4 + 2 * math.sin(t * 3) - lift * 4)
+ 			shard.Rotation = math.sin(t * 2) * 15
+ 			model.Rotation = 7 * flinch
+diff -ruN snap11/client/Mascots/SkyDragon.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/SkyDragon.luau
+--- snap11/client/Mascots/SkyDragon.luau	2026-12-02 16:49:59.656458300 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/SkyDragon.luau	2026-12-02 17:01:50.629117600 +0100
+@@ -1,36 +1,83 @@
+ --!strict
+ local Pixel = require(script.Parent.Pixel)
+ 
++local WAVE = 1.3 * math.pi * 2
++
+ return function(parent: Instance): (Frame, Pixel.Animate)
+-	local model, part = Pixel.rig(parent, "#56B786", "#366F68", "#B1EDAF", "#F3CB70")
++	local model, part = Pixel.rig(parent, "#56B786", "#366F68", "#B1EDAF", "#F3CB70", nil, nil, "scanlines")
++	local tail = Pixel.hinge(
++		part(-32, -7, {
++			"....bb..",
++			"..bblbb.",
++			".bllbbbs",
++			"bbbsbs..",
++			"ss......",
++		}),
++		-11,
++		1
++	)
++	local tip = Pixel.hinge(
++		part(-41, -17, {
++			"a.....",
++			".ab...",
++			"..blb.",
++			"...lbb",
++			"....bb",
++		}),
++		-30,
++		2
++	)
++	tip.Parent = tail
++	tip.Position = UDim2.fromOffset(-19, 1)
+ 
+-	local tail = part(-23, -15, { "a.......", ".ab.....", "..blb...", "...bbb..", "....bb.." })
+-	part(-19, -6, {
+-		"...l........l..",
+-		"..bb.......lbl.",
+-		".bbs..a....bbl.",
+-		".bs..bbb...bba.",
+-		".bs.bbsbbbbls..",
+-		".bbbb...lbbbs..",
+-		"..ss......ss...",
+-	})
+-	part(5, -20, {
+-		"a..a..a..",
+-		".ababb...",
+-		"..blblal.",
+-		".ablkblll",
+-		"..bbbbbaa",
+-		"...ssaa..",
+-		"....a....",
+-	})
+-	local whisker = part(19, -6, { ".....a", "..aaa.", "aa...." })
++	local rear = Pixel.hinge(part(-17, 5, { "bbs.", ".bs.", ".ba.", "..aa" }), -12, 7)
++	local body = Pixel.hinge(
++		part(-21, -9, {
++			"....l.......l...",
++			"..lbl.....llbl..",
++			".blbl....lbbbl..",
++			"bbbbbbbllbbbba..",
++			".bsbbbbbabbbs...",
++			"..ssbbbabbbs....",
++			"....ssass.......",
++		}),
++		0,
++		0
++	)
++	local fore = Pixel.hinge(part(3, 4, { "bl..", ".bl.", "..ba", "...a" }), 7, 7)
++	local head = Pixel.hinge(
++		part(9, -27, {
++			"a..a..a..",
++			".ababb...",
++			"..blblal.",
++			".ablkblll",
++			"..bbbbbaa",
++			"...ssaa..",
++			"....a....",
++		}),
++		14,
++		-9
++	)
++	local whisker = Pixel.hinge(part(28, -12, { ".....a", "..aaa.", "aa...." }), 27, -5)
++	whisker.Parent = head
++	whisker.Position = UDim2.fromOffset(13, 4)
++	tail.Parent, rear.Parent, fore.Parent, head.Parent = body, body, body, body
+ 
+ 	return model,
+-		Pixel.motion(function(t, energy, flinch, lift)
+-			local bob = math.sin(t * 2.5) * 2.5 * energy
+-			model.Position = UDim2.fromOffset(0, bob - 5 * lift + 4 * flinch)
+-			tail.Rotation = math.sin(t * 3.5) * 9
+-			whisker.Rotation = math.sin(t * 4) * 8
+-			model.Rotation = math.sin(t * 2.3) * 4 - 9 * lift + 12 * flinch
+-		end, { model = model, crouch = 5, rise = 5, pitch = -6, stopPitch = 16 })
++		Pixel.motion(function(_, _energy, flinch, lift, _brake, _flight, clock)
++			local phase = clock * WAVE
++			local amplitude = 0.4 + lift * 0.6
++			local function bend(distance: number): number
++				return math.sin(phase - distance) * amplitude
++			end
++			model.Position = UDim2.fromOffset(0, bend(0) * 3 - 2 * lift + 4 * flinch)
++			model.Rotation = 8 * flinch - 4 * lift
++			body.Rotation = 7 * bend(0)
++			head.Rotation = 8 * bend(-0.6) - 3 * lift
++			whisker.Rotation = 6 * bend(-1)
++			fore.Rotation = 10 * bend(-0.35)
++			rear.Rotation = 10 * bend(0.55)
++			tail.Rotation = 16 * bend(0.85)
++			tip.Rotation = 25 * bend(1.65)
++		end, { model = model, crouch = 3, rise = 4, pitch = -3, stopPitch = 9 })
+ end
+diff -ruN snap11/client/Mascots/StarAngler.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/StarAngler.luau
+--- snap11/client/Mascots/StarAngler.luau	2026-12-02 16:49:59.658463800 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/StarAngler.luau	2026-12-02 16:59:16.190250500 +0100
+@@ -9,7 +9,7 @@
+ local CENTER = Vector2.new(0.5, 0.5)
+ 
+ return function(parent: Instance): (Frame, Pixel.Animate)
+-	local model, part = Pixel.rig(parent, "#6650AE", "#382667", "#AE95DC", "#80F1F1", nil, nil, true)
++	local model, part = Pixel.rig(parent, "#6650AE", "#382667", "#AE95DC", "#80F1F1", 1.08, nil, "scanlines")
+ 	local tail = Pixel.hinge(
+ 		part(-40, -17, {
+ 			"a........",
+diff -ruN snap11/client/Mascots/Stork.luau /c/MONEY/NoillirkRoblox/app/src/client/Mascots/Stork.luau
+--- snap11/client/Mascots/Stork.luau	2026-12-02 16:49:59.648430300 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Mascots/Stork.luau	2026-12-02 16:53:31.097134400 +0100
+@@ -6,7 +6,7 @@
+ 	local model, part = Pixel.rig(parent, "#FDF0E1", "#7384A3", "#FFFFFF", "#EE8B64", 1.2)
+ 
+ 	part(-24, 6, { "aa.......", ".aa......", "..aaaaaaa", ".....aa.." })
+-	local wings = Feathers.birdPair(model, "Stork", 8, -7, 23)
++	local wings = Feathers.birdPair(model, "Stork", 8, -7, 34)
+ 	part(-16, -14, {
+ 		"........ll...",
+ 		".......lbklaa",
+@@ -20,12 +20,10 @@
+ 	local bundle = part(12, 6, { "..a..", ".ala.", "ablla", ".aba." })
+ 
+ 	return model,
+-		Pixel.motion(function(t, energy, flinch, lift)
++		Pixel.motion(function(t, energy, flinch, lift, _brake, flight)
+ 			local bob = math.sin(t * 2.1) * 2 * energy
+ 			model.Position = UDim2.fromOffset(0, bob - 4 * lift + 3 * flinch)
+-			for _, wing in wings do
+-				Pixel.fade(wing.shoulder, lift)
+-			end
++			Feathers.birdMotion(wings, t, lift, flight)
+ 			bundle.Rotation = math.sin(t * 3) * 12 + lift * 12
+ 			model.Rotation = -5 * lift + flinch * 6
+ 		end, { model = model, crouch = 7, rise = 5, pitch = -3, stopPitch = 9 })
+diff -ruN snap11/client/RoomPanel.luau /c/MONEY/NoillirkRoblox/app/src/client/RoomPanel.luau
+--- snap11/client/RoomPanel.luau	2026-12-02 16:49:59.497939700 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/RoomPanel.luau	2026-12-02 17:04:39.217286000 +0100
+@@ -7,6 +7,7 @@
+ local SocialService = game:GetService("SocialService")
+ local Shared = game:GetService("ReplicatedStorage").Shared
+ local Catalog = require(Shared.Catalog)
++local Config = require(Shared.Config)
+ local Theme = require(Shared.Theme)
+ local Banner = require(script.Parent.Banner)
+ local Emotes = require(script.Parent.Emotes)
+@@ -24,35 +25,18 @@
+ 	emoteLabel: string,
+ 	emoteSerial: number,
+ 	mascot: string?,
+-	aura: Frame,
+-	edge: UIStroke,
+-	pulse: Frame,
++	badge: Frame,
++	holder: Frame,
++	tint: Color3,
+ }
+ 
+ local function makeRow(parent: GuiObject, climber: Climber): Row
+ 	local def = Catalog.mascot(climber.mascot)
+ 	local main = def.trail and def.trail[1] or def.color
+-	local accent = def.trail and def.trail[2] or Catalog.color(def.rarity)
+ 	local plate = Banner.create(parent, def.id, "", { Size = UDim2.new(1, -4, 0, 40) })
+ 	local badge = plate:FindFirstChild("Badge") :: Frame
+-	local art = plate:FindFirstChild("Art") :: Frame
+ 	local name = plate:FindFirstChild("Name")
+ 	local holder = badge:FindFirstChildOfClass("Frame") :: Frame
+-	local aura = Kit.ring(badge, 0, 0, 34, 27, main, 2, 0.28)
+-	aura.Position = holder.Position
+-	holder:GetPropertyChangedSignal("Position"):Connect(function()
+-		aura.Position = holder.Position
+-	end)
+-	aura.ZIndex = 4
+-	aura.Visible = false
+-	local edge = aura:FindFirstChildOfClass("UIStroke") :: UIStroke
+-	local pulse = Screen.frame(art, {
+-		Size = UDim2.fromScale(1, 1),
+-		BackgroundTransparency = 0.81,
+-		Visible = false,
+-		ZIndex = 3,
+-	})
+-	Kit.gradient(pulse, accent, main, -20)
+ 	return {
+ 		plate = plate,
+ 		name = name and name:FindFirstChildOfClass("TextLabel"),
+@@ -61,9 +45,9 @@
+ 		emoteLabel = "",
+ 		emoteSerial = 0,
+ 		mascot = climber.mascot,
+-		aura = aura,
+-		edge = edge,
+-		pulse = pulse,
++		badge = badge,
++		holder = holder,
++		tint = main,
+ 	}
+ end
+ 
+@@ -109,6 +93,22 @@
+ 	local list = Screen.scroll(root, UDim2.new(1, -8, 1, -76), UDim2.fromOffset(4, 72))
+ 	Screen.stack(list, 2, 4)
+ 
++	local auras: { { frame: Frame, edge: UIStroke } } = {}
++	for i = 1, Config.PartyCapacity - 1 do
++		local frame = Kit.ring(root, 0, 0, 34, 34, Theme.LobbyCyan, 2, 0.28)
++		frame.ZIndex, frame.Visible, frame.Interactable = 4, false, false
++		auras[i] = { frame = frame, edge = frame:FindFirstChildOfClass("UIStroke") :: UIStroke }
++	end
++	local function removeRow(row: Row)
++		for _, aura in auras do
++			if aura.frame.Parent == row.badge then
++				aura.frame.Visible = false
++				aura.frame.Parent = root
++			end
++		end
++		row.plate:Destroy()
++	end
++
+ 	local rows: { [number]: Row } = {}
+ 	local order: { number } = {}
+ 	return {
+@@ -127,7 +127,7 @@
+ 				local row = rows[id]
+ 				if not row or row.mascot ~= climber.mascot then
+ 					if row then
+-						row.plate:Destroy()
++						removeRow(row)
+ 					end
+ 					local created: Row = makeRow(list, climber)
+ 					rows[id] = created
+@@ -143,29 +143,35 @@
+ 			end
+ 			for id, row in rows do
+ 				if not seen[id] then
+-					row.plate:Destroy()
++					removeRow(row)
+ 					rows[id] = nil
+ 				end
+ 			end
+ 		end,
+ 		climbs = function(active: { [number]: number }, clock: number, budget: Kit.FrameBudget)
+ 			local still = Screen.reduceMotion
++			local used = 0
+ 			for _, id in order do
+ 				local row = rows[id]
+ 				local alpha = active[id] or 0
+-				local badgeOnly = id ~= Players.LocalPlayer.UserId
+-				local show = root.Visible and alpha > 0.01 and budget.claim(if badgeOnly then 2 else 1)
+-				row.aura.Visible, row.pulse.Visible = show and badgeOnly, show
+-				if show then
+-					local beat = if still then 0.54 else 0.5 + 0.5 * math.sin(clock * 11 + id % 9)
+-					if badgeOnly then
+-						row.aura.Size = UDim2.fromOffset(31 + beat * 7, 24 + beat * 4)
+-						row.aura.Rotation = if still then -12 else -12 + math.sin(clock * 7 + id % 7) * 17
+-						row.edge.Transparency = 1 - alpha * (0.42 + beat * 0.52)
++				local aura = auras[used + 1]
++				if aura and root.Visible and alpha > 0.01 and budget.claim(1) then
++					used += 1
++					if aura.frame.Parent ~= row.badge then
++						aura.frame.Parent = row.badge
++						aura.edge.Color = row.tint
+ 					end
+-					row.pulse.BackgroundTransparency = 1 - alpha * (0.11 + beat * 0.17)
++					local beat = if still then 0.54 else 0.5 + 0.5 * math.sin(clock * 11 + id % 9)
++					local diameter = 30 + beat * 8
++					aura.frame.Position = row.holder.Position
++					aura.frame.Size = UDim2.fromOffset(diameter, diameter)
++					aura.frame.Visible = true
++					aura.edge.Transparency = 1 - alpha * (0.42 + beat * 0.52)
+ 				end
+ 			end
++			for i = used + 1, #auras do
++				auras[i].frame.Visible = false
++			end
+ 		end,
+ 		-- Another climber's emote plays on their own row: their badge mascot moves, the text shows.
+ 		emote = function(userId: number, id: string)
+@@ -175,9 +181,8 @@
+ 				return
+ 			end
+ 			local label = row.name
+-			local badge = row.plate:FindFirstChild("Badge")
+-			local holder = badge and badge:FindFirstChildOfClass("Frame")
+-			if not label or not holder then
++			local holder = row.holder
++			if not label then
+ 				return
+ 			end
+ 			local suffix = `  {def.text}`
+diff -ruN snap11/client/Shop.luau /c/MONEY/NoillirkRoblox/app/src/client/Shop.luau
+--- snap11/client/Shop.luau	2026-12-02 16:49:59.499445100 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Shop.luau	2026-12-02 17:05:55.311288800 +0100
+@@ -869,7 +869,6 @@
+ 		end
+ 		if not on then
+ 			sky.stop()
+-			sky.update(1)
+ 			return
+ 		end
+ 		local accentClock = 0
+@@ -906,7 +905,14 @@
+ 				local remaining =
+ 					stageMascot.update(if climbing then 400 else 0, dt, stageClock, center, climbing)
+ 				if stageSky and climbing then
+-					sky.play(stageSky, 1, MascotSpectacle.phase(showcase, stageSky))
++					sky.play(
++						stageSky,
++						1,
++						MascotSpectacle.anchor(showcase),
++						MascotSpectacle.cycles(showcase, stageSky),
++						nil,
++						MascotSpectacle.impactAnchor(showcase, stageSky)
++					)
+ 				else
+ 					sky.stop()
+ 				end
+diff -ruN snap11/client/SkyTakeover.luau /c/MONEY/NoillirkRoblox/app/src/client/SkyTakeover.luau
+--- snap11/client/SkyTakeover.luau	2026-12-02 16:49:59.499445100 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/SkyTakeover.luau	2026-12-02 17:07:31.293297600 +0100
+@@ -12,13 +12,13 @@
+ local cyan = color("#38BDF8")
+ local ice = color("#BAE6FD")
+ local white = color("#FFFFFF")
+-local pink = color("#F472B6")
+ local violet = color("#A855F7")
+ local ink = color("#0B101B")
+ local center = Vector2.new(0.5, 0.5)
+ local tau = math.pi * 2
+ 
+-type Pose = (number, number, number, number, boolean) -> ()
++type Pose = (number, number, number, number, boolean, number, number, Vector2?) -> ()
++type FieldPose = (number, number, number) -> ()
+ type Canvas = { root: CanvasGroup, moving: { GuiObject } }
+ type Recipe = { base: Color3, opacity: number, tip: Color3?, build: (Canvas) -> Pose }
+ type Scene = {
+@@ -27,6 +27,7 @@
+ 	count: number,
+ 	dynamicCount: number,
+ 	size: Vector2,
++	anchor: Vector2?,
+ 	still: boolean?,
+ }
+ 
+@@ -76,47 +77,35 @@
+ 	return frame
+ end
+ 
+-local function star(parent: Instance, tint: Color3, size: number, points: number): (Frame, { Frame })
++local function star(parent: Instance, tint: Color3, size: number, cross: boolean): (Frame, { Frame })
+ 	local root = rect(parent, tint, 1)
+ 	local bars = { root }
+ 	root.Size = UDim2.fromOffset(size, math.max(1, math.floor(size / 3)))
+-	if points >= 4 then
++	if cross then
+ 		local vertical = rect(root, tint, 1)
+ 		vertical.Position = UDim2.fromScale(0.5, 0.5)
+ 		vertical.Size = UDim2.fromOffset(math.max(1, math.floor(size / 3)), size)
+ 		table.insert(bars, vertical)
+ 	end
+-	if points == 8 then
+-		for _, angle in { -45, 45 } do
+-			local diagonal = rect(root, tint, 0.7)
+-			diagonal.Position = UDim2.fromScale(0.5, 0.5)
+-			diagonal.Size = UDim2.fromOffset(size * 0.65, 1)
+-			diagonal.Rotation = angle
+-			table.insert(bars, diagonal)
+-		end
+-	end
+ 	return root, bars
+ end
+ 
+-local function starfield(parent: Instance, count: number, crosses: number, seed: number): Pose
++local function starfield(parent: Instance, count: number, crosses: number, seed: number): FieldPose
+ 	local random = Random.new(seed)
+ 	local palette = { white, ice, gold }
+ 	local stars = {}
+ 	for i = 1, count do
+ 		local size = if i <= crosses then random:NextInteger(4, 9) else random:NextInteger(1, 3)
+-		local frame, bars = star(parent, palette[i % #palette + 1], size, if i <= crosses then 4 else 1)
++		local frame, bars = star(parent, palette[i % #palette + 1], size, i <= crosses)
++		frame.Position = UDim2.fromScale(random:NextNumber(), random:NextNumber())
+ 		table.insert(stars, {
+-			frame = frame,
+ 			bars = bars,
+-			x = random:NextNumber(),
+-			y = random:NextNumber(),
+ 			phase = random:NextNumber(0, tau),
+ 			speed = random:NextNumber(1, 3),
+ 		})
+ 	end
+-	return function(w, h, t)
++	return function(_w, _h, t)
+ 		for _, point in stars do
+-			point.frame.Position = UDim2.fromOffset(math.round(point.x * w), math.round(point.y * h))
+ 			local fade = 0.32 + 0.26 * math.sin(point.phase + point.speed * t)
+ 			for _, bar in point.bars do
+ 				bar.BackgroundTransparency = fade
+@@ -125,7 +114,7 @@
+ 	end
+ end
+ 
+-local function constellation(parent: Instance, points: { Vector2 }, tint: Color3, accent: Color3?): Pose
++local function constellation(parent: Instance, points: { Vector2 }, tint: Color3, accent: Color3?): FieldPose
+ 	local edges: { Frame } = {}
+ 	local nodes: { Frame } = {}
+ 	for i = 1, #points do
+@@ -150,6 +139,71 @@
+ 	end
+ end
+ 
++local function disc(parent: Instance, tint: Color3, opacity: number): Frame
++	local frame = rect(parent, tint, opacity)
++	Ui.make("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = frame })
++	return frame
++end
++
++-- Build a sprite once from flat pixel runs, merging identical runs across adjacent rows.
++local function pixelSprite(parent: Instance, grid: { string }, palette: { [string]: Color3 }): Frame
++	local sprite = rect(parent, ink, 0)
++	local width, height = #grid[1], #grid
++	local previous: { [string]: { frame: Frame, first: number } } = {}
++	for y, row in grid do
++		local current: typeof(previous) = {}
++		local left = 1
++		while left <= #row do
++			local key = row:sub(left, left)
++			local right = left + 1
++			while row:sub(right, right) == key do
++				right += 1
++			end
++			local tint = palette[key]
++			if tint then
++				local length = right - left
++				local id = `{left}/{key}/{length}`
++				local run = previous[id] or { frame = rect(sprite, tint, 1), first = y }
++				local last = y - run.first + 1
++				run.frame.Position =
++					UDim2.fromScale((left - 1 + length / 2) / width, (run.first - 1 + last / 2) / height)
++				run.frame.Size = UDim2.fromScale(length / width, last / height)
++				current[id] = run
++			end
++			left = right
++		end
++		previous = current
++	end
++	return sprite
++end
++
++local function crescent(parent: Instance, strips: number, tilt: number): (number, number, number) -> ()
++	local bands: { Frame } = {}
++	for i = 1, strips do
++		bands[i] = rect(parent, color("#FEF9C3"):Lerp(gold, (i - 1) / (strips - 1)), 1)
++	end
++	return function(x, y, diameter)
++		local radius = diameter / 2
++		local angle = math.rad(tilt)
++		for i, band in bands do
++			local row = (i - (strips + 1) / 2) / (strips / 2)
++			local outer = math.sqrt(1 - row * row) * radius
++			local inner = math.sqrt(math.max(0, 0.92 ^ 2 - (row + 0.24) ^ 2)) * radius
++			local cut = if inner > 0 then math.clamp(radius * 0.45 - inner, -outer, outer) else outer
++			local dx, dy = (cut - outer) / 2, row * radius
++			band.Visible = cut > -outer
++			place(
++				band,
++				x + dx * math.cos(angle) - dy * math.sin(angle),
++				y + dx * math.sin(angle) + dy * math.cos(angle),
++				cut + outer,
++				diameter / strips + 0.5,
++				tilt
++			)
++		end
++	end
++end
++
+ local function phoenix(canvas: Canvas): Pose
+ 	local rays: { Frame } = {}
+ 	for i = 1, 6 do
+@@ -238,11 +292,7 @@
+ 
+ local function moonFisher(canvas: Canvas): Pose
+ 	local beam = ray(canvas.root, cream, 0.18)
+-	local moon = Kit.group(canvas.root, 0, 0)
+-	local moonPixels: { Frame } = {}
+-	for i = 1, 13 do
+-		moonPixels[i] = rect(moon, color("#FEF9C3"):Lerp(color("#FDE047"), (i - 1) / 12), 0.97)
+-	end
++	local moon = crescent(canvas.root, 15, -22)
+ 	local stars = starfield(canvas.root, 31, 31, 823)
+ 	local map = constellation(canvas.root, {
+ 		Vector2.new(0.44, 0.34),
+@@ -251,166 +301,234 @@
+ 		Vector2.new(0.80, 0.15),
+ 		Vector2.new(0.92, 0.31),
+ 	}, cyan)
+-	return function(w, h, t, beat, still)
++	return function(w, h, t, _cycles, still)
+ 		local x = w * 0.24
+ 		local drop = if still then 1 else 1 - (1 - math.clamp(t / 0.72, 0, 1)) ^ 3
+ 		local y = h * (-0.17 + drop * 0.39)
+ 		local diameter = math.min(175, w * 0.62)
+-		local radius = diameter / 2
+-		moon.Position = UDim2.fromOffset(x, y)
+-		moon.Rotation = -22
+-		for i, strip in moonPixels do
+-			local row = (i - 7) / 6.35
+-			local outside = math.sqrt(1 - row * row) * radius
+-			local inside = math.sqrt(math.max(0, 0.85 ^ 2 - (row + 0.16) ^ 2)) * radius
+-			local cut = math.min(outside, radius * 0.46 - inside)
+-			place(strip, (cut - outside) / 2, row * radius, math.max(3, cut + outside), diameter / 12.7 + 1)
+-		end
++		moon(x, y, diameter)
+ 		local length = span(w, h)
+ 		place(beam, x + length * 0.34, y + length * 0.18, length, diameter * 0.54, 28)
+-		stars(w, h, t, beat, still)
+-		map(w, h, t, beat, still)
++		stars(w, h, t)
++		map(w, h, t)
+ 	end
+ end
+ 
+ local function voidCore(canvas: Canvas): Pose
+-	local rings = {}
++	local rings: { { Frame } } = {}
++	local slate = color("#94A3B8")
+ 	for i = 1, 3 do
+-		local rails: { Frame } = {}
+-		for j = 1, 8 do
+-			rails[j] = rect(canvas.root, if i == 2 then pink else violet, 0.76)
+-			Ui.stroke(if i == 2 then color("#EC4899") else color("#581C87"), 1).Parent = rails[j]
+-		end
+-		rings[i] = rails
+-	end
+-	local streaks: { Frame } = {}
+-	for i = 1, 25 do
+-		streaks[i] = moving(canvas, trail(canvas.root, if i % 2 == 0 then pink else color("#22D3EE"), 0.84))
++		local dots: { Frame } = {}
++		for j = 1, 14 do
++			dots[j] = rect(canvas.root, if (i + j) % 3 == 0 then ice else slate, 0.6)
++		end
++		rings[i] = dots
++	end
++
++	local amber, yellow, orange = color("#F59E0B"), color("#FDE047"), color("#F97316")
++	local accretion: { Frame } = {}
++	for i = 1, 15 do
++		local strip = rect(canvas.root, amber, 1)
++		Kit.gradient(strip, amber, yellow:Lerp(amber, math.abs(i - 7) / 9), 0)
++		accretion[i] = strip
++	end
++	local rim = disc(canvas.root, yellow, 1)
++	local horizon = disc(canvas.root, color("#030308"), 1)
++	horizon.Name = "EventHorizon"
++	local sparks: { Frame } = {}
++	for i = 1, 8 do
++		sparks[i] = rect(canvas.root, if i % 4 == 0 then orange else color("#9A3412"), 0.7)
++	end
++
++	local plasma: { { Frame } } = {}
++	for i, glow in { 0.32, 0.9, 1 } do
++		plasma[i] = {}
++		for j = 1, 2 do
++			local beam = rect(canvas.root, orange, glow)
++			beam.Name = if j == 1 then "PlasmaLeft" else "PlasmaRight"
++			local gradient = Kit.gradient(beam, orange, orange, if j == 1 then 180 else 0)
++			local core = if i == 3 then color("#FFF7C7") elseif i == 2 then cream else amber
++			gradient.Color = ColorSequence.new({
++				ColorSequenceKeypoint.new(0, core),
++				ColorSequenceKeypoint.new(0.15, core),
++				ColorSequenceKeypoint.new(0.45, amber),
++				ColorSequenceKeypoint.new(1, orange),
++			})
++			gradient.Transparency = NumberSequence.new({
++				NumberSequenceKeypoint.new(0, 0),
++				NumberSequenceKeypoint.new(0.55, 0),
++				NumberSequenceKeypoint.new(1, 0.36),
++			})
++			plasma[i][j] = beam
++		end
+ 	end
+-	return function(w, h, t)
+-		local longest = math.max(w, h)
+-		local x, y = w * 0.5, h * 0.48
+-		for i, ring in rings do
+-			local radius = longest * (0.12 + i * 0.129)
+-			local lean = math.rad(i * 30 - 15 + t * (if i % 2 == 0 then -19 else 13 + i * 3))
+-			for j, edge in ring do
+-				local a = lean + j * tau / 8
+-				local b = a + tau / 8
+-				Kit.aim(
+-					edge,
+-					x + math.cos(a) * radius,
+-					y + math.sin(a) * radius * 0.72,
+-					x + math.cos(b) * radius,
+-					y + math.sin(b) * radius * 0.72,
+-					3 + i
++	local flares: { Frame } = {}
++	for i = 1, 9 do
++		flares[i] = rect(canvas.root, if i % 3 == 0 then cream else amber, 0.7)
++	end
++
++	return function(w, h, t, _cycles, still, x, y)
++		local height = math.clamp(math.min(w, h) * 0.43, 116, 278)
++		local width = height * 0.72
++		for i, dots in rings do
++			local spread = if still then 0.55 else (t * 0.22 + i * 0.23) % 1
++			local rx = width * 0.62 + (i - 1) * span(w, h) * 0.13 + spread * span(w, h) * 0.16
++			local ry = rx * (0.76 + i * 0.085)
++			for j, dot in dots do
++				local a = j * tau / #dots + t * (if i == 2 then -0.45 else 0.42) + i * 0.9
++				place(
++					dot,
++					x + math.cos(a) * rx,
++					y + math.sin(a) * ry,
++					math.max(2, rx * (0.035 + (j % 3) * 0.015)),
++					if i == 1 then 2 else 1,
++					math.deg(math.atan2(math.cos(a) * ry, -math.sin(a) * rx))
+ 				)
++				dot.BackgroundTransparency = 1 - 0.78 * math.sin(spread * math.pi)
++			end
++		end
++		for i, strip in accretion do
++			local row = (i - 8) / 7.5
++			place(strip, x, y + row * height / 2, width * math.sqrt(1 - row * row), height / 15 + 1)
++		end
++		local eventDiameter = width * 0.89
++		place(rim, x, y, eventDiameter + 8, eventDiameter + 8)
++		place(horizon, x, y, eventDiameter, eventDiameter)
++		for i, spark in sparks do
++			local angle = i * 2.39996 + t * 0.8
++			local radius = eventDiameter * (0.20 + (i % 4) * 0.064)
++			place(spark, x + math.cos(angle) * radius, y + math.sin(angle) * radius, 2 + i % 3, 2)
++			spark.BackgroundTransparency = 0.42 + 0.24 * math.sin(angle + i)
++		end
++		local beamWidths = { x + 4, w - x + 4 }
++		local beamHeights = { 0.12, 0.061, 0.028 }
++		for i, beams in plasma do
++			for j, beam in beams do
++				local length = beamWidths[j]
++				place(beam, x + (j * 2 - 3) * (length / 2 - 1), y, length, height * beamHeights[i])
+ 			end
+ 		end
+-		for i, streak in streaks do
+-			local u = (t * (0.21 + i % 4 * 0.035) + i * 0.618) % 1
+-			local radius = longest * (0.74 - 0.71 * u)
+-			local angle = i * 2.39996 + u * math.rad(35) + t * 0.25
++		for i, flare in flares do
++			local flow = (i / #flares + t * 0.22) % 1
+ 			place(
+-				streak,
+-				x + math.cos(angle) * radius,
+-				y + math.sin(angle) * radius * 0.76,
+-				14 + i % 5 * 8,
+-				2 + i % 2,
+-				math.deg(angle) + 35
++				flare,
++				flow * w,
++				y + (i % 3 - 1) * height * 0.027,
++				(12 + 22 * (1 - math.abs(flow * 2 - 1))) * (1 + i % 3),
++				2 + i % 3 * 2
+ 			)
+-			streak.BackgroundTransparency = 1 - math.sin(u * math.pi) * 0.77
+ 		end
+ 	end
+ end
+ 
++local bonePalette = { k = ink, b = color("#EDE6D6"), s = color("#94A3B8") }
++local boneShapes = {
++	{ "k....k", "kbkkbk", "kbbbbk", "kbkkbk", ".kssk.", "..kk.." }, -- horns and jaw
++	{ "kk...kk", "kbbbbbk", ".kbbbk.", "..ksk..", ".kbbbk.", "kk...kk" }, -- femur
++	{ "..kkk..", ".kbkbk.", "kbbkbbk", "ks.k.sk", ".ksksk.", "..kkk.." }, -- ribs
++	{ "...k...", "..kbk..", "kkbbbkk", "kbbbsbk", ".ksssk.", "..kkk.." }, -- vertebra
++}
++
+ local function boneDragon(canvas: Canvas): Pose
+-	local fog = ray(canvas.root, color("#134E4A"), 0.45)
+-	local spires = {}
+-	for i = 1, 9 do
+-		local tower = rect(canvas.root, color("#E7E5E4"), 0)
+-		local palette = { color("#E7E5E4"), color("#B8AE9A"), color("#10B981") }
+-		for j = 1, 5 do
+-			local shard = rect(tower, palette[j % #palette + 1], 0.88, j <= 3)
+-			shard.Position =
+-				UDim2.fromScale(0.5 + (j % 2 - 0.5) * (if j <= 3 then 0.24 else 0.14), (j - 0.5) / 5)
+-			shard.Size = UDim2.fromScale(if j > 3 then 0.7 else 0.27 + j * 0.16, 0.26)
+-			shard.Rotation = (j % 2 - 0.5) * (if j <= 3 then 26 else 44)
+-		end
+-		spires[i] = tower
+-	end
+-	local wisps: { Frame } = {}
+-	for i = 1, 19 do
+-		local wisp = trail(canvas.root, if i % 2 == 0 then color("#2DD4BF") else color("#A7F3D0"), 0.84)
+-		wisps[i] = moving(canvas, wisp)
+-	end
+-	return function(w, h, t, _beat, still)
+-		place(fog, w / 2, h * 0.91, w + 10, h * 0.40)
+-		for i, tower in spires do
+-			local height = h * (0.18 + i % 5 * 0.071)
+-			local surfaced = if still then 1 else math.clamp(t * 1.75 - (i % 3) * 0.13, 0, 1)
+-			local y = h + height * (0.43 - surfaced)
++	local mist = { ray(canvas.root, color("#155E63"), 0.38), ray(canvas.root, color("#0F766E"), 0.22) }
++	local bones: { Frame } = {}
++	for i, shape in boneShapes do
++		bones[i] = pixelSprite(canvas.root, shape, bonePalette)
++	end
++
++	local teal, pale = color("#5EEAD4"), color("#CCFBF1")
++	local flames = {}
++	for i = 1, 6 do
++		local body = disc(canvas.root, teal, 0.86)
++		local gradient = Kit.gradient(body, teal, pale, 90)
++		gradient.Transparency = NumberSequence.new(0.36, 0)
++		local tails = { rect(canvas.root, teal, 0.55), rect(canvas.root, teal, 0.30) }
++		flames[i] = { body = body, tails = tails }
++	end
++	return function(w, h, t)
++		for i, fog in mist do
+ 			place(
+-				tower,
+-				(i - 0.5) * w / 9,
+-				y + math.sin(t + i) * 4,
+-				math.min(31, w / 13),
+-				height,
+-				(i % 3 - 1) * 9
++				fog,
++				w * 0.5 + math.sin(t * 0.6 + i) * w * 0.09,
++				h * (0.35 + i * 0.22),
++				w * 1.28,
++				h * 0.41,
++				if i == 1 then 8 else -9
+ 			)
+ 		end
+-		for i, wisp in wisps do
+-			local u = (i * 0.382 + t * (0.15 + i % 3 * 0.047)) % 1
++		for i, bone in bones do
++			local age = (i * 0.236 + t * (0.10 + i * 0.012)) % 1
++			local size = math.clamp(w * 0.085, 25, 57) * (0.68 + i * 0.08)
+ 			place(
+-				wisp,
+-				w * ((i * 0.618) % 1) + math.sin(u * 8 + i) * 17,
+-				h * (1.05 - u * 0.81),
+-				12 + i % 5 * 3,
+-				3,
+-				-77 + math.sin(u * 8 + i) * 13
++				bone,
++				w * ((i * 0.38197) % 1) + math.sin(age * tau + i) * 22,
++				h * (1.12 - age * 1.26),
++				size,
++				size * (#boneShapes[i] / #boneShapes[i][1]),
++				-24 + age * 65
+ 			)
+-			wisp.BackgroundTransparency = 1 - math.sin(u * math.pi) * 0.86
++		end
++		for i, flame in flames do
++			local age = (i * 0.376 + t * (0.15 + i % 3 * 0.045)) % 1
++			local x = w * ((i * 0.618) % 1)
++			local y = h * (1.06 - age * 1.14)
++			local sway = age * 12 + i
++			local size = 8 + i % 3 * 4
++			local px = x + math.sin(sway) * 16
++			place(flame.body, px, y, size, size * 1.35, math.cos(sway) * -16)
++			flame.body.BackgroundTransparency = 1 - math.sin(age * math.pi) * 0.89
++			local lastX, lastY = px, y + size * 0.23
++			for j, tail in flame.tails do
++				local nx = x + math.sin(sway - j * 0.54) * 16
++				local ny = y + size * (0.23 + j * 0.51)
++				Kit.aim(tail, lastX, lastY, nx, ny, size * (0.61 - j * 0.18))
++				tail.BackgroundTransparency = 1 - math.sin(age * math.pi) * (0.73 - j * 0.17)
++				lastX, lastY = nx, ny
++			end
+ 		end
+ 	end
+ end
+ 
+ local function starAngler(canvas: Canvas): Pose
+-	local beams: { Frame } = {}
+-	for i = 1, 5 do
+-		beams[i] = ray(canvas.root, if i % 2 == 0 then cyan else color("#818CF8"), 0.16)
+-	end
+-	local maps = {}
+-	for i, points in
+-		{
+-			{
+-				Vector2.new(0.03, 0.34),
+-				Vector2.new(0.12, 0.23),
+-				Vector2.new(0.22, 0.27),
+-				Vector2.new(0.29, 0.08),
+-			},
+-			{
+-				Vector2.new(0.68, 0.26),
+-				Vector2.new(0.82, 0.13),
+-				Vector2.new(0.94, 0.21),
+-				Vector2.new(0.83, 0.34),
+-				Vector2.new(0.68, 0.26),
+-			},
+-			{
+-				Vector2.new(0.59, 0.83),
+-				Vector2.new(0.67, 0.71),
+-				Vector2.new(0.81, 0.75),
+-				Vector2.new(0.87, 0.64),
+-				Vector2.new(0.95, 0.72),
+-			},
+-		}
+-	do
+-		maps[i] = constellation(canvas.root, points, color("#67E8F9"))
+-	end
+-	return function(w, h, t, beat, still)
+-		for i, beam in beams do
+-			place(beam, i * w / 6, h * 0.50, span(w, h), w * 0.21, -90 + math.sin(t * 0.85 + i) * 12)
+-		end
+-		for i, map in maps do
+-			map(w, h, t * (if i == 2 then -0.8 else 0.55 + 0.29 * i), beat, still)
++	local stars = starfield(canvas.root, 24, 20, 681)
++	local moon = crescent(canvas.root, 13, -13)
++	local maps = {
++		constellation(canvas.root, { -- Leo's sickle and foreleg
++			Vector2.new(0.10, 0.76),
++			Vector2.new(0.19, 0.64),
++			Vector2.new(0.27, 0.54),
++			Vector2.new(0.23, 0.48),
++			Vector2.new(0.16, 0.52),
++		}, cyan, cream),
++		constellation(canvas.root, { -- Aries
++			Vector2.new(0.53, 0.16),
++			Vector2.new(0.61, 0.20),
++			Vector2.new(0.71, 0.21),
++			Vector2.new(0.75, 0.26),
++		}, ice, gold),
++		constellation(canvas.root, { -- Scorpius and its hooked tail
++			Vector2.new(0.63, 0.63),
++			Vector2.new(0.72, 0.69),
++			Vector2.new(0.77, 0.79),
++			Vector2.new(0.86, 0.83),
++			Vector2.new(0.93, 0.78),
++			Vector2.new(0.91, 0.71),
++		}, ice, cream),
++	}
++	local globe = disc(canvas.root, color("#223C85"), 0.59)
++	globe.Name = "StarGlobe"
++	local glow = disc(canvas.root, cream, 0.14)
++	local rim = Kit.ring(canvas.root, 0, 0, 1, 1, cream, 2, 0.38)
++	Kit.gradient(globe, color("#172554"), color("#155E75"), 44)
++	return function(w, h, t, _cycles, _still, x, y)
++		stars(w, h, t)
++		moon(math.min(w * 0.23, 205), h * 0.24, math.clamp(w * 0.31, 110, 130))
++		local diameter = math.clamp(math.min(w, h) * 0.48, 120, 310)
++		place(globe, x, y, diameter, diameter)
++		place(glow, x, y, diameter * 0.82, diameter * 0.82)
++		place(rim, x, y, diameter * 0.89, diameter * 0.89)
++		for _, map in maps do
++			map(w, h, t)
+ 		end
+ 	end
+ end
+@@ -453,7 +571,7 @@
+ 	end
+ end
+ 
+-local function aurora(parent: Instance, palette: { Color3 }, opacity: number, angle: number): Pose
++local function aurora(parent: Instance, palette: { Color3 }, opacity: number, angle: number): FieldPose
+ 	local ribbons: { Frame } = {}
+ 	for i = 1, #palette do
+ 		ribbons[i] = ray(parent, palette[i], opacity)
+@@ -475,231 +593,282 @@
+ end
+ 
+ local function prime(canvas: Canvas): Pose
+-	local curtain = aurora(canvas.root, { gold, color("#22D3EE"), color("#F43F5E"), cyan, pink }, 0.35, -30)
+-	local beams: { Frame } = {}
+-	for i = 1, 7 do
+-		beams[i] = ray(canvas.root, if i % 2 == 1 then cream else gold, 0.29)
+-	end
+-	local crown: { Frame } = {}
+-	for i = 1, 9 do
+-		local pixel = rect(canvas.root, cream:Lerp(color("#F59E0B"), (i % 5) / 4), 1, true)
+-		crown[i] = pixel
++	local cloudBanks: { { Frame } } = {}
++	for i = 1, 3 do
++		local lobe: { Frame } = {}
++		for j = 1, 5 do
++			local bank = disc(canvas.root, ice, 0.20 + j * 0.031)
++			local gradient = Kit.gradient(bank, color("#F8FAFC"), if i == 2 then cream else cyan, 80)
++			gradient.Transparency = NumberSequence.new(0.05, 1)
++			lobe[j] = bank
++		end
++		cloudBanks[i] = lobe
+ 	end
++
+ 	local rings = {}
+-	for i, diameter in { 260, 360, 460 } do
+-		local ring = Kit.ring(canvas.root, 0, 0, diameter, diameter, gold, 3, 0.22)
++	for i = 1, 3 do
++		local tint = ({ ice, cyan, gold })[i]
++		local ring = Kit.ring(canvas.root, 0, 0, 1, 1, tint, if i == 2 then 2 else 1, 0.28)
++		ring.Name = "AstrolabeRing"
+ 		local ticks: { Frame } = {}
+-		for j = 1, 12 do
+-			ticks[j] = rect(ring, if j % 3 == 1 then cream else gold, 0.88)
++		for j = 1, 10 do
++			ticks[j] = rect(canvas.root, if j % 5 == 0 then cream else tint, 0.9)
+ 		end
+-		rings[i] = { ring = ring, ticks = ticks, diameter = diameter }
++		rings[i] = { ring = ring, ticks = ticks }
+ 	end
+-	local stars: { Frame } = {}
+-	for i = 1, 6 do
+-		stars[i] = star(canvas.root, ({ cream, cyan, pink })[i % 3 + 1], 11 + i % 3 * 3, 8)
++
++	local bolts = {}
++	for i = 1, 3 do
++		local segments = {}
++		for j = 1, 6 do
++			local glow = rect(canvas.root, if i == 2 then gold else cyan, 0.30)
++			local filament = rect(canvas.root, if i == 2 then cream else ice, 0.75)
++			segments[j] = { glow = glow, filament = filament }
++		end
++		bolts[i] = segments
+ 	end
+-	return function(w, h, t, beat, still)
+-		curtain(w, h, t, beat, still)
+-		local unit = math.min(1, w / 380, h / 395)
+-		local x, y = w * 0.5, h * 0.14
+-		local length = span(w, h) * 1.10
+-		for i, beam in beams do
+-			local angle = (i - 4) * 35 / 3
+-			local rad = math.rad(angle)
+-			place(
+-				beam,
+-				x - math.sin(rad) * length * 0.42,
+-				y + math.cos(rad) * length * 0.42,
+-				length,
+-				(28 + i % 3 * 10) * unit,
+-				90 + angle
+-			)
+-			beam.BackgroundTransparency = 0.71 + math.sin(t * 2 + i * 0.6) * 0.075
+-		end
+-		for i, pixel in crown do
+-			local index = i - 4
+-			if i <= 7 then
+-				local point = 55 - (math.abs(index) % 2) * 26 + (if index == 0 then 17 else 0)
+-				place(
+-					pixel,
+-					x + index * 20 * unit,
+-					y - (point - 24) * unit / 2,
+-					21 * unit,
+-					point * unit,
+-					index * 4
+-				)
+-			else
+-				place(pixel, x, y + (i - 8) * 8 * unit, (151 - (i - 8) * 13) * unit, 10 * unit)
++
++	return function(w, h, t, _cycles, _still, x, y)
++		for i, bank in cloudBanks do
++			for j, lobe in bank do
++				local px = w * ((i - 1) * 0.4 + (j - 3) * 0.105 + math.sin(t * 0.6 + i) * 0.07)
++				local py = h * (0.11 + i * 0.25 + math.sin(j * 1.17 + i) * 0.06)
++				place(lobe, px, py, w * (0.31 + (j % 3) * 0.055), h * (0.09 + j % 3 * 0.055))
+ 			end
+ 		end
+-		local tilts = { -15, 20, 0 }
++		local scale = math.clamp(math.min(w, h) / 440, 0.53, 1.25)
+ 		for i, orbit in rings do
+-			local d = orbit.diameter * unit
+-			local height = d * (0.39 + i * 0.105)
+-			place(orbit.ring, w / 2, h * 0.5, d, height, tilts[i] + t * (if i == 2 then -22 else 12 + i * 4))
++			local radius = scale * (58 + i * 44)
++			place(orbit.ring, x, y, radius * 2, radius * 2)
+ 			for j, tick in orbit.ticks do
+-				local angle = (j - 1) * tau / #orbit.ticks
++				local angle = j * tau / #orbit.ticks + i * 0.5 + t * (if i == 2 then -0.61 else 0.45)
++				local size = if j % 5 == 0 then 6 else 2
+ 				place(
+ 					tick,
+-					d * (0.5 + math.cos(angle) * 0.5),
+-					height * (0.5 + math.sin(angle) * 0.5),
+-					if j % 3 == 1 then 10 else 5,
+-					2,
+-					math.deg(angle)
++					x + radius * math.cos(angle),
++					y + radius * math.sin(angle),
++					size + 2,
++					size,
++					math.deg(angle) + 45
+ 				)
+ 			end
+ 		end
+-		for i, point in stars do
+-			local angle = i * tau / #stars + t * (if i % 2 == 0 then -0.76 else 0.65)
+-			local radius = (136 + (i % 3) * 42) * unit
+-			point.Position =
+-				UDim2.fromOffset(w / 2 + math.cos(angle) * radius, h * 0.5 + math.sin(angle) * radius * 0.65)
+-			point.Rotation = math.deg(angle)
++		for i, bolt in bolts do
++			local branchX = w * ((i - 0.5) / #bolts)
++			local sweep = 0.48 + math.sin(t * 2 + i) * 0.31
++			local lastX, lastY = branchX, -28
++			for j, segment in bolt do
++				local py = h * j / #bolt + 22
++				local px = branchX + math.sin(j * 2.6 + t * 3.3 + i) * w * (0.075 + i * 0.011)
++				Kit.aim(segment.glow, lastX, lastY, px, py, 8)
++				Kit.aim(segment.filament, lastX, lastY, px, py, 2)
++				local cascade = sweep * (0.54 + 0.45 * math.sin(j * 0.91 - t * 5 + i))
++				segment.glow.BackgroundTransparency = 1 - cascade * 0.45
++				segment.filament.BackgroundTransparency = 1 - cascade * 0.85
++				lastX, lastY = px, py
++			end
+ 		end
+ 	end
+ end
+ 
+ local function astral(canvas: Canvas): Pose
+-	local clouds = {}
+-	for i, tint in { color("#6D28D9"), color("#DB2777"), color("#0284C7") } do
+-		local cloud = Kit.soft(canvas.root, 0, 0, 1, 1, tint, 0.45)
+-		local gradient = Kit.gradient(cloud, tint, i % 2 == 0 and color("#6D28D9") or color("#0284C7"), 20)
+-		gradient.Transparency = NumberSequence.new({
+-			NumberSequenceKeypoint.new(0, 1),
+-			NumberSequenceKeypoint.new(0.46, 0),
+-			NumberSequenceKeypoint.new(1, 1),
+-		})
+-		clouds[i] = cloud
+-	end
+-	local current = aurora(canvas.root, { cyan, pink, gold, color("#6D28D9") }, 0.33, -25)
+-	local stars = starfield(canvas.root, 46, 3, 496)
+-	local map = constellation(canvas.root, {
+-		Vector2.new(0.0, 0.24),
+-		Vector2.new(0.12, 0.33),
+-		Vector2.new(0.22, 0.62),
+-		Vector2.new(0.4, 0.47),
+-		Vector2.new(0.51, 0.29),
+-		Vector2.new(0.65, 0.61),
+-		Vector2.new(0.79, 0.51),
+-		Vector2.new(0.90, 0.27),
+-		Vector2.new(1, 0.33),
+-	}, gold, cyan)
+-	local branch = rect(canvas.root, cyan, 0.85)
+-	local halo = Kit.ring(canvas.root, 0, 0, 340, 155, gold, 4, 0.13)
+-	local haloEdge = Kit.ring(canvas.root, 0, 0, 318, 137, violet, 3, 0.19)
+-	local comets = {}
++	local nebula =
++		aurora(canvas.root, { color("#4C1D95"), violet, color("#155E75"), cyan, color("#312E81") }, 0.4, -34)
++	local stars = starfield(canvas.root, 48, 8, 496)
++	local maps = {
++		constellation(canvas.root, {
++			Vector2.new(0.04, 0.31),
++			Vector2.new(0.14, 0.39),
++			Vector2.new(0.19, 0.59),
++			Vector2.new(0.32, 0.55),
++			Vector2.new(0.37, 0.44),
++		}, gold, cyan),
++		constellation(canvas.root, {
++			Vector2.new(0.61, 0.64),
++			Vector2.new(0.74, 0.49),
++			Vector2.new(0.86, 0.62),
++			Vector2.new(0.94, 0.52),
++		}, cyan, gold),
++	}
++	local comets: { Frame } = {}
+ 	for i = 1, 6 do
+-		local tint = ({ cream, cyan, pink })[i % 3 + 1]
+-		local head = moving(canvas, trail(canvas.root, tint, 0.97))
+-		local dust = rect(head, tint, 0.62)
+-		dust.Position, dust.Size = UDim2.fromScale(0.63, 1.6), UDim2.fromOffset(3 + i % 3, 2)
+-		comets[i] = head
++		comets[i] = moving(canvas, trail(canvas.root, if i % 3 == 0 then cream else ice, 0.9, true))
+ 	end
+-	return function(w, h, t, beat, still)
+-		for i, cloud in clouds do
+-			place(
+-				cloud,
+-				w * (0.26 + 0.21 * (i - 1)) + math.sin(t * 0.70 + i) * w * 0.09,
+-				h * (0.24 + i * 0.16) + math.cos(t * 0.64 + i) * h * 0.1,
+-				w * (1.17 + i * 0.06),
+-				h * 0.48,
+-				-39 + math.sin(t * 0.8 + i) * 21
+-			)
++	local waves = {}
++	for i = 1, 3 do
++		local ring = Kit.ring(canvas.root, 0, 0, 1, 1, ({ ice, cyan, violet })[i], 4 - i, 0.52)
++		ring.Name = "WingbeatWave"
++		waves[i] = { ring = ring, edge = ring:FindFirstChildOfClass("UIStroke") :: UIStroke }
++	end
++	return function(w, h, t, cycles, still, x, y)
++		nebula(w, h, t)
++		stars(w, h, t)
++		for _, map in maps do
++			map(w, h, t)
+ 		end
+-		current(w, h, t, beat, still)
+-		stars(w, h, t, beat, still)
+-		map(w, h, t, beat, still)
+-		Kit.aim(branch, w * 0.05, h * 0.83, w * 0.22, h * 0.62, 2)
+-		local d = math.min(340, w * 0.93)
+-		place(halo, w * 0.5, h * 0.18, d, d * 0.46, -12)
+-		place(haloEdge, w * 0.5, h * 0.18, d * 0.93, d * 0.39, -12)
+ 		for i, comet in comets do
+-			local u = (t * (0.35 + i % 3 * 0.07) + i / #comets) % 1
+-			local distance = u * h * 0.95
+-			local angle = math.rad(38)
+-			local x = w * 0.5 + (i - 3.5) * d * 0.16
++			local u = (t * (0.29 + i % 3 * 0.086) + i / #comets) % 1
+ 			place(
+ 				comet,
+-				x - distance * math.cos(angle),
+-				h * 0.18 + distance * math.sin(angle),
+-				46 + i % 3 * 15,
+-				4,
+-				-38
++				w * (0.21 + i * 0.22) - u * w * 0.76,
++				h * (-0.22 + u * 1.40),
++				55 + i % 3 * 27,
++				2 + i % 3,
++				-39
+ 			)
+-			comet.BackgroundTransparency = 1 - math.sin(u * math.pi) * 0.97
++			comet.BackgroundTransparency = 1 - math.sin(u * math.pi) * 0.94
++		end
++		local age = (cycles - Kit.astralDownstroke) % 1
++		for i, wave in waves do
++			local progress = if still
++				then 0.13 + i * 0.105
++				else math.clamp((age - (i - 1) * 0.09) * 1.45, 0, 1)
++			local diameter = math.min(w, h) * 0.23 + span(w, h) * progress * 0.88
++			place(wave.ring, x, y, diameter, diameter)
++			wave.edge.Transparency = if still
++				then 0.63 + 0.085 * i
++				else 1 - math.sin(progress * math.pi) * 0.65
+ 		end
+ 	end
+ end
+ 
++local props = {
++	{
++		name = "SneakerShark",
++		grid = { "..kk...", ".kbbkk.", "kbbblbk", ".ssskb.", "..ww.ww" },
++		body = color("#51B6DA"),
++		light = color("#DFEFF6"),
++		shade = color("#32577C"),
++		shoes = color("#F43F5E"),
++	},
++	{
++		name = "BomberCroc",
++		grid = { "..kk...", "kkbbbk.", "kbbbbbk", ".kblksk", "..kskk.", ".ss..ss" },
++		body = color("#8FAD52"),
++		light = color("#FACC15"),
++		shade = color("#32472C"),
++		shoes = color("#9A3412"),
++	},
++	{
++		name = "BallerinaCoffeeCup",
++		grid = { ".l.l..", "kkkk..", "kbkkk.", "kbbksk", ".ssss.", "ww..ww" },
++		body = color("#DBAE8C"),
++		light = color("#FDE4C5"),
++		shade = color("#F472B6"),
++		shoes = color("#FFB7E3"),
++	},
++	{
++		name = "CactusInShoes",
++		grid = { "..kk..", ".kbkk.", "kbbblk", ".kbkk.", ".ksk..", "ww.ww." },
++		body = color("#52BA69"),
++		light = color("#FBCFE8"),
++		shade = color("#197761"),
++		shoes = color("#60A5FA"),
++	},
++}
++
+ local function tungTungSahur(canvas: Canvas): Pose
+-	local stars = starfield(canvas.root, 24, 4, 246)
+-	local moon = Kit.soft(canvas.root, 0, 0, 1, 1, color("#FB923C"), 0.55)
+-	local dawn = aurora(canvas.root, { color("#FB923C"), color("#F97366"), color("#7C3AED") }, 0.44, -11)
+-	local skyline: { Frame } = {}
+-	for i = 1, 11 do
+-		local tower = rect(canvas.root, color("#180D2D"), 0.95)
+-		local cap = rect(tower, color("#2E153B"), 0.95)
+-		cap.Position, cap.Size, cap.Rotation = UDim2.fromScale(0.50, 0.04), UDim2.fromScale(0.71, 0.46), 45
+-		skyline[i] = tower
+-	end
+-	local shell = rect(canvas.root, color("#9A3412"), 1, true)
+-	Kit.gradient(shell, color("#7C2D12"), color("#FDBA74"), 0)
+-	local drumhead = Kit.soft(canvas.root, 0, 0, 1, 1, color("#FFEDD5"), 0.04)
+-	Kit.gradient(drumhead, cream, color("#FB923C"), 26)
+-	local rim = Kit.ring(canvas.root, 0, 0, 1, 1, cream, 2, 0.1)
+-	local cords: { Frame } = {}
++	local dawn = aurora(canvas.root, { color("#FB923C"), color("#DC183D"), color("#FDBA74") }, 0.53, -12)
++	local footlights = {}
+ 	for i = 1, 6 do
+-		cords[i] = rect(canvas.root, color("#FED7AA"), 0.94)
++		footlights[i] = ray(canvas.root, if i % 2 == 0 then gold else color("#FB7185"), 0.31)
+ 	end
+-	local waves = {}
+-	for i = 1, 4 do
+-		local ring =
+-			Kit.ring(canvas.root, 0, 0, 1, 1, if i % 2 == 0 then color("#FB7185") else cream, 3, 0.35)
+-		waves[i] = { ring = ring, edge = ring:FindFirstChildOfClass("UIStroke") :: UIStroke }
++	local sprites: { Frame } = {}
++	for i, prop in props do
++		local sprite = pixelSprite(canvas.root, prop.grid, {
++			k = ink,
++			b = prop.body,
++			l = prop.light,
++			s = prop.shade,
++			w = prop.shoes,
++		})
++		sprite.Name = prop.name
++		sprites[i] = sprite
+ 	end
+-	local lamps: { Frame } = {}
+-	for i = 1, 10 do
+-		local lamp = rect(canvas.root, color("#FB923C"), 0.96, true)
+-		local flame = rect(lamp, cream, 1)
+-		flame.Position, flame.Size = UDim2.fromScale(0.5, 0.63), UDim2.fromScale(0.25, 0.35)
+-		lamps[i] = moving(canvas, lamp)
+-	end
+-	return function(w, h, t, beat, still)
+-		stars(w, h, t, beat, still)
+-		dawn(w, h, t, beat, still)
+-		for i, tower in skyline do
+-			local height = h * (0.07 + (i * 7 % 5) * 0.024)
+-			place(tower, w * (i - 0.5) / #skyline, h - height * 0.22, w / #skyline + 2, height)
+-		end
+-		local d = math.min(241, w * 0.74)
+-		local x, y = w * 0.5, h * 0.21
+-		local age = (beat - Kit.drumStrikePhase) % 1
+-		local impact = if still then 0 else math.max(0, 1 - age * 7)
+-		place(moon, x, y + d * 0.09, d * (1.2 + impact * 0.11), d * (0.79 + impact * 0.06))
+-		place(shell, x, y + d * 0.20, d * 0.88, d * 0.31)
+-		place(drumhead, x, y, d, d * (0.41 - impact * 0.035))
+-		place(rim, x, y, d, d * (0.41 - impact * 0.035))
+-		for i, cord in cords do
+-			place(cord, x + (i - 3.5) * d * 0.13, y + d * 0.25, 3, d * 0.19, if i % 2 == 0 then 29 else -29)
+-		end
+-		for i, wave in waves do
+-			local u = (i - 1 + age) / #waves
+-			place(wave.ring, x, y, d + u * w * 1.50, d * 0.41 + u * h * 0.65)
+-			wave.edge.Transparency = if still
+-				then 0.48 + i * 0.10
+-				else math.clamp(0.18 + u * 0.78 + age * 0.11, 0, 1)
++	local shock = Kit.ring(canvas.root, 0, 0, 1, 1, gold, 5, 1)
++	shock.Name = "ImpactWave"
++	local edge = shock:FindFirstChildOfClass("UIStroke") :: UIStroke
++	local label = Screen.label(canvas.root, "", {
++		AnchorPoint = center,
++		Font = Enum.Font.Arcade,
++		TextColor3 = cream,
++		TextStrokeColor3 = ink,
++		TextStrokeTransparency = 0.04,
++		MaxTextSize = 34,
++	})
++	local sparks: { Frame } = {}
++	for i = 1, 8 do
++		sparks[i] = rect(canvas.root, if i % 2 == 0 then cream else gold, 1)
++	end
++	local bursts = { "BONK!", "POW!", "+AURA" }
++	return function(w, h, t, cycles, still, x, y, impact)
++		dawn(w, h, t)
++		local beamLength = span(w, h) * 0.67
++		for i, light in footlights do
++			local tilt = (i - 3.5) * 10 + math.sin(t * 1.4 + i) * 9
++			place(light, w * (i - 0.5) / #footlights, h * 0.72, beamLength, h * 0.17, -90 + tilt)
++		end
++
++		-- Stagger arrivals by one beat. At contact exactly one prop reaches the bat, then exits across the stage.
++		local beat = if still then -0.45 else cycles - Kit.drumStrikePhase
++		local hitAge = beat % 1
++		local hit = not still and beat >= 0 and hitAge < 0.7
++		local struck = math.floor(beat) % #sprites + 1
++		local size = math.clamp(w * 0.083, 36, 68)
++		local contactX = if impact then impact.X else x + size * 0.37
++		local contactY = if impact then impact.Y else y + size * 0.14
++		for i, sprite in sprites do
++			local age = (beat - (i - 1) + 2.2) % #sprites - 2.2
++			local side = if i % 2 == 0 then 1 else -1
++			local entry = if side > 0 then w + size else -size
++			local exit = if side > 0 then -size * 2 else w + size * 2
++			sprite.Visible = age < 0.73
++			if age < 0 then
++				local approach = 1 + age / 2.2
++				place(
++					sprite,
++					entry + (contactX - entry) * approach,
++					contactY - math.sin(approach * math.pi) * (30 + i * 11),
++					size,
++					size * 0.73,
++					math.sin(approach * tau) * 12 * side
++				)
++			elseif sprite.Visible then
++				local flight = math.clamp(age / 0.73, 0, 1)
++				place(
++					sprite,
++					contactX + (exit - contactX) * (1 - (1 - flight) ^ 2),
++					contactY - flight * h * 0.49 + flight ^ 2 * h * 0.22,
++					size,
++					size * 0.73,
++					flight * -side * 455
++				)
++			end
+ 		end
+-		for i, lamp in lamps do
+-			local u = (i * 0.618 + t * (0.09 + i % 3 * 0.05)) % 1
+-			local size = 6 + i % 4 * 3
+-			place(
+-				lamp,
+-				w * (i / (#lamps + 1)) + math.sin(u * 9 + i) * 17,
+-				h * (1.06 - 0.96 * u),
+-				size,
+-				size * 1.31,
+-				math.sin(u * 9 + i) * 10
+-			)
++		shock.Visible, label.Visible = hit, hit
++		if hit then
++			local ring = 36 + hitAge * math.min(540, w * 0.98)
++			place(shock, x, y, ring, ring)
++			edge.Transparency = math.clamp(hitAge / 0.7, 0, 1)
++			label.Text = bursts[(struck + math.floor(beat / #sprites) - 1) % #bursts + 1]
++			place(label, contactX, y - size * 1.10 - hitAge * 31, math.min(160, w * 0.42), 45, -9)
++			label.TextTransparency = hitAge ^ 2 * 1.8
++		end
++		for i, spark in sparks do
++			spark.Visible = hit
++			if hit then
++				local angle = i * tau / #sparks
++				local radius = 13 + hitAge * (81 + i * 5)
++				place(
++					spark,
++					contactX + math.cos(angle) * radius,
++					contactY + math.sin(angle) * radius,
++					9 - hitAge * 9,
++					3,
++					math.deg(angle)
++				)
++				spark.BackgroundTransparency = math.clamp(hitAge * 1.4, 0, 1)
++			end
+ 		end
+ 	end
+ end
+@@ -710,13 +879,13 @@
+ 	SkyDragon = { base = color("#064E3B"), opacity = 0.50, build = skyDragon },
+ 	CometGecko = { base = color("#0F172A"), opacity = 0.58, build = cometGecko },
+ 	MoonFisher = { base = color("#090D24"), opacity = 0.80, build = moonFisher },
+-	VoidCore = { base = color("#070514"), opacity = 0.85, build = voidCore },
+-	BoneDragon = { base = color("#061412"), opacity = 0.82, build = boneDragon },
+-	StarAngler = { base = color("#040B1A"), opacity = 0.85, build = starAngler },
++	VoidCore = { base = color("#07111D"), opacity = 0.48, build = voidCore },
++	BoneDragon = { base = color("#071314"), opacity = 0.86, build = boneDragon },
++	StarAngler = { base = color("#080F30"), opacity = 0.92, build = starAngler },
+ 	RedBalloon = { base = color("#450A0A"), tip = color("#7F1D1D"), opacity = 0.74, build = redBalloon },
+-	NoillirkPrime = { base = color("#09051D"), opacity = 0.86, build = prime },
++	NoillirkPrime = { base = color("#090D26"), opacity = 0.92, build = prime },
+ 	AstralSovereign = { base = color("#050314"), opacity = 0.94, build = astral },
+-	TungTungSahur = { base = color("#10102A"), tip = color("#842F47"), opacity = 0.93, build = tungTungSahur },
++	TungTungSahur = { base = color("#280D2F"), tip = color("#9F1239"), opacity = 0.93, build = tungTungSahur },
+ }
+ 
+ function SkyTakeover.supports(mascotId: string): boolean
+@@ -745,28 +914,18 @@
+ 	end
+ 	local canvas: Canvas = { root = root, moving = {} }
+ 	local pose = recipe.build(canvas)
+-	local count = 2 -- scene canvas and the takeover container
+-	for _, child in root:GetDescendants() do
+-		if child:IsA("GuiObject") then
+-			count += 1
+-		end
+-	end
++	local count = 2 + Kit.guiCount(root) -- includes scene canvas and the takeover container
+ 	assert(count <= SkyTakeover.activeLimit, mascotId .. " exceeds the takeover GUI budget")
+ 	local dynamicCount = 0
+ 	for _, frame in canvas.moving do
+-		dynamicCount += 1
+-		for _, child in frame:GetDescendants() do
+-			if child:IsA("GuiObject") then
+-				dynamicCount += 1
+-			end
+-		end
++		dynamicCount += 1 + Kit.guiCount(frame)
+ 	end
+ 	return { canvas = canvas, pose = pose, count = count, size = Vector2.zero, dynamicCount = dynamicCount }
+ end
+ 
+ export type Controller = {
+ 	prepare: (string) -> (),
+-	play: (string, number, number?, number?) -> (),
++	play: (string, number, Vector2?, number?, number?, Vector2?) -> (),
+ 	stop: () -> (),
+ 	update: (number) -> (),
+ 	activeCount: () -> number,
+@@ -780,58 +939,62 @@
+ 		ZIndex = zIndex,
+ 		Interactable = false,
+ 	})
+-	local scenes: { [string]: Scene } = {}
+-	local current: Scene? = nil
++	local scene: Scene? = nil
+ 	local time, opacity, target = 0, 0, 0
+-	local beat: number? = nil
++	local cycles: number? = nil
+ 	local elapsed: number? = nil
++	local anchor: Vector2? = nil
++	local contact: Vector2? = nil
++	local active = false
++
++	local function stop()
++		if active and scene then
++			scene.canvas.root.Visible = false
++			scene.still = nil
++		end
++		active = false
++		time, opacity, target = 0, 0, 0
++		cycles, elapsed, anchor, contact = nil, nil, nil, nil
++	end
+ 
+ 	local function prepare(mascotId: string)
+ 		local recipe = recipes[mascotId]
+-		if recipe and not scenes[mascotId] then
+-			scenes[mascotId] = buildScene(root, mascotId, recipe)
++		if not recipe or (scene and scene.canvas.root.Name == mascotId) then
++			return
+ 		end
++		stop()
++		if scene then
++			scene.canvas.root:Destroy()
++		end
++		scene = buildScene(root, mascotId, recipe)
+ 	end
+ 
+ 	return {
+ 		prepare = prepare,
+-		play = function(mascotId, alpha, phase, age)
+-			elapsed = age
+-			target = math.clamp(alpha, 0, 1)
+-			beat = phase
+-			local nextScene = scenes[mascotId]
+-			if not nextScene and target > 0 then
+-				prepare(mascotId)
+-				nextScene = scenes[mascotId]
+-			end
+-			if not nextScene then
+-				target = 0
++		play = function(mascotId, alpha, pivot, beat, age, impact)
++			if not recipes[mascotId] or not pivot or alpha <= 0 then
++				stop()
+ 				return
+ 			end
+-			if current ~= nextScene then
+-				if current then
+-					current.canvas.root.Visible = false
+-				end
+-				current, time, opacity = nextScene, 0, if age then target else 0
+-				nextScene.still = nil
++			prepare(mascotId)
++			target = math.clamp(alpha, 0, 1)
++			anchor, cycles, elapsed, contact = pivot, beat, age, impact
++			if not active then
++				opacity = if age then target else 0
++				active = true
+ 			end
+ 		end,
+-		stop = function()
+-			target = 0
+-			elapsed = nil
+-		end,
++		stop = stop,
+ 		update = function(dt)
+-			local selected = current
+-			if not selected then
++			local selected, pivot = scene, anchor
++			if not active or not selected or not pivot then
+ 				return
+ 			end
+ 			opacity += (target - opacity) * (1 - math.exp(-14 * dt))
+-			local visible = opacity > 0.005
++			local size = root.AbsoluteSize
++			local visible = opacity > 0.005 and size.X > 0 and size.Y > 0
+ 			selected.canvas.root.Visible = visible
+ 			if not visible then
+-				if target == 0 then
+-					current = nil
+-				end
+ 				return
+ 			end
+ 			local still = Screen.reduceMotion
+@@ -841,28 +1004,39 @@
+ 					frame.Visible = not still
+ 				end
+ 			end
+-			local size = root.AbsoluteSize
+ 			if not still then
+ 				time = elapsed or (time + dt)
+ 			end
+-			if not still or motionChanged or size ~= selected.size then
++			if not still or motionChanged or size ~= selected.size or pivot ~= selected.anchor then
+ 				local clock = if still then 0 else time
+-				selected.pose(size.X, size.Y, clock, beat or (clock * Kit.drumFrequency % 1), still)
+-				selected.size, selected.still = size, still
++				local offset = root.AbsolutePosition
++				local origin = pivot - offset
++				local impact = if contact then contact - offset else nil
++				selected.pose(
++					size.X,
++					size.Y,
++					clock,
++					cycles or clock * Kit.drumFrequency,
++					still,
++					origin.X,
++					origin.Y,
++					impact
++				)
++				selected.size, selected.still, selected.anchor = size, still, pivot
+ 			end
+ 			selected.canvas.root.GroupTransparency = 1 - opacity
+ 		end,
+ 		activeCount = function()
+-			local selected = current
++			local selected = scene
+ 			if selected and selected.canvas.root.Visible then
+ 				return selected.count - (if selected.still then selected.dynamicCount else 0)
+ 			end
+ 			return 1
+ 		end,
+ 		destroy = function()
++			stop()
+ 			root:Destroy()
+-			table.clear(scenes)
+-			current = nil
++			scene = nil
+ 		end,
+ 	}
+ end
+diff -ruN snap11/client/Spectacles/AstralSovereign.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/AstralSovereign.luau
+--- snap11/client/Spectacles/AstralSovereign.luau	2026-12-02 16:49:59.610611100 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/AstralSovereign.luau	2026-12-02 16:55:47.018982600 +0100
+@@ -4,29 +4,10 @@
+ local gold = Color3.fromHex("#FDE047")
+ local cyan = Color3.fromHex("#38BDF8")
+ local violet = Color3.fromHex("#7C3AED")
+-local pink = Color3.fromHex("#EC4899")
++local silver = Color3.fromHex("#E0F2FE")
+ local downstroke = 0.42
+ 
+ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+-	local joints = {}
+-	local model = ctx.body and ctx.body:FindFirstChildWhichIsA("Frame")
+-	if model then
+-		for i, pair in { "UpperWing", "LowerWing" } do
+-			for j, suffix in { "Left", "Right" } do
+-				local shoulder = model:FindFirstChild(pair .. suffix)
+-				local wrist = shoulder and shoulder:FindFirstChild("Wrist")
+-				if shoulder and shoulder:IsA("Frame") and wrist and wrist:IsA("Frame") then
+-					table.insert(joints, {
+-						shoulder = shoulder,
+-						wrist = wrist,
+-						side = j * 2 - 3,
+-						lower = i == 2,
+-					})
+-				end
+-			end
+-		end
+-	end
+-
+ 	local waves = {}
+ 	for i = 1, 3 do
+ 		local ring = kit.ring(ctx.back, 0, 0, 1, 1, if i == 2 then cyan else gold, 2.5, 0.21)
+@@ -46,7 +27,7 @@
+ 		offset = function(i)
+ 			return Vector2.new((i % 7 - 3) * 20, -3 + i % 3 * 8)
+ 		end,
+-		colors = { gold, cyan, violet, pink },
++		colors = { gold, cyan, violet, silver },
+ 		layer = ctx.front,
+ 	})
+ 
+@@ -67,19 +48,5 @@
+ 		rest = function()
+ 			wavesPose(true)
+ 		end,
+-		afterBody = function(phase, alpha)
+-			for _, wing in joints do
+-				local offset = if wing.lower then 0.10 else 0
+-				local angle = (phase - offset) * math.pi * 2 + (if wing.side > 0 then 0.12 else 0)
+-				local shoulder = wing.side
+-					* ((if wing.lower then 25 else 5) - math.cos(angle) * 27 * ctx.power)
+-				local wrist = wing.side
+-					* math.sin(2 * angle - 0.4)
+-					* (if wing.lower then 13 else 18)
+-					* ctx.power
+-				wing.shoulder.Rotation += (shoulder - wing.shoulder.Rotation) * alpha
+-				wing.wrist.Rotation += (wrist - wing.wrist.Rotation) * alpha
+-			end
+-		end,
+ 	}
+ end
+diff -ruN snap11/client/Spectacles/BoneDragon.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/BoneDragon.luau
+--- snap11/client/Spectacles/BoneDragon.luau	2026-12-02 16:49:59.616124600 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/BoneDragon.luau	2026-12-02 17:06:14.592813000 +0100
+@@ -1,46 +1,71 @@
+ --!strict
+ local Kit = require(script.Parent.Kit)
++local Screen = require(script.Parent.Parent.Screen)
+ 
+-local jade = Color3.fromHex("#10B981")
+-local cyan = Color3.fromHex("#2DD4BF")
+-local pale = Color3.fromHex("#A7F3D0")
++local teal = Color3.fromHex("#5EEAD4")
++local pale = Color3.fromHex("#CCFBF1")
++local deep = Color3.fromHex("#0F766E")
++local tau = math.pi * 2
++
++local function hingeAt(parent: Frame?, x: number, y: number): Frame?
++	if parent then
++		for _, child in parent:GetChildren() do
++			if child:IsA("Frame") and child.Position == UDim2.fromOffset(x, y) then
++				return child
++			end
++		end
++	end
++	return nil
++end
+ 
+ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+-	local breath = kit.group(ctx.front, 24, -4)
+-	local outer = kit.arc(breath, 6, jade, 0.33)
+-	local inner = kit.arc(breath, 4, cyan, 0.13)
+-	local plume = kit.arc(breath, 3, pale, 0.27)
++	-- Resolve the mouth in the animated jaw's space so the flame follows opening and banking.
++	local model = ctx.body and ctx.body:FindFirstChildWhichIsA("Frame")
++	local jaw = hingeAt(hingeAt(model, 13, -18), 5, 3)
++	local mouth = kit.bodyAnchor(ctx.body, jaw or "Jaw", ctx.front, Vector2.new(20, 2))
++	local breath = kit.group(ctx.front, 0, 0)
++	local stream: { Frame } = {}
++	local core: { Frame } = {}
++	local center = Vector2.new(0.5, 0.5)
++	for i = 1, 4 do
++		stream[i] = Screen.frame(breath, { AnchorPoint = center, BackgroundColor3 = teal:Lerp(deep, i / 5) })
++		core[i] = Screen.frame(breath, { AnchorPoint = center, BackgroundColor3 = pale:Lerp(teal, i / 5) })
++	end
+ 	kit.emitter({
+ 		kind = "wisp",
+ 		burstPhase = 0.43,
+ 		burstEvery = 1,
+-		burst = 6,
++		burst = 5,
+ 		trickle = 3,
+-		direction = Vector2.new(1, -0.38),
+-		speed = 87,
+-		gravity = -12,
+-		lifetime = 0.88,
+-		offset = Vector2.new(33, -6),
+-		size = 8,
+-		colors = { jade, cyan, pale },
++		direction = Vector2.new(1, -0.32),
++		speed = 70,
++		gravity = -18,
++		lifetime = 0.72,
++		offset = function()
++			return mouth() + Vector2.new(9, -3)
++		end,
++		size = 6,
++		colors = { teal, pale, deep },
+ 		layer = ctx.front,
+ 	})
+-	local function pose(still: boolean)
+-		local period = ctx.phase * math.pi * 2
+-		local fire = if still then 0.48 else 0.56 + 0.35 * math.sin(period - 0.45)
+-		breath.Rotation = if still then -17 else -17 + math.sin(period) * 23
+-		local radius = 27 + 18 * fire
+-		outer(7, -12 * fire, radius, 14 + 13 * fire, 2.48, 0.04, 13 + 6 * fire)
+-		inner(9, -14 * fire, radius - 1, 14 + 13 * fire, 2.48, 0.11, 8 + 3 * fire)
+-		plume(3, -12 * fire, radius * 0.71, 12 + 12 * fire, 2.63, 0.35, 4)
+-	end
+ 	return {
+ 		frequency = 1.7,
+-		step = function()
+-			pose(false)
+-		end,
+-		rest = function()
+-			pose(true)
++		step = function() end,
++		afterBody = function(phase)
++			local origin = mouth()
++			breath.Position = UDim2.fromOffset(origin.X, origin.Y)
++			local energy = if ctx.reduceMotion() then 0.58 else 0.60 + 0.36 * math.sin((phase - 0.2) * tau)
++			local lastX, lastY = 0, 0
++			for i, flame in stream do
++				local distance = i * (6 + energy * 6)
++				local height = -distance * 0.35 + math.sin(phase * tau - i * 0.79) * i
++				local width = (6 + energy * 7) * (1 - (i - 1) * 0.22)
++				Kit.aim(flame, lastX, lastY, distance, height, width)
++				Kit.aim(core[i], lastX, lastY, distance, height, width * 0.43)
++				flame.BackgroundTransparency = 0.22 + i * 0.12
++				core[i].BackgroundTransparency = 0.07 + i * 0.12
++				lastX, lastY = distance, height
++			end
+ 		end,
+ 	}
+ end
+diff -ruN snap11/client/Spectacles/Feathers.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/Feathers.luau
+--- snap11/client/Spectacles/Feathers.luau	2026-12-02 16:49:59.633464600 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/Feathers.luau	2026-12-02 17:00:35.242856600 +0100
+@@ -102,68 +102,143 @@
+ 	return Kit.group(parent, math.round(x), math.round(y))
+ end
+ 
+--- Stagger the pinion tips so each rounded end shows along the trailing edge.
+-local WRIST_X, WRIST_Y = 10, -4
+-local PRIMARY = {
+-	{ 12, -4, 24, -14, 3.3 },
+-	{ 12, -4, 23, -9, 4.4 },
+-	{ 11, -4, 21, -5, 4.6 },
+-	{ 10, -4, 19, -1, 4.8 },
+-	{ 9, -3, 15, 3, 4.8 },
+-	{ 7, -2, 10, 6, 4.1 },
+-	{ 5, -1, 6, 8, 3.4 },
++-- The right wing is traced on a 15-column grid from the reference. The diagonal
++-- shade bands step into one another from the pinions through the shoulder coverts.
++local WING_ROWS = {
++	"............lmm",
++	"...........lmms",
++	".........llmms.",
++	".......llmmssm.",
++	"......lmmssmms.",
++	"......lmmlmmss.",
++	".....lmmmmmssm.",
++	".....lmssslmms.",
++	"...llmmlmmsss..",
++	".llmmsslmmms...",
++	"lmmmmlmmssmsm..",
++	"lmmsslmmssmms..",
++	"lmmslmsslmms...",
++	".lmmmslmms.....",
++	"..lmslmms......",
++	"...mmsms.......",
+ }
++local TIP_ROWS = { 1, 5, 8, 11, 12, 16 }
++local RIB_TIPS = { 14.5, 13.5, 13.4, 12.5, 10.1, 6.2 }
++local WING_WIDTH, ROOT_ROW = 15, 11
++local BONE = Color3.fromHex("#EDE6D6")
++local BONE_SHADE = Color3.fromHex("#B8AE9A")
++local TEAL = Color3.fromHex("#5EEAD4")
+ 
+ type BoneOptions = { span: number, side: number, glow: number? }
+ 
+ local function wingRig(parent: Instance, x: number, y: number, side: number, span: number): Wing
+-	local unit = span / 24
+ 	local shoulder = joint(parent, x, y)
+-	local wrist = joint(shoulder, side * WRIST_X * unit, WRIST_Y * unit)
++	-- A shared pivot keeps the entire traced sheet attached through wrist flex.
++	local wrist = joint(shoulder, 0, 0)
++	wrist.Name = "Wrist"
+ 	return {
+ 		shoulder = shoulder,
+ 		wrist = wrist,
+ 		primaries = {},
+ 		connected = true,
+ 		side = side,
+-		tip = joint(wrist, side * (24 - WRIST_X) * unit, (-14 - WRIST_Y) * unit),
++		tip = joint(wrist, side * span, (1 - ROOT_ROW) * span / WING_WIDTH),
+ 	}
+ end
+ 
+-local function feather(
+-	parent: Frame,
+-	start: Vector2,
+-	finish: Vector2,
+-	width: number,
+-	palette: Palette,
+-	glow: number,
+-	outline: Color3
+-): Frame
+-	local paint = Screen.frame(parent, {
+-		AnchorPoint = Vector2.new(0.5, 0.5),
+-		BackgroundTransparency = 0,
+-	})
+-	Kit.aim(paint, start.X, start.Y, finish.X, finish.Y, math.max(1, width))
+-	local tip = Instance.new("UICorner")
+-	tip.CornerRadius = UDim.new(0.5, 0)
+-	tip.Parent = paint
+-	-- Mirror across the shaft so both wings have a lit leading edge and a shaded overlap.
+-	local highlight = palette.core:Lerp(palette.quill, 0.65 + glow * 0.25)
+-	local shadow = palette.tip:Lerp(outline, 0.28)
+-	local fill = Kit.gradient(paint, highlight, shadow, if finish.X >= start.X then 90 else -90)
+-	fill.Color = ColorSequence.new({
+-		ColorSequenceKeypoint.new(0, highlight),
+-		ColorSequenceKeypoint.new(0.15, highlight),
+-		ColorSequenceKeypoint.new(0.34, palette.mid),
+-		ColorSequenceKeypoint.new(0.65, palette.mid),
+-		ColorSequenceKeypoint.new(0.85, shadow),
+-		ColorSequenceKeypoint.new(1, shadow),
+-	})
+-	local rim = Instance.new("UIStroke")
+-	rim.Color = outline
+-	rim.Thickness = 1
+-	rim.Parent = paint
+-	return paint
++local function boneColor(x: number, y: number): (Color3, number)
++	-- The short arm rises from the shoulder to the knuckle. From there the
++	-- finger bones fan out along six curves, with teal skin in the gaps.
++	if x <= 8 and math.abs(y - (11.6 - x * 0.73 + x * x * 0.033)) < 0.65 then
++		return BONE, 0
++	end
++	if x > 5 and x < 8 and math.abs(y - (12.5 - x * 0.92)) < 0.65 then
++		return BONE_SHADE, 0
++	end
++	for i, tipRow in TIP_ROWS do
++		local t = (y - 8) / (tipRow - 8 + (if tipRow == 8 then 1 else 0))
++		local tipX = RIB_TIPS[i]
++		if i == 3 then
++			if math.abs(y - (8.1 - math.sin((x - 7) / 7 * math.pi) * 0.65)) < 0.5 and x >= 7 then
++				return BONE, 0
++			end
++		elseif t >= 0 and t <= 1 and math.abs(x - (7 + (tipX - 7) * t ^ 0.65)) < 0.67 then
++			return if i % 2 == 0 then BONE_SHADE else BONE, 0
++		end
++	end
++	return TEAL, 0.55
++end
++
++-- Two frames per scanline keep the wing under the mascot budget. The horizontal
++-- gradient encodes the color runs, with near-adjacent keys for crisp pixel edges.
++local function paintWing(wing: Wing, span: number, options: WingOptions?)
++	local unit = span / WING_WIDTH
++	local depth = if options and options.slender then 0.85 else 1
++	local normal = options and options.palette
++	local primary = if options then options.primary or options.palette else nil
++	local runs: { { frame: Frame, colors: { Color3 }, alphas: { number }, width: number } } = {}
++	local rim: Frame? = nil
++	for row, pattern in WING_ROWS do
++		local first, last = string.find(pattern, "[lms]+")
++		if not first or not last then
++			continue
++		end
++		local x = math.round((if wing.side > 0 then first - 1 else -last) * unit)
++		local right = math.round((if wing.side > 0 then last else 1 - first) * unit)
++		local y = math.round((row - ROOT_ROW) * unit * depth)
++		local h = math.max(1, math.round((row + 1 - ROOT_ROW) * unit * depth) - y)
++		local width = math.max(1, right - x)
++		if rim and rim.Position.X.Offset == x - 1 and rim.Size.X.Offset == width + 2 then
++			rim.Size += UDim2.fromOffset(0, h)
++		else
++			rim = block(wing.wrist, x - 1, y - 1, width + 2, h + 2, INK, if options then 0 else 0.36)
++		end
++		local colors: { Color3 }, alphas: { number } = {}, {}
++		for column = first, last do
++			local tint: Color3, alpha: number
++			if normal and primary then
++				local glyph = pattern:sub(column, column)
++				local palette = if column <= 6 or (options and options.barred and row % 4 == 0)
++					then normal
++					else primary
++				tint = if glyph == "l" then palette.core elseif glyph == "m" then palette.mid else palette.tip
++				alpha = 0
++			else
++				tint, alpha = boneColor(column - 0.5, row)
++			end
++			table.insert(colors, tint)
++			table.insert(alphas, alpha)
++		end
++		local painted = block(wing.wrist, x, y, width, h, WHITE, 0)
++		painted.ZIndex += 1
++		table.insert(runs, { frame = painted, colors = colors, alphas = alphas, width = last - first + 1 })
++		if table.find(TIP_ROWS, row) then
++			table.insert(wing.primaries, { root = painted, reach = last * unit })
++		end
++	end
++	for _, run in runs do
++		local colorKeys: { ColorSequenceKeypoint } = {}
++		local alphaKeys: { NumberSequenceKeypoint } = {}
++		local function key(t: number, index: number)
++			table.insert(colorKeys, ColorSequenceKeypoint.new(t, run.colors[index]))
++			table.insert(alphaKeys, NumberSequenceKeypoint.new(t, run.alphas[index]))
++		end
++		key(0, 1)
++		for i = 2, run.width do
++			if run.colors[i] ~= run.colors[i - 1] or run.alphas[i] ~= run.alphas[i - 1] then
++				local u = (i - 1) / run.width
++				key(u - 0.001, i - 1)
++				key(u, i)
++			end
++		end
++		key(1, run.width)
++		local fill =
++			Kit.gradient(run.frame, run.colors[1], run.colors[run.width], if wing.side > 0 then 0 else 180)
++		fill.Color = ColorSequence.new(colorKeys)
++		if not options then
++			fill.Transparency = NumberSequence.new(alphaKeys)
++		end
++	end
+ end
+ 
+ function Feathers.pose(wing: Wing, shoulder: number, wrist: number, lag: number): ()
+@@ -171,104 +246,36 @@
+ 	local flex = math.clamp(lag, 0, 1)
+ 	wing.shoulder.Rotation = side * shoulder
+ 	wing.wrist.Rotation = side * (wrist + (if wing.connected then flex * 5 else 0))
+-	if wing.membrane then
+-		local transparency = if Screen.reduceMotion then 0.62 else 0.62 + math.sin(flex * math.pi * 2) * 0.10
+-		for _, panel in wing.membrane do
+-			panel.BackgroundTransparency = transparency
+-		end
+-	end
+ end
+ 
+ function Feathers.wing(parent: Instance, x: number, y: number, options: WingOptions): Wing
+-	local span, palette, side = options.span, options.palette, options.side
+-	local unit = span / 24
+-	local depth = if options.slender then 0.77 elseif options.sharp then 0.91 else 1
+-	local wing = wingRig(parent, x, y, side, span)
+-	local glow = math.clamp(options.glow or 0, 0, 1)
+-	local primary = options.primary or palette
+-	local outline = palette.outline or INK
+-	local function at(px: number, py: number, wrist: boolean): Vector2
+-		local yPos = if py <= WRIST_Y then py else WRIST_Y + (py - WRIST_Y) * depth
+-		local point = Vector2.new(px * side, yPos) * unit
+-		return if wrist
+-			then point - Vector2.new(wing.wrist.Position.X.Offset, wing.wrist.Position.Y.Offset)
+-			else point
+-	end
+-	local count = if options.rows == 2 then 6 else 7
+-	for i = count, 1, -1 do
+-		local pinion = PRIMARY[if count == 6 and i >= 4 then i + 1 else i]
+-		local a = at(pinion[1], pinion[2], true)
+-		local b = at(pinion[3], pinion[4] - (if options.tattered and i % 2 == 0 then 1.5 else 0), true)
+-		local width = pinion[5] * unit
+-		local colors = if options.barred and i % 2 == 0 then palette else primary
+-		local root = feather(wing.wrist, a, b, width, colors, glow, colors.outline or outline)
+-		wing.primaries[i] = { root = root, reach = (b - a).Magnitude }
+-	end
+-	feather(wing.wrist, at(10, -3, true), at(23, -13, true), 3.2 * unit, primary, glow, outline)
+-	for row = 1, 2 do
+-		for i = 1, if span < 30 then 2 else 3 do
+-			local u = (i - 1) * 3.3 + (2 - row) * 1.5
+-			feather(
+-				wing.shoulder,
+-				at(u, 4 - row * 2, false),
+-				at(u + 5, -row * 2, false),
+-				4 * unit,
+-				palette,
+-				glow,
+-				outline
+-			)
+-		end
+-	end
++	local wing = wingRig(parent, x, y, options.side, options.span)
++	paintWing(wing, options.span, options)
+ 	return wing
+ end
+ 
+ function Feathers.bone(parent: Instance, x: number, y: number, options: BoneOptions): Wing
+-	local side, span = options.side, options.span
+-	local unit = span / 24
+-	local wing = wingRig(parent, x, y, side, span)
+-	local bone = Color3.fromHex("#EDE6D6")
+-	local jointShade = Color3.fromHex("#B8AE9A")
+-	local teal = Color3.fromHex("#2DD4BF")
+-	local colors: Palette = { core = jointShade, mid = bone, tip = jointShade, quill = WHITE }
+-	local glow = math.clamp(options.glow or 0, 0, 1)
+-	local membrane = {}
+-	wing.membrane = membrane
+-	local function at(px: number, py: number): Vector2
+-		return Vector2.new(side * px, py) * unit
+-			- Vector2.new(wing.wrist.Position.X.Offset, wing.wrist.Position.Y.Offset)
+-	end
+-	for i = 1, 6 do
+-		local rib = PRIMARY[if i == 6 then 7 else i]
+-		local a, b = at(rib[1], rib[2]), at(rib[3], rib[4])
+-		local panel = Screen.frame(wing.wrist, {
+-			AnchorPoint = Vector2.new(0.5, 0.5),
+-			BackgroundColor3 = teal,
+-			BackgroundTransparency = 0.62,
+-		})
+-		Kit.aim(panel, a.X, a.Y, b.X, b.Y, rib[5] * unit)
+-		membrane[i] = panel
++	local wing = wingRig(parent, x, y, options.side, options.span)
++	paintWing(wing, options.span, nil)
++	return wing
++end
++
++type WingFlight = { phase: number, power: number, prep: number, brake: number }
++
++function Feathers.birdMotion(wings: { Wing }, time: number, lift: number, flight: WingFlight?)
++	local cycle = (if flight then flight.phase else time * 1.55) * math.pi * 2
++	local beat = (if flight then flight.power else 0.2 * time / (1 + time)) * lift
++	local shoulder = 5 + 4 * math.sin(time * 3.1) * (1 - lift) - math.cos(cycle) * 24 * beat
++	if flight then
++		shoulder += 7 * flight.prep - 8 * flight.brake
+ 	end
+-	for i = 1, 6 do
+-		local rib = PRIMARY[if i == 6 then 7 else i]
+-		local a, b = at(rib[1], rib[2]), at(rib[3], rib[4])
+-		local root = feather(wing.wrist, a, b, 1.5 * unit, colors, glow, INK)
+-		wing.primaries[i] = { root = root, reach = (b - a).Magnitude }
++	local delayed = -math.cos(cycle - math.pi * 0.20) * beat
++	for _, wing in wings do
++		Feathers.pose(wing, shoulder, delayed * 7, (beat + delayed) * 0.5)
+ 	end
+-	feather(
+-		wing.shoulder,
+-		Vector2.zero,
+-		Vector2.new(side * WRIST_X, WRIST_Y) * unit,
+-		2.8 * unit,
+-		colors,
+-		glow,
+-		INK
+-	)
+-	feather(wing.wrist, at(10, -4), at(23, -13), 2.3 * unit, colors, glow, INK)
+-	feather(wing.wrist, at(10, -4), at(12, -8), 1.5 * unit, colors, glow, INK)
+-	return wing
+ end
+ 
+-type Bird = "GoldenEagle" | "Stork" | "Macaw" | "Owl" | "PrismOwl" | "Albatross"
++type Bird = "GoldenEagle" | "Stork" | "Macaw" | "Owl" | "PrismOwl" | "Albatross" | "Phoenix" | "NoillirkPrime"
+ 
+ local function birdPalette(core: string, mid: string, tip: string, quill: string): Palette
+ 	return {
+@@ -290,6 +297,8 @@
+ 	},
+ } =
+ 	{
++		Phoenix = { span = 29, palette = birdPalette("#FEF08A", "#F97316", "#DC2626", "#FBBF24") },
++		NoillirkPrime = { span = 44, palette = birdPalette("#E0F2FE", "#38BDF8", "#312E81", "#F8FAFC") },
+ 		GoldenEagle = { span = 47, palette = birdPalette("#FFD88B", "#B97838", "#633823", "#FFF1C2") },
+ 		Stork = {
+ 			span = 53,
+@@ -310,6 +319,8 @@
+ 		},
+ 	}
+ 
++local birdModels = setmetatable({} :: { [Instance]: { Wing }? }, { __mode = "kv" })
++
+ function Feathers.birdPair(parent: Instance, id: Bird, x: number, y: number, span: number?): { Wing }
+ 	local look = BIRDS[id]
+ 	local wings: { Wing } = {}
+@@ -327,6 +338,7 @@
+ 			})
+ 		)
+ 	end
++	birdModels[parent] = wings
+ 	return wings
+ end
+ 
+@@ -337,30 +349,15 @@
+ 	y: number
+ ): ({ Wing }, Palette, (number?) -> ())
+ 	local palette = BIRDS[id].palette
+-	local stillTint = Screen.frame(ctx.back, {
+-		Position = UDim2.fromOffset(-230, -260),
+-		Size = UDim2.fromOffset(460, 410),
+-		BackgroundColor3 = palette.mid,
+-		BackgroundTransparency = 0.90,
+-		Visible = false,
+-	})
+-	local wings = Feathers.birdPair(ctx.back, id, x, y)
+-	local amplitude = 0
++	local body = ctx.body
++	local model = body and body:FindFirstChildWhichIsA("Frame")
++	local mounted = model and birdModels[model]
++	local wings = mounted or Feathers.birdPair(ctx.back, id, x, y)
+ 	return wings,
+ 		palette,
+-		function(dt: number?)
+-			local still = ctx.reduceMotion()
+-			stillTint.Visible = still
+-			local target = if still then 0 elseif ctx.state == "sustain" then 1 else ctx.power
+-			amplitude += (target - amplitude) * (if still then 1 else 1 - math.exp(-(dt or 0) * 12))
+-			local cycle = ctx.phase * math.pi * 2
+-			local stroke = -math.cos(cycle) * amplitude
+-			local delayed = -math.cos(cycle - math.pi * 0.20) * amplitude
+-			local shoulder = 2 + 26 * stroke + 9 * ctx.prep - 12 * ctx.brake
+-			local wrist = delayed * 8 + 7 * ctx.brake
+-			local lag = (1 + delayed) * 0.5 * amplitude
+-			for _, wing in wings do
+-				Feathers.pose(wing, shoulder, wrist, lag)
++		function(_dt: number?)
++			if not mounted then
++				Feathers.birdMotion(wings, 0, 1, if ctx.reduceMotion() then nil else ctx)
+ 			end
+ 		end
+ end
+@@ -442,11 +439,18 @@
+ 		local wing = if index % 2 == 0 then left else right
+ 		local point = origin(wing.tip) * (0.54 + index % 4 * 0.12)
+ 		local node = wing.tip.Parent
++		local model = wing.shoulder.Parent
++		local stageBody = model and model.Parent
++		local mounted = stageBody and stageBody.Name == "StageBody"
+ 		while node and node:IsA("GuiObject") do
++			if mounted and node == model then
++				local scale = node:FindFirstChildOfClass("UIScale")
++				point *= if scale then scale.Scale else 1
++			end
+ 			local angle = math.rad(node.Rotation)
+ 			local c, s = math.cos(angle), math.sin(angle)
+ 			point = origin(node) + Vector2.new(c * point.X - s * point.Y, s * point.X + c * point.Y)
+-			if node == wing.shoulder then
++			if node == (if mounted then stageBody else wing.shoulder) then
+ 				break
+ 			end
+ 			node = node.Parent
+diff -ruN snap11/client/Spectacles/Kit.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/Kit.luau
+--- snap11/client/Spectacles/Kit.luau	2026-12-02 16:49:59.582547700 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/Kit.luau	2026-12-02 17:06:14.626763300 +0100
+@@ -10,6 +10,8 @@
+ Kit.mascotLimit = 180
+ Kit.drumFrequency = 1.6
+ Kit.drumStrikePhase = 0.19
++Kit.astralFrequency = 1.64
++Kit.astralDownstroke = 0.42
+ 
+ export type FrameBudget = { reset: () -> (), claim: (number) -> boolean }
+ 
+@@ -61,6 +63,7 @@
+ 	fullSpeed: boolean?,
+ 	bodyMotion: ((number, number) -> (number, number))?,
+ 	afterBody: ((number, number) -> ())?,
++	impactAnchor: (() -> Vector2)?,
+ }
+ 
+ export type EmitterConfig = {
+@@ -83,8 +86,8 @@
+ }
+ 
+ -- Resolve a body anchor in the attached layers' stage-local coordinates.
+-function Kit.bodyAnchor(body: Frame?, name: string, layer: Frame): () -> Vector2
+-	local anchor = body and body:FindFirstChild(name, true)
++function Kit.bodyAnchor(body: Frame?, target: string | Frame, layer: Frame, offset: Vector2?): () -> Vector2
++	local anchor = if type(target) == "string" then body and body:FindFirstChild(target, true) else target
+ 	if not anchor or not anchor:IsA("Frame") then
+ 		return function()
+ 			return Vector2.zero
+@@ -94,17 +97,17 @@
+ 	local stage = body and body.Parent
+ 	local canvas = layer.Parent
+ 	return function()
+-		local p = Vector2.new(part.Position.X.Offset, part.Position.Y.Offset)
+-		local node = part.Parent
++		local p = offset or Vector2.new(part.Position.X.Offset, part.Position.Y.Offset)
++		local node = if offset then part else part.Parent
+ 		while node and node ~= stage and node:IsA("GuiObject") do
+ 			local zoom = node:FindFirstChildOfClass("UIScale")
+ 			local size = Vector2.new(node.Size.X.Offset, node.Size.Y.Offset)
+ 			local center = size * 0.5
+ 			local angle = math.rad(node.Rotation)
+ 			local c, s = math.cos(angle), math.sin(angle)
+-			local offset = p - center
++			local delta = p - center
+ 			p = (
+-				Vector2.new(c * offset.X - s * offset.Y, s * offset.X + c * offset.Y)
++				Vector2.new(c * delta.X - s * delta.Y, s * delta.X + c * delta.Y)
+ 				+ center
+ 				- size * node.AnchorPoint
+ 			)
+diff -ruN snap11/client/Spectacles/NoillirkPrime.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/NoillirkPrime.luau
+--- snap11/client/Spectacles/NoillirkPrime.luau	2026-12-02 16:49:59.616124600 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/NoillirkPrime.luau	2026-12-02 16:57:27.544750900 +0100
+@@ -3,32 +3,12 @@
+ local Kit = require(script.Parent.Kit)
+ 
+ local gold = Color3.fromHex("#FACC15")
+-local cream = Color3.fromHex("#FEF08A")
++local silver = Color3.fromHex("#E0F2FE")
+ local cyan = Color3.fromHex("#38BDF8")
+-local magenta = Color3.fromHex("#EC4899")
+-local spectrum = { gold, cyan, magenta }
+-local outline = Color3.fromHex("#0B101B")
+ local downstroke = 0.44
+ 
+ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+-	local wings: { Feathers.Wing } = {}
+-	local highlights: { UIGradient } = {}
+-	for _, side in { -1, 1 } do
+-		local wing = Feathers.wing(ctx.back, side * 15, -9, {
+-			span = 91,
+-			rows = 2,
+-			side = side,
+-			glow = 0.65,
+-			palette = { core = gold, mid = cyan, tip = magenta, quill = cream, outline = outline },
+-		})
+-		table.insert(wings, wing)
+-		for _, paint in wing.wrist:GetDescendants() do
+-			if paint:IsA("UIGradient") then
+-				table.insert(highlights, paint)
+-			end
+-		end
+-	end
+-
++	local wings, _, flap = Feathers.birdSpectacle(ctx, "NoillirkPrime", 10, -5)
+ 	kit.emitter({
+ 		kind = "comet",
+ 		burstPhase = downstroke,
+@@ -40,7 +20,7 @@
+ 		lifetime = 0.68,
+ 		size = 10,
+ 		offset = Feathers.emitFrom(wings[1], wings[2]),
+-		colors = { gold, cyan, magenta, cream },
++		colors = { gold, cyan, silver },
+ 	})
+ 	kit.emitter({
+ 		kind = "crystal",
+@@ -56,38 +36,16 @@
+ 		offset = function(i)
+ 			return Vector2.new((i % 4 - 1.5) * 24, 10)
+ 		end,
+-		colors = spectrum,
++		colors = { gold, cyan, silver },
+ 		layer = ctx.front,
+ 	})
+-	local last = -1
+-	local function pose(clock: number)
+-		local stroke = kit.stroke(ctx)
+-		local lag = kit.stroke(ctx, 0.12)
+-		for _, wing in wings do
+-			Feathers.pose(wing, 2 + 27 * stroke, 2 + 18 * lag, (1 + lag) * 0.50)
+-		end
+-		local sample = math.floor(clock * 15)
+-		if sample ~= last then
+-			last = sample
+-			for i, gradient in highlights do
+-				local u = (clock * 1.6 + i * 0.078) % #spectrum
+-				local index = math.floor(u)
+-				local tint = spectrum[index + 1]:Lerp(spectrum[(index + 1) % #spectrum + 1], u - index)
+-				gradient.Color = ColorSequence.new({
+-					ColorSequenceKeypoint.new(0, cream),
+-					ColorSequenceKeypoint.new(0.25, tint),
+-					ColorSequenceKeypoint.new(1, spectrum[(index + 1) % #spectrum + 1]),
+-				})
+-			end
+-		end
+-	end
+ 	return {
+ 		frequency = 1.85,
+-		step = function(_dt, clock)
+-			pose(clock)
++		step = function(dt)
++			flap(dt)
+ 		end,
+ 		rest = function()
+-			pose(0)
++			flap()
+ 		end,
+ 	}
+ end
+diff -ruN snap11/client/Spectacles/Phoenix.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/Phoenix.luau
+--- snap11/client/Spectacles/Phoenix.luau	2026-12-02 16:49:59.622645300 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/Phoenix.luau	2026-12-02 16:53:31.128677100 +0100
+@@ -4,29 +4,12 @@
+ 
+ local cream = Color3.fromHex("#FEF08A")
+ local orange = Color3.fromHex("#F97316")
+-local red = Color3.fromHex("#DC2626")
+ local amber = Color3.fromHex("#FBBF24")
+ 
+ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+-	local wings: { Feathers.Wing } = {}
++	local wings, _, flap = Feathers.birdSpectacle(ctx, "Phoenix", 9, -10)
+ 	local flames = {}
+ 	for _, side in { -1, 1 } do
+-		table.insert(
+-			wings,
+-			Feathers.wing(ctx.back, side * 13, -10, {
+-				span = 69,
+-				rows = 2,
+-				side = side,
+-				glow = 0.64,
+-				palette = {
+-					core = cream,
+-					mid = orange,
+-					tip = red,
+-					quill = amber,
+-					outline = Color3.fromHex("#38130B"),
+-				},
+-			})
+-		)
+ 		local shell = kit.arc(ctx.back, 6, orange, 0.59)
+ 		local core = kit.arc(ctx.back, 5, cream, 0.63)
+ 		table.insert(flames, { shell = shell, core = core, side = side })
+@@ -51,10 +34,7 @@
+ 
+ 	local function pose(clock: number)
+ 		local stroke = kit.stroke(ctx)
+-		local delayed = kit.stroke(ctx, 0.10)
+-		for _, wing in wings do
+-			Feathers.pose(wing, 2 + 28 * stroke, -4 + 16 * delayed, (1 + delayed) * 0.45)
+-		end
++		flap()
+ 		for _, flame in flames do
+ 			local side = flame.side
+ 			local flare = math.sin(clock * 6) * 5 + stroke * 9
+diff -ruN snap11/client/Spectacles/PrismOwl.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/PrismOwl.luau
+--- snap11/client/Spectacles/PrismOwl.luau	2026-12-02 16:49:59.602594500 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/PrismOwl.luau	2026-12-02 17:02:48.010452100 +0100
+@@ -10,31 +10,22 @@
+ local function feather(kit: Kit.Tools, parent: Instance, index: number)
+ 	local tint = iris[(index - 1) % #iris + 1]
+ 	local shard = kit.group(parent, 0, 0)
+-	local edge = Color3.fromHex("#433866")
+-	for row = 1, 5 do
+-		local width = 3 + (3 - math.abs(row - 3)) * 2
+-		local x, y = row - math.floor(width / 2) - 3, (row - 3) * 3
++	for row, width in { 3, 7, 5, 3 } do
+ 		Screen.frame(shard, {
+-			Position = UDim2.fromOffset(x - 1, y - 1),
+-			Size = UDim2.fromOffset(width + 2, 5),
+-			BackgroundColor3 = edge,
+-		})
+-		Screen.frame(shard, {
+-			Position = UDim2.fromOffset(x, y),
++			Position = UDim2.fromOffset(row - math.floor(width / 2) - 3, (row - 3) * 3),
+ 			Size = UDim2.fromOffset(width, 3),
+-			BackgroundColor3 = if row < 3 then pearl elseif row == 5 then iris[index % #iris + 1] else tint,
+-			ZIndex = 2,
++			BackgroundColor3 = if row == 1 then pearl elseif row == 4 then iris[index % #iris + 1] else tint,
++			BackgroundTransparency = 0.24,
+ 		})
+ 	end
+ 	return shard
+ end
+-
+ return function(kit: Kit.Tools, ctx: Kit.Context)
+ 	local feathers, eyes, winds = {}, {}, {}
+ 	local wings, _palette, flap = Feathers.birdSpectacle(ctx, "PrismOwl", 8, 1)
+ 	for _, side in { -1, 1 } do
+ 		table.insert(eyes, kit.soft(ctx.front, -1.5 + side * 3, -1.5, 5, 4, iris[1], 0.48))
+-		for k = 1, 3 do
++		for k = 1, 2 do
+ 			table.insert(feathers, { frame = feather(kit, ctx.back, k), k = k, side = side })
+ 		end
+ 		local wind = kit.ring(ctx.back, side * 9, 10, 102, 24, iris[if side == 1 then 1 else 2], 1.2, 0.5)
+diff -ruN snap11/client/Spectacles/SkyDragon.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/SkyDragon.luau
+--- snap11/client/Spectacles/SkyDragon.luau	2026-12-02 16:49:59.585547000 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/SkyDragon.luau	2026-12-02 16:55:47.016983300 +0100
+@@ -4,6 +4,7 @@
+ local jade = Color3.fromHex("#34D399")
+ local gold = Color3.fromHex("#FDE047")
+ local light = Color3.fromHex("#A7F3D0")
++local FREQUENCY = 1.3
+ 
+ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+ 	local spirals = {}
+@@ -28,26 +29,23 @@
+ 		end,
+ 		colors = { gold, light },
+ 	})
+-	local function pose(clock: number, still: boolean)
++	local function pose(clock: number)
+ 		for i, layer in spirals do
+-			local u = if still then (i - 1) / 3 else (clock * 0.77 + (i - 1) / 3) % 1
+-			local phase = (if still then 0.36 else clock * 2.5) + i * 1.18
++			local wave = clock * FREQUENCY * math.pi * 2 - i * 1.8
++			local u = (1 + math.sin(wave)) * 0.5
++			local phase = clock * 2.5 + i * 1.18 + 0.20 * math.cos(wave)
+ 			local r, y = 58 + u * 52, 36 - u * 84
+ 			layer.wind(0, y, r, 17 + 15 * u, phase, phase + math.pi * 1.18, 15)
+ 			layer.glint(0, y - 4, r - 1, 18 + 15 * u, phase + 0.08, phase + math.pi * 1.12, 4)
+ 		end
+ 	end
+ 	return {
+-		frequency = 1.06,
++		frequency = FREQUENCY,
+ 		step = function(_dt, clock)
+-			pose(clock, false)
++			pose(clock)
+ 		end,
+ 		rest = function()
+-			pose(0, true)
+-		end,
+-		bodyMotion = function(_, phase)
+-			local wave = phase * math.pi * 2
+-			return 14 * math.sin(wave), 5 * math.sin(wave * 2)
++			pose(0)
+ 		end,
+ 	}
+ end
+diff -ruN snap11/client/Spectacles/StarAngler.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/StarAngler.luau
+--- snap11/client/Spectacles/StarAngler.luau	2026-12-02 16:49:59.583546800 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/StarAngler.luau	2026-12-02 17:06:14.589768800 +0100
+@@ -1,17 +1,24 @@
+ --!strict
+ local Kit = require(script.Parent.Kit)
++local Screen = require(script.Parent.Parent.Screen)
+ 
+ local gold = Color3.fromHex("#FDE047")
+-local cyan = Color3.fromHex("#22D3EE")
+-local light = Color3.fromHex("#E0F2FE")
++local cyan = Color3.fromHex("#67E8F9")
++local cream = Color3.fromHex("#FEF9C3")
++local center = Vector2.new(0.5, 0.5)
+ 
+ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+-	local lure = kit.bodyAnchor(ctx.body, "Lure", ctx.back)
+-	local sonar = {}
+-	for i = 1, 4 do
+-		local ring = kit.ring(ctx.back, 0, 0, 1, 1, if i % 2 == 0 then gold else cyan, 2.5, 0.20)
+-		sonar[i] = { circle = ring, edge = ring:FindFirstChildOfClass("UIStroke") :: UIStroke }
+-	end
++	local lure = kit.bodyAnchor(ctx.body, "Lure", ctx.front)
++	local body = kit.bodyAnchor(ctx.body, ctx.body or "StageBody", ctx.back, Vector2.zero)
++	local globe = kit.ring(ctx.back, 0, 0, 101, 101, cyan, 1, 0.59)
++	local glow = kit.soft(ctx.front, 0, 0, 20, 20, gold, 0.76)
++	local horizontal = Screen.frame(ctx.front, {
++		AnchorPoint = center,
++		BackgroundColor3 = cream,
++		BackgroundTransparency = 0.06,
++	})
++	local vertical = horizontal:Clone()
++	vertical.Parent = ctx.front
+ 	kit.emitter({
+ 		kind = "star",
+ 		burstPhase = 0.39,
+@@ -19,25 +26,27 @@
+ 		burst = 3,
+ 		trickle = 2,
+ 		direction = Vector2.new(0.78, -0.51),
+-		speed = 58,
++		speed = 43,
+ 		gravity = 0,
+-		lifetime = 1.02,
+-		size = 7,
++		lifetime = 0.85,
++		size = 6,
+ 		offset = lure,
+-		colors = { gold, cyan, light },
++		colors = { gold, cyan, cream },
++		layer = ctx.front,
+ 	})
+ 	return {
+ 		frequency = 1.05,
+ 		step = function() end,
+ 		afterBody = function(phase)
+-			local position = lure()
+-			for i, wave in sonar do
+-				local age = (phase + (i - 1) / #sonar) % 1
+-				local diameter = 12 + age * 108
+-				wave.circle.Size = UDim2.fromOffset(diameter, diameter)
+-				wave.circle.Position = UDim2.fromOffset(position.X, position.Y)
+-				wave.edge.Transparency = 0.20 + age * 0.76
+-			end
++			local point = lure()
++			local origin = body()
++			local pulse = if ctx.reduceMotion() then 0.5 else 0.5 + 0.5 * math.sin(phase * math.pi * 2)
++			local size = 9 + pulse * 5
++			local position = UDim2.fromOffset(point.X, point.Y)
++			glow.Position, horizontal.Position, vertical.Position = position, position, position
++			horizontal.Size, vertical.Size = UDim2.fromOffset(size, 3), UDim2.fromOffset(3, size)
++			glow.Size = UDim2.fromOffset(size * 1.8, size * 1.8)
++			globe.Position = UDim2.fromOffset(origin.X, origin.Y)
+ 		end,
+ 	}
+ end
+diff -ruN snap11/client/Spectacles/TungTungSahur.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/TungTungSahur.luau
+--- snap11/client/Spectacles/TungTungSahur.luau	2026-12-02 16:49:59.609106100 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/TungTungSahur.luau	2026-12-02 17:06:14.589768800 +0100
+@@ -4,66 +4,42 @@
+ local gold = Color3.fromHex("#FBBF24")
+ local pale = Color3.fromHex("#FFEDD5")
+ local orange = Color3.fromHex("#FB923C")
+-local red = Color3.fromHex("#B8441B")
+ local strike = Kit.drumStrikePhase
+ 
+ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+-	local drum = kit.soft(ctx.back, 1, 34, 61, 28, red, 0.08)
+-	kit.gradient(drum, red, orange, 25)
+-	local top = kit.soft(ctx.front, 1, 23, 61, 18, pale, 0.06)
+-	local rim = kit.ring(ctx.front, 1, 23, 61, 18, gold, 2.5, 0.19)
+-	for i = 1, 5 do
+-		kit.link(ctx.back, Vector2.new(-28 + i * 9, 29), Vector2.new(-22 + i * 9, 46), pale, 0.25, 2)
+-	end
+-
+-	local mallet = ctx.body and ctx.body:FindFirstChild("Mallet", true)
+-	local hit = kit.ring(ctx.front, 6, 19, 1, 1, pale, 2.5, 0.2)
+-	local hitEdge = hit:FindFirstChildOfClass("UIStroke") :: UIStroke
+-
++	local bat = ctx.body and ctx.body:FindFirstChild("Mallet", true)
++	local contact = kit.bodyAnchor(ctx.body, "Mallet", ctx.front, Vector2.new(14, 12))
+ 	kit.emitter({
+ 		kind = "ember",
+ 		burstPhase = strike,
+ 		burstEvery = 1,
+ 		burst = 7,
+-		trickle = 1,
+-		direction = Vector2.new(0.14, -1),
+-		speed = 67,
+-		gravity = 0,
+-		lifetime = 0.81,
+-		size = 7,
+-		offset = Vector2.new(6, 19),
++		trickle = 0,
++		direction = Vector2.new(0.63, -0.78),
++		speed = 72,
++		lifetime = 0.63,
++		size = 6,
++		offset = function()
++			return contact()
++		end,
+ 		colors = { pale, gold, orange },
+ 		layer = ctx.front,
+ 	})
+-	local function pose(still: boolean)
+-		local phase = ctx.phase
+-		local sinceHit = (phase - strike) % 1
+-		local impact = if still then 0 else math.max(0, 1 - sinceHit * 7) * ctx.power
+-		drum.Size = UDim2.fromOffset(61 + impact * 6, 28 - impact * 4)
+-		top.Size = UDim2.fromOffset(61 + impact * 6, 18 - impact * 4)
+-		rim.Size = top.Size
+-		hit.Visible = not still and sinceHit < 0.39
+-		local radius = 12 + sinceHit * 176
+-		hit.Size = UDim2.fromOffset(radius, radius * 0.56)
+-		hitEdge.Transparency = math.clamp(0.12 + sinceHit * 2.05, 0, 1)
+-	end
+ 	return {
+ 		frequency = Kit.drumFrequency,
+-		step = function()
+-			pose(false)
+-		end,
+-		rest = function()
+-			pose(true)
+-		end,
++		fullSpeed = true,
++		impactAnchor = contact,
++		step = function() end,
+ 		afterBody = function(phase, alpha)
+-			if mallet and mallet:IsA("Frame") then
++			if bat and bat:IsA("Frame") then
+ 				local still = ctx.reduceMotion()
++				local recovery = math.clamp((phase - strike) / (1 - strike), 0, 1)
+ 				local swing = if still
+ 					then -33
+-					elseif phase < strike then -52 + phase / strike * 100
+-					else 48 - (phase - strike) / (1 - strike) * 100
++					elseif phase < strike then -52 + (phase / strike) ^ 2 * 100
++					else 48 - recovery ^ 0.62 * 100
+ 				local weight = if still then 1 else math.min(alpha * 8, 1)
+-				mallet.Rotation += (swing - mallet.Rotation) * weight
++				bat.Rotation += (swing - bat.Rotation) * weight
+ 			end
+ 		end,
+ 	}
+diff -ruN snap11/client/Spectacles/VoidCore.luau /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/VoidCore.luau
+--- snap11/client/Spectacles/VoidCore.luau	2026-12-02 16:49:59.606100000 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/Spectacles/VoidCore.luau	2026-12-02 17:06:14.589768800 +0100
+@@ -1,27 +1,26 @@
+ --!strict
+ local Kit = require(script.Parent.Kit)
+ 
+-local pink = Color3.fromHex("#EC4899")
+-local cyan = Color3.fromHex("#38BDF8")
+-local white = Color3.fromHex("#E0F2FE")
+-local dark = Color3.fromHex("#130A26")
++local amber = Color3.fromHex("#F59E0B")
++local cream = Color3.fromHex("#FEF08A")
++local orange = Color3.fromHex("#F97316")
++local ice = Color3.fromHex("#BAE6FD")
+ 
+ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+-	local corona = kit.group(ctx.back, 0, -1)
+-	corona.Rotation = -18
+-	local outer = kit.ring(corona, 0, 0, 118, 82, cyan, 4, 0.22)
+-	local inner = kit.ring(corona, 0, 0, 89, 61, pink, 4, 0.09)
+-	local hot = kit.arc(corona, 9, white, 0.25)
+-	local cold = kit.arc(corona, 9, cyan, 0.32)
+-	local disk = kit.soft(ctx.back, 0, 0, 83, 77, dark, 0.25)
+-	disk.Rotation = -18
+-	local poles = {}
+-	for _, side in { -1, 1 } do
+-		local beam = kit.soft(ctx.back, 0, side * 62, 15, 94, cyan, 0.29)
+-		local fade = kit.gradient(beam, cyan, pink, 90)
+-		fade.Transparency = if side < 0 then NumberSequence.new(1, 0) else NumberSequence.new(0, 1)
+-		table.insert(poles, beam)
+-	end
++	local beam = kit.soft(ctx.back, 0, 0, 116, 6, amber, 0.42)
++	local light = kit.gradient(beam, orange, orange, 0)
++	light.Color = ColorSequence.new({
++		ColorSequenceKeypoint.new(0, orange),
++		ColorSequenceKeypoint.new(0.5, cream),
++		ColorSequenceKeypoint.new(1, orange),
++	})
++	light.Transparency = NumberSequence.new({
++		NumberSequenceKeypoint.new(0, 1),
++		NumberSequenceKeypoint.new(0.5, 0),
++		NumberSequenceKeypoint.new(1, 1),
++	})
++	local inner = kit.arc(ctx.back, 8, amber, 0.28)
++	local lens = kit.arc(ctx.back, 8, ice, 0.50)
+ 	kit.emitter({
+ 		kind = "spark",
+ 		burstPhase = 0.43,
+@@ -29,26 +28,20 @@
+ 		burst = 5,
+ 		trickle = 4,
+ 		direction = Vector2.new(0, -1),
+-		speed = 63,
+-		gravity = 0,
+-		lifetime = 0.89,
+-		size = 6,
++		speed = 53,
++		lifetime = 0.73,
++		size = 4,
+ 		offset = function(i)
+-			return Vector2.new(math.cos(i * 2.4) * 48, math.sin(i * 2.4) * 25)
++			return Vector2.new(math.cos(i * 2.4) * 24, math.sin(i * 2.4) * 29)
+ 		end,
+-		colors = { pink, cyan, white },
++		colors = { orange, amber, cream },
+ 	})
++
+ 	local function pose(clock: number)
+ 		local pulse = math.sin(clock * 5.6)
+-		outer.Size = UDim2.fromOffset(118 + pulse * 7, 82 + pulse * 5)
+-		inner.Size = UDim2.fromOffset(89 - pulse * 5, 61 - pulse * 4)
+-		hot(0, 0, 44, 30, clock * 3, clock * 3 + 1.94, 5)
+-		cold(0, 0, 59, 41, -clock * 2 + 2.2, -clock * 2 + 4.22, 7)
+-		for i, beam in poles do
+-			local wave = math.sin(clock * 5.6 + i * 0.42)
+-			beam.Size = UDim2.fromOffset(18 + wave * 7, 96 + wave * 23)
+-			beam.BackgroundTransparency = 0.40 + wave * 0.24
+-		end
++		beam.Size = UDim2.fromOffset(116 + pulse * 6, 6 + pulse * 2)
++		inner(0, 0, 24, 30, clock * 2, clock * 2 + 2.5, 3)
++		lens(0, 0, 43, 46, -clock * 1.4 + 2.2, -clock * 1.4 + 4.65, 2)
+ 	end
+ 	return {
+ 		frequency = 1.34,
+diff -ruN snap11/client/World/init.luau /c/MONEY/NoillirkRoblox/app/src/client/World/init.luau
+--- snap11/client/World/init.luau	2026-12-02 16:49:59.645022500 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/World/init.luau	2026-12-02 16:54:18.788241600 +0100
+@@ -87,7 +87,7 @@
+ 	local weather = Weather.create(weatherLayer)
+ 	local rushLayer = Screen.frame(world, { Name = "AirRush", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
+ 	local rush = AirRush.create(rushLayer)
+-	local skyCovered, showBand, showOwner = false, false, false
++	local skyCovered = false
+ 	local currentAltitude = Instance.new("NumberValue")
+ 	currentAltitude.Name = "CurrentAltitude"
+ 	currentAltitude.Parent = world
+@@ -400,12 +400,11 @@
+ 				positioned = true
+ 			end
+ 			banner.Position = UDim2.new(0.5, 0, 0, topInset)
+-			showBand = showBanner
+-			banner.Visible = showBand and not showOwner
++			banner.Visible = showBanner
+ 		end,
+-		takeover = function(covered: boolean, remoteOwner: boolean)
+-			skyCovered, showOwner = covered, remoteOwner
+-			banner.Visible = showBand and not showOwner
++		takeover = function(covered: boolean)
++			skyCovered = covered
++			rushLayer.Visible = not Screen.reduceMotion and not covered
+ 		end,
+ 		destroy = function()
+ 			animation:Disconnect()
+diff -ruN snap11/client/init.client.luau /c/MONEY/NoillirkRoblox/app/src/client/init.client.luau
+--- snap11/client/init.client.luau	2026-12-02 16:49:59.504956600 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/client/init.client.luau	2026-12-02 17:06:14.665820400 +0100
+@@ -354,12 +354,14 @@
+ 	AnchorPoint = Vector2.new(0.5, 0),
+ 	Size = UDim2.new(1, -32, 0, 25),
+ 	BackgroundColor3 = Theme.Slate,
++	Interactable = false,
+ 	Visible = false,
+ }, Theme.GoldEdge)
+ local takeoverCorner = takeoverPill:FindFirstChildOfClass("UICorner")
+ if takeoverCorner then
+ 	takeoverCorner.CornerRadius = UDim.new(0.5, 0)
+ end
++local takeoverEdge = takeoverPill:FindFirstChildOfClass("UIStroke")
+ Ui.make("UISizeConstraint", { MaxSize = Vector2.new(415, 25), Parent = takeoverPill })
+ local takeoverLabel = Screen.label(takeoverPill, "", {
+ 	Position = UDim2.fromOffset(8, 0),
+@@ -459,15 +461,11 @@
+ 	end
+ end)
+ 
+-type RoundFlight = {
+-	userId: number,
+-	username: string,
+-	mascot: string,
+-	ascentSeconds: number,
+-}
++type RoundFlight = { userId: number, ascentSeconds: number }
++type SceneFlight = RoundFlight & { mascot: string }
+ local sky = SkyTakeover.create(world.layer, 2)
+-local frameBudget = Kit.frameBudget(SkyTakeover.activeLimit + Kit.mascotLimit + 2 * Config.PartyCapacity)
+-local owner: RoundFlight? = nil
++local frameBudget = Kit.frameBudget(SkyTakeover.activeLimit + Kit.mascotLimit + Config.PartyCapacity - 1)
++local owner: SceneFlight? = nil
+ local roomFlights: { RoundFlight } = {}
+ local auraAlphas: { [number]: number } = {}
+ 
+@@ -477,49 +475,58 @@
+ 
+ local function startTakeover(payload: { [string]: any }, ascentDuration: number)
+ 	local candidates: { SkyTakeoverOwner.Climber } = {}
+-	local function add(userId: number, username: string, mascotId: string, lift: number, seconds: number)
+-		if lift > 0 then
+-			local rarity = Catalog.mascot(mascotId).rarity
+-			table.insert(candidates, { userId = userId, rarity = rarity, lift = lift })
+-			table.insert(roomFlights, {
+-				userId = userId,
+-				username = username,
+-				mascot = mascotId,
++	if payload.kind ~= "Party" then
++		local id = Catalog.mascot(profile.equippedMascot).id
++		if ascentDuration > 0 and SkyTakeover.supports(id) then
++			owner = { userId = player.UserId, mascot = id, ascentSeconds = ascentDuration }
++			sky.prepare(id)
++		end
++		return
++	end
+ 
+-				ascentSeconds = if seconds > 0 then seconds else World.climbDuration(lift),
++	local entries: { [number]: any } = {}
++	for _, entry in payload.players or {} do
++		local def = Catalog.mascot(entry.mascot)
++		entries[entry.userId] = entry
++		table.insert(candidates, {
++			userId = entry.userId,
++			rarity = def.rarity,
++			points = entry.points,
++			submittedAt = entry.submittedAt,
++		})
++		if entry.lift > 0 and entry.userId ~= player.UserId then
++			table.insert(roomFlights, {
++				userId = entry.userId,
++				ascentSeconds = if entry.ascentSeconds > 0
++					then entry.ascentSeconds
++					else World.climbDuration(entry.lift),
+ 			})
+ 		end
+ 	end
+-	if payload.kind == "Party" then
+-		for _, entry in payload.players or {} do
+-			if type(entry.userId) == "number" and type(entry.lift) == "number" then
+-				add(
+-					entry.userId,
+-					entry.username or entry.name,
+-					entry.mascot,
+-					entry.lift,
+-					entry.ascentSeconds or 0
+-				)
+-			end
+-		end
+-	else
+-		add(
+-			player.UserId,
+-			player.Name,
+-			profile.equippedMascot or "Capybara",
+-			payload.lift or 0,
+-			ascentDuration
+-		)
++	local userId = SkyTakeoverOwner.select(candidates)
++	local winner = userId and entries[userId]
++	if not winner then
++		return
+ 	end
+-	local userId = SkyTakeoverOwner.select(candidates, player.UserId)
+-	for _, flight in roomFlights do
+-		if flight.userId == userId then
+-			owner = flight
+-			sky.prepare(flight.mascot)
+-			local name = string.upper(Catalog.mascot(flight.mascot).name)
+-			takeoverLabel.Text = `★ {name} TAKEOVER — {flight.username}`
+-			break
+-		end
++	local def = Catalog.mascot(winner.mascot)
++	local tint = Catalog.color(def.rarity)
++	takeoverLabel.Text = `★ BEST ANSWER: {winner.name} • {def.name}`
++	takeoverLabel.TextColor3 = tint:Lerp(Color3.new(1, 1, 1), 0.22)
++	takeoverPill.BackgroundColor3 = Theme.Slate:Lerp(tint, 0.16)
++	if takeoverEdge then
++		takeoverEdge.Color = tint
++	end
++	takeoverPill.Visible = true
++	if SkyTakeover.supports(def.id) then
++		owner = {
++			userId = winner.userId,
++			mascot = def.id,
++			ascentSeconds = if winner.ascentSeconds > 0
++				then winner.ascentSeconds
++				elseif winner.lift > 0 then World.climbDuration(winner.lift)
++				else STILL_SECONDS,
++		}
++		sky.prepare(def.id)
+ 	end
+ end
+ 
+@@ -528,28 +535,33 @@
+ 	local selected = owner
+ 	local alpha = if selected then roomFlightAlpha(selected, age) else 0
+ 	if selected and alpha > 0 then
+-		local beat = MascotSpectacle.timedPhase(age, Kit.drumFrequency)
+-		sky.play(selected.mascot, alpha, beat, age)
++		local frequency = if selected.mascot == "AstralSovereign"
++			then Kit.astralFrequency
++			else Kit.drumFrequency
++		local cycles = if selected.userId == player.UserId and localAscentSeconds > 0
++			then MascotSpectacle.cycles(mascotLayer, selected.mascot)
++			else nil
++		sky.play(
++			selected.mascot,
++			alpha,
++			MascotSpectacle.anchor(mascotLayer),
++			cycles or MascotSpectacle.timedCycles(age, frequency),
++			age,
++			if cycles then MascotSpectacle.impactAnchor(mascotLayer, selected.mascot) else nil
++		)
+ 	else
+ 		sky.stop()
+ 	end
+ 	sky.update(dt)
+ 	local active = sky.activeCount()
+-	local remote = active > 1 and selected ~= nil and selected.userId ~= player.UserId
+-	world.takeover(active > 1, remote)
+-	if remote ~= takeoverPill.Visible then
+-		takeoverPill.Visible = remote
+-		layout()
+-	end
++	world.takeover(active > 1)
+ 
+ 	frameBudget.reset()
+ 	frameBudget.claim(mascot.activeEffects())
+ 	frameBudget.claim(active)
+ 	table.clear(auraAlphas)
+ 	for _, flight in roomFlights do
+-		if flight ~= selected then
+-			auraAlphas[flight.userId] = roomFlightAlpha(flight, age)
+-		end
++		auraAlphas[flight.userId] = roomFlightAlpha(flight, age)
+ 	end
+ 	if roomPanel then
+ 		roomPanel.climbs(auraAlphas, time, frameBudget)
+@@ -671,6 +683,13 @@
+ 		if not current() then
+ 			return
+ 		end
++		if payload.kind == "Party" then
++			showArrival()
++			if isTrue then
++				Sounds.play("sting")
++			end
++			return
++		end
+ 		local started = TierFx.play(burst, tier, payload.room, payload.round, {
+ 			current = current,
+ 			origin = function()
+@@ -705,9 +724,11 @@
+ 	ascentAt, localAscentSeconds = nil, 0
+ 	owner = nil
+ 	table.clear(roomFlights)
++	table.clear(auraAlphas)
++	roomPanel.climbs(auraAlphas, 0, frameBudget)
+ 	takeoverPill.Visible = false
+ 	sky.stop()
+-	world.takeover(false, false)
++	world.takeover(false)
+ 	answerPill.Visible = false
+ 	mascot.crown(false)
+ 	if roundView then
+@@ -889,7 +910,7 @@
+ 			center, scale = roundView.layout(width, height, left, bottom, right, stage)
+ 			stageCenter, stageScale, stageWidth, stageHeight = center, scale, width, height
+ 		elseif revealView then
+-			revealView.layout(width, height, top, bottom, bandY + (if takeoverPill.Visible then 25 else 0))
++			revealView.layout(width, height, top, bottom, if takeoverPill.Visible then stage else bandY)
+ 			if stageCenter == nil or width ~= stageWidth or height ~= stageHeight then
+ 				stageCenter, stageScale = Round.fit(width, height, bottom, stage)
+ 				stageWidth, stageHeight = width, height
+@@ -920,7 +941,7 @@
+ 		local panelX = math.max(left, width - right - 102 - panelW)
+ 		roomPanel.layout(panelX, barTop, panelW, height - barTop - bottom - 86)
+ 	end
+-	world.layout(center, height, bandY, hud ~= nil)
++	world.layout(center, height, bandY, hud ~= nil and not takeoverPill.Visible)
+ 	notice.Position = UDim2.new(0.5, 0, 0, if hud then bandY + 29 else top + 50)
+ end
+ 
+diff -ruN snap11/server/RoundService.luau /c/MONEY/NoillirkRoblox/app/src/server/RoundService.luau
+--- snap11/server/RoundService.luau	2026-12-02 16:49:59.740409100 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/server/RoundService.luau	2026-12-02 16:54:00.615682100 +0100
+@@ -41,6 +41,7 @@
+ 	summit: boolean,
+ 	guess: string?,
+ 	lastSubmit: number,
++	submittedAt: number?,
+ 	answerDuration: number,
+ 	answerEndsAt: number,
+ 	action: string?,
+@@ -425,6 +426,7 @@
+ 	state.rank = rank
+ 	state.tier = Scoring.tier(room.settings.scoring, answer.share, rank, #answers)
+ 	state.guess = text
++	state.submittedAt = submittedAt
+ 	state.action = "submit"
+ 	Remotes.State:FireClient(
+ 		player,
+@@ -681,6 +683,7 @@
+ 		lastTier = state.lastTier,
+ 		tierHistory = table.clone(state.tierHistory),
+ 		guess = state.guess,
++		submittedAt = state.submittedAt,
+ 		canonical = canonical,
+ 		lift = lift,
+ 		ascentSeconds = ascentSeconds,
+@@ -785,6 +788,7 @@
+ 					else "No answer",
+ 				tier = if state.tier then state.tier.name else nil,
+ 				points = (state.view :: { [string]: any }).gained,
++				submittedAt = state.submittedAt,
+ 			})
+ 		end
+ 		table.sort(table_, function(a, b)
+@@ -837,7 +841,7 @@
+ 		room.endsAt = math.max(room.endsAt, state.answerEndsAt)
+ 		room.states[player] = state
+ 		state.rank, state.action, state.hinted, state.reported = nil, nil, false, false
+-		state.tier, state.guess = nil, nil
++		state.tier, state.guess, state.submittedAt = nil, nil, nil
+ 	end
+ 	broadcast(room)
+ 	altitude(room)
+diff -ruN snap11/shared/Config.luau /c/MONEY/NoillirkRoblox/app/src/shared/Config.luau
+--- snap11/shared/Config.luau	2026-12-02 16:49:59.732897700 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/shared/Config.luau	2026-12-02 16:55:47.021025300 +0100
+@@ -574,7 +574,7 @@
+ 			price = RARITY_PRICE["TRUE NOILLIRK"],
+ 			color = Color3.fromHex("#EAB66D"),
+ 			trail = { Color3.fromHex("#FFF092"), Color3.fromHex("#E7A6FF") },
+-			blurb = "The royal Krill-Capybara greets the sky with a floating rainbow crown.",
++			blurb = "A celestial cloud-leviathan that swims through storms on wings of starlight.",
+ 			motif = "stars",
+ 			vip = false,
+ 		},
+@@ -587,7 +587,7 @@
+ 			price = 0,
+ 			color = Color3.fromHex("#7965CF"),
+ 			trail = { Color3.fromHex("#FFE594"), Color3.fromHex("#8CDFFF") },
+-			blurb = "Pins a fallen star to its cloak for every climber who reaches the summit.",
++			blurb = "A starlight griffin with silver plumage, a comet tail and a halo of three stars.",
+ 			motif = "stars",
+ 			vip = false,
+ 			forSale = false,
+diff -ruN snap11/shared/SkyTakeoverOwner.luau /c/MONEY/NoillirkRoblox/app/src/shared/SkyTakeoverOwner.luau
+--- snap11/shared/SkyTakeoverOwner.luau	2026-12-02 16:49:59.725344600 +0100
++++ /c/MONEY/NoillirkRoblox/app/src/shared/SkyTakeoverOwner.luau	2026-12-02 17:06:14.592813000 +0100
+@@ -2,34 +2,41 @@
+ local Owner = {}
+ 
+ local TIERS: { [string]: number } = {
+-	["SKY HIGH"] = 1,
+-	["OVER THE MOON"] = 2,
+-	["TRUE NOILLIRK"] = 3,
++	["GROUNDED"] = 1,
++	["TREETOP"] = 2,
++	["KITE"] = 3,
++	["CLOUD NINE"] = 4,
++	["JET STREAM"] = 5,
++	["SKY HIGH"] = 6,
++	["OVER THE MOON"] = 7,
++	["TRUE NOILLIRK"] = 8,
+ }
+ 
+-export type Climber = { userId: number, rarity: string, lift: number }
++export type Climber = { userId: number, rarity: string, points: number, submittedAt: number? }
+ 
+-function Owner.select(climbers: { Climber }, localUserId: number): number?
++function Owner.select(climbers: { Climber }): number?
+ 	local best: Climber? = nil
+-	local bestTier = 0
+ 	for _, climber in climbers do
+-		local tier = TIERS[climber.rarity]
+-		if tier and climber.lift > 0 then
+-			if climber.userId == localUserId then
+-				return localUserId
+-			end
++		if climber.points > 0 then
++			local tier = TIERS[climber.rarity] or TIERS.GROUNDED
++			local time = climber.submittedAt or math.huge
++			local bestTier = if best then TIERS[best.rarity] or TIERS.GROUNDED else 0
++			local bestTime = if best then best.submittedAt or math.huge else math.huge
+ 			if
+ 				not best
+-				or tier > bestTier
++				or climber.points > best.points
+ 				or (
+-					tier == bestTier
++					climber.points == best.points
+ 					and (
+-						climber.lift > best.lift
+-						or (climber.lift == best.lift and climber.userId < best.userId)
++						tier > bestTier
++						or (
++							tier == bestTier
++							and (time < bestTime or (time == bestTime and climber.userId < best.userId))
++						)
+ 					)
+ 				)
+ 			then
+-				best, bestTier = climber, tier
++				best = climber
+ 			end
+ 		end
+ 	end

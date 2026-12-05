@@ -29,22 +29,32 @@ return function(kit: Kit.Tools, ctx: Kit.Context)
 		local wave = kit.ring(radar, 0, 0, 1, 1, sky, 1.4, 0.25)
 		waves[i] = { ring = wave, stroke = wave:FindFirstChildOfClass("UIStroke") }
 	end
-	kit.particles(ctx.back, 11, function(parent: Instance, i: number)
-		return kit.soft(parent, 0, 0, if i % 2 == 0 then 7 else 4, 3, if i % 3 == 0 then gold else sky, 0.32)
-	end, function(f: Frame, i: number, life: number)
-		local angle = i * 2.4 + life * 2.7
-		f.Position = UDim2.fromOffset(98 * math.cos(angle), -12 + 36 * math.sin(angle) - 14 * math.cos(angle))
-		f.Rotation = -12 + math.deg(math.atan2(36 * math.cos(angle), -98 * math.sin(angle)))
-		f.BackgroundTransparency = 1 - 0.85 * math.sin(math.pi * life)
-	end, 1.7)
+	kit.emitter({
+		kind = "spark",
+		burstPhase = 0.32,
+		burstEvery = 1,
+		burst = 5,
+		trickle = 1,
+		direction = Vector2.new(0, 1),
+		speed = 88,
+		lifetime = 0.62,
+		size = 4,
+		offset = function(serial)
+			return Vector2.new(if serial % 2 == 0 then -9 else 9, 9)
+		end,
+		colors = { sky, gold },
+	})
+
 	return {
+		frequency = 1.9,
 		step = function(_dt: number, clock: number, _alpha: number)
-			axle.Rotation = -13 + math.sin(clock * 0.8) * 7
+			axle.Rotation = -13 + math.sin(clock * 0.8) * 7 + 21 * ctx.brake
+			radar.Rotation = 32 - 32 * ctx.brake
 			for _, panel in panels do
-				panel.Size = UDim2.fromOffset(65, 7 + 15 * math.abs(math.cos(clock * 1.15)))
+				panel.Size = UDim2.fromOffset(65, 7 + 15 * math.abs(math.cos(clock * 1.15)) * (1 - ctx.brake))
 			end
 			for i, wave in waves do
-				local phase = (clock * 0.52 + (i - 0.5) / 3) % 1
+				local phase = (ctx.phase + (i - 0.5) / 3) % 1
 				wave.ring.Position = UDim2.fromOffset(0, -phase * 66)
 				wave.ring.Size = UDim2.fromOffset(9 + phase * 55, 3 + phase * 14)
 				if wave.stroke then

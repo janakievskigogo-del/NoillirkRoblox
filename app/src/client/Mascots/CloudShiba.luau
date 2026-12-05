@@ -19,5 +19,5 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			ear.Rotation = math.sin(t * 2) * (5 + lift * 8) + flinch * 12
 			otherEar.Rotation = -ear.Rotation
 			eyes.Position = UDim2.fromOffset(-10 + math.sin(t), 3 - lift * 1)
-		end)
+		end, { model = model, crouch = 4, rise = 5, pitch = -4, stopPitch = 11 })
 end

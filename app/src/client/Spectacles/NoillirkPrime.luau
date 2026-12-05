@@ -1,89 +1,80 @@
 --!strict
-
+-- Noillirk Prime climb: seraphim wing comets, golden-sun and cosmic-purple comet ribbons, two counter-rotating
+-- golden starlight arcs around the leviathan and rising cosmic sparkles. The wings live on the body rig.
 local Kit = require(script.Parent.Kit)
-local gold = Color3.fromHex("#FFD168")
-local pearl = Color3.fromHex("#FFF3CC")
-local prism = {
-	Color3.fromHex("#FA90B8"),
-	Color3.fromHex("#9F9AFB"),
-	Color3.fromHex("#69E5E8"),
-	Color3.fromHex("#AFEBA5"),
-}
 
-return function(kit: Kit.Tools, ctx: Kit.Context)
-	local wings, mantles, rings = {}, {}, {}
-	for _, side in { -1, 1 } do
-		table.insert(
-			wings,
-			kit.featherWing(ctx.back, side * 14, -8, side, {
-				count = 8,
-				length = 137,
-				thick = 13,
-				spread = 57,
-				tilt = -23,
-				colors = prism,
-				tip = gold,
-				alpha = 0.18,
-				tipAlpha = 0.4,
-			})
-		)
-		table.insert(
-			mantles,
-			kit.featherWing(ctx.back, side * 12, -9, side, {
-				count = 5,
-				length = 74,
-				thick = 10,
-				spread = 37,
-				tilt = -29,
-				colors = { gold, pearl },
-				tip = gold,
-				alpha = 0.12,
-				tipAlpha = 0.36,
-			})
-		)
-		local ring = kit.ring(ctx.back, 0, -5, 121, 45, if side == 1 then gold else prism[3], 1.6, 0.46)
-		ring.Rotation = side * 27
-		table.insert(rings, ring)
+local gold = Color3.fromHex("#FACC15")
+local sun = Color3.fromHex("#FEF08A")
+local purple = Color3.fromHex("#8A6BE0")
+local silver = Color3.fromHex("#F1F5F9")
+local downstroke = 0.44
+
+return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
+	local wingTips = {
+		kit.bodyAnchor(ctx.body, "LeftWingTip", ctx.back),
+		kit.bodyAnchor(ctx.body, "RightWingTip", ctx.back),
+	}
+	local core = kit.bodyAnchor(ctx.body, "Coil", ctx.back)
+	local ribbons = {
+		Kit.taperedRibbon(ctx.back, 6, { sun, gold, purple }, "PrimeComet"),
+		Kit.taperedRibbon(ctx.back, 6, { purple, silver, gold }, "PrimeComet"),
+	}
+	local rings = { kit.arc(ctx.back, 3, gold, 0.3), kit.arc(ctx.back, 3, sun, 0.45) }
+	kit.emitter({
+		kind = "comet",
+		burstPhase = downstroke,
+		burstEvery = 1,
+		burst = 3,
+		trickle = 1,
+		direction = Vector2.new(0.1, 1),
+		speed = 100,
+		lifetime = 0.68,
+		size = 9,
+		offset = function(i)
+			return wingTips[i % #wingTips + 1]()
+		end,
+		colors = { gold, purple, silver },
+	})
+	kit.emitter({
+		kind = "crystal",
+		burstPhase = downstroke,
+		burstEvery = 1,
+		burst = 4,
+		trickle = 1,
+		direction = Vector2.new(-0.16, -1),
+		speed = 55,
+		gravity = 0,
+		lifetime = 0.8,
+		size = 7,
+		offset = function(i)
+			return core() + Vector2.new((i % 5 - 2) * 14, 8)
+		end,
+		colors = { sun, purple, silver },
+		layer = ctx.front,
+	})
+	local function pose(clock: number, energy: number)
+		local center = core()
+		for i, draw in ribbons do
+			local spin = clock * 0.9 + i * math.pi
+			draw(function(u)
+				local a = spin + u * 2.6
+				local r = 46 + 16 * u
+				return center + Vector2.new(math.cos(a) * r, math.sin(a) * r * 0.42 - u * 22)
+			end, 4 * energy + 1, 0.7 * energy)
+		end
+		for i, draw in rings do
+			local turn = if i == 1 then clock * 0.8 else -clock * 0.65
+			local rx = 58 + i * 12
+			draw(center.X, center.Y, rx, rx * 0.36, turn, turn + 2.2, 2.5)
+		end
 	end
-	local crown = kit.group(ctx.front, 0, -49)
-	kit.soft(crown, 0, 0, 27, 5, gold, 0.08)
-	for i = -2, 2 do
-		local height = if i % 2 == 0 then 10 else 7
-		local point = kit.soft(crown, i * 5.4, -height / 2, 3.5, height, gold, 0.12)
-		point.Rotation = i * 7
-		kit.soft(crown, i * 5.8, -height, 4, 4, prism[(i + 2) % #prism + 1], 0.24)
-	end
-	local contrails = {}
-	for i, color in prism do
-		local ray = kit.group(ctx.back, 7, 9 + i * 2)
-		ray.Rotation = 164 - i * 2
-		contrails[i] = kit.ribbon(ray, 0, 0, 77 + i * 8, 5, 2, color, 10)
-	end
-	kit.particles(ctx.back, 16, function(parent: Instance, i: number)
-		local color = prism[(i - 1) % #prism + 1]
-		local comet = kit.soft(parent, 0, 0, 14, 3, color, 0.46)
-		kit.soft(comet, 12, 1.5, 5, 5, pearl, 0.34)
-		return comet
-	end, function(f: Frame, i: number, life: number)
-		local side = if i % 2 == 0 then 1 else -1
-		local angle = life * 1.6 + i * 0.47
-		f.Position = UDim2.fromOffset(side * (26 + 89 * life), 2 - 39 * math.sin(angle) - life * 30)
-		f.Rotation = math.deg(math.atan2(-62 * math.cos(angle) - 30, side * 89))
-	end, 2.25)
 	return {
-		step = function(_dt: number, clock: number, _alpha: number)
-			local wave = math.sin(clock * 1.55)
-			local ripple = if ctx.reduceMotion() then 0 else 2.7
-			for i, wing in wings do
-				kit.flapWing(wing, clock, wave * 7, ripple)
-				kit.flapWing(mantles[i], clock, wave * 6, ripple * 0.45)
-				rings[i].Rotation = (i * 2 - 3) * (27 + wave * 7)
-			end
-			crown.Position = UDim2.fromOffset(math.sin(clock * 0.85) * 19, -48 + math.cos(clock * 0.85) * 5)
-			crown.Rotation = math.sin(clock * 0.85) * 9
-			for i, contrail in contrails do
-				contrail(clock * 2.1 + i * 0.47)
-			end
+		frequency = 1.4,
+		step = function(_dt, clock, alpha)
+			pose(clock, alpha)
+		end,
+		rest = function(alpha)
+			pose(0, alpha * 0.6)
 		end,
 	}
 end

@@ -4,7 +4,7 @@ local Feathers = require(script.Parent.Feathers)
 local Kit = require(script.Parent.Kit)
 
 return function(kit: Kit.Tools, ctx: Kit.Context)
-	local wings, palette, flap = Feathers.birdSpectacle(ctx, "Stork", 10, -5)
+	local wings, palette, flap = Feathers.birdSpectacle(ctx, "Stork", 5, -2)
 
 	kit.emitter({
 		kind = "feather",

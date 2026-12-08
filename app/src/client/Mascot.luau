@@ -23,11 +23,14 @@ local DEFAULT_BALLOONS = {
 
 local Mascot = {}
 local HOME_SCALE = 1.45
+local PRIME_POSITION_OMEGA = 7
 local BODY_ART = Rect.new(-75, -60, 75, 52)
 local MOON_IDLE_ART = Rect.new(-83, -105, 104, 55)
 -- These silhouettes include the posed wings and tail in both showcase modes.
 local WIDE_ART: { [string]: Rect } = {
 	Albatross = Rect.new(-108, -40, 108, 91),
+	GoldenEagle = Rect.new(-82, -90, 70, 62),
+	Axolotl = Rect.new(-46, -80, 46, 46),
 	Phoenix = Rect.new(-159, -147, 159, 148),
 }
 -- Stage-local extents across both poses, including the attached wakes and lure effects.
@@ -37,6 +40,8 @@ local SHOWCASE_ART: { [string]: Rect } = {
 	AstralSovereign = Rect.new(-116, -128, 94, 86),
 	BoneDragon = Rect.new(-78, -84, 120, 60),
 	NoillirkPrime = Rect.new(-128, -148, 111, 85),
+	GoldenEagle = Rect.new(-82, -90, 70, 62),
+	Axolotl = Rect.new(-46, -80, 46, 46),
 	StarAngler = Rect.new(-101, -60, 148, 77),
 }
 -- Home includes the full idle sweep of the wings and tail, with room for sway and bob.
@@ -49,11 +54,14 @@ local ROYAL_IDLE_ART: { [string]: Rect } = {
 	AstralSovereign = Rect.new(-102, -75, 73, 63),
 	NoillirkPrime = Rect.new(-81, -96, 81, 57),
 }
+-- Model pixels to centre the art over its rise line in the full climb pose.
+local CLIMB_CENTER_SHIFT: { [string]: Vector2 } = {
+	NoillirkPrime = Vector2.new(7, -24),
+}
 local STATIC_CLIMB_BODY: { [string]: boolean } = {
 	Albatross = true,
 	AstralSovereign = true,
 	BoneDragon = true,
-	FlyingSquirrel = true,
 	GoldenEagle = true,
 	Macaw = true,
 	MoonFisher = true,
@@ -76,10 +84,17 @@ local FOLDED_WINGS: { [string]: boolean } = {
 
 local function frozenWings(model: Frame, id: string): ((number) -> ())?
 	if id == "Satellite" then
-		local arrays = model:FindFirstChild("SolarArrays")
-		if arrays then
+		local arrays = {}
+		for _, child in model:GetChildren() do
+			if child.Name == "SolarArrays" then
+				table.insert(arrays, child)
+			end
+		end
+		if #arrays > 0 then
 			return function(alpha)
-				Pixel.fade(arrays, alpha)
+				for _, layer in arrays do
+					Pixel.fade(layer, alpha)
+				end
 			end
 		end
 	end
@@ -121,11 +136,21 @@ function Mascot.create(parent: Instance)
 	local baseStageScale = Config.DefaultMascotStageScale
 	local onHome = false
 	local homeArt: Rect? = nil
+	local baseOffsetX = 0
+	local climbShift = Vector2.zero
+	local appliedShift = Vector2.zero
+	local function placeStage(climbAlpha: number)
+		-- Rounded so the pixel art stays on whole pixels as the climb pose blends in.
+		local shift = climbShift * (climbAlpha * stageScale.Scale)
+		appliedShift = Vector2.new(math.round(shift.X), math.round(shift.Y))
+		stage.Position = UDim2.fromOffset(baseOffsetX + appliedShift.X, appliedShift.Y)
+	end
 	local function layoutStage()
 		local scale = baseStageScale * (if onHome then HOME_SCALE else 1)
 		local offset = if onHome and homeArt then homeArtOffset(homeArt, scale) else Vector2.zero
 		stageScale.Scale = scale
-		stage.Position = UDim2.fromOffset(offset.X, 0)
+		baseOffsetX = offset.X
+		stage.Position = UDim2.fromOffset(baseOffsetX + appliedShift.X, appliedShift.Y)
 	end
 	-- Pooled burst pixels: created once, recoloured per mascot, never per frame.
 	local particles = {}
@@ -154,6 +179,8 @@ function Mascot.create(parent: Instance)
 		burstSize = 0.8 + rank * 0.1
 		baseStageScale = def.stageScale or Config.DefaultMascotStageScale
 		homeArt = HOME_IDLE_ART[id]
+		climbShift = CLIMB_CENTER_SHIFT[id] or Vector2.zero
+		appliedShift = Vector2.zero
 		layoutStage()
 		if def.flight == "balloon_assisted" then
 			if not bundle then
@@ -181,8 +208,27 @@ function Mascot.create(parent: Instance)
 	local popAt = -1
 	local launchAt = -1
 	local elapsed = 0
-	-- Timed horizontal glide between the left perch and center stage (beat 1 of every ascent).
+	-- Glide from the current perch to the next stage position on both axes.
 	local perchX, perchFrom, perchTarget, perchStart, perchSeconds = 0, 0, 0, 0, 0.28
+	local perchY: number? = nil
+	local perchFromY: number? = nil
+	local perchTargetY: number? = nil
+	local primePosition: Vector2? = nil
+	local primeVelocity = Vector2.zero
+	local primeFlightOrigin: Vector2? = nil
+	local primeFlightCenterY = 0
+	local primeStartedAt: number? = nil
+	-- Answer-scaled lateral S-curve while climbing (pixels from center); 0 under Reduce Motion.
+	local driftX = 0
+	local driftVel, driftAt, aim = 0, 0, 0 -- lateral velocity (px/s), last drift tick, Star Angler pitch
+	local weave = 0 -- Star Angler: 0..1 blend of the gameplay weave
+	local facing = 1 -- Star Angler: 1 faces right, -1 faces left (sprite mirrored in place)
+	local function faceTo(side: number)
+		if facing ~= side then
+			Pixel.mirror(model)
+			facing = side
+		end
+	end
 	local tilt = 0
 	local crowned = false
 	local burstX, burstY = 0, -66
@@ -210,9 +256,12 @@ function Mascot.create(parent: Instance)
 			model:Destroy()
 			style(mascot)
 			model, animate = buildMascot(body, mascot)
+			facing = 1
 			spectacle = MascotSpectacle.create(stage, mascot, accessoryCost())
 			staticState = nil
 			fadeFrozenWings = nil
+			primePosition = nil
+			primeFlightOrigin, primeStartedAt = nil, nil
 			popAt, launchAt = -1, -1
 			clearBurst()
 			profileMascot = mascot
@@ -220,17 +269,42 @@ function Mascot.create(parent: Instance)
 	end
 	return {
 		colors = colors,
+		drift = function(x: number)
+			local value = if Screen.reduceMotion then 0 else x
+			local now = os.clock()
+			local span = now - driftAt
+			if span > 0 and span < 0.25 then
+				local velocity = (value - driftX) / span
+				driftVel += (velocity - driftVel) * 0.35
+			else
+				driftVel = 0
+			end
+			driftAt, driftX = now, value
+		end,
 		destroy = function()
 			spectacle.destroy()
 			root:Destroy()
 		end,
 		cancelFlight = function()
-			lastClimb, tilt = 0, 0
+			lastClimb, tilt, driftX, driftVel, aim, weave = 0, 0, 0, 0, 0, 0
+			faceTo(1)
+			local easePrime = profileMascot == "NoillirkPrime" and not Screen.reduceMotion
+			if not easePrime then
+				placeStage(0)
+			end
 			popAt, launchAt, cheerUntil, stillClimbUntil = -1, -1, -1, -1
 			staticState = nil
 			spectacle.update(0, elapsed, 0, 0)
 			body.Position, body.Rotation = UDim2.fromOffset(0, 0), 0
-			animate(0, "idle")
+			if profileMascot == "NoillirkPrime" then
+				primeFlightOrigin, primeStartedAt = nil, nil
+				model:SetAttribute("PrimeLift", 0)
+				model:SetAttribute("PrimeProgress", 0)
+				model:SetAttribute("PrimePathProgress", nil)
+			end
+			if not easePrime then
+				animate(0, "idle")
+			end
 			clearBurst()
 		end,
 		emote = function(id: string)
@@ -271,20 +345,29 @@ function Mascot.create(parent: Instance)
 			end
 			return Rect.new(min, max)
 		end,
-		-- Horizontal resting offset (pixels from screen center): the left perch while the prompt card is
-		-- open, 0 (center stage) for the ascent and reveal. The mascot glides there smoothly.
-		perch = function(x: number, seconds: number?, age: number?)
+		-- X is relative to screen center. An omitted Y follows the world or Shop stage.
+		perch = function(x: number, seconds: number?, y: number?)
+			local changed = x ~= perchTarget or y ~= perchTargetY
 			if seconds == 0 then
 				perchX, perchFrom = x, x
+				perchY, perchFromY = y, y
+				if
+					changed
+					and profileMascot == "NoillirkPrime"
+					and primeFlightOrigin == nil
+					and model:GetAttribute("PrimeExtension") == 0
+				then
+					primePosition = nil
+				end
 			end
-			if x ~= perchTarget then
-				perchFrom, perchTarget, perchStart = perchX, x, elapsed - (age or 0)
+			if changed then
+				perchFrom, perchTarget, perchStart = perchX, x, elapsed
+				perchFromY, perchTargetY = perchY, y
 				perchSeconds = seconds or 0.28
 			end
 		end,
-		-- Current horizontal offset from screen center, so the answer pill can sit right under the mascot.
-		offset = function(): number
-			return perchX
+		position = function(): Vector2
+			return Vector2.new(root.Position.X.Offset, root.Position.Y.Offset)
 		end,
 		-- True Noillirk: the balloons morph into the prismatic crown emblem shown by the reveal.
 		crown = function(on: boolean)
@@ -305,7 +388,7 @@ function Mascot.create(parent: Instance)
 					paint(DEFAULT_BALLOONS)
 				end
 				Sounds.play("pop")
-			elseif level > 0 then
+			elseif level > 0 and profileMascot ~= "NoillirkPrime" then
 				if bundle then
 					burstX, burstY = 0, 10
 					launchAt = elapsed
@@ -314,7 +397,6 @@ function Mascot.create(parent: Instance)
 				if level >= 4 then
 					cheerUntil = elapsed + 1.5
 				end
-				Sounds.play("whoosh")
 			end
 			count = math.clamp(value, 0, 4)
 		end,
@@ -328,7 +410,8 @@ function Mascot.create(parent: Instance)
 			center: number,
 			previewClimb: boolean?,
 			ascentAge: number?,
-			ascentAlpha: number?
+			ascentAlpha: number?,
+			ascentDuration: number?
 		): number
 			elapsed = time
 			local emoteTime = time - emoteAt
@@ -350,16 +433,38 @@ function Mascot.create(parent: Instance)
 				lastClimb += (climbTarget - lastClimb) * (1 - math.exp(-math.clamp(dt, 0, 1 / 15) * 7.5))
 			end
 			local visibleBalloons = if crowned then 0 else count
+			local prime = profileMascot == "NoillirkPrime"
+			if prime then
+				model:SetAttribute("PrimeLift", lastClimb)
+				local progress = if ascentAge
+						and ascentDuration
+						and ascentDuration > 0
+						and ascentAge < ascentDuration
+					then math.clamp(ascentAge / ascentDuration, 0, 1)
+					else 0
+				model:SetAttribute("PrimeProgress", progress)
+				model:SetAttribute("PrimeAscentSeconds", ascentDuration)
+			end
 			if Screen.reduceMotion then
 				popAt, launchAt, cheerUntil = -1, -1, -1
 				perchX = perchTarget
-				root.Position = UDim2.new(0.5, perchX, 0, center)
+				local y = perchTargetY or center
+				perchY = y
+				root.Position = UDim2.new(0.5, perchX, 0, y)
+				if prime then
+					primePosition, primeVelocity = Vector2.new(perchX, y), Vector2.zero
+					primeFlightOrigin, primeStartedAt = nil, nil
+					model:SetAttribute("PrimePathProgress", nil)
+				end
 				body.Position, body.Rotation = UDim2.fromOffset(0, 0), 0
 				local state: Pixel.State = "idle"
 				if STATIC_CLIMB_BODY[profileMascot] and lastClimb > 0.003 then
 					state = "climb"
 				end
 				if staticState ~= state then
+					if climbShift ~= Vector2.zero then
+						placeStage(if state == "climb" then 1 else 0)
+					end
 					animate(0, state)
 					fadeFrozenWings = fadeFrozenWings or frozenWings(model, profileMascot)
 					staticState = state
@@ -375,35 +480,105 @@ function Mascot.create(parent: Instance)
 				MascotSpectacle.poseBody(parent)
 				return 0
 			end
+			if not prime and climbShift ~= Vector2.zero then
+				placeStage(math.clamp(lastClimb, 0, 1))
+			end
 			spectacle.update(dt, time, lastClimb, ascentAge)
 			local pop = time - popAt
 			local wobble = if pop < 0.43 then math.sin(pop * 42) * (1 - pop / 0.43) * 9 else 0
+			if prime and staticState == "climb" then
+				placeStage(0)
+			end
 			staticState = nil
 			local glideU = math.clamp((time - perchStart) / math.max(perchSeconds, 0.001), 0, 1)
-			perchX = perchFrom + (perchTarget - perchFrom) * glideU * glideU * (3 - 2 * glideU)
+			local blend = glideU * glideU * (3 - 2 * glideU)
+			perchX = perchFrom + (perchTarget - perchFrom) * blend
+			local targetY = perchTargetY or center
+			local fromY = perchFromY or targetY
+			local y = fromY + (targetY - fromY) * blend
+			perchY = y
 			-- Lift tilt: the whole rig leans into the climb, harder on faster tiers.
 			tilt += (lastClimb * 9 - tilt) * (1 - math.exp(-dt * 6))
-			root.Position = UDim2.new(
-				0.5,
-				perchX + math.sin(time * 1.22) * 6 + wobble,
-				0,
-				center + math.sin(time * 2.1) * 7
-			)
-			body.Rotation = math.sin(time * 1.45) * 4 + wobble - tilt
-			animate(
-				dt,
-				if pop < 0.43
-					then "pop"
-					elseif time < cheerUntil or emoting then "cheer"
-					elseif lastClimb > 0.07 then "climb"
-					else "idle"
-			)
-			body.Position = UDim2.fromOffset(0, lastClimb * 5)
+			if prime then
+				local target =
+					Vector2.new(perchTarget + math.sin(time * 1.22) * 6, targetY + math.sin(time * 2.1) * 7)
+				local position = primePosition
+				local pathProgress: number? = nil
+				if ascentAge and ascentDuration and ascentDuration > 0 and ascentAge < ascentDuration then
+					-- Hold the live perch while waiting for ignition, even if Reveal has already relaid out.
+					local origin = primeFlightOrigin or position or Vector2.new(perchX, y)
+					if not primeFlightOrigin then
+						primeFlightOrigin, primeFlightCenterY = origin, targetY
+					end
+					if ascentAge >= 0 then
+						local started = primeStartedAt or ascentAge
+						primeStartedAt = started
+						pathProgress = math.clamp((ascentAge - started) / (ascentDuration - started), 0, 1)
+					end
+					local u = math.clamp((pathProgress or 0) / 0.25, 0, 1)
+					local glide = u * u * (3 - 2 * u)
+					-- The Shop moves its whole stage during preview. Its centre includes that offset.
+					local stageOffset = if perchTargetY == nil then targetY - primeFlightCenterY else 0
+					local startY = origin.Y + stageOffset
+					position = Vector2.new(origin.X * (1 - glide), startY + (targetY - startY) * glide)
+					primeVelocity = Vector2.zero
+				elseif primeFlightOrigin then
+					primeFlightOrigin, primeStartedAt = nil, nil
+					position = position or target
+				elseif position then
+					local span = math.clamp(dt, 0, 1 / 15)
+					if span > 0 then
+						local steps = math.ceil(span * 60)
+						local step = span / steps
+						local decay = math.exp(-PRIME_POSITION_OMEGA * step)
+						-- Exact critically damped spring for a fixed target over each substep.
+						for _ = 1, steps do
+							local gap = position - target
+							local carry = primeVelocity + gap * PRIME_POSITION_OMEGA
+							position = target + (gap + carry * step) * decay
+							primeVelocity = (primeVelocity - carry * (PRIME_POSITION_OMEGA * step)) * decay
+						end
+					end
+				else
+					position, primeVelocity = target, Vector2.zero
+				end
+				primePosition = position
+				root.Position = UDim2.new(0.5, position.X, 0, position.Y)
+				local lane = if parent:IsA("GuiObject") and parent.Parent
+					then parent.AbsolutePosition + Vector2.new(parent.AbsoluteSize.X * 0.5, 0)
+					else Vector2.zero
+				model:SetAttribute("PrimeRootPosition", lane + position)
+				model:SetAttribute("PrimePathProgress", pathProgress)
+				body.Rotation = 0
+			else
+				root.Position = UDim2.new(
+					0.5,
+					perchX + driftX + math.sin(time * 1.22) * 6 + wobble,
+					0,
+					y + math.sin(time * 2.1) * 7
+				)
+				body.Rotation = math.sin(time * 1.45) * 4 + wobble - tilt
+			end
+			local state: Pixel.State = if pop < 0.43
+				then "pop"
+				elseif time < cheerUntil or emoting then "cheer"
+				elseif lastClimb > 0.07 then "climb"
+				else "idle"
+			if not prime then
+				animate(dt, state)
+			end
+			body.Position = UDim2.fromOffset(0, if prime then 0 else lastClimb * 5)
 			if emoting then
 				local dx, dy, rotation, scale = Emotes.pose(emote.motion, emoteTime, emote.duration)
 				body.Position += UDim2.fromOffset(dx, dy)
 				body.Rotation += rotation
 				emoteScale.Scale = scale
+			end
+			if prime then
+				-- Sample the root after it moves so this frame's head leads the body.
+				if dt > 0 then
+					animate(dt, state)
+				end
 			end
 			if bundle then
 				bundle.update(
@@ -413,6 +588,28 @@ function Mascot.create(parent: Instance)
 					pop < 0.24 and refill,
 					if pop < 0.24 then poppedBalloon else 0
 				)
+			end
+			-- Gameplay only (the Shop never calls drift): Star Angler stays upright, pitches gently up and turns
+			-- to face the side its S-curve drift is heading. Turns flip at the lateral turnaround.
+			if profileMascot == "StarAngler" then
+				local weaving = previewClimb == nil and lastClimb > 0.07 and os.clock() - driftAt < 0.5
+				if weaving then
+					if driftVel > 40 and facing < 0 then
+						faceTo(1)
+					elseif driftVel < -40 and facing > 0 then
+						faceTo(-1)
+					end
+				elseif facing < 0 and lastClimb <= 0.07 then
+					faceTo(1)
+				end
+				local ease = 1 - math.exp(-math.clamp(dt, 0, 1 / 15) * 6)
+				-- The generic climb lean (-tilt) would pitch the left side flat, so it is cancelled while weaving and
+				-- both sides share the same upward angle.
+				weave += ((if weaving then 1 else 0) - weave) * ease
+				aim += ((if weaving then -facing * 20 else 0) - aim) * ease
+				body.Rotation += aim + tilt * weave
+				body:SetAttribute("Facing", facing)
+				body:SetAttribute("Pitch", aim)
 			end
 			MascotSpectacle.poseBody(parent)
 			local remaining = spectacle.remainingParticleBudget()

@@ -6,7 +6,7 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	local model, part = Pixel.rig(parent, "#FDF0E1", "#7384A3", "#FFFFFF", "#EE8B64", 1.2)
 
 	part(-24, 6, { "aa.......", ".aa......", "..aaaaaaa", ".....aa.." })
-	local wings = Feathers.birdPair(model, "Stork", 8, -7, 34)
+	local wings = Feathers.birdPair(model, "Stork", 5, -2, 34)
 	part(-16, -14, {
 		"........ll...",
 		".......lbklaa",

@@ -1,80 +1,75 @@
 --!strict
--- Noillirk Prime climb: seraphim wing comets, golden-sun and cosmic-purple comet ribbons, two counter-rotating
--- golden starlight arcs around the leviathan and rising cosmic sparkles. The wings live on the body rig.
+-- Noillirk Prime's fluke sheds a prismatic wake.
 local Kit = require(script.Parent.Kit)
+local Screen = require(script.Parent.Parent.Screen)
 
 local gold = Color3.fromHex("#FACC15")
-local sun = Color3.fromHex("#FEF08A")
 local purple = Color3.fromHex("#8A6BE0")
 local silver = Color3.fromHex("#F1F5F9")
-local downstroke = 0.44
+local cyan = Color3.fromHex("#67E8F9")
+local pink = Color3.fromHex("#F0ABFC")
 
 return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
-	local wingTips = {
-		kit.bodyAnchor(ctx.body, "LeftWingTip", ctx.back),
-		kit.bodyAnchor(ctx.body, "RightWingTip", ctx.back),
-	}
-	local core = kit.bodyAnchor(ctx.body, "Coil", ctx.back)
-	local ribbons = {
-		Kit.taperedRibbon(ctx.back, 6, { sun, gold, purple }, "PrimeComet"),
-		Kit.taperedRibbon(ctx.back, 6, { purple, silver, gold }, "PrimeComet"),
-	}
-	local rings = { kit.arc(ctx.back, 3, gold, 0.3), kit.arc(ctx.back, 3, sun, 0.45) }
-	kit.emitter({
-		kind = "comet",
-		burstPhase = downstroke,
-		burstEvery = 1,
-		burst = 3,
-		trickle = 1,
-		direction = Vector2.new(0.1, 1),
-		speed = 100,
-		lifetime = 0.68,
-		size = 9,
-		offset = function(i)
-			return wingTips[i % #wingTips + 1]()
-		end,
-		colors = { gold, purple, silver },
-	})
-	kit.emitter({
-		kind = "crystal",
-		burstPhase = downstroke,
-		burstEvery = 1,
-		burst = 4,
-		trickle = 1,
-		direction = Vector2.new(-0.16, -1),
-		speed = 55,
-		gravity = 0,
-		lifetime = 0.8,
-		size = 7,
-		offset = function(i)
-			return core() + Vector2.new((i % 5 - 2) * 14, 8)
-		end,
-		colors = { sun, purple, silver },
-		layer = ctx.front,
-	})
-	local function pose(clock: number, energy: number)
-		local center = core()
-		for i, draw in ribbons do
-			local spin = clock * 0.9 + i * math.pi
-			draw(function(u)
-				local a = spin + u * 2.6
-				local r = 46 + 16 * u
-				return center + Vector2.new(math.cos(a) * r, math.sin(a) * r * 0.42 - u * 22)
-			end, 4 * energy + 1, 0.7 * energy)
-		end
-		for i, draw in rings do
-			local turn = if i == 1 then clock * 0.8 else -clock * 0.65
-			local rx = 58 + i * 12
-			draw(center.X, center.Y, rx, rx * 0.36, turn, turn + 2.2, 2.5)
-		end
+	local model = ctx.body and ctx.body:FindFirstChildWhichIsA("Frame")
+	local fluke = kit.bodyAnchor(ctx.body, "Fluke", ctx.back)
+	local canvas = ctx.back.Parent
+	if canvas and canvas:IsA("CanvasGroup") then
+		-- Give the extended fluke and the particles it leaves downstream room below the original canvas.
+		canvas.Size += UDim2.fromOffset(0, 72)
 	end
+	local colors = { cyan, pink, gold, purple, silver }
+	local origins: { [number]: Vector2? } = {}
+	local pending: { [number]: boolean? } = {}
+	local clock = 0
+	local canSpawn = false
+	kit.particles(
+		ctx.back,
+		14,
+		function(parent, i)
+			return Screen.frame(parent, {
+				Name = "PrimeStardust",
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				BackgroundColor3 = colors[(i - 1) % #colors + 1],
+			})
+		end,
+		function(frame, i, age, time)
+			if pending[i] then
+				pending[i] = nil
+				-- Only the current render has a fluke position. Drop replays and extra spawns.
+				if canSpawn and time == clock then
+					origins[i] = fluke()
+					canSpawn = false
+				end
+			end
+			local origin = origins[i]
+			frame.Visible = origin ~= nil
+			if origin then
+				local drift = Vector2.new(math.sin(i * 2.4) * 12, 10 + i % 5 * 3) * age
+				local point = origin + drift
+				local size = math.round((4 + i % 3) * (1 - 0.7 * age))
+				frame.Position = UDim2.fromOffset(point.X, point.Y)
+				frame.Size = UDim2.fromOffset(size, size)
+				frame.Rotation = 45 + age * 50
+				local extension = model and model:GetAttribute("PrimeExtension")
+				local strength = if typeof(extension) == "number" then extension else 0
+				frame.BackgroundTransparency = 1 - (1 - age) * strength
+			end
+		end,
+		0.52,
+		function(i)
+			origins[i] = nil
+			pending[i] = true
+		end
+	)
 	return {
 		frequency = 1.4,
-		step = function(_dt, clock, alpha)
-			pose(clock, alpha)
+		step = function(_dt, time)
+			clock = time
+			local state = ctx.state
+			canSpawn = state == "ascent" or state == "sustain" or state == "decel"
 		end,
-		rest = function(alpha)
-			pose(0, alpha * 0.6)
+		rest = function()
+			clock = 0
 		end,
 	}
 end

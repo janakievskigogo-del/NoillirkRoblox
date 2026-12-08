@@ -150,7 +150,6 @@ local BACKDROPS: { [string]: { string } } = {
 	Snail = { "#C8DA87", "#86BE76", "#F4CE8C" },
 	Ladybug = { "#A8E07F", "#75C85C", "#FFE8A3" },
 	Squirrel = { "#F2B66B", "#D9772F", "#FFD9A0" },
-	FlyingSquirrel = { "#6871B3", "#756AA9", "#E5AEAF" },
 	Bumblebee = { "#FFD45A", "#F2B134", "#FFE9A0" },
 	Balloon = { "#9FD8FF", "#6FB8F0", "#DDF1FF" },
 	Monarch = { "#FFC9A3", "#F2A65A", "#FFE7C2" },
@@ -216,13 +215,8 @@ local SCENES: { [string]: { Shape } } = {
 		{ 0.93, 0.91, 12, 18, "#F192BF", 0.15, 0.5, 14, 4 },
 	},
 	SkyFrog = {
-		{ 0.6, 0.95, 40, 12, "#4FA43C", 0, 0.5, 0, 0, 1 },
-		{ 0.82, 0.92, 34, 10, "#5FB548", 0, 0.5, 0, 0, 1 },
 		{ 0.75, 0.25, 70, 18, "#DCEBEF", 0.4, 0.5 },
 		{ 0.9, 0.18, 46, 14, "#FFFFFF", 0.45, 0.5 },
-		{ 0.5, 0.98, 2000, 20, "#5DC3AE", 0.1, 0.5 },
-		{ 0.68, 0.71, 86, 11, "#D2FFF0", 1, 0.5, 0, 0, 1, "#D2FFF0" },
-		{ 0.88, 0.58, 58, 8, "#C3F9E9", 1, 0.5, 0, 0, 1, "#C3F9E9" },
 	},
 	Snail = {
 		{ 0.7, 1.0, 600, 14, "#4F8F2E", 0, 0 },
@@ -261,15 +255,6 @@ local SCENES: { [string]: { Shape } } = {
 		{ 0.56, 0.18, 52, 18, "#F2B134", 0.25, 0.5 },
 		{ 0.5, 1.0, 2000, 7, "#C9822E", 0.2, 0 },
 		{ 0.66, 0.8, 8, 9, "#8A5A2B", 0, 0.5, 0, 12, 1 },
-	},
-	FlyingSquirrel = {
-		-- Twilight canopy and a silhouetted branch.
-		{ 0.54, 0.04, 190, 24, "#4E508C", 0.15, 0.5, -8 },
-		{ 0.85, 0.02, 180, 26, "#45457E", 0.1, 0.5, 10 },
-		{ 0.91, 0.77, 170, 6, "#51436C", 0.15, 0.5, -14 },
-		{ 0.75, 0.59, 22, 9, "#C9A1BB", 0.1, 0.5, 25, 6 },
-		{ 0.87, 0.5, 20, 8, "#9385BA", 0, 0.5, 32, 6 },
-		{ 0.68, 0.35, 24, 24, "#FFE1CF", 0.2, 0.5 },
 	},
 	Bumblebee = {
 		-- Honeycomb wall on the right, a honey band along the top with golden drips.
@@ -571,11 +556,10 @@ local MOTIF_COLORS: { [string]: { colors: { string }, dx: number, dy: number, w:
 local BANNER_MOTIFS: { [string]: { string } } = {
 	Capybara = { "leaves", "mist", "sparkle" },
 	Krill = { "bubbles", "glints" },
-	SkyFrog = { "ripples", "drops" },
+	SkyFrog = { "drops" },
 	Snail = { "spirals", "dew" },
 	Ladybug = { "pollen", "leaves" },
 	Squirrel = { "autumn", "acorns" },
-	FlyingSquirrel = { "autumn", "leaves" },
 	Bumblebee = { "honeydrip", "pollen" },
 	Balloon = { "clouds", "sparkle" },
 	Monarch = { "pollen", "petals" },

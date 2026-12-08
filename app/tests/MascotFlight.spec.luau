@@ -82,7 +82,6 @@ local WING_SURFACES: { [string]: { idle: number, climb: number, layered: boolean
 	BoneDragon = { idle = 2, climb = 0 },
 	Bumblebee = { idle = 2, climb = 6 },
 	Dragonfly = { idle = 4, climb = 4 },
-	FlyingSquirrel = { idle = 2, climb = 0 },
 	GoldenEagle = { idle = 2, climb = 0, layered = true },
 	Ladybug = { idle = 2, climb = 4 },
 	Macaw = { idle = 2, climb = 0, layered = true },
@@ -156,7 +155,8 @@ local stageBody = assert(stage:FindFirstChild("StageBody"))
 local function assertBudget(id: string, pose: string)
 	local reported = mascot.activeEffects()
 	assert(visibleGui(rig) <= reported, id .. " undercounts visible geometry in " .. pose)
-	assert(reported <= Kit.mascotLimit, id .. " exceeds the mascot budget in " .. pose)
+	-- Ascent launch effects (LaunchFx) draw on their own allowance, as in the round frame budget.
+	assert(reported <= Kit.mascotLimit + Kit.launchLimit, id .. " exceeds the mascot budget in " .. pose)
 end
 
 for index, def in Config.Mascots do
@@ -301,7 +301,7 @@ skyRoot.AbsolutePosition = roblox.Vector2.zero
 sky.play("NoillirkPrime", 1, roblox.Vector2.new(803.5, 260), nil, age)
 sky.update(1 / 60)
 local remoteAuras = Config.PartyCapacity - 1
-local partyLimit = Kit.mascotLimit + SkyTakeover.activeLimit + remoteAuras
+local partyLimit = Kit.mascotLimit + Kit.launchLimit + SkyTakeover.activeLimit + remoteAuras
 local budget = Kit.frameBudget(partyLimit)
 assert(sky.activeCount() > 1 and visibleGui(skyRoot) <= sky.activeCount(), "The winner scene is active")
 assert(budget.claim(mascot.activeEffects()) and budget.claim(sky.activeCount()))

@@ -2,21 +2,19 @@
 
 local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
 local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
-local Space = require(script.Space)
 local Screen = require(script.Parent.Screen)
 local AirRush = require(script.AirRush)
+local SpeedStrikes = require(script.SpeedStrikes)
+local CloudStream = require(script.CloudStream)
 local Planes = require(script.Planes)
 local Art = require(script.Art)
 local Bands = require(script.Bands)
 local Weather = require(script.Weather)
 local WorldAnimator = require(script.WorldAnimator)
+local Scenery = require(script.Scenery)
+local Gates = require(script.Gates)
 
 local FLOOR_PADDING = 920
-local STAR_TILE = 440
-local STAR_TILES = 8
-local STAR_START = Bands.altitudeToPixels(19000)
--- Tall cloud bands are drawn in slices of about this many pixels, each with its own cloud scatter.
-local SKY_SLICE = 1000
 
 -- Fallback ascent length when the server did not send ascentSeconds (it always does for answers).
 local function climbDuration(gain: number): number
@@ -69,8 +67,6 @@ World.altitudeToPixels = Bands.altitudeToPixels
 World.climbDuration = climbDuration
 World.glide = glide
 
-type Section = { frame: Frame, top: number, height: number, motion: { Art.Motion } }
-
 function World.create(parent: Instance, render: (number, number, number, number, number) -> ())
 	local world = Screen.frame(parent, {
 		Name = "World",
@@ -79,21 +75,50 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		BackgroundTransparency = 0,
 		BackgroundColor3 = Color3.fromHex("#16192E"),
 	})
+	local scenery = Scenery.create(world)
 	local camera = Screen.frame(world, { Size = UDim2.fromScale(1, 1) })
-	local track = Screen.frame(camera, { Name = "WorldTrack", AnchorPoint = Vector2.new(0, 1) })
+	local track = Screen.frame(
+		camera,
+		{ Name = "WorldTrack", Size = UDim2.fromScale(1, 0), AnchorPoint = Vector2.new(0, 1) }
+	)
 	local planeLayer = Screen.frame(camera, { Name = "Planes", Size = UDim2.fromScale(1, 1) })
 	local planes = Planes.create(planeLayer)
 	local weatherLayer = Screen.frame(world, { Name = "Weather", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
 	local weather = Weather.create(weatherLayer)
-	local rushLayer = Screen.frame(world, { Name = "AirRush", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
+	-- Layer order: scenery (1) < weather and any sky takeover (2) < Jet Stream+ cloud stream (3)
+	-- < speed lines (4) < question dim (5) < band banner (6). The mascot and HUD live above the World.
+	local clouds = CloudStream.create(world, 3)
+	local rushLayer = Screen.frame(world, { Name = "AirRush", Size = UDim2.fromScale(1, 1), ZIndex = 4 })
 	local rush = AirRush.create(rushLayer)
+	local strikes = SpeedStrikes.create(rushLayer)
 	local skyCovered = false
+	-- Set when an answer settles below AirRush.QUIET_BELOW: no cloud stream or puffs, a small strike burst.
+	local quietRush = false
 	local currentAltitude = Instance.new("NumberValue")
 	currentAltitude.Name = "CurrentAltitude"
 	currentAltitude.Parent = world
+	local backdrop = Screen.frame(world, {
+		Name = "QuestionDim",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = Color3.fromHex("#1A2236"),
+		Interactable = false,
+		Visible = false,
+		ZIndex = 5,
+	})
+	local dimFrom, dimTo, dimElapsed = 1, 1, 0
+	local function updateDim(dt: number)
+		local duration = if dimTo < 1 then 0.25 else 0.12
+		if dimElapsed >= duration then
+			return
+		end
+		dimElapsed = if Screen.reduceMotion then duration else math.min(dimElapsed + dt, duration)
+		local remaining = 1 - dimElapsed / duration
+		backdrop.BackgroundTransparency = dimTo + (dimFrom - dimTo) * remaining ^ 3
+		backdrop.Visible = backdrop.BackgroundTransparency < 1
+	end
 	local banner = Screen.panel(
 		world,
-		{ Name = "Band", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(138, 25), ZIndex = 3 },
+		{ Name = "Band", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(138, 25), ZIndex = 6 },
 		Theme.GoldEdge
 	)
 	local bandLabel = Screen.label(
@@ -117,94 +142,14 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		sparks[i] = spark
 	end
 	local burstTime = math.huge
-	local sections: { Section } = {}
-	for i, band in Bands.list do
-		local start = Bands.altitudeToPixels(band.first)
-		local nextBand = Bands.list[i + 1]
-		local finish = if nextBand
-			then Bands.altitudeToPixels(nextBand.first)
-			else Bands.altitudeToPixels(Config.MaxAltitude)
-		local overlap = if i == 1 then FLOOR_PADDING else 95
-		local height = finish - start + overlap
-		local section = Screen.frame(track, {
-			Name = band.name,
-			AnchorPoint = Vector2.new(0, 1),
-			Size = UDim2.new(1, 0, 0, height),
-			Position = UDim2.new(0, 0, 1, -FLOOR_PADDING - start + overlap),
-			BackgroundTransparency = 0,
-			BackgroundColor3 = Color3.new(1, 1, 1),
-		})
-		local gradient = Instance.new("UIGradient")
-		gradient.Rotation = 90
-		gradient.Color = ColorSequence.new(Color3.fromHex(band.top), Color3.fromHex(band.bottom))
-		if i > 1 then
-			gradient.Transparency = NumberSequence.new({
-				NumberSequenceKeypoint.new(0, 0),
-				NumberSequenceKeypoint.new(1 - overlap / height, 0),
-				NumberSequenceKeypoint.new(1, 1),
-			})
-		end
-		gradient.Parent = section
-		if band.name == "Starwake" then
-			continue
-		end
-		if i >= 5 and band.first < 20000 then
-			-- Cloud bands: slices from the top down, each culled on its own, so a band that spans
-			-- thousands of pixels stays as full of clouds as the original layout.
-			local slices = math.max(1, math.round(height / SKY_SLICE))
-			local sliceHeight = height / slices
-			for k = 0, slices - 1 do
-				local top = finish - k * sliceHeight
-				local slice = Screen.frame(track, {
-					Name = `{band.name}{k}`,
-					AnchorPoint = Vector2.new(0, 1),
-					Size = UDim2.new(1, 0, 0, sliceHeight),
-					Position = UDim2.new(0, 0, 1, -FLOOR_PADDING - top + sliceHeight),
-				})
-				table.insert(sections, {
-					frame = slice,
-					top = top,
-					height = sliceHeight,
-					motion = Art.populate(slice, i, top, sliceHeight, k),
-				})
-			end
-			table.insert(sections, { frame = section, top = finish, height = height, motion = {} })
-			continue
-		end
-		local art = Screen.frame(
-			section,
-			{ Size = UDim2.new(1, 0, if i == 1 then 0 else 1, if i == 1 then 375 else 0) }
-		)
-		table.insert(sections, {
-			frame = section,
-			top = finish,
-			height = height,
-			motion = if band.first >= 20000
-				then Space.populate(art, band.name)
-				else Art.populate(art, i, finish, height),
-		})
-	end
-
-	local stars = {}
-	local rng = Random.new(107)
-	for i = 1, STAR_TILES do
-		local tile = Screen.frame(track, { Name = "Stars", Size = UDim2.new(1, 0, 0, STAR_TILE) })
-		local pixels = {}
-		for j = 1, 34 do
-			local size = if j % 11 == 0 then 4 else rng:NextInteger(1, 3)
-			local star =
-				Art.box(tile, 0, 0, size, size, Color3.fromHex(if j % 3 == 0 then "#F4DBAE" else "#CBD6F1"))
-			star.Position = UDim2.fromScale(rng:NextNumber(), rng:NextNumber())
-			pixels[j] = star
-		end
-		stars[i] = { tile = tile, pixels = pixels }
-	end
+	local gates = Gates.create(track, FLOOR_PADDING)
 
 	-- Ascent state: one delta-time glide per climb in track-pixel space (so the scroll speed is exactly
 	-- the glide profile at every altitude), advanced inside the single RenderStepped loop.
 	local target = 0
 	local fromPixels, toPixels, climbElapsed, climbTime = 0, 0, 0, 0
 	local climbing = false
+	local gateCrossing = false
 	local ascentAt: number? = nil
 	local level = 0
 	local intensity = 0
@@ -215,12 +160,11 @@ function World.create(parent: Instance, render: (number, number, number, number,
 	local centerTarget = 320
 	local positioned = false
 	local halfHeight = 450
-	local lastTile = -1
 	local shake = 0
 	local shimmer = 0
 	local animation = WorldAnimator.connect(function(dt, time)
 		local reduced = Screen.reduceMotion
-		local motionTime = if reduced then 0 else time
+		updateDim(dt)
 		local envelope = 0
 		local pixels
 		if climbing then
@@ -242,18 +186,6 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		intensity += (envelope - intensity) * (1 - math.exp(-dt * 10))
 		local altitude = currentAltitude.Value
 		pixels = pixels or Bands.altitudeToPixels(altitude)
-		local currentTile = math.max(0, math.floor((pixels - STAR_START) / STAR_TILE) - 3)
-		if currentTile ~= lastTile then
-			lastTile = currentTile
-			local top = STAR_START + (currentTile + STAR_TILES) * STAR_TILE + FLOOR_PADDING
-			track.Size = UDim2.new(1, 0, 0, top)
-
-			for tileIndex = currentTile, currentTile + STAR_TILES - 1 do
-				local star = stars[tileIndex % STAR_TILES + 1]
-				star.tile.Position =
-					UDim2.new(0, 0, 1, -FLOOR_PADDING - STAR_START - (tileIndex + 1) * STAR_TILE)
-			end
-		end
 		track.Position = UDim2.fromOffset(0, FLOOR_PADDING + pixels)
 		local index = Bands.index(altitude)
 		local summit = altitude >= Config.MaxAltitude
@@ -261,7 +193,7 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			bandIndex = index
 			bandLabel.Text = if summit then "Moon Gate" else Bands.list[index].name
 			atSummit = summit
-			if summit and not reduced then
+			if summit and previous < Config.MaxAltitude and gateCrossing and not reduced then
 				burstTime = 0
 			end
 		end
@@ -294,34 +226,20 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		previous = altitude
 		weatherLayer.Visible = not reduced
 		rushLayer.Visible = not reduced and not skyCovered and intensity > 0.01 and level > 0
-		local flash = if reduced then 0 else weather(altitude, dt, time)
+		if not reduced then
+			weather(altitude, dt, time)
+		end
 		if not reduced and not skyCovered then
-			rush(dt, time, level, intensity, center)
+			rush(dt, time, level, intensity, center, quietRush)
 		end
+		strikes.update(dt, if rushLayer.Visible then math.min(intensity, envelope) else 0)
+		-- Unlike the speed lines, the cloud stream also plays over a sky takeover. It follows the raw
+		-- envelope (not the smoothed intensity) at the tail, so every cloud has faded out exactly when the
+		-- ascent ends and none is left standing.
+		clouds(dt, if reduced or quietRush then 0 else level, math.min(intensity, envelope))
 		planes(dt, altitude, pixels, center, reduced)
-		for _, section in sections do
-			local top = center + pixels - section.top
-			-- Allow for branches, peaks and the parallax banks extending past a band.
-			section.frame.Visible = top < halfHeight * 2 + 480 and top + section.height > -480
-			if section.frame.Visible then
-				local displacement = top + section.height / 2 - halfHeight
-				for _, update in section.motion do
-					update(motionTime, displacement, halfHeight * 2, flash)
-				end
-			end
-		end
-		local starFade = math.clamp((pixels - STAR_START + halfHeight) / math.max(halfHeight, 1), 0, 1)
-		for i, star in stars do
-			local top = center + pixels + star.tile.Position.Y.Offset + FLOOR_PADDING
-			star.tile.Visible = starFade > 0 and top < halfHeight * 2 + 6 and top + STAR_TILE > -6
-			if star.tile.Visible then
-				for j, pixel in star.pixels do
-					pixel.BackgroundTransparency = 1
-						- starFade
-							* (0.53 + math.sin(motionTime * (0.4 + j % 6 * 0.18) + j + i * 7) * 0.35)
-				end
-			end
-		end
+		gates.update(pixels, center, halfHeight * 2, time, reduced, gateCrossing)
+		scenery.update(pixels, halfHeight * 2, time, reduced, center)
 		shake = if reduced then 0 else math.max(0, shake - dt)
 		shimmer = if reduced then 0 else math.max(0, shimmer - dt)
 		-- Micro-shimmer stays within 3px (True Noillirk arrival); shake is the bigger balloon-pop jolt.
@@ -335,22 +253,49 @@ function World.create(parent: Instance, render: (number, number, number, number,
 
 	local function settle()
 		climbing = false
+		gateCrossing = false
 		currentAltitude.Value = target
+		gates.seek(Bands.altitudeToPixels(target))
 		intensity = 0
+		strikes.update(0, 0)
 	end
 
 	return {
 		layer = world,
 		currentAltitude = currentAltitude,
+		gateLabels = gates.setLabels,
+		dim = function(on: boolean)
+			-- A 35% slate tint under the card, mascot, biome pill and HUD; lifted the moment an answer is sent.
+			local targetTransparency = if on then 0.65 else 1
+			if targetTransparency ~= dimTo then
+				dimFrom, dimTo, dimElapsed = backdrop.BackgroundTransparency, targetTransparency, 0
+				updateDim(0)
+			end
+		end,
+		reset = function()
+			target, ascentAt = 0, nil
+			settle()
+			previous = 0
+			track.Position = UDim2.fromOffset(0, FLOOR_PADDING)
+			gates.reset()
+			burstTime = math.huge
+			for _, spark in sparks do
+				spark.Visible = false
+			end
+			dimFrom, dimTo, dimElapsed = 1, 1, 0
+			backdrop.BackgroundTransparency = 1
+			backdrop.Visible = false
+		end,
 		-- Presentation only: the server already owns the altitude; this just glides the camera to it.
 		-- `seconds` and `tierLevel` (1 Grounded-Kite .. 4 Sky High, 5 True Noillirk) come from the settled
-		-- answer. The shared start time includes the glide to center.
+		-- answer. The shared start time includes the glide to center; the strike tier uses the scoring ladder.
 		setAltitude = function(
 			value: number,
 			seconds: number?,
 			tierLevel: number?,
 			startsAt: number?,
-			fromAltitude: number?
+			fromAltitude: number?,
+			tierIndex: number?
 		)
 			if value == target and (not startsAt or startsAt == ascentAt) then
 				return
@@ -374,22 +319,33 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			climbElapsed = age
 			if startsAt and gain > 0 then
 				local u = math.clamp(age / climbTime, 0, 1)
-				currentAltitude.Value =
-					Bands.pixelsToAltitude(fromPixels + (toPixels - fromPixels) * glide(u))
+				local livePixels = fromPixels + (toPixels - fromPixels) * glide(u)
+				currentAltitude.Value = Bands.pixelsToAltitude(livePixels)
+				gates.seek(livePixels)
 				previous = currentAltitude.Value
 				intensity = math.max(0, math.min(u / 0.06, (1 - u) / 0.18, 1))
+			elseif fromAltitude then
+				gates.seek(fromPixels)
 			end
 			level = if gain > 0 then (tierLevel or rushLevel(toPixels - fromPixels)) else 0
+			quietRush = origin < AirRush.QUIET_BELOW
+			strikes.start(if gain > 0 then tierIndex else nil, quietRush)
+			-- An untimed phase snapshot can reposition the camera when joining or resuming a round.
+			gateCrossing = gain > 0 and (startsAt ~= nil or seconds ~= 0)
 			climbing = true
 		end,
 		cancelAscent = function()
 			target, ascentAt = currentAltitude.Value, nil
 			climbing, intensity, level = false, 0, 0
+			gateCrossing = false
+			gates.seek(Bands.altitudeToPixels(target))
 			rushLayer.Visible = false
+			strikes.update(0, 0)
 		end,
 		applyMotionPreference = function()
 			if Screen.reduceMotion then
 				settle()
+				updateDim(0)
 			end
 		end,
 		shake = function()

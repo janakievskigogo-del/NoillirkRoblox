@@ -68,6 +68,10 @@ local function stop(marker: Marker)
 	end
 end
 
+function AltitudeBar.width(viewportWidth: number): number
+	return if viewportWidth < 640 then 78 else 98
+end
+
 function AltitudeBar.create(parent: Instance)
 	local root = Screen.panel(
 		parent,
@@ -209,7 +213,7 @@ function AltitudeBar.create(parent: Instance)
 			local narrow = width < 640
 			height = math.max(0, availableHeight)
 			root.Position = UDim2.new(1, -right, 0, top)
-			root.Size = UDim2.fromOffset(if narrow then 78 else 98, height)
+			root.Size = UDim2.fromOffset(AltitudeBar.width(width), height)
 			pixelsPerPoint = if narrow then PIXELS_PER_POINT * 0.85 else PIXELS_PER_POINT
 			tickCount = math.ceil(height / (TICK_POINTS * pixelsPerPoint * 0.5)) + 2
 			for _ = #ticks + 1, tickCount do

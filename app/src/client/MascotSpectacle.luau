@@ -138,23 +138,33 @@ function MascotSpectacle.create(root: Instance, mascotId: string, accessoryCost:
 	}
 	local kit, updateParticles, remainingParticleBudget, finish, activeParticles = Kit.new(ctx)
 	local recipe = build(kit, ctx)
+	local idleVisibility = recipe.idleVisibility or 0
 	local geometry = 2 + Kit.guiCount(backCanvas) + Kit.guiCount(frontCanvas)
 	-- Some recipes mount geometry directly on the body (for example Albatross's wing wakes).
 	local fixed = 2 + Kit.guiCount(root) + accessoryCost -- mascot root and stage, plus descendants
 	local bodyCost = fixed - geometry
-	assert(fixed <= Kit.mascotLimit, def.id .. " exceeds the mascot GUI budget")
-	finish(Kit.mascotLimit - fixed)
+	-- Launch effects (afterimages, cloud kick) are only visible during the dash and have their own allowance.
+	local launchCost = 0
+	for _, node in root:GetDescendants() do
+		if node:IsA("GuiObject") and node:GetAttribute("LaunchFx") then
+			launchCost += 1 + Kit.guiCount(node)
+		end
+	end
+	assert(launchCost <= Kit.launchLimit, def.id .. " exceeds the launch effect budget")
+	assert(fixed - launchCost <= Kit.mascotLimit, def.id .. " exceeds the mascot GUI budget")
+	finish(Kit.mascotLimit - (fixed - launchCost))
 	local frequency = math.clamp(recipe.frequency or 1.1, 0.1, 10)
 	local ascentSeconds = math.clamp(0.5 / frequency + 0.08, 0.26, 0.65)
 	local clock, stateTime, previousAlpha, rate, visibility = 0, 0, 0, 0, 0
 	local cadence, cycles = 0, 0
-	local hover = def.flight == "hovering"
+	local launchClock: number? = nil -- Shop preview: seconds since prep handed over to ascent
+	local hover = def.flight == "hovering" or def.id == "CometGecko"
 	local bodyPose: Pixel.FlightPose = { lift = 0, prep = 0, brake = 0, bob = 0, phase = 0, power = 0 }
 	local particleStep = 0
 	local particlesEnabled = false
 	local particleAge: number? = nil
 	local previousParticleAge: number? = nil
-	local inStaticPose = false
+	local staticClimbing: boolean? = nil
 	local destroyed = false
 	local pivot = root.Parent
 	local container = pivot and pivot.Parent
@@ -173,7 +183,9 @@ function MascotSpectacle.create(root: Instance, mascotId: string, accessoryCost:
 		poseBody = function()
 			local bodyMotion = recipe.bodyMotion
 			local still = Screen.reduceMotion
-			local poseAlpha = if still then (if inStaticPose then 1 else 0) else visibility
+			local poseAlpha = if still
+				then (if staticClimbing == true and visibility > 0.003 then 1 else 0)
+				else visibility
 			if poseAlpha > 0.003 then
 				if body and bodyMotion then
 					local roll, y = bodyMotion(if still then 0 else clock, if still then 0 else ctx.phase)
@@ -263,33 +275,37 @@ function MascotSpectacle.create(root: Instance, mascotId: string, accessoryCost:
 			end
 			local alpha = math.clamp(climbAlpha, 0, 1)
 			particlesEnabled, particleAge = false, age
+			ctx.timed = age ~= nil
 			if ctx.reduceMotion() then
-				show(alpha)
+				ctx.launch, launchClock, bodyPose.launch = nil, nil, nil
+				show(if idleVisibility > 0 then idleVisibility else alpha)
 				back.Position, front.Position =
 					UDim2.fromOffset(ORIGIN.X, ORIGIN.Y), UDim2.fromOffset(ORIGIN.X, ORIGIN.Y)
-				if alpha <= 0.003 then
-					inStaticPose = false
-				elseif not inStaticPose then
+				local climbing = alpha > 0.003
+				if not climbing and idleVisibility == 0 then
+					staticClimbing = nil
+				elseif staticClimbing ~= climbing then
 					ctx.state = "sustain"
 					ctx.phase, ctx.power, ctx.prep, ctx.brake = 0.25, 0, 0, 0
+					local staticAlpha = if idleVisibility > 0 then (if climbing then 1 else 0) else alpha
 					if recipe.rest then
-						recipe.rest(alpha)
+						recipe.rest(staticAlpha)
 					else
-						recipe.step(0, 0, alpha)
+						recipe.step(0, 0, staticAlpha)
 					end
-					inStaticPose = true
+					staticClimbing = climbing
 				end
 				Pixel.setFlight(root, nil)
 				updateParticles(0, clock, false)
 				previousAlpha, visibility, rate = alpha, alpha, 0
 				stateTime, bodyPose.bob = 0, 0
-				if not inStaticPose then
+				if alpha <= 0.003 then
 					ctx.state = "idle"
 					ctx.phase, ctx.power, ctx.prep, ctx.brake, cadence, cycles = 0, 0, 0, 0, 0, 0
 				end
 				return
 			end
-			inStaticPose = false
+			staticClimbing = nil
 			local step = math.clamp(dt, 0, 1 / 15)
 			if step > 0 then
 				rate = ease(rate, (alpha - previousAlpha) / math.max(dt, step), step, 18)
@@ -304,15 +320,33 @@ function MascotSpectacle.create(root: Instance, mascotId: string, accessoryCost:
 				elseif age < PREP_SECONDS + ascentSeconds then "ascent"
 				else "sustain"
 			if state ~= ctx.state then
+				if ctx.state == "prep" and state == "ascent" then
+					launchClock = 0
+				end
 				stateTime = 0
 				ctx.state = state
 			end
+			if state == "idle" or state == "prep" then
+				launchClock = nil
+			elseif launchClock then
+				launchClock += step
+			end
+			ctx.launch = if state == "idle"
+				then nil
+				elseif age then (if age >= PREP_SECONDS then age - PREP_SECONDS else nil)
+				else launchClock
+			bodyPose.launch = ctx.launch
 			if state == "idle" then
 				ctx.phase, ctx.prep, ctx.brake, ctx.power, visibility = 0, 0, 0, 0, 0
 				bodyPose.lift, bodyPose.prep, bodyPose.brake, bodyPose.bob = 0, 0, 0, 0
 				bodyPose.phase, bodyPose.power = 0, 0
 				cadence, cycles = 0, 0
-				show(0)
+				show(idleVisibility)
+				if idleVisibility > 0 then
+					back.Position, front.Position =
+						UDim2.fromOffset(ORIGIN.X, ORIGIN.Y), UDim2.fromOffset(ORIGIN.X, ORIGIN.Y)
+					recipe.step(step, clock, 0)
+				end
 				Pixel.setFlight(root, bodyPose)
 				updateParticles(0, clock, false)
 				return
@@ -355,7 +389,7 @@ function MascotSpectacle.create(root: Instance, mascotId: string, accessoryCost:
 			Pixel.setFlight(root, bodyPose)
 			local position = UDim2.fromOffset(ORIGIN.X, ORIGIN.Y + bob)
 			back.Position, front.Position = position, position
-			show(visibility)
+			show(idleVisibility + (1 - idleVisibility) * visibility)
 			if not age then
 				clock += step
 			end
@@ -371,6 +405,7 @@ function MascotSpectacle.create(root: Instance, mascotId: string, accessoryCost:
 				flights[container] = nil
 			end
 			Pixel.setFlight(root, nil)
+			ctx.launch, launchClock = nil, nil
 			updateParticles(0, clock, false)
 			show(0)
 			backCanvas:Destroy()

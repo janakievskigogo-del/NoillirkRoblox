@@ -25,6 +25,7 @@ local GAP = 12 -- px between the dock's pills and between each of its rows
 local PILL_HEIGHT = 44
 local COMING_SOON = { "Coming soon.", "Coming soon..", "Coming soon..." }
 local DOT_INTERVAL = 0.45
+local CLOSE_OVERLAP = 18 -- px of the Coming soon X that overlaps the card's top-right corner
 
 local function shadowed(label: TextLabel)
 	label.TextStrokeTransparency = 0.35
@@ -92,10 +93,12 @@ function Home.create(parent: GuiObject, actions: Actions, overlayParent: Instanc
 		end
 		closeRanked = close
 		dismiss.Activated:Connect(close)
+		-- Perched on the card's top-right corner: the X's bottom-left overlaps the corner by CLOSE_OVERLAP px
+		-- and the rest sits outside (26px out still fits the 27.5px side margin of a 375px viewport).
 		local button = Screen.button(card, "X", close, {
 			Name = "Close",
-			AnchorPoint = Vector2.new(1, 0),
-			Position = UDim2.new(1, -4, 0, 4),
+			AnchorPoint = Vector2.new(0, 1),
+			Position = UDim2.new(1, -CLOSE_OVERLAP, 0, CLOSE_OVERLAP),
 			Size = UDim2.fromOffset(Theme.MinTouch, Theme.MinTouch),
 			BackgroundColor3 = Color3.fromHex("#64748B"),
 			BackgroundTransparency = 0.5,

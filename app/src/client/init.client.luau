@@ -8,6 +8,7 @@ local Catalog = require(Shared.Catalog)
 local Config = require(Shared.Config)
 local Remotes = require(Shared.Remotes)
 local RunSettings = require(Shared.RunSettings)
+local Scoring = require(Shared.Scoring)
 local SkyTakeoverOwner = require(Shared.SkyTakeoverOwner)
 local Theme = require(Shared.Theme)
 local AltitudeBar = require(script.AltitudeBar)
@@ -65,11 +66,7 @@ local roundNumber, roundTotal, lastTier = 0, 0, nil :: string?
 local tierHistory: { string } = {}
 local revealedHistory: { string } = {}
 local revealToken = 0
-local mascotScale = 1
--- Vertical stage line the mascot holds from the prompt card through the reveal (no jump between beats).
-local stageCenter: number? = nil
-local stageScale, stageWidth, stageHeight = 1, 0, 0
-local stageShelf = 0
+local perchClearance = 0
 local modal: Frame? = nil
 local settingsModal: Frame? = nil
 local lastCode: string? = nil
@@ -79,9 +76,11 @@ local toggleSound: () -> ()
 local paused = false
 local refreshInventory: (({ [string]: any }) -> ())? = nil
 local refreshSettings: (() -> ())? = nil
-local roundView: typeof(Round.create(phaseLayer, {}, function() end, function()
+type RoundView = typeof(Round.create(phaseLayer, {}, function() end, function()
 	return true
-end))? = nil
+end))
+local roundView: RoundView? = nil
+local closingRound: RoundView? = nil
 local revealView: typeof(Reveal.create(phaseLayer, {}))? = nil
 local hud: typeof(Hud.create(hudLayer, function() end, function() end))? = nil
 local waitingUpdate: (() -> ())? = nil
@@ -361,35 +360,6 @@ local takeoverLabel = Screen.label(takeoverPill, "", {
 	MaxTextSize = 14,
 	TextTruncate = Enum.TextTruncate.AtEnd,
 })
--- Clean dark pill shown beneath the mascot during the post-answer ascent showing the submitted answer.
-local answerPill = Screen.panel(mascotLayer, {
-	Name = "AscentAnswerPill",
-	Visible = false,
-	AnchorPoint = Vector2.new(0.5, 0),
-	Size = UDim2.fromOffset(54, 26),
-	BackgroundColor3 = Theme.Slate,
-	ZIndex = 4,
-}, Theme.PromptEdge)
--- Text is dead-centre at every length; the pill width is measured from the text instead of AutomaticSize.
-local answerPillText = Screen.label(answerPill, "", {
-	AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.fromScale(0.5, 0.5),
-	Size = UDim2.new(1, -16, 1, -6),
-	TextXAlignment = Enum.TextXAlignment.Center,
-	TextYAlignment = Enum.TextYAlignment.Center,
-	TextTruncate = Enum.TextTruncate.AtEnd,
-	TextScaled = false,
-	TextSize = 14,
-	Font = Theme.BodyBold,
-	TextColor3 = Color3.new(1, 1, 1),
-	MaxTextSize = 14,
-})
-local function setAnswerPill(text: string)
-	answerPillText.Text = text
-	local width = game:GetService("TextService")
-		:GetTextSize(text, 14, answerPillText.Font, Vector2.new(1000, 30)).X
-	answerPill.Size = UDim2.fromOffset(math.clamp(width + 28, 54, 260), 26)
-end
 local notice = Screen.panel(overlays, {
 	Name = "Notice",
 	Visible = false,
@@ -407,8 +377,30 @@ local noticeText = Screen.label(notice, "", {
 local noticeId = 0
 local renderTakeover: (number, number, number?, number) -> () = function() end
 local ascentAt: number? = nil
+local driftStart: number? = nil
 local localAscentSeconds = 0
+local primeAscentSeconds: number? = nil
 local STILL_SECONDS = 1.5
+local driftLevel = 0
+-- Fraction of the screen width the mascot sweeps either side of center, per air-rush tier (Grounded..True Noillirk).
+local DRIFT_SWEEP = { 0.03, 0.07, 0.12, 0.17, 0.22 }
+
+-- Fluid S-curve across the ascent: eases out of center, swings left then right, and settles back on X = 0.
+local function driftOffset(age: number?, duration: number): number
+	if not age or driftLevel <= 0 or duration <= 0 or Screen.reduceMotion then
+		return 0
+	end
+	local u = age / duration
+	if u <= 0 or u >= 1 then
+		return 0
+	end
+	local width = scene.AbsoluteSize.X
+	-- Stay clear of the altitude ruler on the right and the HUD on the left.
+	local limit = math.max(0, width * 0.5 - 170)
+	local amplitude = math.min(width * DRIFT_SWEEP[math.clamp(driftLevel, 1, 5)], limit)
+	local envelope = math.sin(math.pi * u) ^ 0.8
+	return -math.sin(u * math.pi * 2.5) * amplitude * envelope
+end
 
 local function flightAlpha(age: number, duration: number): number
 	return math.clamp(math.min(age / 0.18, (duration - age) / 0.38), 0, 1)
@@ -425,24 +417,43 @@ local world = World.create(scene, function(altitude, climb, dt, time, center)
 			else 0)
 		else nil
 	local alpha: number? = nil
+	local drift = 0
 	if age then
+		local start = driftStart or time
+		driftStart = start
+		local u = math.clamp((time - start) / Config.CenterGlideSeconds, 0, 1)
+		drift = driftOffset(age, localAscentSeconds) * u * u * (3 - 2 * u)
 		local duration = if Screen.reduceMotion and localAscentSeconds > 0
 			then STILL_SECONDS
 			else localAscentSeconds
 		alpha = flightAlpha(age, duration)
 	end
-	mascot.update(climb, dt, time, center, nil, age, alpha)
-	renderTakeover(dt, time, age, center)
-	if answerPill.Visible then
-		answerPill.Position =
-			UDim2.new(0.5, math.round(mascot.offset()), 0, math.round(center + 44 * mascotScale))
+	if roundView then
+		local cardLeft, cardWidth, cardTop = roundView.cardBounds()
+		mascot.perch(cardLeft + cardWidth * 0.08 - scene.AbsoluteSize.X / 2, 0.4, cardTop - perchClearance)
 	end
+	mascot.drift(drift)
+	mascot.update(
+		climb,
+		dt,
+		time,
+		center,
+		nil,
+		age,
+		alpha,
+		if profile.equippedMascot == "NoillirkPrime" then primeAscentSeconds else nil
+	)
+	renderTakeover(dt, time, age, center)
 	if hud then
 		hud.altitude(altitude)
 		ruler.update(altitude)
 	end
 	if roundView then
-		roundView.update(center)
+		roundView.update()
+	end
+	if closingRound and not closingRound.updateFade() then
+		closingRound.destroy()
+		closingRound = nil
 	end
 	if revealView then
 		revealView.update()
@@ -455,7 +466,8 @@ end)
 type RoundFlight = { userId: number, ascentSeconds: number }
 type SceneFlight = RoundFlight & { mascot: string }
 local sky = SkyTakeover.create(world.layer, 2)
-local frameBudget = Kit.frameBudget(SkyTakeover.activeLimit + Kit.mascotLimit + Config.PartyCapacity - 1)
+local frameBudget =
+	Kit.frameBudget(SkyTakeover.activeLimit + Kit.mascotLimit + Kit.launchLimit + Config.PartyCapacity - 1)
 local owner: SceneFlight? = nil
 local roomFlights: { RoundFlight } = {}
 local auraAlphas: { [number]: number } = {}
@@ -601,6 +613,11 @@ end
 
 -- Air-rush level per tier: 1 calm breeze .. 4 Sky High torrents, 5 True Noillirk prismatic.
 local TIER_LEVEL = { ["True Noillirk"] = 5, ["Sky High"] = 4, ["Jet Stream"] = 3, ["Cloud Nine"] = 2 }
+local STRIKE_TIER: { [string]: number } = {}
+for index, tier in Scoring.Tiers do
+	STRIKE_TIER[tier.name] = math.min(index, 6)
+end
+
 local function setClimb(
 	altitude: number,
 	count: number,
@@ -612,12 +629,14 @@ local function setClimb(
 )
 	targetAltitude, balloons = altitude, count
 	local level = if lift > 0 then TIER_LEVEL[tier or ""] or 1 else 0
+	driftLevel = level
 	world.setAltitude(
 		altitude,
 		seconds,
 		if level > 0 then level else nil,
 		startsAt,
-		if startsAt then altitude - lift else nil
+		if startsAt then altitude - lift else nil,
+		if lift > 0 and tier then STRIKE_TIER[tier] else nil
 	)
 	if popped then
 		world.shake()
@@ -666,7 +685,6 @@ local function trueNoillirkBurst(
 
 	local function showArrival()
 		if beforeArrival then
-			answerPill.Visible = false
 			view.reveal()
 		end
 		if isTrue then
@@ -684,8 +702,7 @@ local function trueNoillirkBurst(
 			current = current,
 			origin = function()
 				local size = burst.AbsoluteSize
-				return burst.AbsolutePosition
-					+ Vector2.new(size.X * 0.5 + mascot.offset(), stageCenter or size.Y * 0.42)
+				return burst.AbsolutePosition + Vector2.new(size.X * 0.5, 0) + mascot.position()
 			end,
 			climax = function()
 				showArrival()
@@ -712,9 +729,10 @@ local function trueNoillirkBurst(
 	end
 end
 
-local function clearPrompt()
+local function clearPrompt(fadeCard: boolean?)
 	revealToken += 1
-	ascentAt, localAscentSeconds = nil, 0
+	ascentAt, driftStart, localAscentSeconds = nil, nil, 0
+	primeAscentSeconds = nil
 	owner = nil
 	table.clear(roomFlights)
 	table.clear(auraAlphas)
@@ -722,22 +740,32 @@ local function clearPrompt()
 	takeoverPill.Visible = false
 	sky.stop()
 	world.takeover(false)
-	answerPill.Visible = false
 	mascot.crown(false)
+	if closingRound then
+		closingRound.destroy()
+		closingRound = nil
+	end
 	if roundView then
-		roundView.destroy()
+		if fadeCard and roundView.retire() then
+			closingRound = roundView
+		else
+			roundView.destroy()
+		end
 		roundView = nil
 	end
 	revealView, waitingUpdate = nil, nil
 	for _, child in phaseLayer:GetChildren() do
-		if child ~= home.root and child ~= ruler.root then
+		if
+			child ~= home.root
+			and child ~= ruler.root
+			and (not closingRound or child ~= closingRound.root)
+		then
 			child:Destroy()
 		end
 	end
 end
 
 local function clearClimb()
-	stageCenter = nil
 	playersOpen = false
 	emoteBar.root.Visible = false
 	for _, connection in climbConnections do
@@ -936,36 +964,25 @@ layout = function()
 				bottom,
 				right,
 				stage,
+				AltitudeBar.width(width),
 				if showPlayers and not compactPlayers then panelX else nil
 			)
-			stageCenter, stageScale, stageWidth, stageHeight = center, scale, width, height
-			stageShelf = stage
+			perchClearance = mascot.showcaseBounds(false).Max.Y * scale + 12
 		elseif revealView then
 			revealView.layout(width, height, top, bottom, stage)
-			if stageCenter == nil or width ~= stageWidth or height ~= stageHeight or stage ~= stageShelf then
-				stageCenter, stageScale = Round.fit(width, height, bottom, stage)
-				stageWidth, stageHeight = width, height
-				stageShelf = stage
-			end
-			center, scale = stageCenter or center, stageScale
+			center, scale = Round.fit(height, bottom, firstRow)
 		end
 		local rulerBottom = height - bottom - (if roundView then 100 else 0)
 		ruler.layout(width, right, stage, rulerBottom - stage)
 	end
-	mascotScale = scale
 	mascot.layout(scale, phase == "Home")
-	-- Left resting perch (~14%) while the prompt card is open; center stage for the ascent and reveal.
-	-- Beat 1 glides to center in CenterGlideSeconds; NEXT glides back to the perch a touch slower.
-	mascot.perch(
-		if phase == "Home"
-			then (left - right) / 2
-			elseif roundView then math.max(width * 0.14, left + 64 * scale) - width / 2
-			else 0,
-		if roundView then 0.4 else Config.CenterGlideSeconds,
-		if ascentAt
-			then math.max(0, workspace:GetServerTimeNow() - ascentAt + Config.CenterGlideSeconds)
-			else nil
-	)
+	if not roundView then
+		mascot.perch(
+			if phase == "Home" then (left - right) / 2 else 0,
+			Config.CenterGlideSeconds,
+			if revealView then center else nil
+		)
+	end
 	emoteBar.layout(width, height, bottom)
 	if roomPanel then
 		roomPanel.root.Visible = showPlayers and (not compactPlayers or playersOpen)
@@ -1008,9 +1025,16 @@ local function show(nextPhase: string, payload: { [string]: any })
 		paused = false
 		closeModal()
 	end
-	clearPrompt()
+	clearPrompt(sameClimb and nextPhase == "Reveal" and payload.promptId == promptId)
+	if nextPhase ~= "Round" then
+		world.dim(false)
+	end
+	world.gateLabels(nextPhase ~= "Reveal")
 	if not sameClimb then
 		clearClimb()
+		if nextPhase == "Home" or nextPhase == "Round" then
+			world.reset()
+		end
 	end
 
 	phase, room, promptId = nextPhase, newRoom, payload.promptId or ""
@@ -1038,6 +1062,7 @@ local function show(nextPhase: string, payload: { [string]: any })
 					then payload.ascentSeconds
 					else World.climbDuration(lift))
 				else 0
+			primeAscentSeconds = if payload.ascentSeconds == 0 then nil else localAscentSeconds
 			ascentAt = payload.ascentAt
 				or (
 					if payload.kind == "Party"
@@ -1064,7 +1089,7 @@ local function show(nextPhase: string, payload: { [string]: any })
 			revealedHistory = tierHistory
 			lastTier = payload.lastTier or payload.tier
 		end
-		-- Two beats: the mascot glides to center first, then the world scrolls beneath it.
+		-- The world uses the shared ignition time while the mascot glides from its live perch.
 		setClimb(
 			payload.altitude,
 			payload.balloons,
@@ -1087,6 +1112,9 @@ local function show(nextPhase: string, payload: { [string]: any })
 						and not playersOpen
 						and not settingsModal
 						and not Shop.isOpen()
+				end,
+				function(open)
+					world.dim(open and phase == "Round" and not leaving)
 				end
 			)
 			roundView = view
@@ -1097,11 +1125,6 @@ local function show(nextPhase: string, payload: { [string]: any })
 			revealView = view
 			startTakeover(payload, localAscentSeconds)
 			if remainingAscent > 0 then
-				local pillLabel = payload.guess or payload.canonical or ""
-				if pillLabel ~= "" then
-					setAnswerPill(pillLabel)
-					answerPill.Visible = true
-				end
 				if payload.tier and payload.kind == "Solo" and payload.finished then
 					trueNoillirkBurst(payload.tier, payload, view, true)
 				end
@@ -1110,7 +1133,6 @@ local function show(nextPhase: string, payload: { [string]: any })
 					if revealToken ~= token or phase ~= "Reveal" then
 						return
 					end
-					answerPill.Visible = false
 					revealedHistory = tierHistory
 					lastTier = payload.lastTier or payload.tier
 					if hud then
@@ -1176,7 +1198,7 @@ observe(Remotes.Profile.OnClientEvent:Connect(function(value: { [string]: any })
 		refreshInventory(profile)
 	end
 	mascot.colors(profile.equippedSkin or "Sunrise", profile.equippedMascot or "Capybara")
-	if phase == "Home" then
+	if phase == "Home" or (roundView and profile.equippedMascot ~= previousMascot) then
 		layout()
 	end
 	emoteBar.mascot(profile.equippedMascot or "Capybara")

@@ -21,7 +21,9 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	})
 	body.Name = "Body"
 	part(-4.5, -6, { ".k.", "lks", "bks", "bks", "bks", "sks", ".k." }).Name = "ShellSeam"
-	local left = part(-21, -6, {
+	-- The two spotted shell halves are the moving parts in a climb. Each hinges at the shoulder
+	-- (side * 9, 2); the climb spectacle drives these pivots.
+	local leftShell = part(-21, -6, {
 		"..wllb.",
 		".llkbbb",
 		"llbbkbb",
@@ -30,7 +32,7 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 		".bbbsss",
 		"..ssss.",
 	})
-	local right = part(0.5, -6, {
+	local rightShell = part(0.5, -6, {
 		".bllw..",
 		"bbbkll.",
 		"bbbkbll",
@@ -39,7 +41,9 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 		"sssbbb.",
 		".ssss..",
 	})
-	left.Name, right.Name = "WingSurface", "WingSurface"
+	leftShell.Name, rightShell.Name = "WingSurface", "WingSurface"
+	Pixel.hinge(leftShell, -9, 2).Name = "ShellLeft"
+	Pixel.hinge(rightShell, 9, 2).Name = "ShellRight"
 	part(-10, -15, { ".kakak.", "kwkakwk", "kkkkkkk" }).Name = "Head"
 	local antennae = part(-7, -21, { "k...k", ".k.k." })
 

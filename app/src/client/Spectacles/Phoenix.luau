@@ -1,32 +1,41 @@
 --!strict
 local Kit = require(script.Parent.Kit)
 
-return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
-	local body = kit.bodyAnchor(ctx.body, ctx.body or "StageBody", ctx.front, Vector2.zero)
-	local left = kit.bodyAnchor(ctx.body, "LeftWingOuter", ctx.front, Vector2.new(-24, -38))
-	local right = kit.bodyAnchor(ctx.body, "RightWingOuter", ctx.front, Vector2.new(24, -38))
-	local origins: { Vector2 } = {}
-	local lifetime = 0.86
-	kit.particles(
-		ctx.front,
-		16,
-		Kit.ember,
-		function(frame, i, life)
-			local speed = 42 + 35 * ((i * 0.618) % 1)
-			local size = 4 + 5 * ((i * 0.382) % 1)
-			Kit.poseEmber(frame, origins[i], life, life * lifetime, i * 2.4, speed, size, i % 3 ~= 0)
-		end,
-		lifetime,
-		function(i)
-			if i % 3 == 0 then
-				origins[i] = body() + Vector2.new(i % 7 - 3, 48)
-			elseif ctx.body then
-				origins[i] = if i % 2 == 0 then left() else right()
-			else
-				origins[i] = Vector2.new(if i % 2 == 0 then -48 else 48, -47)
-			end
-		end
-	)
+-- Separate gold and orange square embers fall away below the bird, shrinking and fading as they linger. A tight
+-- vertical streak of them trails the launch.
+return function(kit: Kit.Tools, _ctx: Kit.Context): Kit.Recipe
+	local colors = { Color3.fromHex("#FFD426"), Color3.fromHex("#FF5400"), Color3.fromHex("#FF9F1C") }
+	kit.emitter({
+		kind = "pollen",
+		burstPhase = 0.05,
+		burstEvery = 1,
+		burst = 2,
+		trickle = 4,
+		direction = Vector2.new(0, 1),
+		speed = 34,
+		lifetime = 1.1,
+		size = 9,
+		spread = 0.25,
+		gravity = 4,
+		offset = Vector2.new(0, 62),
+		colors = colors,
+	})
+	kit.emitter({
+		kind = "pollen",
+		burstPhase = 0.1,
+		burstEvery = 1,
+		burst = 3,
+		trickle = 6,
+		direction = Vector2.new(0, 1),
+		speed = 70,
+		lifetime = 0.5,
+		size = 6,
+		spread = 0.04,
+		gravity = 0,
+		offset = Vector2.new(0, 70),
+		colors = colors,
+	})
+
 	return {
 		frequency = 1.8,
 		step = function() end,

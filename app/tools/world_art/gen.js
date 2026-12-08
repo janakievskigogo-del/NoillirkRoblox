@@ -1,0 +1,408 @@
+// Builds Noillirk's layered pixel-art world:
+//   node tools/world_art/gen.js            -> assets/world/atlas*.png, previews, SceneArt.luau
+// The LAYOUT below is the single source of truth: the preview renderer here and the runtime
+// (src/client/World/Scenery.luau, via the generated SceneArt.luau) both interpret it the same way.
+//
+// Coordinates are art pixels. c = camera height in art pixels (track pixels / TRACK_PER_ART).
+// A layer bottom sits at screen y = anchor + c * f - o, where anchor = mascot line + GROUND.
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const A = require("./art");
+const Lobby = require("./lobby");
+const Village = require("./village");
+const Mountains = require("./mountains");
+const { Img, hex, pick } = require("./raster");
+
+const APP = path.join(__dirname, "..", "..");
+const OUT = path.join(APP, "assets", "world");
+const LUAU = path.join(APP, "src", "client", "World", "SceneArt.luau");
+fs.mkdirSync(OUT, { recursive: true });
+
+const TRACK_PER_ART = 4;
+const GROUND = 22;
+
+// ---------- sprites ----------
+const sprites = {};
+const meta = {};
+const add = (name, img) => (sprites[name] = img);
+
+// Retired 0 m paintings keep their slots so atlas1/atlas2 (uploaded) stay byte-identical; the
+// "_v1" sprites are packed but never emitted. The Fernhollow lobby art lives in atlas3 below.
+add("pond_v1", A.pondScene());
+add("farBase", A.bushBase(160, 40, A.P.farLeaf, 11));
+add("farTrunks_v1", A.forestTrunks(160, 150, A.P.farTrunk, 7, 5, 11, 21, false));
+add("farTop", A.crowns(160, 70, A.P.farLeaf, 31, { rmin: 9, rmax: 16, top: 0.3, spread: 0.4 }));
+add("midBase", A.bushBase(200, 40, A.P.midLeaf, 41));
+add("midTrunks_v1", A.forestTrunks(200, 250, A.P.midTrunk, 5, 10, 18, 51, true));
+add("midTop", A.crowns(200, 90, A.P.midLeaf, 61, { rmin: 12, rmax: 22, top: 0.25, spread: 0.45 }));
+add("rootL_v1", A.redwoodRoot(90, 100));
+add("shaftL_v1", A.redwoodShaft(60, 370));
+add("leavesL", A.redwoodLeaves(150, 120));
+add("rootR_v1", sprites.rootL_v1.mirror());
+add("shaftR_v1", sprites.shaftL_v1.mirror());
+add("leavesR", sprites.leavesL.mirror());
+add("canopy", A.canopy(320, 180));
+add("hillsFar", A.hillsFar(320, 80));
+{
+	const t = A.terraces();
+	add("terraces_v1", t.img);
+}
+{
+	const r = A.ridge();
+	add("ridge_v1", r.img);
+}
+add("blades_v1", A.windmillBlades(40));
+add("train_v1", A.train());
+add("cloudA", A.cumulus(128, 56, 1));
+add("cloudB", A.cumulus(96, 44, 2));
+add("cloudC", A.cumulus(72, 34, 3));
+add("mountains", A.mountains(480, 180));
+add("bankBack", A.cloudBank(320, 80, 7, -0.12));
+add("bankFront", A.cloudBank(320, 90, 9, 0.05));
+add("stars", A.starTile(192, 101, 150, 9));
+add("starsNear", A.starTile(160, 202, 40, 7));
+add("auroraA", A.aurora(360, 110, 1.3));
+add("auroraB", A.aurora(300, 90, 4.1));
+add("planet", A.planet());
+add("moon", A.moon());
+add("earth", A.earth(640, 130));
+meta.pondGround = A.POND.GL;
+// ---------- Fernhollow lobby (atlas3) ----------
+const BASE_SPRITES = new Set(Object.keys(sprites));
+add("pond", Lobby.glade());
+add("farTrunks", Lobby.farTrees());
+add("midTrunks", Lobby.midTrees());
+add("shaftL", Lobby.barkShaft(60, 370));
+add("rootL", Lobby.gnarlRoot(150, 112, 370));
+add("boughL", Lobby.bough(170, 100));
+add("shaftR", sprites.shaftL.mirror());
+add("rootR", sprites.rootL.mirror());
+add("boughR", sprites.boughL.mirror());
+add("mist", Lobby.mist(240, 150));
+add("sunbeamA", Lobby.sunbeams(400, 210, [[141, 14, 0.2], [321, 20, 0.19], [250, 6, 0.16]]));
+add("sunbeamB", Lobby.sunbeams(400, 210, [[196, 10, 0.18], [376, 13, 0.2], [92, 8, 0.15]]));
+// ---------- Quilted Vale village (atlas4) ----------
+const LOBBY_SPRITES = new Set(Object.keys(sprites).filter((n) => !BASE_SPRITES.has(n)));
+{
+	const v = Village.vale();
+	add("vale", v.img);
+	const r = Village.sideRidges();
+	add("sideRidges", r.img);
+	const l = Village.ledges();
+	add("ledges", l.img);
+	add("valeBeams", Village.valeBeams(400, 170));
+	add("blades", A.windmillBlades(18));
+	add("train", Village.smallTrain());
+	// Animated children: windmill sails at hubs, chimney smoke, and the train on the rail row.
+	meta.hubs = { sideRidges: r.hubs };
+	meta.smoke = { ledges: l.chimneys };
+	meta.rail = { vale: v.rail };
+}
+// ---------- Cloudharbor -> Frostspire mountains and sunset cloud sea (atlas5) ----------
+const VILLAGE_SPRITES = new Set(Object.keys(sprites).filter((n) => !BASE_SPRITES.has(n) && !LOBBY_SPRITES.has(n)));
+add("peaks", Mountains.peaks());
+add("farPeaks", Mountains.farPeaks(240, 40));
+add("seaFar", Mountains.seaFar());
+add("seaMid", Mountains.seaMid());
+add("seaNear", Mountains.seaNear());
+add("mtBeams", Mountains.mtBeams(400, 170));
+
+// ---------- layout ----------
+// f: parallax; o: art px of the sprite bottom above the anchor when c = 0; ax: horizontal anchor
+// (0 left, 0.5 centre, 1 right) with x offset; tile: repeat across the width; show: [in0, in1,
+// out0, out1] camera range for fading; tint: colour track; z: draw order.
+const L = [];
+const layer = (sprite, f, o, opts = {}) => L.push({ sprite, f, o, ax: 0.5, x: 0, z: 1, ...opts });
+// Forest (0 – 100 m)
+layer("farTrunks", 0.45, 0, { tile: true, z: 2 });
+layer("farTop", 0.45, 130, { tile: true, z: 2 });
+layer("farBase", 0.45, -30, { tile: true, z: 2, x: 40 });
+layer("midTrunks", 0.7, 0, { tile: true, z: 3, x: 70 });
+layer("midTop", 0.7, 230, { tile: true, z: 3, x: 20 });
+layer("midBase", 0.7, -25, { tile: true, z: 3 });
+// Warm emerald-gold mist softens the trees behind the pet; it lifts as the climb begins.
+layer("mist", 0.7, -6, { z: 3.5, show: [-2, -1, 60, 120] });
+// Valley backdrop sits behind the canopy and ridge.
+layer("hillsFar", 0.5, 343, { tile: true, z: 4.8, tint: "valley", show: [380, 470, 780, 850] });
+// Quilted Vale: a centred valley (river, bridge, terraces), high windmill ridges at the sides and the
+// closest cottage ledges, lit by slow golden beams.
+// Dense foliage continues under the vale's bottom edge (hidden behind the treetops, moving with the
+// vale) so gaps between the canopy crowns show deeper leaves, never sky or a hard seam.
+layer("canopyCore", 0.7, 288, { tile: true, z: 4.9, show: [380, 470, 780, 850] });
+layer("vale", 0.7, 332, { z: 5, tint: "valley", show: [380, 470, 1100, 1200] });
+layer("sideRidges", 0.6, 297, { z: 5.5, tint: "valley", show: [380, 470, 1100, 1200] });
+layer("ledges", 0.85, 425, { z: 6.5, tint: "valley" });
+layer("valeBeams", 0.5, 250, { z: 6.8, sway: 1.7, show: [440, 520, 850, 950] });
+// Leafcrown's tall upper treetops: a second canopy row at the ledges' parallax, so its scalloped crowns
+// stay just above the cottage ledges' lower edge and the vale's bottom (no seam) until both leave the
+// screen at ~480 m; the main canopy below climbs at the forest's speed.
+layer("canopy", 0.85, 291, { tile: true, x: 160, z: 6.9 });
+layer("canopy", 1, 330, { tile: true, z: 7 });
+layer("pond", 1, -(A.POND.h - A.POND.GL), { z: 8 });
+// Diagonal sunbeams over the glade, shimmering slowly out of step (sway modulates alpha).
+layer("sunbeamA", 0.85, -40, { z: 8.5, sway: 1, show: [-2, -1, 50, 90] });
+layer("sunbeamB", 0.85, -40, { z: 8.5, sway: 2.6, show: [-2, -1, 50, 90] });
+// Foreground redwoods frame both edges.
+layer("rootL", 1.25, -82, { ax: 0, x: -14, z: 20 });
+layer("shaftL", 1.25, 30, { ax: 0, x: -14, z: 20 });
+layer("leavesL", 1.25, 372, { ax: 0, x: -40, z: 21 });
+layer("boughL", 1.25, 44, { ax: 0, x: -14, z: 21 });
+layer("rootR", 1.25, -82, { ax: 1, x: 14, z: 20 });
+layer("shaftR", 1.25, 30, { ax: 1, x: 14, z: 20 });
+layer("leavesR", 1.25, 372, { ax: 1, x: 40, z: 21 });
+layer("boughR", 1.25, 44, { ax: 1, x: 14, z: 21 });
+// Mountains (1,000 – 8,000 m) grounded behind cloud banks.
+// The Village's backdrop range and cloud banks hand over to the sunset mountains at ~1,000 m.
+layer("mountains", 0.15, 42, { tile: true, z: 4, x: 60, tint: "peaks", show: [380, 520, 780, 850] });
+layer("bankBack", 0.2, 100, { tile: true, z: 4.5, tint: "bank", show: [380, 520, 780, 850] });
+layer("bankFront", 0.3, 160, { tile: true, z: 4.6, x: 90, tint: "bank", show: [380, 520, 780, 850] });
+// Cloudharbor -> Frostspire (1,000 - 8,000 m): left-anchored snow peaks over a three-tone sunset cloud
+// sea with a winding golden path to far horizon peaks. Each plane has its own depth speed.
+const MOUNTAIN_SHOW = [780, 850, 1680, 1800];
+layer("farPeaks", 0.03, 40, { ax: 1, z: 3.6, tint: "dusk", show: MOUNTAIN_SHOW });
+layer("seaFar", 0.045, -2, { tile: true, drift: 0.6, z: 3.7, tint: "dusk", show: MOUNTAIN_SHOW });
+layer("peaks", 0.07, -1, { ax: 0, z: 3.8, tint: "dusk", show: MOUNTAIN_SHOW });
+layer("mtBeams", 0.05, -8, { ax: 1, z: 3.9, sway: 2.2, show: [790, 860, 1550, 1700] });
+layer("seaMid", 0.085, -4, { z: 4.1, tint: "dusk", show: MOUNTAIN_SHOW });
+layer("seaNear", 0.12, 0, { tile: true, drift: 1.2, z: 4.2, tint: "dusk", show: MOUNTAIN_SHOW });
+// Drifting cumulus over the valley and alpine zone (drift: art px / s, wrapped across the width).
+for (const [sprite, f, o, x, drift] of [
+	["cloudA", 0.8, 520, -0.32, 2.2],
+	["cloudB", 0.86, 600, 0.28, 1.6],
+	["cloudC", 0.9, 690, -0.05, 2.8],
+	["cloudA", 0.75, 760, 0.36, 1.9],
+	["cloudB", 0.7, 860, -0.2, 2.4],
+	["cloudC", 0.66, 960, 0.15, 1.4],
+])
+	layer(sprite, f, o, { z: 4.65, xs: x, drift, tint: "cloud", show: [420, 520, 780, 850] }); // behind the village
+// Space (8,000 m +)
+layer("stars", 0.03, 0, { special: "stars", z: 0.5, show: [1380, 1900, 1e9, 1e9] });
+layer("starsNear", 0.07, 0, { special: "stars", z: 0.6, show: [1550, 2000, 1e9, 1e9] });
+layer("auroraA", 0.1, 0, { z: 0.7, xs: -0.16, y: 0.02, special: "sky", sway: 1, show: [1850, 2200, 1e9, 1e9] });
+layer("auroraB", 0.08, 0, { z: 0.7, xs: 0.27, y: 0.14, special: "sky", sway: 2, show: [2000, 2400, 1e9, 1e9] });
+layer("moon", 0.05, 0, { z: 1.1, xs: 0.2, special: "sky", y: 0.18, show: [1700, 2000, 1e9, 1e9] });
+layer("planet", 0.05, 0, { z: 1.1, xs: 0.31, special: "sky", y: 0.16, show: [1800, 2150, 1e9, 1e9] });
+layer("earth", 0, 0, { z: 1, special: "earth", show: [1750, 1800, 1e9, 1e9] });
+
+// Sky gradient keyframes { c, top, bottom } and tint tracks { c, colour }.
+const EARTH = { sink: 52, rise: 2300, riseRate: 0.35, drift: 2800, driftRate: 0.008 };
+const SKY_RISE = 2400;
+// A full-screen sunset gradient laid over the base sky through the mountain zone.
+const SUNSET = { show: [780, 850, 1560, 1760], stops: Mountains.SUNSET.stops };
+const SKY = [
+	[0, "#2F7C74", "#9ED7BE"],
+	[260, "#3F93A6", "#BEE9DA"],
+	[420, "#4A9FDC", "#C6ECF2"],
+	[640, "#5A8FD8", "#F5D9B0"],
+	[860, "#6A6FBF", "#F7BE8E"],
+	[1150, "#4E5AA8", "#E9A985"],
+	[1450, "#2E3A84", "#9B87B8"],
+	[1720, "#1A1F5C", "#4C5BA4"],
+	[2000, "#100D35", "#2C2C78"],
+	[2600, "#0B0A2A", "#22205E"],
+	[7300, "#07061A", "#1B1848"],
+];
+const TINTS = {
+	valley: [[0, "#FFFFFF"], [560, "#FFFFFF"], [760, "#FFE6C8"], [900, "#F4C9A6"]],
+	peaks: [[0, "#FFE0C4"], [900, "#FFE0C4"], [1150, "#F2E4F4"], [1450, "#B9C2EE"], [1750, "#6E7BC4"]],
+	bank: [[0, "#FFE2C2"], [900, "#FFD9B8"], [1150, "#F8E8F0"], [1450, "#B7BDE8"], [1750, "#5E6AB0"]],
+	cloud: [[0, "#FFFFFF"], [600, "#FFFFFF"], [850, "#FFDCC0"], [1150, "#F6E1EC"], [1500, "#AEB6E4"]],
+	// The sunset mountain zone cools to dusk as it nears the stratosphere.
+	dusk: [[0, "#FFFFFF"], [1450, "#FFFFFF"], [1760, "#8C86C8"]],
+};
+
+// ---------- atlas packing ----------
+const ATLAS = 1024;
+const PAD = 2;
+const atlases = [];
+const rects = {};
+// Base sprites pack exactly as before (atlas1-2); the lobby group starts its own atlas (atlas3).
+const groups = [
+	Object.keys(sprites).filter((n) => BASE_SPRITES.has(n)),
+	Object.keys(sprites).filter((n) => LOBBY_SPRITES.has(n)),
+	Object.keys(sprites).filter((n) => VILLAGE_SPRITES.has(n)),
+	Object.keys(sprites).filter((n) => !BASE_SPRITES.has(n) && !LOBBY_SPRITES.has(n) && !VILLAGE_SPRITES.has(n)),
+];
+for (const group of groups) {
+const first = atlases.length;
+const order = group.sort((a, b) => sprites[b].h - sprites[a].h || sprites[b].w - sprites[a].w);
+for (const name of order) {
+	const s = sprites[name];
+	let placed = false;
+	for (let ai = first; ai < atlases.length && !placed; ai++) {
+		const at = atlases[ai];
+		for (const shelf of at.shelves) {
+			if (s.h <= shelf.h && shelf.x + s.w + PAD <= ATLAS) {
+				rects[name] = { atlas: ai, x: shelf.x, y: shelf.y, w: s.w, h: s.h };
+				shelf.x += s.w + PAD;
+				placed = true;
+				break;
+			}
+		}
+		if (!placed && at.y + s.h + PAD <= ATLAS) {
+			at.shelves.push({ y: at.y, h: s.h, x: s.w + PAD });
+			rects[name] = { atlas: ai, x: 0, y: at.y, w: s.w, h: s.h };
+			at.y += s.h + PAD;
+			placed = true;
+		}
+	}
+	if (!placed) {
+		atlases.push({ shelves: [{ y: 0, h: s.h, x: s.w + PAD }], y: s.h + PAD });
+		rects[name] = { atlas: atlases.length - 1, x: 0, y: 0, w: s.w, h: s.h };
+	}
+}
+}
+const atlasImgs = atlases.map((at) => new Img(ATLAS, Math.min(ATLAS, Math.max(...at.shelves.map((s) => s.y + s.h)))));
+for (const [name, r] of Object.entries(rects)) atlasImgs[r.atlas].blit(sprites[name], r.x, r.y);
+// Aliases: sub-rects of already-packed sprites (no new atlas pixels, so uploaded atlases never change).
+// canopyCore = the canopy's solid foliage rows (its hole-filled core, 0.45h - 0.75h).
+const ALIASES = { canopyCore: { of: "canopy", y: 81, h: 54 } };
+for (const [name, a] of Object.entries(ALIASES)) {
+	const src = sprites[a.of];
+	const img = new Img(src.w, a.h, true);
+	img.blit(src, 0, -a.y);
+	sprites[name] = img;
+	rects[name] = { ...rects[a.of], y: rects[a.of].y + a.y, h: a.h };
+}
+atlasImgs.forEach((img, i) => fs.writeFileSync(path.join(OUT, `atlas${i + 1}.png`), img.png()));
+
+// ---------- preview ----------
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const clampT = (t) => (t < 0 ? 0 : t > 1 ? 1 : t);
+function track(keys, c) {
+	if (c <= keys[0][0]) return keys[0].slice(1).map(hex);
+	for (let i = 1; i < keys.length; i++)
+		if (c <= keys[i][0]) {
+			const t = (c - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]);
+			const s = t * t * (3 - 2 * t);
+			return keys[i].slice(1).map((h, j) => mix(hex(keys[i - 1][j + 1]), hex(h), s));
+		}
+	return keys[keys.length - 1].slice(1).map(hex);
+}
+function showAlpha(show, c) {
+	if (!show) return 1;
+	const [a, b, d, e] = show;
+	if (c <= a || c >= e) return 0;
+	if (c < b) return (c - a) / (b - a);
+	if (c > d) return (e - c) / (e - d);
+	return 1;
+}
+function render(c, W, H, centerFrac = 0.45) {
+	const img = new Img(W, H);
+	const [top, bottom] = track(SKY, c);
+	for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) img.set(x, y, pick([top, mix(top, bottom, 0.33), mix(top, bottom, 0.66), bottom], y / H, x, y));
+	const sunset = showAlpha(SUNSET.show, c);
+	if (sunset > 0)
+		for (let y = 0; y < H; y++) {
+			const u = y / H;
+			let i = 1;
+			while (i < SUNSET.stops.length - 1 && u > SUNSET.stops[i][0]) i++;
+			const [a, ca] = SUNSET.stops[i - 1];
+			const [b, cb] = SUNSET.stops[i];
+			const col = mix(hex(ca), hex(cb), clampT((u - a) / (b - a)));
+			for (let x = 0; x < W; x++) img.set(x, y, col, Math.round(sunset * 255));
+		}
+	const anchor = Math.round(H * centerFrac) + GROUND;
+	for (const e of [...L].sort((a, b) => a.z - b.z)) {
+		const s = sprites[e.sprite];
+		const alpha = showAlpha(e.show, c);
+		if (alpha <= 0) continue;
+		const tint = e.tint ? track(TINTS[e.tint].map((k) => [k[0], k[1]]), c)[0] : null;
+		if (e.special === "stars") {
+			const oy = Math.round(c * e.f) % s.h;
+			for (let y = oy - s.h; y < H; y += s.h) for (let x = 0; x < W; x += s.w) img.blit(s, x, y, { alpha });
+			continue;
+		}
+		let bottomY;
+		if (e.special === "earth") bottomY = H + EARTH.sink + Math.max(0, EARTH.rise - c) * EARTH.riseRate + Math.max(0, c - EARTH.drift) * EARTH.driftRate;
+		else if (e.special === "sky") bottomY = H * e.y + s.h + Math.max(0, SKY_RISE - c) * e.f;
+		else bottomY = anchor + c * e.f - e.o;
+		bottomY = Math.round(bottomY);
+		if (bottomY < 0 || bottomY - s.h > H) continue;
+		const opts = { alpha, tint };
+		if (e.tile) {
+			let x0 = (((e.x % s.w) + s.w) % s.w) - s.w;
+			for (let x = x0; x < W; x += s.w) img.blit(s, x, bottomY - s.h, opts);
+		} else {
+			const left = e.xs !== undefined ? Math.round(W * (0.5 + e.xs) - s.w / 2) : Math.round(e.ax * W - e.ax * s.w + e.x);
+			img.blit(s, left, bottomY - s.h, opts);
+		}
+	}
+	// Mascot line marker
+	for (let x = Math.floor(W / 2) - 3; x <= W / 2 + 3; x++) img.set(x, anchor - GROUND, hex("#FF3060"));
+	return img;
+}
+function upscale(img, k) {
+	const o = new Img(img.w * k, img.h * k);
+	for (let y = 0; y < o.h; y++)
+		for (let x = 0; x < o.w; x++) {
+			const s = (Math.floor(y / k) * img.w + Math.floor(x / k)) * 4;
+			const t = (y * o.w + x) * 4;
+			for (let i = 0; i < 4; i++) o.d[t + i] = img.d[s + i];
+		}
+	return o;
+}
+const PREV = path.join(OUT, "preview");
+fs.mkdirSync(PREV, { recursive: true });
+const shots = (process.env.SHOTS || "0,120,260,347,420,499,600,700,855,1100,1400,1780,2100,2823,4500").split(",").map(Number);
+// Contact sheet: 3 columns of 320x180 frames.
+const cols = 3;
+const fw = 320;
+const fh = 180;
+const sheet = new Img(cols * fw + (cols - 1) * 2, Math.ceil(shots.length / cols) * (fh + 2));
+shots.forEach((c, i) => {
+	const fr = render(c, fw, fh);
+	sheet.blit(fr, (i % cols) * (fw + 2), Math.floor(i / cols) * (fh + 2));
+});
+fs.writeFileSync(path.join(PREV, "sheet.png"), upscale(sheet, 1).png());
+if (process.env.ZOOM) {
+	for (const c of process.env.ZOOM.split(",").map(Number)) fs.writeFileSync(path.join(PREV, `c${c}.png`), upscale(render(c, +(process.env.PREVW || 384), +(process.env.PREVH || 216)), 3).png());
+}
+
+// ---------- Luau data ----------
+const ids = (() => {
+	try {
+		return JSON.parse(fs.readFileSync(path.join(OUT, "assets.json"), "utf8"));
+	} catch {
+		return {};
+	}
+})();
+const lua = (v, ind = "") => {
+	if (Array.isArray(v)) return "{ " + v.map((x) => lua(x, ind)).join(", ") + " }";
+	if (v && typeof v === "object") {
+		const inner = Object.entries(v)
+			.filter(([, x]) => x !== undefined)
+			.map(([k, x]) => `${/^[A-Za-z_]\w*$/.test(k) ? k : `["${k}"]`} = ${lua(x, ind + "\t")}`);
+		return "{ " + inner.join(", ") + " }";
+	}
+	if (typeof v === "string") return JSON.stringify(v);
+	if (typeof v === "number") return Number.isInteger(v) ? String(v) : String(Math.round(v * 1000) / 1000);
+	return String(v);
+};
+const out = [];
+out.push("--!strict");
+out.push("-- GENERATED by tools/world_art/gen.js — do not edit by hand. Atlases live in assets/world/.");
+out.push("-- Sprite rects (atlas pixels), the parallax layout, sky keyframes and tint tracks for Scenery.");
+out.push("");
+out.push("return {");
+out.push(`\tTRACK_PER_ART = ${TRACK_PER_ART},`);
+out.push(`\tGROUND = ${GROUND},`);
+out.push(`\tatlases = ${lua(atlasImgs.map((_, i) => ids[`atlas${i + 1}`] || ""))},`);
+out.push("\tsprites = {");
+for (const name of Object.keys(sprites).filter((n) => !n.endsWith("_v1"))) out.push(`\t\t${name} = ${lua({ ...rects[name], atlas: rects[name].atlas + 1 })},`);
+out.push("\t},");
+out.push("\tlayout = {");
+for (const e of L) out.push(`\t\t${lua(e)},`);
+out.push("\t},");
+out.push(`\tsky = ${lua(SKY)},`);
+out.push(`\tearth = ${lua(EARTH)},`);
+out.push(`\tSKY_RISE = ${SKY_RISE},`);
+out.push(`\tsunset = ${lua(SUNSET)},`);
+out.push("\ttints = {");
+for (const [k, v] of Object.entries(TINTS)) out.push(`\t\t${k} = ${lua(v)},`);
+out.push("\t},");
+out.push(`\tmeta = ${lua(meta)},`);
+out.push("}");
+fs.writeFileSync(LUAU, out.join("\n") + "\n");
+console.log("atlases:", atlasImgs.map((a) => `${a.w}x${a.h}`).join(", "), "sprites:", Object.keys(sprites).length);

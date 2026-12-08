@@ -4,7 +4,7 @@
 
 return {
 	{ name = "Pond Clearing", height = 0 },
-	{ name = "Village Rooftops", height = 1000 },
+	{ name = "Village Rooftops", height = 450 },
 	{ name = "Foothills", height = 5000 },
 	{ name = "Storm Peaks", height = 8000 },
 	{ name = "High Snowfields", height = 12000 },

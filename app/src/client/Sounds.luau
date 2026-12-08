@@ -1,15 +1,17 @@
 --!strict
--- Noillirk sounds: only sounds bundled with the Roblox client, so nothing fails to load.
+-- Noillirk sounds are created once and reused.
 
 local SoundService = game:GetService("SoundService")
 
-local IDS: { [string]: string } = {
-	click = "rbxasset://sounds/button.wav",
-	tick = "rbxasset://sounds/button.wav",
-	submit = "rbxasset://sounds/electronicpingshort.wav",
-	pop = "rbxasset://sounds/snap.mp3",
-	whoosh = "rbxasset://sounds/swoosh.wav",
-	sting = "rbxasset://sounds/electronicpingshort.wav",
+type Spec = { id: string, volume: number?, speed: number? }
+local IDS: { [string]: Spec } = {
+	click = { id = "rbxasset://sounds/button.wav" },
+	tick = { id = "rbxasset://sounds/button.wav" },
+	submit = { id = "rbxasset://sounds/electronicpingshort.wav" },
+	pop = { id = "rbxasset://sounds/snap.mp3" },
+	whoosh = { id = "rbxasset://sounds/swoosh.wav" },
+	-- True Noillirk celebration: a brighter, louder ping than the submit chime.
+	sting = { id = "rbxasset://sounds/electronicpingshort.wav", volume = 0.8, speed = 1.5 },
 }
 
 local folder = Instance.new("Folder")
@@ -17,15 +19,12 @@ folder.Name = "NoillirkSounds"
 folder.Parent = SoundService
 
 local sounds: { [string]: Sound } = {}
-for name, id in IDS do
+for name, spec in IDS do
 	local sound = Instance.new("Sound")
 	sound.Name = name
-	sound.SoundId = id
-	sound.Volume = 0.5
-	if name == "sting" then
-		-- True Noillirk celebration: a brighter, louder ping than the submit chime.
-		sound.PlaybackSpeed, sound.Volume = 1.5, 0.8
-	end
+	sound.SoundId = spec.id
+	sound.Volume = spec.volume or 0.5
+	sound.PlaybackSpeed = spec.speed or 1
 	sound.Parent = folder
 	sounds[name] = sound
 end
@@ -46,6 +45,14 @@ function Sounds.play(name: string)
 	local sound = sounds[name]
 	if sound and enabled then
 		sound:Play()
+	end
+end
+
+-- Silences a cue that is still ringing (for example when the player leaves mid-ascent).
+function Sounds.stop(name: string)
+	local sound = sounds[name]
+	if sound then
+		sound:Stop()
 	end
 end
 

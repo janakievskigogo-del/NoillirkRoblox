@@ -1,32 +1,25 @@
 --!strict
-local Feathers = require(script.Parent.Feathers)
 local Kit = require(script.Parent.Kit)
 
-return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
-	local moonlight, night = Color3.fromHex("#EEE1B9"), Color3.fromHex("#A8BEEC")
-	local wings, _palette, flap = Feathers.birdSpectacle(ctx, "Owl", 10, -2)
-	local moon = kit.crescent(ctx.back, -37, -35, 28, moonlight)
-	moon.Rotation = -16
+-- Subtle pale air flecks slip away below the owl. Its wings are part of the sprite.
+return function(kit: Kit.Tools, _ctx: Kit.Context): Kit.Recipe
 	kit.emitter({
-		kind = "feather",
-		burstPhase = 0.42,
-		burstEvery = 2,
-		burst = 4,
-		trickle = 1,
-		direction = Vector2.new(-0.13, 1),
-		speed = 47,
-		lifetime = 0.94,
-		size = 5,
-		offset = Feathers.emitFrom(wings[1], wings[2]),
-		stateScale = { sustain = 0.55, decel = 0.22 },
-		colors = { moonlight, Color3.fromHex("#AD9074"), night },
+		kind = "pollen",
+		burstPhase = 0.3,
+		burstEvery = 1,
+		burst = 1,
+		trickle = 2,
+		direction = Vector2.new(0, 1),
+		speed = 30,
+		lifetime = 0.8,
+		size = 3,
+		spread = 0.5,
+		gravity = 0,
+		offset = Vector2.new(0, 38),
+		colors = { Color3.fromHex("#E4E2DC"), Color3.fromHex("#CFCCC4") },
 	})
-
 	return {
-		fullSpeed = true,
 		frequency = 1.4,
-		step = function(dt)
-			flap(dt)
-		end,
+		step = function() end,
 	}
 end

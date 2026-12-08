@@ -178,18 +178,6 @@ local Config = {
 			vip = false,
 		},
 		{
-			id = "FlyingSquirrel",
-			flight = "gliding",
-			name = "Flying Squirrel",
-			rarity = "TREETOP",
-			price = RARITY_PRICE["TREETOP"],
-			color = Color3.fromHex("#BF895F"),
-			trail = { Color3.fromHex("#F3BD8C"), Color3.fromHex("#C0B6FF") },
-			blurb = "Spreads its paws and glides between the treetops.",
-			motif = "leaves",
-			vip = false,
-		},
-		{
 			id = "Bumblebee",
 			flight = "winged",
 			name = "Bumblebee",
@@ -204,7 +192,7 @@ local Config = {
 		{
 			id = "Balloon",
 			flight = "other_self_flying",
-			name = "Balloon",
+			name = "Sad Balloon",
 			rarity = "TREETOP",
 			price = RARITY_PRICE["TREETOP"],
 			color = Color3.fromHex("#5CE1E6"),
@@ -347,7 +335,7 @@ local Config = {
 		},
 		{
 			id = "Axolotl",
-			flight = "other_self_flying",
+			flight = "balloon_assisted",
 			name = "Axolotl",
 			rarity = "CLOUD NINE",
 			price = RARITY_PRICE["CLOUD NINE"],

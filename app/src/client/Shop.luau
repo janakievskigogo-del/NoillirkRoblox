@@ -22,10 +22,31 @@ local Screen = require(script.Parent.Screen)
 local SkyTakeover = require(script.Parent.SkyTakeover)
 local Ui = require(script.Parent.Ui)
 local Toolbar = require(script.Parent.Screens.Toolbar)
+local CloudStream = require(script.Parent.World.CloudStream)
 local buildMascot = require(script.Parent.Mascots)
 local redeem = (Remotes.Product.Parent :: Folder):WaitForChild("Redeem") :: RemoteEvent
 
 local Shop = {}
+
+-- Mascots whose CLIMB button plays one full gameplay ascent instead of the looping showcase. The Shop
+-- clears its chrome into a full-width stage, holds the centred lobby pose for a beat, runs the Jet Stream
+-- ascent (server timing for 64+ points, air-rush level 3), then settles back into the idle pose with every
+-- cloud gone and restores the normal Shop layout.
+local ASCENT_PREVIEW: { [string]: boolean } = { NoillirkPrime = true }
+local ASCENT_DELAY = 0.5
+local JET_STREAM_SECONDS = 4.0
+local JET_STREAM_LEVEL = 3
+-- Matches the round's Reduce Motion beat: a short static climb pose.
+local STILL_SECONDS = 1.5
+
+-- Same easing as the round's flight alpha and the world's air-rush envelope.
+local function flightAlpha(age: number, duration: number): number
+	return math.clamp(math.min(age / 0.18, (duration - age) / 0.38), 0, 1)
+end
+local function rushEnvelope(age: number, duration: number): number
+	local u = math.clamp(age / duration, 0, 1)
+	return if u < 0.06 then u / 0.06 elseif u > 0.82 then (1 - u) / 0.18 else 1
+end
 
 type Item = {
 	kind: string,
@@ -296,6 +317,8 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	-- Centre stage.
 	local stage = Screen.frame(holder, { Name = "Stage", ClipsDescendants = true, ZIndex = 2 })
 	local sky = SkyTakeover.create(holder, 1, stage)
+	-- The gameplay Jet Stream cloud stream, behind the speed lines and the mascot (sibling order).
+	local stageClouds = CloudStream.create(stage, 1)
 	local spectacle = Screen.frame(stage, { Name = "Spectacle", Size = UDim2.fromScale(1, 1) })
 	local showcase = Screen.frame(stage, { Name = "Showcase", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
 	local controls = Screen.frame(stage, { Name = "Controls", AnchorPoint = Vector2.new(0.5, 1), ZIndex = 3 })
@@ -449,8 +472,32 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	local stageMode = "idle"
 	local stageClock = 0
 	local nextStageLaunch = 0
+	-- One-shot ascent preview (ASCENT_PREVIEW mascots): stage clock of ignition, and whether it fired.
+	local ascentAt: number? = nil
+	local ascentLaunched = false
+	-- Stage mode for the ascent preview: the Shop chrome hides and the stage blends (0..1) to full width.
+	local focused = false
+	local focusBlend = 0
+	local normalStageSize = Vector2.zero
+	-- Pixels the stage top has moved up from its normal Shop position (stage mode reaches the screen top).
+	local stageTopShift = 0
+	local relayout: () -> () = function() end
+	local function setFocus(on: boolean)
+		if focused == on then
+			return
+		end
+		focused = on
+		-- The chrome (BACK and the IDLE | CLIMB toggle included) hides and returns at once; only the stage
+		-- glides, out to the full screen so the backdrop and clouds run flush to the top edge.
+		title.Visible, pill.Visible, panel.Visible, shelf.Visible = not on, not on, not on, not on
+		back.Visible, controls.Visible = not on, not on
+		relayout()
+	end
+	local function hash(i: number, k: number): number
+		return (math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1
+	end
 	local streaks: { Frame } = {}
-	for i = 1, 28 do
+	for i = 1, 130 do
 		local streak = Instance.new("Frame")
 		streak.BorderSizePixel = 0
 		streak.Visible = false
@@ -462,7 +509,23 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	local emoteDef: any = nil
 	local emoteInStaticPose = false
 
+	-- Cuts a running ascent preview: no cue keeps ringing and no cloud stays on the stage.
+	local function stopAscent()
+		if ascentAt and stageMascot then
+			stageMascot.cancelFlight()
+		end
+		ascentAt, ascentLaunched = nil, false
+		stageClouds(0, 0, 0)
+		setFocus(false)
+	end
+
 	local function clearStage()
+		stopAscent()
+		-- Closing the Shop (BACK) or switching items restores the normal layout at once.
+		if focusBlend ~= 0 then
+			focusBlend = 0
+			relayout()
+		end
 		if stageMascot then
 			stageMascot.destroy()
 		end
@@ -558,12 +621,20 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	end
 
 	idleButton.Activated:Connect(function()
+		stopAscent()
 		stageMode = "idle"
 		paintToggle()
 	end)
 	climbButton.Activated:Connect(function()
+		stopAscent()
 		stageMode = "climb"
 		nextStageLaunch = stageClock
+		if selected and ASCENT_PREVIEW[selected.id] then
+			-- Clear the stage, hold the centred lobby pose for a beat, then run the full ascent once
+			-- (clicking again replays it).
+			setFocus(true)
+			ascentAt = stageClock + ASCENT_DELAY
+		end
 		paintToggle()
 	end)
 	playButton.Activated:Connect(function()
@@ -852,7 +923,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		back.Position = UDim2.fromOffset(math.max(12, topLeft.X), top)
 		title.Position = UDim2.new(0.5, 0, 0, top - 2)
 		subtitle.Position = UDim2.new(0.5, 0, 0, top + 30)
-		subtitle.Visible = not narrow
+		subtitle.Visible = not narrow and not focused
 		pill.Size = UDim2.fromOffset(if narrow then 130 else 170, 40)
 		pill.Position = UDim2.new(1, -math.max(12, bottomRight.X), 0, top + 2)
 		local shelfHeight = 160
@@ -863,12 +934,22 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		local panelWidth = math.clamp(size.X * 0.34, 200, 320)
 		panel.Position = UDim2.new(1, -12 - panelWidth, 0, bodyTop)
 		panel.Size = UDim2.fromOffset(panelWidth, bodyHeight)
-		stage.Position = UDim2.fromOffset(12, bodyTop)
 		local stageWidth = size.X - panelWidth - 36
-		stage.Size = UDim2.fromOffset(stageWidth, bodyHeight)
+		normalStageSize = Vector2.new(stageWidth, bodyHeight)
+		-- Stage mode spans the whole screen (so its centre is the screen centre and the backdrop and clouds
+		-- start flush at the straight top edge); the mascot keeps its screen height via stageTopShift.
+		local u = focusBlend * focusBlend * (3 - 2 * focusBlend)
+		local x = 12 * (1 - u)
+		local y = math.round(bodyTop * (1 - u))
+		local width = stageWidth + (size.X - stageWidth) * u
+		local height = bodyHeight + (size.Y - bodyHeight) * u
+		stageTopShift = bodyTop - y
+		stage.Position = UDim2.fromOffset(math.round(x), y)
+		stage.Size = UDim2.fromOffset(math.round(width), math.round(height))
 		controls.Position = UDim2.new(0.5, 0, 1, -4)
 		controls.Size = UDim2.fromOffset(math.min(186, math.max(0, stageWidth - 8)), 44)
 	end
+	relayout = layout
 	holder:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
 	local insetConnection = GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(layout)
 	layout()
@@ -907,48 +988,118 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 			if not (emoteModel and Screen.reduceMotion) then
 				stageClock += dt
 			end
+			-- Glide the stage between the normal Shop layout and the full-width ascent stage.
+			local focusTarget = if focused then 1 else 0
+			if focusBlend ~= focusTarget then
+				focusBlend = if Screen.reduceMotion or math.abs(focusTarget - focusBlend) < 0.01
+					then focusTarget
+					else focusBlend + (focusTarget - focusBlend) * (1 - math.exp(-dt * 12))
+				layout()
+			end
 			local stageSize = stage.AbsoluteSize
 			if stageMascot then
 				local def = selected and Catalog.mascot(selected.id)
 				local rank = if def then Catalog.rank(def.rarity) else 1
 				-- Reduce Motion still shows the static climb pose; only the moving wind streaks stop.
 				local climbing = stageMode == "climb"
-				if climbing and not Screen.reduceMotion and stageClock >= nextStageLaunch then
+				local sequence = selected ~= nil and ASCENT_PREVIEW[selected.id] == true
+				local age: number?, alpha: number? = nil, nil
+				local duration = if Screen.reduceMotion then STILL_SECONDS else JET_STREAM_SECONDS
+				if sequence then
+					local startsAt = ascentAt
+					if startsAt and stageClock - startsAt >= duration then
+						-- Landed: the mascot is back in its lobby idle pose, with no reveal and no clouds, and
+						-- the Shop layout returns.
+						ascentAt, ascentLaunched = nil, false
+						stageMode = "idle"
+						paintToggle()
+						setFocus(false)
+					elseif startsAt and stageClock >= startsAt then
+						-- The same timed flight a round drives: age and alpha feed the wind-up, dash, ghosts,
+						-- cloud kick, S-wave tail and the RUUFF / PFFfff cues.
+						age = stageClock - startsAt
+						alpha = flightAlpha(age :: number, duration)
+						if not ascentLaunched then
+							ascentLaunched = true
+							stageMascot.setCount(3, false, JET_STREAM_LEVEL)
+						end
+					elseif not startsAt and climbing then
+						-- A run cut short by closing the Shop: show the toggle at rest.
+						stageMode = "idle"
+						paintToggle()
+					end
+					climbing = age ~= nil
+				elseif climbing and not Screen.reduceMotion and stageClock >= nextStageLaunch then
 					stageMascot.setCount(3, false, 4)
 					nextStageLaunch = stageClock + 3.2
 				end
-				local scale, pivot = Mascot.fitShowcase(stageMascot.showcaseBounds(climbing), stageSize)
+				-- The ascent preview keeps the mascot's normal Shop size and height while the stage widens;
+				-- the stage's centre line (the screen centre in stage mode) carries it horizontally.
+				local scale, pivot = Mascot.fitShowcase(
+					stageMascot.showcaseBounds(climbing),
+					if sequence and normalStageSize.X > 0 then normalStageSize else stageSize
+				)
 				stageMascot.layout(scale)
-				stageMascot.perch(pivot.X, 0)
-				local remaining =
-					stageMascot.update(if climbing then 400 else 0, dt, stageClock, pivot.Y, climbing)
-				if stageSky and climbing then
+				-- Stage mode glides the anchor onto the stage's centre line (X = 0.5 of the screen).
+				local centred = focusBlend * focusBlend * (3 - 2 * focusBlend)
+				stageMascot.perch(pivot.X * (1 - centred), 0)
+				local remaining = if sequence
+					then stageMascot.update(
+						0,
+						dt,
+						stageClock,
+						pivot.Y + stageTopShift,
+						nil,
+						age,
+						alpha,
+						duration
+					)
+					else stageMascot.update(
+						if climbing then 400 else 0,
+						dt,
+						stageClock,
+						pivot.Y,
+						climbing
+					)
+				local skyAlpha = if alpha then alpha else 1
+				if stageSky and climbing and skyAlpha > 0 then
 					sky.play(
 						stageSky,
-						1,
+						skyAlpha,
 						MascotSpectacle.anchor(showcase, stageSky),
 						MascotSpectacle.cycles(showcase, stageSky),
-						nil,
+						age,
 						MascotSpectacle.impactAnchor(showcase, stageSky),
 						controls.AbsolutePosition.Y
 					)
 				else
 					sky.stop()
 				end
+				if sequence then
+					-- Dense Jet Stream clouds slide down behind the mascot and are fully faded by touchdown.
+					stageClouds(
+						dt,
+						if age and not Screen.reduceMotion then JET_STREAM_LEVEL else 0,
+						if age then rushEnvelope(age, duration) else 0
+					)
+				end
 				local streakCount = if climbing
 						and not Screen.reduceMotion
 						and not stageSky
-					then math.min(#streaks, 8 + rank * 3, remaining)
+					then math.min(#streaks, 84 + rank * 10, remaining)
 					else 0
 				for i, s in streaks do
 					s.Visible = i <= streakCount
 					if s.Visible then
-						local x = (i * 0.137 + 0.05) % 1
-						local speed = 280 + rank * 42
-						local y = ((stageClock * speed + i * 97) % (stageSize.Y + 120)) - 60
-						s.Size = UDim2.fromOffset(2 + rank % 3, 20 + rank * 6)
+						-- Per-streak hash: every streak keeps its own lane, speed, length, width and opacity.
+						local middle = i % 5 == 0
+						local x = if middle then 0.32 + hash(i, 1) * 0.36 elseif i % 2 == 0 then 0.02 + hash(i, 1) * 0.30 else 0.68 + hash(i, 1) * 0.30
+						local crisp = hash(i, 2) < 0.4 and not middle
+						local speed = (200 + rank * 42) * (0.55 + hash(i, 3) * 1.15)
+						local y = ((stageClock * speed + hash(i, 4) * 900) % (stageSize.Y + 160)) - 80
+						s.Size = UDim2.fromOffset(if crisp then 2 + hash(i, 5) * 1.5 else 1.5 + hash(i, 5), (20 + rank * 6) * (0.5 + hash(i, 6) * 1.4))
 						s.Position = UDim2.new(x, 0, 0, y)
-						s.BackgroundTransparency = 0.35
+						s.BackgroundTransparency = if crisp then 0.15 + hash(i, 7) * 0.25 else 0.55 + hash(i, 7) * 0.3
 					end
 				end
 			elseif emoteModel and emoteDef then

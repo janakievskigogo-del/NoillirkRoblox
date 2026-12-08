@@ -24,6 +24,8 @@ local patterns: { [string]: { { number } } } = {
 return function(root: Frame)
 	local bundle = Screen.frame(root, { Name = "BalloonBundle", Size = UDim2.fromOffset(1, 1) })
 	local balloons = {}
+	local anchor: Frame? = nil
+	local anchorCheck = -1
 	for i = 1, 4 do
 		local form = Screen.frame(bundle, { Size = UDim2.fromOffset(1, 1), Visible = false })
 		local stringLine = Art.box(bundle, 0, 0, 1, 1, Color3.fromHex("#EBDBBD"))
@@ -80,6 +82,21 @@ return function(root: Frame)
 		end
 	end
 	local function update(time: number, count: number, climb: number, hideAll: boolean, hidden: number)
+		-- A sprite can mark where the strings end with a "BalloonAnchor" frame (the Pond Frog does).
+		if anchor and not anchor:IsDescendantOf(root) then
+			anchor = nil
+		end
+		if not anchor and time - anchorCheck > 0.5 then
+			anchorCheck = time
+			local found = root:FindFirstChild("BalloonAnchor", true)
+			anchor = if found and found:IsA("Frame") then found else nil
+		end
+		local ax, ay = 0, 0
+		if anchor then
+			local scale = math.max(bundle.AbsoluteSize.X, 0.001)
+			local point = anchor.AbsolutePosition + anchor.AbsoluteSize / 2 - bundle.AbsolutePosition
+			ax, ay = point.X / scale, point.Y / scale
+		end
 		for i, balloon in balloons do
 			local hiddenByPop = hideAll or i == hidden
 			local visible = i <= count and not hiddenByPop
@@ -91,8 +108,8 @@ return function(root: Frame)
 				local y = -69 - (if i == 2 then 15 else 0) - math.sin(time * 1.9 + i) * 5 - climb * 13
 				balloon.form.Position = UDim2.fromOffset(x, y)
 				balloon.form.Rotation = math.sin(time * 1.8 + i) * 7 * (1 - climb * 0.5) + side * climb * 14
-				local dx, dy = x, y + 23
-				balloon.line.Position = UDim2.fromOffset(dx / 2, dy / 2)
+				local dx, dy = x - ax, y + 23 - ay
+				balloon.line.Position = UDim2.fromOffset(ax + dx / 2, ay + dy / 2)
 				balloon.line.Size = UDim2.fromOffset(1, math.sqrt(dx * dx + dy * dy))
 				balloon.line.Rotation = -math.deg(math.atan2(dx, dy))
 			end

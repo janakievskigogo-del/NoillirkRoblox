@@ -169,8 +169,11 @@ for _, viewportWidth in { 375, 1440 } do
 	local position, anchor = closeButton.Position, closeButton.AnchorPoint
 	local left = cardWidth * position.X.Scale + position.X.Offset - buttonSize.X.Offset * anchor.X
 	local top = cardHeight * position.Y.Scale + position.Y.Offset - buttonSize.Y.Offset * anchor.Y
-	assert(left >= cardWidth / 2 and left + buttonSize.X.Offset <= cardWidth)
-	assert(top >= 0 and top + buttonSize.Y.Offset <= cardHeight / 2)
+	local right, bottom = left + buttonSize.X.Offset, top + buttonSize.Y.Offset
+	-- The X straddles the card's top-right corner with most of it outside, up and to the right.
+	assert(left < cardWidth and right > cardWidth and cardWidth - left < buttonSize.X.Offset / 2)
+	assert(top < 0 and bottom > 0 and bottom < buttonSize.Y.Offset / 2)
+	assert(right - cardWidth <= (viewportWidth - cardWidth) / 2, "The X stays on screen")
 end
 local restColor = roblox.Color3.fromHex("#64748B")
 local restTransparency = closeButton.BackgroundTransparency

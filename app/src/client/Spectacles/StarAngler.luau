@@ -53,13 +53,14 @@ local function fish(parent: Frame, index: number)
 			table.insert(cells, child)
 		end
 	end
-	return { model = model, tail = tail, cells = cells }
+	return { model = model, tail = tail, cells = cells, facing = 1, travel = 0 }
 end
 
 return function(_kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
 	local lure = Kit.bodyAnchor(ctx.body, "LureTip", ctx.front, Vector2.zero)
 	local origin = Kit.bodyAnchor(ctx.body, "LureTip", ctx.back, Vector2.zero)
 	local ahead = Kit.bodyAnchor(ctx.body, "LureTip", ctx.back, forward)
+	local aheadLeft = Kit.bodyAnchor(ctx.body, "LureTip", ctx.back, Vector2.new(-forward.X, forward.Y))
 
 	local lamp = Screen.frame(ctx.front, { Name = "LureGlow", Size = UDim2.fromOffset(1, 1) })
 	local halo: { Frame } = {}
@@ -124,7 +125,10 @@ return function(_kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
 		})
 	end
 	local school = { fish(ctx.back, 1), fish(ctx.back, 2), fish(ctx.back, 3), fish(ctx.back, 4) }
-	local age = 0
+	for i, sprite in school do
+		sprite.travel = 0.07 + i * 0.23
+	end
+	local age, lastAge = 0, 0
 	return {
 		frequency = 1.05,
 		step = function(dt)
@@ -136,8 +140,16 @@ return function(_kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
 			end
 		end,
 		afterBody = function()
+			-- Gameplay climbs mirror and pitch Star Angler (the Shop leaves both at their defaults).
+			local facing = (if ctx.body then ctx.body:GetAttribute("Facing") else nil) or 1
+			local pitch = (if ctx.body then ctx.body:GetAttribute("Pitch") else nil) or 0
 			local point, frontPoint = origin(), lure()
-			local heading = ahead() - point
+			local heading = (if facing < 0 then aheadLeft() else ahead()) - point
+			local elapsed = age - lastAge
+			if elapsed < 0 or elapsed > 0.5 then
+				elapsed = 0
+			end
+			lastAge = age
 			local direction = if heading.Magnitude > 0 then heading.Unit else forward
 			local normal = Vector2.new(-direction.Y, direction.X)
 			local still = ctx.reduceMotion()
@@ -167,9 +179,14 @@ return function(_kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
 			for i, sprite in school do
 				sprite.model.Visible = not still
 				if not still then
-					local travel = (0.07 + i * 0.23 + age * (0.074 + i * 0.012)) % 1
+					if sprite.facing ~= facing then
+						Pixel.mirror(sprite.model)
+						sprite.facing = facing
+					end
+					sprite.travel = (sprite.travel + facing * elapsed * (0.074 + i * 0.012)) % 1
+					sprite.model.Rotation = pitch
 					local p = Vector2.new(
-						math.round(travel * 214 - 87),
+						math.round(sprite.travel * 214 - 87),
 						math.round(-8 + i * 9 + math.sin(age * 1.9 + i) * 5)
 					)
 					sprite.model.Position = UDim2.fromOffset(p.X, p.Y)

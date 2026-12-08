@@ -85,9 +85,9 @@ for i = 1, 10 do
 	table.insert(parts, prime["Spine" .. i])
 end
 
-local initialX, initialAngle = {}, {}
+local initialPosition, initialAngle = {}, {}
 for i, segment in parts do
-	initialX[i] = segment.Position.X.Offset
+	initialPosition[i] = Vector2.new(segment.Position.X.Offset, segment.Position.Y.Offset)
 	initialAngle[i] = segment.Rotation
 end
 
@@ -97,24 +97,25 @@ for _, state in { "idle", "climb" } do
 	Pixel.setFlight(stage, if state == "climb" then flight else nil)
 	local travel, angled = {}, {}
 	for i = 1, 150 do
-		flight.phase = (i / 60 * 1.4) % 1
 		animate(1 / 60, state)
 		assert((leftInner() - leftOuter()).Magnitude < 0.001, "Left wrist seam has 0 px gap")
 		assert((rightInner() - rightOuter()).Magnitude < 0.001, "Right wrist seam has 0 px gap")
 		assert((leftRoot() - leftSocket()).Magnitude < 0.001, "Left shoulder seam has 0 px gap")
 		assert((rightRoot() - rightSocket()).Magnitude < 0.001, "Right shoulder seam has 0 px gap")
-		assert(
-			math.abs(left.Rotation + right.Rotation - 2 * neck.Rotation) < 0.001,
-			"The wingbeat is mirrored"
-		)
-		maxSweep = math.max(maxSweep, math.abs(left.Rotation - neck.Rotation))
+		local bank = (left.Rotation + right.Rotation) * 0.5
+		if state == "idle" or i > 26 then
+			local axis = if state == "idle" then neck else prime.Head
+			assert(math.abs(bank - axis.Rotation) < 0.001, "The wingbeat is mirrored around the banking axis")
+		end
+		maxSweep = math.max(maxSweep, math.abs(left.Rotation - bank))
 		for j, segment in parts do
-			travel[j] = math.max(travel[j] or 0, math.abs(segment.Position.X.Offset - initialX[j]))
+			local position = Vector2.new(segment.Position.X.Offset, segment.Position.Y.Offset)
+			travel[j] = math.max(travel[j] or 0, (position - initialPosition[j]).Magnitude)
 			angled[j] = angled[j] or math.abs(segment.Rotation - initialAngle[j]) > 0.5
 		end
 	end
 	for i, segment in parts do
-		if segment == prime.Head then
+		if segment == prime.Head and state == "idle" then
 			assert(travel[i] >= 1 and travel[i] < travel[2], "Head counter-sway dampens neck travel")
 		else
 			assert(

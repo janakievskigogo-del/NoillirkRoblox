@@ -666,70 +666,13 @@ local function prime(canvas: Canvas): Pose
 		stars[i] = { bars = bars, phase = random:NextNumber(0, tau), speed = random:NextNumber(1.6, 3.2) }
 	end
 
-	local driftClouds, cloudSurface = Kit.cloudSea(canvas.root)
-	local waves = {}
-	for i = 1, 3 do
-		local frame, draw = Kit.cloudWave(canvas.root)
-		waves[i] = { frame = frame, draw = draw }
-		if i == 3 then
-			moving(canvas, frame)
-		end
-	end
-
-	-- A single seeded timetable bounds gaps between waves across the whole sky.
-	-- Every third interval leaves enough room for the oldest of three slots to finish.
-	local lifetime = 2.6
-	local spawns = {}
-	local period = 0
-	for i = 1, 48 do
-		spawns[i] = {
-			start = period,
-			x = random:NextNumber(),
-			scale = random:NextNumber(0.90, 1.08),
-		}
-		period += random:NextNumber(if i % 3 == 0 then lifetime - 1.2 else 0.6, 3)
-	end
-
-	return function(w, h, t, _cycles, still, _x, _y, _impact, _bottom, stageBounds)
+	-- Prime's sky is a starlit night only: no cloud banks or curling waves, so nothing is left standing
+	-- once the ascent ends.
+	return function(_w, _h, t, _cycles, still)
 		for _, point in stars do
 			local fade = if still then 0.22 else 0.30 + 0.23 * math.sin(point.phase + point.speed * t)
 			for _, bar in point.bars do
 				bar.BackgroundTransparency = fade
-			end
-		end
-
-		local left = if stageBounds then stageBounds.Min.X else 0
-		if stageBounds then
-			w, h = stageBounds.Width, stageBounds.Height
-		end
-		driftClouds(w, h, t, stageBounds)
-		local width = math.min(w * (if stageBounds then 0.45 else 0.56), h * 0.64, 174)
-		-- Start mid-cycle, so the first CLIMB frame already contains a rising wave.
-		local clock = (t + lifetime * 0.38) % period
-		local latest = #spawns
-		while clock < spawns[latest].start do
-			latest -= 1
-		end
-		for back = 0, 2 do
-			local index = (latest - back - 1) % #spawns + 1
-			local slot = (index - 1) % #waves + 1
-			local wave, spawn = waves[slot], spawns[index]
-			local life = ((clock - spawn.start) % period) / lifetime
-			local x = spawn.x
-			if still then
-				life = if slot == 1 then 0.42 else 0.59
-				x = if slot == 1 then 0.21 else 0.82
-			end
-			wave.frame.Visible = if still then slot <= 2 and width >= 1 else life < 1
-			if wave.frame.Visible then
-				local swell = math.sin(math.pi * life)
-				local size = width * (if still then 1 else spawn.scale)
-				local surface = cloudSurface(x)
-				local advance = size * life * 0.09
-				local half = if stageBounds then math.ceil(size / 2) else size / 2
-				local cx = math.clamp(surface.X + advance, left + half, left + w - half)
-				place(wave.frame, cx, surface.Y, size * (0.84 + 0.16 * swell), size * 0.78 * swell)
-				wave.draw(life)
 			end
 		end
 	end

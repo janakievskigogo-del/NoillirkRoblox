@@ -1,43 +1,41 @@
 --!strict
 local Kit = require(script.Parent.Kit)
 
-return function(kit: Kit.Tools, ctx: Kit.Context)
-	local moss, mint, spore = Color3.fromHex("#649D63"), Color3.fromHex("#A7DD82"), Color3.fromHex("#DDF2AC")
-	local shell = kit.group(ctx.back, -3, 5)
-	kit.soft(shell, 0, 0, 44, 28, moss)
-	for i = 1, 5 do
-		local angle = i * math.pi * 2 / 5
-		local scale = kit.soft(shell, math.cos(angle) * 16, math.sin(angle) * 9, 11, 7, mint, 0.3)
-		scale.Rotation = math.deg(angle)
-	end
-	local clover = kit.group(ctx.back, -8, -8)
-	kit.link(clover, Vector2.zero, Vector2.new(-8, -21), moss, 0.1, 3)
-	for i = 1, 3 do
-		local a = i * math.pi * 2 / 3 - math.pi / 6
-		local leaf = kit.soft(clover, -8 + 5 * math.cos(a), -21 + 5 * math.sin(a), 12, 9, mint)
-		leaf.Rotation = math.deg(a)
-	end
+-- Post-answer ascent: a small burst of clover and leaf sparkles falls away below the shell.
+return function(kit: Kit.Tools, _ctx: Kit.Context): Kit.Recipe
+	local leaf, mint, pale = Color3.fromHex("#4FA848"), Color3.fromHex("#A7DD82"), Color3.fromHex("#DDF2AC")
+	kit.emitter({
+		kind = "star",
+		burstPhase = 0.05,
+		burstEvery = 1,
+		burst = 4,
+		trickle = 1.2,
+		direction = Vector2.new(0, 1),
+		speed = 38,
+		lifetime = 0.95,
+		size = 6,
+		spread = 0.6,
+		gravity = 10,
+		offset = Vector2.new(0, 18),
+		colors = { leaf, mint, pale },
+	})
 	kit.emitter({
 		kind = "pollen",
-		burstPhase = 0.44,
-		burstEvery = 2,
-		burst = 3,
-		trickle = 0,
-		direction = Vector2.new(-0.48, -1),
-		speed = 27,
-		lifetime = 0.82,
-		size = 4,
-		offset = Vector2.new(-14, -24),
-		colors = { mint, spore },
+		burstPhase = 0.05,
+		burstEvery = 1,
+		burst = 5,
+		trickle = 1.5,
+		direction = Vector2.new(0, 1),
+		speed = 30,
+		lifetime = 0.9,
+		size = 3,
+		spread = 0.8,
+		offset = Vector2.new(0, 16),
+		colors = { leaf, mint },
 	})
 
 	return {
 		frequency = 0.85,
-		step = function(_dt: number, _t: number, _alpha: number)
-			local cycle = ctx.phase * math.pi * 2
-			shell.Rotation = math.sin(cycle) * 9 * ctx.power + 12 * ctx.brake
-			shell.Position = UDim2.fromOffset(-3 - 5 * ctx.brake, 5 + 4 * ctx.prep)
-			clover.Rotation = math.sin(cycle + 1) * 14 * ctx.power - 20 * ctx.brake
-		end,
+		step = function(_dt: number, _t: number, _alpha: number) end,
 	}
 end

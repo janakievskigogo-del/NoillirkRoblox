@@ -11,17 +11,21 @@
 
 local Art = require(script.Parent.Art)
 
-export type Update = (dt: number, time: number, level: number, intensity: number, centerY: number) -> ()
+export type Update = (dt: number, time: number, level: number, intensity: number, centerY: number, quiet: boolean?) -> ()
 
 local AirRush = {}
 
-local STREAKS = 96
-local STREAK_CAP = { 10, 26, 60, 96, 96 }
+local STREAKS = 160
+local STREAK_CAP = { 60, 100, 130, 160, 160 }
 local EDGE_LINES = 24
 local ARCS = 4
 local PUFFS = 10
 local RIBBONS = 6
 local SHOOTING_STARS = 6
+-- Answers settled below QUIET_BELOW metres keep the Village crisp: no air puffs, ribbons, arcs or
+-- edge lines, and only a sparse, faint set of streaks.
+local QUIET_STREAKS = 10
+AirRush.QUIET_BELOW = 750
 
 local WHITE = Color3.fromHex("#FFFFFF")
 local CYAN = Color3.fromHex("#9FEFFF")
@@ -29,7 +33,15 @@ local GOLD = Color3.fromHex("#FFD86B")
 local MAGENTA = Color3.fromHex("#FF7AD9")
 local PRISM = { GOLD, CYAN, MAGENTA }
 
-type Streak = { frame: Frame, x: number, y: number, speed: number, length: number }
+type Streak = {
+	frame: Frame,
+	x: number,
+	y: number,
+	speed: number,
+	length: number,
+	trans: number?,
+	thick: number?,
+}
 
 local function round(frame: Frame)
 	local corner = Instance.new("UICorner")
@@ -49,16 +61,24 @@ function AirRush.create(parent: Frame): Update
 	local rng = Random.new(4410)
 	local streaks: { Streak } = {}
 	for i = 1, STREAKS do
+		-- Soft streaks melt into the sky; crisp ones read as fast near layers. Every fifth drifts over the
+		-- centre, kept lighter so the mascot and answer pill stay clear.
+		local crisp = rng:NextNumber() < 0.4
+		local middle = i % 5 == 0
+		local x = if middle then rng:NextNumber(0.32, 0.68) elseif i % 2 == 0 then rng:NextNumber(0.02, 0.32) else rng:NextNumber(0.68, 0.98)
+		local trans = if crisp and not middle then rng:NextNumber(0.15, 0.4) else rng:NextNumber(0.55, 0.85)
 		local frame = Art.box(parent, 0, 0, 2, 30, if i % 3 == 0 then CYAN else WHITE)
 		frame.AnchorPoint = Vector2.new(0.5, 0.5)
 		frame.Visible = false
 		round(frame)
 		streaks[i] = {
 			frame = frame,
-			x = rng:NextNumber(0.02, 0.98),
+			x = x,
 			y = rng:NextNumber(),
-			speed = rng:NextNumber(0.8, 1.35),
-			length = rng:NextNumber(0.7, 1.3),
+			speed = rng:NextNumber(0.55, 1.7),
+			length = rng:NextNumber(0.5, 1.9),
+			trans = trans,
+			thick = if crisp then rng:NextNumber(2, 3.5) else rng:NextNumber(1.5, 2.5),
 		}
 	end
 	local edgeLines: { Streak } = {}
@@ -188,11 +208,12 @@ function AirRush.create(parent: Frame): Update
 		end
 	end
 
-	return function(dt: number, time: number, level: number, intensity: number, centerY: number)
+	return function(dt: number, time: number, level: number, intensity: number, centerY: number, quiet: boolean?)
 		local size = parent.AbsoluteSize
 		local w, h = size.X, size.Y
 		local active = intensity > 0.01 and level > 0 and h > 0
-		local prism = active and level >= 5
+		local full = active and not quiet
+		local prism = full and level >= 5
 		-- Recolour the streak pool only when switching between white/cyan and prismatic.
 		local wanted = if prism then 2 else 1
 		if wanted ~= palette then
@@ -209,6 +230,9 @@ function AirRush.create(parent: Frame): Update
 		end
 		-- Streaks: only the tier's cap is switched on; the rest stay hidden and are never touched.
 		local cap = if active then STREAK_CAP[math.clamp(level, 1, 5)] else 0
+		if quiet then
+			cap = math.min(cap, QUIET_STREAKS)
+		end
 		if cap ~= shown.streaks then
 			for i, s in streaks do
 				s.frame.Visible = i <= cap
@@ -224,19 +248,18 @@ function AirRush.create(parent: Frame): Update
 				elseif level == 2 then 1.2
 				else 0.55
 			local tilt = if level == 2 then 18 elseif level == 1 then 8 else 4
-			local long = if level >= 4 then 110 elseif level == 3 then 80 elseif level == 2 then 46 else 24
+			local long = if level >= 4 then 110 elseif level == 3 then 80 elseif level == 2 then 60 else 44
 			for i = 1, cap do
 				local s = streaks[i]
 				s.y = (s.y + dt * base * s.speed) % 1.2
 				local drift = if level == 2 then -0.12 * s.y else 0
 				s.frame.Position = UDim2.fromScale(s.x + drift, s.y - 0.1)
-				s.frame.Size = UDim2.fromOffset(if fast and i % 4 == 0 then 3 else 2, long * s.length)
+				s.frame.Size = UDim2.fromOffset(s.thick or 2, long * s.length)
 				s.frame.Rotation = tilt
-				s.frame.BackgroundTransparency = 1
-					- intensity * (if fast then 0.75 else 0.5) * (0.6 + 0.4 * s.speed / 1.35)
+				s.frame.BackgroundTransparency = 1 - intensity * (1 - (s.trans or 0.5)) * (if quiet then 0.45 else 1)
 			end
 		end
-		local calm = active and level == 1
+		local calm = full and level == 1
 		toggle(puffs, calm, "puffs")
 		if calm then
 			for i, p in puffs do
@@ -246,7 +269,7 @@ function AirRush.create(parent: Frame): Update
 					- intensity * 0.35 * math.sin(math.clamp(p.y / 1.2, 0, 1) * math.pi)
 			end
 		end
-		local slip = active and level >= 2
+		local slip = full and level >= 2
 		toggle(ribbons, slip, "ribbons")
 		if slip then
 			for i, r in ribbons do
@@ -260,7 +283,7 @@ function AirRush.create(parent: Frame): Update
 				r.frame.BackgroundTransparency = 1 - intensity * (if level >= 3 then 0.7 else 0.4)
 			end
 		end
-		local jet = active and level >= 3
+		local jet = full and level >= 3
 		toggle(arcs, jet, "arcs")
 		if jet then
 			for _, a in arcs do
@@ -273,7 +296,7 @@ function AirRush.create(parent: Frame): Update
 				a.stroke.Transparency = 1 - intensity * math.sin(age * math.pi) * 0.85
 			end
 		end
-		local sky = active and level >= 4
+		local sky = full and level >= 4
 		toggle(edgeLines, sky, "edges")
 		if sky then
 			for _, e in edgeLines do

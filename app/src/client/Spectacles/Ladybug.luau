@@ -3,7 +3,7 @@ local Feathers = require(script.Parent.Feathers)
 local Kit = require(script.Parent.Kit)
 
 return function(kit: Kit.Tools, ctx: Kit.Context)
-	local glass, ruby, ink = Color3.fromHex("#D8EFFA"), Color3.fromHex("#E63D42"), Color3.fromHex("#231D30")
+	local glass, ruby = Color3.fromHex("#D8EFFA"), Color3.fromHex("#E63D42")
 	local body = assert(ctx.body, "Ladybug wings need a stage body")
 	local model = assert(body:FindFirstChildWhichIsA("Frame"), "Ladybug wings need the shell rig") :: Frame
 	local wings = {}
@@ -16,15 +16,9 @@ return function(kit: Kit.Tools, ctx: Kit.Context)
 			color = glass,
 			vein = Color3.fromHex("#7195AE"),
 		})
-		local shell = Feathers.insect(ctx.back, 0, 0, {
-			side = side,
-			length = 23,
-			width = 17,
-			color = ruby,
-			vein = ink,
-			pattern = "shell",
-		})
 		local shoulder = kit.bodyAnchor(body, model, ctx.back, Vector2.new(side * 9, 2))
+		-- The sprite's own spotted shell half takes over the old shell-wing motion, so no second copy is drawn.
+		local shell = assert(model:FindFirstChild(if side < 0 then "ShellLeft" else "ShellRight", true), "Ladybug shell half") :: Frame
 		table.insert(wings, { hind = hind, shell = shell, shoulder = shoulder, side = side })
 	end
 
@@ -46,15 +40,22 @@ return function(kit: Kit.Tools, ctx: Kit.Context)
 	return {
 		frequency = 6.1,
 		step = function() end,
+		visibility = function(visible: boolean)
+			if not visible then
+				for _, wing in wings do
+					wing.shell.Rotation = 0
+				end
+			end
+		end,
 		afterBody = function()
 			local stroke = kit.stroke(ctx)
 			local tilt = body.Rotation + model.Rotation
 			for _, wing in wings do
 				local p = wing.shoulder()
-				local position = UDim2.fromOffset(p.X, p.Y)
-				wing.shell.shoulder.Position, wing.hind.shoulder.Position = position, position
+				wing.hind.shoulder.Position = UDim2.fromOffset(p.X, p.Y)
 				local turn = wing.side * tilt
-				Feathers.pose(wing.shell, turn - 31 + stroke * 6 + ctx.prep * 14 - ctx.brake * 10, 0, 0)
+				-- Same angle the removed shell wings used; the sprite already inherits the body tilt.
+				wing.shell.Rotation = wing.side * (-31 + stroke * 6 + ctx.prep * 14 - ctx.brake * 10)
 				Feathers.pose(wing.hind, turn + 23 + stroke * 22 + ctx.brake * 18, -8 * ctx.brake, 0)
 			end
 		end,

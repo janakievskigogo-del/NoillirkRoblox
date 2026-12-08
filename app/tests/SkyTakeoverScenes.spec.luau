@@ -268,7 +268,7 @@ for _, width in { 375, 1607 } do
 			sky.play(id, 1, anchor, 1.23, 0.64)
 			sky.update(1 / 60)
 		elseif id == "NoillirkPrime" then
-			assert(#named(canvas, "PrimeStar") == 15 and #named(canvas, "CloudWave") == 3)
+			assert(#named(canvas, "PrimeStar") == 15 and #named(canvas, "CloudWave") == 0)
 		elseif id == "AstralSovereign" then
 			assert(
 				canvas.BackgroundTransparency == 0

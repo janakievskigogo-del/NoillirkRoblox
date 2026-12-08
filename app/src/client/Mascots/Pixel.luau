@@ -16,6 +16,8 @@ export type FlightPose = {
 	bob: number,
 	phase: number,
 	power: number,
+	-- Seconds since the ascent ignited after its wind-up; nil before ignition.
+	launch: number?,
 }
 type BodyFlight = { model: Frame, crouch: number, rise: number, pitch: number, stopPitch: number }
 local flightPoses = setmetatable({} :: { [Instance]: FlightPose? }, { __mode = "k" })
@@ -221,6 +223,22 @@ function Pixel.hinge(layer: Frame, x: number, y: number, inPlace: boolean?): Fra
 	layer.Position = UDim2.fromOffset(layer.Position.X.Offset - x, layer.Position.Y.Offset - y)
 	layer.Parent = pivot
 	return pivot
+end
+
+-- Mirrors a built sprite left-to-right in place (calling it twice restores the original). Pixel layers are
+-- offset-positioned frames, so each child swaps to -(x + width), rotations negate and gradients turn about
+-- the vertical axis.
+function Pixel.mirror(node: Instance)
+	for _, child in node:GetChildren() do
+		if child:IsA("GuiObject") then
+			local p, s = child.Position, child.Size
+			child.Position = UDim2.new(p.X.Scale, -(p.X.Offset + s.X.Offset), p.Y.Scale, p.Y.Offset)
+			child.Rotation = -child.Rotation
+			Pixel.mirror(child)
+		elseif child:IsA("UIGradient") then
+			child.Rotation = 180 - child.Rotation
+		end
+	end
 end
 
 -- Cross-fades a static pixel layer (e.g. folded wings) out while the organic spectacle wings fade in.

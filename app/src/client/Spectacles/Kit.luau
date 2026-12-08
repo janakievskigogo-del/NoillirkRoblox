@@ -10,6 +10,9 @@ local PARTICLE_LIMIT = 65
 Kit.particleLimit = PARTICLE_LIMIT
 -- Centerpiece TRUE NOILLIRK rigs need the headroom; particles stay capped by PARTICLE_LIMIT.
 Kit.mascotLimit = 240
+-- Transient launch effects (ghost afterimages, cloud kick) live in a container with the `LaunchFx`
+-- attribute. They show only during the first moments of an ascent and get their own small allowance.
+Kit.launchLimit = 48
 Kit.drumFrequency = 1.6
 Kit.drumStrikePhase = 0.19
 Kit.astralFrequency = 1.64
@@ -56,10 +59,15 @@ export type Context = {
 	power: number,
 	prep: number,
 	brake: number,
+	-- Seconds since the ascent ignited (after the wind-up), nil before ignition and while idle.
+	launch: number?,
+	-- True for a server-timed round ascent; false for the Shop CLIMB preview.
+	timed: boolean?,
 }
 export type Recipe = {
 	step: (number, number, number) -> (),
 	rest: ((number) -> ())?,
+	idleVisibility: number?,
 	visibility: ((boolean) -> ())?,
 	frequency: number?,
 	fullSpeed: boolean?,
@@ -69,7 +77,16 @@ export type Recipe = {
 }
 
 export type EmitterConfig = {
-	kind: "feather" | "ember" | "wisp" | "star" | "pollen" | "spark" | "crystal" | "comet" | "bubble",
+	kind: "feather"
+		| "ember"
+		| "wisp"
+		| "star"
+		| "pollen"
+		| "spark"
+		| "crystal"
+		| "comet"
+		| "bubble"
+		| "cloud",
 	burstPhase: number,
 	burstEvery: number,
 	burst: number,
@@ -445,8 +462,8 @@ function Kit.poseEmber(
 	frame.Rotation = math.round(sway * 0.7)
 end
 
--- Pack each cloud bank as a transparent strip of separate sprites. The gaps and the
--- coloured pixels share scanlines, so parallax costs one transform per depth.
+-- Pixel clouds are drawn as scanline sprites: each row of coloured pixels is one frame
+-- with a hard-stop gradient, so a whole cloud costs only a handful of GUI objects.
 local CLOUD_PALETTE = {
 	o = Color3.fromHex("#536277"),
 	w = Color3.fromHex("#FFFFFF"),
@@ -481,284 +498,9 @@ local function cloudSprite(
 	holder:Destroy()
 	return sprite
 end
-
-local CLOUD_BANKS = {
-	{
-		name = "BackPuffs",
-		count = 3,
-		gap = 10,
-		depth = 1,
-		dim = 0.37,
-		align = 0.06,
-		rows = {
-			"....ooo.....",
-			"..oowwwo.oo.",
-			".owwwwmwoowo",
-			"ommmmmssmmso",
-			".oooooooooo.",
-		},
-	},
-	{
-		name = "MiddlePuffs",
-		count = 2,
-		gap = 9,
-		depth = 2,
-		dim = 0.18,
-		align = 0.94,
-		rows = {
-			".....ooo........",
-			"...oowwwo.ooo...",
-			".oowwwwwwowwwo..",
-			"owwwmmmmmwwwmmoo",
-			"ommmsssssmmmmsso",
-			".ooosssssssoooo.",
-			"....ooooooo.....",
-		},
-	},
-	{
-		name = "FrontPuffs",
-		count = 2,
-		gap = 13,
-		depth = 4,
-		dim = 0,
-		align = 0.42,
-		rows = {
-			"......oooo.........",
-			"....oowwwwo..oo....",
-			"..oowwwwwwwoowwo...",
-			".owwwwwmmwwwwwmmoo.",
-			"owwwwmmmmmmmwmmmwwo",
-			"ommmmssmmmmmwwwmmso",
-			".oosssssmmmsssssso.",
-			"...ooooossssooooo..",
-			"........oooo.......",
-		},
-	},
-}
-
-function Kit.cloudSea(parent: Instance)
-	local banks = {}
-	local surfaceRows = {}
-	for i, spec in CLOUD_BANKS do
-		local rows = {}
-		local blank = string.rep(".", #spec.rows[1])
-		local gap = string.rep(".", spec.gap)
-		for y = 1, #spec.rows + 1 do
-			local puffs = {}
-			for j = 1, spec.count do
-				-- Alternate the lobes and the height of neighboring puffs.
-				puffs[j] = if j % 2 == 0 then (spec.rows[y - 1] or blank):reverse() else spec.rows[y] or blank
-			end
-			rows[y] = table.concat(puffs, gap)
-		end
-		local palette = {}
-		for key, tint in CLOUD_PALETTE do
-			palette[key] = tint:Lerp(Color3.fromHex("#52627C"), spec.dim)
-		end
-		banks[i] = {
-			sprite = cloudSprite(parent, spec.name, rows, palette, spec.depth),
-			aspect = #rows[1] / #rows,
-		}
-		if i == #CLOUD_BANKS then
-			for x = 1, #rows[1] do
-				for y, row in rows do
-					if row:sub(x, x) ~= "." then
-						surfaceRows[x] = (y - 1) / #rows
-						break
-					end
-				end
-			end
-		end
-	end
-
-	local function drift(w: number, h: number, t: number, bounds: Rect?)
-		local origin = if bounds then bounds.Min else Vector2.zero
-		for i, bank in banks do
-			local span = w * (if i == 2 then 0.90 elseif bounds then 1 else 1.02)
-			local height = math.min(span * (0.050 + i * 0.024), h * (0.04 + i * 0.044))
-			-- Limit pixel aspect on wide displays to retain the rounded cumulus lobes.
-			local width = math.min(span, height * bank.aspect * 1.5)
-			local offset = math.sin(t * (0.08 + i * 0.035) + i) * width * (0.008 + i * 0.009)
-			local x = (w - width) * CLOUD_BANKS[i].align + offset
-			if bounds then
-				x = math.clamp(x, 0, w - width)
-			end
-			local y = h * (0.56 + 0.036 * i) - height * 0.27
-			bank.sprite.Position = UDim2.fromOffset(math.round(origin.X + x), math.round(origin.Y + y))
-			bank.sprite.Size = UDim2.fromOffset(math.round(width), math.round(height))
-		end
-	end
-
-	-- Follow the actual upper edge as the front bank drifts. A wave can form on
-	-- either puff, but never in the open sky between them.
-	local front = banks[#banks].sprite
-	local spec = CLOUD_BANKS[#banks]
-	local puffWidth = #spec.rows[1]
-	local columns = spec.count * puffWidth + (spec.count - 1) * spec.gap
-	return drift,
-		function(u: number): Vector2
-			local puff = math.min(math.floor(u * spec.count), spec.count - 1)
-			local x = puff * (puffWidth + spec.gap) + (0.3 + (u * spec.count - puff) * 0.4) * puffWidth
-			return Vector2.new(
-				front.Position.X.Offset + front.Size.X.Offset * x / columns,
-				front.Position.Y.Offset + front.Size.Y.Offset * surfaceRows[math.floor(x) + 1] + 2
-			)
-		end
-end
-
--- Nine scanlines are enough to show the lip folding over an actual opening.
--- Each drawing shares a baseline and a 24-cell box; the last frames throw the lip
--- forward, leave detached spray, then spread the foam along the surface.
-local WAVE_FRAMES = {
-	{
-		"",
-		"",
-		"",
-		"",
-		"",
-		"",
-		"       oooo",
-		"   ooowwwwwooo",
-		" oommmmssssmmmooo",
-	},
-	{
-		"",
-		"",
-		"",
-		"",
-		"       ooo",
-		"     oowwwo",
-		"   oowwwmmmo",
-		" oowwwmmmssmoo",
-		"ommmmsssssssmmmoo",
-	},
-	{
-		"",
-		"         ooo",
-		"       oowwwo",
-		"      owwwmmmo",
-		"     owwmmmsoo",
-		"    owwmmsso",
-		"   owwmmsso",
-		" oowwmmssoo",
-		"ommmmssssmmmoooo",
-	},
-	{
-		"         ooooo",
-		"       oowwwwwoo",
-		"      owwmmmwwmmo",
-		"     owwmmssoowwmo",
-		"    owwmmsoo   oso",
-		"   owwmmso      o",
-		"  owwmmso",
-		" owwmmssoo",
-		"ommmmssssmmmoooo",
-	},
-	{
-		"          oooooo",
-		"        oowwwwwwoo",
-		"      oowwmmmmmwwmo",
-		"     owwmmsooooowwmo",
-		"    owwmsso     owmo",
-		"   owwmsso      omso",
-		"  owwmsso      osso",
-		" owwmmmsoo      oo",
-		"ommmmmsssmmmooo",
-	},
-	{
-		"",
-		"           ooooo",
-		"        ooowwwwmoo",
-		"      oowwwmmmmmwmo",
-		"     owwmssoooooowmo",
-		"    owmmsso      omso",
-		"   owmmsso       owmo",
-		" oowmmmssoo     owmmso",
-		"ommmmssssmmmooossssso",
-	},
-	{
-		"",
-		"",
-		"                  oo",
-		"             oo   wo",
-		"       oooo   w      o",
-		"     oowwwmoo    oowoo",
-		"   oowwmmmsssowwwmmmo",
-		" oowwwmmssssmmmwwmmssoo",
-		"ommmmmsssssssssssmmmmmmo",
-	},
-	{
-		"",
-		"",
-		"",
-		"",
-		"",
-		"                 ow",
-		"      oooo   oo",
-		"   ooowwwwmoowwwmoo",
-		" oommssssmmmssssmmmoooo",
-	},
-}
-type WaveRow = { position: UDim2, size: UDim2, color: ColorSequence, alpha: NumberSequence }
-local waveDrawings: { { WaveRow } } = {}
-
-function Kit.cloudWave(parent: Instance): (Frame, (number) -> ())
-	-- Compile the pixel art once. All three live waves reuse the immutable sequences.
-	if #waveDrawings == 0 then
-		for index, drawing in WAVE_FRAMES do
-			local rows = {}
-			for y, row in drawing do
-				rows[y] = string.gsub(row .. string.rep(" ", 24 - #row), " ", ".")
-			end
-			local template = cloudSprite(parent, "WaveTemplate", rows, CLOUD_PALETTE, 3)
-			local strips = {}
-			for _, strip in template:GetChildren() do
-				if strip:IsA("Frame") then
-					local gradient = assert(strip:FindFirstChildOfClass("UIGradient"))
-					table.insert(strips, {
-						position = strip.Position,
-						size = strip.Size,
-						color = gradient.Color,
-						alpha = gradient.Transparency,
-					})
-				end
-			end
-			waveDrawings[index] = strips
-			template:Destroy()
-		end
-	end
-
-	local root = Screen.frame(parent, { Name = "CloudWave", AnchorPoint = Vector2.new(0.5, 1), ZIndex = 3 })
-	local pool = {}
-	local capacity = 0
-	for _, frame in waveDrawings do
-		capacity = math.max(capacity, #frame)
-	end
-	for i = 1, capacity do
-		local strip = Screen.frame(
-			root,
-			{ BackgroundTransparency = 0, BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 3 }
-		)
-		pool[i] = { strip = strip, gradient = Ui.make("UIGradient", { Parent = strip }) }
-	end
-	local last = 0
-	return root,
-		function(life: number)
-			local index = math.clamp(1 + math.floor(life * #waveDrawings), 1, #waveDrawings)
-			if last == index then
-				return
-			end
-			last = index
-			for i, slot in pool do
-				local row = waveDrawings[index][i]
-				slot.strip.Visible = row ~= nil
-				if row then
-					slot.strip.Position, slot.strip.Size = row.position, row.size
-					slot.gradient.Color, slot.gradient.Transparency = row.color, row.alpha
-				end
-			end
-		end
-end
+-- Scale-relative scanline cloud: size the returned frame and every strip follows.
+Kit.cloudSprite = cloudSprite
+Kit.cloudPalette = CLOUD_PALETTE
 
 function Kit.pixelCrescent(parent: Instance, strips: number, tilt: number)
 	local pale, gold = Color3.fromHex("#FEF9C3"), Color3.fromHex("#FACC15")
@@ -875,6 +617,7 @@ local SPRITE_ROWS = {
 	crystal = { Vector2.new(1, 1), Vector2.new(2, 3), Vector2.new(1, 1) },
 	comet = { Vector2.new(1, 1), Vector2.new(2, 1), Vector2.new(3, 1), Vector2.new(1, 1) },
 	bubble = { Vector2.new(1, 1), Vector2.new(3, 1), Vector2.new(1, 1) },
+	cloud = { Vector2.new(2, 1), Vector2.new(4, 1), Vector2.new(5, 1), Vector2.new(3, 1) },
 }
 type Sprite = {
 	rows: { Frame },
@@ -952,13 +695,34 @@ function Kit.new(ctx: Context)
 			local root = Kit.group(parent, 0, 0)
 			local rows: { Frame } = {}
 			local color = colors[(index - 1) % #colors + 1]
+			if config.kind == "cloud" then
+				-- A 1px ink outline sits behind the white puff rows.
+				local oy = 0
+				for _, size in shape do
+					table.insert(
+						rows,
+						Screen.frame(root, {
+							Position = UDim2.fromOffset(-math.floor(size.X * cell / 2) - 1, oy - 1),
+							Size = UDim2.fromOffset(size.X * cell + 2, size.Y * cell + 2),
+							BackgroundColor3 = Color3.fromHex("#3B4B6B"),
+						})
+					)
+					oy += size.Y * cell
+				end
+			end
 			local y = 0
 			for i, size in shape do
-				rows[i] = Screen.frame(root, {
-					Position = UDim2.fromOffset(-math.floor(size.X * cell / 2), y),
-					Size = UDim2.fromOffset(size.X * cell, size.Y * cell),
-					BackgroundColor3 = if i == 1 then color:Lerp(Color3.new(1, 1, 1), 0.4) else color,
-				})
+				table.insert(
+					rows,
+					Screen.frame(root, {
+						Position = UDim2.fromOffset(-math.floor(size.X * cell / 2), y),
+						Size = UDim2.fromOffset(size.X * cell, size.Y * cell),
+						BackgroundColor3 = if config.kind == "cloud"
+							then color
+							elseif i == 1 then color:Lerp(Color3.new(1, 1, 1), 0.4)
+							else color,
+					})
+				)
 				y += size.Y * cell
 			end
 			local halo: UIStroke? = nil
@@ -997,7 +761,7 @@ function Kit.new(ctx: Context)
 			frame.Rotation = spread * 25
 			sprite.scale.Scale = 1
 			for _, row in sprite.rows do
-				row.BackgroundTransparency = 0.1
+				row.BackgroundTransparency = if config.kind == "cloud" then 0 else 0.1
 			end
 			if sprite.halo then
 				sprite.halo.Transparency = 0.25
@@ -1017,7 +781,9 @@ function Kit.new(ctx: Context)
 			frame.Rotation += sprite.spin * dt
 			sprite.scale.Scale = 1 - life * 0.55
 			for _, row in sprite.rows do
-				row.BackgroundTransparency = 0.1 + 0.9 * life
+				row.BackgroundTransparency = if config.kind == "cloud"
+					then math.max(0, (life - 0.35) / 0.65)
+					else 0.1 + 0.9 * life
 			end
 			if sprite.halo then
 				sprite.halo.Transparency = 0.25 + 0.75 * life

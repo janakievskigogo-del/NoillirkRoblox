@@ -25,7 +25,6 @@ local builders: { [string]: Pixel.Builder } = {
 	TungTungSahur = require(script.TungTungSahur),
 	AstralSovereign = require(script.AstralSovereign),
 	Krill = require(script.Krill),
-	FlyingSquirrel = require(script.FlyingSquirrel),
 	MossTurtle = require(script.MossTurtle),
 	NimbusAlpaca = require(script.NimbusAlpaca),
 	GoldenEagle = require(script.GoldenEagle),

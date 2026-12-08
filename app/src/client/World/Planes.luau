@@ -29,13 +29,24 @@ local SPRITE: { { any } } = {
 local WINDOWS = 8
 local TRAIL = 8
 
-type Plane = { root: Frame, active: boolean, dir: number, x: number, track: number, speed: number }
+type Part = { frame: Frame, left: UDim2, right: UDim2 }
+type Plane = {
+	root: Frame,
+	parts: { Part },
+	zoom: UIScale,
+	active: boolean,
+	dir: number,
+	x: number,
+	track: number,
+	speed: number,
+}
 
-local function draw(root: Frame, dir: number)
-	root:ClearAllChildren()
+local function draw(root: Frame): { Part }
+	local parts: { Part } = {}
 	local function box(x: number, y: number, w: number, h: number, color: Color3, alpha: number?)
-		local part = Art.box(root, if dir > 0 then x else -(x + w), y, w, h, color)
+		local part = Art.box(root, x, y, w, h, color)
 		part.BackgroundTransparency = alpha or 0
+		table.insert(parts, { frame = part, left = UDim2.fromOffset(-(x + w), y), right = part.Position })
 	end
 	for j = 1, TRAIL do
 		box(-42 - j * 16, -2, 16, 3, Color3.new(1, 1, 1), 0.25 + j * 0.09)
@@ -46,6 +57,7 @@ local function draw(root: Frame, dir: number)
 	for k = 0, WINDOWS - 1 do
 		box(-26 + k * 7, -2, 3, 2, Color3.fromHex("#2B3A52"))
 	end
+	return parts
 end
 
 function Planes.create(parent: Frame): Update
@@ -55,7 +67,18 @@ function Planes.create(parent: Frame): Update
 		local root = Art.box(parent, 0, 0, 1, 1, Color3.new())
 		root.BackgroundTransparency = 1
 		root.Visible = false
-		planes[i] = { root = root, active = false, dir = 1, x = 0, track = 0, speed = 0 }
+		local zoom = Instance.new("UIScale")
+		zoom.Parent = root
+		planes[i] = {
+			root = root,
+			parts = draw(root),
+			zoom = zoom,
+			active = false,
+			dir = 1,
+			x = 0,
+			track = 0,
+			speed = 0,
+		}
 	end
 	local cooldown = rng:NextNumber(2, 5)
 	return function(dt: number, altitude: number, pixels: number, center: number, reduced: boolean)
@@ -79,10 +102,10 @@ function Planes.create(parent: Frame): Update
 						* (if rng:NextNumber() < 0.6 then 1 else -1)
 					plane.track = pixels + lane
 					plane.speed = rng:NextNumber(0.05, 0.08)
-					draw(plane.root, plane.dir) -- redrawn per spawn (rare) to face its heading
-					local zoom = Instance.new("UIScale")
-					zoom.Scale = rng:NextNumber(0.9, 1.3)
-					zoom.Parent = plane.root
+					for _, part in plane.parts do
+						part.frame.Position = if plane.dir > 0 then part.right else part.left
+					end
+					plane.zoom.Scale = rng:NextNumber(0.9, 1.3)
 					break
 				end
 			end

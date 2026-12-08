@@ -1,5 +1,6 @@
 --!strict
 -- Noillirk Prime faces forward, with mirrored seraphim wings and a long, plated S-coil.
+-- During ascent the spine follows the head's trail from the perch into the sky.
 local Pixel = require(script.Parent.Pixel)
 local Plumage = require(script.Parent.Plumage)
 local Screen = require(script.Parent.Parent.Screen)
@@ -20,8 +21,14 @@ local SPINE = {
 	Vector2.new(27, 49),
 	Vector2.new(19, 48),
 }
-local SEGMENTS = #SPINE - 1
-local LIGHT = Vector3.new(-0.35, -0.75, 0.55).Unit
+local SPANS = #SPINE - 1
+local SLICES_PER_SPAN = 2
+local SEGMENTS = SPANS * SLICES_PER_SPAN
+local SPINE_STEPS = 10
+-- Reserve the rest of the existing rig budget for the wings, face and joint markers.
+local BODY_STRIPS = 115
+local lightDirection = Vector3.new(-0.35, -0.75, 0.55)
+local LIGHT = lightDirection / lightDirection.Magnitude
 local INK = "o"
 
 -- Gold horns frame the brow, with bright eyes, whiskered silver cheeks and a dark open jaw.
@@ -66,12 +73,52 @@ local PALETTE: { [string]: Color3 } = {
 }
 local STARS = { "x", "t", "y", "m" }
 local SCALE_TONES = { "d", "p", "q", "r" }
-local ARM = Vector2.new(-0.74, -0.67).Unit
+local function unitOr(vector: Vector2, fallback: Vector2): Vector2
+	local length = vector.Magnitude
+	return if length > 1e-4 then vector / length else fallback
+end
+
+local ARM = unitOr(Vector2.new(-0.74, -0.67), -Vector2.xAxis)
 local SHOULDER = Vector2.new(24, 18)
 local REACH = 13
-local WAVE_AXIS = Vector2.new(1, 0.26)
+local IDLE_AXIS = Vector2.new(1, 0.26)
+local UNCOIL_OMEGA = 8.5
+local UNCOIL_SPEED = 1.6
+local TAU = 2 * math.pi
+local GLIDE_END = 0.16
+local SWIM_START = 0.085
+local SWIM_RAMP = 0.08
+local SWIM_TAPER = 0.85
+local SWIM_AMPLITUDE = 24
+local SWIM_RATE = 5.5 * math.pi / (1 - SWIM_START)
+local HEAD_RISE = 14
+local HUD_CLEARANCE = 24
+local VIRTUAL_RISE = 450
+local RISE_TAPER = 0.86
+local RISE_BRAKE = 0.42
+local EXTENDED_SPACING = 1.08
+local TRAIL_CAPACITY = 512
+local TRAIL_STEP = 2
+local TRAIL_PROGRESS_STEP = 1 / 240
+local TRAIL_BLEND = 32
+local BEND_NECK, BEND_TAIL = math.rad(14), math.rad(9)
+local ROTATION_NECK, ROTATION_TAIL = 0.03, 0.05
+local BANK_OMEGA = 75
+local HEAD_TURN_SPEED = math.rad(1080)
 
 type Sample = { point: Vector2, normal: Vector2, along: number, travel: number }
+type Slice = {
+	pivot: Vector2,
+	fill: { { string? } },
+	left: number,
+	top: number,
+	right: number,
+	bottom: number,
+	at: Vector2,
+	angle: number,
+}
+type Raster = { [number]: { [number]: string } }
+type ArtPose = { points: { Vector2 }, at: Vector2, angle: number, zoom: number }
 
 local function toPixels(cell: Vector2): Vector2
 	return Vector2.new(LEFT + cell.X * CELL, TOP + cell.Y * CELL)
@@ -82,14 +129,69 @@ local function rotate(offset: Vector2, angle: number): Vector2
 	return Vector2.new(offset.X * c - offset.Y * s, offset.X * s + offset.Y * c)
 end
 
+local function signedAngle(from: Vector2, to: Vector2): number
+	return math.atan2(from.X * to.Y - from.Y * to.X, from:Dot(to))
+end
+
+local function wrap(angle: number): number
+	return math.pi - (math.pi - angle) % TAU
+end
+
+local function followAngle(current: number, target: number, maxStep: number): number
+	return current + math.clamp(wrap(target - current), -maxStep, maxStep)
+end
+
+local function smoothstep(u: number): number
+	u = math.clamp(u, 0, 1)
+	return u * u * (3 - 2 * u)
+end
+
+local function smoothstepRate(u: number): number
+	u = math.clamp(u, 0, 1)
+	return 6 * u * (1 - u)
+end
+
+-- Distance travelled when speed ramps from 0 to 1 across this interval.
+local function rampDistance(progress: number, first: number, last: number): number
+	local u = math.clamp((progress - first) / (last - first), 0, 1)
+	return (last - first) * u ^ 3 * (1 - u / 2) + math.max(progress - last, 0)
+end
+
+local function swimPath(
+	progress: number,
+	startHead: Vector2,
+	laneOffset: number
+): (Vector2, Vector2, number, number, number)
+	local glide = math.max(1 - progress / GLIDE_END, 0)
+	local ramp = (progress - SWIM_START) / SWIM_RAMP
+	local taper = (1 - progress) / (1 - SWIM_TAPER)
+	local fadeIn, fadeOut = smoothstep(ramp), smoothstep(taper)
+	local weight = fadeIn * fadeOut
+	local weightRate = smoothstepRate(ramp) / SWIM_RAMP * fadeOut
+		- fadeIn * smoothstepRate(taper) / (1 - SWIM_TAPER)
+	local phase = SWIM_RATE * math.max(progress - SWIM_START, 0)
+	local s, c = math.sin(phase), math.cos(phase)
+	local lateral = laneOffset * (glide * glide - 1) + SWIM_AMPLITUDE * weight * s
+	local lateralRate = -2 * laneOffset * glide / GLIDE_END
+		+ SWIM_AMPLITUDE * (weightRate * s + weight * SWIM_RATE * c)
+	local rise = HEAD_RISE * progress * (2 - progress)
+	local forward = VIRTUAL_RISE * (progress - RISE_BRAKE * rampDistance(progress, RISE_TAPER, 1))
+	local riseRate = 2 * HEAD_RISE * (1 - progress)
+		+ VIRTUAL_RISE * (1 - RISE_BRAKE * smoothstep((progress - RISE_TAPER) / (1 - RISE_TAPER)))
+	return startHead + Vector2.new(lateral, -rise - forward),
+		Vector2.new(lateralRate, -riseRate),
+		forward,
+		phase,
+		weight
+end
+
 local function sampleSpine(): { Sample }
 	local points: { Vector2 } = {}
-	local steps = 10
-	for i = 1, SEGMENTS do
+	for i = 1, SPANS do
 		local a, b = SPINE[math.max(1, i - 1)], SPINE[i]
 		local c, d = SPINE[i + 1], SPINE[math.min(#SPINE, i + 2)]
-		for step = 0, steps - 1 do
-			local t = step / steps
+		for step = 0, SPINE_STEPS - 1 do
+			local t = step / SPINE_STEPS
 			points[#points + 1] = b
 				+ 0.5
 					* ((c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ^ 2 + (3 * b - a - 3 * c + d) * t ^ 3)
@@ -99,12 +201,12 @@ local function sampleSpine(): { Sample }
 	local samples, travel = {}, 0
 	for i, point in points do
 		local before, after = points[math.max(1, i - 1)], points[math.min(#points, i + 1)]
-		local tangent = (after - before).Unit
+		local tangent = unitOr(after - before, -Vector2.xAxis)
 		travel += (point - before).Magnitude
 		samples[i] = {
 			point = point,
 			normal = Vector2.new(tangent.Y, -tangent.X),
-			along = (i - 1) / steps,
+			along = (i - 1) / SPINE_STEPS,
 			travel = travel,
 		}
 	end
@@ -112,7 +214,7 @@ local function sampleSpine(): { Sample }
 end
 
 local function radius(along: number): number
-	return 1.35 + 2.5 * (1 - (along / SEGMENTS) ^ 1.45)
+	return 1.35 + 2.5 * (1 - (along / SPANS) ^ 1.45)
 end
 
 local function skin(side: number, r: number, sample: Sample, x: number, y: number): string
@@ -142,8 +244,7 @@ end
 
 -- Assign each cell to the nearest spine slice. Overlapping slices keep a continuous
 -- silhouette as their rigid centers and tangents follow the travelling wave.
-local function sculptBody(): (Plumage.Grid, { { Sample? } })
-	local samples = sampleSpine()
+local function sculptBody(samples: { Sample }): (Plumage.Grid, { { Sample? } })
 	local body = Plumage.grid(WIDTH, HEIGHT)
 	local owners: { { Sample? } } = {}
 	for y = 1, HEIGHT do
@@ -159,18 +260,18 @@ local function sculptBody(): (Plumage.Grid, { { Sample? } })
 			end
 			local r = radius(best.along)
 			local side = (point - best.point):Dot(best.normal)
-			local fin = (1 - (best.travel / 3.7) % 1) * 2 * (1 - best.along / SEGMENTS)
+			local fin = (1 - (best.travel / 3.7) % 1) * 2 * (1 - best.along / SPANS)
 			if distance <= r then
 				body.cells[y][x] = skin(side, r, best, x, y)
 				owners[y][x] = best
-			elseif side < 0 and best.along > 0.7 and best.along < SEGMENTS - 1 and distance < r + fin then
+			elseif side < 0 and best.along > 0.7 and best.along < SPANS - 1 and distance < r + fin then
 				body.cells[y][x] = if distance > r + fin - 0.7 then "g" else "v"
 				owners[y][x] = best
 			end
 		end
 	end
 	local tip = samples[#samples]
-	local back = (SPINE[#SPINE] - SPINE[#SPINE - 1]).Unit
+	local back = unitOr(SPINE[#SPINE] - SPINE[#SPINE - 1], -Vector2.xAxis)
 	for _, lobe in { { -43, 6 }, { 43, 6 }, { -23, 7.5 }, { 23, 7.5 }, { 0, 8.5 } } do
 		Plumage.feather(
 			body,
@@ -193,7 +294,6 @@ local function sculptBody(): (Plumage.Grid, { { Sample? } })
 			end
 		end
 	end
-	Plumage.outline(body, INK)
 	return body, owners
 end
 
@@ -218,6 +318,262 @@ local function sculptWing(): Plumage.Grid
 	return wing
 end
 
+local function overhang(sample: Sample): number
+	local fin = 2 * (1 - sample.along / SPANS)
+	return (radius(sample.along) + fin) * math.tan(BEND_NECK) + 1
+end
+
+local function bodySlices(samples: { Sample }, pivots: { Vector2 }): { Slice }
+	local body, owners = sculptBody(samples)
+	local slices: { Slice } = {}
+	local samplesPerSlice = SPINE_STEPS / SLICES_PER_SPAN
+	for i, pivot in pivots do
+		local a, b = samples[(i - 1) * samplesPerSlice + 1], samples[i * samplesPerSlice + 1]
+		-- Arc distances are in cells. Extend both ends by the outside corner's travel and one cell.
+		local first, last = a.travel - overhang(a), b.travel + overhang(b)
+		local left, top, right, bottom = WIDTH, HEIGHT, 1, 1
+		local fill: { { string? } } = {}
+		for y = 1, HEIGHT do
+			local row: { string? } = {}
+			for x = 1, WIDTH do
+				local owner = owners[y][x]
+				if owner and owner.travel >= first and owner.travel <= last then
+					row[x] = body.cells[y][x]
+					left, top, right, bottom = math.min(left, x), math.min(top, y), math.max(right, x), y
+				end
+			end
+			fill[y] = row
+		end
+		slices[i] = {
+			pivot = pivot,
+			fill = fill,
+			left = left,
+			top = top,
+			right = right,
+			bottom = bottom,
+			at = pivot,
+			angle = 0,
+		}
+	end
+	return slices
+end
+
+local function rasterSlice(slice: Slice, fills: Raster, min: Vector2, max: Vector2): (Vector2, Vector2)
+	local c, s = math.cos(slice.angle), math.sin(slice.angle)
+	local first = toPixels(Vector2.new(slice.left - 1, slice.top - 1)) - slice.pivot
+	local last = toPixels(Vector2.new(slice.right, slice.bottom)) - slice.pivot
+	local origin = slice.at + rotate((first + last) * 0.5, slice.angle)
+	local half = (last - first) * 0.5
+	local extent =
+		Vector2.new(half.X * math.abs(c) + half.Y * math.abs(s), half.X * math.abs(s) + half.Y * math.abs(c))
+	local left, top = math.floor((origin.X - extent.X) / CELL), math.floor((origin.Y - extent.Y) / CELL)
+	local right, bottom = math.floor((origin.X + extent.X) / CELL), math.floor((origin.Y + extent.Y) / CELL)
+	local px, py = slice.pivot.X - LEFT, slice.pivot.Y - TOP
+	for y = top, bottom do
+		local row = fills[y]
+		if not row then
+			row = {}
+			fills[y] = row
+		end
+		local dy = (y + 0.5) * CELL - slice.at.Y
+		for x = left, right do
+			local dx = (x + 0.5) * CELL - slice.at.X
+			local sx = math.floor((px + c * dx + s * dy) / CELL) + 1
+			local sy = math.floor((py - s * dx + c * dy) / CELL) + 1
+			local source = slice.fill[sy]
+			local glyph = source and source[sx]
+			if glyph then
+				row[x] = glyph
+			end
+		end
+	end
+	return Vector2.new(math.min(min.X, left), math.min(min.Y, top)),
+		Vector2.new(math.max(max.X, right), math.max(max.Y, bottom))
+end
+
+local function bodyPainter(model: Frame, slices: { Slice }): (() -> (), (Vector2) -> number)
+	local layer = Screen.frame(model, { Name = "BodyArt", ZIndex = 2, Size = UDim2.fromOffset(1, 1) })
+	local strips: { { frame: Frame, gradient: UIGradient, pattern: string, x: number, y: number, width: number } } =
+		{}
+	for i = 1, BODY_STRIPS do
+		local frame =
+			Screen.frame(layer, { Visible = false, BackgroundTransparency = 0, BackgroundColor3 = PALETTE.x })
+		local gradient = Instance.new("UIGradient")
+		gradient.Parent = frame
+		strips[i] = { frame = frame, gradient = gradient, pattern = "", x = 0, y = 0, width = 0 }
+	end
+	local fills: Raster = {}
+	local repairs: Raster = {}
+	local cells: { string } = {}
+	local used = 0
+
+	local function paint()
+		for _, row in fills do
+			table.clear(row)
+		end
+		local min, max = Vector2.new(math.huge, math.huge), Vector2.new(-math.huge, -math.huge)
+		for i = #slices, 1, -1 do
+			min, max = rasterSlice(slices[i], fills, min, max)
+		end
+		-- Close one-cell concave cuts before outlining. Sample the original neighbours so the repair
+		-- stays one cell wide, including where the tapered tail rotates off the pixel grid.
+		for y = min.Y, max.Y do
+			local row, above, below = fills[y], fills[y - 1], fills[y + 1]
+			if row then
+				local repaired = repairs[y] or {}
+				repairs[y] = repaired
+				table.clear(repaired)
+				for x = min.X, max.X do
+					if not row[x] then
+						local left, right = row[x - 1], row[x + 1]
+						local up, down = above and above[x], below and below[x]
+						if left and right and (up or down) then
+							repaired[x] = up or down
+						elseif up and down and (left or right) then
+							repaired[x] = left or right
+						end
+					end
+				end
+			end
+		end
+		for y = min.Y, max.Y do
+			local row, repaired = fills[y], repairs[y]
+			if row and repaired then
+				for x, glyph in repaired do
+					row[x] = glyph
+				end
+			end
+		end
+		-- Rasterise the fill union first, then draw its outline on the same pixel grid.
+		local lastUsed = used
+		used = 0
+		for y = min.Y - 1, max.Y + 1 do
+			local above, row, below = fills[y - 1], fills[y], fills[y + 1]
+			local first, last = 0, 0
+			for x = min.X - 1, max.X + 1 do
+				local glyph = row and row[x]
+				if
+					not glyph
+					and (
+						(row and (row[x - 1] or row[x + 1]))
+						or (above and (above[x - 1] or above[x] or above[x + 1]))
+						or (below and (below[x - 1] or below[x] or below[x + 1]))
+					)
+				then
+					glyph = INK
+				end
+				local col = x - min.X + 2
+				cells[col] = glyph or "."
+				if glyph then
+					first = if first == 0 then col else first
+					last = col
+				end
+			end
+			while first > 0 and first <= last do
+				local stop, changes = first + 1, 0
+				while stop <= last do
+					if cells[stop] ~= cells[stop - 1] then
+						changes += 1
+						if changes == 10 then
+							break
+						end
+					end
+					stop += 1
+				end
+				used += 1
+				local strip = assert(strips[used], "Noillirk Prime body exceeds its scanline budget")
+				local width = stop - first
+				local pattern = table.concat(cells, "", first, stop - 1)
+				if strip.pattern ~= pattern then
+					strip.pattern = pattern
+					local colors: { ColorSequenceKeypoint } = {}
+					local opacity: { NumberSequenceKeypoint } = {}
+					local function key(time: number, glyph: string)
+						table.insert(colors, ColorSequenceKeypoint.new(time, PALETTE[glyph] or PALETTE.o))
+						table.insert(opacity, NumberSequenceKeypoint.new(time, if glyph == "." then 1 else 0))
+					end
+					key(0, cells[first])
+					for i = first + 1, stop - 1 do
+						if cells[i] ~= cells[i - 1] then
+							local time = (i - first) / width
+							key(time - 0.001, cells[i - 1])
+							key(time, cells[i])
+						end
+					end
+					key(1, cells[stop - 1])
+					strip.gradient.Color = ColorSequence.new(colors)
+					strip.gradient.Transparency = NumberSequence.new(opacity)
+				end
+				if width ~= strip.width then
+					strip.width = width
+					strip.frame.Size = UDim2.fromOffset(width * CELL, CELL)
+				end
+				local x = first + min.X - 2
+				if x ~= strip.x or y ~= strip.y then
+					strip.x, strip.y = x, y
+					strip.frame.Position = UDim2.fromOffset(x * CELL, y * CELL)
+				end
+				if used > lastUsed then
+					strip.frame.Visible = true
+				end
+				first = stop
+			end
+		end
+		for i = used + 1, lastUsed do
+			strips[i].frame.Visible = false
+		end
+	end
+
+	local function topOn(axis: Vector2): number
+		local top = math.huge
+		for i = 1, used do
+			local strip = strips[i]
+			local x = strip.x + (if axis.X < 0 then strip.width else 0)
+			local y = strip.y + (if axis.Y < 0 then 1 else 0)
+			top = math.min(top, (x * axis.X + y * axis.Y) * CELL)
+		end
+		return top
+	end
+	return paint, topOn
+end
+
+local function artPose(rows: { string }, pivot: Vector2): ArtPose
+	local points = {}
+	for y, row in rows do
+		local first = row:find("[^.]")
+		if first then
+			local last = #row - (row:reverse():find("[^.]") or 1) + 1
+			for _, edge in { y - 1, y } do
+				points[#points + 1] = toPixels(Vector2.new(first - 1, edge)) - pivot
+				points[#points + 1] = toPixels(Vector2.new(last, edge)) - pivot
+			end
+		end
+	end
+	return { points = points, at = pivot, angle = 0, zoom = 1 }
+end
+
+local function hudBottom(root: Instance): number?
+	local host = root.Parent
+	if not host or host.Name ~= "LocalStage" or not host.Parent then
+		return nil
+	end
+	local gui = host.Parent.Parent
+	if not gui then
+		return nil
+	end
+	local scene, controls = gui:FindFirstChild("Scene"), gui:FindFirstChild("Controls")
+	local world = scene and scene:FindFirstChild("World")
+	local hud = controls and controls:FindFirstChild("ClimbHud")
+	local band, progress = world and world:FindFirstChild("Band"), hud and hud:FindFirstChild("Progress")
+	local bottom = -math.huge
+	for _, panel in { band, progress } do
+		if panel and panel:IsA("GuiObject") and panel.Visible then
+			bottom = math.max(bottom, panel.AbsolutePosition.Y + panel.AbsoluteSize.Y)
+		end
+	end
+	return if bottom > -math.huge then bottom else nil
+end
+
 return function(parent: Instance): (Frame, Pixel.Animate)
 	local model, part = Pixel.rig(parent, "#3B1F7A", "#1E1442", "#FFF7E6", "#FACC15", nil, {
 		outline = PALETTE.o,
@@ -227,7 +583,26 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	-- Center the anchor on Roblox's rotation pivot. Marker positions use the same pivot.
 	local center = Vector2.one
 	local function hinged(rows: { string }, at: Vector2, name: string): Frame
-		local layer = Pixel.hinge(part(LEFT, TOP, rows, 0), at.X, at.Y, true)
+		-- Consecutive identical stripes can share a gradient and a single GUI box.
+		local stripes, heights = table.clone(rows), {}
+		local first = 1
+		for i, row in rows do
+			if i > 1 and row == rows[i - 1] then
+				stripes[i] = ""
+			else
+				first = i
+			end
+			heights[first] = i - first + 1
+		end
+		local layer = part(LEFT, TOP, stripes, 0)
+		for _, child in layer:GetChildren() do
+			if child:IsA("GuiObject") then
+				local y = child.Position.Y.Offset
+				local w, h = child.Size.X.Offset, CELL * heights[y / CELL + 1]
+				child.Size = UDim2.fromOffset(w, h)
+			end
+		end
+		Pixel.hinge(layer, at.X, at.Y, true)
 		layer.Name = name
 		layer.Size = UDim2.fromOffset(2, 2)
 		layer.AnchorPoint = center / 2
@@ -239,8 +614,11 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 		return layer
 	end
 
-	local function marker(layer: Frame, name: string, at: Vector2)
-		Screen.frame(layer, { Name = name, Position = UDim2.fromOffset(at.X + center.X, at.Y + center.Y) })
+	local function marker(layer: Frame, name: string, at: Vector2): Frame
+		return Screen.frame(
+			layer,
+			{ Name = name, Position = UDim2.fromOffset(at.X + center.X, at.Y + center.Y) }
+		)
 	end
 
 	local wingRows = Plumage.rows(sculptWing())
@@ -252,59 +630,86 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	local rightSocket = toPixels(Vector2.new(WIDTH - SHOULDER.X, SHOULDER.Y))
 	local leftWing = hinged(wingRows, leftSocket, "LeftWing")
 	local rightWing = hinged(mirrored, rightSocket, "RightWing")
+	local leftReach, rightReach = Instance.new("UIScale"), Instance.new("UIScale")
+	leftReach.Parent, rightReach.Parent = leftWing, rightWing
 	local featherTip = Vector2.new(-18.5, -15) * CELL
 	marker(leftWing, "LeftWingTip", featherTip)
 	marker(rightWing, "RightWingTip", Vector2.new(-featherTip.X, featherTip.Y))
 
-	local body, owners = sculptBody()
+	local samples = sampleSpine()
 	local segments: { Frame } = {}
 	local pivots: { Vector2 } = {}
 	local joints: { Vector2 } = {}
 	local distance = { 0 }
-	for i, point in SPINE do
-		joints[i] = toPixels(point)
+	local idleDistance = { 0 }
+	for i = 1, SEGMENTS + 1 do
+		joints[i] = toPixels(samples[(i - 1) * (SPINE_STEPS / SLICES_PER_SPAN) + 1].point)
 		if i > 1 then
 			distance[i] = distance[i - 1] + (joints[i] - joints[i - 1]).Magnitude
 		end
-	end
-	for i = SEGMENTS, 1, -1 do
-		local slice = Plumage.grid(WIDTH, HEIGHT)
-		for y = 1, HEIGHT do
-			for x = 1, WIDTH do
-				local glyph = body.cells[y][x]
-				local owner = owners[y][x]
-				if glyph == INK then
-					for dy = -1, 1 do
-						for dx = -1, 1 do
-							local neighbor = owners[y + dy] and owners[y + dy][x + dx]
-							if neighbor and neighbor.along >= i - 1.19 and neighbor.along <= i + 0.19 then
-								owner = neighbor
-							end
-						end
-					end
-				end
-				if owner and owner.along >= i - 1.19 and owner.along <= i + 0.19 then
-					slice.cells[y][x] = glyph
-				end
-			end
+		if i > SLICES_PER_SPAN and (i - 1) % SLICES_PER_SPAN == 0 then
+			local knot = (i - 1) / SLICES_PER_SPAN + 1
+			idleDistance[knot] = idleDistance[knot - 1] + (joints[i] - joints[i - SLICES_PER_SPAN]).Magnitude
 		end
-		local midpoint = (joints[i] + joints[i + 1]) * 0.5
-		pivots[i] = Vector2.new(math.round(midpoint.X), math.round(midpoint.Y))
-		segments[i] = hinged(Plumage.rows(slice), pivots[i], "Spine" .. i)
 	end
-	marker(segments[1], "LeftShoulder", leftSocket - pivots[1])
-	marker(segments[1], "RightShoulder", rightSocket - pivots[1])
-	marker(segments[5], "Coil", Vector2.zero)
+	for i = 1, SEGMENTS do
+		local midpoint = (joints[i] + joints[i + 1]) * 0.5
+		local pivot = Vector2.new(math.round(midpoint.X), math.round(midpoint.Y))
+		pivots[i] = pivot
+		segments[i] = Screen.frame(model, {
+			Name = "Spine" .. i,
+			Position = UDim2.fromOffset(pivot.X, pivot.Y),
+			Size = UDim2.fromOffset(2, 2),
+			AnchorPoint = center / 2,
+		})
+	end
+	local slices = bodySlices(samples, pivots)
+	local paintBody, bodyTop = bodyPainter(model, slices)
+	local leftShoulder = marker(segments[1], "LeftShoulder", leftSocket - pivots[1])
+	local rightShoulder = marker(segments[1], "RightShoulder", rightSocket - pivots[1])
+	local wings = {
+		{
+			layer = leftWing,
+			art = artPose(wingRows, leftSocket),
+			reach = leftReach,
+			shoulder = leftShoulder,
+			offset = leftSocket - pivots[1],
+			side = -1,
+		},
+		{
+			layer = rightWing,
+			art = artPose(mirrored, rightSocket),
+			reach = rightReach,
+			shoulder = rightShoulder,
+			offset = rightSocket - pivots[1],
+			side = 1,
+		},
+	}
 	marker(segments[SEGMENTS], "Fluke", joints[#joints] - pivots[SEGMENTS])
 
 	local face = Plumage.grid(WIDTH, HEIGHT)
 	Plumage.stamp(face, 21, 4, HEAD)
 	Plumage.outline(face, INK)
-	local head = hinged(Plumage.rows(face), joints[1], "Head")
+	local head = Screen.frame(model, {
+		Name = "Head",
+		ZIndex = 3,
+		Size = UDim2.fromOffset(2, 2),
+		AnchorPoint = center / 2,
+	})
+	-- The hinge follows the body. The artwork corrects for the remaining idle roll in screen space.
+	local faceRows = Plumage.rows(face)
+	local headPose = artPose(faceRows, joints[1])
+	local headArt = hinged(faceRows, joints[1], "HeadArt")
+	headArt.Position = UDim2.fromOffset(center.X, center.Y)
+	headArt.Parent = head
 	local glints: { Frame } = {}
 	for i, cell in { Vector2.new(21.5, 3.5), Vector2.new(38.5, 3.5) } do
 		local at = toPixels(cell) - joints[1] + center
-		glints[i] = Screen.frame(head, {
+		for _, corner in { Vector2.new(-3, 0), Vector2.new(0, -3), Vector2.new(3, 0), Vector2.new(0, 3) } do
+			local points = headPose.points
+			points[#points + 1] = at - center + corner
+		end
+		glints[i] = Screen.frame(headArt, {
 			Name = "HornGlint",
 			AnchorPoint = center / 2,
 			Position = UDim2.fromOffset(at.X, at.Y),
@@ -317,60 +722,551 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	end
 
 	local posedJoints: { Vector2 } = {}
-	local function poseLayer(layer: Frame, at: Vector2, angle: number)
-		-- UDim offsets are integers. Keep the fractional socket position in the
-		-- anchor of this 2 px pivot so both rigid wings meet the moving neck exactly.
+	local renderedJoints: { Vector2 } = {}
+	local idleJoints: { Vector2 } = {}
+	local landingHead = Vector2.zero
+	local landingAngles: { number } = {}
+	local landingTurns: { number } = {}
+	local landingLengths: { number } = {}
+	local segmentAngles: { number } = {}
+	local visibleHeadAngle = 0
+
+	local function poseLayer(layer: Frame, at: Vector2, angle: number, zoom: number?)
+		-- Keep fractional socket positions in the anchor of the two-pixel pivot.
 		local pixel = Vector2.new(math.round(at.X), math.round(at.Y))
 		layer.Position = UDim2.fromOffset(pixel.X, pixel.Y)
-		layer.AnchorPoint = (center + pixel - at) / 2
+		layer.AnchorPoint = (center + (pixel - at) / (zoom or 1)) / 2
 		layer.Rotation = math.deg(angle)
 	end
 
-	local function pose(wave: number, amplitude: number, sweep: number, glow: number)
-		for i, joint in joints do
-			local s = distance[i] / distance[#joints]
-			local offset = amplitude * (1 + 0.45 * s) * math.sin(2 * math.pi * 1.15 * s - wave)
-			posedJoints[i] = joint + WAVE_AXIS * offset
+	local function poseCoil(wave: number, amplitude: number)
+		local previous = Vector2.zero
+		-- Move each original span as a unit in idle so its extra slice keeps the same pixel-art pose.
+		for knot, travel in idleDistance do
+			local i = (knot - 1) * SLICES_PER_SPAN + 1
+			local joint = joints[i]
+			local s = travel / idleDistance[#idleDistance]
+			local curve = math.sin(TAU * 1.15 * s - wave)
+			local coiled = joint + IDLE_AXIS * amplitude * (1 + 0.45 * s) * curve
+			if i == 1 then
+				idleJoints[i] = coiled + IDLE_AXIS * (0.4 * amplitude * math.sin(wave))
+			else
+				local first = i - SLICES_PER_SPAN
+				local chord = coiled - previous
+				local rest = joint - joints[first]
+				local turn = signedAngle(rest, chord)
+				for j = first + 1, i do
+					idleJoints[j] = idleJoints[first] + rotate(joints[j] - joints[first], turn)
+				end
+			end
+			previous = coiled
 		end
+	end
+
+	local function seedLanding()
+		landingHead = posedJoints[1]
+		for i = 2, #joints do
+			local chord = posedJoints[i] - posedJoints[i - 1]
+			local idleChord = idleJoints[i] - idleJoints[i - 1]
+			local idleAngle = math.atan2(idleChord.Y, idleChord.X)
+			local angle = if chord.Magnitude > 1e-4 then math.atan2(chord.Y, chord.X) else idleAngle
+			landingAngles[i], landingLengths[i] = angle, chord.Magnitude
+			landingTurns[i] = wrap(idleAngle - angle)
+		end
+	end
+
+	local function poseLanding(mix: number)
+		posedJoints[1] = idleJoints[1]:Lerp(landingHead, mix)
+		for i = 2, #joints do
+			local idleChord = idleJoints[i] - idleJoints[i - 1]
+			local idleAngle = math.atan2(idleChord.Y, idleChord.X)
+			local start, turn = landingAngles[i], landingTurns[i]
+			-- Blend angles and lengths so opposing links can fold without collapsing between their pivots.
+			local idleSway = wrap(idleAngle - start - turn)
+			local angle = start + (turn + idleSway) * (1 - mix)
+			local length = landingLengths[i] * mix + idleChord.Magnitude * (1 - mix)
+			posedJoints[i] = posedJoints[i - 1] + Vector2.new(math.cos(angle), math.sin(angle)) * length
+		end
+	end
+
+	local function poseLayers(
+		wave: number,
+		amplitude: number,
+		strength: number,
+		pathWeight: number,
+		heading: number,
+		bank: number,
+		phase: number,
+		strokeWeight: number,
+		climb: number,
+		rotationStep: number
+	)
+		local still = amplitude == 0
 		local neck, tilt = pivots[1], 0
+		renderedJoints[1] = posedJoints[1]
 		for i, segment in segments do
 			local a, b = posedJoints[i], posedJoints[i + 1]
 			local rest, chord = joints[i + 1] - joints[i], b - a
-			local angle = math.atan2(rest.X * chord.Y - rest.Y * chord.X, rest:Dot(chord))
-			local midpoint = pivots[i] + (a + b - joints[i] - joints[i + 1]) * 0.5
+			local length = chord.Magnitude
+			local angle = segmentAngles[i] or 0
+			if length > 1e-4 then
+				local raw = signedAngle(rest, chord)
+				if rotationStep > 0 then
+					local s = distance[i] / distance[#joints]
+					local response = ROTATION_NECK + (ROTATION_TAIL - ROTATION_NECK) * s
+					angle += wrap(raw - angle) * (1 - math.exp(-rotationStep / response))
+				else
+					angle = raw
+				end
+			end
+			segmentAngles[i] = angle
+			-- Rebuild the visible joints from the filtered angles so neighboring slices share a seam.
+			local first = renderedJoints[i]
+			local last = first + rotate(rest, angle) * (length / (distance[i + 1] - distance[i]))
+			renderedJoints[i + 1] = last
+			local midpoint = (first + last) * 0.5
+				+ rotate(pivots[i] - (joints[i] + joints[i + 1]) * 0.5, angle)
 			poseLayer(segment, midpoint, angle)
+			slices[i].at, slices[i].angle = midpoint, angle
 			if i == 1 then
 				neck, tilt = midpoint, angle
 			end
 		end
-		local counterSway = amplitude * math.sin(wave) * 0.40
-		poseLayer(
-			head,
-			neck + rotate(joints[1] - pivots[1], tilt) + WAVE_AXIS * counterSway,
-			tilt + math.rad(counterSway)
-		)
-		poseLayer(leftWing, neck + rotate(leftSocket - pivots[1], tilt), tilt + sweep)
-		poseLayer(rightWing, neck + rotate(rightSocket - pivots[1], tilt), tilt - sweep)
+		paintBody()
+
+		local idleAngle = tilt + math.rad(amplitude * math.sin(wave) * 0.40)
+		local headAt = posedJoints[1]
+		local headAngle = idleAngle + wrap(heading - idleAngle) * pathWeight
+		visibleHeadAngle = headAngle
+		headPose.at, headPose.angle = headAt, headAngle
+		poseLayer(head, headAt, tilt)
+		headArt.Rotation = math.deg(wrap(headAngle - tilt))
+		local wingBank = headAngle + math.rad(bank)
+		local idleSweep = if still then 0 else (7 + 20 * strength) * math.sin(wave)
+		local beat = if still then 0 else strokeWeight * math.cos(2 * phase)
+		local swimSweep = 14 + 20 * beat
+		local sweep = math.rad(idleSweep * (1 - pathWeight) + swimSweep * pathWeight)
+		-- The rigid wing roots follow the cheeks and remain attached to their neck markers.
+		local headBase = headAt + rotate(Vector2.new(0, -9), headAngle)
+		local reach = 0.22 * beat * pathWeight
+		for _, wing in wings do
+			local socket = headBase + rotate(Vector2.new(wing.side * 9, 0), headAngle)
+			local offset = wing.offset:Lerp(rotate(socket - neck, -tilt), pathWeight)
+			local pixel = Vector2.new(math.round(offset.X), math.round(offset.Y))
+			wing.shoulder.Position = UDim2.fromOffset(pixel.X + center.X, pixel.Y + center.Y)
+			local zoom = 1 + wing.side * reach
+			wing.reach.Scale = zoom
+			local at, angle = neck + rotate(pixel, tilt), wingBank - wing.side * sweep
+			wing.art.at, wing.art.angle, wing.art.zoom = at, angle, zoom
+			poseLayer(wing.layer, at, angle, zoom)
+		end
 		for i, glint in glints do
-			glint.BackgroundTransparency = 1 - glow * (0.55 + 0.45 * math.sin(wave + i * 1.7))
+			glint.BackgroundTransparency = if still
+				then 1
+				else 1 - (0.65 + 0.35 * climb) * (0.55 + 0.45 * math.sin(wave + i * 1.7))
+		end
+		model:SetAttribute("PrimeBank", bank)
+		model:SetAttribute("PrimeExtension", climb)
+	end
+
+	-- Lengths increase from the oldest point to the head, including across ring wraparound.
+	local trailPoints: { Vector2 } = table.create(TRAIL_CAPACITY)
+	local trailLengths: { number } = table.create(TRAIL_CAPACITY)
+	local coilDistance: { number } = {}
+	local coilBends: { number } = {}
+	local coilOffsets: { Vector2 } = {}
+	local trailHead, trailCount = 0, 0
+	local seededLength, pathLength = 0, 0
+	local lastTrailPoint = Vector2.zero
+	local function pushTrail(point: Vector2, length: number)
+		trailHead = trailHead % TRAIL_CAPACITY + 1
+		trailPoints[trailHead], trailLengths[trailHead] = point, length
+		trailCount = math.min(trailCount + 1, TRAIL_CAPACITY)
+	end
+
+	local function seedTrail(angle: number)
+		trailHead, trailCount = 0, 0
+		coilDistance[1] = 0
+		local seedHead = renderedJoints[1]
+		local previousAngle = 0
+		for i = 2, #joints do
+			local chord = renderedJoints[i] - renderedJoints[i - 1]
+			local rest = joints[i] - joints[i - 1]
+			if chord.Magnitude > 1e-4 then
+				segmentAngles[i - 1] = signedAngle(rest, chord)
+			end
+			local heading = math.atan2(chord.Y, chord.X)
+			coilDistance[i] = coilDistance[i - 1] + chord.Magnitude
+			coilBends[i] = math.abs(wrap(heading - previousAngle))
+			coilOffsets[i] = rotate(renderedJoints[i] - seedHead, angle)
+			previousAngle = heading
+		end
+		seededLength = coilDistance[#joints]
+		local behind = rotate(renderedJoints[#joints], angle)
+		pushTrail(behind, 0)
+		for i = #joints - 1, 1, -1 do
+			local ahead = rotate(renderedJoints[i], angle)
+			local span = coilDistance[i + 1] - coilDistance[i]
+			if span > 0 then
+				local steps = math.ceil(span / TRAIL_STEP)
+				local endLength = seededLength - coilDistance[i]
+				for j = 1, steps do
+					local u = j / steps
+					pushTrail(behind:Lerp(ahead, u), endLength - span * (1 - u))
+				end
+			end
+			behind = ahead
+		end
+		lastTrailPoint, pathLength = behind, seededLength
+	end
+
+	local function recordTrail(point: Vector2)
+		local delta = point - lastTrailPoint
+		local travel = delta.Magnitude
+		if travel == 0 then
+			return
+		end
+		local length = pathLength + travel
+		local sampleLength = trailLengths[trailHead] + TRAIL_STEP
+		while sampleLength <= length do
+			pushTrail(lastTrailPoint + delta * ((sampleLength - pathLength) / travel), sampleLength)
+			sampleLength += TRAIL_STEP
+		end
+		lastTrailPoint, pathLength = point, length
+	end
+
+	local function followTrail(point: Vector2, camera: Vector2, angle: number, climb: number): number
+		posedJoints[1] = rotate(point - camera, -angle)
+		-- Walk the ring once from the head. The current point participates even between stored samples.
+		local index, remaining = trailHead, trailCount
+		local ahead, aheadLength = point, pathLength
+		local newer, newerLength = ahead, aheadLength
+		local travel = pathLength - seededLength
+		local extra = distance[#joints] * EXTENDED_SPACING - seededLength
+		local spread = if extra > 0 then math.min(climb, travel / extra) else climb
+		for i = 2, #joints do
+			local fromHead = coilDistance[i] + (distance[i] * EXTENDED_SPACING - coilDistance[i]) * spread
+			local goal = pathLength - fromHead
+			while remaining > 1 and trailLengths[index] > goal do
+				newer, newerLength = ahead, aheadLength
+				ahead, aheadLength = trailPoints[index], trailLengths[index]
+				index = (index - 2) % TRAIL_CAPACITY + 1
+				remaining -= 1
+			end
+			local behind, behindLength = trailPoints[index], trailLengths[index]
+			local span = aheadLength - behindLength
+			local sample = behind
+			if span > 1e-4 then
+				local olderIndex = if remaining > 1 then (index - 2) % TRAIL_CAPACITY + 1 else index
+				local older, olderLength = trailPoints[olderIndex], trailLengths[olderIndex]
+				-- Catmull-Rom tangents use arc-distance knots for the unequal samples at the seed and head.
+				local enter = (ahead - older) * (span / (aheadLength - olderLength))
+				local leave = (newer - behind) * (span / (newerLength - behindLength))
+				local u = math.clamp((goal - behindLength) / span, 0, 1)
+				sample = behind:Lerp(ahead, smoothstep(u)) + (enter * (1 - u) - leave * u) * (u * (1 - u))
+			end
+			-- Start from the visible coil and hand the links to the trail from neck to fluke.
+			local blend = smoothstep(travel / (TRAIL_BLEND + 0.25 * distance[i]))
+			posedJoints[i] = rotate((point + coilOffsets[i]):Lerp(sample, blend) - camera, -angle)
+		end
+		return spread
+	end
+
+	local function smoothTrail(spread: number)
+		local travel = pathLength - seededLength
+		for pass = 1, 3 do
+			local before, behind = posedJoints[1], posedJoints[1]
+			local previousTarget = behind
+			local rest = joints[2] - joints[1]
+			local lastAngle = math.atan2(rest.Y, rest.X)
+			for i = 2, #joints do
+				local point = posedJoints[i]
+				-- Let the seeded coil leave the perch before fully enforcing the swimming curvature.
+				local response = smoothstep(travel / (13 + 0.42 * distance[i]))
+				local target = point
+				if pass < 3 then
+					local ahead = posedJoints[i + 1] or point + (behind - before)
+					target = point:Lerp((behind + ahead) * 0.5, 0.38 * response)
+				end
+				local pivot = posedJoints[i - 1]
+				local chord = target - previousTarget
+				local linkAngle = if chord.Magnitude > 1e-4 then math.atan2(chord.Y, chord.X) else lastAngle
+				if pass == 3 and i > 2 then
+					local s = (i - 3) / (#joints - 3)
+					local limit = BEND_NECK + (BEND_TAIL - BEND_NECK) * s
+					limit += math.max(coilBends[i] - limit, 0) * (1 - response)
+					linkAngle = lastAngle + math.clamp(wrap(linkAngle - lastAngle), -limit, limit)
+				end
+				local coil = coilDistance[i] - coilDistance[i - 1]
+				local extended = (distance[i] - distance[i - 1]) * EXTENDED_SPACING
+				posedJoints[i] = pivot
+					+ Vector2.new(math.cos(linkAngle), math.sin(linkAngle))
+						* (coil + (extended - coil) * spread)
+				before, behind, lastAngle = behind, point, linkAngle
+				previousTarget = target
+			end
 		end
 	end
-	pose(0, 0, 0, 0)
 
-	local wave, lastClock = 0, 0
-	return model,
-		Pixel.motion(function(_t, _energy, flinch, lift, _brake, flight, clock)
-			if clock == 0 then
-				pose(0, 0, 0, 0)
-			else
-				local power = if flight then flight.power else 0
-				local strength = math.max(lift, power)
-				wave += (clock - lastClock) * math.pi * 2 * (0.5 + 0.9 * strength)
-				local sweep = math.rad((7 + 20 * strength) * math.sin(wave) + 4 * lift)
-				pose(wave, 3.2 + 3.8 * strength, sweep, 0.65 + 0.35 * lift)
-				lastClock = clock
+	poseCoil(0, 0)
+	for i, joint in idleJoints do
+		posedJoints[i] = joint
+	end
+	poseLayers(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+	local idleWave, lastClock = 0, 0
+	local extension, extensionVelocity = 0, 0
+	local bank, bankRate, easedBank = 0, 0, 0
+	local startRootX, startHead = 0, Vector2.zero
+	local heading, phase, strokeWeight, pathWeight = 0, 0, 0, 0
+	local startProgress, previousSwimProgress, laneOffset = 0, 0, 0
+	local startWeight, fallbackAge = 0, 0
+	local bob, flightBob = 0, 0
+	local landingTime, landingExtension, landingWeight = 0, 0, 0
+	local landing = false
+	local bodyFlight = { model = model, crouch = 0, rise = 0, pitch = 0, stopPitch = 0 }
+	local stage = parent.Parent
+	local timedRoot = if stage then stage.Parent else nil
+	local hudShift = 0
+	local function frameClimb(root: Vector2?, angle: number, scale: number, step: number)
+		local required = 0
+		if root and timedRoot and timedRoot:IsA("GuiObject") and timedRoot.Name == "Mascot" then
+			local bottom = hudBottom(timedRoot)
+			if bottom then
+				local axis = Vector2.new(math.sin(angle), math.cos(angle))
+				local top = bodyTop(axis)
+				for _, art in { headPose, wings[1].art, wings[2].art } do
+					local origin = art.at:Dot(axis)
+					local direction = rotate(axis, -art.angle) * art.zoom
+					for _, point in art.points do
+						top = math.min(top, origin + point:Dot(direction))
+					end
+				end
+				local rootZoom = timedRoot:FindFirstChildOfClass("UIScale")
+				local stageZoom = if stage then stage:FindFirstChildOfClass("UIScale") else nil
+				local rootScale = if rootZoom then rootZoom.Scale else 1
+				local stageScale = if stageZoom then stageZoom.Scale else 1
+				local y = root.Y
+					+ (if stage and stage:IsA("GuiObject") then stage.Position.Y.Offset * rootScale else 0)
+				if parent:IsA("GuiObject") then
+					y += parent.Position.Y.Offset * rootScale * stageScale
+				end
+				local topY = y + (top + bob * axis.Y) * scale
+				if topY < bottom + HUD_CLEARANCE + 1 then
+					required = math.ceil((bottom + HUD_CLEARANCE + 1 - topY) / scale)
+				end
 			end
-			model.Position = UDim2.fromOffset(0, math.sin(clock * 1.6) * 2.5 - 3 * lift + 4 * flinch)
-			model.Rotation = -4 * lift + 6 * flinch
-		end, { model = model, crouch = 4, rise = 5, pitch = -5, stopPitch = 10 })
+		end
+		hudShift = math.max(required, hudShift * math.exp(-12 * step))
+		local offset = rotate(Vector2.new(0, hudShift), -angle)
+		model.Position = UDim2.fromOffset(math.round(offset.X), bob + math.round(offset.Y))
+	end
+
+	local advance = Pixel.motion(function(_t, _energy, _flinch, lift, _brake, flight, clock)
+		if clock == 0 then
+			hudShift = 0
+			trailHead, trailCount, fallbackAge = 0, 0, 0
+			landing, pathWeight, previousSwimProgress = false, 0, 0
+			extension, extensionVelocity, idleWave, bob = lift, 0, 0, 0
+			bank, bankRate, easedBank = 0, 0, 0
+			model.Position = UDim2.fromOffset(0, 0)
+			for i, joint in joints do
+				posedJoints[i] = joint:Lerp(joints[1] + Vector2.new(4, -23 + distance[i]), lift)
+			end
+			poseLayers(0, 0, 0, lift, 0, 0, 0, 0, extension, 0)
+			return
+		end
+		local dt = clock - lastClock
+		if dt <= 0 then
+			return
+		end
+		lastClock = clock
+		local step = math.min(dt, 1 / 15)
+		local progress = model:GetAttribute("PrimeProgress")
+		local path = model:GetAttribute("PrimePathProgress")
+		local root = model:GetAttribute("PrimeRootPosition")
+		local pathProgress = if typeof(path) == "number" then path else nil
+		if typeof(root) ~= "Vector2" then
+			-- Standalone rigs can use Pixel's flight pose without a timed Mascot controller.
+			if flight and lift > 0.003 then
+				pathProgress = if typeof(progress) == "number" then progress else math.min(fallbackAge / 4, 1)
+				fallbackAge += step
+			else
+				fallbackAge = 0
+			end
+		end
+		local target = 0
+		if pathProgress then
+			if typeof(progress) == "number" then
+				-- Ramp early enough for the spring to reach full length near the top.
+				local u = math.clamp(progress / 0.82, 0, 1)
+				local envelope = model:GetAttribute("PrimeLift")
+				target = u ^ 3 * (u * (6 * u - 15) + 10)
+				if progress < 0.25 and typeof(envelope) == "number" then
+					target = math.min(target, math.clamp(envelope, 0, 1))
+				end
+			else
+				target = math.clamp(lift, 0, 1)
+			end
+		end
+
+		local justLanded = pathProgress == nil and trailCount > 0
+		local previousExtension = extension
+		local duration = model:GetAttribute("PrimeAscentSeconds")
+		local omega = if typeof(duration) == "number" and duration > 0
+			then math.clamp(UNCOIL_OMEGA * 3 / duration, UNCOIL_OMEGA, 2 * UNCOIL_OMEGA)
+			else UNCOIL_OMEGA
+		local extensionGap = extension - target
+		local extensionCarry = extensionVelocity + omega * extensionGap
+		local extensionDecay = math.exp(-omega * step)
+		local maxChange = UNCOIL_SPEED * step
+		local nextExtension = target + (extensionGap + extensionCarry * step) * extensionDecay
+		local climb =
+			math.clamp(extension + math.clamp(nextExtension - extension, -maxChange, maxChange), 0, 1)
+		extensionVelocity = math.clamp(
+			(extensionVelocity - omega * extensionCarry * step) * extensionDecay,
+			-UNCOIL_SPEED,
+			UNCOIL_SPEED
+		)
+		if
+			(target == 0 or target == 1)
+			and math.abs(target - climb) < 0.001
+			and math.abs(target - extension) <= maxChange
+		then
+			climb, extensionVelocity = target, 0
+		end
+		extension = climb
+
+		local strength = math.clamp(if flight then flight.power else lift, 0, 1)
+		local idleStrength = if flight then 0 else strength
+		local amplitude = 3.2 + 3.8 * idleStrength
+		idleWave += dt * TAU * (0.5 + 0.9 * idleStrength)
+		local idleBob = math.round(math.sin(clock * 1.6) * 2.5)
+		local rotation, screenScale = 0, 1
+		local ancestor: Instance? = model
+		while ancestor and ancestor:IsA("GuiObject") do
+			rotation += ancestor.Rotation
+			local zoom = ancestor:FindFirstChildOfClass("UIScale")
+			screenScale *= if zoom then zoom.Scale else 1
+			ancestor = ancestor.Parent
+		end
+		local angle = wrap(math.rad(rotation))
+		local targetBank = 0
+		local rotationStep = 0
+
+		if pathProgress then
+			local rootPosition = if typeof(root) == "Vector2" then root else Vector2.zero
+			local scale = math.max(screenScale, 0.01)
+			if trailCount == 0 or (pathProgress == 0 and (startProgress > 0 or previousSwimProgress > 0)) then
+				seedTrail(angle)
+				startRootX, startHead = rootPosition.X, trailPoints[trailHead]
+				local perch = if typeof(root) == "Vector2"
+						and timedRoot
+						and timedRoot:IsA("GuiObject")
+						and timedRoot.Name == "Mascot"
+					then timedRoot.Position.X.Offset / scale
+					else 0
+				laneOffset = startHead.X + perch
+				startProgress, previousSwimProgress = pathProgress, 0
+				heading = visibleHeadAngle + angle
+				startWeight, flightBob = pathWeight, bob
+				landing = false
+				-- The seed is the last rendered coil, including its idle phase and wing pose.
+				model:SetAttribute("PrimeExtension", extension)
+				frameClimb(if typeof(root) == "Vector2" then root else nil, angle, scale, step)
+				return
+			end
+			-- A rig revealed during ascent starts from its visible pose and still arrives at the same time.
+			local swimProgress = math.clamp(
+				(pathProgress - startProgress) / math.max(1 - startProgress, 1e-4),
+				previousSwimProgress,
+				1
+			)
+			local span = swimProgress - previousSwimProgress
+			local steps = math.ceil(span / TRAIL_PROGRESS_STEP)
+			for i = 1, steps - 1 do
+				local sample = swimPath(previousSwimProgress + span * (i / steps), startHead, laneOffset)
+				recordTrail(sample)
+			end
+			local point, velocity, forward, swimPhase, swimWeight =
+				swimPath(swimProgress, startHead, laneOffset)
+			recordTrail(point)
+			-- Keep the lane centred and the trail rising while the root carries the rig down to centre stage.
+			local camera = Vector2.new((rootPosition.X - startRootX) / scale, -forward)
+			local spread = followTrail(point, camera, angle, climb)
+			smoothTrail(spread)
+			local speed = velocity.Magnitude
+			if speed > 1e-4 then
+				heading = followAngle(
+					heading,
+					math.atan2(velocity.Y, velocity.X) + math.pi / 2,
+					HEAD_TURN_SPEED * step
+				)
+				targetBank = math.clamp(24 * velocity.X / speed, -21, 21)
+			end
+			rotationStep = step
+			previousSwimProgress = swimProgress
+			phase, strokeWeight = swimPhase, swimWeight
+			pathWeight = startWeight + (1 - startWeight) * smoothstep(swimProgress / 0.08)
+			bob = flightBob
+		else
+			poseCoil(idleWave, amplitude)
+			if justLanded then
+				seedLanding()
+				trailHead, trailCount = 0, 0
+				landingTime, landingExtension, landingWeight = 0, previousExtension, pathWeight
+				landing = true
+			end
+			local mix = 0
+			if landing then
+				-- The same damped response also settles an early cancel with very little extension.
+				local t = omega * landingTime
+				mix = math.clamp(
+					math.max(climb / math.max(landingExtension, 0.001), (1 + t) * math.exp(-t)),
+					0,
+					1
+				)
+				landingTime += step
+				if mix < 0.003 then
+					mix, landing = 0, false
+				end
+			end
+			if landing then
+				poseLanding(mix)
+				rotationStep = step / mix
+			else
+				for i, joint in idleJoints do
+					posedJoints[i] = joint
+				end
+			end
+			pathWeight = landingWeight * mix
+			bob = math.round(idleBob + (flightBob - idleBob) * mix)
+		end
+
+		-- Critically damp the wing bank from the same tangent that aims the head.
+		local gap = bank - targetBank
+		local carry = bankRate + BANK_OMEGA * gap
+		local decay = math.exp(-BANK_OMEGA * step)
+		bank = targetBank + (gap + carry * step) * decay
+		bankRate = (bankRate - BANK_OMEGA * carry * step) * decay
+		easedBank += math.clamp(bank * pathWeight - easedBank, -150 * step, 150 * step)
+		poseLayers(
+			idleWave,
+			amplitude,
+			strength,
+			pathWeight,
+			heading - angle,
+			easedBank,
+			phase,
+			strokeWeight,
+			climb,
+			rotationStep
+		)
+		frameClimb(if pathProgress and typeof(root) == "Vector2" then root else nil, angle, screenScale, step)
+	end, bodyFlight)
+	return model, function(dt, state)
+		if dt >= 0 and dt < math.huge then
+			advance(dt, state)
+		end
+	end
 end

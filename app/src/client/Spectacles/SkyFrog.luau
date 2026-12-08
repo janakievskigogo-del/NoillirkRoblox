@@ -4,57 +4,13 @@ local Pixel = require(script.Parent.Parent.Mascots.Pixel)
 local Screen = require(script.Parent.Parent.Screen)
 local Ui = require(script.Parent.Parent.Ui)
 
-local INK = Color3.fromHex("#0B0B12")
 local CENTER = Vector2.new(0.5, 0.5)
 local CYCLE = 2.8
 local EXTEND = 1.17
 local CATCH = 1.43
 local RETRACT = 1.81
-local RIPPLE_X = { -27, 19, -19, 9 }
 
 return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
-	local pond, part = Pixel.rig(ctx.back, "#479FBC", "#2C698D", "#7FCCD5", "#51864A", nil, {
-		palette = {
-			m = Color3.fromHex("#6AAB55"),
-			h = Color3.fromHex("#A5D575"),
-			d = Color3.fromHex("#315A3E"),
-		},
-		outline = INK,
-	}, "scanlines")
-	pond.Name = "PixelPond"
-	part(-39, -3, {
-		".......llllllllllll.......",
-		"....lllbbbbbbbbbbbblll....",
-		"..llbbbbbbbbbbbbbbbbbbll..",
-		".lbbbbbbbbbbbbbbbbbbbbbbb.",
-		".bsbbbbbbbbbbbbbbbbbbbssb.",
-		"...ssssbbbbbbbbbbbbssss...",
-		"......ssssssssssssss......",
-	})
-	local ripples = {}
-	for i, x in RIPPLE_X do
-		ripples[i] = Screen.frame(pond, {
-			Name = "RippleRow",
-			Position = UDim2.fromOffset(x, 7 + i % 3 * 3),
-			Size = UDim2.fromOffset(9, 1),
-			BackgroundColor3 = Color3.fromHex(if i % 2 == 0 then "#A4DEE0" else "#6CBFD2"),
-			BackgroundTransparency = 0,
-		})
-	end
-	local pad = part(-21, -6, {
-		"...hhhhhhh....",
-		".hhmmmmmmmh...",
-		"hmmmmammm...h.",
-		"mmmmaaammmmmaa",
-		".ddaaaaaaaaad.",
-		"...ddddddd....",
-	})
-	pad.Name = "LilyPad"
-	part(-35, 7, { ".hmm..", "hmm.hm", ".aadad", "..dd.." }).Name = "LilyPad"
-	part(23, 3, { "..hhm.", "ma.mmh", ".amaad", "..dd.." }).Name = "LilyPad"
-	part(-36, 2, { ".h..", ".mha", "daam" }).Name = "MossTuft"
-	part(28, 8, { "..h..", "aamh.", ".daam" }).Name = "MossTuft"
-
 	local tongue: { Frame } = {}
 	for i = 1, 12 do
 		local cell = Screen.frame(ctx.front, {
@@ -81,7 +37,6 @@ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
 	up.Name, down.Name = "WingsUp", "WingsDown"
 	flyPart(-4.5, -3, { ".l.", "lbs", ".s." })
 
-	local feet = kit.bodyAnchor(ctx.body, "PondFrogModel", ctx.back, Vector2.new(0, 22))
 	local mouth = kit.bodyAnchor(ctx.body, "PondFrogModel", ctx.front, Vector2.new(0, 12))
 	local clock = 0
 	return {
@@ -94,13 +49,6 @@ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
 		end,
 		afterBody = function()
 			local still = ctx.reduceMotion()
-			local base = feet()
-			pond.Position = UDim2.fromOffset(base.X, base.Y)
-			for i, x in RIPPLE_X do
-				local wave = math.sin(clock * 3 - i * 1.15)
-				ripples[i].Position = UDim2.fromOffset(x + math.round(wave * 4), 7 + i % 3 * 3)
-				ripples[i].Size = UDim2.fromOffset(10 + math.round(wave * 4), 1)
-			end
 			local t = clock % CYCLE
 			local wobble = math.min(t, CATCH)
 			local side = if math.floor(clock / CYCLE) % 2 == 0 then 1 else -1

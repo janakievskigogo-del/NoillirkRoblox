@@ -83,3 +83,22 @@ assert(unowned.feathers == 41 and unowned.equippedMascot == starter)
 print(
 	"Retired mascot refund, catalog filtering, equipped fallback, Daily perk tier and repeat-load idempotence passed"
 )
+
+-- Flying Squirrel was retired: an equipped copy falls back to the starter, Squirrel still loads.
+local squirrelSave = DataService.migrate({
+	schema = 2,
+	feathers = 100,
+	ownedMascots = { "FlyingSquirrel", "Squirrel" },
+	equippedMascot = "FlyingSquirrel",
+})
+assert(squirrelSave.equippedMascot == starter, "Retired Flying Squirrel falls back to the starter mascot")
+assert(table.find(squirrelSave.ownedMascots, "Squirrel"), "The regular Squirrel stays owned")
+assert(not table.find(squirrelSave.ownedMascots, "FlyingSquirrel"), "Flying Squirrel leaves the inventory")
+assert(squirrelSave.feathers == 15100, "Flying Squirrel is refunded once")
+local squirrelEquipped = DataService.migrate({
+	schema = 2,
+	ownedMascots = { "Squirrel" },
+	equippedMascot = "Squirrel",
+})
+assert(squirrelEquipped.equippedMascot == "Squirrel", "An equipped regular Squirrel survives")
+print("Retired Flying Squirrel fallback and regular Squirrel save passed")

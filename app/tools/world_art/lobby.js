@@ -313,7 +313,7 @@ function stepStone(img, x, y, rx) {
 	});
 }
 
-// ---------- the glade: undergrowth seam, meadow, archway, dirt bank, pond, log, mushrooms ----------
+// ---------- the glade: undergrowth seam, meadow, right clearing, dirt bank, pond, log, mushrooms ----------
 // Pond outline (glade px): a rounded oval (screen X ~31-81 %, Y ~66-93 %) with a gently uneven shore,
 // clear of both framing trunks. poolD < 1 inside the water.
 const POOL = { cx: 222, cy: 114, rx: 90, ry: 25 };
@@ -378,6 +378,34 @@ function boulder(img, x, y, rx, ry, seed, wet) {
 	);
 }
 
+// Right-hand clearing behind the pond (where the stone archway once stood): low emerald shrubs along the
+// undergrowth seam with lit sprigs, fern fronds, a few small mossy rocks, grass tufts and buttercups over
+// sunlit meadow. Kept low so the misty background trunks show above it. Its own seeded rng, so the rest of
+// the glade is untouched.
+function clearing(img, ax, base) {
+	const GL = POND.GL;
+	const r = rng(7303);
+	// Back shrub mounds continuing the undergrowth line (darker toward the right-hand framing tree).
+	for (let i = 0; i < 9; i++) {
+		const x = ax - 46 + i * 11.5 + (r() - 0.5) * 5;
+		const side = Math.max(0, (x - ax) / 60);
+		blob(img, x, GL - 4 + r() * 3 - side * 3, 6 + r() * 4 + side * 3, L.bush, { seed: 7310 + i, range: 0.75, lobes: 11, bump: 0.36, flatBottom: 0.7 });
+	}
+	// Brighter emerald shrubs in front with sunlit sprigs.
+	for (const [x, y, rad, sd] of [[ax - 34, GL + 1, 7, 7320], [ax - 12, GL - 1, 8.5, 7321], [ax + 12, GL, 7.5, 7322], [ax + 33, GL + 2, 8, 7323]])
+		leafMass(img, x + (r() - 0.5) * 3, y, rad, sd, { p: L.leaf, base: 0.02, squash: 0.72, sprigs: 1.3 });
+	for (const [x, y, rad, sd] of [[ax - 23, GL + 4, 5, 7324], [ax + 24, GL + 5, 5.5, 7325]]) blob(img, x, y, rad, L.leaf, { seed: sd, range: 0.62, base: 0.04, lobes: 10, bump: 0.34, flatBottom: 0.6 });
+	// Fern fronds fanning up out of the shrub line.
+	for (const [x, y, len, sd, tone] of [[ax - 42, GL + 7, 13, 7330, 0], [ax - 4, GL + 6, 12, 7331, 0.05], [ax + 20, GL + 8, 11, 7332, 0], [ax + 44, GL + 8, 14, 7333, -0.02]])
+		fern(img, x, y, len, sd, L.fern, { tone, fronds: 6 });
+	// Sunlit meadow detail where the arch's base was: grass tufts, small mossy rocks, flowers.
+	for (let i = 0; i < 12; i++) tuft(img, ax - 44 + i * 8 + r() * 4, base - 2 + r() * 6, 3 + r() * 4, 7340 + i, 0.1);
+	mossRock(img, ax - 28, base + 1, 3.5, 2.2, 7351);
+	mossRock(img, ax + 6, base - 1, 2.6, 1.7, 7352);
+	mossRock(img, ax + 30, base + 2, 3, 2, 7353);
+	for (const [fx, fy, col] of [[ax - 38, base - 2, "#FFE15A"], [ax - 16, base + 3, "#FFF3B0"], [ax + 16, base - 1, "#FFE15A"], [ax + 40, base + 4, "#FFE15A"], [ax - 2, base + 5, "#FFE15A"]]) flower(img, fx, fy, col);
+}
+
 function glade() {
 	const { w, h, GL } = POND;
 	const img = new Img(w, h);
@@ -417,149 +445,17 @@ function glade() {
 	for (let i = 0; i < 18; i++) fern(img, 4 + r() * (w - 8), GL + 6 + r() * 5, 7 + r() * 7, 1400 + i, L.fern, { tone: -0.04 });
 	for (let i = 0; i < 10; i++) {
 		const x = 10 + r() * (w - 20);
-		if (x > 236 && x < 330) continue; // archway base gets its own stones
+		if (x > 236 && x < 330) continue; // the right clearing places its own stones
 		mossRock(img, x, GL + 6 + r() * 6, 2.5 + r() * 2.5, 1.8 + r() * 1.2, 1300 + i);
 	}
 	for (let i = 0; i < 26; i++) flower(img, Math.round(8 + r() * (w - 16)), Math.round(GL + 4 + r() * 12), r() < 0.75 ? "#FFE15A" : "#FFF3B0");
 
-	// ----- Weathered stone archway, tilted ~1.5 degrees and settled into the ground -----
-	const arch = new Img(w, h);
+	// ----- Right-hand clearing (the old stone archway is gone): sunlit meadow opening onto the misty trunks -----
+	// The retired arch drew 67 values from `r`; burn them so every later prop keeps its exact place.
+	for (let i = 0; i < 67; i++) r();
 	const ax = 285;
-	const base = GL + 12; // pillar feet
-	const sy = base - 36; // spring line (top of the caps)
-	const R1 = 15;
-	const R2 = 27;
-	const pillars = [
-		[ax - R2, ax - R1],
-		[ax + R1 + 1, ax + R2 + 1],
-	];
-	for (const [p0, p1] of pillars) {
-		const pw = p1 - p0;
-		const inner = p0 < ax ? 1 : 0; // the side of the pillar facing the opening (u = 1 or 0)
-		for (let y = sy + 2; y < base; y++) {
-			const course = Math.floor((base - 1 - y) / 6);
-			const cy = (base - 1 - y) % 6;
-			const split = p0 + (course % 2 ? 4 : 8);
-			for (let x = p0; x < p1; x++) {
-				const u = (x - p0 + 0.5) / pw;
-				const block = x < split ? 0 : 1;
-				let v = 0.6 + (0.5 - u) * 0.44 + (hash2(course, block, 33 + p0) - 0.5) * 0.36;
-				v += (noise(x, y, 2.5, 0, 34) - 0.5) * 0.22;
-				if (cy === 5) v += 0.2;
-				if (cy === 1) v -= 0.1;
-				if (cy === 0 || x === split) v = 0.02;
-				if (Math.abs(u - inner) < 0.14) v -= 0.34; // shadowed inner face of the opening
-				else if (u > 0.88) v -= 0.18;
-				if (hash2(x, y, 35) > 0.94) v -= 0.28;
-				arch.set(x, y, pick(L.stone, v, x, y));
-			}
-		}
-		// Hairline cracks down the pillar faces.
-		for (let k = 0; k < 2; k++) {
-			let cx = p0 + 3 + k * 5;
-			for (let y = sy + 6 + k * 9; y < sy + 18 + k * 11; y++) {
-				cx += hash2(y, k, 36 + p0) < 0.3 ? 1 : hash2(y, k, 37 + p0) < 0.3 ? -1 : 0;
-				if (cx > p0 && cx < p1 - 1) arch.set(cx, y, L.stone[1]);
-			}
-		}
-		for (let y = sy - 3; y <= sy + 1; y++) {
-			const wide = y <= sy - 1;
-			const x0 = p0 - (wide ? 3 : 1);
-			const x1 = p1 + (wide ? 3 : 1);
-			for (let x = x0; x < x1; x++) {
-				const u = (x - x0 + 0.5) / (x1 - x0);
-				let v = 0.72 + (0.5 - u) * 0.3 + (noise(x, y, 2, 0, 36) - 0.5) * 0.15;
-				if (y === sy - 3) v += 0.16;
-				if (y === sy - 1 || y === sy + 1) v -= 0.3;
-				arch.set(x, y, pick(L.stone, v, x, y));
-			}
-		}
-	}
-	const cx = ax + 0.5;
-	const cyA = sy - 3;
-	arch.shade(ax - R2 - 4, cyA - R2 - 5, ax + R2 + 4, cyA, (x, y) => {
-		const dx = x + 0.5 - cx;
-		const dy = y + 0.5 - cyA;
-		if (dy > 0) return null;
-		const d = Math.hypot(dx, dy);
-		const ang = Math.atan2(dy, dx);
-		const key = Math.abs(ang + Math.PI / 2) < 0.16;
-		const outer = key ? R2 + 3 : R2;
-		const inner = key ? R1 - 1 : R1;
-		if (d < inner || d > outer) return null;
-		const seg = ((ang + Math.PI) / Math.PI) * 9;
-		const joint = Math.abs(seg - Math.round(seg)) * (Math.PI / 9) * d < 0.6 && !key;
-		const keyEdge = key && Math.abs(Math.abs(ang + Math.PI / 2) - 0.16) * d < 0.7;
-		let v = 0.6 + (-dx / d) * 0.18 + (-dy / d) * 0.12 + (hash2(Math.floor(seg), 1, 37) - 0.5) * 0.24;
-		v += (noise(x, y, 2.5, 0, 38) - 0.5) * 0.2;
-		if (d > outer - 1.2) v += 0.14;
-		if (d < inner + 1.6) v -= 0.36; // deep crevice along the inner curve
-		if (key) v += 0.1;
-		if (joint || keyEdge) v = 0.02;
-		const mossy = noise(x, y, 4, 0, 39) > 0.7 - (-dy / R2) * 0.16;
-		if (mossy && d > (R1 + R2) / 2) return pick(L.mossE, v + 0.08, x, y);
-		return pick(L.stone, v, x, y);
-	});
-	// Thick moss over the crown and shoulders, streaks down the pillars.
-	for (let i = 0; i < 12; i++) {
-		const a = -Math.PI + 0.35 + (i / 11) * (Math.PI - 0.7) + (r() - 0.5) * 0.2;
-		if (i % 4 === 2) continue; // leave bare stone showing between the clumps
-		const rr = R2 + 1.5 + r() * 1.5;
-		blob(arch, cx + Math.cos(a) * rr, cyA + Math.sin(a) * rr, 2.2 + r() * 2.4, L.mossE, { seed: 1600 + i, lobes: 8, bump: 0.38, base: 0.05 });
-	}
-	for (const [p0, p1] of pillars)
-		for (let x = p0; x < p1; x++) {
-			const run = Math.floor(noise(x, 0, 2.5, 0, 41) * 14) - 4;
-			for (let y = sy + 2; y < sy + 2 + run; y++) if (hash2(x, y, 42) > 0.4) arch.set(x, y, pick(L.mossE, 0.6 - (y - sy) * 0.02, x, y));
-		}
-	const vines = [];
-	for (let k = 0; k < 10; k++) {
-		const a = -Math.PI + 0.32 + (k / 9) * (Math.PI - 0.64);
-		const vx = cx + Math.cos(a) * (R1 + 0.5);
-		const vy = cyA + Math.sin(a) * (R1 + 0.5);
-		vines.push([vx, vy, Math.min(base - vy - 4, 8 + ((k * 7) % 5) * 5 + r() * 6), 1700 + k]);
-	}
-	for (const [vx, len, sd] of [[ax - R2 + 2, 12, 1720], [ax + R2 - 1, 16, 1721], [ax - 20, 8, 1722], [ax + 22, 10, 1723]])
-		vines.push([vx, cyA - Math.sqrt(Math.max(0, R2 * R2 - (vx - cx) ** 2)) + 1, len, sd]);
-	for (const [y0, y1, half] of [[base, base + 3, 33], [base + 3, base + 7, 39]])
-		for (let y = y0; y < y1; y++)
-			for (let x = ax - half; x <= ax + half; x++) {
-				let v = 0.62 + ((ax - x) / half) * 0.12 + (noise(x, y, 2.5, 0, 43) - 0.5) * 0.2;
-				if (y === y0) v += 0.18;
-				if (y === y1 - 1) v -= 0.2;
-				if ((x - ax + 64 + (y0 === base ? 0 : 5)) % 11 === 0 && y > y0) v = 0.1;
-				if (x === ax - half || x === ax + half) v -= 0.2;
-				arch.set(x, y, pick(L.stone, v, x, y));
-			}
-	// Bold charcoal outline around the outer and inner edges, then the vines drape over it.
-	arch.outline(STONE_INK, (x, y) => y < base);
-	for (const [vx, vy, len, sd] of vines) vine(arch, vx, vy, len, sd);
-	// Rotate by ~1.5 degrees about the base centre (nearest-neighbour backward map: a crooked settle).
-	const th = 0.026;
-	for (let y = 0; y < h; y++)
-		for (let x = ax - 50; x <= ax + 50; x++) {
-			const c = arch.get(Math.round(x + (y - base) * th), Math.round(y - (x - ax) * th));
-			if (c && c[3] > 0) img.set(x, y, [c[0], c[1], c[2]], c[3]);
-		}
-	// Settled into the turf: moss over the lower step, grass blades and mossy stones over the corners.
-	for (let x = ax - 40; x <= ax + 40; x++) {
-		const yb = base + 6 + Math.round((x - ax) * th);
-		if (noise(x, 0, 3, 0, 44) > 0.5) img.set(x, yb - 3, pick(L.moss, 0.62, x, yb));
-		if (hash2(x, 7, 45) > 0.35) {
-			const bh = 1 + Math.floor(hash2(x, 8, 45) * 4);
-			for (let j = 0; j < bh; j++) img.set(x + (hash2(x, 9, 45) < 0.5 ? 0 : (j > 1 ? 1 : 0)), yb + 1 - j, pick(L.grass, 0.4 + j * 0.12, x, yb - j));
-		}
-	}
-	mossRock(img, ax - 41, base + 6, 4.5, 3, 2401);
-	mossRock(img, ax - 35, base + 8, 3, 2, 2402);
-	mossRock(img, ax + 42, base + 7, 5, 3.2, 2403);
-	mossRock(img, ax + 48, base + 9, 3, 2, 2404);
-	fern(img, ax - 44, base + 9, 15, 1801, L.fern, { fronds: 6 });
-	fern(img, ax + 46, base + 10, 16, 1802, L.fern, { fronds: 6 });
-	fern(img, ax - 31, base + 9, 9, 1803, L.fern, { tone: 0.08 });
-	fern(img, ax + 34, base + 10, 10, 1804, L.fern, { tone: 0.08 });
-	for (let i = 0; i < 9; i++) tuft(img, ax - 38 + i * 9.5 + r() * 3, base + 8 + r() * 2, 3 + r() * 3, 2410 + i, 0.06);
-	for (const [fx, fy, col] of [[ax - 50, base + 4, "#FFE15A"], [ax + 54, base + 5, "#FFE15A"], [ax - 27, base + 9, "#FFF3B0"]]) flower(img, fx, fy, col);
+	const base = GL + 12;
+	clearing(img, ax, base);
 
 	// ----- Curved umber dirt bank around the far half of the pond (sandy rim, overhanging grass) -----
 	const near = (x) => clamp((x - POOL.cx) / POOL.rx, -1, 1);
@@ -700,12 +596,12 @@ function glade() {
 	img.ellipse(ex + 0.5, ey, 2.5, lr - 5.6, hex("#24150C"));
 	img.ellipse(ex + 0.8, ey + 0.5, 1.7, lr - 7, hex("#0E0805"));
 	for (let y = Math.floor(ey - lr - 1); y < ey - lr + 3; y++) for (let x = ex - 5; x <= ex + 3; x++) if (img.alpha(x, y) && noise(x, y, 2, 0, 95) > 0.42) img.set(x, y, pick(L.mossE, 0.75, x, y));
-	// Two toadstools on the mossy log (with the two behind it and one by the arch: five accents in all).
+	// Two toadstools on the mossy log (with the two behind it and one in the right clearing: five accents in all).
 	mushroom(img, 94, Math.floor(yc(94) - lr), 4);
 	mushroom(img, 101, Math.floor(yc(101) - lr) + 1, 3);
 	for (const [tx, ty] of [[97, 118], [107, 118], [117, 119], [127, 119]]) tuft(img, tx, ty, 3, 2320 + tx, 0.1);
 
-	// Mushroom beside the archway's lower-right base.
+	// Mushroom in the right-hand clearing.
 	mushroom(img, 290, 89, 3);
 
 	// Meadow tufts and flowers away from the water and the log.

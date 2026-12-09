@@ -245,11 +245,14 @@ local zones = {
 	{ altitude = 0, planes = { "pond", "deepWoods", "farTrunks", "midTrunks", "rootL", "boughL", "boughR", "mist", "sunbeamA", "sunbeamB" } },
 	{ altitude = 20, planes = { "deepWoods", "farTrunks", "midTrunks", "sideBoughL", "sideBoughR", "climbBeams" } },
 	{ altitude = 100, planes = { "canopy", "canopyHemBottom", "deepWoods", "midTrunks" } },
+	{ altitude = 220, planes = { "canopy", "vale", "valeFringe", "ledges" } },
 	{ altitude = 250, planes = { "canopy", "canopyCore", "vale", "ledges" } },
-	{ altitude = 450, planes = { "vale", "sideRidges", "ledges", "valeBeams" } },
-	{ altitude = 1020, planes = { "peaks", "farPeaks", "seaFar", "seaMid", "seaNear", "mtBeams" } },
-	{ altitude = 2500, planes = { "peaks", "farPeaks", "seaFar", "seaMid", "seaNear", "mtBeams" } },
-	{ altitude = 5000, planes = { "peaks", "farPeaks", "seaFar", "seaMid", "seaNear" } },
+	{ altitude = 450, planes = { "vale", "sideRidges", "ledges", "valeBeams", "cumulusBand", "valeHills" } },
+	{ altitude = 600, planes = { "vale", "sideRidges", "cumulusBand", "valeHills", "skyGlow" } },
+	{ altitude = 850, planes = { "vale", "sideRidges", "cumulusBand", "valeHills", "cloudDeck" } },
+	{ altitude = 1100, planes = { "summits", "horizonPeaks", "seaGlow", "seaPath", "seaFront", "mtBeams", "cloudDeck" } },
+	{ altitude = 2500, planes = { "summits", "horizonPeaks", "seaGlow", "seaPath", "seaFront", "mtBeams" } },
+	{ altitude = 5000, planes = { "summits", "horizonPeaks", "seaGlow", "seaPath" } },
 	{ altitude = 25000, planes = { "earth", "stars", "auroraA" } },
 }
 local sceneryTest = modules.Scenery.create(parent)
@@ -276,9 +279,16 @@ for _, zone in zones do
 	end
 	if zone.altitude >= 1000 then
 		-- No muddy hill strips, old banks or valley cumulus under the mountain zone's cloud sea.
-		for _, name in { "hillsFar", "vale", "sideRidges", "ledges", "mountains", "bankBack", "bankFront", "cloudA", "cloudB", "cloudC" } do
+		for _, name in { "vale", "sideRidges", "ledges", "valeFringe", "valeHills", "cumulusBand", "skyGlow", "puffA", "puffB", "puffC", "balloonA", "balloonB" } do
 			assert(not testShown(name), `The village's {name} has handed over by {zone.altitude} m`)
 		end
+		-- atlas5's older spiky peaks and puffball sea stay packed but are never drawn.
+		for _, name in { "peaks", "farPeaks", "seaFar", "seaMid", "seaNear" } do
+			assert(not testShown(name), `The retired {name} is not drawn at {zone.altitude} m`)
+		end
+	end
+	if zone.altitude >= 2500 then
+		assert(not testShown("cloudDeck"), `The cloud deck has sunk away by {zone.altitude} m`)
 	end
 	local sunsetFrame = assert(testRoot:FindFirstChild("Sunset")) :: Frame
 	local glowing = sunsetFrame.Visible and sunsetFrame.BackgroundTransparency < 0.5
@@ -287,8 +297,8 @@ for _, zone in zones do
 end
 -- The big peaks sit on the left, the small horizon range on the right.
 sceneryTest.update(World.altitudeToPixels(2500), HEIGHT, 3, false, 300)
-local bigPeaks = assert(testShown("peaks"))
-local horizon = assert(testShown("farPeaks"))
+local bigPeaks = assert(testShown("summits"))
+local horizon = assert(testShown("horizonPeaks"))
 assert(bigPeaks.Position.X.Offset <= 0 and bigPeaks.AnchorPoint.X == 0, "Frostspire peaks anchor on the left")
 assert(horizon.Position.X.Offset + horizon.Size.X.Offset >= WIDTH - 1, "Horizon peaks sit on the far right")
 -- Depth: each mountain-zone plane rises a distinct amount between 2,000 m and 4,000 m, far to near.
@@ -298,7 +308,7 @@ local function lift(name: string): number
 	sceneryTest.update(World.altitudeToPixels(4000), HEIGHT, 3, false, 300)
 	return (assert(testShown(name)) :: ImageLabel).Position.Y.Offset - a
 end
-local depthOrder = { "farPeaks", "seaFar", "peaks", "seaMid", "seaNear" }
+local depthOrder = { "horizonPeaks", "seaGlow", "summits", "seaPath", "seaFront" }
 for i = 2, #depthOrder do
 	assert(lift(depthOrder[i]) > lift(depthOrder[i - 1]), `{depthOrder[i]} parallaxes faster than {depthOrder[i - 1]}`)
 end
@@ -306,15 +316,36 @@ end
 for _, name in { "pond", "rootL", "rootR", "shaftL", "boughL", "mist", "sunbeamA" } do
 	assert(SceneArt.sprites[name].atlas == 3, `{name} is Fernhollow lobby art (atlas3)`)
 end
--- The towering climb forest has its own atlas too, and none of it lingers into the village view.
-for _, name in { "deepWoods", "farTrunks", "midTrunks", "sideBoughL", "sideBoughR", "canopyHemTop", "canopyHemBottom", "climbBeams" } do
-	assert(SceneArt.sprites[name].atlas == 6, `{name} is Timber Hall / Leafcrown forest art (atlas6)`)
+-- The towering climb forest has its own atlas too (with the vale's horizon, treetop hem and sky life), and
+-- the forest backdrop is gone before the vale's skyline and the sky above it come into view (~c 548).
+local FOREST = { "deepWoods", "farTrunks", "midTrunks", "sideBoughL", "sideBoughR", "canopyHemTop", "canopyHemBottom", "climbBeams" }
+local VALE_SKY = { "valeFringe", "valeHills", "cumulusBand", "skyGlow", "puffA", "puffB", "puffC", "balloonA", "balloonB" }
+for _, name in table.move(VALE_SKY, 1, #VALE_SKY, #FOREST + 1, table.clone(FOREST)) do
+	assert(SceneArt.sprites[name].atlas == 6, `{name} is Timber Hall / Leafcrown / Quilted Vale sky art (atlas6)`)
 end
 for _, entry in SceneArt.layout do
-	if SceneArt.sprites[entry.sprite].atlas == 6 then
-		assert(entry.show and entry.show[4] < 470, `{entry.sprite} has faded out before the Quilted Vale opens`)
+	if table.find({ "deepWoods", "farTrunks", "midTrunks", "sideBoughL", "sideBoughR", "climbBeams" }, entry.sprite) then
+		assert(entry.show and entry.show[4] <= 540, `{entry.sprite} has faded out before the vale's skyline opens`)
+	end
+	-- The spiky haze ridge, dithered cloud banks, teal range and old cumulus no longer sit over the village.
+	assert(not table.find({ "hillsFar", "mountains", "bankBack", "bankFront", "cloudA", "cloudB", "cloudC" }, entry.sprite), `{entry.sprite} is retired from the village sky`)
+	-- The vale and its ridges never ghost over the trunks: opaque from the moment they slide in.
+	if entry.sprite == "vale" or entry.sprite == "sideRidges" then
+		assert(entry.show and entry.show[2] < 0, `{entry.sprite} is drawn opaque while the climber rises into it`)
 	end
 end
+-- The treetop hem rides on the vale (same parallax), covering its bottom edge and the ridges' bottom edge.
+local function layoutOf(name: string): any
+	for _, entry in SceneArt.layout do
+		if entry.sprite == name then
+			return entry
+		end
+	end
+	error(name)
+end
+local valeEntry, fringeEntry = layoutOf("vale"), layoutOf("valeFringe")
+assert(fringeEntry.f == valeEntry.f and fringeEntry.z > layoutOf("sideRidges").z, "The treetop hem moves with the vale, over its ridges")
+assert(fringeEntry.o < valeEntry.o and fringeEntry.o + SceneArt.sprites.valeFringe.h > valeEntry.o + 16, "The hem straddles the vale's bottom edge")
 -- The lobby boughs part at the centre (no leaf bar across the screen when the climb begins).
 assert(SceneArt.sprites.boughL.w <= 150 and SceneArt.sprites.crownTop == nil, "Side boughs stop well short of the centre")
 -- An atlas without an uploaded ID still renders: AtlasPixels embeds its pixels and SceneArt names
@@ -343,6 +374,41 @@ end
 for _, name in { "peaks", "farPeaks", "seaFar", "seaMid", "seaNear", "mtBeams" } do
 	assert(SceneArt.sprites[name].atlas == 5, `{name} is Frostspire mountain art (atlas5)`)
 end
+-- The cloud deck, sunset summits and three-tone cloud sea live in their own atlas (atlas5 never changes).
+local SUNSET_ART = { "cloudDeck", "summits", "horizonPeaks", "seaGlow", "seaPath", "seaFront" }
+for _, name in SUNSET_ART do
+	assert(SceneArt.sprites[name].atlas == 7, `{name} is sunset mountain art (atlas7)`)
+end
+for _, entry in SceneArt.layout do
+	assert(not table.find({ "peaks", "farPeaks", "seaFar", "seaMid", "seaNear" }, entry.sprite), `{entry.sprite} is retired from the mountain zone`)
+end
+-- Village -> mountains never cross-fades: the village switches off and the sunset world on while the
+-- opaque cloud deck covers the whole screen (checked on wide, 16:9, 4:3 and tall phone viewports).
+local VILLAGE_OUT = { "vale", "sideRidges", "valeBeams", "valeHills", "cumulusBand", "skyGlow", "puffA", "puffB", "puffC", "balloonA", "balloonB" }
+local switchC: number? = nil
+for _, entry in SceneArt.layout do
+	if table.find(VILLAGE_OUT, entry.sprite) then
+		switchC = switchC or entry.show[3]
+		assert(entry.show[3] == switchC and entry.show[4] - entry.show[3] <= 1, `{entry.sprite} switches off at the deck's cover`)
+	elseif table.find(SUNSET_ART, entry.sprite) and entry.sprite ~= "cloudDeck" or entry.sprite == "mtBeams" then
+		assert(entry.show[2] == switchC and entry.show[2] - entry.show[1] <= 1, `{entry.sprite} switches on at the deck's cover`)
+	end
+end
+assert(switchC and SceneArt.sunset.show[2] == switchC, "The sunset sky switches on under the deck too")
+local deckSprite = SceneArt.sprites.cloudDeck
+for _, size in { { 1920, 1080 }, { 2560, 1080 }, { 1024, 768 }, { 1080, 720 }, { 390, 844 } } do
+	local w, h = size[1], size[2]
+	;(testRoot :: any).AbsoluteSize = roblox.Vector2.new(w, h)
+	for _, c in { (switchC :: number) - 1, (switchC :: number) + 1 } do
+		sceneryTest.update(c * trackPerArt, h, 3, false, h * 0.45)
+		local deck = assert(testShown("cloudDeck"), "The deck is on screen at the switch")
+		local k = deck.Size.Y.Offset / deckSprite.h
+		local bottom = deck.Position.Y.Offset
+		-- Opaque between its domes (top 62 rows) and its hanging underside (bottom 30 rows).
+		assert(bottom - 30 * k >= h and bottom - (deckSprite.h - 62) * k <= 0, `The deck covers a {w}x{h} screen at c {c}`)
+	end
+end
+;(testRoot :: any).AbsoluteSize = roblox.Vector2.new(WIDTH, HEIGHT)
 for _, name in { "canopy", "mountains", "earth", "stars" } do
 	assert(SceneArt.sprites[name].atlas <= 2, `{name} stays in the uploaded atlases`)
 end

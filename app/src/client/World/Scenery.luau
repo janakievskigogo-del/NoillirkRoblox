@@ -6,8 +6,9 @@
 -- The camera height in art pixels is c = track pixels / TRACK_PER_ART. A plane's bottom edge sits at
 --   y = anchor + (c * f - o) * k
 -- where k is the integer art-pixel scale for this viewport and anchor = mascot line + GROUND * k.
--- Small pooled effects (fireflies, ripples, leaves, birds, smoke, windmill sails, the
--- valley train, aurora sway, twinkles, shooting stars) bring the planes to life. Everything is a
+-- Small pooled effects (fireflies, ripples, leaves, birds, smoke, windmill sails, the valley
+-- train and its steam, drifting balloons, aurora sway, twinkles, shooting stars) bring the planes to
+-- life. Everything is a
 -- pure function of (c, time), so a reset or a glide back down leaves nothing stray behind.
 
 local Screen = require(script.Parent.Parent.Screen)
@@ -33,6 +34,7 @@ type Entry = {
 	drift: number?,
 	special: string?,
 	sway: number?,
+	bob: number?,
 }
 type Layer = {
 	entry: Entry,
@@ -229,7 +231,7 @@ function Scenery.create(parent: Frame)
 
 	-- Child effects attached to every copy of a tiled plane (they scroll and tile with it).
 	local sailsAndSmoke: { { blade: ImageLabel?, puff: Frame?, phase: number, px: number, py: number } } = {}
-	local trains: { { label: ImageLabel, row: number, h: number } } = {}
+	local trains: { { label: ImageLabel, row: number, w: number, h: number, steam: { Frame } } } = {}
 	local ripples: { { frame: Frame, x: number, y: number, phase: number } } = {}
 	local meta = SceneArt.meta :: any
 
@@ -276,7 +278,18 @@ function Scenery.create(parent: Frame)
 				train.Name = "ValleyTrain"
 				train.Size = UDim2.fromScale(SPRITES.train.w / sprite.w, SPRITES.train.h / sprite.h)
 				train.Visible = true
-				table.insert(trains, { label = train, row = rail, h = sprite.h })
+				-- Soft steam puffs that leave the locomotive's stack and trail back over the carriages.
+				local steam = {}
+				for i = 1, 5 do
+					steam[i] = Screen.frame(copy, {
+						Name = "TrainSteam",
+						AnchorPoint = Vector2.new(0.5, 0.5),
+						BackgroundTransparency = 1,
+						BackgroundColor3 = Color3.fromHex(if i % 2 == 0 then "#F4EFF6" else "#FFFBF2"),
+						ZIndex = 2,
+					})
+				end
+				table.insert(trains, { label = train, row = rail, w = sprite.w, h = sprite.h, steam = steam })
 			end
 		elseif entry.sprite == "pond" then
 			local pond = meta.pondRipple or { x = 196, y = meta.pondGround + 50, rx = 110, ry = 26 }
@@ -381,7 +394,7 @@ function Scenery.create(parent: Frame)
 		leaves[i] = effect("Leaf", if i % 3 == 0 then "#A9E07A" elseif i % 3 == 1 then "#4BA54C" else "#74C25A", 92)
 	end
 	local birds: { { body: Effect, wings: { Frame } } } = {}
-	for i = 1, 3 do
+	for i = 1, 5 do
 		local body = effect("Bird", "#2E3048", 93)
 		local wings = {}
 		for side = -1, 1, 2 do
@@ -405,6 +418,21 @@ function Scenery.create(parent: Frame)
 	end
 	local meteor = effect("ShootingStar", "#F2FAFF", 7, NumberSequence.new(1, 0))
 	meteor.frame.Rotation = 22
+	-- Tiny high-altitude jets over the sunset cloud sea, each trailing a thin contrail that fades out.
+	local CONTRAIL = 10
+	local jets: { { body: Effect, tail: Effect, wing: Effect, trail: { Effect } } } = {}
+	for i = 1, 2 do
+		local trail = {}
+		for j = 1, CONTRAIL do
+			trail[j] = effect("Contrail", "#FFF4EC", 4)
+		end
+		jets[i] = {
+			body = effect("Jet", "#F4F5FA", 5),
+			tail = effect("JetTail", "#C9CCE0", 5),
+			wing = effect("JetWing", "#7E84A8", 5),
+			trail = trail,
+		}
+	end
 
 	-- Deterministic per-effect seeds.
 	local function seed(i: number, salt: number): number
@@ -432,11 +460,13 @@ function Scenery.create(parent: Frame)
 			leaf.frame.Rotation = math.sin(t * 2 + i) * 40
 			place(leaf, x, fall, if canopyWeight > 0 then 0.9 * canopyWeight else 0, 2 * k, k)
 		end
-		-- Small birds glide across the valley sky.
-		local valley = smooth((c - 400) / 80) * (1 - smooth((c - 880) / 80))
+		-- Small birds glide across the valley sky (250 - 900 m), two of them the other way.
+		-- They glide off into the cloud deck as it closes over the vale (~800 m).
+		local valley = smooth((c - 470) / 60) * (1 - smooth((c - 770) / 40))
 		for i, bird in birds do
-			local bx = (seed(i, 5) + t * (0.018 + i * 0.004)) % 1.2 - 0.1
-			local y = height * (0.12 + i * 0.07) + math.sin(t + i) * 4 * k
+			local speed = 0.014 + i * 0.003
+			local bx = (seed(i, 5) + t * (if i % 2 == 0 then -speed else speed)) % 1.2 - 0.1
+			local y = height * (0.1 + (i % 3) * 0.07 + seed(i, 9) * 0.05) + math.sin(t * 0.8 + i) * 4 * k
 			place(bird.body, width * bx, y, if valley > 0 then valley else 0, 2 * k, k)
 			if bird.body.frame.Visible then
 				local flap = math.floor(t * 6 + i) % 2
@@ -449,6 +479,25 @@ function Scenery.create(parent: Frame)
 				end
 			end
 		end
+		-- Small jets crossing high over the sunset cloud sea (1,100 - 8,000 m), one each way.
+		local jetZone = smooth((c - 880) / 40) * (1 - smooth((c - 1640) / 100))
+		for i, jet in jets do
+			local dir = if i == 1 then 1 else -1
+			local cycle = 26 + i * 9
+			local u = ((t + seed(i, 11) * cycle) % cycle) / cycle -- 0..1 across, then off screen
+			local span = width + 90 * k
+			local x = if dir > 0 then -45 * k + u * span else width + 45 * k - u * span
+			local y = height * (0.1 + i * 0.07) + math.round(math.sin(t * 0.13 + i) * 2) * k
+			local alpha = if jetZone > 0 then jetZone else 0
+			place(jet.body, x, y, alpha, 7 * k, k)
+			place(jet.tail, x - dir * 3 * k, y - k, alpha, k, k)
+			place(jet.wing, x, y + k, alpha, 2 * k, k)
+			for j, puff in jet.trail do
+				local fade = 1 - j / (CONTRAIL + 1)
+				place(puff, x - dir * (1 + j * 5) * k, y, alpha * fade * 0.7, 5 * k, k)
+			end
+		end
+
 		-- Twinkling stars and a shooting star in the stratosphere.
 		local space = smooth((c - 1600) / 400)
 		for i, star in twinkles do
@@ -483,9 +532,20 @@ function Scenery.create(parent: Frame)
 				puff.BackgroundTransparency = 0.25 + u * 0.75
 			end
 		end
+		local trainSprite = SPRITES.train
 		for _, train in trains do
 			local u = (t * 0.018) % 1.1 - 0.05
 			train.label.Position = UDim2.fromScale(u, (train.row + 1) / train.h)
+			-- Chuff: puffs leave the stack (sprite x 15.5) in a steady beat, drift back and up, swell and fade.
+			local stackX = u + 15.5 / train.w
+			local stackY = (train.row + 1 - trainSprite.h) / train.h
+			for i, puff in train.steam do
+				local beat = (t * 0.9 + i / #train.steam) % 1
+				local s = math.max(1, math.round((1 + beat * 2.6) * k))
+				puff.Position = UDim2.new(stackX, -(beat * 9 + math.sin(beat * 5 + i)) * k, stackY, -(1 + beat * 6) * k)
+				puff.Size = UDim2.fromOffset(s, s)
+				puff.BackgroundTransparency = 0.15 + beat * 0.85
+			end
 		end
 		for _, ripple in ripples do
 			local u = (t * 0.35 + ripple.phase) % 1
@@ -514,6 +574,10 @@ function Scenery.create(parent: Frame)
 			bottom = 0
 		else
 			bottom = anchor + (c * entry.f - entry.o) * k
+		end
+		if entry.bob then
+			-- A slow float (hot-air balloons): up to 2 art px, whole pixels only.
+			bottom += math.round(math.sin(t * 0.55 + entry.bob * 2) * 2) * k
 		end
 		bottom = math.round(bottom)
 		if alpha <= 0 or (entry.special ~= "stars" and (bottom <= 0 or bottom - h >= height)) then

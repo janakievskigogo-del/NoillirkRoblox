@@ -13,6 +13,7 @@
 
 local Screen = require(script.Parent.Parent.Screen)
 local SceneArt = require(script.Parent.SceneArt)
+local UpperSky = require(script.Parent.UpperSky)
 
 local TRACK_PER_ART: number = SceneArt.TRACK_PER_ART
 local GROUND: number = SceneArt.GROUND
@@ -221,6 +222,8 @@ function Scenery.create(parent: Frame)
 	end
 	sunsetGradient.Parent = sunset
 	local sunsetAlpha = -1
+	-- Above 8,000 m the upper sky takes over the gradient from exactly the colour the art leaves there.
+	local upper = UpperSky.create(root, sample(SKY, UpperSky.START, 1), sample(SKY, UpperSky.START, 2))
 
 	local planes = Screen.frame(root, { Name = "Planes", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
 	local fx = Screen.frame(root, { Name = "Effects", Size = UDim2.fromScale(1, 1), ZIndex = 3 })
@@ -236,7 +239,13 @@ function Scenery.create(parent: Frame)
 	local meta = SceneArt.meta :: any
 
 	local layers: { Layer } = {}
-	for _, entry in LAYOUT do
+	for _, source in LAYOUT do
+		local entry = source
+		local show = UpperSky.SHOW[entry.sprite]
+		if show then
+			entry = table.clone(entry)
+			entry.show = show
+		end
 		local sprite = SPRITES[entry.sprite]
 		local layer: Layer = { entry = entry, sprite = sprite, copies = {}, used = 0, alpha = -1, tint = nil }
 		local hubs = meta.hubs and meta.hubs[entry.sprite]
@@ -692,7 +701,12 @@ function Scenery.create(parent: Frame)
 		currentC = c
 		local anchor = (center or height * 0.45) + GROUND * k
 
-		local top, bottom = sample(SKY, c, 1), sample(SKY, c, 2)
+		local top, bottom
+		if c > UpperSky.START then
+			top, bottom = upper.sky(c)
+		else
+			top, bottom = sample(SKY, c, 1), sample(SKY, c, 2)
+		end
 		if top ~= skyTop or bottom ~= skyBottom then
 			skyTop, skyBottom = top, bottom
 			skyGradient.Color = ColorSequence.new(top, bottom)
@@ -707,6 +721,7 @@ function Scenery.create(parent: Frame)
 			updateLayer(layer, width, height, anchor, c, motionTime)
 		end
 		updateEffects(width, height, anchor, c, motionTime)
+		upper.update(width, height, c, motionTime, k)
 	end
 
 	return {

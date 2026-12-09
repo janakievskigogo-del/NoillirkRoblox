@@ -12,6 +12,7 @@ local Remotes = require(Shared.Remotes)
 local Prompts = require(game:GetService("ServerStorage").Prompts)
 local Scoring = require(Shared.Scoring)
 local AltitudeCurve = require(Shared.AltitudeCurve)
+local Scenic = require(Shared.Scenic)
 local Percentile = require(Shared.Percentile)
 local FuzzyMatcher = require(Shared.FuzzyMatcher)
 local RunSettings = require(Shared.RunSettings)
@@ -569,6 +570,9 @@ local function grantMilestones(player: Player, state: State, previousAltitude: n
 	end
 end
 
+-- Session clock of each player's first climb, for the new-player scenic window (weak keys: no cleanup).
+local firstClimb: { [Player]: number } = setmetatable({}, { __mode = "k" }) :: any
+
 local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, state: State): boolean
 	local scoring: Scoring.Mode = room.settings.scoring
 	local rank, count = state.rank, #prompt.answers
@@ -602,6 +606,17 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 			math.max(0, Config.MaxAltitude - state.altitude)
 		)
 		else 0
+	-- Scenic landing: lift the resting altitude off biome seams (and, in a new player's first 15
+	-- minutes, into a nearby showcase view). Upward only; Ranked and Daily stay untouched for fairness.
+	if lift > 0 and not room.ranked and not room.daily then
+		local profile = DataService.get(player)
+		firstClimb[player] = firstClimb[player] or os.clock()
+		local newPlayer = profile ~= nil
+			and profile.daysPlayed <= 1
+			and os.clock() - firstClimb[player] < Scenic.NEW_PLAYER_SECONDS
+		local rest = Scenic.rest(state.altitude, state.altitude + lift, newPlayer)
+		lift = math.min(rest - state.altitude, math.max(0, Config.MaxAltitude - state.altitude))
+	end
 	local passed = state.action == "pass" or state.action == "skip"
 	local top = rank ~= nil and rank == (if scoring == "Crowd" then 1 else count)
 	local outcome = if top then "top" elseif rank then "board" elseif passed then "passed" else "timeout"

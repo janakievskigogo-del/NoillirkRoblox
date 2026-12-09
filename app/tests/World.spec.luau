@@ -11,6 +11,7 @@ local WORLD_MODULES = {
 	"Planes",
 	"Weather",
 	"WorldAnimator",
+	"UpperSky",
 	"Scenery",
 	"Gates",
 }
@@ -66,7 +67,11 @@ local services: { [string]: any } = {
 			return shared
 		end,
 	},
-	GuiService = {},
+	GuiService = {
+		GetGuiInset = function()
+			return roblox.Vector2.new(0, 58), roblox.Vector2.new(0, 0)
+		end,
+	},
 	UserInputService = {},
 	RunService = {
 		RenderStepped = {
@@ -253,7 +258,8 @@ local zones = {
 	{ altitude = 1100, planes = { "summits", "horizonPeaks", "seaGlow", "seaPath", "seaFront", "mtBeams", "cloudDeck" } },
 	{ altitude = 2500, planes = { "summits", "horizonPeaks", "seaGlow", "seaPath", "seaFront", "mtBeams" } },
 	{ altitude = 5000, planes = { "summits", "horizonPeaks", "seaGlow", "seaPath" } },
-	{ altitude = 25000, planes = { "earth", "stars", "auroraA" } },
+	{ altitude = 13000, planes = { "earth", "stars", "auroraA", "auroraB" } },
+	{ altitude = 25000, planes = { "earth", "stars" } },
 }
 local sceneryTest = modules.Scenery.create(parent)
 local testRoot = assert(parent:FindFirstChild("Scenery")) :: Frame
@@ -286,6 +292,9 @@ for _, zone in zones do
 		for _, name in { "peaks", "farPeaks", "seaFar", "seaMid", "seaNear" } do
 			assert(not testShown(name), `The retired {name} is not drawn at {zone.altitude} m`)
 		end
+	end
+	if zone.altitude < 11300 or zone.altitude > 15300 then
+		assert(not testShown("auroraA") and not testShown("auroraB"), `Aurora stays in the 11.5 - 15 km window ({zone.altitude} m)`)
 	end
 	if zone.altitude >= 2500 then
 		assert(not testShown("cloudDeck"), `The cloud deck has sunk away by {zone.altitude} m`)

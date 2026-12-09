@@ -1,5 +1,6 @@
 --!strict
 
+local GuiService = game:GetService("GuiService")
 local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
 local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
 local Screen = require(script.Parent.Screen)
@@ -142,6 +143,26 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		sparks[i] = spark
 	end
 	local burstTime = math.huge
+	-- Zone callout: the new biome's name fades in top-left (below the Roblox top bar and the HUD row)
+	-- for ~2 s whenever a live ascent crosses into it.
+	local callout = Screen.label(world, "", {
+		Name = "ZoneCallout",
+		AnchorPoint = Vector2.new(0, 0),
+		AutomaticSize = Enum.AutomaticSize.X,
+		Size = UDim2.fromOffset(0, 22),
+		TextScaled = false,
+		TextSize = 22,
+		Font = Theme.Title,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextColor3 = Color3.new(1, 1, 1),
+		TextStrokeColor3 = Color3.fromHex("#16192E"),
+		TextTransparency = 1,
+		TextStrokeTransparency = 1,
+		Visible = false,
+		ZIndex = 6,
+	})
+	local CALLOUT_IN, CALLOUT_HOLD, CALLOUT_OUT = 0.35, 1.7, 0.6
+	local calloutTime = math.huge
 	local gates = Gates.create(track, FLOOR_PADDING)
 
 	-- Ascent state: one delta-time glide per climb in track-pixel space (so the scroll speed is exactly
@@ -192,6 +213,12 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		if summit ~= atSummit or index ~= bandIndex then
 			bandIndex = index
 			bandLabel.Text = if summit then "Moon Gate" else Bands.list[index].name
+			if climbing and gateCrossing and altitude > previous then
+				callout.Text = string.upper(bandLabel.Text)
+				local inset = GuiService:GetGuiInset()
+				callout.Position = UDim2.fromOffset(math.max(inset.X, 12) + 4, inset.Y + 56)
+				calloutTime = 0
+			end
 			atSummit = summit
 			if summit and previous < Config.MaxAltitude and gateCrossing and not reduced then
 				burstTime = 0
@@ -217,6 +244,16 @@ function World.create(parent: Instance, render: (number, number, number, number,
 				spark.Rotation = i * 31 + burstTime * 90
 				spark.BackgroundTransparency = math.min(1, burstTime / 2.5)
 			end
+		end
+		if calloutTime < CALLOUT_IN + CALLOUT_HOLD + CALLOUT_OUT then
+			calloutTime += dt
+			local alpha = if reduced
+				then (if calloutTime < CALLOUT_IN + CALLOUT_HOLD + CALLOUT_OUT then 1 else 0)
+				else math.min(calloutTime / CALLOUT_IN, (CALLOUT_IN + CALLOUT_HOLD + CALLOUT_OUT - calloutTime) / CALLOUT_OUT, 1)
+			alpha = math.clamp(alpha, 0, 1)
+			callout.Visible = alpha > 0
+			callout.TextTransparency = 1 - alpha
+			callout.TextStrokeTransparency = 1 - alpha * 0.6
 		end
 		center += (centerTarget - center) * (if reduced then 1 else 1 - math.exp(-dt * 9))
 		-- The mascot's climb pose follows the tier's rush, not metres per second (which grow with height).
@@ -282,6 +319,8 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			for _, spark in sparks do
 				spark.Visible = false
 			end
+			calloutTime = math.huge
+			callout.Visible = false
 			dimFrom, dimTo, dimElapsed = 1, 1, 0
 			backdrop.BackgroundTransparency = 1
 			backdrop.Visible = false

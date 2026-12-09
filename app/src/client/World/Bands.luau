@@ -45,6 +45,9 @@ Bands.list = {
 	{ name = "Cloudharbor", first = 1000, pixelsPerMeter = 0.196, bottom = "#B9C7D2", top = "#86B6D0" },
 	{ name = "Frostspire", first = 5000, pixelsPerMeter = 0.333, bottom = "#9FC0D3", top = "#566B8C" },
 	{ name = "Stormreach", first = 8000, pixelsPerMeter = 0.108, bottom = "#5B6E8C", top = "#31344D" },
+	-- Same slope as Stormreach, so these split it for callouts without moving any track pixel.
+	{ name = "Aurora Veil", first = 11500, pixelsPerMeter = 0.108, bottom = "#31344D", top = "#24285A" },
+	{ name = "Velvet Deep", first = 15000, pixelsPerMeter = 0.108, bottom = "#24285A", top = "#16192E" },
 	{ name = "Starwake", first = 19000, pixelsPerMeter = 0.095, bottom = "#34354D", top = "#16192E" },
 	{ name = "Stratoveil", first = 20000, pixelsPerMeter = 0.0257, bottom = "#23417D", top = "#514277" },
 	{ name = "Lunar Reach", first = 50000, pixelsPerMeter = 0.0233, bottom = "#514277", top = "#262C50" },

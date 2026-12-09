@@ -104,11 +104,68 @@ local function quantize(alpha: number): number
 	return math.round(math.clamp(alpha, 0, 1) * 48) / 48
 end
 
+-- An atlas without an uploaded asset ID is rebuilt once from AtlasPixels (zstd RGBA) into an
+-- EditableImage shared by every plane that uses it (needs Experience Settings > Security > Allow
+-- Mesh / Image APIs). false = unavailable, which leaves those planes blank instead of erroring.
+local embedded: { [number]: any } = {}
+local function embeddedAtlas(index: number): any
+	local cached = embedded[index]
+	if cached ~= nil then
+		return cached or nil
+	end
+	embedded[index] = false
+	local ok, result = pcall(function()
+		local source = script.Parent:FindFirstChild("AtlasPixels")
+		if not source then
+			return nil
+		end
+		local data = (require(source) :: any)[index]
+		if not data then
+			return nil
+		end
+		local size = Vector2.new(data.w, data.h)
+		local editable = game:GetService("AssetService"):CreateEditableImage({ Size = size })
+		-- Probe with one pixel before decoding megabytes: writes fail while the API is not allowed.
+		local allowed = pcall(function()
+			editable:WritePixelsBuffer(Vector2.zero, Vector2.one, buffer.create(4))
+		end)
+		if not allowed then
+			editable:Destroy()
+			return nil
+		end
+		local encoding = game:GetService("EncodingService")
+		local packed = encoding:Base64Decode(buffer.fromstring(data.zstd))
+		local pixels = encoding:DecompressBuffer(packed, Enum.CompressionAlgorithm.Zstd)
+		assert(buffer.len(pixels) == data.bytes, "AtlasPixels size mismatch")
+		editable:WritePixelsBuffer(Vector2.zero, size, pixels)
+		return Content.fromObject(editable)
+	end)
+	if ok and result then
+		embedded[index] = result
+		return result
+	end
+	return nil
+end
+
 local function image(parent: Instance, sprite: Sprite, z: number): ImageLabel
 	local label = Instance.new("ImageLabel")
 	label.BackgroundTransparency = 1
 	label.BorderSizePixel = 0
-	label.Image = (SceneArt.atlases :: { string })[sprite.atlas] or ""
+	local id = (SceneArt.atlases :: { string })[sprite.atlas] or ""
+	local studio = select(2, pcall(function()
+		return game:GetService("RunService"):IsStudio()
+	end)) == true
+	local localAtlas = ((SceneArt :: any).localAtlases or {})[sprite.atlas] or ""
+	-- Studio playtests read a not-yet-uploaded atlas straight from Studio's content folder (probing
+	-- EditableImage there logs a warning while the API is disabled); live servers use AtlasPixels.
+	local content = if id == "" and not (studio and localAtlas ~= "") then embeddedAtlas(sprite.atlas) else nil
+	if content then
+		label.ImageContent = content
+	elseif id == "" and studio then
+		label.Image = localAtlas
+	else
+		label.Image = id
+	end
 	label.ImageRectOffset = Vector2.new(sprite.x, sprite.y)
 	label.ImageRectSize = Vector2.new(sprite.w, sprite.h)
 	label.ResampleMode = Enum.ResamplerMode.Pixelated
@@ -222,6 +279,7 @@ function Scenery.create(parent: Frame)
 				table.insert(trains, { label = train, row = rail, h = sprite.h })
 			end
 		elseif entry.sprite == "pond" then
+			local pond = meta.pondRipple or { x = 196, y = meta.pondGround + 50, rx = 110, ry = 26 }
 			layer.attach = function(copy)
 				local random = Random.new(31)
 				for i = 1, 6 do
@@ -236,8 +294,8 @@ function Scenery.create(parent: Frame)
 					})
 					table.insert(ripples, {
 						frame = ripple,
-						x = (196 + math.cos(angle) * 110 * radius) / sprite.w,
-						y = (meta.pondGround + 50 + math.sin(angle) * 26 * radius) / sprite.h,
+						x = (pond.x + math.cos(angle) * pond.rx * radius) / sprite.w,
+						y = (pond.y + math.sin(angle) * pond.ry * radius) / sprite.h,
 						phase = i / 6,
 					})
 				end

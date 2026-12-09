@@ -78,6 +78,7 @@ local jobId = if game.JobId ~= "" then game.JobId else HttpService:GenerateGUID(
 local lockLifetime = 30 * 60
 local RETIRED_MASCOTS: { [string]: { price: number, rarity: string } } = {
 	PaperPlane = { price = 25000, rarity = "KITE" },
+	FlyingSquirrel = { price = 15000, rarity = "TREETOP" },
 }
 
 local function numberOr(value: any, fallback: number): number

@@ -7,11 +7,13 @@
 // A layer bottom sits at screen y = anchor + c * f - o, where anchor = mascot line + GROUND.
 "use strict";
 const fs = require("fs");
+const zlib = require("zlib");
 const path = require("path");
 const A = require("./art");
 const Lobby = require("./lobby");
 const Village = require("./village");
 const Mountains = require("./mountains");
+const Forest = require("./forest");
 const { Img, hex, pick } = require("./raster");
 
 const APP = path.join(__dirname, "..", "..");
@@ -71,17 +73,17 @@ meta.pondGround = A.POND.GL;
 // ---------- Fernhollow lobby (atlas3) ----------
 const BASE_SPRITES = new Set(Object.keys(sprites));
 add("pond", Lobby.glade());
-add("farTrunks", Lobby.farTrees());
-add("midTrunks", Lobby.midTrees());
-add("shaftL", Lobby.barkShaft(60, 370));
-add("rootL", Lobby.gnarlRoot(150, 112, 370));
-add("boughL", Lobby.bough(170, 100));
+add("shaftL", Lobby.barkShaft(96, 370));
+add("rootL", Lobby.rootLeft(150, 112, 370));
+add("boughL", Lobby.bough(150, 104));
 add("shaftR", sprites.shaftL.mirror());
-add("rootR", sprites.rootL.mirror());
+add("rootR", Lobby.rootRight(150, 112, 370));
 add("boughR", sprites.boughL.mirror());
-add("mist", Lobby.mist(240, 150));
-add("sunbeamA", Lobby.sunbeams(400, 210, [[141, 14, 0.2], [321, 20, 0.19], [250, 6, 0.16]]));
-add("sunbeamB", Lobby.sunbeams(400, 210, [[196, 10, 0.18], [376, 13, 0.2], [92, 8, 0.15]]));
+add("mist", Lobby.mist(400, 160));
+// Soft golden-cream beams (12-16 % peak opacity) that shimmer slowly out of step.
+add("sunbeamA", Lobby.sunbeams(400, 210, [[141, 14, 0.15], [321, 20, 0.14], [250, 6, 0.12]]));
+add("sunbeamB", Lobby.sunbeams(400, 210, [[196, 10, 0.14], [376, 13, 0.16], [92, 8, 0.12]]));
+meta.pondRipple = Lobby.POND_RIPPLE;
 // ---------- Quilted Vale village (atlas4) ----------
 const LOBBY_SPRITES = new Set(Object.keys(sprites).filter((n) => !BASE_SPRITES.has(n)));
 {
@@ -107,6 +109,20 @@ add("seaFar", Mountains.seaFar());
 add("seaMid", Mountains.seaMid());
 add("seaNear", Mountains.seaNear());
 add("mtBeams", Mountains.mtBeams(400, 170));
+// ---------- Timber Hall / Leafcrown towering forest (atlas6) ----------
+const MOUNTAIN_SPRITES = new Set(Object.keys(sprites).filter((n) => !BASE_SPRITES.has(n) && !LOBBY_SPRITES.has(n) && !VILLAGE_SPRITES.has(n)));
+add("deepWoods", Forest.deepWoods(400, 340));
+add("farTrunks", Forest.farTrees());
+add("midTrunks", Forest.midTrees());
+add("sideBoughL", Forest.sideBough());
+add("sideBoughR", sprites.sideBoughL.mirror());
+// Faint golden beams slanting through the trunks all the way up the climb.
+{
+	const hem = Forest.canopyHem(sprites.canopy, A.P);
+	add("canopyHemTop", hem.top);
+	add("canopyHemBottom", hem.bottom);
+}
+add("climbBeams", Lobby.sunbeams(400, 230, [[70, 12, 0.1], [170, 20, 0.13], [262, 14, 0.11], [372, 22, 0.13]]));
 
 // ---------- layout ----------
 // f: parallax; o: art px of the sprite bottom above the anchor when c = 0; ax: horizontal anchor
@@ -114,15 +130,17 @@ add("mtBeams", Mountains.mtBeams(400, 170));
 // out0, out1] camera range for fading; tint: colour track; z: draw order.
 const L = [];
 const layer = (sprite, f, o, opts = {}) => L.push({ sprite, f, o, ax: 0.5, x: 0, z: 1, ...opts });
-// Forest (0 – 100 m)
-layer("farTrunks", 0.45, 0, { tile: true, z: 2 });
-layer("farTop", 0.45, 130, { tile: true, z: 2 });
-layer("farBase", 0.45, -30, { tile: true, z: 2, x: 40 });
-layer("midTrunks", 0.7, 0, { tile: true, z: 3, x: 70 });
-layer("midTop", 0.7, 230, { tile: true, z: 3, x: 20 });
-layer("midBase", 0.7, -25, { tile: true, z: 3 });
-// Warm emerald-gold mist softens the trees behind the pet; it lifts as the climb begins.
-layer("mist", 0.7, -6, { z: 3.5, show: [-2, -1, 60, 120] });
+// Forest (0 – 450 m): three receding rows of towering trees, 400 px wide and centred (k keeps every
+// view <= 400 art px wide). Their trunks rise far above the screen, so the lobby shows their feet and
+// the climb passes their branches; an opaque misty backdrop replaces the bare sky. All three fade out
+// under the canopy before the Quilted Vale is fully open (~470 m), so village frames never change.
+layer("deepWoods", 0.28, -60, { z: 1.8, show: [-2, -1, 400, 468] });
+layer("farTrunks", 0.45, 0, { z: 2, show: [-2, -1, 410, 468] });
+layer("midTrunks", 0.7, 0, { z: 3, show: [-2, -1, 420, 468] });
+layer("climbBeams", 0.03, -75, { z: 3.6, sway: 1.4, show: [40, 110, 380, 450] });
+// Pastel mint/sage mist lightens the clearing behind the title and pet (between the far and mid rows,
+// so the near trees stay rich while the deeper ones dissolve); it lifts as the climb begins.
+layer("mist", 0.7, -6, { z: 2.5, show: [-2, -1, 60, 120] });
 // Valley backdrop sits behind the canopy and ridge.
 layer("hillsFar", 0.5, 343, { tile: true, z: 4.8, tint: "valley", show: [380, 470, 780, 850] });
 // Quilted Vale: a centred valley (river, bridge, terraces), high windmill ridges at the sides and the
@@ -139,6 +157,12 @@ layer("valeBeams", 0.5, 250, { z: 6.8, sway: 1.7, show: [440, 520, 850, 950] });
 // screen at ~480 m; the main canopy below climbs at the forest's speed.
 layer("canopy", 0.85, 291, { tile: true, x: 160, z: 6.9 });
 layer("canopy", 1, 330, { tile: true, z: 7 });
+// Hems over each canopy row's ruled core edges while climbing; gone before the village view (~470 m).
+for (const [f, o, x, z] of [[0.85, 291, 160, 6.91], [1, 330, 0, 7.01]]) {
+	const H = Forest.HEM;
+	layer("canopyHemTop", f, o + (180 - H.top.y0 - H.top.h), { tile: true, x, z, show: [-2, -1, 450, 469] });
+	layer("canopyHemBottom", f, o + (180 - H.bottom.y0 - H.bottom.h), { tile: true, x, z, show: [-2, -1, 450, 469] });
+}
 layer("pond", 1, -(A.POND.h - A.POND.GL), { z: 8 });
 // Diagonal sunbeams over the glade, shimmering slowly out of step (sway modulates alpha).
 layer("sunbeamA", 0.85, -40, { z: 8.5, sway: 1, show: [-2, -1, 50, 90] });
@@ -147,11 +171,16 @@ layer("sunbeamB", 0.85, -40, { z: 8.5, sway: 2.6, show: [-2, -1, 50, 90] });
 layer("rootL", 1.25, -82, { ax: 0, x: -14, z: 20 });
 layer("shaftL", 1.25, 30, { ax: 0, x: -14, z: 20 });
 layer("leavesL", 1.25, 372, { ax: 0, x: -40, z: 21 });
-layer("boughL", 1.25, 44, { ax: 0, x: -14, z: 21 });
+layer("boughL", 1.25, 40, { ax: 0, x: -14, z: 21 });
 layer("rootR", 1.25, -82, { ax: 1, x: 14, z: 20 });
 layer("shaftR", 1.25, 30, { ax: 1, x: 14, z: 20 });
 layer("leavesR", 1.25, 372, { ax: 1, x: 40, z: 21 });
-layer("boughR", 1.25, 44, { ax: 1, x: 14, z: 21 });
+layer("boughR", 1.25, 40, { ax: 1, x: 14, z: 21 });
+// Open boughs reaching in from the framing trunks at staggered heights up the climb (sides only).
+layer("sideBoughL", 1.25, 165, { ax: 0, x: 40, z: 20.5, show: [-2, -1, 420, 468] });
+layer("sideBoughR", 1.25, 222, { ax: 1, x: -40, z: 20.5, show: [-2, -1, 420, 468] });
+layer("sideBoughL", 1.25, 286, { ax: 0, x: 40, z: 20.5, show: [-2, -1, 420, 468] });
+layer("sideBoughR", 1.25, 338, { ax: 1, x: -40, z: 20.5, show: [-2, -1, 420, 468] });
 // Mountains (1,000 – 8,000 m) grounded behind cloud banks.
 // The Village's backdrop range and cloud banks hand over to the sunset mountains at ~1,000 m.
 layer("mountains", 0.15, 42, { tile: true, z: 4, x: 60, tint: "peaks", show: [380, 520, 780, 850] });
@@ -222,7 +251,8 @@ const groups = [
 	Object.keys(sprites).filter((n) => BASE_SPRITES.has(n)),
 	Object.keys(sprites).filter((n) => LOBBY_SPRITES.has(n)),
 	Object.keys(sprites).filter((n) => VILLAGE_SPRITES.has(n)),
-	Object.keys(sprites).filter((n) => !BASE_SPRITES.has(n) && !LOBBY_SPRITES.has(n) && !VILLAGE_SPRITES.has(n)),
+	Object.keys(sprites).filter((n) => MOUNTAIN_SPRITES.has(n)),
+	Object.keys(sprites).filter((n) => !BASE_SPRITES.has(n) && !LOBBY_SPRITES.has(n) && !VILLAGE_SPRITES.has(n) && !MOUNTAIN_SPRITES.has(n)),
 ];
 for (const group of groups) {
 const first = atlases.length;
@@ -380,6 +410,31 @@ const lua = (v, ind = "") => {
 	if (typeof v === "number") return Number.isInteger(v) ? String(v) : String(Math.round(v * 1000) / 1000);
 	return String(v);
 };
+// Atlases without an uploaded ID ship their pixels in a generated ModuleScript (zstd + base64), so
+// Studio playtests render them through an EditableImage before anyone uploads the PNG. Once the PNG is
+// uploaded and its ID is in assets.json, the atlas drops out of AtlasPixels automatically.
+{
+	const NL = "\n";
+	const embed = [];
+	atlasImgs.forEach((img, i) => {
+		if (ids["atlas" + (i + 1)]) return;
+		const px = Buffer.from(img.d);
+		for (let k = 0; k < px.length; k += 4) if (px[k + 3] === 0) px[k] = px[k + 1] = px[k + 2] = 0;
+		const Z = zlib.constants;
+		const z = zlib.zstdCompressSync(px, { params: { [Z.ZSTD_c_compressionLevel]: 19, [Z.ZSTD_c_contentSizeFlag]: 1 }, pledgedSrcSize: px.length });
+		const b64 = z.toString("base64");
+		const parts = [];
+		for (let k = 0; k < b64.length; k += 4000) parts.push('\t\t\t"' + b64.slice(k, k + 4000) + '",');
+		embed.push(["\t[" + (i + 1) + "] = {", "\t\tw = " + img.w + ",", "\t\th = " + img.h + ",", "\t\tbytes = " + px.length + ",", "\t\tzstd = table.concat({", ...parts, "\t\t}),", "\t},"].join(NL));
+	});
+	const head = [
+		"--!strict",
+		"-- GENERATED by tools/world_art/gen.js — do not edit by hand.",
+		"-- RGBA pixels (zstd, base64) of every atlas that has no uploaded asset ID yet; Scenery turns them into",
+		"-- EditableImages. Published places need Game Settings > Security > Allow Mesh / Image APIs for that.",
+	];
+	fs.writeFileSync(path.join(APP, "src", "client", "World", "AtlasPixels.luau"), [...head, "", "return {", ...embed, "}", ""].join(NL));
+}
 const out = [];
 out.push("--!strict");
 out.push("-- GENERATED by tools/world_art/gen.js — do not edit by hand. Atlases live in assets/world/.");
@@ -389,6 +444,14 @@ out.push("return {");
 out.push(`\tTRACK_PER_ART = ${TRACK_PER_ART},`);
 out.push(`\tGROUND = ${GROUND},`);
 out.push(`\tatlases = ${lua(atlasImgs.map((_, i) => ids[`atlas${i + 1}`] || ""))},`);
+// Studio-only bridge for an atlas without an uploaded ID: its PNG copied into Studio's content folder
+// (content/textures/noillirk/), named by content hash so Studio never serves a stale cached copy.
+const localAtlas = (img, i) => {
+	if (ids[`atlas${i + 1}`]) return "";
+	const hash = require("crypto").createHash("sha256").update(img.png()).digest("hex").slice(0, 10);
+	return `rbxasset://textures/noillirk/atlas${i + 1}-${hash}.png`;
+};
+out.push(`\tlocalAtlases = ${lua(atlasImgs.map(localAtlas))},`);
 out.push("\tsprites = {");
 for (const name of Object.keys(sprites).filter((n) => !n.endsWith("_v1"))) out.push(`\t\t${name} = ${lua({ ...rects[name], atlas: rects[name].atlas + 1 })},`);
 out.push("\t},");

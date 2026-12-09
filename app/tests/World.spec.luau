@@ -242,8 +242,9 @@ for _, landmark in require("../src/shared/Landmarks") :: any do
 end
 assert(village == Bands.list[Bands.index(450)].first, "Ruler's Village landmark matches the pill")
 local zones = {
-	{ altitude = 0, planes = { "pond", "farTrunks", "midTrunks", "rootL", "boughL", "boughR", "mist", "sunbeamA", "sunbeamB" } },
-	{ altitude = 100, planes = { "canopy" } },
+	{ altitude = 0, planes = { "pond", "deepWoods", "farTrunks", "midTrunks", "rootL", "boughL", "boughR", "mist", "sunbeamA", "sunbeamB" } },
+	{ altitude = 20, planes = { "deepWoods", "farTrunks", "midTrunks", "sideBoughL", "sideBoughR", "climbBeams" } },
+	{ altitude = 100, planes = { "canopy", "canopyHemBottom", "deepWoods", "midTrunks" } },
 	{ altitude = 250, planes = { "canopy", "canopyCore", "vale", "ledges" } },
 	{ altitude = 450, planes = { "vale", "sideRidges", "ledges", "valeBeams" } },
 	{ altitude = 1020, planes = { "peaks", "farPeaks", "seaFar", "seaMid", "seaNear", "mtBeams" } },
@@ -302,9 +303,35 @@ for i = 2, #depthOrder do
 	assert(lift(depthOrder[i]) > lift(depthOrder[i - 1]), `{depthOrder[i]} parallaxes faster than {depthOrder[i - 1]}`)
 end
 -- Lobby art lives in its own atlas so the uploaded higher-zone atlases never change.
-for _, name in { "pond", "farTrunks", "midTrunks", "rootL", "shaftL", "boughL", "mist", "sunbeamA" } do
+for _, name in { "pond", "rootL", "rootR", "shaftL", "boughL", "mist", "sunbeamA" } do
 	assert(SceneArt.sprites[name].atlas == 3, `{name} is Fernhollow lobby art (atlas3)`)
 end
+-- The towering climb forest has its own atlas too, and none of it lingers into the village view.
+for _, name in { "deepWoods", "farTrunks", "midTrunks", "sideBoughL", "sideBoughR", "canopyHemTop", "canopyHemBottom", "climbBeams" } do
+	assert(SceneArt.sprites[name].atlas == 6, `{name} is Timber Hall / Leafcrown forest art (atlas6)`)
+end
+for _, entry in SceneArt.layout do
+	if SceneArt.sprites[entry.sprite].atlas == 6 then
+		assert(entry.show and entry.show[4] < 470, `{entry.sprite} has faded out before the Quilted Vale opens`)
+	end
+end
+-- The lobby boughs part at the centre (no leaf bar across the screen when the climb begins).
+assert(SceneArt.sprites.boughL.w <= 150 and SceneArt.sprites.crownTop == nil, "Side boughs stop well short of the centre")
+-- An atlas without an uploaded ID still renders: AtlasPixels embeds its pixels and SceneArt names
+-- the Studio-local copy; once an ID exists, neither fallback is shipped for it.
+local atlasPixels = luau.load(fs.readFile("src/client/World/AtlasPixels.luau"))()
+for index, id in SceneArt.atlases do
+	local embeddedPixels = atlasPixels[index]
+	if id == "" then
+		assert(embeddedPixels and embeddedPixels.bytes == embeddedPixels.w * embeddedPixels.h * 4, `atlas{index} pixels are embedded`)
+		assert(string.find(SceneArt.localAtlases[index], `^rbxasset://textures/noillirk/atlas{index}%-`), `atlas{index} has a Studio-local copy`)
+	else
+		assert(embeddedPixels == nil and SceneArt.localAtlases[index] == "", `atlas{index} uses only its uploaded ID`)
+	end
+end
+-- The lobby's pond ripples stay inside the redrawn pond.
+local ripple = SceneArt.meta.pondRipple
+assert(ripple.x - ripple.rx > 130 and ripple.x + ripple.rx < 300 and ripple.y + ripple.ry < SceneArt.sprites.pond.h, "Pond ripples sit on the water")
 for _, name in { "vale", "sideRidges", "ledges", "valeBeams", "blades", "train" } do
 	assert(SceneArt.sprites[name].atlas == 4, `{name} is Quilted Vale village art (atlas4)`)
 end

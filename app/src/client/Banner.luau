@@ -1003,7 +1003,6 @@ local function drawBattle(art: Frame, mallet: Frame?): (number) -> ()
 		{ rows = { "..b....", ".bbbb..", "bbwbbb.", ".bbbb..", "..w.w.." }, color = "#58C4EE" }, -- sneaker-shark
 		{ rows = { "..bbb..", ".bbkbbb", "bbbbbbs", "..bsb..", ".ss.ss." }, color = "#87B65A" }, -- bomber-croc
 		{ rows = { ".www...", ".bbbw..", ".bbw...", "..w....", ".s.s..." }, color = "#CA865C" }, -- ballerina coffee-cup
-		{ rows = { "..bb...", "b.b.b..", "bbbbb..", "..bb...", ".wwww.." }, color = "#38B78C" }, -- cactus-in-shoes
 	}
 	local palette = {
 		w = Color3.fromHex("#FFF1D2"),
@@ -1043,7 +1042,7 @@ local function drawBattle(art: Frame, mallet: Frame?): (number) -> ()
 		sparks[i] = spark
 	end
 	return function(clock)
-		local strike = clock * Kit.drumFrequency - Kit.drumStrikePhase
+		local strike = clock * Kit.tungFrequency - Kit.tungStrikePhase
 		local since = strike % 1
 		local contactX = 40
 		local reach = math.max(64, art.AbsoluteSize.X)
@@ -1511,7 +1510,7 @@ function Banner.create(parent: Instance, mascotId: string, name: string, props: 
 		poseScene = drawBattle(art, if handle and handle:IsA("Frame") then handle else nil)
 	end
 	if poseScene then
-		poseScene(if tung then Kit.drumStrikePhase / Kit.drumFrequency else 0)
+		poseScene(if tung then Kit.tungStrikePhase / Kit.tungFrequency else 0)
 	end
 	track({
 		plate = plate,

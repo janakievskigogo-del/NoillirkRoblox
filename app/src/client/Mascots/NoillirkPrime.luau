@@ -393,19 +393,98 @@ end
 
 local function bodyPainter(model: Frame, slices: { Slice }): (() -> (), (Vector2) -> number)
 	local layer = Screen.frame(model, { Name = "BodyArt", ZIndex = 2, Size = UDim2.fromOffset(1, 1) })
-	local strips: { { frame: Frame, gradient: UIGradient, pattern: string, x: number, y: number, width: number } } =
-		{}
+	type Strip = {
+		frame: Frame,
+		gradient: UIGradient,
+		pattern: string,
+		x: number,
+		y: number,
+		width: number,
+		shownX: number,
+		shownY: number,
+		shownWidth: number,
+		active: boolean,
+	}
+	local strips: { Strip } = {}
 	for i = 1, BODY_STRIPS do
 		local frame =
 			Screen.frame(layer, { Visible = false, BackgroundTransparency = 0, BackgroundColor3 = PALETTE.x })
 		local gradient = Instance.new("UIGradient")
+		-- Clear until its first scanline lands, so a fresh strip never flashes as a white bar.
+		gradient.Transparency = NumberSequence.new(1)
 		gradient.Parent = frame
-		strips[i] = { frame = frame, gradient = gradient, pattern = "", x = 0, y = 0, width = 0 }
+		strips[i] = {
+			frame = frame,
+			gradient = gradient,
+			pattern = "",
+			x = 0,
+			y = 0,
+			width = 0,
+			shownX = 0,
+			shownY = 0,
+			shownWidth = 0,
+			active = false,
+		}
 	end
 	local fills: Raster = {}
 	local repairs: Raster = {}
 	local cells: { string } = {}
-	local used = 0
+	-- Each strip stays bound to one (row, segment) of the raster from paint to paint, so a recoloured
+	-- strip only ever moves to a newer version of its own row. Dealing strips out in scan order shifted
+	-- every later strip onto another row whenever one row gained or lost a segment (the mid-body tear).
+	local owner: { [number]: number } = {}
+	local nextOwner: { [number]: number } = {}
+	type Segment = { key: number, x: number, y: number, first: number, stop: number, pattern: string }
+	local segments: { Segment } = {}
+	local count = 0
+
+	local function show()
+		for _, strip in strips do
+			if strip.active then
+				if strip.width ~= strip.shownWidth then
+					strip.shownWidth = strip.width
+					strip.frame.Size = UDim2.fromOffset(strip.width * CELL, CELL)
+				end
+				if strip.x ~= strip.shownX or strip.y ~= strip.shownY then
+					strip.shownX, strip.shownY = strip.x, strip.y
+					strip.frame.Position = UDim2.fromOffset(strip.x * CELL, strip.y * CELL)
+				end
+				if not strip.frame.Visible then
+					strip.frame.Visible = true
+				end
+			elseif strip.frame.Visible then
+				strip.frame.Visible = false
+			end
+		end
+	end
+
+	local function recolor(strip: Strip, segment: Segment)
+		if strip.pattern == segment.pattern then
+			return
+		end
+		strip.pattern = segment.pattern
+		local first, stop = segment.first, segment.stop
+		local width = stop - first
+		local colors: { ColorSequenceKeypoint } = {}
+		local opacity: { NumberSequenceKeypoint } = {}
+		local function key(time: number, glyph: string)
+			table.insert(colors, ColorSequenceKeypoint.new(time, PALETTE[glyph] or PALETTE.o))
+			table.insert(opacity, NumberSequenceKeypoint.new(time, if glyph == "." then 1 else 0))
+		end
+		local pattern = segment.pattern
+		key(0, pattern:sub(1, 1))
+		for i = 2, width do
+			local glyph, previous = pattern:sub(i, i), pattern:sub(i - 1, i - 1)
+			if glyph ~= previous then
+				local time = (i - 1) / width
+				key(time - 0.001, previous)
+				key(time, glyph)
+			end
+		end
+		key(1, pattern:sub(width, width))
+		strip.gradient.Color = ColorSequence.new(colors)
+		strip.gradient.Transparency = NumberSequence.new(opacity)
+	end
 
 	local function paint()
 		for _, row in fills do
@@ -445,9 +524,9 @@ local function bodyPainter(model: Frame, slices: { Slice }): (() -> (), (Vector2
 			end
 		end
 		-- Rasterise the fill union first, then draw its outline on the same pixel grid.
-		local lastUsed = used
-		used = 0
+		count = 0
 		for y = min.Y - 1, max.Y + 1 do
+			local index = 0
 			local above, row, below = fills[y - 1], fills[y], fills[y + 1]
 			local first, last = 0, 0
 			for x = min.X - 1, max.X + 1 do
@@ -480,54 +559,65 @@ local function bodyPainter(model: Frame, slices: { Slice }): (() -> (), (Vector2
 					end
 					stop += 1
 				end
-				used += 1
-				local strip = assert(strips[used], "Noillirk Prime body exceeds its scanline budget")
-				local width = stop - first
-				local pattern = table.concat(cells, "", first, stop - 1)
-				if strip.pattern ~= pattern then
-					strip.pattern = pattern
-					local colors: { ColorSequenceKeypoint } = {}
-					local opacity: { NumberSequenceKeypoint } = {}
-					local function key(time: number, glyph: string)
-						table.insert(colors, ColorSequenceKeypoint.new(time, PALETTE[glyph] or PALETTE.o))
-						table.insert(opacity, NumberSequenceKeypoint.new(time, if glyph == "." then 1 else 0))
-					end
-					key(0, cells[first])
-					for i = first + 1, stop - 1 do
-						if cells[i] ~= cells[i - 1] then
-							local time = (i - first) / width
-							key(time - 0.001, cells[i - 1])
-							key(time, cells[i])
-						end
-					end
-					key(1, cells[stop - 1])
-					strip.gradient.Color = ColorSequence.new(colors)
-					strip.gradient.Transparency = NumberSequence.new(opacity)
+				count += 1
+				assert(count <= BODY_STRIPS, "Noillirk Prime body exceeds its scanline budget")
+				index += 1
+				local segment = segments[count]
+				if not segment then
+					segment = { key = 0, x = 0, y = 0, first = 0, stop = 0, pattern = "" }
+					segments[count] = segment
 				end
-				if width ~= strip.width then
-					strip.width = width
-					strip.frame.Size = UDim2.fromOffset(width * CELL, CELL)
-				end
-				local x = first + min.X - 2
-				if x ~= strip.x or y ~= strip.y then
-					strip.x, strip.y = x, y
-					strip.frame.Position = UDim2.fromOffset(x * CELL, y * CELL)
-				end
-				if used > lastUsed then
-					strip.frame.Visible = true
-				end
+				segment.key, segment.x, segment.y = y * 16 + index, first + min.X - 2, y
+				segment.first, segment.stop = 1, stop - first + 1
+				segment.pattern = table.concat(cells, "", first, stop - 1)
 				first = stop
 			end
 		end
-		for i = used + 1, lastUsed do
-			strips[i].frame.Visible = false
+		-- Keep each row segment on the strip that drew it last paint; new segments take free strips.
+		table.clear(nextOwner)
+		for _, strip in strips do
+			strip.active = false
 		end
+		local unbound = 0
+		for i = 1, count do
+			local segment = segments[i]
+			local held = owner[segment.key]
+			if held and not strips[held].active then
+				strips[held].active = true
+				nextOwner[segment.key] = held
+			else
+				unbound += 1
+			end
+		end
+		if unbound > 0 then
+			local free = 1
+			for i = 1, count do
+				local segment = segments[i]
+				if not nextOwner[segment.key] then
+					while strips[free].active do
+						free += 1
+					end
+					strips[free].active = true
+					nextOwner[segment.key] = free
+				end
+			end
+		end
+		for i = 1, count do
+			local segment = segments[i]
+			local strip = strips[nextOwner[segment.key]]
+			recolor(strip, segment)
+			strip.width, strip.x, strip.y = segment.stop - segment.first, segment.x, segment.y
+		end
+		owner, nextOwner = nextOwner, owner
+		show()
 	end
 
 	local function topOn(axis: Vector2): number
 		local top = math.huge
-		for i = 1, used do
-			local strip = strips[i]
+		for _, strip in strips do
+			if not strip.active then
+				continue
+			end
 			local x = strip.x + (if axis.X < 0 then strip.width else 0)
 			local y = strip.y + (if axis.Y < 0 then 1 else 0)
 			top = math.min(top, (x * axis.X + y * axis.Y) * CELL)
@@ -1140,7 +1230,7 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 		local strength = math.clamp(if flight then flight.power else lift, 0, 1)
 		local idleStrength = if flight then 0 else strength
 		local amplitude = 3.2 + 3.8 * idleStrength
-		idleWave += dt * TAU * (0.5 + 0.9 * idleStrength)
+		idleWave += step * TAU * (0.5 + 0.9 * idleStrength)
 		local idleBob = math.round(math.sin(clock * 1.6) * 2.5)
 		local rotation, screenScale = 0, 1
 		local ancestor: Instance? = model

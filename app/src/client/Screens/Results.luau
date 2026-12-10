@@ -19,11 +19,18 @@ local Results = {}
 local ANSWER_BATCH_SIZE = 30
 local CYAN = Theme.LobbyCyan
 local PINK = Theme.LobbyCoral
+-- True Noillirk's prism: high-luminance electric cyan, hot magenta, violet and sunlit gold, looping
+-- back to cyan so the rotating gradient never shows a seam. Sky High keeps Scoring's solid gold.
 local PRISM = ColorSequence.new({
-	ColorSequenceKeypoint.new(0, Color3.fromHex("#FACC15")),
-	ColorSequenceKeypoint.new(0.5, Color3.fromHex("#EC4899")),
-	ColorSequenceKeypoint.new(1, Color3.fromHex("#38BDF8")),
+	ColorSequenceKeypoint.new(0, Color3.fromHex("#2AF6FF")),
+	ColorSequenceKeypoint.new(0.28, Color3.fromHex("#FF3DD0")),
+	ColorSequenceKeypoint.new(0.52, Color3.fromHex("#B07CFF")),
+	ColorSequenceKeypoint.new(0.76, Color3.fromHex("#FFE45C")),
+	ColorSequenceKeypoint.new(1, Color3.fromHex("#2AF6FF")),
 })
+local PRISM_EDGE = Color3.fromHex("#FFF8E1")
+-- Live prism animation loops (each end screen owns at most one; tests and playtests read this).
+local prismLoops = 0
 local TIER_LETTERS: { [string]: string } = {
 	Grounded = "G",
 	Treetop = "T",
@@ -59,7 +66,7 @@ local function tierStrip(parent: Instance, rounds: { RoundResult }): { UIGradien
 			BackgroundTransparency = 0,
 		})
 		Ui.corner(2).Parent = square
-		Ui.stroke(Color3.fromHex("#10182B"), 1).Parent = square
+		Ui.stroke(if rare then PRISM_EDGE else Color3.fromHex("#10182B"), if rare then 1.5 else 1).Parent = square
 		if rare then
 			table.insert(prisms, Ui.make("UIGradient", { Parent = square, Color = PRISM, Rotation = 35 }))
 		end
@@ -212,7 +219,13 @@ local function standingsList(parent: Instance, standings: { Standing }, won: boo
 	return section
 end
 
-local function answerRows(list: ScrollingFrame, rounds: { RoundResult }, first: number, last: number)
+local function answerRows(
+	list: ScrollingFrame,
+	rounds: { RoundResult },
+	first: number,
+	last: number,
+	prisms: { UIGradient }
+)
 	for i = first, last do
 		local round = rounds[i]
 		local row = Screen.row(list, 49)
@@ -234,20 +247,26 @@ local function answerRows(list: ScrollingFrame, rounds: { RoundResult }, first: 
 			TextWrapped = true,
 			MaxTextSize = 16,
 		})
-		local color = Color3.fromHex(Scoring.colorHex(round.tier))
+		local rare = round.tier == "True Noillirk"
 		local chip = Screen.frame(row, {
 			Position = UDim2.fromOffset(8, 33),
 			Size = UDim2.fromOffset(9, 9),
-			BackgroundColor3 = color,
+			BackgroundColor3 = if rare then Color3.new(1, 1, 1) else Color3.fromHex(Scoring.colorHex(round.tier)),
 			BackgroundTransparency = 0,
 		})
 		Ui.corner(2).Parent = chip
-		Screen.label(row, round.tier or "Miss", {
+		local tierLabel = Screen.label(row, round.tier or "Miss", {
 			Position = UDim2.fromOffset(23, 26),
 			Size = UDim2.fromOffset(90, 22),
 			TextXAlignment = Enum.TextXAlignment.Left,
 			MaxTextSize = 13,
 		})
+		if rare then
+			Ui.stroke(PRISM_EDGE, 1).Parent = chip
+			table.insert(prisms, Ui.make("UIGradient", { Parent = chip, Color = PRISM, Rotation = 35 }))
+			tierLabel.TextColor3 = Color3.new(1, 1, 1)
+			table.insert(prisms, Ui.make("UIGradient", { Parent = tierLabel, Color = PRISM, Rotation = 35 }))
+		end
 		Screen.label(row, round.answer or "—", {
 			Position = UDim2.fromOffset(117, 26),
 			Size = UDim2.new(1, -186, 0, 22),
@@ -405,6 +424,7 @@ function Results.create(parent: Instance, payload: { [string]: any }, home: () -
 	local prisms = tierStrip(header, rounds)
 	if #prisms > 0 then
 		local angle = 35
+		prismLoops += 1
 		local animation = RunService.RenderStepped:Connect(function(dt: number)
 			if Screen.reduceMotion then
 				return
@@ -416,6 +436,7 @@ function Results.create(parent: Instance, payload: { [string]: any }, home: () -
 		end)
 		root.Destroying:Once(function()
 			animation:Disconnect()
+			prismLoops -= 1
 		end)
 	end
 	local headline: string
@@ -511,12 +532,12 @@ function Results.create(parent: Instance, payload: { [string]: any }, home: () -
 		list.Name = "AnswerList"
 		Screen.stack(list, nil, 3)
 		local shown = math.min(#rounds, ANSWER_BATCH_SIZE)
-		answerRows(list, rounds, 1, shown)
+		answerRows(list, rounds, 1, shown, prisms)
 		if shown < #rounds then
 			local more: TextButton
 			more = Screen.button(list, "LOAD MORE ANSWERS", function()
 				local last = math.min(#rounds, shown + ANSWER_BATCH_SIZE)
-				answerRows(list, rounds, shown + 1, last)
+				answerRows(list, rounds, shown + 1, last, prisms)
 				shown = last
 				if shown == #rounds then
 					more:Destroy()
@@ -562,6 +583,10 @@ function Results.create(parent: Instance, payload: { [string]: any }, home: () -
 	table.insert(buttons, Screen.button(actions, "MENU", home))
 	Screen.columns(actions, buttons, 8)
 	return root
+end
+
+function Results.activePrismLoops(): number
+	return prismLoops
 end
 
 return Results

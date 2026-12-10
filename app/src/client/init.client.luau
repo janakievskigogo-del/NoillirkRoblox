@@ -467,7 +467,7 @@ type RoundFlight = { userId: number, ascentSeconds: number }
 type SceneFlight = RoundFlight & { mascot: string }
 local sky = SkyTakeover.create(world.layer, 2)
 local frameBudget =
-	Kit.frameBudget(SkyTakeover.activeLimit + Kit.mascotLimit + Kit.launchLimit + Config.PartyCapacity - 1)
+	Kit.frameBudget(SkyTakeover.maxLimit() + Kit.mascotLimit + Kit.launchLimit + Config.PartyCapacity - 1)
 local owner: SceneFlight? = nil
 local roomFlights: { RoundFlight } = {}
 local auraAlphas: { [number]: number } = {}
@@ -540,6 +540,7 @@ renderTakeover = function(dt, time, elapsed, center)
 	if selected and alpha > 0 then
 		local frequency = if selected.mascot == "AstralSovereign"
 			then Kit.astralFrequency
+			elseif selected.mascot == "TungTungSahur" then Kit.tungFrequency
 			else Kit.drumFrequency
 		local localAnchor = if selected.userId == player.UserId
 			then MascotSpectacle.anchor(localStage, selected.mascot)

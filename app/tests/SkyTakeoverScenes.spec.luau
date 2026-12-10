@@ -85,9 +85,9 @@ local profile = {
 	{ "RedBalloon" },
 	{ "NoillirkPrime", "FrontPuffs" },
 	{ "AstralSovereign", "SkyStar" },
-	{ "TungTungSahur", "ImpactWave" },
+	{ "TungTungSahur", "ComicBurst" },
 }
-local anchored = { VoidCore = true, TungTungSahur = true }
+local anchored = { VoidCore = true }
 
 local function named(parent: any, name: string): { any }
 	local found = {}
@@ -138,7 +138,7 @@ for _, width in { 375, 1607 } do
 		local allocated = Kit.guiCount(root) + 1
 		assert(
 			sky.activeCount() == allocated
-				and allocated <= SkyTakeover.activeLimit
+				and allocated <= SkyTakeover.limitFor(id)
 				and #root:GetChildren() == 1,
 			id .. " fits the pool"
 		)
@@ -275,13 +275,16 @@ for _, width in { 375, 1607 } do
 					and canvas.BackgroundColor3 == roblox.Color3.fromHex("#05070D")
 			)
 		elseif id == "TungTungSahur" then
+			-- The pixel starburst lives for about 0.65 s after the strike; sample just after contact.
+			sky.play(id, 1, anchor, Kit.tungStrikePhase + 0.1, 0.64)
+			sky.update(1 / 60)
 			assert(
-				canvas.ImpactWave.Visible and canvas.BomberCroc.Rotation ~= 0,
+				canvas.ComicBurst.Visible and canvas.BomberCroc.Rotation ~= 0,
 				"The strike sends the incoming prop spinning"
 			)
 			assert(#canvas.SneakerShark:GetChildren() > 1, "Props use visible pixel runs")
 			local impact = anchor + roblox.Vector2.new(30, -12)
-			sky.play(id, 1, anchor, Kit.drumStrikePhase, 0.32, impact)
+			sky.play(id, 1, anchor, Kit.tungStrikePhase, 0.32, impact)
 			sky.update(1 / 60)
 			local point = impact - root.AbsolutePosition
 			assert(
@@ -307,7 +310,7 @@ for _, width in { 375, 1607 } do
 			assert(not effect.Visible, id .. " hides moving particles in Reduce Motion")
 		end
 		if id == "TungTungSahur" then
-			assert(not canvas.ImpactWave.Visible, "Reduce Motion suppresses impact pulses")
+			assert(not canvas.ComicBurst.Visible, "Reduce Motion suppresses impact pulses")
 		end
 		if entry[2] then
 			local feature = canvas:FindFirstChild(entry[2])
@@ -404,7 +407,7 @@ end
 physics:Destroy()
 
 assert(not SkyTakeover.supports("Capybara"), "A grounded winner has no background scene")
-assert(Kit.guiCount(root) <= SkyTakeover.activeLimit, "The retained pool stays bounded")
+assert(Kit.guiCount(root) <= SkyTakeover.maxLimit(), "The retained pool stays bounded")
 sky.destroy()
 assert(#host:GetChildren() == 0, "The takeover root is destroyed with its pool")
 print("Sky takeover scene anchors, motion and budgets passed")

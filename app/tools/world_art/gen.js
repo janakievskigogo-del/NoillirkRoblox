@@ -15,7 +15,10 @@ const Village = require("./village");
 const Mountains = require("./mountains");
 const Forest = require("./forest");
 const ValeSky = require("./valesky");
-const Sunset = require("./sunset");
+const Massif = require("./massif");
+const Valley = require("./valley");
+const SkyClouds = require("./skyclouds");
+const SkyLife = require("./skylife");
 const { Img, hex, pick } = require("./raster");
 
 const APP = path.join(__dirname, "..", "..");
@@ -29,7 +32,10 @@ const GROUND = 22;
 // ---------- sprites ----------
 const sprites = {};
 const meta = {};
-const add = (name, img) => (sprites[name] = img);
+const add = (name, img) => {
+	if (sprites[name]) throw new Error(`sprite ${name} is added twice`);
+	sprites[name] = img;
+};
 
 // Retired 0 m paintings keep their slots so atlas1/atlas2 (uploaded) stay byte-identical; the
 // "_v1" sprites are packed but never emitted. The Fernhollow lobby art lives in atlas3 below.
@@ -135,16 +141,65 @@ add("puffB", ValeSky.puff(84, 36, 6602));
 add("puffC", ValeSky.puff(64, 28, 6603));
 add("balloonA", ValeSky.balloon(["#9E2F2A", "#C8463A", "#E66A4E", "#F59A72"], ["#C9A86A", "#E2C88C", "#F3E2B4", "#FFF5DA"], 6701));
 add("balloonB", ValeSky.balloon(["#246A78", "#2F8C96", "#48ADB0", "#7ACCC6"], ["#C98A2A", "#E6AE44", "#F5CF6E", "#FFE9A6"], 6702));
-// ---------- Cloud deck, sunset summits and the three-tone cloud sea (atlas7) ----------
-// atlas5's older mountain art stays packed (that atlas is uploaded) but is no longer laid out.
+// ---------- Mountain massif, stepped cliffs, alpine pines and the three-tone cloud sea (atlas7) ----------
+// atlas5's older mountain art stays packed (that atlas is uploaded) but is no longer laid out. atlas7 (never
+// uploaded) is repainted from tools/world_art/massif.js; sunset.js stays as it is, because the valley's
+// clouds in atlas8 (uploaded) are drawn with its cumulus painter.
 const BEFORE_SUNSET = new Set(Object.keys(sprites));
-add("cloudDeck", Sunset.cloudDeck(400, 360));
-add("summits", Sunset.summits());
-add("horizonPeaks", Sunset.horizonPeaks(200, 30));
-add("seaGlow", Sunset.seaGlow(400, 40));
-add("seaPath", Sunset.seaPath());
-add("seaFront", Sunset.seaFront(400, 96));
+add("farRange", Massif.farRange());
+add("cloudFloor", Massif.seaFar());
+add("massif", Massif.massif());
+add("cloudSea", Massif.seaMid());
+add("cliffsBack", Massif.cliffsBack());
+add("cliffsFront", Massif.cliffsFront());
 const SUNSET_SPRITES = new Set(Object.keys(sprites).filter((n) => !BEFORE_SUNSET.has(n)));
+// ---------- Sunlit Windmill & Waterfall Valley (atlas8) ----------
+// Replaces the Quilted Vale village picture (atlas4 stays packed, unchanged, but is no longer laid out).
+// One ground plane plus two pixel-frame loops pinned to it: the windmills' sails and the falling water.
+const BEFORE_VALLEY = new Set(Object.keys(sprites));
+{
+	const v = Valley.valley();
+	add("valley", v.img);
+	add("valleySails", Valley.sails());
+	add("valleyFalls", Valley.falls());
+	add("valleyBeams", Valley.valleyBeams(400, 200, 0));
+	add("valleyBeamsB", Valley.valleyBeams(400, 200, 1));
+	meta.water = { valley: Valley.waterMeta(v.img) };
+	meta.treeline = { valley: Valley.TREELINE }; // art rows from the valley's bottom edge up to its treetops
+	// The valley's living sky (drawn by Scenery): striped balloons, a red biplane, diamond kites, bird flocks.
+	add("balloonCoral", SkyLife.balloon([["#8E2A2A", "#D2463A", "#F2785A", "#FFB08A"], ["#B8601C", "#E8902C", "#FFC04E", "#FFE08A"], ["#1E6A7A", "#2E9AA8", "#56C8C8", "#9AE8DC"], ["#2E4A9A", "#4A72C8", "#78A4E8", "#B4D2FF"]], 19, 26, 1));
+	add("balloonViolet", SkyLife.balloon([["#3E2470", "#6040A0", "#8A68C8", "#B8A0E8"], ["#9A6A14", "#D09A24", "#F2C450", "#FFE69A"]], 15, 21, 2));
+	add("balloonPastel", SkyLife.balloon([["#B06A8A", "#E296B4", "#FBC2D6", "#FFE6EE"], ["#5E9A80", "#88C8A8", "#B4E8CC", "#E2FFF0"], ["#7A70B0", "#A49AD8", "#C8C2F0", "#EEEAFF"], ["#B8A060", "#E2CC88", "#F8E8B4", "#FFF8E2"]], 12, 17, 3));
+	add("biplane", SkyLife.biplane());
+	add("kiteCoral", SkyLife.kite(["#9A2A3A", "#D24A5A", "#F2788A", "#FFB2BA"], ["#A8302A", "#E0563A", "#FF8A5A", "#FFC29A"]));
+	add("kiteCyan", SkyLife.kite(["#1A6A7A", "#2A9AB0", "#56CAD8", "#A0EEF2"], ["#B05A14", "#E08A2A", "#FFB450", "#FFDA90"]));
+	add("kiteGold", SkyLife.kite(["#9A7414", "#D2A424", "#F6D050", "#FFF09A"], ["#A8501A", "#D87A2A", "#F6A848", "#FFD08A"]));
+	add("skyBird", SkyLife.bird());
+	// More of the upper valley sky (~450 - 960 m): two near (larger) and two far (smaller) striped balloons,
+	// and a smaller far bird for the distant flocks.
+	add("balloonEmerald", SkyLife.balloon([["#0E5A3A", "#1E8A52", "#3CB86A", "#86E098"], ["#9A6A10", "#D29A1E", "#F6C640", "#FFE88A"], ["#0E5A3A", "#1E8A52", "#3CB86A", "#86E098"], ["#9A6A10", "#D29A1E", "#F6C640", "#FFE88A"]], 18, 24, 4));
+	add("balloonCrimson", SkyLife.balloon([["#7A1222", "#B82234", "#E84A56", "#FF8C90"], ["#A8A4B0", "#D6D2DC", "#F2F0F6", "#FFFFFF"], ["#7A1222", "#B82234", "#E84A56", "#FF8C90"], ["#A8A4B0", "#D6D2DC", "#F2F0F6", "#FFFFFF"]], 17, 23, 5));
+	add("balloonAmber", SkyLife.balloon([["#3E2470", "#5E3C9C", "#8664C4", "#B49AE4"], ["#A0620E", "#D88E1E", "#F6B648", "#FFDC8E"], ["#A89878", "#D6C8A8", "#F2E8D0", "#FFFBEE"]], 11, 15, 6));
+	add("balloonSunrise", SkyLife.balloon([["#8E2A2A", "#D2463A", "#F2785A", "#FFB08A"], ["#A2780E", "#D8A824", "#F6D050", "#FFF09A"], ["#1E6A7A", "#2E9AA8", "#56C8C8", "#9AE8DC"]], 10, 14, 7));
+	add("skyBirdFar", SkyLife.birdFar());
+	// The climb out of the valley (~650 - 1,050 m): a few wisps, then scattered cumulus. (cloudRibbon stays
+	// packed so the uploaded atlas8 keeps its pixels, but it is no longer laid out.)
+	add("wispA", SkyClouds.wisp(7701));
+	add("wispB", SkyClouds.wisp(7702));
+	add("wispC", SkyClouds.wisp(7703));
+	add("cumulusA", SkyClouds.cumulus(84, 28, 7711));
+	add("cumulusB", SkyClouds.cumulus(70, 24, 7712));
+	add("cumulusC", SkyClouds.cumulus(96, 32, 7713));
+	add("cloudRibbon", SkyClouds.ribbon());
+	const S = Valley.SAIL_R * 2 + 3;
+	meta.loops = {
+		valley: [
+			...v.hubs.map((h, i) => ({ name: "WindmillSails", sprite: "valleySails", frames: Valley.SAIL_FRAMES, fps: 6, phase: i * 5, x: h.x, y: h.y, ax: 0.5, ay: 0.5, size: S })),
+			{ name: "Waterfall", sprite: "valleyFalls", frames: Valley.FALL_FRAMES, fps: 9, phase: 0, x: v.fall.x, y: v.fall.y, ax: 0, ay: 0 },
+		],
+	};
+}
+const VALLEY_SPRITES = new Set(Object.keys(sprites).filter((n) => !BEFORE_VALLEY.has(n)));
 
 // ---------- layout ----------
 // f: parallax; o: art px of the sprite bottom above the anchor when c = 0; ax: horizontal anchor
@@ -167,32 +222,44 @@ layer("mist", 0.7, -6, { z: 2.5, show: [-2, -1, 60, 120] });
 // Quilted Vale horizon (behind the vale's hazy skyline): a warm cream glow, a bank of rounded cumulus with
 // cream highlights and lavender-grey shadows, and soft rolling far hills. Their bottoms always stay tucked
 // behind the next layer, so no edge, spike or dithered cut-out ever shows against the sky.
-// The climb out of the vale (~750 - 1,350 m) passes through an opaque cloud deck; while it covers the
-// whole screen (c ~858 - 888 on every aspect) the village switches off and the sunset world switches on,
-// so nothing ever cross-fades. SWITCH is that moment (~1,060 m).
-const SWITCH = 866;
-const VALE_SKY = [470, 540, SWITCH, SWITCH + 1];
-layer("skyGlow", 0.6, 434, { tile: true, z: 4.4, show: VALE_SKY });
-layer("cumulusBand", 0.5, 354, { tile: true, z: 4.5, drift: 0.8, tint: "cloud", show: VALE_SKY });
-layer("valeHills", 0.6, 404, { tile: true, z: 4.8, tint: "valley", show: VALE_SKY });
-// Quilted Vale: a centred valley (river, bridge, terraces), high windmill ridges at the sides and the
-// closest cottage ledges, lit by slow golden beams.
-// Dense foliage continues under the vale's bottom edge (hidden behind the treetops, moving with the
+// The climb out of the valley builds up gradually: two or three small wisps high in the sky, then
+// scattered cumulus at two depths. Then, from 750 m (c 743) to 1,150 m (c 886), the mountain world's
+// three-tone cloud sea rolls in: its "deck" planes (the cloud sea and the stepped cliffs, flagged with deck =
+// their first painted row) rise from just below the screen's bottom edge over the valley while the valley
+// sinks beneath them, and the far range, the massif and the sunset sky fade in behind the valley's own
+// skyline (their world "mb" draws behind the valley, the deck's world "m" in front of it). The far planes
+// fade in as ONE group: they are drawn opaque under a veil painted exactly like the sky behind them (so no
+// far plane ever shows through another while half faded). The veil lifts from the top of the screen down
+// over veil = [from, to]: a clear line sweeps down with a haze band (haze, of the screen height) under it, so
+// the summits emerge first and the lower slopes stay hazy until the rising deck has covered the valley's
+// skyline bank. The sunset sky fades in over glow. No seam, no ribbon: the valley is wholly under the cloud
+// deck from ~1,000 m (the spec checks every aspect), so its planes end there unseen at VILLAGE_OUT.
+const DECK = { from: 743, to: 886, veil: [743, 886], haze: 0.35, glow: [743, 850] };
+const VILLAGE_OUT = 870;
+const VALE_SKY = [470, 540, DECK.from, 780];
+// (Lowered for the valley's taller skyline: their flat bottoms stay behind its opaque cloud bank to c 840.)
+layer("skyGlow", 0.6, 418, { tile: true, z: 4.4, show: VALE_SKY });
+// The big horizon band thins away over ~810 - 880 m, so the climb above the valley opens into clear sky
+// with scattered clouds (never a wall of cloud) before the ribbon arrives.
+layer("cumulusBand", 0.5, 334, { tile: true, z: 4.5, drift: 0.8, tint: "cloud", show: [470, 540, 770, 805] });
+// Dense foliage continues under the valley's bottom edge (hidden behind the treetops, moving with the
 // vale) so gaps between the canopy crowns show deeper leaves, never sky or a hard seam.
 // The vale and its ridges are opaque from the moment they slide in at the top (hidden behind the canopy),
 // so they never ghost over the trunks; a treetop hem rides on the vale's bottom edge (and covers the ridges'
 // bottom edge), so rising out of the canopy shows rounded crowns in front of the river, never a cut line.
 layer("canopyCore", 0.7, 288, { tile: true, z: 4.9, tint: "crown", show: [300, 380, 780, 850] });
-layer("vale", 0.7, 332, { z: 5, tint: "valley", show: [-2, -1, SWITCH, SWITCH + 1] });
-layer("sideRidges", 0.6, 297, { z: 5.5, tint: "valley", show: [-2, -1, SWITCH, SWITCH + 1] });
+// The Sunlit Windmill & Waterfall Valley: ONE ground plane (mountains, terraces, both windmills, the
+// waterfall cliff, river and foreground trees share one parallax), its bottom edge exactly where the old
+// vale's was, so Leafcrown's hems and canopy rows stitch over it unchanged.
+layer("valley", 0.7, 332, { z: 5, tint: "valley", show: [-2, -1, VILLAGE_OUT, VILLAGE_OUT + 1] });
 layer("valeFringe", 0.7, 300, { tile: true, z: 5.6, tint: "crown" });
-// Two hot-air balloons drift slowly over the fields (bob: gentle vertical float phase).
-layer("balloonA", 0.72, 450, { z: 5.7, xs: -0.2, drift: 1.1, bob: 0.4, tint: "valley", show: [-2, -1, SWITCH, SWITCH + 1] });
-layer("balloonB", 0.76, 500, { z: 5.7, xs: 0.24, drift: 0.7, bob: 2.3, tint: "valley", show: [-2, -1, SWITCH, SWITCH + 1] });
-layer("ledges", 0.85, 425, { z: 6.5, tint: "valley" });
-// The same treetop hem straddles the cottage ledges' flat bottom edge (seen through the crown gaps).
+// (The hot-air balloons, biplane, kites and bird flocks are Scenery's living valley sky, not planes.)
+// The same treetop hem at Leafcrown's upper-canopy parallax (seen through the crown gaps over the valley's foot).
 layer("valeFringe", 0.85, 383, { tile: true, x: 90, z: 6.55, tint: "crown" });
-layer("valeBeams", 0.5, 250, { z: 6.8, sway: 1.7, show: [440, 520, SWITCH, SWITCH + 1] });
+// Diagonal golden sunbeams from the upper left, locked to the valley (same parallax and bottom edge) so
+// they always fall across the windmills, the waterfall cliff and the river; two sets shimmer out of step.
+layer("valleyBeams", 0.7, 332, { z: 6.8, sway: 1.7, show: [440, 520, VILLAGE_OUT, VILLAGE_OUT + 1] });
+layer("valleyBeamsB", 0.7, 332, { z: 6.81, sway: 4.1, show: [440, 520, VILLAGE_OUT, VILLAGE_OUT + 1] });
 // Leafcrown's tall upper treetops: a second canopy row at the ledges' parallax, so its scalloped crowns
 // stay just above the cottage ledges' lower edge and the vale's bottom (no seam) until both leave the
 // screen at ~480 m; the main canopy below climbs at the forest's speed.
@@ -222,30 +289,44 @@ layer("sideBoughL", 1.25, 165, { ax: 0, x: 40, z: 20.5, show: [-2, -1, 420, 468]
 layer("sideBoughR", 1.25, 222, { ax: 1, x: -40, z: 20.5, show: [-2, -1, 420, 468] });
 layer("sideBoughL", 1.25, 286, { ax: 0, x: 40, z: 20.5, show: [-2, -1, 420, 468] });
 layer("sideBoughR", 1.25, 338, { ax: 1, x: -40, z: 20.5, show: [-2, -1, 420, 468] });
-// The cloud deck: a tall drifting cumulus deck the climb rises through. Its billowy cream underside
-// slides down over the vale's sky and foothills from ~780 m, it fills the screen from ~1,000 m, and its
-// sunset-lit domes sink away below ~1,100 m to reveal the mountains (f 2.6: it is close).
-layer("cloudDeck", 2.6, 2110, { tile: true, drift: 1.5, z: 7.5, tint: "deck" });
-// Cloudharbor -> Frostspire (1,050 - 8,000 m): craggy left-anchored snow peaks over a three-tone sunset
-// cloud sea whose winding golden path leads to soft horizon peaks on the right. Every plane has its
-// own depth speed (horizon 0.04, floor 0.045, summits 0.07, path sea 0.085, front billows 0.12).
-const MOUNTAIN_SHOW = [SWITCH - 1, SWITCH, 1680, 1800];
-layer("horizonPeaks", 0.04, 45.5, { ax: 1, z: 3.6, tint: "dusk", show: MOUNTAIN_SHOW });
-layer("seaGlow", 0.045, 21.3, { tile: true, drift: 0.5, z: 3.7, tint: "dusk", show: MOUNTAIN_SHOW });
-layer("summits", 0.07, 20, { ax: 0, z: 3.8, tint: "dusk", show: MOUNTAIN_SHOW });
-layer("mtBeams", 0.05, -8, { ax: 1, z: 3.9, sway: 2.2, show: [SWITCH - 1, SWITCH, 1550, 1700] });
-layer("seaPath", 0.085, -20.8, { z: 4.1, tint: "dusk", show: MOUNTAIN_SHOW });
-layer("seaFront", 0.12, -9.2, { tile: true, drift: 1.2, z: 4.2, tint: "dusk", show: MOUNTAIN_SHOW });
-// Drifting cumulus puffs over the valley (drift: art px / s, wrapped across the width).
-for (const [sprite, f, o, x, drift] of [
-	["puffA", 0.8, 520, -0.32, 2.2],
-	["puffB", 0.86, 600, 0.28, 1.6],
-	["puffC", 0.9, 690, -0.05, 2.8],
-	["puffA", 0.75, 760, 0.36, 1.9],
-	["puffB", 0.7, 860, -0.2, 2.4],
-	["puffC", 0.66, 960, 0.15, 1.4],
+// Cloud build-up over the valley (desktop centre heights noted; o = 108 + c * f - bottom):
+// Stage A (~610 - 780 m): three small far wisps drift in high (behind the valley's skyline, f 0.55).
+for (const [sprite, o, xs, drift] of [["wispA", 480, -0.27, 0.6], ["wispB", 497, 0.29, 0.4], ["wispC", 519, 0.03, 0.5]])
+	layer(sprite, 0.55, o, { z: 4.62, xs, drift, tint: "cloud", show: [560, 600, 852, VILLAGE_OUT] });
+// Stage B (~745 - 950 m): medium cumulus at two depths: far ones behind the valley's skyline (f 0.6), near
+// ones in front of it (f 1.35) sweeping down over the fields, entering one by one with open sky between.
+for (const [sprite, f, o, xs, drift, z] of [
+	["cumulusA", 0.6, 552, -0.05, 1.0, 4.64],
+	["cumulusB", 0.6, 564, 0.34, 0.8, 4.64],
+	["cumulusC", 1.35, 1128, -0.33, 1.8, 6.86],
+	["cumulusA", 1.35, 1165, 0.22, 1.5, 6.86],
+	["cumulusB", 1.35, 1205, -0.1, 2.0, 6.86],
 ])
-	layer(sprite, f, o, { z: 4.65, xs: x, drift, tint: "cloud", show: [420, 520, SWITCH, SWITCH + 1] }); // behind the village
+	layer(sprite, f, o, { z, xs, drift, tint: "cloud", show: [600, 640, 852, VILLAGE_OUT] });
+// Cloudharbor -> Frostspire (1,050 - 8,000 m): a left-anchored snow massif over a three-tone sunset cloud
+// sea that opens on the right into a cloud valley toward hazy horizon peaks, with two stepped cliff tiers
+// (pines on their snow shelves, mist at their feet) rising out of the sea in front of it. Every plane has
+// its own depth speed, far to near: horizon 0.02, far floor 0.025, massif 0.045, middle sea 0.06, far
+// cliffs 0.3, near cliffs and foreground billows 0.45. The far planes barely move, so the massif sinks
+// slowly toward the floor as the climb rises to 8,000 m; the cliffs drop away below the screen between
+// ~1,100 m and ~2,600 m. The art is composed for the camera at ~1,200 m (c 895) and every plane's bottom
+// edge stays below the screen (or behind a nearer plane) on every aspect: gen.js checks it below.
+// The far planes clear from under the veil over 750 - 980 m behind the valley; the deck planes rise into place.
+const MOUNTAIN_SHOW = [DECK.from - 1, DECK.from, 1680, 1800];
+const firstRow = (img) => {
+	for (let y = 0; y < img.h; y++) for (let x = 0; x < img.w; x++) if (img.alpha(x, y) > 0) return y;
+	return img.h;
+};
+layer("farRange", 0.02, 21.4, { ax: 1, z: 3.6, tint: "dusk", show: MOUNTAIN_SHOW, world: "mb" });
+layer("cloudFloor", 0.025, -20.1, { tile: true, drift: 0.4, z: 3.7, tint: "dusk", show: MOUNTAIN_SHOW, world: "mb" });
+layer("massif", 0.045, -12.2, { ax: 0, z: 3.8, tint: "dusk", show: MOUNTAIN_SHOW, world: "mb" });
+layer("cloudSea", 0.06, -45, { ax: 0, z: 3.9, tint: "dusk", show: MOUNTAIN_SHOW, deck: firstRow(sprites.cloudSea) });
+// The cliffs slide down out of view by ~2,800 m; their last pine tips fade into the haze on the way so
+// nothing lingers along the bottom edge. (z 4.0 is left free for Scenery's airliner lane: the white
+// airliners cruise in front of the cloud sea and behind both cliff tiers.)
+const CLIFF_SHOW = [DECK.from - 1, DECK.from, 1060, 1110];
+layer("cliffsBack", 0.3, 153, { ax: 0, z: 4.1, tint: "dusk", show: CLIFF_SHOW, deck: firstRow(sprites.cliffsBack) });
+layer("cliffsFront", 0.45, 276, { ax: 0, z: 4.2, tint: "dusk", show: CLIFF_SHOW, deck: firstRow(sprites.cliffsFront) });
 // Space (8,000 m +)
 layer("stars", 0.03, 0, { special: "stars", z: 0.5, show: [1380, 1900, 1e9, 1e9] });
 layer("starsNear", 0.07, 0, { special: "stars", z: 0.6, show: [1550, 2000, 1e9, 1e9] });
@@ -255,14 +336,21 @@ layer("moon", 0.05, 0, { z: 1.1, xs: 0.2, special: "sky", y: 0.18, show: [1700, 
 layer("planet", 0.05, 0, { z: 1.1, xs: 0.31, special: "sky", y: 0.16, show: [1800, 2150, 1e9, 1e9] });
 layer("earth", 0, 0, { z: 1, special: "earth", show: [1750, 1800, 1e9, 1e9] });
 
+{
+	const MOUNTAIN = new Set(["cloudSea", "cliffsBack", "cliffsFront"]);
+	const SHARED = new Set(["stars", "starsNear", "auroraA", "auroraB", "moon", "planet", "earth"]);
+	for (const e of L) if (!SHARED.has(e.sprite) && !e.world) e.world = MOUNTAIN.has(e.sprite) ? "m" : "v";
+}
 // Sky gradient keyframes { c, top, bottom } and tint tracks { c, colour }.
 const EARTH = { sink: 52, rise: 2300, riseRate: 0.35, drift: 2800, driftRate: 0.008 };
 const SKY_RISE = 2400;
-// A full-screen sunset gradient laid over the base sky through the mountain zone.
-// Soft balance: deep indigo overhead, violet and rose, peach-gold toward the horizon.
+// A full-screen sunset gradient laid over the base sky through the mountain zone: deep twilight indigo-violet
+// overhead, dusty rose-mauve, a luminous peach-gold horizon glow. It holds to ~4,500 m (c 1298), cools
+// through upper Frostspire and reaches crisp twilight indigo-blue at ~7,700 m, matching the base sky it then
+// fades into before Stormreach (8,000 m, c 1780). keys: { c, stops }, every set with the same positions.
 const SUNSET = {
-	show: [SWITCH - 1, SWITCH, 1560, 1760],
-	stops: [[0, "#22285E"], [0.22, "#43408A"], [0.38, "#9A5C8E"], [0.5, "#DC8A78"], [0.6, "#F6B678"], [1, "#FFE0A8"]],
+	show: [DECK.glow[0], DECK.glow[1], 1730, 1775],
+	keys: [[1298, Massif.skySet("warm")], [1560, Massif.skySet("dusk")], [1750, Massif.skySet("twilight")]],
 };
 const SKY = [
 	[0, "#2F7C74", "#9ED7BE"],
@@ -286,10 +374,9 @@ const TINTS = {
 	peaks: [[0, "#FFE0C4"], [900, "#FFE0C4"], [1150, "#F2E4F4"], [1450, "#B9C2EE"], [1750, "#6E7BC4"]],
 	bank: [[0, "#FFE2C2"], [900, "#FFD9B8"], [1150, "#F8E8F0"], [1450, "#B7BDE8"], [1750, "#5E6AB0"]],
 	cloud: [[0, "#FFFFFF"], [600, "#FFFFFF"], [850, "#FFDCC0"], [1150, "#F6E1EC"], [1500, "#AEB6E4"]],
-	// The deck's daylight underside warms to cream-peach as it closes over the vale; its sunset top is untinted.
-	deck: [[0, "#FFF4E8"], [760, "#FFF4E8"], [840, "#FFE6CC"], [885, "#FFFFFF"]],
-	// The sunset mountain zone cools to dusk as it nears the stratosphere.
-	dusk: [[0, "#FFFFFF"], [1450, "#FFFFFF"], [1760, "#8C86C8"]],
+	// The sunset mountain zone cools with its sky: full sunset colour to ~4,500 m, lavender dusk through
+	// upper Frostspire, deep twilight indigo by ~7,800 m.
+	dusk: [[0, "#FFFFFF"], [1298, "#FFFFFF"], [1560, "#E0D2EA"], [1760, "#8C86C8"]],
 };
 
 // ---------- atlas packing ----------
@@ -304,9 +391,10 @@ const groups = [
 	Object.keys(sprites).filter((n) => VILLAGE_SPRITES.has(n)),
 	Object.keys(sprites).filter((n) => MOUNTAIN_SPRITES.has(n)),
 	Object.keys(sprites).filter(
-		(n) => !BASE_SPRITES.has(n) && !LOBBY_SPRITES.has(n) && !VILLAGE_SPRITES.has(n) && !MOUNTAIN_SPRITES.has(n) && !SUNSET_SPRITES.has(n),
+		(n) => !BASE_SPRITES.has(n) && !LOBBY_SPRITES.has(n) && !VILLAGE_SPRITES.has(n) && !MOUNTAIN_SPRITES.has(n) && !SUNSET_SPRITES.has(n) && !VALLEY_SPRITES.has(n),
 	),
 	Object.keys(sprites).filter((n) => SUNSET_SPRITES.has(n)),
+	Object.keys(sprites).filter((n) => VALLEY_SPRITES.has(n)),
 ];
 for (const group of groups) {
 const first = atlases.length;
@@ -337,6 +425,9 @@ for (const name of order) {
 	}
 }
 }
+// The repainted mountain art must stay one atlas (atlas7), so the uploaded valley atlas keeps its index 8.
+for (const name of SUNSET_SPRITES) if (rects[name].atlas !== 6) throw new Error(`${name} spilled out of atlas7`);
+for (const name of VALLEY_SPRITES) if (rects[name].atlas !== 7) throw new Error(`${name} moved out of atlas8`);
 const atlasImgs = atlases.map((at) => new Img(ATLAS, Math.min(ATLAS, Math.max(...at.shelves.map((s) => s.y + s.h)))));
 for (const [name, r] of Object.entries(rects)) atlasImgs[r.atlas].blit(sprites[name], r.x, r.y);
 // Aliases: sub-rects of already-packed sprites (no new atlas pixels, so uploaded atlases never change).
@@ -372,23 +463,78 @@ function showAlpha(show, c) {
 	if (c > d) return (e - c) / (e - d);
 	return 1;
 }
-function render(c, W, H, centerFrac = 0.45) {
+// The sunset gradient at camera height c: { position, rgb } stops blended between SUNSET.keys (Scenery
+// does the same, quantized to 1/32 of each step).
+function sunsetStops(c) {
+	const keys = SUNSET.keys;
+	let a = keys[0];
+	let b = keys[0];
+	let s = 0;
+	if (c >= keys[keys.length - 1][0]) a = b = keys[keys.length - 1];
+	else if (c > keys[0][0])
+		for (let i = 1; i < keys.length; i++)
+			if (c <= keys[i][0]) {
+				a = keys[i - 1];
+				b = keys[i];
+				const t = clampT((c - a[0]) / (b[0] - a[0]));
+				s = Math.round(t * t * (3 - 2 * t) * 32) / 32;
+				break;
+			}
+	return a[1].map(([p, h], j) => [p, mix(hex(h), hex(b[1][j][1]), s)]);
+}
+// Scenery's stacking: planes without a world sit straight in Planes at ZIndex round(z * 10); the worlds are
+// frames in Planes at ZIndex 12 (mountain back), 15 (valley) and 30 (mountain deck), each ordered by z inside.
+const WORLD_Z = { mb: 12, v: 15, m: 30 };
+const drawOrder = (e) => (e.world ? WORLD_Z[e.world] * 1000 + e.z : Math.round(e.z * 10) * 1000 + e.z);
+// The cloud deck's roll-in (Scenery mirrors this): progress runs smoothly from 0 at DECK.from to 1 at
+// DECK.to, and a deck plane sits (1 - progress) * lift art px lower than its parallax place, where lift puts
+// its first painted row exactly on the screen's bottom edge at DECK.from.
+const deckProgress = (c) => {
+	const t = clampT((c - DECK.from) / (DECK.to - DECK.from));
+	return t * t * (3 - 2 * t);
+};
+// The veil's clear line (fraction of the screen height from the top): above it the far planes are clear,
+// below it the veil thickens to opaque over DECK.haze.
+const veilLine = (c) => -DECK.haze + (1 + DECK.haze) * clampT((c - DECK.veil[0]) / (DECK.veil[1] - DECK.veil[0]));
+function deckRise(e, s, c, rows, anchor) {
+	if (e.deck === undefined) return 0;
+	const lift = Math.max(0, rows - (anchor + DECK.from * e.f - e.o - s.h + e.deck));
+	return (1 - deckProgress(c)) * lift;
+}
+function render(c, W, H, centerFrac = 0.45, only) {
 	const img = new Img(W, H);
 	const [top, bottom] = track(SKY, c);
-	for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) img.set(x, y, pick([top, mix(top, bottom, 0.33), mix(top, bottom, 0.66), bottom], y / H, x, y));
-	const sunset = showAlpha(SUNSET.show, c);
-	if (sunset > 0)
+	if (!only) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) img.set(x, y, pick([top, mix(top, bottom, 0.33), mix(top, bottom, 0.66), bottom], y / H, x, y));
+	const anchor = Math.round(H * centerFrac) + GROUND;
+	const sunset = only ? 0 : showAlpha(SUNSET.show, c);
+	if (sunset > 0) {
+		const stops = sunsetStops(c);
 		for (let y = 0; y < H; y++) {
 			const u = y / H;
 			let i = 1;
-			while (i < SUNSET.stops.length - 1 && u > SUNSET.stops[i][0]) i++;
-			const [a, ca] = SUNSET.stops[i - 1];
-			const [b, cb] = SUNSET.stops[i];
-			const col = mix(hex(ca), hex(cb), clampT((u - a) / (b - a)));
+			while (i < stops.length - 1 && u > stops[i][0]) i++;
+			const [a, ca] = stops[i - 1];
+			const [b, cb] = stops[i];
+			const col = mix(ca, cb, clampT((u - a) / (b - a)));
 			for (let x = 0; x < W; x++) img.set(x, y, col, Math.round(sunset * 255));
 		}
-	const anchor = Math.round(H * centerFrac) + GROUND;
-	for (const e of [...L].sort((a, b) => a.z - b.z)) {
+	}
+	const line = veilLine(c);
+	const skyShot = line < 1 ? { d: Uint8ClampedArray.from(img.d) } : null;
+	let veiled = false;
+	const drawVeil = () => {
+		veiled = true;
+		if (!skyShot) return;
+		for (let i = 0; i < img.d.length; i += 4) {
+			if (only && skyShot.d[i + 3] === 0) continue;
+			const veil = clampT((Math.floor(i / 4 / W) / H - line) / DECK.haze);
+			for (let j = 0; j < 3; j++) img.d[i + j] = Math.round(img.d[i + j] + (skyShot.d[i + j] - img.d[i + j]) * veil);
+			img.d[i + 3] = Math.round(img.d[i + 3] + (skyShot.d[i + 3] - img.d[i + 3]) * veil);
+		}
+	};
+	for (const e of [...L].sort((a, b) => drawOrder(a) - drawOrder(b))) {
+		if (!veiled && drawOrder(e) >= 13000) drawVeil();
+		if (only && !only(e)) continue;
 		const s = sprites[e.sprite];
 		const alpha = showAlpha(e.show, c);
 		if (alpha <= 0) continue;
@@ -401,7 +547,7 @@ function render(c, W, H, centerFrac = 0.45) {
 		let bottomY;
 		if (e.special === "earth") bottomY = H + EARTH.sink + Math.max(0, EARTH.rise - c) * EARTH.riseRate + Math.max(0, c - EARTH.drift) * EARTH.driftRate;
 		else if (e.special === "sky") bottomY = H * e.y + s.h + Math.max(0, SKY_RISE - c) * e.f;
-		else bottomY = anchor + c * e.f - e.o;
+		else bottomY = anchor + c * e.f - e.o + deckRise(e, s, c, H, anchor);
 		bottomY = Math.round(bottomY);
 		if (bottomY < 0 || bottomY - s.h > H) continue;
 		const opts = { alpha, tint };
@@ -413,9 +559,56 @@ function render(c, W, H, centerFrac = 0.45) {
 			img.blit(s, left, bottomY - s.h, opts);
 		}
 	}
+	if (!veiled) drawVeil();
 	// Mascot line marker
-	for (let x = Math.floor(W / 2) - 3; x <= W / 2 + 3; x++) img.set(x, anchor - GROUND, hex("#FF3060"));
+	if (!only) for (let x = Math.floor(W / 2) - 3; x <= W / 2 + 3; x++) img.set(x, anchor - GROUND, hex("#FF3060"));
 	return img;
+}
+// Build guard: across the whole mountain zone, on every supported aspect (art rows x columns as Scenery
+// sizes them), the mountain world's planes alone cover the lower part of the screen completely: no sky,
+// sprite edge or gap ever shows under the cloud sea or below a cliff. (NOGUARD=1 skips it while painting.)
+if (!process.env.NOGUARD) {
+	const views = [[365, 190], [320, 180], [256, 192], [270, 180], [366, 154], [97, 211], [93, 166], [281, 130]];
+	const mountain = (e) => e.world === "m" || e.world === "mb";
+	for (const [W, H] of views)
+		for (let c = 880; c <= 1680; c += 8) {
+			const shot = render(c, W, H, 0.45, mountain);
+			const from = Math.ceil(H * 0.62);
+			for (let y = from; y < H; y++)
+				for (let x = 0; x < W; x++)
+					if (shot.alpha(x, y) < 255) throw new Error(`mountain world leaves a gap at c ${c} (${W}x${H}): ${x},${y}`);
+		}
+	// The roll-in: wherever a far plane (world mb, behind the valley) has its bottom edge on screen and not
+	// fully under the veil, what draws in front of it (nearer far planes, the valley and the rising deck)
+	// covers that edge completely, so it never shows as a line.
+	for (const [W, H] of views)
+		for (let c = DECK.from; c <= DECK.to + 8; c += 2) {
+			const anchor = Math.round(H * 0.45) + GROUND;
+			for (const e of L) {
+				if (e.world !== "mb" || showAlpha(e.show, c) <= 0) continue;
+				const s = sprites[e.sprite];
+				const edge = Math.round(anchor + c * e.f - e.o) - 1;
+				if (edge < 0 || edge >= H) continue;
+				// (Under 90% veil or more an edge is invisible against the haze.)
+				if ((edge / H - veilLine(c)) / DECK.haze >= 0.9) continue;
+				const shot = render(c, W, H, 0.45, (f) => f.world === "v" || f.world === "m" || (f.world === "mb" && f.z > e.z));
+				const x0 = e.tile ? 0 : Math.max(0, Math.round(e.ax * W - e.ax * s.w + e.x));
+				const x1 = e.tile ? W - 1 : Math.min(W - 1, x0 + s.w - 1);
+				for (let x = x0; x <= x1; x++)
+					if (shot.alpha(x, edge) < 255) throw new Error(`${e.sprite}'s bottom edge shows during the roll-in at c ${c} (${W}x${H}): ${x},${edge}`);
+			}
+		}
+	// From 1,000 m (c 855.5) the valley's ground is wholly under the deck: wherever the valley plane or its
+	// beams draw, the deck world in front of them is opaque, on every aspect.
+	const ground = new Set(["valley", "valleyBeams", "valleyBeamsB"]);
+	for (const [W, H] of views)
+		for (let c = 855.5; c <= VILLAGE_OUT + 1; c += 1.5) {
+			const under = render(c, W, H, 0.45, (f) => ground.has(f.sprite));
+			const deck = render(c, W, H, 0.45, (f) => f.world === "m");
+			for (let y = 0; y < H; y++)
+				for (let x = 0; x < W; x++)
+					if (under.alpha(x, y) > 0 && deck.alpha(x, y) < 255) throw new Error(`the valley peeks out from under the deck at c ${c} (${W}x${H}): ${x},${y}`);
+		}
 }
 function upscale(img, k) {
 	const o = new Img(img.w * k, img.h * k);
@@ -427,7 +620,7 @@ function upscale(img, k) {
 		}
 	return o;
 }
-const PREV = path.join(OUT, "preview");
+const PREV = process.env.PREVDIR || path.join(OUT, "preview");
 fs.mkdirSync(PREV, { recursive: true });
 const shots = (process.env.SHOTS || "0,120,260,347,420,499,600,700,855,1100,1400,1780,2100,2823,4500").split(",").map(Number);
 // Contact sheet: 3 columns of 320x180 frames.
@@ -441,7 +634,9 @@ shots.forEach((c, i) => {
 });
 fs.writeFileSync(path.join(PREV, "sheet.png"), upscale(sheet, 1).png());
 if (process.env.ZOOM) {
-	for (const c of process.env.ZOOM.split(",").map(Number)) fs.writeFileSync(path.join(PREV, `c${c}.png`), upscale(render(c, +(process.env.PREVW || 384), +(process.env.PREVH || 216)), 3).png());
+	// PREVONLY=v,mb draws only those worlds (layer debugging).
+	const pick = process.env.PREVONLY ? (e) => process.env.PREVONLY.split(",").includes(e.world || "-") : undefined;
+	for (const c of process.env.ZOOM.split(",").map(Number)) fs.writeFileSync(path.join(PREV, `c${c}.png`), upscale(render(c, +(process.env.PREVW || 384), +(process.env.PREVH || 216), 0.45, pick), 3).png());
 }
 
 // ---------- Luau data ----------
@@ -516,6 +711,7 @@ out.push(`\tsky = ${lua(SKY)},`);
 out.push(`\tearth = ${lua(EARTH)},`);
 out.push(`\tSKY_RISE = ${SKY_RISE},`);
 out.push(`\tsunset = ${lua(SUNSET)},`);
+out.push(`\tdeck = ${lua(DECK)},`);
 out.push("\ttints = {");
 for (const [k, v] of Object.entries(TINTS)) out.push(`\t\t${k} = ${lua(v)},`);
 out.push("\t},");

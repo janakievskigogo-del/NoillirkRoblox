@@ -45,6 +45,9 @@ Bands.list = {
 	{ name = "Cloudharbor", first = 1000, pixelsPerMeter = 0.196, bottom = "#B9C7D2", top = "#86B6D0" },
 	{ name = "Frostspire", first = 5000, pixelsPerMeter = 0.333, bottom = "#9FC0D3", top = "#566B8C" },
 	{ name = "Stormreach", first = 8000, pixelsPerMeter = 0.108, bottom = "#5B6E8C", top = "#31344D" },
+	-- Same slope as Stormreach, so these split it for callouts without moving any track pixel.
+	{ name = "Aurora Veil", first = 11500, pixelsPerMeter = 0.108, bottom = "#31344D", top = "#24285A" },
+	{ name = "Velvet Deep", first = 15000, pixelsPerMeter = 0.108, bottom = "#24285A", top = "#16192E" },
 	{ name = "Starwake", first = 19000, pixelsPerMeter = 0.095, bottom = "#34354D", top = "#16192E" },
 	{ name = "Stratoveil", first = 20000, pixelsPerMeter = 0.0257, bottom = "#23417D", top = "#514277" },
 	{ name = "Lunar Reach", first = 50000, pixelsPerMeter = 0.0233, bottom = "#514277", top = "#262C50" },
@@ -78,6 +81,25 @@ function Bands.altitudeToPixels(altitude: number): number
 	local i = Bands.index(altitude)
 	local band = Bands.list[i]
 	return offsets[i] + within(band, math.max(0, altitude)) + AltitudeCurve.points(altitude) * PIXELS_PER_POINT
+end
+
+-- Anti-stall cloud clearance. The thin cloud ribbon between the valley and the sunset mountains sweeps
+-- across the middle of the screen between ~960 and ~1,080 m, so a climb never comes to REST there: any
+-- resting altitude in [CLEAR_FROM, CLEAR_TO) is shown from CLEAR_TO, just past the ribbon, with the
+-- mountains open ahead. Presentation only: the server altitude, score and readout are unchanged.
+Bands.CLEAR_FROM = 960
+Bands.CLEAR_TO = 1120
+
+-- The altitude the world camera rests at for a climb that stops at `altitude`.
+function Bands.restAltitude(altitude: number): number
+	if altitude >= Bands.CLEAR_FROM and altitude < Bands.CLEAR_TO then
+		return Bands.CLEAR_TO
+	end
+	return altitude
+end
+
+function Bands.restPixels(altitude: number): number
+	return Bands.altitudeToPixels(Bands.restAltitude(altitude))
 end
 
 -- Inverse of altitudeToPixels (monotone), so the camera can glide in pixel space.

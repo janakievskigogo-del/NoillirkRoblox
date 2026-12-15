@@ -9,6 +9,7 @@ local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local Config = require(Shared.Config)
 local Remotes = require(Shared.Remotes)
 local Ranked = require(Shared.Ranked)
+local PromptDeck = require(script.Parent.PromptDeck)
 
 type Lock = { jobId: string, time: number }
 -- Today's Daily climb. `round` counts prompts already shown, so leaving never rerolls one.
@@ -50,6 +51,9 @@ export type Data = {
 	processedReceipts: { [string]: boolean },
 	daily: DailyProgress,
 	ranked: Ranked.Record,
+	-- Prompt ids this player has been dealt, newest last (PromptDeck.HISTORY max), so prompts stay fresh
+	-- across runs, rooms and sessions. Server-only: never sent to the client.
+	recentPrompts: { number },
 	lastWriteId: string?,
 	lock: Lock?,
 }
@@ -229,6 +233,7 @@ local function migrate(raw: any): Data
 			tierCounts = dailyCounts,
 		},
 		ranked = Ranked.read(raw.ranked, Ranked.seasonKey(os.time())),
+		recentPrompts = PromptDeck.sanitize(raw.recentPrompts),
 	}
 end
 

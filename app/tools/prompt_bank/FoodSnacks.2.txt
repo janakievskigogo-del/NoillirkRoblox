@@ -1,0 +1,561 @@
+# Food & Snacks, part 2 (6014-6027).
+
+@6014 C
+Name a breakfast food
+Pancakes; pancake; flapjacks; hotcakes; pan cakes
+Waffles; waffle; eggo waffles; eggos
+Eggs; egg; scrambled eggs; fried eggs; boiled eggs
+Bacon; bacon strips; crispy bacon; bacn
+Cereal; cereals; bowl of cereal; cerael
+Toast; buttered toast; toasted bread; toast with butter
+French toast; frenchtoast; french toast sticks; french toasts
+Sausage; sausages; breakfast sausage; sausage links
+Oatmeal; oats; porridge; overnight oats
+Bagels; bagel; bagel with cream cheese; everything bagel
+Pop-Tarts; pop tarts; poptarts; pop tart
+Muffins; muffin; blueberry muffins; muffinz
+Hash browns; hashbrowns; hash brown; hashbrown patty
+Yogurt; yogurt parfait; greek yogurt; yoghurt
+Omelet; omelette; omlet; cheese omelet
+Breakfast burrito; burrito; breakfast burritos; egg burrito
+Donuts; donut; doughnuts; doughnut
+Fruit; fruits; fruit bowl; fresh fruit
+Croissant; croissants; croisant; chocolate croissant
+Biscuits and gravy; biscuits; biscuits n gravy; sausage gravy
+Smoothie; smoothies; fruit smoothie; smoothy
+Granola; granola bar; granola bars; granola cereal
+Avocado toast; avo toast; avocado on toast; avocado toasts
+Breakfast sandwich; egg mcmuffin; bacon egg and cheese; sausage mcmuffin
+Cinnamon rolls; cinnamon roll; cinnamon buns; cinnabon
+Grits; cheese grits; shrimp and grits; gritts
+Crepes; crepe; nutella crepes; crêpes
+Chicken and waffles; chicken n waffles; chicken & waffles; chicken waffles
+Toaster Strudel; toaster strudels; strudel; toaster strudle
+Eggs Benedict; eggs benny; egg benedict; benedict
+Breakfast tacos; breakfast taco; egg tacos; migas
+Leftover pizza; cold pizza; pizza; day old pizza
+Coffee cake; crumb cake; coffeecake; coffee cakes
+Quiche; quiche lorraine; quiches; keesh
+Scones; scone; blueberry scones; scones and jam
+Acai bowl; acai; açaí bowl; acai bowls
++ Orange juice; Juice; Milk; Coffee; Hot chocolate; Banana; Apple; Berries; Strawberries; Bacon and eggs; Steak and eggs; Corned beef hash; Danish; Kolaches; Breakfast pizza; Shakshuka; Congee; Frittata; Home fries; Potatoes; Ham; Spam; Lunchables; Uncrustables; Pancake cereal; Dutch baby; Monkey bread; Cereal bar; Protein bar; Nutri-Grain bar; Belvita; Eggo; Jimmy Dean; McGriddle; Chilaquiles; Huevos rancheros; Breakfast bowl; Oatmeal cookies; Leftovers; Cheerios
+
+@6015 C
+Name a fruit
+Apple; apples; red apple; green apple; aple
+Banana; bananas; banna; bananna
+Strawberry; strawberries; strawbery; strawberrys
+Orange; oranges; navel orange; orange fruit
+Grapes; grape; green grapes; red grapes
+Watermelon; water melon; watermelons; watermellon
+Mango; mangos; mangoes; manggo
+Pineapple; pinapple; pineapples; pine apple
+Blueberry; blueberries; blue berry; bluberry
+Cherry; cherries; cherrys; chery
+Peach; peaches; peachs; white peach
+Kiwi; kiwis; kiwi fruit; kiwifruit
+Pear; pears; pare; asian pear
+Raspberry; raspberries; rasberry; razzberry
+Lemon; lemons; lemmon; meyer lemon
+Cantaloupe; cantaloupes; cantelope; muskmelon
+Plum; plums; plumb; red plum
+Grapefruit; grape fruit; grapefruits; pink grapefruit
+Lime; limes; key lime; lyme
+Papaya; papayas; papaya fruit; papaia
+Coconut; coconuts; coco nut; cocunut
+Pomegranate; pomegranates; pomegranite; pom
+Blackberry; blackberries; black berry; blackberrys
+Dragon fruit; dragonfruit; pitaya; dragon fruits
+Honeydew; honeydew melon; honey dew; honeydews
+Apricot; apricots; apricott; dried apricot
+Avocado; avocados; avacado; avo
+Tomato; tomatoes; tomatoe; tomato is a fruit
+Fig; figs; fresh figs; figg
+Passion fruit; passionfruit; passion fruits; maracuya
+Lychee; lychees; litchi; lichee
+Nectarine; nectarines; nectarin; nectarine fruit
+Tangerine; tangerines; clementine; mandarin
+Guava; guavas; guayaba; pink guava
+Starfruit; star fruit; carambola; starfruits
+Cranberry; cranberries; cranbery; cranberrys
++ Persimmon; Durian; Jackfruit; Mangosteen; Rambutan; Longan; Kumquat; Quince; Plantain; Gooseberry; Elderberry; Mulberry; Boysenberry; Huckleberry; Currant; Raisins; Dates; Prunes; Olives; Pumpkin; Cucumber; Rhubarb; Acai; Goji berry; Cherimoya; Feijoa; Soursop; Ugli fruit; Pomelo; Yuzu; Cara cara; Melon; Berries; Pluot; Sapote; Tamarind; Breadfruit; Salak; Kiwano; Horned melon; Buddha's hand; Finger lime; Grapes on the vine
+
+@6016 C
+Name a vegetable kids refuse to eat
+Broccoli; brocoli; broccolli; broc; brocolli
+Brussels sprouts; brussel sprouts; brussels; sprouts
+Spinach; spinich; spinache; baby spinach
+Peas; pea; green peas; sweet peas
+Asparagus; asparagas; aspargus; asperagus
+Cauliflower; cauliflour; califlower; cauli
+Green beans; green bean; string beans; stringbeans
+Kale; kale salad; kale chips; kail
+Mushrooms; mushroom; shrooms; mushies
+Onions; onion; red onions; onyons
+Celery; celary; celery sticks; sellery
+Carrots; carrot; carot; baby carrots
+Beets; beet; beetroot; beets root
+Cabbage; cabage; red cabbage; cabbages
+Zucchini; zuchini; zucchinis; courgette
+Eggplant; eggplants; aubergine; egg plant
+Lettuce; letuce; iceberg lettuce; salad
+Bell peppers; bell pepper; green peppers; peppers
+Tomatoes; tomato; tomatoe; tomatos
+Squash; butternut squash; yellow squash; squashes
+Cucumbers; cucumber; cucumbers slices; cucumbr
+Radishes; radish; raddish; red radish
+Artichokes; artichoke; artichoke hearts; artichokes hearts
+Turnips; turnip; turnups; turnip greens
+Okra; okras; fried okra; okra pods
+Lima beans; lima bean; limas; butter beans
+Collard greens; collards; greens; collard green
+Corn; sweet corn; corn kernels; creamed corn
+Sweet potatoes; sweet potato; yams; sweet potatos
+Bok choy; bok choi; pak choi; bokchoy
+Leeks; leek; leeks soup; leak
+Arugula; rocket; arugala; rucola
+Parsnips; parsnip; parsnips roasted; parsnipp
+Swiss chard; chard; rainbow chard; swiss chards
+Bean sprouts; bean sprout; mung bean sprouts; sprouts beans
+Rutabaga; rutabagas; swede; rootabaga
++ Potatoes; Peppers; Jalapenos; Olives; Pickles; Avocado; Pumpkin; Edamame; Watercress; Endive; Fennel; Kohlrabi; Jicama; Daikon; Celery root; Celeriac; Garlic; Ginger; Shallots; Scallions; Chives; Cilantro; Parsley; Seaweed; Lentils; Chickpeas; Kidney beans; Black beans; Baked beans; Mixed vegetables; Frozen peas and carrots; Veggies; Vegetables; Salad greens; Romaine; Iceberg; Bitter melon; Taro; Cassava; Yucca; Tofu
+
+@6017 C
+Name something you put on a sandwich
+Cheese; american cheese; cheddar; swiss cheese; provolone
+Ham; sliced ham; honey ham; hamm
+Turkey; sliced turkey; turkey slices; deli turkey
+Lettuce; letuce; iceberg lettuce; romaine
+Tomato; tomatoes; tomatoe; sliced tomato
+Mayo; mayonnaise; mayonaise; miracle whip
+Mustard; yellow mustard; honey mustard; dijon
+Peanut butter; pb; peanutbutter; crunchy peanut butter
+Jelly; jam; grape jelly; strawberry jam
+Pickles; pickle; dill pickles; pickle slices
+Bacon; bacon strips; crispy bacon; bacn
+Ketchup; catsup; ketchp; heinz ketchup
+Onions; onion; red onion; onyons
+Chicken; grilled chicken; chicken salad; chiken
+Tuna; tuna salad; tuna fish; canned tuna
+Salami; salame; genoa salami; salamis
+Avocado; avocados; avacado; guacamole
+Egg salad; egg; eggs; fried egg
+Bologna; baloney; bolony; fried bologna
+Roast beef; beef; roastbeef; deli beef
+Pepperoni; peperoni; pepperonis; pepparoni
+Nutella; nutela; chocolate spread; hazelnut spread
+Cucumber; cucumbers; cucumber slices; cucumbr
+Peppers; banana peppers; bell peppers; jalapenos
+Ranch; ranch dressing; ranch sauce; ranchh
+Hummus; humus; hummous; hummus spread
+Spinach; spinich; baby spinach; spinache
+Honey; raw honey; hunny; honey drizzle
+Banana; bananas; banana slices; banna
+Butter; buttered; salted butter; buttr
+Cream cheese; creamcheese; philadelphia; cream chese
+Pastrami; pastrami slices; pastrame; corned beef
+Meatballs; meatball; meat balls; meatball sub
+Sprouts; alfalfa sprouts; microgreens; sprout
+Marshmallow fluff; fluff; marshmallow creme; fluffernutter
+Chips; potato chips; crisps; chip
++ Olives; Pesto; BBQ sauce; Hot sauce; Sriracha; Sauce; Italian dressing; Oil and vinegar; Vinegar; Salt; Pepper; Oregano; Relish; Sauerkraut; Coleslaw; Slaw; Mozzarella; Pepper jack; Muenster; Brie; Feta; Steak; Pulled pork; Chicken tenders; Fish; Salmon; Shrimp; Crab; Lobster; Sausage; Hot dog; Capicola; Prosciutto; Mortadella; Spam; Tofu; Apple slices; Strawberries; Raisins; Granola; Sugar; Cinnamon; Mustard greens; Arugula; Kale; Coleslaw mix; Sun dried tomatoes; Mushrooms
+
+@6018 C
+Name a soda
+Coca-Cola; coke; coca cola; cocacola; cola
+Sprite; sprit; sprite soda; lemon lime soda
+Dr Pepper; dr. pepper; doctor pepper; drpepper; dr pepper soda
+Pepsi; pepsi cola; pepsi soda; pepsii
+Fanta; orange fanta; fanta orange; fanta grape
+Mountain Dew; mtn dew; dew; mountain due
+Diet Coke; diet coca cola; diet; dc
+Ginger ale; gingerale; ginger soda; ginger ail
+A&W; a and w; a&w soda; a & w
+7 Up; seven up; 7up; 7-up
+Baja Blast; mountain dew baja blast; baja; baja blast freeze
+Cherry Coke; cherry coca cola; coke cherry; cherry cola
+Coke Zero; coca cola zero; zero sugar coke; coke zero sugar
+Crush; orange crush; crush soda; grape crush
+Sunkist; sunkist orange; sunkist soda; sun kist
+Barq's; barqs; barq; barqs soda
+Cream soda; vanilla cream soda; creme soda; cream pop
+Orange soda; orange pop; orange drink; orange
+Grape soda; grape pop; grape; purple soda
+Big Red; bigred; big red soda; red soda
+Jarritos; jarrito; mexican soda; jarritos soda
+Olipop; oli pop; olipop soda; olipops
+Poppi; poppi soda; popi; poppi prebiotic
+Fresca; fresca soda; frescas; grapefruit soda
+Pibb Xtra; mr pibb; pibb; mister pibb
+Vanilla Coke; vanilla coca cola; coke vanilla; vanilla cola
+Starry; sierra mist; starry soda; starry lemon lime
+RC Cola; royal crown; rc; royal crown cola
+Code Red; mountain dew code red; code red dew; red dew
+Diet Pepsi; pepsi diet; diet pepsi cola; pepsi zero
+Canada Dry; canada dry ginger ale; canada dry soda; canadadry
+Inca Kola; inka kola; inca cola; peruvian soda
+Faygo; faygo soda; faygo pop; faygos
+Diet Dr Pepper; diet doctor pepper; diet dr. pepper; dr pepper diet
+Sprite Zero; diet sprite; sprite zero sugar; sprite 0
+Wild Cherry Pepsi; cherry pepsi; pepsi wild cherry; wild cherry
++ Mexican Coke; Pepsi Max; Mello Yello; Surge; Sun Drop; Moxie; Dr Thunder; Vernors; Schweppes; Club soda; Tonic water; Coke Spiced; Mountain Dew Voltage; Voltage; Fanta Strawberry; Fanta Pineapple; Dirty soda; Dr Pepper Strawberries and Cream; Pepsi Zero Sugar; Sprite Cranberry; Tab; Crystal Pepsi; Bubble Up; Irn-Bru; Lilt; Ting; Sidral Mundet; Manzanita Sol; Mirinda; Thums Up; Limca; Ramune; Kola Champagne; Malta; Bundaberg; Kinnie; Squirt; Mr Fizz; Soda; Pop; Lemon lime
+
+@6019 C
+Name a type of pasta
+Spaghetti; spagetti; spaghettis; spaghetti noodles; spahgetti
+Macaroni; mac and cheese; elbow macaroni; elbows; mac
+Penne; penne pasta; pene; penne rigate
+Fettuccine; fettuccine alfredo; fettucine; alfredo
+Lasagna; lasagne; lazagna; lasagna noodles
+Ravioli; raviolis; cheese ravioli; raviolli
+Rigatoni; rigatonis; rigatoni pasta; rigattoni
+Bowtie; bow tie pasta; farfalle; bowties; butterfly pasta
+Rotini; rotini pasta; spiral pasta; rotinni
+Linguine; linguini; linguine pasta; linguinee
+Tortellini; tortelini; cheese tortellini; tortellinis
+Shells; shell pasta; conchiglie; seashell pasta
+Angel hair; capellini; angel hair pasta; angelhair
+Ziti; baked ziti; zitis; zitti
+Gnocchi; gnochi; potato gnocchi; nyokki
+Orzo; orzo pasta; orzzo; risoni
+Egg noodles; noodles; egg noodle; wide noodles
+Manicotti; manicottis; manicoti; stuffed manicotti
+Cannelloni; canneloni; cannellonis; canelloni
+Orecchiette; orechiette; little ears; orecchiette pasta
+Fusilli; fusili; corkscrew pasta; fusilli pasta
+Pappardelle; papardelle; pappardelle pasta; wide ribbons
+Bucatini; bucattini; bucatini pasta; hollow spaghetti
+Tagliatelle; tagliatele; tagliatelle pasta; tagliatelli
+Vermicelli; vermicelli pasta; vermicelli noodles; vermichelli
+Ditalini; ditalini pasta; ditali; little thimbles
+Stuffed shells; jumbo shells; conchiglioni; big shells
+Cavatappi; cavatapi; cavatappi pasta; cellentani
+Radiatori; radiators pasta; radiatore; radiatori pasta
+Campanelle; campanelle pasta; bell pasta; gigli
+Wagon wheels; rotelle; wheel pasta; wheels pasta
+Alphabet pasta; alphabet soup; letter pasta; abc pasta
+SpaghettiOs; spaghetti os; spaghettio; spaghetti o's
+Gemelli; gemelli pasta; twin pasta; gemeli
+Paccheri; pacheri; paccheri pasta; big tubes
+Pastina; stelline; star pasta; tiny stars
++ Mafaldine; Agnolotti; Cappelletti; Trofie; Casarecce; Strozzapreti; Pici; Cavatelli; Lumaconi; Conchigliette; Acini di pepe; Fregola; Lo mein; Ramen; Udon; Rice noodles; Lasagna sheets; Elbow pasta; Spaghettini; Linguini; Tortelloni; Mezzalune; Fiori; Rotelle; Penne alla rigata; Ziti rigati; Pipe rigate; Lumache; Zucchini noodles; Zoodles; Chickpea pasta; Whole wheat pasta; Gluten free pasta; Mac; Noodles; Pasta
+
+@6020 C
+Name something you'd order at Starbucks
+Frappuccino; frap; frappe; frappucino; frappuccinos
+Pink Drink; pink drinks; the pink drink; strawberry acai with coconut milk
+Cake pop; cake pops; cakepop; birthday cake pop
+Hot chocolate; hot cocoa; cocoa; hot choc
+Refresher; refreshers; strawberry acai refresher; strawberry acai
+Caramel macchiato; macchiato; iced caramel macchiato; caramel machiato
+Pumpkin spice latte; psl; pumpkin latte; pumpkin spice
+Iced coffee; ice coffee; iced coffe; coffee
+Cold brew; coldbrew; cold brew coffee; vanilla sweet cream cold brew
+Latte; lattes; vanilla latte; iced latte
+Mocha; mocha latte; iced mocha; chocolate coffee
+Chai latte; chai; chai tea latte; iced chai
+Matcha latte; matcha; iced matcha; green tea latte
+Dragon Drink; dragon fruit drink; mango dragonfruit; dragonfruit refresher
+Lemonade; lemonaid; starbucks lemonade; lemon drink
+Croissant; chocolate croissant; butter croissant; croisant
+Banana bread; banana loaf; banana nut bread; bananabread
+Egg bites; egg bite; sous vide egg bites; bacon gruyere egg bites
+Lemon loaf; iced lemon loaf; lemon cake; lemon pound cake
+Cookie; cookies; chocolate chip cookie; chocolate chunk cookie
+Brownie; brownies; double chocolate brownie; browny
+Bagel; bagels; everything bagel; plain bagel
+Muffin; muffins; blueberry muffin; muffinz
+Grilled cheese; grilled cheese sandwich; grill cheese; toasted cheese
+Puppuccino; pup cup; puppucino; whipped cream cup
+Vanilla bean frappuccino; vanilla bean; vanilla frappuccino; vanilla bean creme
+Peppermint mocha; peppermint; peppermint latte; mint mocha
+White chocolate mocha; white mocha; white choc mocha; white chocolate
+Shaken espresso; brown sugar shaken espresso; oatmilk shaken espresso; brown sugar oat milk
+Cappuccino; capuccino; cappucino; cappuchino
+Espresso; espresso shot; shot of espresso; expresso
+Americano; caffe americano; iced americano; americanos
+Steamer; vanilla steamer; steamed milk; vanilla creme
+Paradise Drink; paradise; pineapple passionfruit; paradise refresher
+Iced tea; ice tea; green tea; black tea
+Apple juice; juice; apple juice box; organic apple juice
++ Strawberries and creme; Double chocolaty chip; Caramel ribbon crunch; Toasted vanilla; Flat white; Cortado; Hot tea; London fog; Honey citrus mint tea; Medicine ball; Water; Milk; Chocolate milk; Strawberry milk; Lemon bar; Cheese danish; Coffee cake; Scone; Petite vanilla bean scone; Madeleines; Protein box; Sandwich; Turkey pesto panini; Tomato mozzarella panini; Oatmeal; Rolls; Bistro box; Popcorn; Chips; Gummies; Kids drink; Cold foam; Whipped cream; Ice; Cup of ice
+
+@6021 C
+Name a food that's really spicy
+Hot Cheetos; flamin hot cheetos; hot cheeto; flaming hot cheetos
+Takis; taki; takis fuego; blue takis
+Spicy ramen; buldak; buldak noodles; fire noodles; spicy noodles
+Hot wings; buffalo wings; spicy wings; wings
+Jalapenos; jalapeno; jalapeños; halapenos
+Ghost pepper; ghost peppers; ghost chili; bhut jolokia
+Carolina Reaper; carolina reapers; reaper pepper; the reaper
+Hot sauce; spicy sauce; hot sauces; louisiana hot sauce
+Sriracha; siracha; sriracha sauce; rooster sauce
+Salsa; spicy salsa; hot salsa; salsa verde
+Chili; chili con carne; bowl of chili; chilli; texas chili
+Curry; spicy curry; indian curry; thai curry
+Kimchi; kimchee; spicy kimchi; kim chi
+Wasabi; wasabi paste; wassabi; horseradish
+Habanero; habaneros; habanero pepper; habenero
+Spicy chicken sandwich; spicy chicken; spicy mcchicken; spicy deluxe
+Nashville hot chicken; nashville hot; hot chicken; nashville chicken
+Jalapeno poppers; jalapeno popper; poppers; stuffed jalapenos
+Chili peppers; chilies; chile peppers; hot peppers
+Tabasco; tabasco sauce; tobasco; tabasco pepper sauce
+Cayenne pepper; cayenne; cayenne powder; cayenne peppers
+Pepper jack cheese; pepper jack; pepperjack; spicy cheese
+Red pepper flakes; chili flakes; crushed red pepper; pepper flakes
+Szechuan chicken; szechuan; sichuan chicken; schezuan
+Tom yum soup; tom yum; tom yam; tom yum goong
+Spicy tuna roll; spicy tuna; spicy sushi; spicy tuna sushi
+Hot Fries; hot fries chips; andy capp hot fries; hotfries
+Tteokbokki; tteokbokki rice cakes; spicy rice cakes; topokki
+Peri peri chicken; peri peri; piri piri; nandos chicken
+Vindaloo; chicken vindaloo; vindalu; vindaloo curry
+Mapo tofu; mapo; mapo doufu; spicy tofu
+Hot pot; hotpot; spicy hot pot; sichuan hot pot
+Chili oil; chili crisp; chilli oil; spicy chili crisp
+Tajin; tajín; chili lime seasoning; tajin seasoning
+Gochujang; gochujang sauce; korean chili paste; gochu jang
+Spicy pickles; hot pickles; spicy pickle; fire pickles
++ Flamin' Hot Doritos; Doritos Dinamita; Fire sauce; Diablo sauce; Spicy nuggets; Spicy McNuggets; Chili cheese fries; Spicy Italian; Pepperoni; Chorizo; Cajun food; Gumbo; Jambalaya; Crawfish; Spicy shrimp; Thai food; Indian food; Korean food; Mexican food; Szechuan food; Pad kra pao; Laab; Som tam; Papaya salad; Sambal; Harissa; Berbere; Mole; Chipotle; Serrano pepper; Scotch bonnet; Pepper X; Trinidad scorpion; Hot honey; Mustard; Horseradish sauce; Ginger; Black pepper; Raw onion; Garlic; Spicy chips; Hot chips; Spicy candy; Atomic Fireball; Hot Tamales
+
+@6022 C
+Name a food you eat with your hands
+Pizza; pizza slice; pizzas; slice of pizza
+Burgers; burger; hamburger; cheeseburger
+Tacos; taco; hard tacos; street tacos
+Fries; french fries; fry; frys
+Sandwiches; sandwich; sub; hoagie
+Chicken nuggets; nuggets; chicken nugs; nugs
+Hot dogs; hot dog; hotdogs; hotdog
+Chips; potato chips; crisps; tortilla chips
+Chicken wings; wings; hot wings; buffalo wings
+Popcorn; pop corn; popcorns; buttered popcorn
+Apples; apple; apple slices; red apple
+Corn on the cob; corn; corncob; corn cob
+Cookies; cookie; chocolate chip cookies; cookiez
+Ribs; rib; bbq ribs; baby back ribs
+Donuts; donut; doughnuts; doughnut
+Burritos; burrito; bean burrito; breakfast burrito
+Sushi; sushi rolls; sushi roll; maki
+Pretzels; pretzel; soft pretzel; pretzel sticks
+Fried chicken; chicken legs; drumsticks; kfc
+Candy; candy bars; sweets; candies
+Grapes; grape; green grapes; red grapes
+Carrots; carrot sticks; baby carrots; carrot
+Bagels; bagel; everything bagel; bagel with cream cheese
+Quesadillas; quesadilla; cheese quesadilla; quesadila
+Corn dogs; corn dog; corndogs; corndog
+Ice cream cones; ice cream cone; cone; waffle cone
+Watermelon; watermelon slice; water melon; watermelons
+Bananas; banana; banna; bananna
+Nachos; nacho; loaded nachos; nachos supreme
+Egg rolls; egg roll; spring rolls; eggrolls
+Crab legs; crab; crab leg; king crab legs
+Cupcakes; cupcake; cup cakes; cupcakez
+Mozzarella sticks; mozz sticks; cheese sticks; mozzarella stick
+Onion rings; onion ring; onionrings; onion rings basket
+Pickles; pickle; dill pickle; pickle spears
+Toast; buttered toast; toasts; slice of toast
++ Chicken tenders; Chicken strips; Chicken fingers; Wraps; Gyros; Pitas; Empanadas; Samosas; Dumplings; Bao; Pizza rolls; Bagel bites; Hot pockets; Sliders; Lobster; Shrimp; Artichokes; Strawberries; Cherries; Oranges; Peaches; Pears; Celery; Cucumbers; Cheese; String cheese; Crackers; Goldfish; Cheez-Its; Granola bar; Pop-Tarts; Waffles; Pancakes; Brownies; Cake; Muffins; Croissant; Bread; Breadsticks; Garlic bread; Tortilla; Lettuce wraps; Edamame; Pistachios; Peanuts; Sunflower seeds; Jerky; Pork rinds; Chicken legs; Turkey leg; Ice cream sandwich; Popsicle; Cotton candy; Funnel cake; Churros
+
+@6023 C
+Name a type of cookie
+Chocolate chip; chocolate chip cookie; choc chip; chocolate chips
+Oreo; oreos; oreo cookie; double stuf oreo
+Sugar cookie; sugar cookies; frosted sugar cookie; sugar cookey
+Oatmeal raisin; oatmeal raisin cookie; oatmeal cookie; oatmeal
+Peanut butter cookie; peanut butter; pb cookie; peanut butter cookies
+Snickerdoodle; snickerdoodles; snicker doodle; snickerdoodel
+Double chocolate; double chocolate cookie; chocolate cookie; triple chocolate
+White chocolate macadamia; macadamia nut; white chocolate macadamia nut; macadamia
+Gingerbread; gingerbread man; gingerbread cookies; ginger snaps
+Shortbread; shortbread cookies; scottish shortbread; short bread
+Fortune cookie; fortune cookies; fortune; fortunecookie
+Macaron; macarons; french macaron; macaroon
+Biscoff; lotus biscoff; biscoff cookies; speculoos
+Chips Ahoy; chips ahoy cookies; chipsahoy; chip ahoy
+Fig Newton; fig newtons; newtons; fig cookies
+Nutter Butter; nutter butters; nutterbutter; peanut butter sandwich cookie
+Thin Mints; thin mint; girl scout thin mints; thinmints
+Samoas; samoa; caramel delites; caramel de-lites
+Animal crackers; animal cracker; circus animal cookies; animal cookies
+Crumbl cookie; crumbl; crumble cookies; crumbl cookies
+M&M cookie; m and m cookie; m&m cookies; m and m cookies
+Butter cookies; butter cookie; danish butter cookies; blue tin cookies
+Molasses cookie; molasses cookies; molasses; ginger molasses
+Pinwheel cookies; pinwheel cookie; pinwheels; swirl cookies
+Linzer cookies; linzer cookie; jam cookies; linzer
+Thumbprint cookies; thumbprint cookie; thumbprints; jam thumbprints
+Biscotti; biscottis; biscoti; almond biscotti
+Black and white cookie; black and white cookies; black & white cookie; half moon cookie
+Red velvet cookie; red velvet; red velvet cookies; red velvet crinkle
+Lemon cookie; lemon cookies; lemon crinkle; lemon sugar cookie
+Funfetti cookie; funfetti; sprinkle cookie; birthday cake cookie
+Milano; milanos; milano cookies; pepperidge farm milano
+Tagalongs; tagalong; peanut butter patties; girl scout tagalongs
+Snowball cookies; snowball cookie; russian tea cakes; snowballs
+Madeleines; madeleine; madeline cookies; madelines
+Wafer cookies; wafers; wafer cookie; vanilla wafers
++ Girl Scout cookies; Trefoils; Do-si-dos; Lemonades; Adventurefuls; Toffee-tastic; Keebler; Fudge stripes; Famous Amos; Pepperidge Farm; Chessmen; Lorna Doone; Grandma's cookies; Soft batch; Mrs. Fields; Insomnia cookies; Crookie; Cookie dough; Raisin cookie; Coconut macaroon; Almond cookie; Chinese almond cookie; Polvorones; Alfajores; Stroopwafel; Pizzelle; Rugelach; Hamantaschen; Kolache; Spritz cookies; Sandies; Pecan sandies; Ginger snaps; Graham crackers; Teddy Grahams; Nilla wafers; Oatmeal cream pie; Whoopie pie; Rice Krispie treat; No bake cookies; Monster cookie; Kitchen sink cookie; S'mores cookie; Mint chocolate cookie; Pumpkin cookie; Christmas cookies; Cut out cookies
+
+@6024 C
+Name something that tastes sour
+Lemons; lemon; lemmon; lemon juice; lemon slice
+Limes; lime; key lime; lime juice
+Warheads; warhead; war heads; warheads candy
+Sour Patch Kids; sour patch; sour patch kid; sourpatch kids
+Pickles; pickle; dill pickles; sour pickles
+Grapefruit; grape fruit; grapefruits; pink grapefruit
+Vinegar; white vinegar; apple cider vinegar; vinager
+Sour candy; sour candies; sour gummies; sour sweets
+Green apples; green apple; granny smith; sour apple
+Cranberries; cranberry; cranberry juice; craisins
+Sourdough; sourdough bread; sour dough; sourdough toast
+Sour cream; sourcream; sour creme; dollop of sour cream
+Lemonade; lemonaid; pink lemonade; lemon aid
+Toxic Waste; toxic waste candy; toxic waste drum; toxic waste hazardously sour
+Sour Skittles; sour skittle; skittles sour; sour skittels
+Pickle juice; pickle brine; dill pickle juice; pickle juice shot
+Greek yogurt; plain yogurt; yogurt; yoghurt
+Tamarind; tamarindo; tamarind candy; pulparindo
+Rhubarb; rhubarbs; rhubarb pie; rubarb
+Sauerkraut; sour kraut; sauerkraut cabbage; kraut
+Kimchi; kimchee; kim chi; napa kimchi
+Cry Baby; cry baby candy; crybaby; cry baby gum
+Sour gummy worms; sour worms; sour gummy worm; sour gummi worms
+Lemonheads; lemon heads; lemonhead; lemon head candy
+Sour Punch Straws; sour punch; sour punch straw; punch straws
+Salt and vinegar chips; salt and vinegar; salt & vinegar chips; salt n vinegar
+Passion fruit; passionfruit; maracuya; passion fruits
+Sour cherries; sour cherry; tart cherries; morello cherries
+Gooseberries; gooseberry; goose berries; gooseberrys
+Kiwi; kiwis; kiwi fruit; kiwifruit
+Green mango; unripe mango; sour mango; raw mango
+Citric acid; sour powder; citric acid powder; sour sugar
+Sour belts; sour belt; rainbow belts; airheads xtremes
+Kombucha; kombucha tea; booch; kombuchas
+Buttermilk; butter milk; buttermilk drink; cultured buttermilk
+Pineapple; pinapple; pineapples; pine apple
++ Sour Patch watermelon; Sour gummy bears; Nerds; Sour Nerds; Starburst sour; Jolly Ranchers; Sweet Tarts; Smarties; Pixy Stix; Fun Dip; Push Pop; Lemon drops; Sour spray; Sour Brite Crawlers; Trolli sour; Haribo sour; Sour gum; Sour apple candy; Apple Jolly Rancher; Sour apple Airheads; Calamansi; Yuzu; Unripe fruit; Green grapes; Plums; Cherries; Raspberries; Blackberries; Currants; Oranges; Tangerines; Strawberries; Mustard; Ketchup; Hot sauce; Spoiled milk; Expired milk; Old milk; Cottage cheese; Feta; Goat cheese; Kefir; Labneh; Ceviche; Pickled onions; Pickled eggs; Olives; Capers; Sorrel; Cranberry sauce; Sour candy spray; Chamoy
+
+@6025 C
+Name a dessert
+Ice cream; icecream; ice-cream; scoop of ice cream
+Cake; chocolate cake; birthday cake; cakes
+Cookies; cookie; chocolate chip cookies; cookiez
+Brownies; brownie; fudge brownies; browny
+Cupcakes; cupcake; cup cakes; cupcakez
+Pie; apple pie; pies; slice of pie
+Cheesecake; cheese cake; cheesecakes; new york cheesecake
+Donuts; donut; doughnuts; doughnut
+Pudding; chocolate pudding; banana pudding; puding
+Chocolate; chocolate bar; chocolates; chocolat
+Sundae; ice cream sundae; sundaes; hot fudge sundae
+Milkshake; milk shake; shake; milkshakes
+Cobbler; peach cobbler; cobblers; cherry cobbler
+Banana split; banana splits; bananasplit; banana split sundae
+Churros; churro; churros with chocolate; chorros
+Tiramisu; tiramisù; tiramasu; tiramisu cake
+Jello; jell-o; gelatin; jelly
+Popsicles; popsicle; ice pop; ice lolly
+Fudge; chocolate fudge; fudges; fudge squares
+Macarons; macaron; french macarons; macaroons
+Cinnamon rolls; cinnamon roll; cinnabon; cinnamon buns
+Creme brulee; crème brûlée; creme brule; burnt cream
+Funnel cake; funnel cakes; funnelcake; fried dough
+S'mores; smores; smore; some mores
+Rice pudding; arroz con leche; rice puding; rice and milk
+Key lime pie; key lime; keylime pie; lime pie
+Strawberry shortcake; shortcake; strawberry short cake; strawberry shortcakes
+Lava cake; molten lava cake; chocolate lava cake; molten cake
+Mochi; mochi ice cream; mochis; daifuku
+Baklava; baklawa; baclava; baklavas
+Cannoli; cannolis; canoli; cannolo
+Eclairs; eclair; chocolate eclair; éclair
+Flan; caramel flan; flan cake; creme caramel
+Gelato; gelatos; italian ice cream; gellato
+Frozen yogurt; froyo; fro yo; frozen yoghurt
+Apple crisp; apple crumble; crumble; fruit crisp
++ Pavlova; Trifle; Parfait; Mousse; Chocolate mousse; Souffle; Panna cotta; Profiteroles; Cream puffs; Petit fours; Lemon bars; Blondies; Rice Krispie treats; Tres leches; Ice cream cake; Whoopie pie; Moon pie; Cotton candy; Candy; Gummy bears; Shaved ice; Snow cone; Italian ice; Sorbet; Sherbet; Dippin Dots; Waffles; Crepes; Beignets; Zeppole; Sopapillas; Bingsu; Halo halo; Taiyaki; Dango; Gulab jamun; Kheer; Fruit salad; Fruit tart; Tart; Galette; Strudel; Danish; Smores dip
+
+@6026 C
+Name a food you'd get at a carnival or fair
+Funnel cake; funnel cakes; funnelcake; funel cake
+Corn dogs; corn dog; corndogs; corndog
+Cotton candy; cotton candi; fairy floss; candy floss
+Turkey legs; turkey leg; giant turkey leg; turkey drumstick
+Deep-fried Oreos; fried oreos; deep fried oreo; fried oreo
+Lemonade; fresh lemonade; lemon shake up; lemonaid
+Kettle corn; kettlecorn; sweet popcorn; kettle popcorn
+Candy apples; candy apple; caramel apples; caramel apple
+Elephant ears; elephant ear; fried dough; beaver tails
+Snow cones; snow cone; snowcone; snowcones
+Churros; churro; cinnamon churros; chorros
+Soft pretzels; soft pretzel; giant pretzel; pretzel
+Mini donuts; mini doughnuts; little donuts; donut holes
+Nachos; nacho; nachos and cheese; nachos with cheese
+Fried pickles; fried pickle; deep fried pickles; pickle chips
+Fried Twinkies; fried twinkie; deep fried twinkies; deep fried twinkie
+Pizza; pizza slice; giant pizza slice; pizzas
+Hot dogs; hot dog; hotdogs; hotdog
+Popcorn; pop corn; buttered popcorn; popcorns
+Ice cream; soft serve; ice cream cone; icecream
+Fries; french fries; cheese fries; curly fries
+Cheese curds; fried cheese curds; cheese curd; curds
+Corn on the cob; roasted corn; corn; grilled corn
+Fried chicken; chicken tenders; chicken strips; chicken on a stick
+BBQ; barbecue; pulled pork; brisket
+Shaved ice; hawaiian shaved ice; shave ice; shaved ice cone
+Dippin' Dots; dippin dots; dipping dots; dipin dots
+Sausage on a stick; sausage; italian sausage; sausage and peppers
+Gyros; gyro; lamb gyro; gyro wrap
+Fried Snickers; deep fried snickers; fried candy bar; fried snicker
+Blooming onion; bloomin onion; onion blossom; awesome blossom
+Walking tacos; walking taco; taco in a bag; frito pie
+Fudge; chocolate fudge; homemade fudge; fudges
+Saltwater taffy; taffy; salt water taffy; taffies
+Giant pickle; pickle on a stick; big pickle; pickle
+Kebabs; kabobs; shish kebab; meat on a stick
++ Fried butter; Deep fried butter; Fried ice cream; Fried Kool-Aid; Fried cookie dough; Fried mac and cheese; Mac and cheese bites; Fried Oreos; Fried dough; Zeppole; Beignets; Sno balls; Italian ice; Slushie; Smoothie; Milkshake; Cotton candy grapes; Chocolate covered bananas; Frozen banana; Chocolate covered strawberries; Caramel corn; Peanuts; Roasted nuts; Cinnamon nuts; Candied pecans; Cinnamon rolls; Pie; Pie contest; Apple fritter; Hamburgers; Burgers; Cheeseburgers; Philly cheesesteak; Steak sandwich; Pulled pork sandwich; Ribs; Wings; Chicken wings; Egg rolls; Teriyaki; Lo mein; Fried rice; Tacos; Burritos; Quesadillas; Elote; Mangonada; Potato twister; Tornado potato; Spiral potato
+
+@6027 C
+Name a food from a Mexican restaurant
+Tacos; taco; street tacos; hard tacos
+Burritos; burrito; bean burrito; burrito supreme
+Chips and salsa; chips; salsa; chips & salsa
+Nachos; nacho; loaded nachos; nachos supreme
+Quesadillas; quesadilla; cheese quesadilla; quesadila
+Guacamole; guac; guacamole dip; guacamolee
+Enchiladas; enchilada; cheese enchiladas; chicken enchiladas
+Churros; churro; churros with chocolate; chorros
+Fajitas; fajita; chicken fajitas; steak fajitas
+Queso; queso dip; cheese dip; white queso
+Tamales; tamale; tamal; pork tamales
+Mexican rice; rice; spanish rice; arroz
+Refried beans; beans; frijoles; pinto beans
+Chimichanga; chimichangas; chimi; chimichanga fried
+Tortilla soup; chicken tortilla soup; sopa de tortilla; tortilla soups
+Taquitos; taquito; rolled tacos; taquitoes
+Flautas; flauta; chicken flautas; flautas fritas
+Carne asada; asada; carne; grilled steak
+Al pastor; pastor; tacos al pastor; pastor tacos
+Birria; birria tacos; quesabirria; birria de res
+Elote; street corn; mexican street corn; elotes
+Pozole; posole; pozole rojo; pozole soup
+Mole; mole sauce; mole poblano; chicken mole
+Chile relleno; chile rellenos; chili relleno; stuffed pepper
+Sopapillas; sopapilla; sopaipilla; sopapia
+Tres leches; tres leches cake; three milk cake; tresleches
+Flan; caramel flan; flan cake; flan napolitano
+Horchata; orchata; horchata drink; rice milk drink
+Burrito bowl; burrito bowls; bowl; rice bowl
+Taco salad; taco salads; tostada salad; taco salad bowl
+Tostadas; tostada; tostadas de pollo; tostadas crunchy
+Gorditas; gordita; gorditas de chicharron; gordita crunch
+Chalupa; chalupas; chalupa supreme; chalupas crunchy
+Huevos rancheros; huevos; ranchero eggs; huevos ranchero
+Carnitas; carnitas tacos; pulled pork; carnita
+Empanadas; empanada; beef empanadas; empanadillas
++ Pico de gallo; Salsa verde; Sour cream; Tortillas; Flour tortillas; Corn tortillas; Chilaquiles; Menudo; Barbacoa; Lengua; Cabeza; Sopes; Huaraches; Tlayudas; Molletes; Torta; Tortas; Cemitas; Ceviche; Aguachile; Cocktail de camaron; Camarones; Pollo asado; Chicken; Steak; Agua fresca; Jamaica; Tamarindo; Jarritos; Mexican Coke; Mangonada; Paletas; Bunuelos; Conchas; Pan dulce; Arroz con leche; Capirotada; Fried ice cream; Mexican hot chocolate; Champurrado; Atole; Chips; Salsa roja; Hot sauce; Jalapenos; Pickled carrots; Taco Tuesday; Crunchwrap; Mexican pizza; Quesabirria; Queso fundido; Choriqueso; Chorizo

@@ -1,0 +1,561 @@
+# Everyday & School, part 2 (5014-5027).
+
+@5014 C
+Name a chore kids hate doing
+Do the dishes; dishes; washing dishes; wash the dishes; dish duty
+Clean your room; clean my room; cleaning my room; room cleaning
+Take out the trash; trash; taking out the trash; garbage; take out the garbage
+Laundry; doing laundry; wash clothes; laundry duty
+Fold laundry; folding laundry; fold clothes; folding clothes
+Vacuum; vacuuming; vacuum the floor; hoover
+Clean the bathroom; cleaning the bathroom; bathroom; scrub the bathroom
+Make your bed; make my bed; making the bed; make bed
+Scrub the toilet; clean the toilet; toilet; scrubbing toilets
+Mow the lawn; mowing the lawn; mow; cut the grass
+Sweep; sweeping; sweep the floor; broom
+Mop; mopping; mop the floor; mopping floors
+Dust; dusting; dust the shelves; dust everything
+Load the dishwasher; dishwasher; unload the dishwasher; empty the dishwasher
+Pick up dog poop; dog poop; scoop poop; poop scooping
+Clean the litter box; litter box; scoop litter; cat litter
+Rake leaves; raking leaves; raking; leaves
+Shovel snow; shoveling snow; shovel the driveway; snow shoveling
+Put away groceries; groceries; unpack groceries; carry groceries
+Feed the pets; feed the dog; feed the cat; feeding pets
+Walk the dog; walking the dog; dog walking; take the dog out
+Wipe the table; clean the table; wipe counters; wipe down the table
+Set the table; setting the table; table setting; set up the table
+Clear the table; clearing the table; clear plates; clean up after dinner
+Clean the fridge; cleaning the fridge; fridge; clean out the fridge
+Wash the car; washing the car; car wash; clean the car
+Gardening; garden work; help in the garden; dig in the garden
+Water the plants; watering plants; water plants; plants
+Clean windows; washing windows; wash windows; windows
+Change the sheets; change bed sheets; strip the bed; new sheets
+Clean the garage; garage; cleaning the garage; organize the garage
+Babysit; babysitting; watch my sibling; watch little brother
+Pick up toys; put away toys; clean up toys; toys
+Clean the hamster cage; hamster cage; clean the cage; cage cleaning
+Iron clothes; ironing; iron; iron shirts
+Scrub the oven; clean the oven; oven; oven cleaning
++ Organize the closet/clean the closet; Clean under the bed; Get the mail; Bring in the mail; Recycling; Take out the recycling; Compost; Clean the fish tank; Clean the pool; Help cook; Cooking; Grocery shopping; Clean the basement; Clean the attic; Pick up sticks; Stack firewood; Paint the fence; Clean the gutters; Give the dog a bath; Brush the dog; Match socks; Put away clothes; Hang up clothes; Wipe the mirror; Clean the stairs; Bring in the bins; Clean the microwave; Clean the kitchen; Kitchen; Clean the living room; Organize toys; Polish shoes
+
+@5015 C
+Name something you do as soon as you get home from school
+Eat a snack; snack; eat; get a snack; grab a snack
+Play video games; video games; gaming; play games; game
+Take a nap; nap; sleep; go to sleep; lie down
+Go on my phone; scroll on my phone; check my phone; on my phone; phone time
+Homework; do homework; do my homework; start homework
+Watch TV; tv; watch television; television
+Change clothes; get comfy; put on comfy clothes; change into sweatpants
+Drop my backpack; throw my backpack; backpack; put my backpack down
+Play Roblox; roblox; get on roblox; roblox time
+Watch YouTube; youtube; yt; watch videos
+Scroll TikTok; tiktok; watch tiktok; tiktoks
+Lie on the couch; couch; sit on the couch; relax; chill
+Take off my shoes; shoes off; kick off my shoes; take shoes off
+Pet the dog; play with my dog; hug the dog; pet my dog
+Say hi to my family; say hi; greet my parents; hi mom
+Drink water; water; get a drink; drink
+Text friends; text; text my friends; texting
+Go to the bathroom; bathroom; restroom; use the bathroom; potty
+Go outside; play outside; outside; go out
+Shower; take a shower; showering; shower time
+Wash my hands; wash hands; handwashing; wash up
+Lie in bed; bed; get in bed; lay in bed
+Charge my phone; charge phone; plug in my phone; charging
+Make food; cook; make a sandwich; make ramen
+Unpack my backpack; unpack; empty my backpack; unpack my bag
+Sports practice; practice; go to practice; soccer practice
+Hug my mom; hug mom; hug my parents; give mom a hug
+Ride my bike; bike; bike ride; go biking
+Hang out with friends; friends; play with friends; go to a friends house
+Listen to music; music; play music; put on music
+Read; read a book; reading; books
+Practice an instrument; piano; practice piano; guitar
+Chores; do chores; do my chores; clean
+Check the fridge; open the fridge; fridge; look in the fridge
+Draw; drawing; sketch; doodle
+FaceTime friends; facetime; call friends; video call
++ Cry; Complain; Tell my parents about my day; Talk to my mom; Feed the pet; Walk the dog; Lock the door; Do nothing; Sit down; Stretch; Take off my jacket; Hang up my coat; Turn on the AC; Watch Netflix; Netflix; Play Fortnite; Play Minecraft; Fortnite; Minecraft; Play basketball; Jump on the trampoline; Trampoline; Swim; Go to the pool; Eat dinner; Dinner; Chips; Ice cream; Cereal; Cookies; Fruit; Lunchables; Ramen; Scream; Dance; Breathe; Take a deep breath
+
+@5016 C
+Name an excuse for not having your homework
+My dog ate it; dog ate it; the dog ate my homework; dog ate my homework; my dog ate my homework
+I forgot; forgot it; forgot; i forgot it
+Left it at home; left it home; its at home; at home
+I lost it; lost it; lost; i lost my homework
+I didn't know we had homework; didnt know; didnt know there was homework; i didnt know
+I was sick; sick; i was sick last night; felt sick
+My computer died; computer died; laptop died; chromebook died
+The Wi-Fi went out; wifi; no wifi; internet was down; wifi was down
+I was too busy; too busy; busy; no time
+I left it on the bus; left it on the bus; on the bus; bus
+My little brother ripped it; brother ripped it; sibling ripped it; little brother
+I didn't understand it; didnt understand; too hard; it was confusing
+It got wet; got wet; rain ruined it; spilled water on it
+I had practice; practice; soccer practice; sports
+The power went out; power outage; no power; blackout
+I forgot to turn it in; forgot to submit; didnt turn it in; forgot to submit it
+Google Classroom glitched; google classroom; it didnt upload; it wont submit
+My printer broke; printer; printer broke; out of ink
+I fell asleep; fell asleep; asleep; slept
+Family emergency; emergency; family stuff; family thing
+My mom threw it away; mom threw it away; thrown away; trash
+It's in my locker; in my locker; locker; its in my locker
+Aliens took it; aliens; alien abduction; ufo took it
+I left it in the car; in the car; left it in the car; car
+The wind blew it away; wind; blew away; it blew away
+I had a game; game; basketball game; had a game
+We had guests over; guests; company; visitors
+I was at my dad's house; dads house; at my dads; other house
+I didn't have a pencil; no pencil; didnt have a pencil; no paper
+I thought it was due tomorrow; due tomorrow; wrong day; thought it was due later
+My cat sat on it; cat; cat sat on it; my cat
+I did it in my head; did it in my head; in my head; did it mentally
+I was at the hospital; hospital; er; doctor
+I had chores; chores; doing chores; had to clean
+My backpack broke; backpack broke; broken backpack; backpack
+A raccoon took it; raccoon; raccoon took it; raccoons
++ Hamster ate it; The baby ate it; My sister ate it; Tornado; Flood; Snow; Vacation; Traveling; Birthday party; Sleepover; Video games; Fortnite update; Roblox; Too tired; Tired; Headache; I didn't feel like it; Lazy; Left it at grandma's/grandma's house; I was babysitting; Too much homework; It's not done yet; I'll bring it tomorrow; My hand hurt; Broken arm; I lost my glasses; I ate it; A squirrel took it; It fell in the toilet; Toilet; My mom has it; Teacher lost it; You lost it
+
+@5017 C
+Name something your parents always tell you to do
+Clean your room; clean room; clean my room; pick up your room
+Do your homework; homework; do homework; finish your homework
+Go to bed; bed; go to sleep; bedtime
+Brush your teeth; brush teeth; teeth; brush
+Get off your phone; get off the phone; put the phone down; phone
+Eat your vegetables; eat veggies; vegetables; veggies
+Take a shower; shower; go shower; take a bath
+Be nice; be kind; be nice to your sister; be nice to your brother
+Say please and thank you; say please; say thank you; manners
+Wash your hands; wash hands; hand washing; wash up
+Go outside; go play outside; play outside; outside
+Hurry up; hurry; were late; hurry up we're late
+Listen; listen to me; pay attention; listen up
+Do your chores; chores; do chores; help out
+Be careful; careful; watch out; be safe
+Put on a jacket; wear a jacket; jacket; put on a coat
+Turn off the lights; lights off; turn the lights off; lights
+Drink water; drink more water; water; stay hydrated
+Be quiet; quiet; keep it down; shush
+Stop yelling; dont yell; stop screaming; inside voice
+Close the door; shut the door; door; close the fridge
+Wake up; get up; rise and shine; time to wake up
+Put your shoes away; shoes; put away shoes; pick up your shoes
+Make your bed; make bed; make my bed; bed made
+Sit up straight; sit up; posture; sit straight
+Text me when you get there; text me; call me; text when you get there
+Share with your sibling; share; share with your brother; share with your sister
+Say sorry; apologize; say youre sorry; sorry
+Get dressed; get ready; put clothes on; dressed
+Read a book; read; reading; read more
+Turn it down; turn down the volume; too loud; volume down
+Put your dishes in the sink; dishes; plates in the sink; put dishes away
+Hang up your towel; towel; pick up your towel; hang the towel
+Feed the dog; feed the pets; feed the cat; feed pets
+Call your grandma; call grandma; call grandpa; call your grandparents
+Wear sunscreen; sunscreen; put on sunscreen; sunblock
++ Stop fighting; Calm down; Chill; Be respectful; Respect your elders; Eat your dinner; Finish your plate; Clean your plate; Don't talk back; Look at me when I'm talking; Stand up straight; Chew with your mouth closed; Use a napkin; Flush; Wipe your feet; Take your shoes off; Get a job; Save money; Study; Practice; Stop playing games; Go to school; Be home before dark; Brush your hair; Comb your hair; Cut your nails; Stop whining; Smile; Go to church; Pray; Behave; Be good; Love you
+
+@5018 C
+Name something kids do at a sleepover
+Stay up late; stay up all night; up late; all nighter; no sleep
+Watch movies; movie; movies; watch a movie; movie night
+Play video games; video games; gaming; play games
+Eat snacks; snacks; junk food; eat candy
+Pillow fight; pillow fights; pillowfight; pillow war
+Truth or dare; truth or dare game; t or d; truth dare
+Tell scary stories; scary stories; ghost stories; tell ghost stories
+Eat pizza; pizza; order pizza; pizza party
+Build a fort; blanket fort; pillow fort; fort
+Pranks; prank; pranking; prank each other
+Gossip; spill tea; spill the tea; drama
+Talk all night; talk; talking; chat
+Play board games; board games; games; board game night
+Makeovers; make overs; glam; do each others makeup
+Paint nails; nails; nail polish; paint our nails
+Sleep; go to sleep; fall asleep; sleeping
+TikTok dances; tiktok; make tiktoks; film tiktoks
+Karaoke; sing; singing; sing songs
+Hide and seek; hide n seek; hide-and-seek; hide and go seek
+Play Roblox; roblox; roblox together; play roblox together
+FaceTime other friends; facetime; video call; call friends
+Bake cookies; baking; bake; make cookies
+Dance party; dance; dancing; have a dance party
+Make popcorn; popcorn; microwave popcorn; pop popcorn
+Play Minecraft; minecraft; minecraft together; play mc
+Face masks; face mask; sheet masks; skincare
+Would You Rather; would u rather; wyr; play would you rather
+Eat breakfast; breakfast; pancakes; waffles
+Play Just Dance; just dance; dance game; just dance game
+Make slime; slime; slime making; make slimes
+Watch YouTube; youtube; yt; youtube videos
+Play Uno; uno; uno game; play uno cards
+Midnight snack; midnight snacks; late night snack; 2am snack
+Jump on the trampoline; trampoline; jump on trampoline; trampolining
+Sleeping bags; sleeping bag; camp out; sleep on the floor
+Ghost hunt; ghost hunting; look for ghosts; hunt ghosts
++ MASH; Two truths and a lie; Charades; Telephone; Twister; Monopoly; Mario Kart; Fortnite; Hot Cheetos; Candy; Soda; Ice cream; Order food; Watch anime; Netflix; Sleep late; Wake up early; Brush teeth; Shower; Pajamas; Matching pajamas; Take selfies; Photoshoot; Bake a cake; Cupcakes; Tell secrets; Secrets; Laugh; Giggle; Braid hair; Hair; Watch scary movies; Scary movies; Card games; Cards; Puzzles; Legos; Draw; Coloring
+
+@5019 C
+Name something you see at a kid's birthday party
+Cake; birthday cake; cakes; cake slice
+Balloons; balloon; ballons; baloons
+Presents; gifts; gift; present
+Candles; birthday candles; candle; blow out candles
+Ice cream; icecream; ice-cream; ice cream cake
+Pizza; pizza slices; pizza party; pizzas
+Friends; kids; guests; people
+Party hats; party hat; hats; birthday hats
+Cupcakes; cupcake; cup cakes; cupcake tower
+Goodie bags; goody bags; party favors; treat bags
+Singing Happy Birthday; happy birthday song; happy birthday; singing; birthday song
+Bounce house; bouncy castle; bouncy house; jump house
+Decorations; decor; streamers; party decorations
+Pinata; pinyata; candy pinata; pinatas
+Candy; sweets; lollipops; candies
+Party games; games; play games; birthday games
+Music; dance music; songs; dj
+Juice boxes; juice; capri sun; juice box
+Confetti; confetti cannon; party poppers; confetti poppers
+Birthday banner; happy birthday banner; banner; sign
+Clown; clowns; party clown; balloon animals
+Magician; magic show; magic tricks; magician show
+Face painting; face paint; painted faces; face painter
+Parents; moms; dads; grown ups
+Party blowers; noisemakers; party horns; blowers
+Birthday kid; birthday boy; birthday girl; the birthday kid
+Chips; snacks; doritos; cheetos
+Soda; pop; sodas; sprite
+Birthday cards; cards; birthday card; card
+Photos; pictures; camera; taking pictures
+Crying kid; crying; tantrum; someone crying
+Sugar rush; hyper kids; hyper; sugar high
+Trampoline park; trampoline; sky zone; urban air
+Paper plates; plates; napkins; plates and napkins
+Pool party; pool; swimming; swim
+Chuck E. Cheese; chuck e cheese; chuckie cheese; chuck e cheeses
++ Laser tag; Bowling; Arcade; Slime; Water balloons; Sprinkler; Unicorn; Princess; Superhero; Mascot; Sparklers; Tables; Chairs; Tablecloth; Gift bags; Wrapping paper; Tissue paper; Bows; Ribbons; Cake smash; Frosting; Sprinkles; Cookies; Hot dogs; Burgers; Fruit; Lemonade; Punch; Musical chairs; Pin the tail on the donkey; Freeze dance; Scavenger hunt; Treasure hunt; Grandparents; Grandma; Siblings; Dog; Neighbors; Birthday crown; Crown; Sash; Bubbles; Bubble machine
+
+@5020 C
+Name a game kids play at recess
+Tag; tagg; play tag; youre it
+Four square; 4 square; foursquare; four squares
+Hide and seek; hide n seek; hide and go seek; hide-and-seek
+Kickball; kick ball; kickballs; kickball game
+Soccer; soccer game; play soccer; socer; futbol
+Basketball; bball; hoops; play basketball
+Freeze tag; freeze; freeze tagg; frozen tag
+Tetherball; tether ball; tetherballs; tether
+Jump rope; skipping rope; jumprope; double dutch
+Football; american football; flag football; touch football
+Monkey bars; monkeybars; monkey bar; bars
+Red rover; red rover game; red rover red rover; redrover
+Hopscotch; hop scotch; hopskotch; hopscotch game
+Sharks and minnows; sharks and minnow; shark and minnows; minnows
+Wall ball; wallball; wall-ball; wall ball game
+Dodgeball; dodge ball; dodgeballs; dodge
+Swings; swing; swinging; swing set
+Duck duck goose; duck duck gray duck; duck goose; duckduckgoose
+Cops and robbers; cops n robbers; cop and robbers; police and robbers
+Zombie tag; zombies; zombie; zombie game
+Slide; slides; go down the slide; the slide
+Clapping games; hand clapping games; patty cake; hand games
+Red light green light; red light; green light; red light green light game
+Simon says; simon says game; simons says; simon
+Capture the flag; ctf; capture flag; flag game
+Floor is lava; the floor is lava; lava monster; lava
+Marbles; marble; play marbles; marble game
+Sidewalk chalk; chalk; chalk drawing; chalk art
+Rock paper scissors; rps; rock paper scissor; roshambo
+Mother may I; mother may i game; mother mae i; mother may i please
+What time is it Mr. Wolf; mr wolf; what time is it mr wolf; mister wolf
+Ninja; ninja game; ninja hands; play ninja
+Gaga ball; gaga; ga ga ball; gaga pit
+House; play house; playing house; family game
+Spud; spud game; spud ball; spuds
+Octopus; octopus tag; octopus game; octopi tag
++ Ghost in the graveyard; Statues; Steal the bacon; Pickleball; Volleyball; Baseball; Wiffle ball; Handball; Tennis; Hula hoop; Yo-yo; Pokemon cards; Trading cards; Sandbox; Digging; Bug hunting; Catch; Frisbee; Running; Races; Chase; Climbing; Talking; Walking around; Hangman; Tic tac toe; Seesaw; Teeter totter; Sandcastles; Infection; Kingdom
+
+@5021 C
+Name a job kids say they want when they grow up
+YouTuber; youtube star; content creator; you tuber; youtube
+Doctor; doctors; surgeon; dr
+Teacher; teachers; school teacher; teaching
+Pro athlete; athlete; sports player; professional athlete
+Vet; veterinarian; animal doctor; vets
+Firefighter; fireman; firemen; fire fighter
+Police officer; police; cop; policeman
+Streamer; twitch streamer; live streamer; streaming
+NBA player; basketball player; nba; play in the nba
+Astronaut; astronauts; space explorer; astronot
+Soccer player; footballer; pro soccer player; soccer
+Gamer; pro gamer; esports player; professional gamer
+Singer; pop star; rapper; musician
+Actor; actress; movie star; acting
+Nurse; nurses; er nurse; nursing
+Scientist; science; chemist; mad scientist
+Engineer; engineers; engineering; mechanical engineer
+Lawyer; attorney; lawyers; judge
+Artist; painter; art; drawing
+Chef; cook; baker; cooking
+Game developer; game designer; roblox developer; make video games
+Influencer; tiktoker; social media star; tik toker
+Pilot; airplane pilot; pilots; fly planes
+NFL player; football player; nfl; play in the nfl
+Dentist; dentists; orthodontist; teeth doctor
+Zookeeper; zoo keeper; work at a zoo; zoo
+Business owner; ceo; boss; entrepreneur
+Fashion designer; designer; fashion; clothes designer
+Architect; architects; building designer; design houses
+Marine biologist; marine biology; ocean scientist; dolphin trainer
+Hairstylist; hair stylist; hairdresser; barber
+Soldier; army; military; marines
+Photographer; photography; photo taker; camera person
+Mechanic; car mechanic; mechanics; fix cars
+Baseball player; mlb player; pro baseball player; baseball
+Paleontologist; dinosaur scientist; dino digger; fossil hunter
++ Coder; Programmer; Billionaire; Rich; Millionaire; Model; Dancer; Ballerina; Gymnast; Olympian; Lifeguard; Construction worker; Builder; Farmer; Truck driver; Bus driver; Librarian; Principal; Coach; Detective; Spy; FBI agent; Secret agent; Superhero; Princess; Mermaid; Wrestler; WWE wrestler; Boxer; UFC fighter; Race car driver; F1 driver; Skateboarder; Surfer; Magician; Comedian; Writer; Author; Animator; Video editor; Pet groomer; Dog walker; Babysitter; Pharmacist; Therapist; Psychologist; Real estate agent; Banker; Accountant; Mail carrier; Waiter; Cashier; Barista; Inventor; Robot builder; Hockey player; Tennis player; Golfer; Volleyball player
+
+@5022 C
+Name something teachers always say
+Be quiet; quiet; quiet down; quiet please; shh
+Sit down; sit; sit down please; take your seat
+Pay attention; attention; pay attention please; focus
+Raise your hand; raise hand; hands up; raise your hands
+Eyes on me; eyes up here; look at me; eyes front
+Turn in your homework; turn it in; hand it in; homework is due
+Open your books; open books; books out; open to page
+Line up; line up please; get in line; single file line
+No phones; put your phone away; phones away; phones down
+Inside voices; inside voice; use your inside voice; indoor voice
+Good job; great job; nice work; well done
+Settle down; calm down; settle; chill out
+I'm waiting; im waiting; im still waiting; i can wait all day; dont make me wait
+Any questions; questions; does anyone have questions; ask questions
+Show your work; show work; show all work; show your steps
+Clean up; clean up please; tidy up; pick up
+Listen up; listen; listen please; listening ears
+Stop talking; no talking; quit talking; zip it
+Hurry up; hurry; move faster; quickly
+Read the directions; read directions; follow directions; directions
+Take out a pencil; pencils out; get a pencil; grab a pencil
+Spit out your gum; spit out the gum; no gum; gum
+Partner up; find a partner; pair up; get in groups
+Do your best; best work; try your best; is that your best work
+Check your work; double check; check your answers; recheck
+Ask three before me; ask 3 before me; ask a friend; ask three
+One more time; again; try again; once more
+Put your name on it; name on your paper; write your name; name and date
+Who's talking; whos talking; who is talking; i hear talking
+Walk don't run; no running; walk; dont run
+The bell doesn't dismiss you; bell doesnt dismiss you; i dismiss you; the bell does not dismiss you
+You have five minutes; 5 minutes; five minutes left; times almost up
+Pencils down; pencils down please; stop writing; time is up
+This will be on the test; on the test; its on the test; this is on the test
+Good morning class; good morning; morning class; hello class
+Have a good weekend; good weekend; have a great weekend; enjoy your weekend
++ Get to work; Stay on task; Back to work; Not now; Later; Bless you; Thank you; Be nice; Be kind; Be respectful; Respect; Excuse me; Not right now; Phones in the basket; Close your laptops; Chromebooks away; Clean your desk; Push in your chairs; Stack your chairs; Copy this down; Write this down; Take notes; See me after class; Detention; Principal's office; I'll call your parents; Call home; Teamwork; Indoor recess; Open your Chromebooks; Log in; Sharpen your pencil; Homework tonight; No homework; Study; Hello; Goodbye; Bye
+
+@5023 C
+Name something you do before bed
+Brush your teeth; brush teeth; brush my teeth; teeth
+Take a shower; shower; bath; take a bath
+Put on pajamas; pajamas; pjs; get in pjs
+Go on my phone; phone; scroll; scroll on my phone
+Read a book; read; reading; bedtime story
+Watch TV; tv; television; watch a show
+Say goodnight; goodnight; say good night; nighty night
+Pray; prayers; say my prayers; praying
+Use the bathroom; bathroom; go to the bathroom; potty
+Set an alarm; alarm; set my alarm; set alarm
+Drink water; water; glass of water; drink
+Turn off the lights; lights off; turn off lights; lights
+Charge my phone; charge phone; plug in my phone; charging
+Wash my face; wash face; skincare; skin care
+Watch YouTube; youtube; yt; youtube videos
+Eat a snack; snack; midnight snack; bedtime snack
+Play video games; video games; gaming; games
+Hug my parents; hug; hugs; give hugs
+Lay out clothes; pick out clothes; outfit for tomorrow; clothes for tomorrow
+Pack my backpack; pack backpack; backpack; pack my bag
+Listen to music; music; sleep music; play music
+Text friends; text; texting; text my friends
+Do homework; homework; finish homework; last minute homework
+Brush my hair; brush hair; comb my hair; hair
+Floss; flossing; floss teeth; floss my teeth
+Turn on a fan; fan; turn on the fan; fan on
+Cuddle my pet; cuddle my dog; cuddle my cat; pet
+Watch TikTok; tiktok; tiktoks; scroll tiktok
+Journal; journaling; write in my journal; diary
+Meditate; meditation; breathing; deep breaths
+Turn on the night light; night light; nightlight; nite light
+Check under the bed; under the bed; look under the bed; monsters under the bed
+Lock the doors; lock doors; lock the door; locks
+Put on lotion; lotion; moisturizer; chapstick
+Stretch; stretching; stretches; yoga
+Take medicine; medicine; vitamins; melatonin
++ Make tomorrow's lunch; Pack lunch; Feed the pet; Walk the dog; Let the dog out; Fall asleep; Sleep; Cry; Overthink; Think; Daydream; Plan tomorrow; Get tucked in; Story time; Talk to my parents; Talk; FaceTime; Call friends; Play Roblox; Netflix; Anime; Snuggle; Blanket; Stuffed animal; Teddy bear; Retainer; Put in my retainer; Take out contacts; Clean my room; Tidy up; Close the curtains; Close the blinds; Dim the lights; Sound machine; White noise; Turn off the TV; Say I love you
+
+@5024 C
+Name a place in school that isn't a classroom
+Cafeteria; lunchroom; lunch room; cafe; caf
+Gym; gymnasium; the gym; gym floor
+Library; libary; school library; media center
+Bathroom; restroom; bathrooms; boys bathroom; girls bathroom
+Principal's office; principals office; office; principal office
+Hallway; hall; halls; hallways
+Playground; play ground; recess area; jungle gym
+Nurse's office; nurse; nurses office; health office
+Auditorium; theater; stage; auditorum
+Locker room; locker rooms; changing room; boys locker room
+Parking lot; parking; car park; car line
+Field; football field; soccer field; sports field
+Main office; front office; front desk; reception
+Counselor's office; counselor; counselors office; guidance office
+Teachers' lounge; teacher lounge; teachers lounge; staff room
+Music room; band room; choir room; orchestra room
+Art room; art studio; art classroom; art
+Computer lab; computer room; tech lab; coding lab
+Science lab; lab; chem lab; laboratory
+Stairs; stairwell; staircase; steps
+Bus loop; bus stop; bus line; buses
+Courtyard; quad; outdoor courtyard; court yard
+Detention room; detention; in school suspension; iss
+Track; running track; race track; track field
+Kitchen; school kitchen; cafeteria kitchen; lunch kitchen
+Water fountain; fountain; drinking fountain; bubbler
+Front entrance; entrance; front doors; main entrance
+Janitor's closet; janitor closet; custodian closet; supply closet
+Lost and found; lost & found; lost n found; lost and found bin
+Basement; boiler room; school basement; downstairs
+Elevator; elevators; lift; school elevator
+Rooftop; roof; school roof; on the roof
+Bleachers; stands; grandstand; bleacher
+Garden; school garden; greenhouse; vegetable garden
+Pool; swimming pool; school pool; natatorium
+Book room; book closet; textbook room; book storage
++ Locker; Lockers; Weight room; Wrestling room; Dance studio; Black box; Workshop; Wood shop; Shop; Robotics room; Makerspace; Concession stand; Snack bar; Vending machines; Portable; Portables; Trailer; Field house; Tennis courts; Basketball court; Courts; Lobby; Front lobby; Mailroom; Copy room; Server room; Attic; Closet; Bike rack; Dumpster; Back of the school; Pickup line; Hall pass; Office
+
+@5025 C
+Name an after-school activity
+Sports practice; practice; sports; team practice
+Soccer; soccer practice; play soccer; socer
+Basketball; bball; basketball practice; hoops
+Homework club; homework help; study hall; tutoring
+Dance; dance class; dancing; dance practice
+Swimming; swim team; swim lessons; swim
+Band; band practice; marching band; jazz band
+Gymnastics; gymnastics class; tumbling; gymnast
+Drama club; theater; theatre; school play
+Chess club; chess; chess team; chess game
+Football; football practice; flag football; play football
+Baseball; little league; baseball practice; softball
+Martial arts; karate; taekwondo; jiu jitsu
+Robotics; robotics club; robotics team; lego robotics
+Art club; art class; painting class; drawing club
+Piano lessons; piano; piano class; music lessons
+Choir; chorus; singing; choir practice
+Volleyball; volleyball practice; vball; volley ball
+Track; track and field; running; cross country
+Coding club; coding; coding class; programming club
+Scouts; boy scouts; girl scouts; cub scouts
+Cheerleading; cheer; cheer practice; cheerleader
+Student council; stuco; student government; class officers
+Tennis; tennis lessons; tennis practice; tenis
+Hockey; ice hockey; hockey practice; field hockey
+Esports club; esports; gaming club; esports team
+Book club; reading club; book clubs; library club
+Debate club; debate; debate team; speech and debate
+Science club; stem club; science olympiad; science team
+Yearbook; yearbook club; yearbook committee; yearbook staff
+Wrestling; wrestling practice; wrestling team; wrestler
+Ice skating; figure skating; skating lessons; skating
+Horseback riding; riding lessons; horse riding; equestrian
+Math club; mathletes; math team; math olympiad
+Cooking class; cooking club; baking club; cooking
+After care; aftercare; after school program; daycare
++ Ballet; Hip hop; Lacrosse; Rugby; Golf; Bowling; Archery; Fencing; Rock climbing; Climbing; Skateboarding; Parkour; Ninja warrior; Boxing; Judo; Kung fu; Guitar lessons; Guitar; Violin; Drums; Orchestra; Spanish club; French club; Anime club; Gaming; Video games; Roblox; Minecraft club; Lego club; Garden club; Environmental club; Key club; Model UN; Newspaper; Journalism; Photography club; Film club; Knitting; Crochet; Sewing; Pottery; Babysitting; Part-time job; Job; Church; Youth group; Sunday school; Hebrew school; Chinese school; Kumon; Mathnasium; Nap; Sleep; Pickleball
+
+@5026 C
+Name something you lose all the time
+Phone; my phone; cell phone; iphone; smartphone
+Keys; house keys; car keys; key
+AirPods; airpod; air pods; earbuds; airpods case
+Socks; sock; one sock; matching socks
+Pencils; pencil; pens; pen
+TV remote; remote; the remote; remote control
+Hair ties; hair tie; scrunchies; scrunchie
+Charger; phone charger; chargers; charging cable
+Homework; my homework; assignments; worksheets
+Water bottle; water bottles; my water bottle; stanley
+Shoes; shoe; sneakers; one shoe
+Wallet; my wallet; money; purse
+Glasses; eyeglasses; my glasses; sunglasses
+Jacket; hoodie; sweatshirt; coat
+Erasers; eraser; rubber; my eraser
+Baby teeth; teeth; tooth; loose tooth
+Earrings; earring; jewelry; rings
+Retainer; retainers; my retainer; retainer case
+Lunchbox; lunch box; lunch bag; lunchboxes
+Backpack; my backpack; bookbag; book bag
+Hat; hats; cap; beanie
+Gloves; glove; mittens; one glove
+Library books; library book; books; book
+Controller; game controller; switch controller; ps5 controller
+Toothbrush; my toothbrush; tooth brush; toothbrushes
+My mind; mind; my sanity; my brain
+Track of time; time; lost track of time; losing track of time
+Hairbrush; brush; comb; hair brush
+Lego pieces; lego piece; lego; legos
+Permission slips; permission slip; forms; papers
+Watch; smartwatch; apple watch; my watch
+Bobby pins; bobby pin; hair clips; claw clip
+Games; game; video games; every game
+Patience; my patience; temper; my temper
+Passwords; password; my password; login
+Chapstick; lip balm; chap stick; lip gloss
++ Pokemon cards; Cards; Coins; Change; ID; Student ID; Bus pass; Lanyard; Umbrella; Scarf; Sweater; Markers; Crayons; Highlighters; Fidget; Fidget spinner; Stuffed animal; Blanket; Pillow; Headphones; Tablet; iPad; Laptop; Chromebook; Mouse; Ball; Football; Basketball; Soccer ball; Frisbee; My dog; Cat; Friends; Followers; Aura; Streak; Snap streak; Hair; Sleep; Focus; Train of thought; Voice; Memory; Contacts; Calculator; Spoons; Socks in the dryer; Bets
+
+@5027 C
+Name something brothers and sisters fight over
+TV remote; remote; the remote; remote control
+Front seat; shotgun; the front seat; front seat of the car
+Video games; games; the game; gaming
+Bathroom; the bathroom; bathroom time; bathroom first
+Last slice of pizza; last slice; pizza; last piece of pizza
+Toys; toy; stuffed animals; legos
+Food; last cookie; candy; the last snack
+Phone; the phone; phones; moms phone
+iPad; tablet; the ipad; ipads
+Whose turn it is; turns; my turn; whose turn
+Clothes; borrowing clothes; stealing clothes; outfits
+Bedroom; room; bigger room; who gets the big room
+Mom's attention; attention; parents attention; dads attention
+Being the favorite; favorite; favourite; moms favorite
+Chores; who does chores; dishes; whose turn to do dishes
+Wi-Fi; wifi; internet; the wifi
+Controller; controllers; the controller; good controller
+Couch spot; the couch; spot on the couch; best seat
+Who goes first; going first; first; who goes 1st
+Pets; the dog; the cat; who holds the puppy
+Shower; hot water; shower time; who showers first
+Computer; laptop; the computer; desktop
+Charger; phone charger; the charger; chargers
+Music in the car; car music; aux cord; aux
+Dessert; ice cream; cake; cookies
+Blame; who started it; whose fault; who did it
+Personal space; stop touching me; space; poking
+What to watch; netflix; the tv show; which show
+Presents; gifts; christmas presents; birthday gifts
+Allowance; money; robux; cash
+Window seat; the window seat; window; window side
+Bedtime; who goes to bed first; staying up later; later bedtime
+Cereal; last of the cereal; cereal box; breakfast cereal
+Headphones; airpods; earbuds; headset
+Top bunk; bunk bed; the top bunk; bottom bunk
+Mirror; the mirror; bathroom mirror; mirror time
++ Car; Seat; Middle seat; Chair; Pillow; Blanket; Teddy bear; Books; Pencils; Markers; Crayons; Shoes; Socks; Jacket; Hoodie; Barbie; Dolls; Hot Wheels; Pokemon cards; Nintendo Switch; PS5; Xbox; Roblox; Fortnite; Minecraft; Mario Kart; Soda; Juice; Chips; Popcorn; Friends; Who's right; Everything; Nothing; Anything; Air; Breathing; Looking at each other; Copying; Mom; Dad; Grandma; Who's older; Who's taller; Hairbrush; Makeup

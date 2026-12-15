@@ -1,0 +1,521 @@
+# TikTok / Gen Z, part 1 (1001-1013). Format: see build.js header.
+
+@1001 U in:apps
+Name an app you could spend hours on without noticing
+TikTok; tik tok; tic toc; tiktoc; tick tock; tt; tiktok app; tik tik
+YouTube; yt; youtube shorts; shorts; you tube; utube; youtub
+Instagram; insta; ig; instagram reels; reels; instagrm; instagam
+Snapchat; snap; sc; snapchat stories; snapchat spotlight; snapchap
+Roblox; roblocks; roblux; rblx; roblox app
+Pinterest; pintrest; pinterist; pin
+Netflix; netflicks; netflx; netfix
+Discord; disc; discrd; discorde
+Minecraft; mc; minecraft pe; mine craft; minecraf
+Fortnite; fortnight; fn; fort nite
+Spotify; spotfy; spotify app; spotifi
+Reddit; redit; reddit app
+Twitch; twich; twitch tv
+X; twitter; twiter; x app; tweeter
+Facebook; fb; face book; facebok
+Disney Plus; disney+; disney; disneyplus; disney plus app
+Candy Crush; candy crush saga; candycrush
+Block Blast; blockblast; block blast puzzle
+Duolingo; duo; duolingo app; doulingo
+CapCut; cap cut; capcut app
+Subway Surfers; subway surfer; subway surf
+Brawl Stars; brawlstars; brawl star
+Clash Royale; clash royal; clash
+Hulu; hulu app
+Threads; threads app
+Webtoon; webtoons; web toon
+Wattpad; watt pad
+Crunchyroll; crunchy roll
+Lemon8; lemon 8; lemon eight
+BeReal; be real
+Tumblr; tumbler
+Shein; shein app
+Amazon; amazon app; amazon shopping
+Temu; temu app
+Google; google app; chrome
+Wikipedia; wiki; wikipedia app
++ Geometry Dash; Pokemon GO/pokemon go; Among Us; Clash of Clans; Stumble Guys; Gacha Life; Toca Boca/toca world; Monopoly GO; Royal Match; Prime Video/amazon prime; Max/hbo max; Paramount Plus; Peacock; Apple Music; SoundCloud; ChatGPT; Telegram; WhatsApp; Messenger
+
+@1002 U
+Name a word kids use when something is really good
+Fire; fireee; fiyah; fyre; its fire; thats fire; so fire; fier; fye
+Goated; goat; the goat; goatd; goated fr
+Bussin; bussing; bussin bussin; busin; bussn
+Peak; peak fiction; thats peak; peek; peakk
+W; dub; big w; huge w; massive w; a w
+Slaps; it slaps; that slaps; slapz
+Hard; goes hard; go hard; hits hard; thats hard
+Lit; litty; its lit; so lit
+Elite; elite tier; elitee
+Cracked; crackd; so cracked
+Valid; vaild; so valid
+Ate; ate that; ate down; ate and left no crumbs; she ate; he ate
+Slay; slayed; slaay; slayyy; slayed it
+Based; basedd
+Insane; insain; insanee
+Crazy; crazyy; so crazy
+Cooking; cookin; hes cooking; let him cook
+Banger; bangr; a banger; its a banger
+Hits different; hit different; hits diff
+Sheesh; sheeesh; sheeeesh; sheeshh
+Top tier; s tier; god tier; toptier
+Epic; epik; so epic
+Sick; sik; so sick
+Dope; doppe; so dope
+Legendary; legend; legendery
+Clean; so clean; clen
+Awesome; awsome; awesum
+Iconic; ikonic; so iconic
+Unreal; unreall
+Gas; thats gas; its gas; pure gas
+Heat; pure heat; thats heat
+Mint; so mint
+Nuts; thats nuts; nutz
+Cold; thats cold; so cold
+Smacks; smack; it smacks
+Clutch; so clutch; clutchh
++ Amazing; Fantastic; Incredible; Wicked; Rad; Tight; Bomb/the bomb; Immaculate; Elite ball knowledge
+
+@1003 U in:emoji
+Name an emoji Gen Z uses all the time
+Skull; 💀; skull emoji; skeleton; skul; scull; dead emoji; skullemoji
+Loudly crying; 😭; crying; crying face; sobbing; sob; crying emoji; bawling
+Fire; 🔥; flame; fire emoji; flames
+Heart; ❤️; red heart; love heart; heart emoji
+Crying laughing; 😂; laughing crying; tears of joy; laughing; lol face; laughing emoji
+Moai; 🗿; stone face; easter island head; moai statue; statue face; moyai
+Eyes; 👀; eye; eyes emoji; looking eyes
+Pleading face; 🥺; puppy eyes; puppy dog eyes; pleading; begging face
+Sparkles; ✨; sparkle; sparkly
+Melting face; 🫠; melting; melt; melty face
+Salute; 🫡; saluting face; saluting; salute emoji
+Clown; 🤡; clown face; clown emoji
+Nail polish; 💅; nails; painting nails; nail
+Goat; 🐐; goat emoji; goat face
+Hundred; 💯; 100; one hundred; hundred points; keep it 100
+Thumbs up; 👍; thumb; like; thumbsup; thumbs
+Praying hands; 🙏; pray; praying; please hands; high five; thank you hands
+Heart hands; 🫶; heart hand; hand heart
+Rolling laughing; 🤣; rofl; rolling on the floor laughing; dying laughing
+Smirk; 😏; smirking face; smirky; smirk face
+Eye roll; 🙄; rolling eyes; eyeroll; face rolling eyes
+Flushed; 😳; flushed face; red face; shocked face
+Nerd; 🤓; nerd face; erm actually; glasses face
+Cowboy; 🤠; cowboy face; yeehaw
+Ghost; 👻; ghosty; ghost emoji
+Sunglasses; 😎; cool face; shades; sunglasses face
+Mind blown; 🤯; exploding head; head explode
+Upside-down face; 🙃; upside down; upside down smile
+Grimacing; 😬; grimace; awkward face; teeth face
+Sweat smile; 😅; nervous laugh; sweating smile
+Smiling with hearts; 🥰; hearts face; love face; in love
+Heart eyes; 😍; heart eye; love eyes
+Crown; 👑; king crown; queen crown
+Clapping; 👏; clap; clapping hands
+Raised eyebrow; 🤨; eyebrow; the rock eyebrow; sus face
+Party popper; 🎉; party; confetti; tada
++ Crying cat/😿; Rocket/🚀; Star/⭐; Rainbow/🌈; Popcorn/🍿; Pointing/🫵; Wave/👋; Shrug/🤷; Facepalm/🤦; Thinking/🤔; Angry/😡; Poop/💩; Alien/👽; Robot/🤖; Money face/🤑; Cold face/🥶; Broken heart/💔; Peace sign/✌️; Fingers crossed/🤞; Flexing/💪
+
+@1004 U
+Name something people do in their TikTok videos
+Dance; dancing; dances; dance trend; dancin; dance moves
+Lip sync; lip syncing; lipsync; lip sinc; mouthing words; lip synk
+Pranks; prank; pranking; prank people; pranks on family
+Comedy skits; skits; skit; funny skits; comedy; jokes
+Challenges; challenge; do challenges; viral challenges
+Cooking; cook; recipes; cooking videos; baking; bake
+Get ready with me; grwm; getting ready; get ready
+Storytime; story time; tell stories; storytimes; stories
+Makeup tutorials; makeup; make up; tutorials; beauty tips
+Outfit checks; fit check; ootd; outfit of the day; outfits; fits
+POV videos; pov; povs; point of view
+Trends; trend; doing trends; follow trends
+Singing; sing; covers; song covers
+Unboxing; unbox; unboxings; opening packages
+Hauls; haul; shopping haul
+Duets; duet; dueting
+Reactions; react; reacting; reaction videos
+Life hacks; hacks; lifehacks; tips and tricks
+ASMR; asmr videos; whispering
+Pet videos; pets; show their pets; dog videos; cat videos
+Gaming clips; gaming; play games; game clips; gameplay
+Transitions; transition; outfit transitions
+Day in my life; day in the life; ditl; vlogs; vlog
+Workouts; workout; gym; exercise; fitness
+Edits; edit; fan edits; fancams
+Room tours; room tour; house tour
+Drawing; art; painting; draw; doodles
+Rants; rant; talking to the camera; yapping; yap
+Mukbangs; mukbang; eating; eating food
+Taste tests; taste test; food reviews; rating food; trying food
+Trick shots; trickshots; trick shot; sports tricks
+Magic tricks; magic; card tricks
+Stitches; stitch; stitching
+Go live; live; going live; livestream; lives
+Filters; use filters; filter; effects
+Glow ups; glow up; transformation; before and after
++ Tutorials; Q and A/qna; Fails; Sports highlights; Science experiments; Slime videos/slime; Cleaning/cleaning videos; Skateboarding; Gymnastics; Book reviews/booktok
+
+@1005 U
+What do you call someone who is famous on social media?
+Influencer; influencers; influenser; influancer; an influencer; social media influencer; infuencer
+Content creator; creator; creater; content creater; cc
+YouTuber; you tuber; ytber; utuber
+TikToker; tik toker; tiktok star; tiktoker
+Streamer; streamers; streamr; live streamer
+Celebrity; celeb; celebrety; celebritie; internet celebrity
+Famous; famous person; internet famous; famous online
+Star; social media star; internet star
+Vlogger; vloger; vlogr
+Blogger; bloger; blogr
+Icon; icons; fashion icon
+Viral; went viral; viral star; viral person
+Public figure; public figures
+Online personality; personality
+Idol; idols; idle
+Legend; legends; internet legend
+Model; instagram model; insta model; modle
+E-girl; egirl; e girl
+E-boy; eboy; e boy
+Superstar; super star; superstarr
+Clout chaser; clout; clout chasing
+Pro gamer; gamer; progamer
+Main character; main character energy
+Verified; blue check; verified account
+Big account; big creator; big channel
+Trendsetter; trend setter
+It girl; it-girl
+Podcaster; podcast host
+Brand ambassador; ambassador; sponsored
+Micro influencer; microinfluencer; nano influencer
+Beauty guru; guru; beauty influencer
+Entertainer; entertainers
+Skit maker; comedian; funny person
+Kidfluencer; kid influencer; kidfluencers
+Rising star; up and comer; up and coming
+Online celeb; e-celeb; eceleb
++ Personality hire; Social media star; Tastemaker; Fan favorite; Creator of the year; Internet sensation/sensation
+
+@1006 U
+Name a phrase people say to prove they are not lying
+No cap; nocap; no cappin; no capping; no 🧢; not capping
+For real; fr; frfr; for real for real; fo real; forreal
+On god; ong; on gawd; on god fr
+I swear; swear; i swear down; swear down
+I promise; promise; i promise you
+Pinky promise; pinky swear; pinkie promise
+On my mom; on my mama; on my mother
+Trust me; trust; trust me bro
+Real talk; realtalk; real talk fr
+No lie; no lies; not lying; im not lying
+Facts; fact; thats facts; fax no printer
+On my life; swear on my life; on everything i love
+Hand on heart; hand on my heart
+Cross my heart; cross my heart promise
+Honestly; honest; to be honest; tbh
+Literally; litterally; literally fr
+Seriously; serious; im serious; srsly
+No joke; no joking; not joking; im not joking
+Straight up; straight up fr
+Word; word to my mother
+On everything; on everythang
+On bro; on my bro; on my brother
+Im being so fr; being fr; im being fr
+Hundred percent; 100; 100 percent; 💯
+Scouts honor; scout honor; scouts honour
+True story; true; its true; truth
+Believe me; belive me; believe it
+With my whole chest; whole chest; say it with your chest
+No kizzy; no kizzi
+Periodt; period; periodt pooh
+Dead serious; im dead serious
+Hand to god; hand to gawd
+You have my word; my word
+On the bible; bible; swear on the bible
+Ask anybody; ask anyone; ask around
+Swear on my dog; on my dog; swear on my cat
++ Pinky swear on everything; On my grandma/on my granny; Not even kidding; On the Lord
+
+@1007 U
+Name a word that means something is just average
+Mid; midd; so mid; kinda mid; its mid; mid tier; mid level
+Basic; basik; so basic
+Meh; mehh; eh
+Okay; ok; its okay; its ok; okayish
+Average; avg; avrage; averge
+Mediocre; mediocer; medeocre
+Boring; borin; boreing
+Fine; its fine; fine i guess
+Decent; decint; pretty decent
+Normal; normall; just normal
+Alright; all right; aight; ight
+So-so; so so; so so ish; so so i guess; kinda so so; so soo; soo so; sooo so; just so so
+Whatever; whatevs; watever
+Nothing special; nothin special; not special
+Plain; plain jane
+Vanilla; vanila; plain vanilla
+Generic; genaric; generik
+Ordinary; ordinery; ordnary
+Regular; reg; regluar
+Standard; standerd; standard issue
+Not bad; not too bad; notbad
+Bland; blnd; so bland
+Dry; so dry; kinda dry
+C tier; c-tier; c rank; tier c
+NPC; npc energy; npc vibes
+Forgettable; forgetable
+Typical; typicall; tipical
+Middle; middle of the road; in the middle
+Lukewarm; luke warm
+Fifty fifty; 50/50; 50 50; half and half
+Five out of ten; 5/10; 5 out of 10; five outta ten
+Not great; not great not terrible; not good
+Beige; beige flag
+Bleh; blehh; blah
+Stale; stail
+Unoriginal; not original
++ Run of the mill; Cookie cutter; Passable; Ok-ish; Six out of ten/6/10; Seven out of ten/7/10; Tolerable
+
+@1008 U
+Name a word for something super embarrassing
+Cringe; cringy; cringey; krinj; cringeworthy; so cringe; cringe af
+Awkward; akward; awkard; awk; awks
+Embarrassing; embarassing; embarrasing; embarrassed
+Yikes; big yikes; yikess; yikes on bikes
+Oof; ooof; oof size large
+Mortifying; mortified; mortifiying
+Secondhand embarrassment; second hand embarrassment; secondhand cringe
+Humiliating; humiliation; humilating
+Im dead; dead; i died; i'm dead
+Ick; the ick; icky
+Bruh; bruhh; bro
+Flop; flopped; a flop
+Fail; epic fail; fails
+L; big l; huge l; take the l
+Corny; cornball; so corny
+Goofy; goofball; goofy moment
+Facepalm; face palm; 🤦
+Tragic; tragik; so tragic
+Shameful; shame; the shame
+Blushing; red faced; red face
+Weird; wierd; so weird
+Uncomfortable; uncomfy; uncomftable
+Painful; pain; hurts to watch
+Help; send help; somebody help
+Nooo; noooo; no no no
+Ratioed; ratio; got ratioed
+Exposed; got exposed
+Disaster; disastor; total disaster
+Bad; so bad; really bad
+Mess; hot mess; a mess
+Lame; so lame; laim
+Nightmare; nightmar
+Dying; im dying; dying inside
+Cooked; so cooked
+Ew; eww; ewww
+Oh no; oh nooo; uh oh
++ Shocking; Unbearable; Woof; Out of pocket; Cringe central; Crusty; Tacky
+
+@1009 C is:slang
+Name a slang word your parents do not understand
+Rizz; riz; rizzy; rizzler; got rizz; w rizz
+Skibidi; skibbidi; skibidy; skibidi toilet; skibid
+6 7; 67; six seven; six 7; 6 seven; sixty seven; doot doot 6 7
+Sigma; sigmaa; sigma boy; what the sigma
+Aura; aura points; plus aura; aura farming; minus aura
+Mid; midd; so mid
+Bussin; bussing; busin
+No cap; cap; nocap; capping
+Delulu; delulu is the solulu; delusional; deluluu
+Mog; mogging; mogged; framemog
+Crash out; crashing out; crashed out; crashout
+Cooked; we cooked; ur cooked; were cooked
+Glazing; glaze; glazer; glazin
+Fanum tax; fanum; fanum taxed
+Ohio; only in ohio; ohio rizz
+Mewing; mew; mewed; mewer
+Sus; suss; so sus
+Slay; slayed; slaay
+Bet; bett; bet bet
+Lowkey; low key; lowkee
+Highkey; high key; highkee
+Its giving; giving; it's giving
+Ate; ate that; ate and left no crumbs
+Yap; yapping; yapper; yappin
+Unc; unc status; uncle
+Jit; jits; lil jit
+Pookie; pookie bear; pookiee
+Brainrot; brain rot; brainrotted
+NPC; npcs; npc energy
+Goated; goat; goatd
+Bruh; bruhh; bruhhh
+Sheesh; sheeesh; sheeshh
+Periodt; period; periodtt
+Locked in; lock in; locking in; locked
+Yeet; yeeted; yeeting
+Gagged; im gagged; gag
++ Chat/chat is this real; Skill issue; Touch grass; Main character; Ratio; Bestie; Vibe check; Say less; Stan; Drip; Tea; Salty; Extra; Flex; Ick; Chill; Vibe; Bro
+
+@1010 C is:apps
+Name an app you use to message your friends
+iMessage; imessage; messages; text; texting; imsg; i message; text messages
+Snapchat; snap; sc; snapchat chat; snapchap
+Discord; disc; discordd; discrod
+Instagram; insta; ig; instagram dms; insta dms; dms
+WhatsApp; whats app; wa; watsapp; whatsap
+FaceTime; face time; ft; facetim
+TikTok; tiktok dms; tik tok
+Messenger; facebook messenger; fb messenger; messanger
+Messenger Kids; messenger kid; messanger kids
+Google Messages; android messages; sms; google texts
+Roblox; roblox chat; roblox party
+Telegram; telegarm; telegram app
+Google Chat; gchat; google chat app
+Gmail; email; e-mail; mail
+Microsoft Teams; teams; ms teams
+Zoom; zoom app; zoom call
+Google Meet; meet; gmeet
+GroupMe; group me
+Signal; signal app
+Xbox app; xbox; xbox party; xbox live
+PlayStation app; playstation; ps app; psn
+Fortnite; fortnite party; fortnite chat
+X; twitter; twitter dms
+Threads; threads app
+Reddit; reddit chat
+Facebook; fb; face book
+Pinterest; pinterest messages
+WeChat; we chat
+Line; line app
+Viber; viber app
+Marco Polo; marcopolo
+BeReal; be real
+Remind; remind app
+Slack; slack app
+JusTalk Kids; justalk; jus talk
+KakaoTalk; kakao talk; kakao
++ Steam/steam chat; Twitch/twitch whispers; Skype; Kik; Minecraft/minecraft chat; Duolingo; Life360; Gacha Life; Bluesky
+
+@1011 C
+Name something people post on their story
+Selfies; selfie; pics of themselves; selfy
+Food; what they are eating; meals; food pics
+Pets; pet; their dog; their cat; pet pics
+Outfits; outfit; fit check; ootd; fits
+Friends; pics with friends; besties; squad
+Sunsets; sunset; sky; sky pics
+Memes; meme; funny memes
+Music; songs; song; what they are listening to
+Vacation; vacations; trips; travel
+Birthdays; birthday; bday; birthday posts
+Mirror pics; mirror selfie; mirror pic
+Concerts; concert; shows
+Sports games; game day; sports; their game
+Gym; workout; gym pics; lifting
+Starbucks; coffee; iced coffee; starbucks drinks
+Photo dumps; dump; photo dump; pic dump
+Polls; poll; voting
+Questions; q and a; ask me anything; ama
+Nails; nail pics; manicure
+School; school stuff; first day of school
+Art; drawings; drawing; artwork
+Shoes; sneakers; new shoes; kicks
+Hair; new hair; haircut; hairstyle
+Makeup; make up; makeup looks
+Beach; beach day; the beach
+Snow days; snow; snow day
+Countdowns; countdown; days left
+Quotes; quote; motivational quotes
+Throwbacks; throwback; tbt; old pics; baby pics
+Screenshots; screenshot; ss
+Gaming; video games; game wins; wins
+Movies; movie tickets; what they are watching; tv shows
+Holidays; christmas; halloween; holiday pics
+Cars; car; their car; new car
+Sleepovers; sleepover; slumber party
+Shopping; hauls; new stuff; shopping bags
++ Graduation; Prom/homecoming; Pool/pool day; Plushies; Labubu; Rain; Flowers; Sports wins; Awards; Report card; Their room; Sunrise; Fireworks
+
+@1012 C
+Name a reason your phone gets taken away
+Bad grades; grades; failing; bad report card; low grades
+Staying up late; up too late; on it at night; past bedtime; bedtime
+Talking back; backtalk; back talk; being rude; sassing
+Using it in class; in class; texting in class; teacher took it
+Not doing homework; homework; didnt do homework; no homework
+Too much screen time; screen time; on it too much; too long on phone
+Not doing chores; chores; messy room; didnt clean my room
+Getting in trouble; trouble; punishment; grounded
+Lying; lied; caught lying
+At the dinner table; dinner; phone at dinner; family dinner
+Fighting with siblings; fighting; fighting with my brother; fighting with my sister
+Spending money; buying robux; in app purchases; spent money
+Not listening; ignoring parents; didnt listen; ignoring my mom
+Swearing; cussing; cursing; bad words
+Sneaking it; sneaking my phone; sneaky
+Bad behavior; behavior; misbehaving
+Not answering calls; didnt answer; not picking up
+Breaking curfew; curfew; came home late
+Bullying; cyberbullying; being mean
+Test week; exams; studying; finals
+Disrespect; disrespectful; being disrespectful
+Downloading apps; new apps; secret apps; apps without permission
+Family time; family day; quality time
+Phone detox; detox; vacation detox
+Church; at church; church time
+Group chat drama; drama; texting drama
+Bad videos; inappropriate videos; bad content
+Gaming too much; playing games all day; roblox all day
+Breaking it; cracked screen; dropped it; broke it
+Talking to strangers; strangers; stranger danger
+Mom said so; because mom said; parents said so
+Sports practice; practice; at practice
+School rules; school; school policy
+Sibling snitched; snitching; my sister told
+Being late; late; running late
+Using it in the bathroom; bathroom; phone in the bathroom
++ Report card; Sassy texts; Taking pictures of people; Bad attitude; Social media; Waking up late; Missing the bus
+
+@1013 C
+Name something you do when your phone dies
+Charge it; charge; plug it in; charging; find a charger
+Panic; freak out; scream; panik
+Watch TV; tv; television; netflix
+Read a book; read; reading; books
+Go outside; outside; play outside; touch grass
+Sleep; nap; go to sleep; take a nap
+Borrow a phone; borrow someones phone; use my moms phone
+Play video games; video games; games; gaming
+Use the iPad; ipad; tablet; use a tablet
+Use the laptop; laptop; computer; pc
+Get bored; bored; be bored; boredom
+Cry; crying; sob
+Draw; drawing; doodle; art
+Talk to family; talk to people; talk to my parents; actually talk
+Do homework; homework; study
+Use a power bank; power bank; portable charger; battery pack
+Listen to music; music; music on the speaker
+Eat a snack; eat; snack; get a snack
+Clean my room; clean; chores
+Play board games; board games; play cards; card games
+Stare at the wall; stare at the ceiling; do nothing; nothing
+Complain; whine; complaining
+Hang out with friends; go see friends; friends
+Play with my pet; play with the dog; walk the dog; pet
+Ride my bike; bike; bike ride; ride bike
+Play with toys; toys; play with my toys
+Build LEGO; lego; legos; build legos
+Watch a movie; movie; movies
+Take a shower; shower; bath
+Write in a journal; journal; diary; write
+Play sports; sports; shoot hoops; exercise
+Cook; bake; baking; make food
+Do a puzzle; puzzles; puzzle; jigsaw
+Go for a walk; walk; take a walk
+Annoy my siblings; annoy my brother; bother my sister
+Restart it; turn it back on; hold the power button
++ Go to bed early; Play the piano/piano; Practice an instrument; Read comics; Do crafts/crafts; Daydream; Play with slime/slime; Paint my nails

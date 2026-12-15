@@ -1,0 +1,521 @@
+# Everyday & School, part 1 (5001-5013).
+
+@5001 U
+Name something you bring to school every day
+Backpack; book bag; bookbag; back pack; bag
+Lunch; lunchbox; lunch box; packed lunch
+Water bottle; water; owala; stanley cup; hydro flask
+Pencil; pencils; sharp pencil; mechanical pencil
+Phone; cell phone; iphone; my phone
+Chromebook; laptop; computer; school laptop; ipad
+Homework; my homework; hw; assignments
+Binder; binders; trapper keeper; three ring binder
+Notebook; notebooks; composition notebook; spiral notebook
+Snacks; snack; granola bar; fruit snacks
+Pencil case; pencil pouch; pencil box; pencilcase
+Jacket; hoodie; sweatshirt; coat
+Headphones; earbuds; airpods; headset
+Folder; folders; homework folder; take home folder
+Books; book; textbook; textbooks
+Charger; phone charger; chromebook charger; charging cable
+Calculator; calc; graphing calculator; ti 84
+Pens; pen; gel pens; black pen
+Planner; agenda; school planner; agenda book
+ID card; student id; school id; lanyard
+Eraser; erasers; pink eraser; rubber
+Gym clothes; pe clothes; gym bag; gym shoes
+Glasses; eyeglasses; my glasses; specs
+Lunch money; money; cash; lunch card
+Keys; house key; key; keychain
+Highlighters; highlighter; highlighter pens; markers
+Hand sanitizer; sanitizer; germ x; hand gel
+Chapstick; lip balm; lip gloss; chap stick
+Gum; chewing gum; mints; bubble gum
+Umbrella; umbrellas; rain jacket; poncho
+Tissues; tissue; kleenex; tissue pack
+Hair ties; hair tie; scrunchie; claw clip
+Fidget toy; fidget; fidget spinner; needoh
+Bus pass; bus card; transit pass; metro card
+Retainer; retainers; retainer case; invisalign
+Brain; my brain; smarts; my mind
++ Sneakers; Shoes; Socks; Hat; Sunscreen; Sunglasses; Deodorant; Perfume; Body spray; Mirror; Hairbrush; Comb; Makeup; Lotion; Medicine; Inhaler; EpiPen; Band-aids; Instrument; Violin; Trumpet; Flute; Sports bag; Cleats; Lacrosse stick; Laptop sleeve; Mouse; USB drive; Tablet; Kindle; Permission slip; Smile; Friends; Good vibes; Crayons; Markers; Glue stick; Scissors; Ruler; Sticky notes; Lunch bag; Thermos; Juice box; Apple; Sandwich; Watch; Smartwatch; Ring; Necklace; Bracelet
+
+@5002 U
+Name something you need to take a test
+Pencil; pencils; number 2 pencil; #2 pencil; sharpened pencil
+Brain; your brain; brains; my brain
+Eraser; erasers; pink eraser; good eraser
+Calculator; calc; graphing calculator; ti 84
+Studying; study; studied; study hard
+Paper; test paper; scratch paper; sheet of paper
+Pen; pens; blue pen; black pen
+Sleep; good sleep; good nights sleep; rest
+Luck; good luck; lucky; lucky charm
+Chromebook; laptop; computer; ipad
+Focus; concentration; concentrate; attention
+Desk; table; quiet desk; seat
+Notes; study notes; my notes; notebook
+Quiet; silence; quiet room; peace and quiet
+Breakfast; good breakfast; food; eat breakfast
+Water; water bottle; drink; drink of water
+Snack; snacks; brain food; granola bar
+Confidence; believe in yourself; self confidence; confident
+Time; timer; extra time; enough time
+Scantron; scan tron; bubble sheet; answer sheet
+Teacher; proctor; test proctor; teacher watching
+Glasses; my glasses; reading glasses; eyeglasses
+Highlighter; highlighters; yellow highlighter; highlight marker
+Sharpener; pencil sharpener; sharpner; electric sharpener
+Ruler; rulers; ruller; straight edge
+Calm; stay calm; deep breaths; relax
+Charger; laptop charger; chromebook charger; charged laptop
+Headphones; earbuds; headset; airpods
+Student ID; login; password; school login
+Clock; watch; wall clock; clock on the wall
+Hoodie; comfy clothes; sweatshirt; comfortable clothes
+Protractor; protracter; protractors; angle ruler
+Earplugs; ear plugs; noise cancelling headphones; foam earplugs
+Practice test; practice tests; practice quiz; review sheet
+Compass; drawing compass; math compass; compas
+Motivation; motivated; drive; willpower
++ Tissues; Gum; Mints; Lucky socks; Hand warmers; Jacket; Sweater; Patience; Courage; Knowledge; Memory; Flashcards; Study guide; Textbook; Tutor; Formula sheet; Dictionary; Index card; Bathroom break; Stretch; Good mood; Positive attitude; Smarts; Brain power; Prayer; Determination; Coffee; Light; Space
+
+@5003 U
+Name something you ride to school
+Bus; school bus; the bus; yellow bus; bus ride
+Car; my moms car; parents car; carpool; my dads car
+Bike; bicycle; bmx bike; my bike
+Scooter; kick scooter; razor scooter; scooters
+Skateboard; skate board; skateboarding; board
+Electric scooter; e scooter; lime scooter; electric scooter ride
+Train; train ride; commuter train; rail
+Subway; metro; underground; tube
+Minivan; mini van; van; family van
+E-bike; ebike; electric bike; e bike
+Golf cart; golfcart; golf cart ride; cart
+Uber; uber ride; lyft; rideshare
+Taxi; cab; taxi cab; yellow cab
+Hoverboard; hover board; hoverboards; electric hoverboard
+Motorcycle; motorbike; moto; motor cycle
+Truck; pickup truck; my dads truck; pick up
+Heelys; heelies; wheelie shoes; shoes with wheels
+Rollerblades; roller blades; inline skates; rollerblading
+Roller skates; roller skating; skates; quad skates
+Horse; pony; horseback; horse ride
+Ferry; boat; water taxi; ferry boat
+Tram; streetcar; trolley; light rail
+Shuttle; shuttle bus; school shuttle; shuttle van
+Moped; vespa; scooter moped; mopeds
+Dirt bike; dirtbike; dirt bike ride; motocross bike
+Wagon; red wagon; radio flyer; little wagon
+Sled; sleigh; sledding; snow sled
+Snowmobile; snow mobile; ski doo; snowmachine
+Tractor; tractor ride; farm tractor; john deere
+ATV; four wheeler; quad; quad bike
+Segway; segways; seg way; segway ride
+Pogo stick; pogo; pogostick; pogo jumper
+Unicycle; uni cycle; unicycles; unicycle ride
+Limo; limousine; stretch limo; limo ride
+Rickshaw; tuk tuk; pedicab; auto rickshaw
+Helicopter; helicopter ride; heli; chopper
++ Piggyback ride; Dad's shoulders; Jeep; SUV; Tesla; Cybertruck; Kayak; Canoe; Cable car; Gondola; Monorail; Onewheel; Longboard; Penny board; Tricycle; Bike bus; Mini bike; Go kart; Donkey; Camel; Water bus; Boat bus; Rocket; Plane; Private jet; Hot air balloon; Zip line; Stroller; Wheelchair
+
+@5004 U
+What do kids hope for when it snows?
+Snow day; no school; school canceled; school closed; snowday
+Snowball fight; snowballs; snow ball fight; snowball war
+Build a snowman; snowman; snowmen; make a snowman
+Sledding; sled; sledding hill; go sledding
+Hot chocolate; hot cocoa; cocoa; hot choco
+Two-hour delay; delay; late start; 2 hour delay
+Sleep in; sleeping in; sleep late; more sleep
+More snow; lots of snow; tons of snow; deep snow
+Snow angels; snow angel; make snow angels; snowangel
+Snow fort; fort; build a fort; snow castle
+Play outside; play in the snow; go outside; outside time
+No homework; homework canceled; free day; no assignments
+Stay home; stay home all day; home day; stay inside
+Christmas; white christmas; christmas morning; xmas
+Movie day; movies; movie marathon; watch movies
+Video games; gaming; play games; game all day
+Skiing; ski; ski trip; go skiing
+Snowboarding; snowboard; snow boarding; go snowboarding
+Ice skating; skating; ice skate; frozen pond
+Igloo; build an igloo; igloos; snow igloo
+Cookies; bake cookies; christmas cookies; cookies and milk
+Snow ice cream; snow cream; snow cone; eat snow
+Pajama day; pajamas; pjs; stay in pjs
+Early dismissal; early release; half day; leave early
+Snowflakes; catch snowflakes; snowflake; snow flakes
+Snow tubing; tubing; snow tube; tube sledding
+Snow storm; blizzard; big storm; snowstorm
+Hanging out with friends; friends; hang out; friends over
+Icy roads; roads closed; bad roads; snowy roads
+Board games; board game; family games; puzzles
+Fireplace; fire; cozy fire; sit by the fire
+Warm blanket; blanket; cozy blanket; blankets
+Soup; warm soup; chicken noodle soup; hot soup
+Snowmobile ride; snowmobile; snow mobile; ski doo
+Shoveling money; shovel driveways; make money shoveling; shoveling for cash
+Icicles; icicle; giant icicles; break icicles
++ Snow; Snowfall; Winter break; Vacation; Hot cider; Marshmallows; S'mores; Popcorn; Pancakes; Waffles; Hot tub; Snow pants; Mittens; Gloves; Boots; Scarf; Snow goggles; Sled race; Sleepover; Netflix; TikTok; Nap; Free time; Snow dog; Penguins; Polar bear; Frozen lake; Power outage; Online school; Virtual day
+
+@5005 U
+Name a reason you'd be late to school
+Overslept; slept in; woke up late; slept through my alarm; oversleep
+Traffic; bad traffic; traffic jam; stuck in traffic
+Missed the bus; missed bus; bus left; missed my bus
+Alarm didn't go off; alarm; no alarm; forgot to set alarm
+Bus was late; late bus; bus broke down; bus delay
+Car broke down; car trouble; flat tire; car wouldnt start
+Couldn't find my shoes; lost my shoes; cant find shoes; shoes
+Doctor appointment; doctors appointment; dentist; appointment
+Bad weather; snow; ice; rain
+Parents were late; mom was late; dad was late; parents overslept
+Sick; felt sick; stomach ache; not feeling well
+Forgot something; forgot my homework; had to go back home; went back home
+Breakfast; eating breakfast; making breakfast; long breakfast
+Sibling took forever; my sister; my brother; little brother
+Hair; doing my hair; bad hair day; hair took forever
+Stayed up late; up late; went to bed late; late night
+Outfit change; could not pick an outfit; what to wear; changed clothes
+Long drop-off line; drop off line; carpool line; long line
+Phone died; dead phone; my phone died; phone was dead
+Long shower; shower; shower took forever; showering
+Train delay; train was late; subway delay; train crossing
+Construction; road work; roadwork; construction zone
+Accident; car accident; crash on the road; wreck
+Ran out of gas; out of gas; gas; stopped for gas
+Couldn't find my keys; lost keys; keys; cant find keys
+Power outage; power went out; no power; blackout
+Pet emergency; dog ran away; dog got out; cat got out
+Got lost; lost; took a wrong turn; wrong way
+Spilled something; spilled milk; spilled on my shirt; spill
+Packing lunch; making lunch; lunch; forgot lunch
+Bathroom; bathroom break; bathroom emergency; toilet
+Video games; gaming; playing games; one more game
+Phone scrolling; scrolling tiktok; on my phone; tiktok
+Homework; finishing homework; doing homework; last minute homework
+Road closed; closed road; detour; road block
+Coffee run; starbucks; getting coffee; drive thru
++ Lost backpack; Couldn't find my backpack; Snooze button; Hit snooze; Mom's fault; Dad's fault; Dead car battery; Ice on the windshield; Scraping the car; Snow on the car; Orthodontist; Wrong bus; Forgot it was a school day; Thought it was Saturday; Daylight savings; Time change; Clock was wrong; Slow walker; Walked slow; Long walk; Rain; Fog; Flood; Tornado warning; Train; Bus stop; Getting dressed; Brushing teeth; Making the bed; Chores; Feeding the dog; Walking the dog; Little sister; Baby brother
+
+@5006 U
+Name the school lunch that makes everyone cheer
+Pizza; pizza slice; school pizza; rectangle pizza; pizza friday
+Chicken nuggets; nuggets; chicken nugs; nugs
+Tacos; taco; taco tuesday; walking tacos
+Burgers; burger; hamburger; cheeseburger
+Mac and cheese; macaroni; mac n cheese; mac & cheese
+Hot dogs; hot dog; hotdogs; hotdog
+Corn dogs; corn dog; corndogs; corndog
+Tater tots; tots; tater tot; potato tots
+Fries; french fries; frys; fry
+Spaghetti; spaghetti and meatballs; pasta; spagetti
+Sandwich; sandwiches; sub; turkey sandwich
+Chocolate milk; choc milk; chocolate milk carton; chocolatemilk
+Salad; side salad; salad bar; lettuce
+Grilled cheese; grilled cheese sandwich; grill cheese; grilled cheeses
+Chicken sandwich; chicken patty; spicy chicken sandwich; chicken burger
+Sloppy joes; sloppy joe; sloppy joes sandwich; sloppyjoe
+Fish sticks; fish stick; fishsticks; fish fingers
+Burritos; burrito; bean burrito; breakfast burrito
+Nachos; nacho; nachos and cheese; cheese nachos
+Milk; milk carton; white milk; milks
+PB&J; peanut butter and jelly; pbj; peanut butter sandwich
+Mystery meat; mystery meat lunch; weird meat; meat
+Apples; apple; apple slices; red apple
+Fruit cup; fruit cups; mixed fruit; fruit cocktail
+Lunchables; lunchable; lunchables pizza; lunchables crackers
+Breadsticks; breadstick; garlic bread; bread sticks
+Mashed potatoes; mashed potato; potatoes; potatos
+Chili; chili and cheese; chilli; bowl of chili
+Soup; tomato soup; chicken noodle soup; soup cup
+Cookies; cookie; chocolate chip cookie; cookiez
+Quesadillas; quesadilla; cheese quesadilla; quesadila
+Orange chicken; orange chicken lunch; chinese chicken; sesame chicken
+Uncrustables; uncrustable; smuckers uncrustables; crustless sandwich
+Corn; corn on the cob; corn kernels; sweet corn
+Green beans; green bean; beans; string beans
+Rice; fried rice; white rice; rice bowl
++ Chips; Doritos; Cheetos; Takis; Goldfish; Yogurt; Gogurt; String cheese; Bananas; Oranges; Grapes; Carrots; Broccoli; Celery; Ranch; Ketchup; Pudding; Jello; Ice cream; Brownies; Cake; Muffins; Pancakes; Waffles; French toast sticks; Cereal; Bagels; Lasagna; Meatballs; Meatloaf; Pot pie; Teriyaki chicken; Wraps; Hummus; Popcorn chicken; Chicken tenders; Chicken strips; Wings; Popcorn; Juice; Apple juice; Orange juice; Turkey; Ham; Tuna; Egg rolls; Dumplings; Ramen; Lo mein; Pretzels; Soft pretzel; Pickles; Chicken patty sandwich; Peaches; Pears; Applesauce
+
+@5007 U
+Name something a teacher gives you to do at home
+Homework; hw; home work; homework sheet
+Worksheets; worksheet; work sheet; practice sheet
+Reading; read a chapter; reading assignment; read
+Study for a test; study; studying; test prep
+Project; projects; school project; group project
+Essay; essays; write an essay; paper
+Math problems; math; math homework; math worksheet
+Packet; homework packet; work packet; packets
+Reading log; reading logs; read 20 minutes; reading minutes
+Spelling words; spelling; spelling list; spelling practice
+Vocabulary; vocab; vocab words; vocabulary list
+Book report; book reports; book review; book summary
+Permission slip; permission form; field trip form; slip to sign
+Study guide; study guides; review guide; review sheet
+Online assignment; google classroom; online homework; assignment online
+Flashcards; flash cards; index cards; notecards
+Science fair project; science fair; science project; science experiment
+Notes; take notes; copy notes; class notes
+Presentation; slideshow; google slides; powerpoint
+Poster; posters; poster board; trifold
+Research; research paper; research project; look it up
+Report card; report card to sign; progress report; grades to sign
+Practice; practice problems; extra practice; drills
+Online quiz; quiz; take home quiz; quizizz
+IXL; ixl math; ixl practice; ixl skills
+Khan Academy; khan; khan academy videos; khanacademy
+Times tables; multiplication tables; multiplication; times table practice
+Lab report; lab write up; lab; science lab report
+Journal; journal entry; writing journal; diary
+Diorama; shoebox diorama; dioramas; model
+Corrections; test corrections; fix mistakes; redo
+Poem; write a poem; poetry; poems
+Book order; scholastic book order; book order form; book flyer
+Newsletter; class newsletter; flyer; flyers
+Interview a family member; interview; family interview; ask your parents
+Detention slip; detention form; note home; behavior note
++ Coloring page; Word search; Crossword; Timeline; Map; Outline; Speech; Letter; Coding; Read aloud; Fundraiser; Picture day form; Lunch form; Survey; Video assignment; Podcast; Model volcano; Science kit; Plant to grow; Class pet; Flat Stanley; Library book; Exercise log; Extra credit; Bonus work; Make up work; Missing work; Late work; Quizlet; Kahoot; Blooket; Gimkit; Prodigy; Duolingo
+
+@5008 U
+Name something a teacher writes on in class
+Whiteboard; white board; dry erase board; the board; board
+Chalkboard; chalk board; blackboard; black board
+Smartboard; smart board; promethean board; interactive board
+Paper; papers; piece of paper; sheet of paper
+Worksheets; worksheet; handouts; work sheet
+Tests; test; quizzes; exams
+Homework; your homework; assignments; graded homework
+Sticky notes; post its; post it notes; sticky note
+Laptop; computer; chromebook; macbook
+Projector; overhead projector; overhead; doc camera
+Notebook; notebooks; teacher notebook; teacher journal
+Poster; posters; poster paper; chart paper
+Clipboard; clip board; clipboards; clipboard paper
+iPad; tablet; ipad pro; ipads
+Calendar; class calendar; date board; calendar board
+Planner; lesson plan; lesson planner; teacher planner
+Index cards; index card; note cards; notecards
+Gradebook; grade book; grades; grade sheet
+Report cards; report card; progress reports; grade reports
+Hall pass; hall passes; bathroom pass; passes
+Bulletin board; bulletin; cork board; announcement board
+Google Slides; slides; google docs; powerpoint
+Attendance sheet; attendance; roll sheet; roll call
+Name tags; name tag; nametags; name labels
+Window; windows; window marker; glass
+Exit tickets; exit ticket; exit slips; ticket out the door
+Mini whiteboard; mini whiteboards; personal whiteboard; small whiteboard
+Permission slip; permission slips; forms; field trip forms
+Detention slip; detention slips; referral; pink slip
+Essay; your essay; essays; essay margins
+Easel; easel pad; flip chart; big pad
+Rubric; rubrics; grading rubric; score sheet
+Sentence strips; sentence strip; word strips; strips
+Sticker chart; sticker charts; behavior chart; reward chart
+Certificate; certificates; award; awards
+Desk; desks; your desk; desk tag
++ Transparency; Marker board; Door; Agenda; Schedule; Map; Report; Letters; Note home; Email; Google Classroom; Canvas; Schoology; Seating chart; Name cards; Pass; Lunch menu; Wall; Floor; Envelope; Postcard; Birthday card; Thank you card; Sign; Labels; Folder; Binder; Book; Textbook
+
+@5009 C
+Name a school subject
+Math; maths; mathematics; mathh
+English; english class; language arts; ela
+Science; sciences; scince; science class
+History; history class; histroy; us history
+PE; gym; physical education; p e; gym class
+Art; art class; arts; drawing class
+Reading; reading class; read; reading block
+Social studies; social study; socials; social studys
+Music; music class; general music; musics
+Spanish; espanol; spanish class; spansh
+Geography; geo; geografy; geography class
+Biology; bio; bio class; biology class
+Chemistry; chem; chemistry class; chemestry
+Computer science; cs; computers; comp sci
+Health; health class; healthy living; wellness
+Physics; physic; physics class; fisics
+Algebra; algebra 1; algebra 2; algabra
+Geometry; geometry class; geomety; geometrey
+French; francais; french class; frensh
+Writing; writing class; creative writing; composition
+Coding; programming; code; coding class
+Band; band class; concert band; marching band
+Choir; chorus; choir class; singing
+Drama; theater; theatre; acting
+Orchestra; strings; orchestra class; violin class
+Calculus; calc; ap calculus; calc ab
+Civics; government; gov; civics class
+Economics; econ; economy class; economics class
+Psychology; psych; psychology class; psycology
+Home economics; home ec; cooking class; family and consumer science
+Woodshop; shop class; shop; woodworking
+Engineering; engineering class; stem; pre engineering
+Robotics; robotics class; robot class; robots
+Chinese; mandarin; chinese class; mandarin chinese
+German; deutsch; german class; germen
+Latin; latin class; latinn; latin language
++ Statistics; Literature; Journalism; Photography; Dance; Debate; Japanese; ASL; Sign language; Italian; Korean; Arabic; Philosophy; Sociology; Anthropology; Astronomy; Anatomy; Forensics; Accounting; Business; Marketing; Law; Graphic design; Animation; Film; Yearbook; Study hall; Homeroom; Library; Technology; Keyboarding; Typing; Financial literacy; Trigonometry; Pre-calculus; US government; Spelling; Grammar; Phonics; Handwriting; Cursive; Recess
+
+@5010 C
+Name something you find in a classroom
+Desks; desk; student desks; school desk
+Chairs; chair; seats; seat
+Whiteboard; white board; board; dry erase board
+Teacher; teachers; the teacher; teach
+Students; kids; classmates; children
+Clock; wall clock; clocks; analog clock
+Computer; computers; chromebooks; laptops
+Books; book; textbooks; bookshelf books
+Pencil sharpener; sharpener; electric sharpener; pencil sharpner
+Projector; smartboard; smart board; projector screen
+Flag; american flag; flags; the flag
+Posters; poster; motivational posters; wall posters
+Trash can; trash; garbage can; bin
+Map; maps; world map; wall map
+Globe; globes; earth globe; spinning globe
+Calendar; class calendar; calendars; date
+Bookshelf; bookshelves; book shelf; bookcase
+Windows; window; class window; windowsill
+Door; doors; classroom door; door handle
+Teacher's desk; teacher desk; teachers desk; big desk
+Tissues; tissue box; kleenex; tissues box
+Hand sanitizer; sanitizer; germ x; purell
+Cubbies; cubby; cubbyholes; coat hooks
+Supplies; school supplies; art supplies; supply bin
+Markers; marker; dry erase markers; expo markers
+Scissors; scissor; safety scissors; sizzors
+Bulletin board; bulletin; cork board; display board
+Class pet; hamster; fish tank; guinea pig
+Plants; plant; class plant; potted plant
+Rug; carpet; reading rug; class rug
+Bean bags; bean bag; bean bag chair; beanbags
+Calculator; calculators; class calculators; calc
+Speaker; speakers; intercom; loudspeaker
+Phone; class phone; classroom phone; wall phone
+Lamp; lamps; light; lights
+Fire extinguisher; extinguisher; fire alarm; exit sign
++ Paper; Pencils; Pens; Crayons; Glue; Tape; Stapler; Ruler; Erasers; Backpacks; Lockers; Lunchboxes; Water bottles; Thermostat; Air conditioner; Fan; Heater; Sink; Water fountain; Alphabet chart; Word wall; Number line; Rules poster; Schedule; Clip chart; Timer; Bell; Microscope; Beakers; Skeleton model; Periodic table; TV; Document camera; Printer; Pencil cup; Paper towels; Wipes; Closet; Coat rack; Hooks; Curtains; Blinds; Ceiling fan; Chalkboard; Easel; Library corner; Reading nook; Couch; Bench; Stool
+
+@5011 C
+Name something that happens on the last day of school
+Party; class party; end of year party; parties
+Signing yearbooks; yearbook signing; yearbooks; sign yearbooks
+Watch a movie; movie; movie day; movies
+Say goodbye; goodbyes; saying bye; bye to friends
+Early dismissal; half day; early release; leave early
+Clean out lockers; clean lockers; empty locker; locker cleanout
+Field day; fieldday; field games; sports day
+Crying; cry; tears; people cry
+Hugging friends; hugs; hug; hugging
+Awards; award ceremony; certificates; awards assembly
+Free time; free day; no work; chill day
+Games; play games; class games; board games
+Pizza party; pizza; pizza day; party pizza
+Ice cream; ice cream party; ice cream social; popsicles
+Water balloon fight; water balloons; water fight; water games
+Report cards; report card; final grades; grades
+Summer starts; summer; summer vacation; summer break
+Clean desks; clean out desk; empty desk; cleaning
+Take pictures; photos; pictures; group photo
+Sign shirts; signing shirts; shirt signing; autograph shirts
+Throw papers in the air; papers in the air; throw paper; confetti
+Take home artwork; take home projects; art projects; bring stuff home
+Teacher gifts; gift for teacher; teacher presents; thank you cards
+Cheering; yelling; screaming; cheer
+Last bell; final bell; the last bell; bell rings
+Return library books; return books; library books; turn in books
+Talent show; talent shows; show; performances
+Assembly; end of year assembly; school assembly; assemblies
+Graduation; promotion ceremony; moving up ceremony; graduate
+Run out the door; run out; rush out; sprint out
+Bus wave; buses honk; wave to the buses; bus parade
+Cupcakes; cupcake; treats; snacks
+Dance party; dance; dancing; class dance
+Outdoor games; play outside; recess all day; extra recess
+Talk about summer plans; summer plans; vacation plans; plans
+Field trip; trip; end of year trip; class trip
++ Teachers cry; Teachers dance; Kona Ice; Snow cones; Bounce house; Slip n slide; Candy; Balloons; Confetti cannons; Clean the classroom; Stack chairs; Letters to next year's class; Time capsule; Memory book; Slideshow; Class picture; Senior prank; Silly string; Picnic; BBQ; Watermelon; Sleep; Nothing; Free dress day; Pajama day; Spirit day; Water day; Clap out
+
+@5012 C
+Name something students do when the teacher leaves the room
+Talk; talking; chat; start talking
+Get loud; loud; yelling; scream
+Go on their phones; phones; play on phone; check phones
+Goof off; mess around; fool around; act silly
+Throw paper; throw paper balls; paper balls; throwing things
+Run around; running; run; chase each other
+Switch seats; change seats; move seats; swap seats
+Play games; games; play chromebook games; gaming
+Dance; dancing; tiktok dance; dance on desks
+Copy homework; copy answers; copy; cheat
+Eat snacks; snacks; eat; sneak food
+Sleep; nap; take a nap; put head down
+Watch TikTok; tiktok; scroll tiktok; watch videos
+Laugh; laughing; giggle; crack jokes
+Pass notes; notes; write notes; passing notes
+Draw on the board; write on the board; doodle on whiteboard; board drawings
+Gossip; drama; spill tea; whisper
+Take selfies; selfies; take pictures; photos
+Paper airplanes; paper airplane; paper planes; fly paper airplanes
+Watch the door; lookout; look out the door; guard the door
+Prank someone; pranks; prank; pranking
+Sit in the teacher's chair; teachers chair; sit at teachers desk; teacher chair
+Text friends; text; texting; message friends
+Sing; singing; sing songs; karaoke
+Throw erasers; erasers; eraser fight; throw stuff
+Use the teacher's computer; teachers computer; teacher laptop; teacher computer
+Do impressions; impressions; impersonate the teacher; copy the teacher
+Play music; music; blast music; speaker
+Make a mess; mess; mess up the room; chaos
+Arm wrestle; arm wrestling; wrestle; thumb war
+Spin in chairs; spinning chairs; chair races; spin
+Do homework; homework; work quietly; finish work
+Read; read a book; reading; silent reading
+Stay quiet; quiet; nothing; sit quietly
+Tell on others; snitch; tattle; tell the teacher
+Look out the window; window; stare outside; daydream
++ Climb on desks; Stand on chairs; Hide; Hide and seek; Write on desks; Play tag; Chase; Play cards; Trade cards; Throw pencils at the ceiling; Bottle flip; Rock paper scissors; Check grades; Take a picture of the board; Leave the room; Go to the bathroom; Panic; Freak out; Get back in their seats; Sit down fast; Party; Celebrate; Cheer; Jump around; Play on Chromebooks; Watch YouTube; Draw; Doodle; Color; Fight; Argue
+
+@5013 C
+Name something you'd find in a school cafeteria
+Tables; table; lunch tables; long tables
+Trays; tray; lunch trays; lunch tray
+Lunch ladies; lunch lady; cafeteria workers; lunch staff
+Food; lunch; school food; hot lunch
+Milk cartons; milk; milk carton; chocolate milk
+Trash cans; trash can; garbage; bins
+Kids; students; children; classmates
+Chairs; benches; seats; stools
+Lunch line; line; food line; serving line
+Napkins; napkin; paper napkins; napkin dispenser
+Sporks; spork; forks; plastic forks
+Ketchup; ketchup packets; condiments; mustard
+Pizza; pizza slices; square pizza; school pizza
+Vending machine; vending machines; snack machine; soda machine
+Salad bar; salad; salads; fruit bar
+Microwave; microwaves; microwave line; micro wave
+Ice cream freezer; ice cream; freezer; ice cream cooler
+Noise; loud; yelling; chaos
+Spilled milk; spills; mess; messes
+Teachers on duty; lunch monitor; lunch aide; supervisors
+Tater tots; tots; tater tot; potato tots
+Lunchboxes; lunchbox; lunch box; lunch bags
+Fruit; apples; bananas; oranges
+Menu; lunch menu; menu board; todays menu
+Water fountain; drinking fountain; water bottle filler; bubbler
+Posters; poster; food posters; signs
+Stage; cafetorium stage; stage curtain; curtain
+Hand sanitizer; sanitizer; hand sanitizer station; purell
+Lunch card; pin pad; lunch number; lunch account
+Cash register; register; cashier; checkout
+Hairnets; hairnet; hair nets; hair net
+Gloves; plastic gloves; food gloves; glove
+Mystery meat; weird meat; mystery food; mystery meat surprise
+Recycling bins; recycling; recycle bin; compost
+Wet floor sign; wet floor; caution sign; slippery floor sign
+Mop and bucket; mop; bucket; mop bucket
++ Spoons; Straws; Juice boxes; Cookies; Chips; Fries; Chicken nuggets; Burgers; Tacos; Sandwiches; Soup; Salt and pepper; Ranch; BBQ sauce; Hot sauce; Plates; Bowls; Cups; Cooler; Fridge; Oven; Stove; Kitchen; Dishwasher; Clock; Windows; Lights; Flags; Banners; Bulletin board; Speakers; Principal; Teachers; Food fight; Friends; Cliques; Table groups; Birthday cake; Popcorn; Paper bags; Brown bag lunches; Milk crate; Bread; Rolls; Butter

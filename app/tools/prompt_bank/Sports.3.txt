@@ -1,0 +1,521 @@
+# Sports, part 3 (9028-9040).
+
+@9028 C
+Name something you'd find in a sports bag
+Water bottle; water; bottle; hydro flask; drink bottle
+Shoes; sneakers; athletic shoes; running shoes; trainers
+Towel; sweat towel; gym towel; hand towel; towl
+Clothes; change of clothes; extra clothes; gym clothes; clothing
+Cleats; cleets; soccer cleats; football cleats; spikes
+Socks; extra socks; athletic socks; sports socks; crew socks
+Ball; soccer ball; basketball; football; volleyball
+Snacks; granola bar; protein bar; energy bar; food
+Deodorant; deoderant; deo; antiperspirant; stick deodorant
+Shin guards; shinguards; shin pads; shinnies; shin protectors
+Gatorade; sports drink; powerade; gatorade bottle; electrolytes
+Phone; cell phone; iphone; smartphone; mobile phone
+Headphones; earbuds; airpods; head phones; beats
+Uniform; jersey; team uniform; kit; game jersey
+Mouthguard; mouth guard; mouthpiece; mouth piece; gum shield
+Hair ties; scrunchie; ponytail holder; hair bands; hair elastics
+Body spray; axe; axe body spray; cologne; perfume
+Headband; head band; sweatband; sweat band; nike headband
+Gloves; batting gloves; goalie gloves; baseball glove; mitt
+Knee pads; kneepads; volleyball knee pads; knee guards; pads
+Helmet; football helmet; batting helmet; hockey helmet; helmut
+Shorts; gym shorts; athletic shorts; basketball shorts; spandex
+Sunscreen; sun screen; sunblock; spf; suncream
+Band-aids; bandages; band aid; first aid kit; plasters
+Tape; athletic tape; sports tape; kt tape; pre wrap
+Charger; phone charger; charging cable; power bank; portable charger
+Wallet; money; cash; purse; coins
+Keys; car keys; house keys; keychain; locker key
+Lock; padlock; combination lock; locker lock; master lock
+Hoodie; sweatshirt; jacket; warm up jacket; hoody
+Protein shake; protein; protein powder; shaker bottle; shake
+Ice pack; cold pack; icepack; ice bag; frozen pack
+Gum; chewing gum; bubble gum; mints; breath mints
+Sunglasses; sun glasses; shades; sport sunglasses; oakleys
+Goggles; swim goggles; ski goggles; swimming goggles; safety goggles
+Dirty laundry; dirty clothes; smelly clothes; stinky socks; sweaty clothes
++ Racket; Tennis racket; Bat; Hockey stick; Lacrosse stick; Golf tees; Swimsuit; Swim cap; Flip flops; Slides; Sandals; Shampoo; Soap; Body wash; Lotion; Chapstick; Lip balm; Hairbrush; Comb; Hair gel; Hair spray; Ankle brace; Knee brace; Wristband; Compression sleeve; Arm sleeve; Elbow pads; Shoulder pads; Pinnies; Practice jersey; Whistle; Stopwatch; Clipboard; Cones; Ball pump; Pump; Needle; Fruit; Banana; Orange slices; Apple; Sandwich; Pretzels; Chips; Candy; Trail mix; Peanut butter crackers; Electrolyte packets; Liquid IV; Prime; Medicine; Inhaler; Tissues; Hand sanitizer; Wipes; Wet wipes; Plastic bag; Trash; Wrappers; Receipts; Homework; Books; Notebook; Pencil; Tablet; Laptop; iPad; Nintendo Switch; Watch; Smartwatch; Fitness tracker; Glasses; Contacts; Contact case; Spare laces; Shoelaces; Insoles; Hat; Cap; Beanie; Scarf; Rain jacket; Poncho; Umbrella; Blanket; Chair; Medal; Trophy; Ribbon; Ticket; Team schedule; Playbook; Mouthwash; Toothbrush; Toothpaste; Nail clippers; Bandana; Visor; Sweatpants; Leggings; Tank top; T-shirt; Crumbs; Smell
+
+@9029 C
+Name something athletes do before a big game
+Stretch; stretching; stretch out; dynamic stretching; stretchin
+Warm up; warmup; warming up; warm ups; pregame warmup
+Eat; eating; eat a meal; pregame meal; eat breakfast
+Practice; practicing; train; training; practise
+Listen to music; music; headphones; pump up music; hype music
+Pray; prayer; praying; team prayer; pray before the game
+Sleep; get sleep; rest; nap; good nights sleep
+Drink water; hydrate; water; drink gatorade; stay hydrated
+Eat pasta; pasta; carb load; spaghetti; pasta dinner
+Pep talk; team talk; speech; motivational speech; coach speech
+Huddle; team huddle; huddle up; team meeting; get together
+Get hyped; hype up; get pumped; get pumped up; hype
+Tie their shoes; lace up; tie shoes; lace up cleats; double knot
+Visualize; visualization; picture the game; imagine winning; mental prep
+Watch film; film; game film; watch game tape; study film
+Meditate; meditation; breathe; deep breaths; calm down
+Shoot around; shootaround; shoot hoops; shooting practice; shoot around warmup
+Superstitions; lucky socks; good luck charm; rituals; lucky charm
+Get dressed; put on uniform; suit up; gear up; get changed
+Tape up; get taped; ankle tape; tape ankles; taping
+Dance; dancing; locker room dance; pregame dance; dance in the locker room
+Handshake; secret handshake; team handshake; special handshake; handshake routine
+Chant; team chant; war cry; cheer; chanting
+Haka; haka chant; all blacks haka; maori haka; haka dance
+Get a haircut; haircut; fresh cut; get a fade; barber
+Get nervous; nervous; butterflies; anxious; nerves
+National anthem; anthem; stand for the anthem; sing the anthem; anthem singing
+Interviews; talk to reporters; press conference; media; press
+Fit check; tunnel fit; pregame outfit; tunnel walk; drip
+Play video games; video games; gaming; play fortnite; play 2k
+Call family; call mom; call their mom; facetime family; call parents
+Massage; get a massage; massage gun; sports massage; massage therapist
+Ice bath; cold plunge; ice tub; cold tub; cold water plunge
+Drills; run drills; do drills; practice drills; footwork drills
+Jog; jogging; run; light jog; running
+Read the playbook; playbook; study plays; review plays; game plan
++ Sign autographs; Autographs; Meet fans; Take pictures; Selfies; Post on social media; Read the Bible; Journal; Set goals; Talk to the coach; Shower; Brush teeth; Shave; Do their hair; Braid their hair; Braids; Eye black; Put on eye black; Face paint; Get treatment; See the trainer; Physical therapy; Foam roll; Foam roller; Yoga; Jump rope; Sprints; Lift weights; Push-ups; Jumping jacks; High knees; Eat a banana; Banana; PB and J; Pancakes; Chicken and rice; Steak; Oatmeal; Energy bar; Protein shake; Coffee; Chew gum; Sunflower seeds; Relax; Chill; Hang out with teammates; Joke around; Laugh; Play cards; Read; Watch TV; Watch highlights; Watch YouTube; Text friends; Talk to family; Hug family; Fist bump; High five; Chest bump; Scream; Yell; Bang on lockers; Jump around; Shadow box; Pace; Walk around; Focus; Lock in; Get in the zone; Zone in; Clear their mind; Think positive; Positive self-talk; Breathing exercises; Box breathing; Check equipment; Pump the ball; Wax skis; Sharpen skates; Tape stick; Pick a bat; Same routine; Same breakfast; Go to church; Walk the field; Check the field; Bus ride; Team bus; Plane ride; Stay in a hotel; Team dinner; Team breakfast; Wake up early; Arrive early; Weigh in; Photo shoot; Media day
+
+@9030 C
+Name a sport played on a court
+Basketball; basket ball; bball; hoops; b ball
+Tennis; tenis; tennis match; lawn tennis; tennis game
+Volleyball; volley ball; indoor volleyball; vball; volleybal
+Pickleball; pickle ball; pickelball; pickle; pickleball game
+Badminton; badmitten; badmiton; birdie; badmington
+Dodgeball; dodge ball; dodgball; dodgeball game; gym dodgeball
+Racquetball; racquet ball; racketball; racket ball; raquetball
+Handball; hand ball; team handball; wall handball; handbal
+Squash; squash racquets; squash sport; squash game; squash racket
+Beach volleyball; sand volleyball; beach volley; beach vball; sand volley ball
+Futsal; futsol; indoor soccer; futbol sala; five a side
+Netball; net ball; netbal; netball game; netball sport
+Four square; 4 square; foursquare; four square game; 4square
+Padel; padel tennis; paddle; paddle tennis; padel game
+Streetball; street ball; street basketball; pickup basketball; blacktop basketball
+3x3 basketball; 3x3; three on three; 3 on 3; 3v3 basketball
+Wheelchair basketball; wheelchair hoops; adaptive basketball; para basketball; wheelchair bball
+Shuffleboard; shuffle board; shufleboard; floor shuffleboard; shuffleboard court
+Bocce; bocce ball; bocci; bocce court; boccie
+Wheelchair tennis; adaptive tennis; para tennis; wheelchair tenis; wheel chair tennis
+Floor hockey; gym hockey; floor hocky; floorball; indoor hockey
+Tetherball; tether ball; tetherbal; tether ball game; tetherball pole
+Kabaddi; kabbadi; kabadi; pro kabaddi; kabaddi sport
+Sepak takraw; takraw; kick volleyball; sepaktakraw; sepak takraw sport
+Jai alai; jai alai sport; pelota; basque pelota; cesta punta
+Korfball; korf ball; korfbal; korfball sport; korfball game
+Wallyball; wally ball; wallyball game; wall volleyball; wallyball sport
+Sitting volleyball; seated volleyball; para volleyball; sit volleyball; sitting volley ball
+Goalball; goal ball; goalbal; goalball sport; goalball game
+Footvolley; foot volley; soccer volleyball; futevolei; footvolley beach
+Wheelchair rugby; quad rugby; para rugby; adaptive rugby; wheel chair rugby
+Paddleball; paddle ball; one wall paddleball; paddleball game; paddleball court
+Petanque; boules; petanc; petanque court; petanque game
+Boccia; boccia ball; paralympic boccia; boccia sport; bochia
+Bossaball; bossa ball; trampoline volleyball; bossaball sport; bossaball game
+Real tennis; court tennis; royal tennis; jeu de paume; real tenis
++ Platform tennis; Mini tennis; Touch tennis; Fives; Horse/h o r s e; Knockout; Around the world; 21/twenty one; Frontenis; Tchoukball; Unihockey
+
+@9031 C
+Name something that happens at a bowling alley
+Bowling; bowl; bowling games; playing bowling; go bowling
+Strike; get a strike; bowling strike; knock all the pins down; all pins down
+Gutter ball; gutter; gutterball; rolling it in the gutter; gutter shot
+Spare; get a spare; pick up a spare; bowling spare; spare pickup
+Rent bowling shoes; bowling shoes; shoe rental; renting shoes; shoes
+Bumpers; bumper bowling; bumpers up; gutter guards; bumper rails
+Arcade games; arcade; play arcade games; video games; arcade machines
+Pizza; eating pizza; pizza slice; bowling alley pizza; pizza and wings
+Birthday parties; birthday; bday party; kids party; birthday bowling
+Knock down pins; pins; pins falling; knocking pins; pins crash
+Keeping score; scoreboard; score; score screen; scoring
+Fries; french fries; chili fries; cheese fries; frys
+Claw machine; claw; claw game; crane game; claw machine prizes
+Nachos; nacho cheese; cheese nachos; nachos and cheese; bowling alley nachos
+Cosmic bowling; glow bowling; black light bowling; disco bowling; rock n bowl
+Turkey; three strikes; three strikes in a row; 3 strikes in a row; turkey bowling
+Someone falls; falling; slipping; slip and fall; wipeout
+Prizes; prize counter; win prizes; redemption counter; prize wall
+Tickets; arcade tickets; win tickets; ticket machine; ticket counter
+Ball gets stuck; stuck ball; ball stuck; machine jams; pinsetter jam
+Music; loud music; dj; songs; music playing
+Soda; pop; drinks; slushie; fountain drinks
+Hot dogs; hotdog; chili dog; hot dog stand; franks
+Leagues; bowling league; league night; league bowlers; bowling team
+Ramp; bowling ramp; ball ramp; kids ramp; dragon ramp
+Choosing a ball; pick a ball; heavy ball; finding a ball; ball rack
+Celebrating; celebrate; cheering; high fives; victory dance
+Laser tag; lazer tag; laser tag arena; laser game; laser tag game
+Split; 7 10 split; seven ten split; bowling split; split pins
+Air hockey; airhockey; air hocky; air hockey table; air hokey
+Spray shoes; shoe spray; disinfectant spray; spraying shoes; shoe deodorizer
+Pinsetter; pin setter; machine resets pins; pins reset; sweeper
+Ball return; ball comes back; ball return machine; waiting for your ball; ball coming back
+Foul line; foul; crossing the line; stepping over the line; foul line light
+Losing; lose; losing badly; losing to my sibling; bad score
+Lots of noise; loud; noisy; noise; loud crashing
++ Ball dryer; Hand dryer; Air blower; Wash hands; Sticky floors; Spilled drinks; Bowling ball polish; Oiling the lanes; Lane oil; Waiting for a lane; Waiting in line; Paying; Shoe size; Smelly shoes; Wearing socks; Granny style; Granny bowl; Throwing the ball; Rolling the ball; Bouncing the ball; Dropping the ball; Ball going backwards; Kids crying; Families; Friends; Team photo; Selfies; Photos; Videos; Trophies; Tournament; Pro bowlers; 300 game/perfect game; Clean game; Double; Hambone; Four-bagger; Open frame; Tenth frame; Disco ball; Black lights; Neon lights; Glow sticks; Karaoke; Mini golf; Billiards; Pool tables; Ping pong; Skee-ball/skee ball; Pinball; Dance Dance Revolution; Racing games; Whack-a-mole; Photo booth; Candy; Ice cream; Pretzels; Wings; Chicken tenders; Mozzarella sticks; Popcorn; Birthday cake; Cupcakes; Party room; Goody bags; Balloons; Singing happy birthday; Yelling; Screaming; Laughing; Arguing; Trash talk; Cheating; Getting bored; Waiting your turn; Taking turns; Funny names on the screen; Nicknames; Strike animation; Animations on the screen; Sore thumb; Sore fingers; Ball too heavy; Dropping a ball on your foot; Pin gets stuck; Staff fixing the machine; Machine breaks; Reset button; Lights flashing
+
+@9032 C
+Name a famous trophy or championship in sports
+Super Bowl; superbowl; lombardi trophy; vince lombardi trophy; nfl championship
+World Cup; fifa world cup; world cup trophy; worldcup; soccer world cup
+Stanley Cup; stanly cup; stanley; nhl championship; stanley cup final
+NBA Finals; nba championship; larry o'brien trophy; nba title; nba trophy
+World Series; world series trophy; commissioner's trophy; mlb championship; worldseries
+Olympic gold medal; gold medal; olympics; olympic medal; gold
+Champions League; ucl; uefa champions league; champions league trophy; big ears
+March Madness; ncaa tournament; final four; ncaa championship; march madness trophy
+Ballon d'Or; golden ball; balon dor; ballondor; ballon d or
+Wimbledon; wimbeldon; wimbledon trophy; wimbledon championship; wimbledon cup
+MVP; mvp award; most valuable player; mvp trophy; league mvp
+Heisman Trophy; heisman; heisman award; hiesman; heisman pose
+Green jacket; masters; masters green jacket; the masters tournament; augusta
+Daytona 500; daytona; daytona five hundred; harley j earl trophy; daytona 500 trophy
+Indy 500; indianapolis 500; indy five hundred; borg warner trophy; indy 500 trophy
+Championship ring; super bowl ring; ring; nba ring; title ring
+Euros; euro cup; european championship; uefa euro; euros tournament
+Ryder Cup; ryder cup golf; rider cup; ryder; ryder cup trophy
+Davis Cup; davis cup tennis; davis cup trophy; davis; davis cup final
+US Open; us open tennis; us open golf; u s open; usopen
+Copa America; copa; copa america trophy; south american championship; copa america cup
+Premier League; premier league trophy; epl; prem; premier league title
+FA Cup; fa cup trophy; english fa cup; facup; fa cup final
+Gold Cup; concacaf gold cup; gold cup trophy; concacaf; gold cup soccer
+Tour de France; yellow jersey; tour de france trophy; tour de frans; maillot jaune
+Kentucky Derby; derby; run for the roses; kentucky derby trophy; triple crown
+College Football Playoff; cfp; national championship; college football championship; cfp trophy
+WNBA Championship; wnba finals; wnba title; wnba trophy; wnba champs
+Rookie of the Year; roy; rookie award; rookie of the year award; best rookie
+Club World Cup; fifa club world cup; cwc; club world cup final; club wc
+Cy Young Award; cy young; cy young trophy; cy yung; pitching award
+Golden Boot; golden shoe; top scorer award; golden boot award; european golden shoe
+Wrestling belt; championship belt; wwe championship; title belt; belt
+Grey Cup; gray cup; cfl championship; grey cup trophy; grey cup football
+Little League World Series; llws; little league; little league championship; little league ws
+X Games gold; x games; x games medal; x games gold medal; xgames
++ Conn Smythe Trophy; Hart Trophy; Art Ross Trophy; Vezina Trophy; Norris Trophy; Calder Trophy; Presidents Trophy; Defensive Player of the Year; Sixth Man of the Year; Bill Russell Trophy; Super Bowl MVP; Gold Glove; Silver Slugger; Hank Aaron Award; Golden Glove; Puskas Award; FIFA The Best; Kopa Trophy; Yashin Trophy; Golden Boy; NBA Cup; Carabao Cup; League Cup; Community Shield; Copa del Rey; La Liga; Serie A; Bundesliga; Ligue 1; Europa League; Conference League; Copa Libertadores/libertadores; MLS Cup; Leagues Cup; Supporters Shield; NWSL Championship; Womens World Cup; SheBelieves Cup; Nations League; Africa Cup of Nations/afcon; Asian Cup; Australian Open; French Open; Roland Garros; Grand Slam; The Open; British Open; Claret Jug; PGA Championship; Wanamaker Trophy; Players Championship; FedEx Cup; Solheim Cup; Presidents Cup; Monaco Grand Prix; F1 World Championship/f1 championship/formula 1 championship; Constructors Championship; NASCAR Cup/nascar championship; Cup Series; 24 Hours of Le Mans/le mans; Memorial Cup; Frozen Four; Hobey Baker Award; Rose Bowl; Sugar Bowl; Orange Bowl; Cotton Bowl; Fiesta Bowl; Peach Bowl; Bowl game; State championship; State title; Belmont Stakes; Preakness; Breeders Cup; Iditarod; Boston Marathon; New York City Marathon; World Athletics Championships; Diamond League; Paralympic gold; Commonwealth Games; Pan American Games; Asian Games; World Baseball Classic/wbc; Rugby World Cup; Webb Ellis Cup; Six Nations; Cricket World Cup; The Ashes/ashes; IPL; T20 World Cup; Giro d'Italia/giro; Vuelta; ESPY Award/espys; Sportsperson of the Year; Athlete of the Year; Hall of Fame; Elite Eight; Sweet Sixteen; Big Dance; Champions Trophy; Olympic silver medal; Olympic bronze medal; Silver medal; Bronze medal; Calcutta Cup; Bledisloe Cup; America's Cup; Thomas Cup; Uber Cup; Sudirman Cup; Billie Jean King Cup; Laver Cup; Hopman Cup; Walker Cup; Curtis Cup; Super Rugby; NRL Grand Final; AFL Grand Final; Lou Marsh Trophy
+
+@9033 C
+Name something that happens at halftime
+Halftime show; half time show; show; performance; halftime performance
+Bathroom break; bathroom; restroom; go to the bathroom; bathroom line
+Snacks; get snacks; food; eat; snack break
+Cheerleaders; cheerleading; cheer; cheer team; cheer routine
+Marching band; band; band plays; band performance; drumline
+Pep talk; locker room speech; coach talk; team talk; halftime speech
+Go to the locker room; locker room; players leave; teams leave the field; head to the locker room
+Rest; break; resting; take a break; catch your breath
+Commercials; ads; tv commercials; commercial break; advertisements
+Drink water; water; hydrate; gatorade; water break
+Concession stand; concessions; concession line; get food; buy food
+Fireworks; firework show; fire works; fireworks display; pyro
+Adjustments; make adjustments; change strategy; new plan; game plan
+Highlights; instant replay; highlight reel; first half highlights; replay
+Contests; halftime contest; fan contest; half court shot; shooting contest
+T-shirt cannon; tshirt cannon; shirt cannon; free shirts; t shirt toss
+Dance team; dancers; dance; dancing; dance routine
+Mascot; mascot dance; mascot show; mascot skit; team mascot
+Orange slices; oranges; orange wedges; fruit; snack oranges
+Halftime report; tv analysts; commentators; studio show; analysts talk
+Kids play on the field; kids games; mini games; youth game; little kids game
+Stretch; stretching; warm up; warming up; shootaround
+Check the stats; stats; check the score; score; scoreboard
+Phones; check phone; scroll on phone; on my phone; texting
+Music; dj; songs; loud music; playlist
+Dance cam; fan cam; jumbotron; big screen; dance off
+Talk with friends; chat; hang out; talk; socialize
+Trivia; halftime trivia; quiz; trivia question; jumbotron trivia
+Long lines; lines; waiting in line; line for the bathroom; lines everywhere
+Zamboni; ice resurfacing; ice cleaning; zamboni ride; resurfacing the ice
+Grounds crew; fix the field; field crew; groundskeepers; field maintenance
+Injury treatment; trainers; tape; treatment; check injuries
+Change jerseys; swap jerseys; new jersey; change uniform; change shirts
+Giveaways; prizes; free stuff; prize giveaway; free gifts
+Homecoming court; homecoming; homecoming king; homecoming queen; crowning
+Fans leave; people leave early; leaving early; go home early; fans leaving
++ Flyover; Jets flying over; Parade; Sumo suit race; Races; Mascot race; Dog frisbee show; Dog show; Acrobats; Trampoline dunks; Bucket drummers; Color guard; Flag team; Majorettes; Baton twirling; Twirlers; Step team; Choir; Awards; Honoring veterans; Military salute; Hall of fame ceremony; Jersey retirement; Retire a jersey; Speech; Kids clinic; Coach interview; Sideline interview; Interview; Reporters; Score update; Other scores; Shopping; Merch stand; Team store; Hot chocolate; Coffee; Hot dogs; Popcorn; Nachos; Pizza; Pretzels; Candy; Ice cream; Sunflower seeds; Fix equipment; Tighten cleats; Retape ankles; New socks; Refs talk; Ref meeting; Coaches argue; Strategy talk; Whiteboard; Draw up plays; Film review; Tablets; iPads; Lights; Light show; Laser show; Drone show; Confetti; Balloons; Blimp; Selfies; Photos; Videos; The wave/wave; Chants; Cheering; Sing along; Sprinklers; Painting the field; Ice skating; Free throws; Ball boys; Halftime stats
+
+@9034 C
+Name a sport where you race
+Running; run; racing on foot; foot race; runners
+Swimming; swim; swim race; swimming race; swim meet
+Car racing; racing; race cars; auto racing; race car driving
+Cycling; biking; bike racing; bicycle racing; tour de france
+Formula 1; f1; formula one; formula 1 racing; grand prix
+NASCAR; nascar racing; stock car racing; stock cars; nascar cup
+Horse racing; horse race; jockey; kentucky derby; derby
+Track and field; track; athletics; track meet; t and f
+Skiing; ski racing; downhill skiing; alpine skiing; ski race
+Speed skating; speedskating; speed skate; short track; long track
+Marathon; marathon running; 26 miles; marathoners; marathon race
+Motocross; dirt bike racing; dirt biking; supercross; moto x
+Rowing; crew; row; rowing race; rowing boat
+BMX; bmx racing; bmx bike; bmx race; bmx biking
+Go-karting; go karting; go karts; karting; kart racing
+Bobsled; bobsledding; bobsleigh; bob sled; bobsled racing
+Snowboarding; snowboard racing; snowboard cross; boardercross; snowboard race
+Kayaking; canoeing; kayak racing; canoe racing; kayak
+Triathlon; triathalon; tri; ironman; triathlete
+Sprinting; sprint; 100 meter dash; dash; sprint race
+Luge; luging; luge racing; sledding; sled racing
+Motorcycle racing; motogp; moto gp; superbike racing; motorbike racing
+Sailing; sailboat racing; yacht racing; sail; regatta
+Relay; relay race; 4x100; baton relay; relay running
+Hurdles; hurdling; hurdle race; 110m hurdles; hurdle running
+Drag racing; drag race; drag strip; dragster; top fuel
+Skeleton; skeleton racing; skeleton sled; head first sled; skeleton sledding
+Cross country; cross country running; xc; cross-country running; cross country race
+Mountain biking; mountain bike racing; mtb; downhill biking; mountain bike
+Rally racing; rally; rallycross; rally car; wrc
+IndyCar; indy car; indy 500; indianapolis 500; indy racing
+Dog sledding; sled dog racing; iditarod; mushing; dog sled
+Race walking; racewalking; speed walking; race walk; power walking
+Cross-country skiing; nordic skiing; xc skiing; cross country skiing; ski marathon
+Boat racing; speedboat racing; powerboat racing; hydroplane racing; jet ski racing
+Wheelchair racing; wheelchair race; para racing; racing wheelchair; wheelchair marathon
++ Drone racing; Steeplechase; Orienteering; Ultramarathon; Obstacle course racing; Spartan race; Tough Mudder; Mud run; Adventure racing; Duathlon; Aquathlon; Swimrun; Biathlon; Ski cross; Snowmobile racing; Ice racing; Truck racing; Monster truck racing; Lawn mower racing; Soapbox derby; Harness racing; Camel racing; Canoe sprint; Paddleboard racing; Jet skiing; Rollerblading; Roller skating; Skateboard racing; Downhill skateboarding; Street luge; Scooter racing; Handcycling; Le Mans; Endurance racing; Formula E; Speed climbing; Barrel racing; Speedway; Sidecar racing; Dirt track racing; Snowshoe racing; Sack race; Egg and spoon race; Three-legged race; Cyclocross; Velodrome racing; Time trial; Motorboat racing; Air racing
+
+@9035 C
+Name a famous race car driver
+Lewis Hamilton; hamilton; lewis; lewis hamilton f1; sir lewis hamilton
+Max Verstappen; verstappen; max; mad max; verstapen
+Lightning McQueen; lightning; mcqueen; lightning mcqueen cars; kachow
+Dale Earnhardt; earnhardt; dale earnhardt sr; the intimidator; number 3
+Lando Norris; lando; norris; lando norris f1; landonorris
+Jeff Gordon; gordon; jeff gordon nascar; jeff gordan; number 24
+Danica Patrick; danica; danika patrick; danica patrick nascar; danica indy
+Charles Leclerc; leclerc; charles; le clerc; charles leclerc ferrari
+Michael Schumacher; schumacher; schumi; michael schumaker; schumacher f1
+Ayrton Senna; senna; ayrton; airton senna; senna f1
+Dale Earnhardt Jr.; dale jr; earnhardt jr; junior; dale earnhardt junior
+Richard Petty; petty; king richard; richard petty 43; richard pety
+Jimmie Johnson; jimmie; jimmy johnson; seven time champ; jj
+Oscar Piastri; piastri; oscar; oscar piastri f1; piastry
+Mario Andretti; andretti; mario; mario andreti; andretti racing
+Kyle Busch; busch; rowdy busch; kyle bush; kyle busch nascar
+Chase Elliott; chase; elliott; chase elliot; chase elliott nascar
+Fernando Alonso; alonso; fernando; alonzo; fernando alonso f1
+Bubba Wallace; bubba; wallace; bubba wallace nascar; darrell wallace
+William Byron; byron; william byron nascar; will byron; william biron
+Denny Hamlin; hamlin; denny; denny hamblin; denny hamlin 11
+Ryan Blaney; blaney; ryan; ryan blainey; blaney nascar
+Joey Logano; logano; joey; joey lagano; logano nascar
+George Russell; russell; george; george russel; george russell f1
+Carlos Sainz; sainz; carlos; carlos sains; smooth operator
+Kimi Antonelli; antonelli; andrea kimi antonelli; kimi a; antoneli
+Sebastian Vettel; vettel; seb vettel; sebastian vetel; vettel f1
+Speed Racer; speed; speed racer movie; mach 5; go speed racer
+Niki Lauda; lauda; nikki lauda; niki lauda f1; lauda rush
+Sergio Pérez; checo; perez; checo perez; sergio peres
+Daniel Ricciardo; ricciardo; danny ric; daniel riccardo; honey badger
+Kimi Räikkönen; raikkonen; iceman; kimi; kimi raikonen
+Helio Castroneves; castroneves; helio; helio castro neves; spiderman helio
+Travis Pastrana; pastrana; travis; pastrana rally; travis pastrana nitro
+Josef Newgarden; newgarden; josef; joseph newgarden; newgarden indy
+Álex Palou; palou; alex palou indy; alex palau; palou indycar
++ Kyle Larson; Tony Stewart; Kevin Harvick; Martin Truex Jr.; Carl Edwards; Kasey Kahne; Brad Keselowski; Tyler Reddick; Christopher Bell; Ross Chastain; Austin Cindric; Chase Briscoe; Shane van Gisbergen; Connor Zilisch; Hailie Deegan; Kyle Petty; Bobby Allison; Cale Yarborough; David Pearson; Mark Martin; Rusty Wallace; Bill Elliott; Darrell Waltrip; Alain Prost; Juan Manuel Fangio; Jackie Stewart; Jim Clark; Graham Hill; Damon Hill; Nigel Mansell; Mika Häkkinen/mika hakkinen; Jenson Button; Nico Rosberg; Mick Schumacher; Lance Stroll; Pierre Gasly; Yuki Tsunoda; Alex Albon; Oliver Bearman; Franco Colapinto; Isack Hadjar; Liam Lawson; Gabriel Bortoleto; Nico Hülkenberg/nico hulkenberg; Esteban Ocon; Valtteri Bottas; Zhou Guanyu; Kevin Magnussen; Mark Webber; Rubens Barrichello; Felipe Massa; David Coulthard; Gilles Villeneuve; Jacques Villeneuve; Emerson Fittipaldi; James Hunt; Scott Dixon; Pato O'Ward; Colton Herta; Will Power; Simon Pagenaud; Dario Franchitti; Al Unser; Bobby Unser; Rick Mears; Tony Kanaan; Juan Pablo Montoya; Marco Andretti; Michael Andretti; A.J. Foyt; John Force; Ken Block; Cleetus McFarland; Sébastien Loeb/sebastien loeb; Colin McRae; Petter Solberg; Sonny Hayes; Cruz Ramirez; Jackson Storm; Doc Hudson; Chick Hicks; Strip Weathers
+
+@9036 C
+Name a famous Olympian
+Simone Biles; simone; biles; simon biles; simone biles gymnast
+Michael Phelps; phelps; phelps swimmer; mike phelps; micheal phelps
+Usain Bolt; bolt; usain; usain bolt runner; lightning bolt
+Katie Ledecky; ledecky; katie; katie ledeky; ledecky swimmer
+Shaun White; shaun; flying tomato; shawn white; shaun white snowboarder
+Noah Lyles; lyles; noah; noah lyles sprinter; noah lyles 100m
+Sha'Carri Richardson; shacarri; sha carri; richardson; shacarri sprinter
+LeBron James; lebron; king james; bron; lebron olympics
+Suni Lee; suni; sunisa lee; sunny lee; suni lee gymnast
+Eileen Gu; eileen; gu ailing; eileen gu skier; ailing gu
+Chloe Kim; chloe; chloe kim snowboarder; chloe kimm; chloekim
+Ilia Malinin; malinin; ilia; quad god; ilya malinin
+Mikaela Shiffrin; shiffrin; mikaela; mikaela shifrin; shiffrin skier
+Jordan Chiles; chiles; jordan chiles gymnast; jordan chyles; chiles gymnast
+Lindsey Vonn; vonn; lindsey; lindsay vonn; vonn skier
+Ilona Maher; ilona; maher; ilona maher rugby; ilona mahar
+Michael Jordan; jordan; mj; michael jordan olympics; dream team jordan
+Gabby Douglas; gabby; gabrielle douglas; gabby douglass; douglas gymnast
+Jesse Owens; owens; jessie owens; jesse owens 1936; owens track
+Léon Marchand; marchand; leon; marchand swimmer; leon marchan
+Stephen Curry; steph curry; curry; steph; steph curry olympics
+Caeleb Dressel; dressel; caeleb; caleb dressel; dressel swimmer
+Muhammad Ali; ali; cassius clay; muhammed ali; mohammad ali
+Mondo Duplantis; mondo; duplantis; armand duplantis; mondo pole vault
+Nadia Comaneci; nadia; comaneci; nadia comaneci gymnast; perfect 10
+Allyson Felix; allyson; felix; alyson felix; allison felix
+Carl Lewis; carl; lewis; karl lewis; carl lewis track
+Kevin Durant; durant; kd; kevin durant olympics; durantula
+Stephen Nedoroscik; pommel horse guy; nedoroscik; clark kent gymnast; steven nedoroscik
+Yusuf Dikec; turkish shooter; dikec; hand in pocket shooter; yusuf
+Apolo Ohno; apolo; ohno; apollo ohno; apolo anton ohno
+Tom Daley; daley; tom daley diver; tom daly; knitting diver
+Nathan Chen; nathan; chen; nathan chen skater; nathen chen
+Mary Lou Retton; mary lou; retton; marylou retton; mary lou reton
+Eddie the Eagle; eddie; michael edwards; eddie eagle; eddie the eagle edwards
+Florence Griffith Joyner; flo jo; florence joyner; flojo; griffith joyner
++ Serena Williams; Venus Williams; Kobe Bryant; Magic Johnson; Larry Bird; Carmelo Anthony; Diana Taurasi; Sue Bird; Lisa Leslie; Dawn Staley; A'ja Wilson/aja wilson; Breanna Stewart; Mia Hamm; Alex Morgan; Megan Rapinoe; Carli Lloyd; Abby Wambach; Kerri Walsh Jennings; Misty May-Treanor; Bode Miller; Michelle Kwan; Scott Hamilton; Tara Lipinski; Kristi Yamaguchi; Shani Davis; Eric Heiden; Mark Spitz; Greg Louganis; Jackie Joyner-Kersee; Caitlyn Jenner; Dan Jansen; Bonnie Blair; Picabo Street; Missy Franklin; Ryan Murphy; Regan Smith; Torri Huske; Gretchen Walsh; Kate Douglass; Bobby Finke; Simone Manuel; Natalie Coughlin; Dara Torres; Janet Evans; Rebecca Soni; Shawn Johnson; Nastia Liukin; Aly Raisman; McKayla Maroney; Kerri Strug; Laurie Hernandez; Jade Carey; Hezly Rivera; Fred Richard; Gabby Thomas; Quincy Hall; Ryan Crouser; Grant Holloway; Rai Benjamin; Sydney McLaughlin-Levrone/sydney mclaughlin; Athing Mu; Cole Hocker; Julien Alfred; Shelly-Ann Fraser-Pryce; Elaine Thompson-Herah; Eliud Kipchoge/kipchoge; Mo Farah; Jessica Ennis-Hill; Faith Kipyegon; Yulimar Rojas; Femke Bol; Pan Zhanle; Ariarne Titmus; Summer McIntosh; Emma McKeon; Kaylee McKeown; Ian Thorpe; Cathy Freeman; Sky Brown; Nyjah Huston; Rayssa Leal; Momiji Nishiya; Jagger Eaton; Arisa Trew; Red Gerard; Jamie Anderson; Torah Bright; Kelly Clark; Lindsey Jacobellis; Mark McMorris; Max Parrot; Ayumu Hirano; Yuzuru Hanyu; Yuna Kim; Alysa Liu; Amber Glenn; Jessie Diggins; Elana Meyers Taylor; Kaillie Humphries; Lolo Jones; Erin Jackson; Jordan Stolz; Hilary Knight; Kendall Coyne Schofield; Sidney Crosby; Connor McDavid; Auston Matthews; Jack Eichel; Wayne Gretzky; Mike Eruzione; Jim Thorpe; Babe Didrikson; Wilma Rudolph; Bob Beamon; Al Oerter; Sergey Bubka; Paavo Nurmi; Emil Zatopek; Abebe Bikila; Olga Korbut; Dominique Dawes; Oscar De La Hoya; Sugar Ray Leonard; George Foreman; Joe Frazier; Claressa Shields; Jordan Burroughs; Rulon Gardner; Gable Steveson; Dan Gable; Ronda Rousey; Kayla Harrison; Michael Johnson; Maurice Greene; Yohan Blake; Sifan Hassan; Hunter Woodhall; Tara Davis-Woodhall; Erriyon Knighton; Quan Hongchan; Peggy Fleming; Dorothy Hamill; Brian Boitano; Johnny Weir; Adam Rippon; Evan Lysacek; Sasha Cohen; Nancy Kerrigan; Katarina Witt; Surya Bonaly
+
+@9037 C
+Name a sport that's popular outside the USA
+Soccer; football; futbol; european football; association football
+Cricket; criket; cricket sport; test cricket; t20
+Rugby; rugby union; rugby league; rugby sevens; rugbi
+Hockey; ice hockey; hokey; hockey canada; hocky
+Tennis; tenis; tennis sport; lawn tennis; tennis match
+Formula 1; f1; formula one; f1 racing; grand prix
+Badminton; badmitten; badmiton; badmington; shuttle
+Table tennis; ping pong; pingpong; table tenis; tabletennis
+Basketball; basket ball; bball; hoops; basketball europe
+Volleyball; volley ball; vball; beach volleyball; volleybal
+Handball; team handball; hand ball; european handball; handbal
+Field hockey; field hocky; fieldhockey; grass hockey; field hockey india
+Baseball; base ball; beisbol; japan baseball; npb
+Golf; golfing; golf sport; links golf; golff
+Cycling; biking; tour de france; bike racing; road cycling
+Skiing; ski; alpine skiing; skiing europe; ski racing
+Sumo; sumo wrestling; sumo wrestlers; japanese sumo; sumo match
+Australian rules football; aussie rules; afl; footy; australian football
+Gaelic football; gaelic; gaa; irish football; gaelic games
+Hurling; hurley; irish hurling; camogie; hurling ireland
+Kabaddi; kabbadi; kabadi; pro kabaddi; kabaddi india
+Netball; net ball; netbal; netball england; netball australia
+Snooker; snooker table; snoocker; snooker game; snooker uk
+Darts; darts game; throwing darts; pdc darts; dartboard
+Curling; curl; curlin; curling canada; curling stones
+Futsal; futsol; indoor soccer; futbol sala; five a side
+Bandy; bandy hockey; bandy sport; bandy sweden; bandi
+Sepak takraw; takraw; kick volleyball; sepaktakraw; sepak takraw asia
+Padel; padel tennis; paddle; padel spain; padel court
+Judo; judo sport; judo japan; judoka; ju do
+Biathlon; biathalon; biathlon norway; ski and shoot; biathlete
+Floorball; floor ball; innebandy; floorball sweden; unihockey
+Water polo; waterpolo; water polo hungary; water polo game; water polo europe
+Motorcycle racing; motogp; moto gp; superbike; motorbike racing
+Cross-country skiing; cross country skiing; nordic skiing; xc skiing; langlauf
+Korfball; korf ball; korfbal; korfball netherlands; korfball game
++ Kendo; Muay Thai; Taekwondo; Karate; Kung fu; Wushu; Polo; Horse racing; Rally racing; Speedway; Ski jumping; Pelota; Jai alai; Gymnastics; Fencing; Rowing; Sailing; Squash; Chess; Esports; Lawn bowls; Bowls; Petanque; Boules; Bocce; Shinty; Canoe polo; Underwater hockey; Teqball; Footvolley; Beach soccer; Beach handball; Sambo; Wrestling; Boxing; Kickboxing; Motocross; Speed skating; Short track; Luge; Bobsled; Ski mountaineering; Orienteering; Triathlon; Marathon; Athletics; Track and field; Swimming; Diving; Equestrian; Show jumping; Dressage; Eventing; Archery; Shooting; Weightlifting; Climbing; Bouldering; Surfing; Skateboarding; Snowboarding; BMX; Mountain biking; Paragliding; Kitesurfing; Windsurfing; Gaelic handball; Kho kho; Lacrosse; Ringette; Pesapallo/finnish baseball; Fistball; Hornussen; Schwingen; Calcio storico; Dragon boat racing; Jianzi; Cyclocross; Ski cross; Nordic combined; Chinlone
+
+@9038 C
+Name a brand of sports shoes
+Nike; nike shoes; swoosh; nikey; air max
+Adidas; addidas; adidas shoes; three stripes; adiddas
+Jordan; air jordan; jordan brand; js; jumpman
+Under Armour; under armor; ua; underarmour; under armour shoes
+New Balance; nb; new balance shoes; newbalance; new balence
+Puma; puma shoes; pumma; puma sneakers; puma brand
+Converse; chucks; chuck taylors; all stars; converse shoes
+Vans; vans shoes; vans skate; off the wall; vans sneakers
+Reebok; reebock; rebok; reebok shoes; reebok classic
+Asics; asics shoes; asics gel; aasics; asics running shoes
+Hoka; hoka one one; hoka shoes; hokka; hoka running
+On Cloud; on running; oncloud; on shoes; cloudmonster
+Brooks; brooks running; brooks shoes; brooks ghost; brookes
+Skechers; sketchers; skechers shoes; skechers light ups; sketchers shoes
+Saucony; saucony shoes; saucony running; sauconey; saucony kinvara
+Mizuno; mizuno shoes; mizuno volleyball; mizuno running; mizano
+Fila; fila shoes; filla; fila disruptor; fila sneakers
+Champion; champion shoes; champion sneakers; champion brand; champian
+Lululemon; lulu; lululemon shoes; lululemon sneakers; lulu lemon
+Altra; altra running; altra shoes; altra lone peak; altra trail
+Salomon; salomon shoes; solomon; salomon trail; salomon xt6
+Merrell; merrell shoes; merrel; merrell hiking; merrell trail
+Diadora; diadora shoes; diadora soccer; diadorra; diadora sneakers
+Umbro; umbro shoes; umbro soccer; umbro boots; umbrro
+Lotto; lotto shoes; lotto soccer; lotto sport; loto
+Li-Ning; li ning; li ning shoes; way of wade; li-ning basketball
+Anta; anta shoes; anta kai; anta sports; anta basketball
+Allbirds; all birds; allbirds runners; allbirds shoes; allbirds tree
+K-Swiss; k swiss; k swiss shoes; kswiss tennis; k-swiss court
+Onitsuka Tiger; onitsuka; tiger shoes; mexico 66; onitsuka tiger shoes
+AND1; and 1; and1 shoes; and1 basketball; and one
+Wilson; wilson shoes; wilson tennis shoes; wilson sport; wilson rush pro
+Babolat; babolat shoes; babolat tennis; babolat jet; babolatt
+Joma; joma shoes; joma soccer; joma futsal; jomma
+Avia; avia shoes; avia sneakers; avia walking; avvia
+DC Shoes; dc; dc skate shoes; dcshoes; dc shoes skate
++ Nike SB; Air Force 1; Dunks; Ellesse; Le Coq Sportif; Kappa; Hummel; Karhu; Topo Athletic; Inov-8; Ryka; Hi-Tec; Starter; Peak; 361 Degrees; Xtep; Rigorer; Spalding; Etnies; Emerica; Globe; Supra; Osiris; Heelys; Keen; Columbia; The North Face; Ecco; FootJoy; Curry Brand; APL; Norda; Craft; Pony; British Knights; LA Gear; Gola; Admiral; Mitre; Penalty; Topper; Olympikus; Kelme; Munich; Yonex; Victor; Head; Prince; Athletic Works; Russell Athletic; Shaq; Starbury; Asics Tiger; Ewing Athletics; Nike Air; Adidas Originals; Sambas; Gazelles
+
+@9039 C
+Name something you'd see at the Olympics
+Medals; gold medal; olympic medals; gold; silver medal
+Athletes; olympians; competitors; olympic athletes; players
+Olympic rings; rings; five rings; olympic logo; 5 rings
+Torch; olympic torch; flame; olympic flame; torch relay
+Flags; country flags; national flags; flags of the world; waving flags
+Swimming; swimmers; swim races; pool; swimming pool
+Gymnastics; gymnasts; gymnastics events; balance beam; uneven bars
+Opening ceremony; parade of nations; opening show; ceremony; opening ceremony show
+Track and field; track; running; sprinting; races
+Podium; medal podium; winners podium; podium ceremony; standing on the podium
+Fans; crowd; spectators; people cheering; audience
+Stadium; olympic stadium; arena; venue; big stadium
+National anthem; anthem; playing the anthem; star spangled banner; anthem playing
+Basketball; olympic basketball; team usa basketball; dream team; bball
+Countries; different countries; every country; nations; countries competing
+Cameras; tv cameras; reporters; media; photographers
+Volleyball; beach volleyball; volley ball; vball; olympic volleyball
+Diving; divers; diving board; high dive; platform diving
+World records; records; new world record; record breaking; olympic record
+Closing ceremony; closing show; flame going out; extinguish the flame; final ceremony
+Soccer; football; olympic soccer; soccer games; futbol
+Mascot; olympic mascot; phryges; tina and milo; mascot costume
+Uniforms; team uniforms; outfits; team usa outfits; jerseys
+Fireworks; fireworks show; fire works; fireworks display; sky fireworks
+Olympic Village; athletes village; olympic housing; village; cardboard beds
+Tennis; olympic tennis; tennis match; tenis; tennis players
+Figure skating; ice skating; skating; figure skaters; skaters
+Skiing; skiers; downhill; ski race; ski jumping
+Snowboarding; snowboarders; snowboard; halfpipe; snowboard tricks
+Hockey; ice hockey; olympic hockey; hockey game; hokey
+Boxing; boxers; boxing ring; olympic boxing; boxing match
+Breakdancing; breaking; break dancing; b boys; b girls
+Skateboarding; skateboarders; skate park; skateboard; skating tricks
+Archery; archers; bow and arrow; olympic archery; target
+Horses; equestrian; horse riding; show jumping; dressage
+Crying; tears; happy tears; tears of joy; emotional athletes
++ Pin trading; Pins; Celebrities; Volunteers; Security; Police; Drones; Drone show; Light show; Balloons; Confetti; Torchbearers; Cauldron; Olympic cauldron; Eiffel Tower; Seine; Boats; Paris; Milan; Cortina; Los Angeles; Brisbane; Tokyo; Beijing; Rio; London; Mountains; Snow; Ice; Ski slopes; Bobsled track; Luge; Bobsled; Curling; Speed skating; Biathlon; Rowing; Canoeing; Kayaking; Sailing; Surfing; Cycling; BMX; Mountain biking; Triathlon; Marathon; Race walking; Modern pentathlon; Fencing; Judo; Taekwondo; Karate; Wrestling; Weightlifting; Shooting; Golf; Table tennis; Badminton; Handball; Water polo; Rugby; Field hockey; Softball; Baseball; Flag football; Cricket; Lacrosse; Squash; Sport climbing; Artistic swimming; Synchronized swimming; Trampoline; Pommel horse; Vault; Floor routine; Parallel bars; High bar; Pole vault; Long jump; High jump; Javelin; Discus; Shot put; Hammer throw; Hurdles; Relay; Starting blocks; Scoreboards; Judges; Referees; Scores; Perfect 10; Replays; Photo finish; Stopwatch; Timer; Big screens; Commentators; Interviews; Press conference; Coaches; Teammates; Hugs; High fives; Celebrations; Dancing; Selfies; Phones; Biting the medal; Team USA; USA chants; Chants; Face paint; Merch; Souvenirs; Tickets; Long lines; Food; Snacks; Water bottles; Sunscreen; Heat; Rain; Sun; Chocolate muffins; Dining hall; Training; Warm ups; Stretching; Injuries
+
+@9040 C starts:s
+Name a sport that starts with S
+Soccer; socer; soccor; soccer sport; soccer game
+Swimming; swim; swimmin; swimming sport; swiming
+Softball; soft ball; softbal; softball sport; fastpitch softball
+Skateboarding; skateboard; sk8ing; skate boarding; skateboarder
+Skiing; ski; skier; snow skiing; skiing sport
+Snowboarding; snowboard; snow boarding; snowboarder; snowboardin
+Surfing; surf; surfer; surfin; surfing waves
+Skating; ice skating; roller skating; skate; figure skating
+Sprinting; sprint; sprint race; 100m sprint; sprinter
+Squash; squash sport; squash racquets; squash game; squash racket
+Sailing; sail; sailboat racing; sailor; sailboating
+Shot put; shotput; shot putting; shot; shot putter
+Speed skating; speedskating; speed skate; short track; long track
+Sumo wrestling; sumo; sumo wrestlers; japanese sumo; sumo match
+Snooker; snooker table; snoocker; snooker game; snooker uk
+Skeleton; skeleton sled; skeleton racing; head first sled; skeleton sledding
+Sled hockey; sledge hockey; para ice hockey; sledge; sled hockey paralympics
+Skydiving; sky diving; skydiver; parachuting; skydive
+Shooting; target shooting; sport shooting; clay shooting; trap shooting
+Steeplechase; steeple chase; steeplechase race; 3000m steeplechase; steeplechase running
+Ski jumping; ski jump; skijumping; ski jumper; ski flying
+Slalom; slalom skiing; giant slalom; slolam; slalom race
+Sepak takraw; takraw; kick volleyball; sepaktakraw; sepak takraw sport
+Spikeball; roundnet; spike ball; spikeball game; spikeball net
+Speed climbing; speed climb; climbing race; speedclimbing; speed wall
+Shuffleboard; shuffle board; shufleboard; floor shuffleboard; table shuffleboard
+Sand volleyball; beach volleyball; sand volley ball; sand vball; beach volley
+Street hockey; road hockey; ball hockey; street hocky; deck hockey
+Stock car racing; nascar; stock cars; stock car race; nascar racing
+Synchronized swimming; artistic swimming; synchro; synchronised swimming; sync swimming
+Slacklining; slackline; slack line; tightrope walking; slacklining sport
+Strongman; strong man; worlds strongest man; strongman competition; strongman event
+Speed walking; speedwalking; power walking; race walking; walking race
+Show jumping; showjumping; horse jumping; equestrian jumping; show jumper
+Ski mountaineering; skimo; ski climbing; mountain skiing; ski mountaineer
+Stand-up paddleboarding; sup; paddleboarding; paddle boarding; standup paddleboard
++ Scuba diving; Snorkeling; Spearfishing; Sambo; Savate; Shinty; Speedway; Sport climbing; Sport fishing; Ski cross; Snowboard cross; Skijoring; Snowkiting; Sandboarding; Skimboarding; Streetball; Stickball; Stoolball; Swimrun; Slamball; Speedball; Sitting volleyball; Ski racing; Ski touring; Snowshoeing; Snowmobile racing; Sprint car racing; Sports car racing; Supercross; Superbike racing; Sidecar racing; Street luge; Scooter racing; Soapbox derby; Sack race; Sled dog racing; Sledding; Steer wrestling; Sabre fencing; Sport stacking; Ski orienteering; Swimming relay; Synchronized diving; Springboard diving; Slopestyle; Snowboard halfpipe; Ski halfpipe; Sea kayaking; Surf lifesaving; Surf skiing; Sculling; Sweep rowing; Sprint canoe; Sprint kayak; Soft tennis

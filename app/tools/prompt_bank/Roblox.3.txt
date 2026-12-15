@@ -1,0 +1,521 @@
+# Roblox, part 3 (3028-3040).
+
+@3028 C
+Name a sport you can play in a Roblox game
+Soccer; football soccer; futbol; soccer game
+Basketball; bball; basket ball; hoops
+Football; american football; nfl; football game
+Volleyball; volley ball; volleyball game; volley
+Dodgeball; dodge ball; dodgeball game; dodgeballs
+Tennis; tennis game; lawn tennis; tenis
+Table tennis; ping pong; pingpong; table tenis
+Baseball; base ball; baseball game; mlb
+Golf; mini golf; golfing; golf game
+Bowling; bowl; bowling game; bowling alley
+Boxing; boxing game; box; boxer
+Hockey; ice hockey; hockey game; nhl
+Skateboarding; skating; skateboard; skate
+Racing; car racing; race; races
+Swimming; swim; swimming race; swimming game
+Running; track; sprinting; running race
+Wrestling; wrestle; wrestling game; wwe
+Surfing; surf; surfboarding; surfing game
+Skiing; ski; skiing game; ski racing
+Snowboarding; snowboard; snow boarding; snowboard game
+Badminton; badmington; badminton game; shuttlecock
+Cricket; cricket game; crikit; cricket match
+Rugby; rugby game; rugbee; rugby league
+Archery; bow and arrow; archery game; arrows
+Fencing; sword fencing; fencing game; fence fighting
+Gymnastics; gymnastic; gym nastics; flips
+Cheerleading; cheer; cheerleader; cheer leading
+Karate; martial arts; karate game; kung fu
+Fishing; fish; fishing game; sport fishing
+Horse racing; horse race; horseback riding; horse riding
+Ice skating; figure skating; ice skate; skating on ice
+Parkour; parkour game; free running; parkor
+Rock climbing; climbing; wall climbing; climb
+Paintball; paint ball; paintball game; paintballs
+Lacrosse; lacrosse game; lacross; lax
+Pickleball; pickle ball; pickleball game; pickel ball
++ Ping pong; Kickball; Handball; Water polo; Polo; Softball; Track and field; Marathon; Long jump; High jump; Pole vault; Javelin; Shot put; Triathlon; Cycling/biking; BMX; Motocross; Drifting; Sailing; Rowing; Kayaking; Diving; Snorkeling; Bobsled; Curling; Sumo; Judo; Taekwondo; MMA; Arm wrestling; Tug of war; Weightlifting; Bodybuilding; Yoga; Dance; Jump rope; Trampoline; Hopscotch; Tag; Capture the flag; Laser tag; Air hockey; Foosball; Pool/billiards; Darts; Chess; Esports
+
+@3029 C
+Name something people trade in Roblox games
+Pets; pet; pet trading; legendary pets
+Brainrots; brainrot; steal a brainrot brainrots; brainrot characters
+Fruits; fruit; blox fruits; devil fruits
+Limiteds; limited; limited items; limiteds trading
+Seeds; seed; grow a garden seeds; rare seeds
+Godlies; godly; godly items; mm2 godlies
+Huge pets; huge; huges; huge pet
+Neon pets; neon; neon pet; neons
+Mega neons; mega neon; megas; mega neon pets
+Skins; skin; weapon skins; character skins
+Cars; car; jailbreak cars; vehicles
+Chromas; chroma; mm2 chromas; chroma items
+Ancients; ancient; mm2 ancients; ancient items
+Eggs; egg; pet eggs; rare eggs
+Potions; potion; potions trading; magic potions
+Ride potions; ride potion; ride; riding potion
+Fly potions; fly potion; flying potion; fly
+Gems; gem; gem trading; rare gems
+Diamonds; diamond; diamonds trading; blue diamonds
+Titanics; titanic; titanic pets; titanic pet
+Fish; fishes; rare fish; fish trading
+Cards; card; trading cards; rare cards
+Accessories; accessory; ugc accessories; accessorys
+Toys; toy; adopt me toys; rare toys
+Strollers; stroller; adopt me strollers; baby stroller
+Plants; plant; rare plants; garden plants
+Crates; crate; mystery crates; loot crates
+Keys; key; crate keys; rare keys
+Items; item; rare items; in game items
+Coins; coin; gold coins; coins trading
+Swords; sword; rare swords; legendary swords
+Dragons; dragon; dragon pets; rare dragons
+Halos; halo; royale high halos; rh halos
+Wings; wing; rare wings; wing accessories
+Vintages; vintage; mm2 vintages; vintage items
+Hats; hat; rare hats; limited hats
++ Weapons; Mutations; Pet eggs; Gamepasses; Tokens; Tickets; Candy; Gifts; Presents; Furniture; Houses; Stickers; Badges; Auras; Titles; Clothes; Shirts; Pants; Faces; Hair; Bundles; Emotes; Crowns; Bags; Backpacks; Boats; Planes; Bikes; Horses; Fossils; Gold; Ores; Crystals; Fragments; Rare fish; Brainrot gods; Huge cats
+
+@3030 C
+Name something people do in Brookhaven
+Roleplay; rp; role play; roleplaying
+Drive cars; driving; drive; cars
+Buy a house; house; get a house; houses
+Get a job; job; jobs; work
+Rob the bank; rob bank; robbing; bank robbery
+Go to school; school; attend school; school rp
+Family roleplay; family rp; play family; be a family
+Have a pet; pets; get a pet; pet
+Hang out; hangout; hanging out; chill
+Ride bikes; bike; biking; bikes
+Go to the hospital; hospital; hospital rp; doctor rp
+Change outfits; outfits; change clothes; dress up
+Go to the beach; beach; the beach; beach trip
+Fly a plane; plane; airplane; flying
+Swim; swimming; go swimming; pool
+Go camping; camping; camp; campfire
+Go fishing; fishing; fish; fishing rod
+Ride horses; horse; horses; horseback
+Sleep; sleeping; go to bed; nap
+Eat food; eat; food; eating
+Go shopping; shopping; shop; the store
+Play music; music; radio; songs
+Be a cop; cop; police; police rp
+Be a firefighter; firefighter; fire station; firefighter rp
+Hide and seek; hide n seek; hide and go seek; hiding
+Throw a party; party; parties; house party
+Play at the park; park; the park; playground
+Ride a boat; boat; boats; boating
+Go to jail; jail; prison; get arrested
+Dance; dancing; dance party; emotes
+Stay at the hotel; hotel; hotel rp; motel
+Skateboard; skateboarding; skate; skate park
+Fly a helicopter; helicopter; heli; chopper
+Find secrets; secrets; secret rooms; secret agency
+Go to the gas station; gas station; get gas; gas
+Go to the movies; movies; cinema; movie theater
++ Explore; Go to the mall; Mall; Go to the bank; Bank; Work at the store; Pizza shop; Bakery; Cafe; Coffee shop; Get ice cream/ice cream; Play soccer; Play basketball; Go to the gym/gym; Lift weights; Go to the club house; Club house; Build; Decorate; Decorate house; Lock doors; Unlock doors; Spy; Chase; Race; Car race; Drift; Fly; Use the jetpack; Camp out; Go to the dealership; Buy a car; Go to the farm; Farm; Feed animals; Visit the castle/castle; Go to the lake; Ice skating; Go to the airport; Airport; Have a birthday party; Birthday party
+
+@3031 C
+Name something you'd use in Roblox Studio
+Part; parts; block; brick
+Script; scripts; scripting; code
+Baseplate; base plate; baseplates; flat baseplate
+Toolbox; tool box; free models; models toolbox
+Explorer; explorer window; explorer tab; explorer panel
+Properties; properties window; property; props
+Anchor; anchored; anchoring; anchor tool
+Union; unions; union tool; negate
+Terrain; terrain editor; terrain tool; terrain generator
+Workspace; work space; workspace folder; workspace tab
+Model; models; group; grouping
+Plugin; plugins; studio plugins; plugin tab
+Lighting; lights; lighting settings; sky
+Spawn location; spawn; spawnpoint; spawn point
+Output; output window; output log; console
+Move tool; move; moving tool; drag tool
+Scale tool; scale; resize; resize tool
+Rotate tool; rotate; rotation; rotating tool
+Play button; play; play test; playtest
+Publish; publishing; publish to roblox; publish game
+Team Create; team create mode; collab; collaborate
+Assistant; roblox assistant; ai assistant; studio assistant
+Mesh; meshes; mesh part; meshpart
+Decal; decals; image; images
+Texture; textures; texturing; texture tool
+Sound; sounds; audio; sound effects
+Animation editor; animator; animation; animations
+Luau; lua; luau code; lua code
+LocalScript; local script; localscripts; client script
+ModuleScript; module script; module; modules
+RemoteEvent; remote event; remotes; remote events
+Camera; camera tool; camera view; free camera
+Particle emitter; particles; particle; particle effects
+Material; materials; material manager; material tool
+Color; colors; paint; paint bucket
+Grid; grid snap; snapping; studs
++ ServerScriptService; ServerStorage; ReplicatedStorage; StarterGui; StarterPlayer; StarterPack; Players; Humanoid; Rig/dummy; Rig builder; Avatar editor; Tween; TweenService; ProximityPrompt/proximity prompt; ClickDetector/click detector; Touched event; Leaderstats; DataStore/datastore; GUI/gui; ScreenGui; Frame; TextLabel; TextButton; ImageLabel; UI; Beam; Trail; Attachment; Weld; Constraint; Hinge; Rope; Spring; Motor; Seat; VehicleSeat; Tool; Team; Badge; Gamepass; Developer product; Asset manager; Collision groups; CSG; Water; Fog; Atmosphere; Clouds; Day night cycle; Lighting effects; Bloom; Blur; Debug; Breakpoints; Command bar; Find all; Version history; Game settings; Collaborate; Test; Run; Stop
+
+@3032 C
+Name a game pass you'd buy in a Roblox game
+VIP; vip pass; vip gamepass; vip room
+2x Coins; double coins; x2 coins; 2x money
+Speed Coil; speed; speed pass; speedcoil
+Gravity Coil; gravity; gravity pass; low gravity
+Radio; boombox; music pass; radio pass
+Fly; fly pass; flying; flight
+Extra Slots; more slots; extra pet slots; slots
+2x Luck; double luck; lucky pass; x2 luck
+Infinite Jump; inf jump; infinite jumps; unlimited jump
+Skip Stage; skip; stage skip; skip stages
+Trail; trails; rainbow trail; trail pass
+Rainbow Name; rainbow name tag; colorful name; rgb name
+Admin; admin pass; admin commands; admin gamepass
+Golden Sword; gold sword; golden blade; gold sword pass
+Fast Hatch; faster hatching; quick hatch; hatch speed
+Triple Hatch; 3x hatch; hatch three; triple egg
+Auto Collect; auto collect coins; auto pickup; auto loot
+Teleport; teleport pass; tp pass; teleporter
+Bigger Backpack; bigger bag; backpack upgrade; more storage
+Unlimited Storage; infinite storage; unlimited inventory; max storage
+Double Jump; 2x jump; double jumps; jump boost
+Sprint; run pass; sprint pass; running shoes
+God Mode; godmode; invincible; no damage
+Name Tag; nametag; custom name; title tag
+Starter Pack; starter bundle; beginner pack; noob pack
+Instant Respawn; fast respawn; quick respawn; no respawn timer
+Extra Lives; extra life; more lives; second chance
+Revive; revives; revive pass; self revive
+Colored Chat; chat color; rainbow chat; chat tag
+2x XP; double xp; x2 xp; xp boost
+Auto Farm; autofarm; auto grind; auto clicker
+Car Pass; car; free car; supercar pass
+Magic Carpet; carpet; flying carpet; magic carpet pass
+Hoverboard; hover board; hoverboard pass; hover
+Jetpack; jet pack; jetpack pass; rocket pack
+Size Changer; size pass; change size; shrink
++ Gamepass bundle; Pet slots; Equip slots; Bigger pets; Lucky boost; Coin boost; XP boost; Private island; House upgrade; Bigger house; Basement; Garage; Pool; Mansion; Premium cars; Police pass; SWAT pass; Swat; Sheriff pass; Medic pass; Firefighter pass; Sword pass; Bow pass; Magic pass; Wand; Pet pass; Dragon pass; Unicorn pass; Ride pass; Neon pass; Shiny pass; Golden pass; Rainbow pass; Exclusive pet; Exclusive egg; Server hop; Rejoin pass; Spectate; Free cam; Emotes pack; Animation pack; Music pass; Boombox pass; Paint gun; Super jump; Wings; Glider; Parachute; Grapple; Grappling hook
+
+@3033 C
+Name a chat abbreviation Roblox players use
+LOL; lol; laugh out loud; laughing out loud; lolol
+GG; good game; ggs; g g
+BRB; brb; be right back; brbb
+AFK; afk; away from keyboard; afkk
+IDK; idk; i dont know; i do not know; idek
+GTG; gtg; got to go; gotta go; g2g
+TY; ty; thank you; thanks; tyy
+OMG; omg; oh my gosh; omgg
+BTW; btw; by the way; bytheway
+NVM; nvm; never mind; nevermind
+TYSM; tysm; thank you so much; thanks so much
+IKR; ikr; i know right; i know rite
+WYD; wyd; what you doing; what are you doing
+FR; fr; for real; frfr
+NGL; ngl; not gonna lie; not going to lie
+TBH; tbh; to be honest; tbhh
+BFF; bff; best friend forever; best friends forever
+IRL; irl; in real life; inreallife
+NP; np; no problem; no prob
+PLS; pls; please; plz
+THX; thx; thnx; thxx; thx bro; thx guys; thanx; thks; thx so much
+JK; jk; just kidding; jking
+SMH; smh; shaking my head; smhh
+TTYL; ttyl; talk to you later; ttyl8r
+RN; rn; right now; rightnow
+OFC; ofc; of course; ofcourse
+WB; wb; welcome back; wbb
+HRU; hru; how are you; how r u; how ru; how are u; hru doing; hows it going
+IMO; imo; in my opinion; imho
+LMK; lmk; let me know; letmeknow
+XD; xd; x d; xdd; xddd; xD lol; xd haha; xdddd; xd xd
+GL; gl; good luck; gl hf
+WP; wp; well played; wellplayed
+GLHF; glhf; good luck have fun; gl and hf
+HBU; hbu; how about you; what about you
+IDC; idc; i dont care; i do not care
++ ILY; ILYSM; ASAP; BC/because; OMW; WBU; TMI; FYI; IKYK/iykyk; ICYMI; TBF; TBT; FOMO; YOLO; POV; OOMF; OTW; MB/my bad; NOOB; GGWP; EZ; W; L; GJ; NT; ONG; ROFL; TTYS; GN; GM; HMU; WYA; SRY; SRSLY; K; KK; OK; OKAY; YW; NBD; NM; NMU; HMM; XOXO; ATM; AKA; DIY; DM; PM; PFP; GOAT; MVP; OP; NPC; IRL friend; RIP; SUS
+
+@3034 C
+Name something you can build in a Roblox game
+House; houses; home; dream house
+Boat; boats; ship; raft
+Car; cars; race car; vehicle
+Plane; planes; airplane; jet
+Tower; towers; tall tower; tower build
+Base; bases; secret base; hideout
+Fort; forts; fortress; pillow fort
+Bridge; bridges; bridge build; long bridge
+Obby; obbies; obstacle course; obby course
+Castle; castles; kingdom; palace
+Theme park; amusement park; themepark; fun park
+Restaurant; restaurants; diner; cafe restaurant
+Store; stores; shop; shops
+Roller coaster; rollercoaster; coaster; roller coasters
+Farm; farms; farmland; farm house
+Garden; gardens; flower garden; vegetable garden
+Mansion; mansions; big house; mega mansion
+Treehouse; tree house; treehouses; tree fort
+Rocket; rockets; rocket ship; space rocket
+Robot; robots; mech; giant robot
+Train track; train tracks; railroad; railway
+Island; islands; private island; floating island
+Hotel; hotels; motel; resort
+Pool; pools; swimming pool; water park
+School; schools; school building; classroom
+Zoo; zoos; animal park; petting zoo
+Pizza place; pizzeria; pizza shop; pizza restaurant
+Factory; factories; factory line; conveyor factory
+Bakery; bakeries; bake shop; cake shop
+Cafe; cafes; coffee shop; coffee house
+City; cities; town; village
+Skyscraper; skyscrapers; tall building; high rise
+Shelter; shelters; bunker; survival shelter
+Igloo; igloos; snow house; ice house
+Wall; walls; brick wall; defense wall
+Spaceship; space ship; spacecraft; starship
++ Maze; Hospital; Police station; Fire station; Bank; Mall; Stadium; Arena; Gym; Barn; Stable; Garage; Dock; Lighthouse; Windmill; Mine; Tunnel; Cave; Pyramid; Temple; Statue; Fountain; Park; Playground; Skatepark; Race track; Ramp; Slide; Waterslide; Ferris wheel; Tank; Submarine; Helicopter; Hovercraft; Mech suit; Trap; Traps; Turret; Cannon; Catapult; Furniture; Bed; Kitchen; Bathroom; Bedroom; Couch; Table; Chair; TV room; Gaming room; Aquarium; Greenhouse; Snowman; Sandcastle; Dam; Road; Highway; Airport; Train station; Bus stop; Gas station
+
+@3035 C
+Name a Roblox game where you battle other players
+The Strongest Battlegrounds; tsb; strongest battlegrounds; saitama battlegrounds
+Rivals; roblox rivals; rival; rivals game
+Blox Fruits; blox fruit; bloxfruits; bf
+Bedwars; bed wars; roblox bedwars; bedwar
+Combat Warriors; combat warrior; cw; combat warriors game
+Arsenal; arsenal game; arsnal; roblox arsenal
+Jujutsu Shenanigans; jjs; jujutsu shenanigan; jjk shenanigans
+Untitled Boxing Game; ubg; boxing game; untitled boxing
+Type Soul; typesoul; type soul game; bleach game
+Deepwoken; deep woken; deepwoken game; deepwokn
+Heroes Battlegrounds; heroes battleground; hb; heroes bg
+Ability Wars; ability war; abilitywars; ability wars game
+Slap Battles; slap battle; slap; slapbattles
+Sorcerer Battlegrounds; sorcerer battleground; sorcerer bg; sorcerers battlegrounds
+Super Power Fighting Simulator; spfs; super power simulator; super power fighting
+Sword Fights on the Heights; sfoth; sword fights; sword fight on the heights
+Doomspire Brickbattle; doomspire; brickbattle; doom spire
+Item Asylum; item asylum game; itemasylum; asylum
+Boxing League; boxing league game; boxing; boxingleague
+Elemental Battlegrounds; elemental; elemental bg; elemental battleground
+Fruit Battlegrounds; fruit battleground; fb; fruit bg
+Kaiju Universe; kaiju; kaiju universe game; kaiju game
+Weapon Fighting Simulator; wfs; weapon fighting sim; weapon fighting
+Saber Simulator; saber sim; sabre simulator; saber
+Ninja Legends; ninja legend; ninja legends pvp; ninja
+Muscle Legends; muscle legend; muscle legends pvp; muscle
+Dragon Ball Rage; dbr; dragon ball rage game; dbz rage
+Blade Ball; bladeball; blade ball game; blade
+Death Ball; deathball; death ball game; death ball pvp
+Mighty Omega; mighty omega game; omega; mightyomega
+Bad Business; bad business game; bb; badbusiness
+Phantom Forces; pf; phantom force; phantom forces game
+Big Paintball; big paintball 2; paintball; big paint ball
+Rogue Lineage; rogue lineage game; rogue; lineage
+Combat Initiation; combat initiation game; ci; combat init
+Grand Piece Online; gpo; grand piece; grand piece online game
++ Murder Mystery 2; Jujutsu Infinite; Blue Lock Rivals; Volleyball Legends; Basketball Zero; Hoopz; Super League Soccer; Kick Off; Dodgeball; Epic Minigames; Ripull Minigames; Tower Battles; Islands; Booga Booga; Medieval Warfare; Counter Blox; Frontlines; Energy Assault; Strucid; Island Royale; Bloxy Wars; Anime Battlegrounds; Battlegrounds; Kitsune Battlegrounds; Ultimate Battlegrounds; Heroes Online; Your Bizarre Adventure; A Universal Time; Project Slayers; Peroxide; Shindo Life; King Legacy; A One Piece Game; Haze Piece; Demonfall; Gym League; Arm Wrestle Simulator; Tug of War; Steal a Brainrot; Spleef
+
+@3036 C
+Name a classic Roblox meme
+Oof; oof sound; roblox oof; ooff
+Bacon hair; bacon; bacon hair noob; bacons
+Noob; noobs; classic noob; noob avatar
+Man face; manface; man face meme; the man face
+Guest; guests; roblox guest; guest avatar
+John Doe; john doe hacker; jon doe; johndoe
+Jane Doe; jane doe hacker; jane; janedoe
+1x1x1x1; 1x1; one x one; 1x1x1x1 hacker
+Builderman; builder man; builderman hat; builderman avatar
+Raining tacos; its raining tacos; raining tacos song; taco rain
+Free Robux; free robux scam; free robux meme; robux scam
+Tix; tickets; bring back tix; roblox tix
+Bring back the oof; bring back oof; oof removal; rip oof
+Content deleted; content deleted meme; deleted content; content removed
+Roblox is down; roblox down; roblox outage; servers down
+Slender; slenders; slender avatar; slender meme
+Copy and paste; copy paste; cnp; copy and paste avatar
+Shedletsky; shed; shedletsky chicken; shedletskys fried chicken
+Linked sword; classic sword; sword; linked sword gear
+Bloxxed; you got bloxxed; bloxxed meme; bloxx
+Headless; headless horseman; headless meme; no head
+Korblox; korblox leg; korblox meme; korblox deathspeaker
+Pal hair; pal; pal hair avatar; pals hair
+Robloxian; robloxians; robloxian avatar; robloxian 2.0
+ABC for a dad; abc for dad; abc for a mom; abc
+Bloxburg 25 Robux; bloxburg costs robux; 25 robux bloxburg; bloxburg price
+R6 vs R15; r6; r15; r6 or r15; r6 vs r 15; r6 r15; r15 vs r6; r6 avatars; r6 vs r15 debate
+Free admin; free admin game; kohls admin; free admin house
+Studs; stud; studs texture; old studs
+Rthro; rthro meme; rthro avatar; rthro bodies
+Roblox moderation; moderation; roblox mods; banned for nothing
+Spam jumping; spam jump; jumping spam; bunny hopping
+Tryhard; tryhards; tryhard avatar; sweats
+Robux please; can i have robux; give me robux; robux pls
+Default avatar; default; default skin; default character
+Ban hammer; banhammer; ban hammer gear; the ban hammer
++ Oof sound effect; Uuhhh; Classic death sound; Roblox death sound; Clockwork; Clockwork headphones; Dominus; Valkyrie; Sparkle time fedora; Bighead; Telamon; Stickmasterluke; Merely; Builderman hard hat; Old roblox; Old logo; Roblox logo; Tilted logo; Tix to robux; Robux; Premium; BC/builders club; OBC/outrageous builders club; TBC/turbo builders club; Group wall; Roblox forums; Roblox blog; Hats; Gear; Paintball gun; Superball; Slingshot; Trowel; Classic noob; Noob army; Bacon soldier; Hacker; Exploiters; Flinging; Fling glitch; Spawn killing; Admin abuse; Raining robux; Robux rain; Pls donate; Donation; Steal a brainrot; Tung tung; Oof removal; Oof is gone
+
+@3037 C
+Name something you grind for hours in a Roblox game
+Lift weights; lifting; weight lifting; lift
+Mine; mining; mine ores; dig for ores
+Fish; fishing; catch fish; fish up
+Hatch eggs; hatching; hatch; open eggs
+Collect coins; coins; collecting coins; get coins
+Rebirth; rebirths; rebirthing; prestige
+Click; clicking; click fast; spam click
+Run; running; run fast; speed run
+Blow bubbles; bubbles; blowing bubbles; bubble gum
+Swing a sword; swing sword; sword swing; swinging swords
+Dig; digging; dig holes; shovel
+Farm; farming; grow crops; farm stuff
+Cook; cooking; make food; chef
+Clean; cleaning; clean up; cleaning stuff
+Vacuum; vacuuming; vacuum up; suck up
+Shovel snow; snow shoveling; shoveling snow; snow shovel
+Collect pollen; pollen; collect honey; make honey
+Chop trees; chopping trees; cut trees; chop wood
+Catch pets; catching pets; catch; pet catching
+Upgrade; upgrades; upgrading; level up
+Trade; trading; trades; trade pets
+Build; building; build stuff; builder
+Unbox; unboxing; open boxes; open crates
+Jump; jumping; jump high; jumps
+Train; training; train stats; train strength
+Punch; punching; punch stuff; punch trees
+Swim; swimming; swim fast; swims
+Fly; flying; fly around; flight
+Sell; selling; sell stuff; sell items
+Explore; exploring; explore worlds; new worlds
+Grow plants; growing; plant seeds; grow
+Mow the lawn; mowing; mow grass; lawn mowing
+Wash cars; car wash; washing cars; wash
+Tap; tapping; tap fast; taps
+Fight bosses; boss fights; bosses; fight
+Pop balloons; balloons; popping balloons; balloon pop
++ Grind; Grinding; AFK; Collect gems; Gems; Collect diamonds; Break blocks; Smash things; Destroy stuff; Throw snowballs; Bake; Deliver pizza; Sell lemonade; Sell ice cream; Make money; Earn money; Get stronger; Get faster; Get bigger; Evolve; Merge; Combine; Equip pets; Feed pets; Level up pets; Enchant; Craft; Crafting; Collect stars; Open chests; Find treasure; Treasure hunting; Magnet; Collect trash; Recycle; Pick up trash; Lift dumbbells; Do pushups; Do situps; Box; Kick; Sword fight; Shoot hoops; Race; Climb; Spin; Roll; Hunt; Catch bugs
+
+@3038 C
+Name something you'd find in a Roblox game's lobby
+Spawn; spawn point; spawn location; spawns
+Shop; store; gamepass shop; robux shop
+Leaderboard; leaderboards; leader board; top players
+Daily rewards; daily reward; dailies; free rewards
+Codes; code; codes button; redeem codes
+Portals; portal; teleport portals; game portals
+Queue pads; queue; queue pad; join pads
+Teleporters; teleporter; teleport pads; tp pads
+NPCs; npc; shopkeeper; quest npc
+Trading hub; trading; trade hub; trading plaza
+AFK area; afk zone; afk room; afk pad
+VIP room; vip area; vip lounge; vip zone
+Update log; updates; update board; patch notes
+Map voting; vote; voting pads; map vote
+Spin wheel; wheel; lucky wheel; spin
+Quest board; quests; quest; mission board
+Statues; statue; top player statues; winner statues
+Fountain; fountains; water fountain; wishing well
+Music player; radio; music; boombox
+Group rewards; join group; group reward; group chest
+Like goal; like the game; likes goal; thumbs up goal
+Round timer; timer; countdown; intermission
+Other players; players; people; friends
+Chat; chat box; chatting; text chat
+Settings; settings button; options; menu
+Inventory; inventory button; backpack; items
+Crates; crate; boxes; loot boxes
+Eggs; egg; pet eggs; egg hatchery
+Lucky blocks; lucky block; mystery blocks; luckyblock
+Admin panel; admin; admin room; admin commands
+Lobby obby; mini obby; parkour; obby
+Trophies; trophy; trophy case; awards
+Season pass; battle pass; event pass; pass
+Hall of fame; fame wall; legends wall; hall
+Spectate button; spectate; spectating; watch mode
+Pet display; pet showcase; pets; pet stand
++ Free UGC; UGC booth; Donation board; PLS DONATE; Robux booth; Map; Signs; Rules board; Tutorial; Tips; Billboard; Event board; Countdown clock; Snow; Christmas tree; Pumpkins; Decorations; Sky; Lights; Benches; Trees; Grass; Water; Pool; Slide; Trampoline; Jump pads; Speed pads; Bounce pads; Elevator; Stairs; Ladder; Bridge; Statue of the creator; Arcade; Mini games; Practice area; Training dummies; Dummies; Bank; ATM; Gift box; Presents; Rewards chest; Treasure chest
+
+@3039 C
+Name a rarity in a Roblox game
+Common; commons; comon; common rarity
+Uncommon; uncommons; un common; uncommon rarity
+Rare; rares; rare rarity; rarr
+Epic; epics; epic rarity; epik
+Legendary; legendaries; legend; legendary rarity
+Mythic; mythical; mythics; mythic rarity
+Secret; secrets; secret rarity; secret brainrot
+Godly; godlies; godly rarity; godly item
+Divine; divines; divine rarity; devine
+Exotic; exotics; exotic rarity; exotik
+Exclusive; exclusives; exclusive rarity; exclusive pet
+Celestial; celestials; celestial rarity; celestiel
+Prismatic; prismatics; prismatic rarity; prism
+Huge; huges; huge rarity; huge pet
+Titanic; titanics; titanic rarity; titanic pet
+Ultra rare; ultra rares; ultrarare; ultra
+Super rare; super rares; superrare; super rare rarity
+Unique; uniques; unique rarity; uniqe
+Ancient; ancients; ancient rarity; ancent
+Limited; limiteds; limited rarity; limited edition
+Event; event rarity; event item; event exclusive
+Shiny; shinies; shiny rarity; shiney
+Golden; gold; golden rarity; golden pet
+Rainbow; rainbows; rainbow rarity; rainbow pet
+Diamond; diamonds; diamond rarity; diamond pet
+Cosmic; cosmics; cosmic rarity; cosmik
+Transcendent; transcendents; transcendant; transcendent rarity
+Brainrot God; brainrot gods; brainrot god rarity; god brainrot
+OG; og rarity; ogs; original
+Insane; insanes; insane rarity; insane pet
+Omega; omegas; omega rarity; omega pet
+Supreme; supremes; supreme rarity; supreme pet
+Ultimate; ultimates; ultimate rarity; ultimate pet
+Elite; elites; elite rarity; elite pet
+Gargantuan; gargantuans; gargantuan rarity; gargantuan pet
+Chroma; chromas; chroma rarity; chroma item
++ Mega; Mega neon; Neon; Basic; Normal; Starter; Ultra; Super; Hyper; Mythical; Immortal; Eternal; Infinity; Galaxy; Void; Shadow; Dark; Light; Heavenly; Cursed; Blessed; Enchanted; Magical; Special; Premium; Deluxe; Royal; Imperial; Crystal; Emerald; Ruby; Sapphire; Platinum; Silver; Bronze; Iron; Gold; Admin; Owner; Developer; Glitched; Error; Corrupted; Brainrot; Festive; Halloween; Christmas; Summer; Easter; Valentine
+
+@3040 C
+Name something you can ride in a Roblox game
+Car; cars; race car; driving a car
+Bike; bikes; bicycle; dirt bike
+Horse; horses; pony; horseback
+Skateboard; skateboards; skate board; skating
+Dragon; dragons; flying dragon; dragon ride
+Pet; pets; ride a pet; ride potion
+Plane; planes; airplane; jet
+Helicopter; helicopters; heli; chopper
+Boat; boats; speedboat; ship
+Train; trains; train ride; railroad
+Scooter; scooters; kick scooter; electric scooter
+Hoverboard; hoverboards; hover board; hover
+Rocket; rockets; rocket ship; ride a rocket
+Jetpack; jet pack; jetpacks; rocket pack
+Unicorn; unicorns; flying unicorn; uni
+Broom; brooms; broomstick; witch broom
+Roller coaster; rollercoaster; coaster; roller coasters
+Ferris wheel; ferris wheels; big wheel; ferriswheel
+Bus; buses; school bus; bus ride
+Motorcycle; motorcycles; motorbike; moto
+Spaceship; space ship; spaceships; ufo
+Glider; gliders; hang glider; gliding
+Parachute; parachutes; skydive; skydiving
+Zipline; zip line; ziplines; zip lining
+Balloon; balloons; hot air balloon; air balloon
+Minecart; mine cart; minecarts; cart
+Tank; tanks; army tank; battle tank
+Submarine; submarines; sub; submarine ride
+Go-kart; go kart; gokart; karts
+Truck; trucks; monster truck; pickup truck
+Tractor; tractors; farm tractor; tractor ride
+Shopping cart; shopping carts; grocery cart; trolley
+Magic carpet; flying carpet; carpet; magic carpets
+Elevator; elevators; lift; elevator ride
+Slide; slides; water slide; slide ride
+Surfboard; surfboards; surf board; surfing
++ Bumper cars; Carousel; Merry-go-round; Swings; Trampoline; Bouncy castle; Jet ski; Kayak; Canoe; Raft; Sled; Snowmobile; Ice skates; Roller skates; Rollerblades; Segway; Unicycle; Pogo stick; Wagon; Stroller; Golf cart; ATV; Quad bike; Dune buggy; Ambulance; Taxi; Limo; Hot rod; Lambo; Supercar; Airship; Blimp; Cloud; Rainbow; Shark; Whale; Dolphin; Turtle; Giant snail; Giant duck; Rubber duck; Bear; Wolf; Lion; Tiger; Elephant; Giraffe; Llama; Camel; Ostrich; Kangaroo; Griffin; Pegasus; Phoenix; Brainrot

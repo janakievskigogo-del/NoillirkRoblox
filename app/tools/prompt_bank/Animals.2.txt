@@ -1,0 +1,561 @@
+# Animals, part 2 (7014-7027).
+
+@7014 C
+Name a type of pet cat
+Tabby; tabby cat; tabbies; striped cat; tabbie
+Persian; persian cat; persians; persion; fluffy persian
+Siamese; siamese cat; siamese cats; siamease; siamise
+Orange cat; ginger cat; orange tabby; ginger; orange kitty
+Sphynx; hairless cat; sphinx; sphynx cat; bald cat
+Black cat; black cats; black kitty; void cat; house panther
+Calico; calico cat; calicos; callico; calico kitty
+Maine Coon; maine coon cat; mainecoon; main coon; maine coons
+Ragdoll; ragdoll cat; rag doll; ragdolls; rag doll cat
+Bengal; bengal cat; bengals; bengel; bengal kitten
+Tuxedo cat; tuxedo; tux cat; tuxedo cats; black and white cat
+British Shorthair; british short hair; british blue; brit shorthair; british shorthair cat
+Scottish Fold; scottish fold cat; scotish fold; fold cat; scottish folds
+Tortoiseshell; tortie; tortoiseshell cat; tortoise shell cat; torti
+Russian Blue; russian blue cat; russian blues; blue russian; russian blu
+Siberian; siberian cat; siberian forest cat; siberians; siberien
+Munchkin; munchkin cat; munchkins; short leg cat; munchkin kitty
+Abyssinian; abyssinian cat; aby; abyssinians; abysinian
+Himalayan; himalayan cat; himmy; himalayans; himilayan
+Exotic Shorthair; exotic; exotic short hair; exotic cat; exotic shorthairs
+Norwegian Forest Cat; wegie; norwegian forest; norwegian cat; forest cat
+Savannah cat; savannah; savanna cat; savannahs; savannah kitten
+American Shorthair; american short hair; american cat; american shorthairs; amshort
+Birman; birman cat; birmans; sacred cat of burma; birmin
+Devon Rex; devon rex cat; devon; devonrex; devon rexes
+Cornish Rex; cornish rex cat; cornish; cornishrex; cornish rexes
+Burmese; burmese cat; burmese cats; burmeese; burmise
+Manx; manx cat; manx cats; tailless cat; no tail cat
+Turkish Angora; angora; angora cat; turkish angora cat; turkish angoras
+Ragamuffin; ragamuffin cat; ragamuffins; raggamuffin; rag a muffin
+Bombay; bombay cat; bombay cats; mini panther; bombey
+Egyptian Mau; mau; egyptian mau cat; egyptian cat; egyptian maus
+Ocicat; oci cat; ocicats; ocycat; ocicat kitten
+Chartreux; chartreux cat; chartreaux; chartrux; chartreux cats
+Tonkinese; tonkinese cat; tonk; tonkinese cats; tonkanese
+Japanese Bobtail; bobtail; bobtail cat; japanese bobtail cat; japanese bob tail
++ Somali; Balinese; Oriental Shorthair; Oriental; Toyger; Selkirk Rex; LaPerm; Snowshoe; Havana Brown; Korat; Singapura; Lykoi; Werewolf cat; Peterbald; Donskoy; Bambino; Elf cat; Highlander; Pixie-bob; American Curl; American Bobtail; Kurilian Bobtail; Turkish Van; Nebelung; Chausie; Khao Manee; Sokoke; Burmilla; Colorpoint Shorthair; Domestic shorthair; Domestic longhair; Gray cat; Grey cat; White cat; Tortie; Torbie; Bicolor cat; Van cat; Longhair cat; Shorthair cat; Polydactyl cat; Lynx point; Seal point; Flame point; Blue point; Smoke cat; Cream cat; Tabby kitten
+
+@7015 C
+Name a bug
+Ant; ants; fire ant; black ant; red ant
+Spider; spiders; spidey; spyder; house spider
+Ladybug; ladybugs; lady bug; ladybird; lady bird
+Bee; bees; honeybee; bumblebee; bumble bee
+Butterfly; butterflies; butterflys; buterfly; monarch butterfly
+Fly; flies; house fly; housefly; fruit fly
+Mosquito; mosquitos; mosquitoes; skeeter; mosquitto
+Beetle; beetles; beatle; stag beetle; dung beetle
+Grasshopper; grasshoppers; grass hopper; locust; grashopper
+Cockroach; roach; cockroaches; roaches; cockroch
+Caterpillar; caterpillars; catapillar; caterpiller; inchworm
+Dragonfly; dragonflies; dragon fly; dragonflys; damselfly
+Firefly; fireflies; lightning bug; lightning bugs; glow bug
+Moth; moths; luna moth; atlas moth; night moth
+Wasp; wasps; paper wasp; yellow jacket; yellowjacket
+Praying mantis; mantis; preying mantis; mantises; praying mantid
+Cricket; crickets; house cricket; cricket bug; crikets
+Stink bug; stinkbug; stink bugs; shield bug; stinky bug
+Roly poly; rolly polly; pill bug; pillbug; roly polies
+Centipede; centipedes; centipeed; house centipede; giant centipede
+Termite; termites; termit; white ant; flying termite
+Tick; ticks; deer tick; dog tick; tik
+Flea; fleas; dog flea; cat flea; flee
+Hornet; hornets; giant hornet; european hornet; hornit
+Stick bug; stick insect; walking stick; stickbug; stick bugs
+Gnat; gnats; fungus gnat; knat; nat
+Bed bug; bedbug; bed bugs; bedbugs; bed bugz
+Cicada; cicadas; cicada bug; sikada; cicadia
+Millipede; millipedes; millipeed; milipede; millipede bug
+June bug; junebug; june beetle; june bugs; may beetle
+Earwig; earwigs; ear wig; pincher bug; pincherbug
+Scorpion; scorpions; scorpio; scorpian; emperor scorpion
+Silverfish; silver fish; silverfishes; silverfish bug; silver fish bug
+Aphid; aphids; plant lice; greenfly; aphis
+Katydid; katydids; katy did; katydid bug; bush cricket
+Lice; louse; head lice; nits; head louse
++ Water bug; Water strider; Mayfly; Lacewing; Weevil; Leaf bug; Leaf insect; Assassin bug; Boxelder bug; Lanternfly; Spotted lanternfly; Monarch; Daddy long legs; Harvestman; Black widow; Brown recluse; Tarantula; Orb weaver; Mite; Dust mite; Chigger; Horsefly; Mosquito hawk; Antlion; Doodlebug; Sow bug; Mealworm; Grub; Maggot; Larva; Silkworm; Glowworm; Mud dauber; Hoverfly; Blowfly; Botfly; Thrips; Springtail; Leafhopper; Treehopper; Spittlebug; Potato bug; Boll weevil; Swallowtail; Painted lady; Blue morpho; Damselfly; Locust
+
+@7016 C
+Name an animal that lives in the jungle
+Monkey; monkeys; monkie; howler monkey; spider monkey
+Tiger; tigers; tigre; bengal tiger; jungle tiger
+Snake; snakes; snek; jungle snake; tree snake
+Gorilla; gorillas; gorrila; silverback; silverback gorilla
+Parrot; parrots; parot; jungle parrot; parrott
+Jaguar; jaguars; jagwar; jaguar cat; jagaur
+Sloth; sloths; slooth; three toed sloth; two toed sloth
+Frog; frogs; tree frog; poison dart frog; froggy
+Toucan; toucans; toocan; tucan; toucan bird
+Chimpanzee; chimp; chimps; chimpanzees; chimpanzee ape
+Orangutan; orangutans; orangatan; orangutang; orangutan ape
+Elephant; elephants; asian elephant; forest elephant; elefant
+Leopard; leopards; lepard; leapord; jungle leopard
+Anaconda; anacondas; green anaconda; anaconder; giant anaconda
+Python; pythons; burmese python; reticulated python; pyton
+Macaw; macaws; scarlet macaw; blue macaw; macaw parrot
+Panther; black panther; panthers; panter; jungle panther
+Crocodile; crocodiles; croc; crocs; crocodil
+Chameleon; chameleons; chamelion; chamaeleon; chameleon lizard
+Lemur; lemurs; ring tailed lemur; lemer; lemure
+Tapir; tapirs; tapier; malayan tapir; brazilian tapir
+Capybara; capybaras; capibara; capy; capybarra
+Gecko; geckos; gekko; tokay gecko; jungle gecko
+Okapi; okapis; forest giraffe; okappi; okapie
+Bat; bats; fruit bat; vampire bat; flying fox
+Ant; ants; army ant; leafcutter ant; bullet ant
+Iguana; iguanas; green iguana; iguanna; iguana lizard
+Boa constrictor; boa; boas; boa constrictors; boa snake
+Ocelot; ocelots; ocelot cat; oscelot; occelot
+Bonobo; bonobos; pygmy chimp; bonobo ape; bonobo monkey
+Piranha; piranhas; pirana; piranna; red bellied piranha
+Hummingbird; hummingbirds; humming bird; hummer bird; hummingbrid
+Tarantula; tarantulas; tarantla; giant tarantula; goliath tarantula
+Mandrill; mandrills; mandril; mandrill monkey; mandrill baboon
+Cassowary; cassowaries; casowary; cassowarry; cassowary bird
+Gibbon; gibbons; gibbon ape; gibon; white handed gibbon
++ Capuchin; Marmoset; Tamarin; Golden lion tamarin; Slow loris; Tarsier; Aye-aye; Sun bear; Harpy eagle; Hornbill; Bird of paradise; Quetzal; King cobra; Green mamba; Emerald tree boa; Eyelash viper; Fer-de-lance; Bushmaster; Basilisk lizard; Flying lizard; Leech; Mosquito; Butterfly; Blue morpho; Atlas moth; Goliath beetle; Hercules beetle; Stick insect; Leaf insect; Orchid mantis; Termite; Agouti; Coati; Kinkajou; Pangolin; Anteater; Giant anteater; Armadillo; Binturong; Civet; Fossa; Bongo; Pygmy hippo; Gharial; Caiman; Electric eel; Arapaima; River dolphin; Pink river dolphin; Hoatzin; Cockatoo; Lorikeet; Parakeet; Peacock; Junglefowl; Tree kangaroo; Cuscus; Siamang; Drill; Cane toad; Caecilian; Sumatran rhino; Javan rhino; Spider; Centipede; Scorpion
+
+@7017 C
+Name a really fast animal
+Cheetah; cheetahs; cheeta; chetah; cheetah cat
+Horse; horses; racehorse; race horse; horsey
+Falcon; peregrine falcon; falcons; peregrine; falkon
+Lion; lions; lioness; lyon; male lion
+Rabbit; bunny; rabbits; bunnies; rabit
+Leopard; leopards; lepard; leapord; leppard
+Gazelle; gazelles; gazel; thomsons gazelle; gazell
+Eagle; eagles; bald eagle; golden eagle; egle
+Ostrich; ostriches; ostritch; ostrich bird; ostrichs
+Dog; dogs; doggy; fast dog; puppy
+Tiger; tigers; tigre; bengal tiger; tyger
+Greyhound; greyhounds; grey hound; gray hound; racing dog
+Sailfish; sail fish; sailfishes; atlantic sailfish; indo pacific sailfish
+Hare; hares; jackrabbit; jack rabbit; brown hare
+Antelope; antelopes; antelop; antilope; impala
+Wolf; wolves; wolfs; gray wolf; grey wolf
+Dolphin; dolphins; dolfin; bottlenose dolphin; dolphine
+Shark; sharks; mako shark; mako; shortfin mako
+Swordfish; sword fish; swordfishes; broadbill; swordfish fish
+Hummingbird; hummingbirds; humming bird; hummer bird; hummingbrid
+Kangaroo; kangaroos; roo; kangaro; kangeroo
+Fox; foxes; red fox; foxy; foxs
+Jaguar; jaguars; jagwar; jagaur; jaguar cat
+Zebra; zebras; zebbra; zeebra; plains zebra
+Pronghorn; pronghorns; pronghorn antelope; prong horn; american antelope
+Roadrunner; road runner; roadrunners; road runner bird; roadrunner bird
+Squirrel; squirrels; squirell; squirrle; squirel
+Wildebeest; wildebeests; gnu; wilderbeest; wildebeast
+Dragonfly; dragonflies; dragon fly; dragonflys; darner
+Marlin; marlins; black marlin; blue marlin; marlin fish
+Coyote; coyotes; coyotee; kiyote; prairie wolf
+Tuna; tunas; bluefin tuna; tuna fish; yellowfin tuna
+Cougar; mountain lion; puma; cougars; cougar cat
+Swift; swifts; common swift; swift bird; needletail
+Emu; emus; emu bird; emoo; emew
+Tiger beetle; tiger beetles; tigerbeetle; tiger beatle; fast beetle
++ Thoroughbred; Whippet; Saluki; Caracal; Serval; Bobcat; Lynx; Blackbuck; Springbok; Pigeon; Racing pigeon; Gyrfalcon; Frigatebird; Mallard; Duck; Albatross; Wahoo; Orca; Killer whale; Gentoo penguin; Penguin; Sea lion; Flying fish; Squid; Bat; Free tailed bat; Horsefly; Botfly; Cockroach; Velociraptor; Camel; Giraffe; Grizzly bear; Bear; Elk; Moose; Rhino; Cat; House cat; Deer; White tailed deer; Mule deer; Reindeer; Caribou; Jackal; Hyena; Dingo; Mackerel; Bonito; Barracuda; Cassowary; Rhea; Impala; Peregrine falcon; Mako shark; Bluefin tuna
+
+@7018 C
+Name an animal that sleeps a lot
+Sloth; sloths; slooth; lazy sloth; three toed sloth
+Cat; cats; kitty; kitten; kitties
+Koala; koala bear; koalas; koalla; sleepy koala
+Bear; bears; grizzly bear; hibernating bear; brown bear
+Dog; dogs; puppy; doggy; doggo
+Panda; pandas; giant panda; panda bear; pandah
+Lion; lions; lioness; lyon; lazy lion
+Bat; bats; brown bat; fruit bat; vampire bat
+Hamster; hamsters; hamstr; dwarf hamster; syrian hamster
+Owl; owls; barn owl; owel; snowy owl
+Tiger; tigers; tigre; bengal tiger; sleepy tiger
+Turtle; turtles; turtel; tortle; box turtle
+Opossum; possum; opossums; possums; oppossum
+Snail; snails; snale; garden snail; sleepy snail
+Hedgehog; hedgehogs; hedge hog; hedgie; pygmy hedgehog
+Pig; pigs; piggy; piglet; hog
+Groundhog; groundhogs; ground hog; woodchuck; whistle pig
+Snake; snakes; snek; snakey; serpent
+Hippo; hippos; hippopotamus; hipo; hippopotamuses
+Raccoon; raccoons; racoon; trash panda; racoons
+Squirrel; squirrels; squirell; squirrle; ground squirrel
+Armadillo; armadillos; armadilo; nine banded armadillo; armadilla
+Gorilla; gorillas; gorrila; silverback; gorila
+Ferret; ferrets; feret; ferrit; ferrett
+Lemur; lemurs; lemer; ring tailed lemur; mouse lemur
+Python; pythons; ball python; burmese python; pyton
+Dormouse; dormice; dor mouse; hazel dormouse; dormouses
+Rat; rats; pet rat; ratt; fancy rat
+Walrus; walruses; wallrus; walrusses; walruss
+Chipmunk; chipmunks; chip munk; chipmonk; chipmunck
+Tortoise; tortoises; tortise; giant tortoise; desert tortoise
+Owl monkey; owl monkeys; night monkey; douroucouli; owlmonkey
+Capybara; capybaras; capibara; capy; capybarra
+Frog; frogs; froggy; wood frog; tree frog
+Mouse; mice; mouses; field mouse; mousey
+Platypus; platypuses; platypi; duck billed platypus; platipus
++ Gerbil; Chinchilla; Bearded dragon; Lizard; Marmot; Prairie dog; Bulldog; Basset hound; Kitten; Puppy; Cheetah; Leopard; Jaguar; Cougar; Bobcat; Echidna; Alligator; Crocodile; Boa; Ball python; Gecko; Woodchuck; Badger; Skunk; Hummingbird; Poorwill; Nightjar; Koala bear; Giant panda; Grizzly bear; Brown bear; Ground squirrel; Box turtle; Desert tortoise; Mouse lemur; Fruit bat; Sea lion; Seal; Elephant seal; Manatee
+
+@7019 C
+Name a prehistoric animal
+T. rex; t rex; trex; tyrannosaurus; tyrannosaurus rex
+Triceratops; tricerotops; triceritops; trike; triceratop
+Velociraptor; raptor; velociraptors; velocoraptor; veloceraptor
+Pterodactyl; pterodactyls; teradactyl; terodactyl; pterodactil
+Stegosaurus; stegosaur; stego; stegasaurus; stegosaurous
+Woolly mammoth; mammoth; wooly mammoth; mammoths; woolly mammoths
+Brachiosaurus; brachiosaur; brachio; brachiosaurous; brachiosaurus dinosaur
+Megalodon; meg; megalodon shark; megladon; megalodons
+Spinosaurus; spino; spinosaur; spinosarus; spinosaurous
+Saber-toothed tiger; sabertooth; saber tooth tiger; sabretooth; smilodon
+Ankylosaurus; ankylosaur; anky; ankylosarus; ankylosaurous
+Mosasaurus; mosasaur; mosa; mososaurus; mosasaurous
+Diplodocus; diplo; diplodocuses; diplodicus; diplodocus dinosaur
+Parasaurolophus; parasaur; para; parasaurolophus dinosaur; parasaurolophis
+Pteranodon; pteranodons; pteranadon; pteradon; teranodon
+Allosaurus; allosaur; allo; alosaurus; allosaurous
+Dilophosaurus; dilo; dilophosaur; dilophosaurous; spitter dinosaur
+Giganotosaurus; giga; giganotosaur; gigantosaurus; giganotosaurous
+Brontosaurus; brontosaur; bronto; brontosaurous; thunder lizard
+Iguanodon; iguanodons; iguanadon; iguanodon dinosaur; iguanodont
+Pachycephalosaurus; pachy; pachycephalosaur; dome head dinosaur; pachycephalasaurus
+Carnotaurus; carno; carnotaur; carnotorus; carnotaurus dinosaur
+Archaeopteryx; archeopteryx; archaeopterix; first bird; archaeopteryx bird
+Therizinosaurus; therizino; therizinosaur; scissorhands dinosaur; therizinosaurous
+Compsognathus; compy; compies; compsognathus dinosaur; compsognatus
+Dimetrodon; dimetrodons; dimetradon; sail back lizard; dimetrodon reptile
+Plesiosaurus; plesiosaur; plesiosaurs; plesiosaurous; plesiosaurus reptile
+Argentinosaurus; argentinosaur; argentino; argentinasaurus; argentinosaurous
+Quetzalcoatlus; quetzalcoatlus pterosaur; quetzacoatlus; quetzalcoatl; quetzal pterosaur
+Baryonyx; bary; baryonix; baryonyx dinosaur; barionyx
+Woolly rhino; woolly rhinoceros; wooly rhino; ice age rhino; wooly rhinoceros
+Giant ground sloth; megatherium; ground sloth; giant sloth; megatherium sloth
+Glyptodon; glyptodont; glyptodons; glyptodon armadillo; glyptadon
+Dunkleosteus; dunkleosteus fish; dunk; dunkle; dunkleostius
+Microraptor; micro raptor; microraptors; four winged dinosaur; microraptor dinosaur
+Oviraptor; oviraptors; ovi raptor; egg thief; oviraptor dinosaur
++ Dinosaur; Utahraptor; Deinonychus; Gallimimus; Edmontosaurus; Maiasaura; Corythosaurus; Lambeosaurus; Styracosaurus; Pentaceratops; Protoceratops; Psittacosaurus; Torosaurus; Kentrosaurus; Amargasaurus; Apatosaurus; Supersaurus; Sauroposeidon; Patagotitan; Dreadnoughtus; Titanosaurus; Mamenchisaurus; Camarasaurus; Plateosaurus; Coelophysis; Herrerasaurus; Eoraptor; Ceratosaurus; Megalosaurus; Albertosaurus; Daspletosaurus; Tarbosaurus; Yutyrannus; Suchomimus; Irritator; Acrocanthosaurus; Carcharodontosaurus; Mapusaurus; Ouranosaurus; Nodosaurus; Euoplocephalus; Sinosauropteryx; Troodon; Elasmosaurus; Liopleurodon; Kronosaurus; Ichthyosaurus; Shonisaurus; Tylosaurus; Helicoprion; Trilobite; Ammonite; Anomalocaris; Meganeura; Arthropleura; Titanoboa; Sarcosuchus; Deinosuchus; Lystrosaurus; Mastodon; Cave bear; Cave lion; Dire wolf; Irish elk; Terror bird; Gigantopithecus; Andrewsarchus; Paraceratherium; Basilosaurus; Livyatan; Moa; Haast's eagle; Thylacoleo; Diprotodon; Tanystropheus; Majungasaurus; Concavenator; Sinoceratops; Kosmoceratops; Scolosaurus; Saurolophus; Hadrosaurus; Duck billed dinosaur; Hypsilophodon; Dracorex; Stygimoloch; Stegoceras; Raptor; Mammoth; Sabertooth
+
+@7020 C
+Name an animal that lives where it's freezing cold
+Polar bear; polar bears; polarbear; white bear; ice bear
+Penguin; penguins; penguen; emperor penguin; pengiun
+Seal; seals; harp seal; leopard seal; baby seal
+Arctic fox; arctic foxes; snow fox; white fox; polar fox
+Walrus; walruses; wallrus; walrusses; walrus tusks
+Snowy owl; snow owl; snowy owls; white owl; arctic owl
+Reindeer; caribou; reindeers; raindeer; rain deer
+Orca; killer whale; orcas; killer whales; orka
+Narwhal; narwhals; narwal; unicorn whale; narwhale
+Beluga; beluga whale; belugas; white whale; beluga whales
+Husky; huskies; siberian husky; sled dog; huskey
+Snow leopard; snow leopards; snowleopard; snow lepard; ounce
+Moose; mooses; moose deer; mose; bull moose
+Arctic hare; arctic hares; arctic rabbit; polar rabbit; snow rabbit
+Arctic wolf; arctic wolves; white wolf; snow wolf; polar wolf
+Yak; yaks; yack; himalayan yak; wild yak
+Musk ox; muskox; musk oxen; muskoxen; arctic ox
+Puffin; puffins; atlantic puffin; puffen; sea parrot
+Lemming; lemmings; leming; arctic lemming; norway lemming
+Siberian tiger; amur tiger; siberian tigers; snow tiger; amur tigers
+Snow monkey; japanese macaque; snow monkeys; macaque; hot spring monkey
+Ermine; stoat; ermines; stoats; snow weasel
+Wolverine; wolverines; wolverene; skunk bear; glutton
+Lynx; lynxes; canada lynx; links; eurasian lynx
+Snowshoe hare; snowshoe hares; snowshoe rabbit; snow shoe hare; varying hare
+Krill; krills; antarctic krill; krill shrimp; tiny shrimp
+Arctic tern; arctic terns; tern; terns; sea swallow
+Bison; buffalo; bisons; american bison; wood bison
+Mountain goat; mountain goats; snow goat; rocky mountain goat; white goat
+Ptarmigan; ptarmigans; tarmigan; rock ptarmigan; snow chicken
+Bowhead whale; bowhead; bowhead whales; greenland whale; arctic whale
+Pika; pikas; american pika; rock rabbit; whistling hare
+Albatross; albatrosses; wandering albatross; albatros; albatross bird
+Sea lion; sea lions; sealion; steller sea lion; stellers sea lion
+Tardigrade; water bear; tardigrades; moss piglet; waterbear
+Snow goose; snow geese; white goose; blue goose; snowgoose
++ Emperor penguin; Harp seal; Leopard seal; Sea otter; Gray wolf; Wolf; Grizzly bear; Brown bear; Kodiak bear; Black bear; Caribou; Elk; Dall sheep; Bighorn sheep; Snow bunting; Raven; Gyrfalcon; Skua; Ivory gull; Eider duck; Snow petrel; Greenland shark; Arctic cod; Icefish; Antarctic toothfish; Snow crab; King crab; Sea spider; Ice worm; Snow flea; Springtail; Wood frog; Arctic ground squirrel; Marmot; Ibex; Snow vole; Tibetan fox; Takin; Amur leopard; Pallas's cat; Manul; Red crowned crane; Malamute; Samoyed; Arctic char; Humpback whale; Blue whale; Minke whale; Right whale; Gray whale; Sperm whale; Fin whale; Hourglass dolphin; Killer whale; Japanese macaque; Stoat; Caribou herd
+
+@7021 C
+Name an animal that lives in the desert
+Camel; camels; camle; dromedary; bactrian camel
+Snake; snakes; snek; desert snake; sand snake
+Scorpion; scorpions; scorpian; desert scorpion; scorpio
+Lizard; lizards; lizzard; desert lizard; lizzards
+Coyote; coyotes; coyotee; kiyote; desert coyote
+Rattlesnake; rattlesnakes; rattler; rattle snake; diamondback
+Roadrunner; road runner; roadrunners; road runner bird; roadrunner bird
+Fennec fox; fennec; fennec foxes; desert fox; fenec fox
+Vulture; vultures; vulchur; buzzard; turkey vulture
+Tortoise; tortoises; tortise; desert tortoise; tortoice
+Meerkat; meerkats; meercat; meer cat; suricate
+Gila monster; gila monsters; gila; heela monster; gila lizard
+Jackrabbit; jack rabbit; jackrabbits; desert hare; black tailed jackrabbit
+Tarantula; tarantulas; tarantla; desert tarantula; tarrantula
+Armadillo; armadillos; armadilo; nine banded armadillo; armadilla
+Horned lizard; horned lizards; horned toad; horned toads; texas horned lizard
+Kangaroo rat; kangaroo rats; kangaroorat; desert kangaroo rat; k rat
+Bobcat; bobcats; bob cat; wildcat; desert bobcat
+Javelina; javelinas; peccary; collared peccary; havelina
+Dingo; dingoes; dingos; wild dog; australian dingo
+Hyena; hyenas; hyeena; brown hyena; striped hyena
+Gecko; geckos; gekko; desert gecko; banded gecko
+Owl; owls; burrowing owl; elf owl; desert owl
+Hawk; hawks; red tailed hawk; harris hawk; desert hawk
+Ostrich; ostriches; ostritch; ostrich bird; ostrichs
+Gerbil; gerbils; jerbil; mongolian gerbil; gerbel
+Sidewinder; sidewinders; side winder; sidewinder snake; horned rattlesnake
+Bearded dragon; beardie; bearded dragons; beardies; bearded lizard
+Oryx; oryxes; arabian oryx; gemsbok; oryx antelope
+Addax; addaxes; white antelope; screwhorn antelope; addax antelope
+Jerboa; jerboas; desert jerboa; jerbo; long eared jerboa
+Dung beetle; dung beetles; dungbeetle; scarab; scarab beetle
+Desert iguana; desert iguanas; iguana; iguanas; desert iguanna
+Chuckwalla; chuckwallas; chuckawalla; chuckwalla lizard; chuckwala
+Kit fox; kit foxes; kitfox; desert kit fox; kit foxs
+Bighorn sheep; bighorn; desert bighorn; big horn sheep; bighorns
++ Thorny devil; Thorny dragon; Sand cat; Caracal; Desert hedgehog; Spiny mouse; Pack rat; Woodrat; Ground squirrel; Antelope squirrel; Pronghorn; Mule deer; Burro; Wild donkey; Mustang; Wild horse; Emu; Red kangaroo; Kangaroo; Sand viper; Horned viper; Cobra; Egyptian cobra; Saw scaled viper; Spadefoot toad; Toad; Desert rain frog; Black widow; Camel spider; Solifuge; Locust; Grasshopper; Harvester ant; Ant; Darkling beetle; Bee; Wasp; Tarantula hawk; Moth; Butterfly; Cactus wren; Gila woodpecker; Quail; Gambel's quail; Sandgrouse; Eagle; Golden eagle; Falcon; Condor; Raven; Gazelle; Dorcas gazelle; Ibex; Nubian ibex; Baboon; Hyrax; Aardvark; Aardwolf; Bat eared fox; Cape fox; Mongoose; Honey badger; Bilby; Sandfish skink; Skink; Pupfish; Desert pupfish; Mountain lion; Cougar; Puma; Bat; Mexican free tailed bat; Hummingbird; Desert lion; Dromedary; Bactrian camel
+
+@7022 C
+Name an animal with stripes
+Zebra; zebras; zebbra; zeebra; plains zebra
+Tiger; tigers; tigre; bengal tiger; tyger
+Skunk; skunks; striped skunk; skunck; skunk animal
+Bee; bees; bumblebee; bumble bee; honeybee
+Raccoon; raccoons; racoon; trash panda; racoons
+Chipmunk; chipmunks; chip munk; chipmonk; chipmunck
+Clownfish; clown fish; nemo; clownfishes; clown fishes
+Lemur; ring tailed lemur; lemurs; ringtail lemur; lemer
+Cat; tabby cat; tabby; striped cat; cats
+Wasp; wasps; yellow jacket; yellowjacket; paper wasp
+Okapi; okapis; okappi; forest giraffe; okapie
+Badger; badgers; honey badger; european badger; badjer
+Snake; snakes; snek; striped snake; banded snake
+Hyena; striped hyena; hyenas; hyeena; hiena
+Caterpillar; caterpillars; catapillar; monarch caterpillar; caterpiller
+Lionfish; lion fish; lionfishes; red lionfish; lion fishes
+Angelfish; angel fish; angelfishes; angel fishes; freshwater angelfish
+Tiger shark; tiger sharks; tigershark; striped shark; tiger shark fish
+Bongo; bongos; bongo antelope; mountain bongo; bongo animal
+Numbat; numbats; banded anteater; numbatt; num bat
+Tasmanian tiger; thylacine; tassie tiger; tasmanian wolf; tasmanian tigers
+Zebrafish; zebra fish; zebra danio; danio; zebrafishes
+Kudu; kudus; greater kudu; lesser kudu; koodoo
+Garter snake; garter snakes; garden snake; gardner snake; gartersnake
+Coral snake; coral snakes; coralsnake; eastern coral snake; texas coral snake
+Tiger barb; tiger barbs; tigerbarb; barb fish; sumatra barb
+Hornet; hornets; giant hornet; european hornet; hornit
+Striped bass; striper; stripers; striped bass fish; rockfish
+Moorish idol; moorish idols; idol fish; moorish idol fish; morish idol
+Tiger salamander; tiger salamanders; barred salamander; tiger sal; tiger salamandar
+Tiger moth; tiger moths; garden tiger moth; isabella tiger moth; tigermoth
+Tiger swallowtail; tiger swallowtails; swallowtail; swallowtail butterfly; eastern tiger swallowtail
+Banded sea krait; sea krait; sea kraits; banded krait; sea snake
+Sergeant major fish; sergeant major; sergeant fish; sergeant majors; damselfish
+Zebra spider; zebra spiders; zebra jumping spider; striped spider; zebraspider
+Banded mongoose; mongoose; banded mongooses; mongeese; striped mongoose
++ Yellow jacket; Bumblebee; Tabby; Bengal tiger; Quagga; Zebra longwing; Monarch caterpillar; Wild boar piglet; Baby tapir; Tapir calf; Ringtail; Ring tailed cat; Zorilla; Striped polecat; Striped possum; Sugar glider; Thirteen lined ground squirrel; Ground squirrel; Striped mouse; Zebra mouse; Striped skunk; Zebra mussel; Zebra pleco; Zebra moray; Bannerfish; Butterflyfish; Convict cichlid; Zebra cichlid; Clown loach; Harlequin rasbora; Tiger snake; Kingsnake; Five lined skink; Skink; Banded gecko; Colorado potato beetle; Cucumber beetle; Hoverfly; Honeybee; Paper wasp; Zebra swallowtail; Nyala; Sitatunga; Bushbuck; Zebra duiker; Striped dolphin; Striped hyena; Ring tailed lemur
+
+@7023 C
+Name an animal with spots
+Cheetah; cheetahs; cheeta; chetah; cheetah cat
+Leopard; leopards; lepard; leapord; leppard
+Giraffe; giraffes; giraff; jiraffe; girafe
+Dalmatian; dalmatians; dalmation; dalmations; dalmatian dog
+Ladybug; ladybugs; lady bug; ladybird; lady bird
+Cow; cows; dairy cow; holstein; spotted cow
+Jaguar; jaguars; jagwar; jagaur; jaguar cat
+Hyena; spotted hyena; hyenas; hyeena; hiena
+Deer; fawn; baby deer; spotted deer; axis deer
+Snow leopard; snow leopards; snowleopard; snow lepard; ounce
+Frog; frogs; leopard frog; spotted frog; poison dart frog
+Whale shark; whale sharks; whaleshark; whale sharck; whale shark fish
+Leopard gecko; leopard geckos; leo gecko; spotted gecko; leopard gekko
+Horse; appaloosa; horses; spotted horse; pinto
+Ocelot; ocelots; ocelot cat; oscelot; occelot
+Salamander; spotted salamander; salamanders; salamandar; fire salamander
+Pig; pigs; spotted pig; piggy; piglet
+Serval; servals; serval cat; servel; servil
+Bobcat; bobcats; bob cat; wildcat; spotted bobcat
+Stingray; sting ray; stingrays; spotted eagle ray; blue spotted stingray
+Pufferfish; puffer fish; blowfish; spotted puffer; puffer
+Seal; seals; harbor seal; spotted seal; leopard seal
+Trout; trouts; rainbow trout; brook trout; brown trout
+Moray eel; moray; morays; spotted moray; moray eels
+Butterfly; butterflies; butterflys; buterfly; spotted butterfly
+Lynx; lynxes; canada lynx; links; spotted lynx
+Clouded leopard; clouded leopards; cloud leopard; clouded lepard; cloudy leopard
+Guinea fowl; guinea hen; guineafowl; guinea fowls; helmeted guineafowl
+Peacock; peacocks; peafowl; peahen; peacock feathers
+Leopard shark; leopard sharks; leopardshark; california leopard shark; leopard shark fish
+Spotted owl; spotted owls; northern spotted owl; spotty owl; spotted owl bird
+Margay; margays; margay cat; tree ocelot; margai
+Genet; genets; genet cat; spotted genet; common genet
+Leopard tortoise; leopard tortoises; spotted tortoise; leopard turtle; leopard tortise
+Spotted dolphin; spotted dolphins; atlantic spotted dolphin; spotty dolphin; pantropical spotted dolphin
+Bengal cat; bengal; bengals; bengal kitten; bengal cats
++ Holstein; Fawn; Appaloosa; Pinto; Dairy cow; Spotted hyena; Axis deer; Chital; Leopard frog; Poison dart frog; Spotted salamander; Fire salamander; Ladybird; Spotted lanternfly; Leopard seal; Harbor seal; Spotted eagle ray; Boxfish; Yellow boxfish; Clown triggerfish; Leopard catfish; Corydoras; Grouper; Brook trout; Rainbow trout; Koi; Spotted turtle; Spotted python; Leopard cat; Fishing cat; Oncilla; Geoffroy's cat; Spotted skunk; Spotted cuscus; Quoll; Tiger quoll; Spotted quoll; Great Dane; Blue heeler; Australian cattle dog; Starling; Spotted sandpiper; Spotted towhee; Wood thrush; Song thrush; Leopard slug; Seven spot ladybird; Leopard moth; Giraffe calf; Spotted owlet; Spotted deer
+
+@7024 C
+Name an animal people are scared of
+Spider; spiders; spidey; spyder; black widow
+Snake; snakes; snek; rattlesnake; cobra; python
+Shark; sharks; great white; great white shark; jaws
+Bear; bears; grizzly bear; grizzly; black bear
+Lion; lions; lioness; lyon; male lion
+Crocodile; crocodiles; croc; crocs; saltwater crocodile
+Alligator; alligators; gator; gators; aligator
+Wolf; wolves; wolfs; big bad wolf; grey wolf
+Tiger; tigers; tigre; bengal tiger; tyger
+Scorpion; scorpions; scorpian; scorpio; emperor scorpion
+Bee; bees; bumblebee; honeybee; bumble bee
+Cockroach; roach; cockroaches; roaches; cockroch
+Bat; bats; vampire bat; fruit bat; batt
+Rat; rats; ratt; sewer rat; big rat
+Wasp; wasps; yellow jacket; yellowjacket; paper wasp
+Jellyfish; jelly fish; box jellyfish; jellyfishes; jelly
+Gorilla; gorillas; gorrila; silverback; angry gorilla
+Hippo; hippos; hippopotamus; hipo; hippopotamuses
+Mosquito; mosquitos; mosquitoes; skeeter; mosquitto
+Goose; geese; angry goose; canada goose; gooses
+Hornet; hornets; giant hornet; asian giant hornet; hornit
+Komodo dragon; komodo; komodo dragons; komodo lizard; komoddo
+Piranha; piranhas; pirana; piranna; red bellied piranha
+Centipede; centipedes; centipeed; house centipede; giant centipede
+Tarantula; tarantulas; tarantla; giant tarantula; hairy spider
+Mouse; mice; mouses; little mouse; mousey
+Rhino; rhinos; rhinoceros; rhinocerous; rino
+Hyena; hyenas; hyeena; hiena; laughing hyena
+Eel; eels; electric eel; moray eel; eel fish
+Stingray; sting ray; stingrays; ray; stingray fish
+Leech; leeches; leach; bloodsucker; leech worm
+Cougar; mountain lion; puma; cougars; panther
+Dog; dogs; scary dog; big dog; angry dog
+Octopus; octopuses; octopi; giant octopus; octopuss
+Moth; moths; big moth; giant moth; moth bug
+Vulture; vultures; vulchur; buzzard; turkey vulture
++ Brown recluse; Daddy long legs; King cobra; Anaconda; Black mamba; Viper; Hammerhead; Megalodon; Leopard; Jaguar; Black panther; Cheetah; Caiman; Orca; Killer whale; Barracuda; Portuguese man o war; Cone snail; Stonefish; Lionfish; Pufferfish; Tick; Flea; Bed bug; Lice; Fly; Earwig; Silverfish; Cricket; Fire ant; Bullet ant; Army ant; Cassowary; Ostrich; Emu; Swan; Seagull; Crow; Raven; Owl; Pigeon; Chicken; Rooster; Turkey; Bull; Cow; Horse; Moose; Elk; Bison; Buffalo; Cape buffalo; Elephant; Chimpanzee; Baboon; Monkey; Raccoon; Possum; Skunk; Coyote; Dingo; Honey badger; Wolverine; Bobcat; Lynx; Gila monster; Snapping turtle; Frog; Toad; Cane toad; Slug; Worm; Maggot; Black widow; Great white shark; Grizzly bear
+
+@7025 C
+Name a word for a baby animal
+Puppy; puppies; pup; puppie; pupper
+Kitten; kittens; kitty; kitties; kittin
+Cub; cubs; bear cub; lion cub; tiger cub
+Calf; calves; baby cow; baby elephant; baby whale
+Chick; chicks; baby chicken; baby bird; chickie
+Joey; joeys; baby kangaroo; baby koala; joey kangaroo
+Foal; foals; baby horse; baby zebra; baby donkey
+Duckling; ducklings; baby duck; duckie; ugly duckling
+Piglet; piglets; baby pig; piggy; pigglet
+Lamb; lambs; baby sheep; lamby; lambie
+Fawn; fawns; baby deer; bambi; faun
+Kid; kids; baby goat; goat kid; baby goats
+Tadpole; tadpoles; polliwog; tad pole; baby frog
+Bunny; bunnies; baby bunny; bunnie; bunny rabbit
+Caterpillar; caterpillars; catapillar; baby butterfly; caterpiller
+Cygnet; cygnets; baby swan; signet; cygnett
+Gosling; goslings; baby goose; gozling; gosslings
+Hatchling; hatchlings; baby turtle; baby snake; baby lizard
+Colt; colts; young horse; kolt; boy foal
+Owlet; owlets; baby owl; owlette; owlett
+Kit; kits; baby fox; baby rabbit; baby ferret
+Eaglet; eaglets; baby eagle; eaglette; eaglett
+Filly; fillies; girl foal; young mare; filley
+Cria; crias; baby llama; baby alpaca; llama baby
+Larva; larvae; larvas; grub; maggot
+Fry; baby fish; fish fry; fingerling; small fry
+Hoglet; hoglets; baby hedgehog; hedgehog baby; hoglett
+Puggle; puggles; baby platypus; baby echidna; pugle
+Fledgling; fledglings; fledgeling; young bird; fledgling bird
+Nymph; nymphs; baby dragonfly; baby grasshopper; nimph
+Squab; squabs; baby pigeon; pigeon chick; squeaker
+Spiderling; spiderlings; baby spider; spider baby; spiderlin
+Pinkie; pinky; pinkies; baby mouse; newborn mouse
+Poult; poults; baby turkey; turkey chick; turkey poult
+Leveret; leverets; baby hare; leverett; hare baby
+Elver; elvers; baby eel; glass eel; eel baby
++ Pup; Whelp; Nestling; Shoat; Gilt; Heifer; Yearling; Weaner; Pullet; Keet; Eyas; Kitling; Snakelet; Neonate; Juvenile; Fingerling; Smolt; Parr; Alevin; Spat; Polliwog; Froglet; Eft; Maggot; Grub; Pupa; Seal pup; Shark pup; Bat pup; Wolf pup; Otter pup; Baby; Infant; Calves; Cubs; Kits; Joeys; Chicks
+
+@7026 C
+Name a sound an animal makes
+Moo; mooo; moooo; cow sound; mooing
+Bark; barking; woof; arf; ruff; bow wow
+Meow; meows; meowing; miaow; mew; meow meow
+Oink; oinks; oink oink; oinking; pig sound
+Quack; quacks; quack quack; quacking; duck sound
+Roar; roars; roaring; rawr; lion roar
+Neigh; neighs; neighing; nay; whinny
+Baa; baaa; baa baa; bleat; sheep sound
+Hiss; hisses; hissing; hsss; snake sound
+Ribbit; ribbits; ribbet; ribit; frog sound
+Tweet; tweets; tweet tweet; cheep; tweeting
+Howl; howls; howling; awoo; wolf howl
+Buzz; buzzes; buzzing; bzz; bee sound
+Cluck; clucks; clucking; bawk; bock bock
+Rooster crow; crow; crowing; doodle doo; doodle doodle doo; kikiriki
+Squeak; squeaks; squeaking; eek; mouse sound
+Purr; purrs; purring; prr; cat purr
+Growl; growls; growling; grr; grrr
+Hoot; hoots; hoo; hoo hoo; owl sound
+Ooh ooh ah ah; ooh ooh aah aah; oo oo aa aa; monkey sound; ooh ah
+Chirp; chirps; chirping; cricket chirp; chirrup
+Gobble; gobble gobble; gobbles; gobbling; turkey sound
+Honk; honks; honking; goose honk; goose sound
+Caw; caws; cawing; caw caw; crow sound
+Trumpet; trumpets; trumpeting; elephant trumpet; elephant sound
+Squawk; squawks; squawking; parrot squawk; parrot sound
+Bray; brays; braying; hee haw; heehaw
+Croak; croaks; croaking; toad croak; bullfrog croak
+Snort; snorts; snorting; pig snort; horse snort
+Coo; coos; cooing; coo coo; pigeon sound
+Screech; screeches; screeching; eagle screech; skreech
+Click; clicks; clicking; dolphin click; dolphin sound
+Squeal; squeals; squealing; pig squeal; squeel
+Grunt; grunts; grunting; gorilla grunt; hog grunt
+Whistle; whistles; whistling; dolphin whistle; marmot whistle
+Yip; yips; yipping; yap; yapping
++ Bellow; Chatter; Snarl; Yowl; Yelp; Whimper; Bugle; Bleat; Whinny; Hee haw; Woof; Arf; Ruff; Bow wow; Mew; Peep; Cheep; Warble; Trill; Sing; Song; Whale song; Bird song; Chitter; Rawr; Awoo; Bzz; Rattle; Laugh; Hyena laugh; Cackle; Drumming; Wheek; Chuff; Groan; Boom; Cuckoo; Tweet tweet; Quack quack; Oink oink; Baa baa; Meow meow; Crowing
+
+@7027 C
+Name a trick you can teach a dog
+Sit; sitting; sit down; sit boy; sit dog
+Shake; shake hands; give paw; paw; shake paw
+Roll over; rollover; roll; roll over boy; rolling over
+Fetch; play fetch; fetching; fetch the ball; get the ball
+Play dead; playing dead; bang; dead dog; play ded
+Stay; stays; stay put; stay there; wait
+Lie down; lay down; down; laydown; lie down boy
+Speak; bark on command; speaking; talk; bark
+High five; high 5; hi five; highfive; high fives
+Come; come here; recall; here boy; come back
+Beg; begging; sit pretty; sit up; beg for food
+Jump; jumping; jump through a hoop; jump over; hop
+Spin; spinning; twirl; turn around; spin around
+Catch; catch a frisbee; catch the ball; catch treats; catching
+Heel; heeling; walk nicely; heel position; heal
+Leave it; leave; leave it alone; dont touch; no touch
+Drop it; drop; release; let go; drop the ball
+Bow; take a bow; bowing; play bow; bow down
+Crawl; crawling; army crawl; belly crawl; crawl forward
+Ring a bell; ring the bell; bell; ring bell; potty bell
+Wave; waving; wave hello; wave bye; say bye
+Find it; find; search; nose work; find the treat
+Back up; backup; reverse; walk backwards; back
+Close the door; shut the door; door; close door; push the door
+Get the leash; bring the leash; get leash; fetch leash; leash
+Hug; hugs; give a hug; give hugs; hug me
+Skateboard; skateboarding; ride a skateboard; skate; dog skateboard
+Balance a treat; treat on nose; balance treat; nose balance; treat balance
+Weave; weave through legs; weaving; leg weave; figure eight
+Touch; target; nose touch; hand touch; boop
+Shy; cover your eyes; hide your face; cover eyes; peekaboo
+Put toys away; clean up; tidy up; put away toys; pick up toys
+Hold; hold it; hold this; carry; carry something
+Howl; sing; singing; howl on command; awoo
+Go to bed; go to your bed; bed; place; go to place
+Turn off the light; lights off; light switch; turn off lights; flip the switch
++ Paw; Give paw; Sit pretty; Peekaboo; Play bow; Army crawl; Say please; Say sorry; Sneeze; Smile; Kennel; Crate; Go to your crate; Load up; Get in the car; Jump in the car; Go potty; Potty; Find the remote; Get the remote; Bring the remote; Bring your bowl; Get your bowl; Carry a basket; Jump rope; Dance; Walk on hind legs; Stand up; Moonwalk; Limp; Play the piano; Push a button; Talking buttons; Count; Frisbee; Agility; Jump hurdles; Go through a tunnel; Weave poles; Swim; Surf; Quiet; Hush; Settle; Relax; Watch me; Look; Middle; Under; Over; Through; Around; Circle; Twist; Twirl; Hide and seek; Find your toy; Bring it; Give; Trade; Take it; Gentle; Off; Up; Kennel up; Mat; Let's go; Walk; Side; Left; Right; Fist bump; Paw bump; Salute; Cross paws; Sleep; Go to sleep; Cover up; Tuck in; Open the door; Close the drawer; Turn on the light; Put trash in the bin; Bring laundry; Shake hands; Rollover

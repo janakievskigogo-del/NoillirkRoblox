@@ -213,6 +213,7 @@ class Img {
 				if (a <= 0) continue;
 				let c = [src.d[s], src.d[s + 1], src.d[s + 2]];
 				if (opts.tint) c = c.map((v, k) => (v * opts.tint[k]) / 255);
+				if (opts.clip && (dy + y < opts.clip[0] || dy + y >= opts.clip[1])) continue;
 				this.set(dx + x, dy + y, c, a);
 			}
 	}

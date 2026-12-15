@@ -1,0 +1,521 @@
+# Sports, part 1 (9001-9013).
+
+@9001 U
+Name a sport where players wear a helmet
+Football; american football; nfl; footbal; tackle football
+Hockey; ice hockey; nhl; hokey; hockey game
+Baseball; base ball; batting helmet; mlb; basball
+Lacrosse; lacross; lax; lacrosse helmet; la crosse
+Cycling; biking; bike racing; bicycle racing; cyclists
+Skateboarding; skateboard; sk8ing; skate boarding; skater
+Skiing; ski; downhill skiing; skiing helmet; skiier
+Snowboarding; snowboard; snow boarding; snowboarder; snowboardin
+Softball; soft ball; softball helmet; fastpitch; softbal
+Car racing; racing; nascar; formula 1; f1
+Bobsled; bobsledding; bobsleigh; bob sled; bobsled team
+BMX; bmx racing; bmx biking; bmx bike; bmx freestyle
+Motocross; dirt biking; dirt bike racing; moto x; supercross
+Horse racing; jockey; horse race; jockeys; horseracing
+Boxing; boxer; amateur boxing; boxing headgear; boxin
+Luge; luging; luge sled; doubles luge; luge olympics
+Skeleton; skeleton sled; skeleton racing; head first sledding; skeleton olympics
+Rock climbing; climbing; rock climb; bouldering; mountain climbing
+Cricket; cricket batting; cricket helmet; crikit; cricket batsman
+Polo; horse polo; polo match; polo horses; polo sport
+Rodeo; bull riding; bronc riding; rodeo riding; rodeo cowboy
+Hurling; hurling sport; hurley; irish hurling; camogie
+Kayaking; whitewater kayaking; kayak; canoeing; white water kayak
+Mountain biking; mountain bike; mtb; downhill biking; trail biking
+Roller derby; rollerderby; roller derby helmet; derby skating; roller girls
+Speed skating; short track; short track speed skating; speedskating; speed skater
+Ski jumping; ski jump; ski jumper; ski flying; skijumping
+Equestrian; horse riding; horseback riding; show jumping; dressage
+Field hockey; field hockey goalie; fieldhockey; field hocky; grass hockey
+Taekwondo; tae kwon do; taekwondo sparring; tkd; taekwando
+Rollerblading; inline skating; roller blading; rollerblade; inline skates
+Paragliding; paraglider; hang gliding; paragliding helmet; para gliding
+Skydiving; sky diving; skydiver; parachuting; skydive
+Karting; go karting; go karts; kart racing; gokart
+Snowmobiling; snowmobile racing; snowmobile; snow mobile; snowmobiling race
+Motorcycle racing; motogp; moto gp; motorbike racing; superbike
++ Ice climbing; Jousting; Scootering; Scooter riding; Kick scooter; Street luge; Ringette; Bandy; Bull riding; Bronc riding; Steeplechase; Harness racing; Camogie; Shinty; Ski cross; Snowboard cross; Monobob; Drag racing; IndyCar; Rally racing; Formula 1; NASCAR; MotoGP; Supercross; Enduro; Trials riding; Speedway; Ice racing; Triathlon; Kendo; Lacrosse goalie; Hockey goalie; Baseball catcher; Softball catcher; Catcher; Batting; Caving; Spelunking; Canyoning; Whitewater rafting; Rafting; Ice hockey; Hang gliding
+
+@9002 U
+Name something you need to play soccer
+Ball; soccer ball; football; futbol; ball to kick; soccerball
+Cleats; soccer cleats; boots; soccer shoes; cleets
+Goal; soccer goal; goalpost; goal post; soccer net; goal net
+Shin guards; shinguards; shin pads; shinnies; shin protectors
+Field; soccer field; pitch; soccer pitch; grass field; feild
+Team; teammates; players; other players; squad; team mates
+Goalie; goalkeeper; keeper; goal keeper; goaly
+Jersey; uniform; kit; soccer jersey; jersy
+Socks; soccer socks; long socks; high socks; grip socks; sox
+Referee; ref; umpire; soccer ref; referree
+Water; water bottle; drink of water; agua; wata
+Goalie gloves; gloves; keeper gloves; goalkeeper gloves; goalie glovez
+Coach; soccer coach; coaches; trainer; coachh
+Shorts; soccer shorts; athletic shorts; gym shorts; shortz; running shorts
+Whistle; ref whistle; whistel; whistle blow; wistle
+Cones; soccer cones; training cones; orange cones; practice cones; konez
+Energy; stamina; endurance; lots of energy; power
+Skills; soccer skills; talent; footwork; ball control; good feet
+Pinnies; bibs; scrimmage vests; practice pinnies; mesh vests; training bibs
+Corner flags; flags; corner posts; field flags; corner flagpoles; corner markers
+Captain armband; armband; captain band; captains armband; arm band
+Scoreboard; score board; scoreboard soccer; scoring board; score
+Sunscreen; sun screen; sunblock; spf; sun cream
+Mouthguard; mouth guard; mouthpiece; mouth piece; gum shield
+Hair tie; hair ties; scrunchie; headband; ponytail holder
+Orange slices; oranges; halftime oranges; orange wedges; cut oranges; orange quarters
+Ball pump; pump; air pump; needle; ball needle
+Practice; training; soccer practice; drills; practise
+Teamwork; working together; team work; passing; communication
+Fans; supporters; crowd; parents cheering; cheering fans
+Lines; field lines; chalk lines; painted lines; boundary lines
+Towel; sweat towel; hand towel; towl; bath towel
+Gatorade; sports drink; powerade; gatoraid; electrolytes
+Bag; soccer bag; backpack; gear bag; sports bag
+Stopwatch; timer; clock; watch; stop watch
+Good attitude; attitude; sportsmanship; positive attitude; good sportsmanship
++ Net; Penalty spot; Undershirt; Long sleeves; Rain jacket; Energy bars; Snacks; Friends; Opponents; Linesman; VAR; Captain; Substitutes; Subs; Bench; Tactics board; Whiteboard; Knee pads; Beanie; Ankle tape; Tape; First aid kit; Ice pack; Band-aids; Rules; Kickoff; Coin; Coin toss; Turf; Agility ladder; Rebounder; Wall; Backyard; Park; Stadium; Shoes; Sneakers; Running shoes; Speed; Legs; Feet; Two feet; Grass; Sun; Good weather; Lights; Field lights; Benches; Medals; Trophy; Snack bag; Juice boxes
+
+@9003 U
+What do fans do when their team scores?
+Cheer; cheering; cheer loud; chear; cheer for them; cheer on
+Scream; screaming; yell; yelling; shout; scream loud
+Jump; jump up and down; jumping; jump around; jump up
+Clap; clapping; applaud; applause; clap hands
+High five; hi five; high five people; highfive; high 5
+Hug; hugging; hug each other; group hug; hug strangers
+Dance; dancing; do a dance; dance around; happy dance
+Chant; chanting; sing chants; chant the team name; team chant
+Wave towels; terrible towel; towel wave; waving towels; spin towels
+Stand up; get up; stand; jump out of seat; rise up
+Fist pump; fist pumps; pump their fist; raise fist; fistpump
+Do the wave; stadium wave; mexican wave; start the wave; do wave
+Sing; singing; sing the fight song; fight song; sing songs
+Throw popcorn; throw stuff; throw things; toss popcorn; throw food
+Bang drums; drums; drumming; beat drums; play drums
+Blow horns; air horn; horns; vuvuzela; noise makers
+Wave flags; flags; waving flags; flag waving; wave a flag
+Take videos; record; film it; take pictures; record on phone
+Post online; post on social media; tweet; post on tiktok; snapchat
+Stomp; stomping; stomp feet; stomp the bleachers; stomp on the floor
+Cry; cry happy tears; happy tears; tears of joy; crying
+Chest bump; chest bumps; bump chests; chest bumping; chestbump
+Raise their arms; arms up; hands up; put hands in the air; raise hands
+Whistle; whistling; whistle loud; loud whistle; whistel
+Shake pom-poms; pom poms; pompoms; shake pom poms; pom pom
+Ring cowbells; cowbell; ring bells; bells; cow bell
+Go crazy; go wild; lose their minds; freak out; go nuts
+Do the Siuuu; siuuu; siu; sui; siuu celebration
+Do the Griddy; griddy dance; hit the griddy; do griddy; griddyy
+Spill their drink; spill drinks; spill soda; spill everything; drop their drink
+Throw hats; hat trick hats; throw hats on the ice; toss hats; hats on ice
+Honk car horns; honk horns; honking; car horns; honk
+Call their friends; call friends; text friends; facetime friends; group chat
+Point at the screen; point; pointing; point at the field; point at players
+Wave foam fingers; foam finger; number 1 finger; giant foam finger; foam hand
+Shout the player's name; chant names; yell player name; yell names; scream the players name
++ Celebrate; Party; Smile; Laugh; Cheer loudly; Whoop; Holler; Go bananas; Shake the bleachers; Bang thunder sticks; Thunder sticks; Rally towels; Fireworks; Confetti; Toss confetti; Run on the field; Storm the field; Storm the court; Rush the court; Bark; Do the YMCA; YMCA; Dab; Floss; Pray; Faint; Order pizza; Eat snacks; Buy merch; Wave signs; Hold up signs; Face paint; Paint faces; Shake hands; Fist bump; Fist bumps; Bounce; Sing along; Wave arms; Spin around; Cartwheel; Backflip; Throw confetti; Clap along; Celebrate with family
+
+@9004 U
+Name something a referee does
+Blow the whistle; whistle; blow whistle; blowing the whistle; blow a whistle; wistle
+Call fouls; call a foul; fouls; foul call; calling fouls
+Give a yellow card; yellow card; give yellow card; show yellow card; caution; booking
+Give a red card; red card; kick players out; eject players; send off
+Throw a flag; throw the flag; penalty flag; throw flags; yellow flag
+Make calls; make the call; call the game; decide; calls
+Run; run around; running; run up and down; jog
+Point; point directions; pointing; point to the spot; point at players
+Toss the coin; coin toss; flip a coin; coin flip; flip the coin
+Call offsides; call offside; offside call; offside flag; flag offside
+Watch replays; check the replay; replay review; video review; var
+Break up fights; stop fights; separate players; break fights; stop a fight
+Keep time; keep the time; check the clock; timekeeping; stop the clock
+Call timeout; timeout; time out; call time out; timeouts
+Signal a touchdown; touchdown signal; signal touchdown; arms up touchdown; touchdown
+Call travel; traveling; travel; walking; call traveling
+Get yelled at; get booed; get screamed at; make players mad; annoy fans
+Wear stripes; striped shirt; black and white stripes; zebra shirt; wears stripes
+Count; count to ten; count down; counting; count the boxer
+Drop the puck; puck drop; face off; faceoff; drop puck
+Toss the jump ball; jump ball; tip off; tipoff; throw the jump ball
+Signal safe; safe; call safe; youre safe; safe sign
+Call strikes; strike; strike call; call a strike; strike calling
+Yell play ball; play ball; say play ball; shout play ball; call play ball
+Check equipment; check the ball; inspect gear; equipment check; check gear
+Talk to coaches; talk to the coach; argue with coaches; explain calls; talk to captains
+Give a penalty; penalty kick; award a penalty; give penalties; pk
+Stop the game; stop play; pause the game; halt the game; stop the match
+Start the game; start the match; kickoff; kick off; begin the game
+Measure first down; measure; chains; bring out the chains; first down measurement
+Use hand signals; hand signals; arm signals; make signals; signaling
+Wear a headset; headset; earpiece; talk on headset; mic
+Mess up calls; bad calls; make mistakes; miss calls; blow the call
+Spot the ball; place the ball; set the ball; spot the football; hold the ball
+Award a goal; allow goal; count the goal; signal goal; goal signal
+Write in a notebook; write names; take notes; notebook; write down names
++ Referee; Ref; Officiate; Enforce rules; Keep order; Keep score; Watch the game; Watch players; Judge; Be fair; Shake hands; Raise arm; Wave arms; Advantage; Play on; Call handball; Handball; Call a technical; Technical foul; Charge; Block; Call charging; Holding; Pass interference; False start; Delay of game; Roughing; Unsportsmanlike conduct; Icing; Call icing; High sticking; Penalty box; Sin bin; Call balls; Ball four; Call outs; Out; Youre out; Strike out; Call a balk; Dust off home plate; Sweep home plate; Brush the plate; Clean the plate; Run with players; Stand in the middle; Carry cards; Check VAR; Monitor review; Call fair or foul; Line call; Call in or out; Throw players out; Ejections; Book players; Show cards
+
+@9005 U
+Name something athletes drink to stay hydrated
+Water; water bottle; h2o; agua; wata
+Gatorade; gatorde; gatoraid; gator aid; gatorade drink
+Powerade; power ade; powerade drink; poweraid; powerrade
+Sports drink; electrolyte drink; sportsdrink; isotonic drink; sport drink
+Prime; prime hydration; prime drink; logan paul prime; ksi prime
+Electrolytes; electrolyte water; electrolites; lytes; electro lytes
+Coconut water; coconut; coco water; coconut juice; cocounut water
+BodyArmor; body armor; bodyarmour; body armour; bodyarmor drink
+Protein shake; protein; shake; protein drink; whey shake
+Chocolate milk; choc milk; chocolate milk recovery; choco milk; chocolate milk drink
+Liquid I.V.; liquid iv; liquid i v; liquidiv; liquid ivy
+Pedialyte; pedia lyte; pedialite; pedialyte drink; pediolyte
+Vitaminwater; vitamin water; vitamin drink; vitamine water; vitamin-water
+Milk; glass of milk; cow milk; whole milk; milkk
+Orange juice; oj; orange; orange jucie; fresh orange juice
+Pickle juice; pickle; pickle brine; pickle water; pickles juice
+Smoothie; fruit smoothie; protein smoothie; smoothy; banana smoothie
+Propel; propel water; propel drink; propel fitness water; propell
+Sparkling water; seltzer; fizzy water; carbonated water; bubbly water
+Lemonade; lemon aid; lemonaid; lemon water; lemonade drink
+Celsius; celsius drink; celcius; celsius energy; celsius energy drink
+Tea; iced tea; green tea; ice tea; herbal tea
+Smartwater; smart water; smartwater bottle; smart water bottle; smartwatter
+Fairlife; fairlife protein shake; fair life; core power; fairlife milk
+Gatorlyte; gator lyte; gatorlite; gatorade lyte; gatorlyte drink
+Ice water; ice cold water; cold water; iced water; water with ice
+Energy drink; red bull; monster energy; energy; energy drink can
+Gatorade Zero; g zero; gatorade 0; zero gatorade; gatorade zero sugar
+Beet juice; beetroot juice; beet; beets juice; beetjuice
+Muscle Milk; musclemilk; muscle milk shake; muscle milk protein; muscle mlk
+Recovery drink; recovery shake; post workout drink; recovery; recovery drinks
+Juice; apple juice; fruit juice; juice box; grape juice
+Cherry juice; tart cherry juice; cherry; cherry drink; tart cherry
+Nuun; nuun tablets; nuun hydration; nuun electrolyte; noon tablets
+Hydration packets; hydration packet; drink mix; powder packets; hydration powder
+Mineral water; mineral; spring water; evian; fiji water
++ Gatorade Fit; Powerade Zero; BodyArmor Lyte; Mio; Crystal Light; LMNT; DripDrop; Skratch; Tailwind; Maurten; Coffee; Matcha; Yerba mate; Bone broth; Electrolit; Pocari Sweat; Lucozade; Gatorade G2; Sports drinks; Hydration drink; Coconut milk; Kefir; Chocolate milkshake; Vitamin Water Zero; Sparkling ice; Electrolyte tablets; Salt tablets; Water with lemon; Iced coffee; Ginger ale
+
+@9006 U
+Name something you need to go skiing
+Skis; pair of skis; skiis; skies; ski boards
+Ski poles; poles; ski stick; poles for skiing; skiing poles
+Ski boots; boots; snow boots; skiing boots; ski shoes
+Snow; lots of snow; powder; fresh snow; snoww
+Goggles; ski goggles; googles; snow goggles; eye goggles
+Helmet; ski helmet; helmut; snow helmet; head protection
+Jacket; ski jacket; coat; winter coat; snow jacket
+Gloves; ski gloves; mittens; snow gloves; warm gloves
+Snow pants; ski pants; snowpants; bibs; waterproof pants
+Mountain; hill; slopes; big hill; ski mountain
+Lift ticket; lift pass; ski pass; ticket; season pass
+Warm clothes; layers; warm clothing; winter clothes; thermals
+Hat; beanie; winter hat; toque; ski hat
+Ski lift; chairlift; chair lift; gondola; lift
+Money; cash; lots of money; credit card; dollars
+Lessons; ski lessons; instructor; ski instructor; ski school
+Courage; bravery; guts; confidence; no fear
+Scarf; neck warmer; neck gaiter; balaclava; face mask
+Hot chocolate; hot cocoa; cocoa; hot choc; hot chocolate after
+Sunscreen; sun screen; sunblock; spf; sun cream
+Wool socks; ski socks; warm socks; thick socks; socks
+Balance; good balance; coordination; balanced; stay balanced
+Sunglasses; shades; sun glasses; sunnies; sunglass
+Lip balm; chapstick; chap stick; lip balm spf; lipbalm
+Hand warmers; handwarmers; heat packs; toe warmers; hand heaters
+Car; ride; drive; road trip; ride to the mountain
+Snacks; granola bar; trail mix; candy bar; pocket snacks
+Backpack; back pack; bag; small backpack; ski bag
+Trail map; map; ski map; mountain map; piste map
+Water; water bottle; hydration pack; camelbak; drink
+Ski wax; wax; skis wax; waxing; ski waxing
+Base layer; thermal underwear; long johns; long underwear; under armour layer
+Friends; friend; family; buddy; ski buddy
+Phone; cell phone; iphone; phone for pics; phone camera
+Lodge; ski lodge; cabin; hotel; ski resort
+Patience; practice; time; practise; patients
++ Snowboard; Earmuffs; Ear muffs; Helmet cam; GoPro; Ski rack; Roof rack; Snow tires; Tire chains; Chains; First aid kit; Band-aids; Energy; Strength; Legs; Strong legs; Skill; Experience; Fitness; Avalanche beacon; Beacon; Shovel; Probe; Radio; Walkie talkies; Whistle; Ski bindings; Bindings; Pole straps; Ski straps; Boot bag; Thermos; Lunch; Pizza; Chili; Fries; Sandwiches; Winter gear; Snow gear; Snowsuit; Fleece; Hoodie; Sweater; Vest; Ski suit; Neck warmer; Face mask; Ski coach; Guide; Ski patrol; Cold weather; Winter; Ski area; Ski slope; Bunny hill; Magic carpet
+
+@9007 U
+Name something a goalie wears
+Gloves; goalie gloves; goalkeeper gloves; keeper gloves; big gloves
+Mask; goalie mask; face mask; helmet mask; hockey mask
+Pads; leg pads; goalie pads; padding; big pads
+Helmet; goalie helmet; helmut; hockey helmet; head gear
+Jersey; goalie jersey; different color jersey; shirt; jersy
+Chest protector; chest pad; chest pads; chest guard; chest protecter
+Blocker; blocker glove; goalie blocker; block glove; blocker pad
+Catching glove; trapper; catcher glove; catch glove; mitt
+Cleats; soccer cleats; boots; soccer boots; cleets
+Skates; goalie skates; ice skates; hockey skates; skaets
+Shin guards; shinguards; shin pads; shinnies; leg guards
+Neck guard; neck protector; throat guard; neck dangler; neck pad
+Knee pads; kneepads; knee guards; knee protectors; knee padding
+Long sleeves; long sleeve shirt; long sleeve jersey; longsleeve; long sleeved shirt
+Padded pants; goalie pants; padded shorts; hockey pants; pants
+Socks; soccer socks; long socks; goalie socks; high socks
+Shorts; soccer shorts; athletic shorts; gym shorts; short shorts
+Elbow pads; elbow guards; elbow protectors; elbow padding; elbow pads goalie
+Mouthguard; mouth guard; mouthpiece; mouth piece; gum shield
+Cap; hat; baseball cap; goalie cap; visor cap
+Headband; head band; sweatband; sweat band; bandana
+Eye black; eye paint; black under eyes; eyeblack; eye black stickers
+Arm sleeves; compression sleeves; arm guards; arm sleeve goalie; forearm sleeves
+Wristbands; wrist band; wrist bands; wrist sweatbands; wrist guards
+Compression shirt; under armour; compression; base layer; undershirt
+Tape; athletic tape; finger tape; taped fingers; wrist tape
+Number; jersey number; number 1; goalie number; big number
+Goggles; sport goggles; glasses; sports glasses; goalie glasses
+Pinny; bib; training bib; goalie pinny; vest
+Water polo cap; swim cap; cap with ear guards; water polo hat; ear guards
+Thigh pads; thigh guards; thigh pad; padded thighs; thigh protectors
+Captain armband; armband; captain band; captains armband; arm band
+Sneakers; trainers; tennis shoes; court shoes; goalie shoes
+Glove liners; inner gloves; liner gloves; under gloves; glove liner
+Sweatpants; track pants; tracksuit bottoms; joggers; long pants
+Hip pads; hip pad; hip protectors; padded hips; hip guards
++ Face cage; Cage; Chin strap; Rain jacket; Beanie; Sunglasses; Visor; Contact lenses; Toe ties; Sweater; Jacket; Tracksuit; Sweatshirt; Hoodie; Uniform; Kit; Number 1 jersey; Headgear; Hair tie; Ponytail; Gloves and pads; Leg guards; Goalie skates; Chest guard; Jock; Protective cup; Gear; Equipment; Padding; Armor; Goalkeeper kit; Keeper kit; Goalie gear; Goalie equipment; Sweat; Game face
+
+@9008 U
+Name a sport where you get wet
+Swimming; swim; swimmer; swiming; swimming races
+Water polo; waterpolo; water-polo; water polo game; polo in water
+Surfing; surf; surfer; surfin; surfing waves
+Diving; dive; high diving; springboard diving; platform diving
+Kayaking; kayak; kayaker; kayacking; kyaking
+Water skiing; waterskiing; water ski; water skis; ski on water
+Rowing; crew; row; rowing boats; rowin
+Canoeing; canoe; canoe racing; canoing; canoe sprint
+Sailing; sail; sailboat racing; sail boating; yachting
+Synchronized swimming; artistic swimming; synchro swimming; synchronised swimming; synchro
+Wakeboarding; wakeboard; wake boarding; wakesurfing; wake board
+Rafting; white water rafting; whitewater rafting; river rafting; raft
+Scuba diving; scuba; scuba dive; diving with tanks; scubadiving
+Paddleboarding; paddle boarding; sup; stand up paddleboarding; paddle board
+Bodyboarding; boogie boarding; boogie board; body boarding; bodyboard
+Triathlon; triathalon; tri; triathlete; ironman
+Jet skiing; jet ski; jetski; jet skis; waverunner
+Kitesurfing; kite surfing; kiteboarding; kite boarding; kitesurf
+Windsurfing; wind surfing; windsurf; sailboarding; wind surf
+Snorkeling; snorkel; snorkelling; snorkle; snorkeling trip
+Cliff diving; cliff jumping; cliff dive; high diving cliffs; cliffdiving
+Dragon boat racing; dragon boat; dragon boats; dragonboat; dragon boating
+Open water swimming; open water; ocean swimming; marathon swimming; lake swimming
+Water volleyball; pool volleyball; water vball; volleyball in a pool; aqua volleyball
+Free diving; freediving; breath hold diving; apnea; free dive
+Underwater hockey; octopush; underwater hocky; hockey underwater; uw hockey
+Tubing; river tubing; tube; tubing behind a boat; innertube
+Water basketball; pool basketball; basketball in pool; water hoops; pool hoops
+Bodysurfing; body surfing; body surf; bodysurf; surf without a board
+Mud run; mud runs; tough mudder; mud race; spartan race
+Lifesaving; lifeguard competitions; surf lifesaving; lifeguard races; lifesaving sport
+Parasailing; para sailing; parasail; parasailing boat; parachute boat
+Skimboarding; skim boarding; skimboard; skim board; skimming
+Canoe polo; kayak polo; canoe polo game; polo kayak; kayakpolo
+Aqua aerobics; water aerobics; aquafit; water exercise; aqua fitness
+Spearfishing; spear fishing; spearfish; spear fisher; spearfishing dive
++ Marco Polo; Cannonball; Belly flop contest; Water fight; Water balloon fight; Slip and slide; Water slide; Rain soccer; Mud football; Beach volleyball; Beach soccer; Hydrofoiling; Wing foiling; Efoil; Flyboarding; Barefoot skiing; Kneeboarding; Wakeskating; Slalom canoe; Outrigger canoe; Surf ski; Lifeguarding; Polar plunge; Steeplechase; Wipeout; Hydrospeed; Canyoning; Coasteering; Fishing; Fly fishing; Water parkour; Pool games; Swim team; Backstroke; Breaststroke; Butterfly; Rowing crew; Sculling; Paddling; Water sports
+
+@9009 C
+Name a famous soccer player
+Cristiano Ronaldo; ronaldo; cr7; cristiano; ronaldo siuuu
+Lionel Messi; messi; leo messi; lionel; mesi
+Lamine Yamal; yamal; lamine; lamine yamal barcelona; lamin yamal
+Kylian Mbappé; mbappe; kylian; mbape; mbappe real madrid
+Neymar; neymar jr; neymar junior; ney; nejmar
+Erling Haaland; haaland; erling; haland; halland
+Vinícius Jr.; vinicius; vini jr; vinicius junior; vini
+Pelé; edson arantes do nascimento; pele brazil; pelee; king pele
+Diego Maradona; maradona; diego; hand of god; maradonna
+Mohamed Salah; salah; mo salah; mohammed salah; egyptian king
+Jude Bellingham; bellingham; jude; bellingam; jude belingham
+Harry Kane; kane; harry; harrykane; hary kane
+Kevin De Bruyne; de bruyne; kdb; debruyne; kevin debruyne
+Luka Modrić; modric; modrich; luka; modric croatia
+Robert Lewandowski; lewandowski; lewy; robert lewandoski; lewandowsky
+Zinedine Zidane; zidane; zizou; zinedine; zidan
+Ronaldinho; dinho; ronaldinio; ronaldino; ronaldinho gaucho
+David Beckham; beckham; becks; david bekham; bend it like beckham
+Son Heung-min; son; sonny; son heung min; heung min son
+Pedri; pedri gonzalez; pedri barcelona; pedrii; pedri spain
+Bukayo Saka; saka; bukayo; saka arsenal; bukayo sako
+Cole Palmer; palmer; cold palmer; cole palmer chelsea; cole plamer
+Ousmane Dembélé; dembele; ousmane; dembele psg; dembouz
+Rodri; rodrigo hernandez; rodri spain; rodri man city; rodry
+Ferran Torres; ferran; torres; ferran torres spain; feran torres
+Gavi; pablo gavi; gavi barcelona; gavii; pablo paez gavira
+Alexia Putellas; putellas; alexia; alexia putellas barcelona; putelas
+Aitana Bonmatí; bonmati; aitana; bonmati spain; aitana barcelona
+Alex Morgan; morgan; alex morgan uswnt; alexmorgan; alex morgen
+Megan Rapinoe; rapinoe; megan; rapino; pinoe
+Christian Pulisic; pulisic; captain america soccer; christian pulisich; pulisic usa
+Thierry Henry; henry; titi henry; thierry; thiery henry
+Kaká; ricardo kaka; kaka brazil; kaka milan; ricardo izecson
+Zlatan Ibrahimović; zlatan; ibrahimovic; ibra; zlatan sweden
+Andrés Iniesta; iniesta; iniesta spain; iniestaa; don andres
+Marta; marta vieira da silva; marta brazil; queen marta; marta soccer
++ Trent Alexander-Arnold; Virgil van Dijk; Alisson; Thibaut Courtois; Manuel Neuer; Gianluigi Buffon; Iker Casillas; Xavi; Carles Puyol; Sergio Ramos; Gerard Piqué; Wayne Rooney; Steven Gerrard; Frank Lampard; Didier Drogba; Samuel Eto'o; Karim Benzema; Antoine Griezmann; Paul Pogba; N'Golo Kanté; Casemiro; Toni Kroos; Federico Valverde; Alexis Mac Allister; Julián Álvarez; Lautaro Martínez; Emiliano Martínez; Ángel Di María; Sergio Agüero; Luis Suárez; Edinson Cavani; Jamal Musiala; Florian Wirtz; Thomas Müller; Khvicha Kvaratskhelia; Victor Osimhen; Marcus Rashford; Phil Foden; Declan Rice; Jack Grealish; Raheem Sterling; Martin Ødegaard; Gabriel Martinelli; Rafael Leão; Bruno Fernandes; Bernardo Silva; João Félix; Rúben Dias; Achraf Hakimi; Sadio Mané; Riyad Mahrez; Kenan Yıldız; Arda Güler; Endrick; Rodrygo; Alphonso Davies; Weston McKennie; Tyler Adams; Gio Reyna; Clint Dempsey; Landon Donovan; Tim Howard; Mia Hamm; Abby Wambach; Carli Lloyd; Sophia Smith; Trinity Rodman; Mallory Swanson; Sam Kerr; Lucy Bronze; Chloe Kelly; Alessia Russo; Lauren James; Ronaldo Nazário; R9; Johan Cruyff; Franz Beckenbauer; George Best; Eusébio; Paolo Maldini; Andrea Pirlo; Francesco Totti; Alessandro Del Piero; Roberto Baggio; Ruud Gullit; Marco van Basten; Dennis Bergkamp; Arjen Robben; Robin van Persie; Fernando Torres; David Villa; Raúl; Cesc Fàbregas; Xabi Alonso; Dani Olmo; Nico Williams; Mikel Oyarzabal; Álvaro Morata; Unai Simón; Dani Carvajal; Marc Cucurella; Pau Cubarsí; Raphinha; Ter Stegen; Ederson; Mason Mount; Kai Havertz; Leroy Sané; Joshua Kimmich; Ilkay Gündogan; Viktor Gyökeres; Alexander Isak; Hugo Ekitike; Dušan Vlahović; Nicolò Barella; Gianluigi Donnarumma; Hakim Ziyech; Michael Olise; Désiré Doué; Bradley Barcola; Khvicha; Kvara
+
+@9010 C
+Name a famous basketball player
+LeBron James; lebron; king james; bron; lebron james lakers
+Stephen Curry; steph curry; steph; curry; chef curry
+Michael Jordan; jordan; mj; air jordan; michael jorden
+Kobe Bryant; kobe; black mamba; kobe bryant lakers; mamba
+Victor Wembanyama; wemby; wembanyama; victor wemby; wembenyama
+Shai Gilgeous-Alexander; sga; shai; shai gilgeous alexander; gilgeous alexander
+Luka Dončić; luka; doncic; luka magic; doncic lakers; donchich
+Giannis Antetokounmpo; giannis; greek freak; antetokounmpo; yanis
+Nikola Jokić; jokic; joker; jokic nuggets; jokich; the joker nba
+Kevin Durant; kd; durant; kevin durrant; easy money sniper
+Anthony Edwards; ant edwards; ant man; antman; ant edwards timberwolves
+Caitlin Clark; caitlin; clark; caitlin clark fever; catlin clark
+Jalen Brunson; brunson; jalen; jalen brunson knicks; brunsen
+Jayson Tatum; tatum; jayson; jason tatum; tatum celtics
+Shaquille O'Neal; shaq; shaquille; shaq oneal; shaq diesel
+Magic Johnson; magic; earvin johnson; magic johnsen; earvin magic johnson
+Larry Bird; bird; larry legend; lary bird; larry bird celtics
+Kareem Abdul-Jabbar; kareem; abdul jabbar; skyhook; kareem lakers
+Cooper Flagg; flagg; cooper; cooper flag; flagg mavericks
+Bronny James; bronny; lebron jr; bronny lakers; brony james
+A'ja Wilson; aja wilson; a ja wilson; aja; wilson aces
+Angel Reese; angel; reese; angel reese sky; bayou barbie
+Paige Bueckers; paige; bueckers; paige buckers; paige bueckers wings
+Damian Lillard; dame; lillard; dame time; damian lilard
+James Harden; harden; the beard; james hardin; harden clippers
+Devin Booker; booker; book; devin booker suns; devin bookr
+Kawhi Leonard; kawhi; the claw; kawhi leanard; kawhi clippers
+Zion Williamson; zion; zion williamson pelicans; zion willamson; zion pelicans
+Dwyane Wade; wade; d wade; dwayne wade; flash
+Allen Iverson; iverson; ai; the answer; allen iverson sixers
+Tim Duncan; duncan; big fundamental; tim duncan spurs; timmy duncan
+Dirk Nowitzki; dirk; nowitzki; dirk nowitski; dirk mavericks
+Klay Thompson; klay; thompson; clay thompson; klay thompson warriors
+Joel Embiid; embiid; joel; embid; the process
+Yao Ming; yao; ming; yao ming rockets; yaoming
+Chet Holmgren; chet; holmgren; chet holmgrem; chet thunder
++ Kyrie Irving; Kyrie; Russell Westbrook; Chris Paul; Paul George; Jimmy Butler; Bam Adebayo; Donovan Mitchell; Trae Young; Tyrese Haliburton; Jaylen Brown; Draymond Green; Karl-Anthony Towns; OG Anunoby; Mikal Bridges; Josh Hart; Paolo Banchero; Franz Wagner; Jalen Williams; Tyrese Maxey; De'Aaron Fox; LaMelo Ball; Lonzo Ball; Scottie Barnes; Evan Mobley; Cade Cunningham; Jalen Green; Alperen Şengün; Amen Thompson; Wilt Chamberlain; Bill Russell; Hakeem Olajuwon; Steve Nash; Vince Carter; Tracy McGrady; Kevin Garnett; Paul Pierce; Ray Allen; Reggie Miller; Scottie Pippen; Dennis Rodman; Charles Barkley; Karl Malone; John Stockton; Patrick Ewing; Carmelo Anthony; Dwight Howard; Pau Gasol; Manu Ginóbili; Tony Parker; Jerry West; Oscar Robertson; Julius Erving; Dr. J; Isiah Thomas; Pete Maravich; Clyde Drexler; David Robinson; Sue Bird; Diana Taurasi; Candace Parker; Lisa Leslie; Breanna Stewart; Sabrina Ionescu; Maya Moore; Napheesa Collier; Kelsey Plum; JuJu Watkins; Hailey Van Lith; Flau'jae Johnson; Cameron Brink; Dylan Harper; Ace Bailey; VJ Edgecombe; AJ Dybantsa; Darryn Peterson; Cameron Boozer; Kristaps Porziņģis; Jrue Holiday; Derrick White; Jaren Jackson Jr.; Desmond Bane; Jamal Murray; Aaron Gordon; Michael Porter Jr.; Rudy Gobert; Julius Randle; Mike Conley; Stephon Castle; Zach Edey; Jalen Duren; Austin Reaves; Rui Hachimura; Domantas Sabonis; Lauri Markkanen; Pascal Siakam; Myles Turner
+
+@9011 C
+Name a famous NFL player
+Patrick Mahomes; mahomes; pat mahomes; patrick mahomes chiefs; mahommes
+Travis Kelce; kelce; travis; travis kelsey; kelce chiefs
+Tom Brady; brady; tom bradey; tb12; the goat brady
+Josh Allen; allen; josh allen bills; joshallen; josh alen
+Lamar Jackson; lamar; jackson; lamar jackson ravens; lamar jakson
+Saquon Barkley; saquon; barkley; saquon barkley eagles; sequan barkley
+Jalen Hurts; hurts; jalen; jalen hurts eagles; jaylen hurts
+Justin Jefferson; jefferson; jjettas; justin jefferson vikings; griddy guy
+Joe Burrow; burrow; joe brr; joe burrow bengals; burreaux
+Sam Darnold; darnold; sam; sam darnold seahawks; darnald
+Drake Maye; maye; drake; drake maye patriots; drake may
+Shedeur Sanders; shedeur; shedeur browns; shadeur sanders; shedur
+Deion Sanders; deion; coach prime; prime time; neon deion
+Travis Hunter; hunter; travis hunter jaguars; two way travis; travis huntr
+CeeDee Lamb; ceedee; cd lamb; lamb; ceedee lamb cowboys
+Christian McCaffrey; mccaffrey; cmc; christian mccaffery; mccaffrey 49ers
+Derrick Henry; henry; king henry; derrick henry ravens; derek henry
+Ja'Marr Chase; jamarr chase; chase; ja marr chase; jamar chase
+Puka Nacua; puka; nacua; puka nakua; puka rams
+Jayden Daniels; jayden; daniels; jaden daniels; jayden daniels commanders
+Aaron Rodgers; rodgers; a rod; aaron rogers; rodgers steelers
+Peyton Manning; peyton; manning; payton manning; omaha
+Jerry Rice; rice; jerry rice 49ers; jerry rise; goat wr
+Micah Parsons; micah; parsons; micah parsons packers; mica parsons
+T.J. Watt; tj watt; watt; tj; t j watt
+Odell Beckham Jr.; odell; obj; odell beckham; beckham jr
+Cam Newton; cam; newton; superman cam; cam newton panthers
+C.J. Stroud; cj stroud; stroud; cj; c j stroud
+Caleb Williams; caleb; williams; caleb williams bears; kaleb williams
+Jaxon Smith-Njigba; jsn; smith njigba; jaxon smith njigba; jaxon
+Russell Wilson; russ; wilson; russell wilson giants; let russ cook
+Rob Gronkowski; gronk; gronkowski; rob gronk; gronkowsky
+Marshawn Lynch; beast mode; lynch; marshawn; marshawn lynch seahawks
+Brock Purdy; purdy; brock; mr irrelevant; brock purdy 49ers
+Barry Sanders; barry; barry sanders lions; barry sander; sanders lions
+Jason Kelce; jason; kelce brothers; jason kelce eagles; jason kelsey
++ Dak Prescott; Jared Goff; Kirk Cousins; Baker Mayfield; Bo Nix; Kyler Murray; Trevor Lawrence; Justin Herbert; Matthew Stafford; Jordan Love; Tua Tagovailoa; Tyreek Hill; Davante Adams; Cooper Kupp; Stefon Diggs; Mike Evans; A.J. Brown; DeVonta Smith; Amon-Ra St. Brown; Garrett Wilson; Nico Collins; Malik Nabers; Brian Thomas Jr.; Marvin Harrison Jr.; Rome Odunze; Bijan Robinson; Jahmyr Gibbs; Breece Hall; Jonathan Taylor; Josh Jacobs; Kyren Williams; De'Von Achane; Ashton Jeanty; Kenneth Walker; Brock Bowers; George Kittle; Sam LaPorta; Trey McBride; Mark Andrews; Nick Bosa; Myles Garrett; Aaron Donald; J.J. Watt; Von Miller; Fred Warner; Sauce Gardner; Patrick Surtain; Derwin James; Jalen Ramsey; Cam Ward; Abdul Carter; Joe Montana; Walter Payton; Emmitt Smith; Jim Brown; John Elway; Dan Marino; Troy Aikman; Steve Young; Drew Brees; Eli Manning; Philip Rivers; Larry Fitzgerald; Randy Moss; Calvin Johnson; Megatron; Terrell Owens; Julian Edelman; LaDainian Tomlinson; Reggie White; Michael Strahan; Troy Polamalu; Ed Reed; Charles Woodson; Darrelle Revis; Richard Sherman; Kam Chancellor; Bobby Wagner; Taysom Hill; Jalen Carter; Arch Manning; Jaxson Dart; J.J. McCarthy; Michael Penix Jr.; Bryce Young; Anthony Richardson; Justin Fields; Daniel Jones; Geno Smith; Aidan Hutchinson; Maxx Crosby; Will Anderson Jr.; Tetairoa McMillan; Emeka Egbuka; Tee Higgins; Terry McLaurin; DK Metcalf; Deebo Samuel; Kyle Pitts; Dalton Kincaid; Travis Etienne; James Cook; Alvin Kamara; Joe Mixon; David Montgomery; Jerome Bettis; Bo Jackson
+
+@9012 C
+Name a famous baseball player
+Shohei Ohtani; ohtani; shohei; shotime; ohtani dodgers
+Aaron Judge; judge; aaron; aaron judge yankees; all rise
+Babe Ruth; babe; ruth; bambino; babe ruth yankees
+Derek Jeter; jeter; derek; the captain; derek jeter yankees
+Jackie Robinson; jackie; robinson; number 42; jackie robinson dodgers
+Mike Trout; trout; mike trout angels; trouty; miketrout
+Mookie Betts; mookie; betts; mookie bets; mookie dodgers
+Juan Soto; soto; juan; juan soto mets; soto shuffle
+Bryce Harper; harper; bryce; bryce harper phillies; brice harper
+Ken Griffey Jr.; griffey; junior; ken griffey; the kid
+Hank Aaron; hank; hammerin hank; henry aaron; hank aron
+Freddie Freeman; freddie; freeman; freddie freeman dodgers; freddy freeman
+Paul Skenes; skenes; paul skenes pirates; skeenes; skenes pirates
+Elly De La Cruz; elly; de la cruz; elly delacruz; ellie de la cruz
+Willie Mays; mays; say hey kid; willie mays giants; willy mays
+Lou Gehrig; gehrig; lou; iron horse; lou gerhig
+Mickey Mantle; mantle; mickey; the mick; mickey mantel
+Cal Raleigh; raleigh; cal raleigh mariners; cal rally; raleigh mariners
+Clayton Kershaw; kershaw; clayton; kersh; kershaw dodgers
+Yoshinobu Yamamoto; yamamoto; yoshinobu; yamamoto dodgers; yoshi yamamoto
+Christian Yelich; yelich; christian yelich brewers; yelli; yelich brewers
+Jackson Chourio; chourio; jackson chourio brewers; chorio; jackson churio
+Fernando Tatis Jr.; tatis; tatis jr; fernando tatis; el nino
+Ronald Acuña Jr.; acuna; ronald acuna; acuna jr; acuna braves
+Vladimir Guerrero Jr.; vlad jr; vlad; guerrero; vladdy
+Bobby Witt Jr.; bobby witt; witt; witt jr; bobby witt royals
+Pete Alonso; alonso; polar bear; pete alonso mets; pete alonzo
+Francisco Lindor; lindor; mr smile; francisco lindor mets; lindoor
+José Altuve; altuve; altuve astros; tuve; jose altuvay
+Roberto Clemente; clemente; roberto; clemente pirates; roberto clemete
+Ichiro Suzuki; ichiro; suzuki; ichiro mariners; ichiro suzki
+David Ortiz; big papi; ortiz; papi; david ortiz red sox
+Mariano Rivera; mariano; rivera; mo rivera; the sandman
+Nolan Ryan; nolan; ryan express; nolan ryan rangers; nolen ryan
+Gunnar Henderson; gunnar; henderson; gunnar orioles; gunner henderson
+Corey Seager; seager; corey; corey seager rangers; cory seager
++ Rōki Sasaki; Roki Sasaki; Kodai Senga; Tyler Glasnow; Blake Snell; Gerrit Cole; Justin Verlander; Max Scherzer; Jacob deGrom; Zack Wheeler; Tarik Skubal; Garrett Crochet; Chris Sale; Spencer Strider; Corbin Carroll; Julio Rodríguez; Adley Rutschman; Kyle Tucker; Rafael Devers; Matt Olson; Austin Riley; Manny Machado; Xander Bogaerts; Nolan Arenado; Paul Goldschmidt; Trea Turner; Kyle Schwarber; J.T. Realmuto; Bo Bichette; George Springer; Marcus Semien; Adolis García; Josh Naylor; Riley Greene; Jazz Chisholm Jr.; Anthony Volpe; Giancarlo Stanton; Cody Bellinger; Teoscar Hernández; William Contreras; Freddy Peralta; Brice Turang; Sal Frelick; Devin Williams; Josh Hader; Edwin Díaz; Sandy Koufax; Ted Williams; Joe DiMaggio; Yogi Berra; Stan Musial; Cy Young; Walter Johnson; Satchel Paige; Albert Pujols; Miguel Cabrera; Chipper Jones; Tony Gwynn; Cal Ripken Jr.; Ozzie Smith; Rickey Henderson; Barry Bonds; Alex Rodriguez; Sammy Sosa; Mark McGwire; Randy Johnson; Pedro Martínez; Greg Maddux; Roger Clemens; Buster Posey; Joey Votto; Hideki Matsui; Jim Abbott; Roberto Alomar; Ryne Sandberg; Johnny Bench; Reggie Jackson; Mr. October; Ernie Banks; Kirby Puckett; Craig Biggio; Jeff Bagwell; Vladimir Guerrero; Manny Ramirez; Jim Thome; Ken Griffey Sr.; Andrew McCutchen; Kris Bryant; Anthony Rizzo; Javier Báez; Junior Caminero; Jackson Holliday; James Wood; Wyatt Langford; Pete Crow-Armstrong; Jacob Misiorowski; Kyle Stowers
+
+@9013 C
+Name the greatest athlete of all time
+Michael Jordan; jordan; mj; air jordan; michael jorden
+LeBron James; lebron; king james; bron; lebron james lakers
+Cristiano Ronaldo; ronaldo; cr7; cristiano; ronaldo siuuu
+Lionel Messi; messi; leo messi; lionel; mesi
+Tom Brady; brady; tom bradey; tb12; brady patriots
+Serena Williams; serena; serena williams tennis; serina williams; serena tennis
+Muhammad Ali; ali; cassius clay; the greatest; mohammad ali
+Usain Bolt; bolt; usain; lightning bolt; usain bolt sprinter
+Michael Phelps; phelps; michael phelps swimmer; phelps swimming; micheal phelps
+Simone Biles; biles; simone; simone biles gymnast; simone bile
+Wayne Gretzky; gretzky; the great one; wayne gretsky; gretzky hockey
+Pelé; edson arantes do nascimento; pele brazil; pelee; king pele
+Kobe Bryant; kobe; black mamba; kobe bryant lakers; mamba
+Tiger Woods; tiger; woods; tiger woods golf; tigerwoods
+Babe Ruth; babe; ruth; bambino; babe ruth yankees
+Roger Federer; federer; roger; fedex; roger federer tennis
+Novak Djokovic; djokovic; novak; joker tennis; nole
+Rafael Nadal; nadal; rafa; rafa nadal; rafael nadal tennis
+Shohei Ohtani; ohtani; shohei; shotime; ohtani dodgers
+Diego Maradona; maradona; diego; hand of god; maradonna
+Jackie Robinson; jackie; robinson; number 42; jackie robinson dodgers
+Jesse Owens; owens; jesse; jesse owens 1936; jessie owens
+Steph Curry; steph; curry; stephen curry; chef curry
+Patrick Mahomes; mahomes; pat mahomes; patrick mahomes chiefs; mahommes
+Jim Thorpe; thorpe; jim thorp; james thorpe; jim thorpe olympics
+Bo Jackson; bo; bo knows; bo jackson raiders; bo jakson
+Kareem Abdul-Jabbar; kareem; abdul jabbar; skyhook; kareem lakers
+Lewis Hamilton; hamilton; lewis; lewis hamilton f1; luis hamilton
+Michael Schumacher; schumacher; schumi; michael schumacher f1; shumacher
+Katie Ledecky; ledecky; katie; ledecky swimmer; katie ledeki
+Jerry Rice; rice; jerry rice 49ers; jerry rise; goat wr
+Carl Lewis; carl lewis track; carl louis; king carl; carl lewis olympics
+Mikaela Shiffrin; shiffrin; mikaela; mikaela shifrin; shiffrin skier
+Eliud Kipchoge; kipchoge; eliud; kipchoge marathon; kipchogee
+Lindsey Vonn; vonn; lindsey; lindsay vonn; vonn skier
+Martina Navratilova; navratilova; martina; martina navratilova tennis; navratilova tennis
++ Mike Tyson; Wilt Chamberlain; Bill Russell; Magic Johnson; Larry Bird; Shaquille O'Neal; Kevin Durant; Giannis Antetokounmpo; Nikola Jokic; Victor Wembanyama; Caitlin Clark; Lamine Yamal; Kylian Mbappé; Erling Haaland; Neymar; Zinedine Zidane; Johan Cruyff; Ronaldo Nazário; Ronaldinho; Walter Payton; Jim Brown; Joe Montana; Peyton Manning; Barry Sanders; Hank Aaron; Willie Mays; Ted Williams; Sidney Crosby; Connor McDavid; Alex Ovechkin; Mario Lemieux; Bobby Orr; Gordie Howe; Jack Nicklaus; Arnold Palmer; Annika Sörenstam; Scottie Scheffler; Steffi Graf; Billie Jean King; Venus Williams; Coco Gauff; Carlos Alcaraz; Jannik Sinner; Ayrton Senna; Max Verstappen; Lando Norris; Dale Earnhardt; Richard Petty; Florence Griffith Joyner; Jackie Joyner-Kersee; Allyson Felix; Noah Lyles; Armand Duplantis; Nadia Comăneci; Larisa Latynina; Ilia Malinin; Shaun White; Tony Hawk; Kelly Slater; Sugar Ray Robinson; Manny Pacquiao; Canelo Álvarez; Joe Louis; Rocky Marciano; Ronda Rousey; Georges St-Pierre; Secretariat; Bjørn Dæhlie; Marit Bjørgen; Eric Heiden; Bonnie Blair; Apolo Ohno; Sachin Tendulkar; Virat Kohli; Don Bradman; MS Dhoni; Babe Didrikson Zaharias; Wilma Rudolph; Mia Hamm; Marta; Alex Morgan; Abby Wambach; Diana Taurasi; Ichiro Suzuki; Derek Jeter; Mookie Betts; Aaron Judge; Travis Kelce; Deion Sanders

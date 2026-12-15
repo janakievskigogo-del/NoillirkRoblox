@@ -93,7 +93,9 @@ local TIER_ICONS: { [string]: { string } } = {
 
 local function flavorFor(tierName: string?, scoring: string?, outcome: string?): string
 	local rare = scoring == "Rare"
-	if tierName == TRUE_NAME then
+	if outcome == "offboard" then
+		return "Real answer, just off the board. Kite lift!"
+	elseif tierName == TRUE_NAME then
 		return "#1 answer with 60%+ of the crowd. Ultra-rare — clip it!"
 	elseif tierName == "Sky High" then
 		return if rare
@@ -258,6 +260,7 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 	-- 4. Quoted canonical answer (or prompt/outcome note).
 	local answerDisplay = if picked
 		then `"{picked.text}"`
+		elseif payload.offBoard and payload.canonical then `"{payload.canonical}" · off the board`
 		elseif payload.perkNote then payload.perkNote
 		elseif payload.saved then "Re-Inflate saved your climb!"
 		elseif payload.usedReserve then "Reserve balloon saved your climb!"

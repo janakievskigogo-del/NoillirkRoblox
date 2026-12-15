@@ -1,0 +1,521 @@
+# TikTok / Gen Z, part 3 (1028-1040).
+
+@1028 C
+Name a phone feature you use every day
+Camera; cam; camera app
+Flashlight; torch; flash light
+Alarm; alarm clock; alarms
+Calculator; calc; calculater
+Do Not Disturb; dnd; do not disturb mode; focus mode
+Dark mode; darkmode; night mode
+Face ID; faceid; face unlock
+Screenshot; screenshots; ss
+AirDrop; air drop; airdropping
+Wi-Fi; wifi; wi fi; wify
+Bluetooth; blue tooth; bluetoth
+Timer; timers; stopwatch
+Brightness; screen brightness
+Volume; volume buttons; sound
+Hotspot; hot spot; personal hotspot
+Screen recording; screen record; recording
+Low power mode; battery saver; power saving
+Airplane mode; airplane; flight mode
+Find My; find my iphone; find my phone
+Emoji keyboard; emojis; keyboard
+Notes; notes app; note
+Calendar; calender; calendar app
+Siri; hey siri; voice assistant; google assistant
+Voice memos; voice memo; voice recorder
+Widgets; widget; home screen widgets
+Wallpaper; lock screen; wallpapers
+Photos; gallery; camera roll; pictures
+Maps; google maps; gps; directions
+Weather; weather app
+Clock; world clock; clock app
+Autocorrect; auto correct; spell check
+Portrait mode; portrait; selfie mode
+Control center; control centre
+Shazam; music recognition; song finder
+Translate; google translate; translator
+Live Photos; live photo
++ Nightlight/night shift; Text to speech; Voice to text/dictation; Health app; Screen time; Wallet/apple pay; QR scanner/qr code; Magnifier; Compass; Music; Contacts; Phone calls/calls
+
+@1029 C in:holidays
+Name a holiday that takes over everyone's feed
+Christmas; xmas; christmas day; chrismas
+Halloween; haloween; holloween; spooky season
+Valentine's Day; valentines; valentines day; vday
+Thanksgiving; thanks giving; turkey day
+New Year's; new years; new year; nye; new years eve
+Fourth of July; 4th of july; independence day; july 4th
+Easter; easter sunday
+Mother's Day; mothers day; moms day
+St. Patrick's Day; st patricks day; saint patricks day; st paddys
+Father's Day; fathers day; dads day
+April Fools; april fools day; april fool
+Christmas Eve; xmas eve
+Lunar New Year; chinese new year
+Diwali; divali
+Hanukkah; chanukah; hannukah
+Eid; eid al fitr; eid mubarak
+Earth Day; earth day
+Dia de los Muertos; día de los muertos; day of the dead
+Cinco de Mayo; cinco de mayo
+Star Wars Day; may the fourth; may 4th
+Pi Day; pie day
+Friendsgiving; friends giving
+Juneteenth; june teenth
+Kwanzaa; kwanza
+Galentine's Day; galentines; galentines day
+National Pizza Day; pizza day
+Labor Day; labour day
+Memorial Day; memorial day weekend
+Groundhog Day; ground hog day
+Boxing Day; boxing day sales
+MLK Day; martin luther king day; martin luther king jr day
+Mardi Gras; fat tuesday
+Veterans Day; veterans day
+Presidents' Day; presidents day
+Holi; holi festival
+Rosh Hashanah; rosh hashana
++ Canada Day; Bastille Day; Passover; Yom Kippur; Ramadan; Chinese New Year; National Donut Day; National Pet Day; Leap Day; Columbus Day; Indigenous Peoples' Day; Arbor Day; Flag Day; Grandparents Day; Teacher Appreciation Day; Earth Hour; Christmas in July; New Year's Day
+
+@1030 C
+Name a place teens love to hang out
+The mall; mall; malls; shopping mall
+Target; targett; target run
+Starbucks; starbs; sbux
+A friend's house; friends house; my friends house
+McDonald's; mcdonalds; mickey ds; mcds; maccas
+The park; park; parks
+Movie theater; movies; cinema; theater
+Chick-fil-A; chick fil a; chickfila; cfa
+Five Below; 5 below; five bellow
+The beach; beach; beaches
+Skatepark; skate park
+Bowling alley; bowling
+Arcade; arcades
+Trampoline park; sky zone; urban air
+Dave & Buster's; dave and busters; dnb
+Chipotle; chipotle mexican grill
+Walmart; wal mart
+Sephora; sephora store
+Ulta; ulta beauty
+Library; the library
+Basketball court; court; basketball courts
+Football games; football game; friday night lights
+Gym; working out; workout; lifting; gymm; fitness center
+Ice rink; ice skating rink; ice skating
+Roller rink; roller skating; skating rink
+Mini golf; putt putt; minigolf
+Topgolf; top golf
+Escape room; escape rooms
+Pool; swimming pool; the pool
+Boba shop; boba; bubble tea
+Crumbl; crumbl cookies
+Wingstop; wing stop
+Panera; panera bread
+Discord call; discord; vc
+Wawa; quick trip; gas station
+Sonic; sonic drive in
++ Barnes and Noble/barnes & noble; Costco; Dunkin/dunkin donuts; Taco Bell; Waterpark/water park; Lake; Campground; Church youth group; Laser tag; Go karts; Amusement park/theme park; Diner; Pizza place
+
+@1031 C
+Name something you'd find in a teen's bedroom
+Bed; beds; bunk bed
+LED lights; led strip; leds; led light strips
+Posters; poster; wall posters
+Phone charger; charger; chargers
+TV; television; tv screen
+Gaming console; console; ps5; xbox; gaming setup
+Desk; desks; gaming desk
+Mirror; mirrors; full length mirror
+Clothes on the floor; dirty clothes; laundry pile
+Plushies; stuffed animals; plushie
+Laptop; computer; pc
+Headphones; headset; earbuds
+Speaker; bluetooth speaker; jbl
+Mini fridge; minifridge; fridge
+Fairy lights; string lights
+Candles; candle; scented candles
+Water bottles; stanley; owala; cups
+Shoes; sneakers; shoe collection
+Makeup; skincare; vanity
+Pictures; photos; polaroids; photo wall
+Books; bookshelf; bookcase
+Pillows; pillow; throw pillows
+Blankets; blanket; weighted blanket
+Lamp; lamps; lava lamp
+Snacks; snack stash; candy
+Bean bag; beanbag; bean bag chair
+Trophies; medals; awards
+Ring light; ringlight
+Tapestry; tapestries; wall tapestry
+Record player; vinyl records; records
+Galaxy projector; projector; star projector
+Neon sign; neon light
+Dresser; drawers; chest of drawers
+Closet; closets; wardrobe
+Alarm clock; clock
+Hoodies; hoodie; sweatshirts
++ Plants; Rug; Curtains; Fan; Guitar; Keyboard/piano; Jersey; Flags; Diary/journal; Trash can; Dirty dishes; Sports gear; Backpack; Schoolbooks
+
+@1032 C
+Name something you'd comment on your best friend's post
+Slay; slayy; slayyy
+Cute; so cute; cutie
+Pretty; so pretty; prettyyy
+Ate; ate that; you ate
+Queen; queenn; yas queen
+Gorgeous; gorgeus; gorg
+Stunning; stunnin
+Obsessed; obsessed with this; obsesed
+Iconic; so iconic
+Fire; this is fire; so fire
+Mother; mothering; mother is mothering
+King; kingg; king behavior
+W; big w; dub
+Heart eyes; 😍; heart eyes emoji
+Who is she; who is this; whos that
+Love this; love it; luv this
+Goals; friendship goals; squad goals
+Pookie; my pookie
+Glowing; youre glowing; glow
+Model; model behavior; supermodel
+Beautiful; beautifull; beatiful
+The fit; fit; outfit is fire; fit check
+Need this; i need this; need that outfit
+OMG; oh my gosh; omgg
+Wow; woww; wowww
+Screaming; im screaming; 😭
+Post more; post more pls; more pics
+Angel; angelic; 😇
+Perfect; picture perfect; so perfect
+Bestie; my bestie; besties
+Unreal; unreall; so unreal
+Legend; legendary; a legend
+Printing this; saving this; screenshotting this
+Go off; go offf; go off queen
+Drip; the drip; dripped out
+Sheesh; sheeesh; sheeshh
++ Proud of you; Miss you; The hair; Main character; Elite; Literally me; Twins; Same; Iconic duo; Cuties; Happy birthday
+
+@1033 C
+Name something kids collect in 2026
+Pokemon cards; pokémon cards; pokemon; pokemon tcg
+Labubu; labubus; labubu dolls
+Squishmallows; squishmallow; squishmellows
+Stickers; sticker; sticker books
+LEGO; lego sets; legos
+Sports cards; baseball cards; basketball cards; football cards
+Rocks; stones; crystals
+Sonny Angels; sonny angel
+Jellycats; jellycat; jelly cat; jelly cats; jellycat plush; jellycat bunny
+Needohs; needoh; nee doh
+Funko Pops; funko; funkos
+Hot Wheels; hotwheels; toy cars
+Coins; coin collection
+Shells; seashells; sea shells
+Smiskis; smiski; smiski figures; smisky; smiskie; smiski toys; glow in the dark smiski
+Beyblades; beyblade; beyblade x
+Plushies; stuffed animals; plush
+Keychains; keychain; bag charms
+Yu-Gi-Oh cards; yugioh; yu gi oh
+One Piece cards; one piece tcg
+Lorcana cards; lorcana; disney lorcana
+Slime; slimes; fluffy slime; butter slime; slime collection; slyme
+Sneakers; shoes; jordans
+Stanley cups; stanley
+Hello Kitty; sanrio; sanrio stuff
+Friendship bracelets; bracelets
+Mini Brands; zuru mini brands
+Fidget toys; fidgets
+Barbies; barbie; dolls
+American Girl dolls; american girl
+Stamps; stamp collection
+Pins; enamel pins
+Owala bottles; owala; owalas
+Bakugan; bakugans
+Comics; comic books; manga
+Roblox limiteds; limiteds; roblox items
++ Gacha toys/gacha; Blind boxes/blind box; Squishies; Trolls; Tamagotchi; Pop Mart figures/pop mart; Fortnite skins; Bottle caps; Feathers; Leaves; Marbles; Trading cards; Gel pens; Erasers
+
+@1034 C
+Name something people say at the start of a video
+Hey guys; hey guyss; hey yall
+What's up guys; whats up; wassup guys; sup guys
+Welcome back; welcome back guys; welcome back to the channel
+Hi; hii; hiii
+Hello; hellooo; hello everyone
+Yo; yoo; yo yo yo; yooo; yo guys; yo chat; yo what up
+Hey chat; chat; whats up chat
+Good morning; gm; good morning guys
+POV; pov videos; point of view
+Storytime; story time
+So; sooo; so basically
+Okay so; ok so; okay so basically
+Welcome to my channel; welcome to my channel guys
+Like and subscribe; subscribe; dont forget to subscribe; smash that like button
+GRWM; get ready with me
+Wait for it; waitt for it
+Watch till the end; watch until the end; watch to the end
+Part 2; part two; pt 2
+Day 1 of; day one of; day 1
+Let me tell you; lemme tell you
+What is up; what is up guys
+Hey everybody; hey everyone
+It's your boy; its ya boy; its your girl
+Rise and shine; rise n shine
+Guess what; guess what happened
+You won't believe this; you wont believe; you wont believe this
+Listen; listen up
+Breaking news; breakin news
+Hey YouTube; hey youtube whats up
+Ladies and gentlemen; ladies and gents
+Good evening; evening everyone
+Before we start; before we begin
+Today we are; today were going to; today we're
+Hi I'm; my name is; hi im
+Hey besties; hi besties
+Back with another video; another video
++ Greetings; Howdy; Bonjour; Hola; Wassup fam; Welcome welcome; What up gamers/hey gamers; Long time no see; Quick video; No intro
+
+@1035 C
+Name something people bought just because TikTok made them
+Stanley cup; stanley; stanleys
+Owala; owala bottle; owalas
+Labubu; labubus; labubu doll
+Dubai chocolate; dubai chocolate bar; pistachio chocolate
+Crocs; crocs charms; jibbitz
+Lip gloss; lip oil; lip balm; rhode
+Sol de Janeiro; sol de janeiro perfume; body mist
+Belt bag; lululemon belt bag; fanny pack
+Leggings; lululemon leggings; flare leggings
+Pimple patches; pimple patch; acne patches
+Ninja Creami; creami; protein ice cream
+Air fryer; airfryer
+Sunset lamp; sunset light
+LED lights; led strip; leds
+Skincare fridge; mini fridge; makeup fridge
+Squishmallows; squishmallow
+Needoh; nee doh; needohs
+Freeze-dried candy; freeze dried candy; freeze dried skittles
+Feastables; mrbeast bars; mrbeast chocolate
+Takis; taki; takis chips
+Hot honey; hot honey chicken
+Crumbl cookies; crumbl; crumble cookies
+Mochi; little moons; mochi ice cream
+Skincare; bubble skincare; glow recipe
+Ugg slippers; uggs; ugg tasman; tasmans
+Hair oil; hair mask; hair products
+Claw clips; claw clip; hair clips
+Phone charms; charms; phone charm
+Shein clothes; shein haul; shein
+Trader Joe's tote bag; trader joes bag; mini tote
+Pickle stuff; pickles; pickle candy
+Cucumber salad; cucumbers; cucumber
+Jellycat; jellycats
+Sonny Angels; sonny angel
+Pokemon cards; pokémon cards; booster packs
+Matcha; matcha latte; iced matcha
++ Owala lid; Ring light; Heatless curlers; Gua sha; Lip stain; Perfume; Bubble tea kit; Prime drinks; Lunchly; Cloud slippers; Hair wax stick; Waterproof mascara; Spicy noodles/buldak; Lululemon; Squishy
+
+@1036 C
+Name a pose people do in pictures
+Peace sign; peace; ✌️; peace sign pose
+Thumbs up; thumbs up pose; 👍
+Hand on hip; hands on hips; hip pose
+Smile; smiling; big smile; cheese
+Mirror selfie; mirror pic; mirror pose
+Duck face; duckface; duck lips
+Flexing; flex; muscle pose; showing muscles
+Heart hands; heart hand; 🫶
+Finger heart; k heart; korean heart
+Jumping; jump shot; mid air
+Sitting; sitting down; crisscross
+Leaning; leaning on a wall; leaning pose
+Candid; looking away; looking off
+Covering your face; hiding face; face covered by phone
+Tongue out; sticking tongue out; 😛
+Wink; winking; 😉
+Pout; pouting; pouty lips
+Bunny ears; giving bunny ears
+Shaka; hang loose; shaka sign
+Rock on; rock sign; rock and roll hands
+Dab; dabbing; the dab
+L on forehead; loser sign; the l
+W hands; w sign
+6 7 hands; 67 pose; six seven hands
+Pointing at the camera; pointing; finger point
+Chin on hand; chin rest; hand on chin
+Back to back; back to back pose
+Hugging; group hug; hug
+Piggyback; piggy back ride
+Superhero pose; power pose
+Arms crossed; crossed arms; cross arms
+Foot pop; one leg up; leg pop
+Squatting; squat; crouching
+Salute; saluting
+Over the shoulder; looking over shoulder
+Mid laugh; laughing; fake laugh
++ Hands in pockets; Sunglasses down; Walking pose; Hair flip; Kneeling; Lying down; Jazz hands; Thinking pose; Shrug
+
+@1037 C
+Name a K-pop group or idol
+BTS; bangtan; bangtan boys; beyond the scene
+BLACKPINK; black pink; blackpinkk
+Stray Kids; skz; straykids
+TWICE; twice kpop
+Jungkook; jung kook; jeon jungkook
+Rosé; rose; roseanne park
+Lisa; lalisa; lisa manoban
+Jennie; jennie kim
+NewJeans; new jeans; newjean
+SEVENTEEN; svt; 17
+aespa; espa; aespa kpop
+ENHYPEN; enhyphen
+TXT; tomorrow x together
+ATEEZ; ateez kpop
+IVE; ive kpop
+LE SSERAFIM; lesserafim; le serafim
+ITZY; itzy kpop
+Jimin; park jimin
+V; taehyung; kim taehyung
+Jisoo; kim jisoo
+Suga; agust d; yoongi
+Jin; seokjin; kim seokjin
+RM; namjoon; kim namjoon
+J-Hope; jhope; hoseok
+BABYMONSTER; baby monster; babymonsters
+ILLIT; illit kpop
+KATSEYE; kats eye; cats eye
+RIIZE; riize kpop
+NCT; nct 127; nct dream
+EXO; exo kpop
+Red Velvet; redvelvet
+i-dle; gidle; g i dle; (g)i-dle
+BIGBANG; big bang
+Girls' Generation; snsd; girls generation
+HUNTR/X; huntrix; huntr x
+Saja Boys; saja boy; sajaboys
++ ZEROBASEONE/zb1; NMIXX; TREASURE; MAMAMOO; SHINee; MONSTA X; Hearts2Hearts; CORTIS; ALLDAY PROJECT; Kep1er; Super Junior; Taeyang; G-Dragon/gd; IU; Psy; Felix; Hyunjin; Bang Chan; Wonyoung; Karina; Winter; Hanni; Minji
+
+@1038 C
+Name something you'd text to wake up a dead group chat
+Guys; guyss; guysss
+Hello; hellooo; hello??
+Chat; chatt; chat??
+Dead chat; chat is dead; rip chat
+Anyone; anyone there; anybody
+Yo; yoo; yooo
+Bro; broo; brooo
+Wake up; wake upp; wakey wakey
+Hey; heyy; heyyy
+@everyone; everyone; ping everyone
+Help; help me; heeelp
+Emergency; emergancy; urgent
+Guess what; guess what happened
+Tea; i have tea; spill the tea
+Storytime; story time
+Who's online; whos online; whos up
+Bored; im bored; so bored
+Meme; memes; sending a meme
+Quick question; question; i have a question
+Wyd; what are you doing; whatcha doing
+Sup; wassup; whats up
+Is anyone alive; anybody alive
+Ping; ping ping
+Skull emoji; 💀; skull
+Crying emoji; 😭; crying
+Question mark; question marks
+Good morning; gm; good mornin
+Anyone wanna play; wanna play; who wants to play
+Poll; making a poll; vote
+Did you see that; did u see that; did you see this
+What's the plan; plans; whats the plan
+Homework help; homework; what was the homework
+Important news; important; big news
+Rate my fit; fit check; rate my outfit
+Hi; hii; hiii
+Let's yap; yap session; lets yap
++ Knock knock; Hellooo anybody; Earth to chat; Roll call; Fun fact; Hot take; Would you rather; Game night; Movie night; Birthday reminder
+
+@1039 C
+Name something you'd see at a concert
+Lights; stage lights; light show
+Phone flashlights; phones; phone lights; flashlights
+Crowd; crowds; fans
+Stage; the stage; big stage
+Merch; merchandise; merch table; band shirts
+Singer; the singer; artist; performer
+Friendship bracelets; bracelets
+Signs; posters; fan signs
+Glow sticks; glowsticks
+Confetti; confetti cannon
+Fireworks; pyrotechnics; pyro
+Big screens; screens; jumbotron
+Security; security guards; bouncers
+Band; the band; musicians
+Microphone; mic; mics
+Dancers; backup dancers
+Speakers; sound system; loud music
+Tickets; ticket; wristbands
+Light-up wristbands; led wristbands; xylobands
+Water bottles; water
+Food stands; concessions; food
+Long lines; lines; bathroom line
+Concert outfits; outfits; cowboy hats
+Glitter; face glitter
+Smoke machine; fog machine; smoke
+Opening act; opener
+Encore; encores
+Guitar; guitars; electric guitar
+Drums; drum set; drummer
+Mosh pit; moshing
+Earplugs; ear plugs
+Beach balls; balloons
+Parents; moms; dads
+Lasers; laser lights
+Seats; nosebleeds; floor seats
+Parking lot; parking; traffic
++ Streamers; Bubbles; Projections; Piano; DJ; Hats; Cameras; Fan cams; Sold out sign; Barricade
+
+@1040 C
+Name an excuse for not answering a text
+My phone died; phone died; dead phone; battery died
+I was asleep; asleep; was sleeping; fell asleep
+Didn't see it; didnt see it; never saw it
+I was busy; busy; was busy
+I was in class; in class; school
+Phone got taken away; phone was taken away; mom took my phone
+I was at practice; practice; sports practice
+I was eating; eating dinner; dinner
+Do Not Disturb; dnd; phone on silent; silent mode
+I forgot; forgot; forgot to reply
+I was in the shower; shower; showering
+No service; no signal; bad service
+No wifi; wifi was down; wifi down
+I was gaming; playing games; was playing fortnite
+I got grounded; grounded; got grounded
+Forgot to hit send; typed it but didnt send; didnt send
+Notifications were off; notifications off; muted
+I was at church; church
+Family time; with my family; family stuff
+I was driving; driving
+I was at the movies; movies; at a movie
+My phone was charging; charging; on the charger
+I was doing homework; homework; doing homework
+Didn't know what to say; didnt know what to say
+Left my phone at home; left my phone; forgot my phone
+I was at work; work; job
+I was at the gym; gym; working out
+Broken phone; phone was broken; cracked screen
+Thought I replied; i thought i answered; thought i texted back
+I was watching a show; watching netflix; netflix
+Opened it by accident; accidentally opened it; left on read
+I was at a game; at a game; at the game
+I was babysitting; babysitting
+I was walking the dog; walking the dog
+I was on a call; on the phone; facetime
+Lost my phone; lost phone; cant find my phone
++ Bad battery; Phone was on airplane mode/airplane mode; I was at a sleepover; I was at a party; I was at the dentist; I was at the doctor; I was at the store; Phone was in my bag; I was in the car; My mom had my phone

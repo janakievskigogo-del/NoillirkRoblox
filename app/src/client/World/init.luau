@@ -1,5 +1,6 @@
 --!strict
 
+local GuiService = game:GetService("GuiService")
 local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
 local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
 local Screen = require(script.Parent.Screen)
@@ -64,6 +65,7 @@ local CLIMB_FOR_LEVEL = { 20, 45, 80, 150, 170 }
 
 local World = {}
 World.altitudeToPixels = Bands.altitudeToPixels
+World.restPixels = Bands.restPixels
 World.climbDuration = climbDuration
 World.glide = glide
 
@@ -81,8 +83,8 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		camera,
 		{ Name = "WorldTrack", Size = UDim2.fromScale(1, 0), AnchorPoint = Vector2.new(0, 1) }
 	)
-	local planeLayer = Screen.frame(camera, { Name = "Planes", Size = UDim2.fromScale(1, 1) })
-	local planes = Planes.create(planeLayer)
+	-- The upper sky's airliners fly in Scenery's Airliners layer (between the cloud sea and the cliffs).
+	local planes = Planes.create(scenery.airliners)
 	local weatherLayer = Screen.frame(world, { Name = "Weather", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
 	local weather = Weather.create(weatherLayer)
 	-- Layer order: scenery (1) < weather and any sky takeover (2) < Jet Stream+ cloud stream (3)
@@ -142,12 +144,44 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		sparks[i] = spark
 	end
 	local burstTime = math.huge
+	-- Zone callout: the new biome's name fades in top-left (below the Roblox top bar and the HUD row)
+	-- for ~2 s whenever a live ascent crosses into it.
+	local callout = Screen.label(world, "", {
+		Name = "ZoneCallout",
+		AnchorPoint = Vector2.new(0, 0),
+		AutomaticSize = Enum.AutomaticSize.X,
+		Size = UDim2.fromOffset(0, 22),
+		TextScaled = false,
+		TextSize = 22,
+		Font = Theme.Title,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextColor3 = Color3.new(1, 1, 1),
+		TextStrokeColor3 = Color3.fromHex("#16192E"),
+		TextTransparency = 1,
+		TextStrokeTransparency = 1,
+		Visible = false,
+		ZIndex = 6,
+	})
+	local CALLOUT_IN, CALLOUT_HOLD, CALLOUT_OUT = 0.35, 1.7, 0.6
+	local calloutTime = math.huge
 	local gates = Gates.create(track, FLOOR_PADDING)
 
 	-- Ascent state: one delta-time glide per climb in track-pixel space (so the scroll speed is exactly
 	-- the glide profile at every altitude), advanced inside the single RenderStepped loop.
 	local target = 0
 	local fromPixels, toPixels, climbElapsed, climbTime = 0, 0, 0, 0
+	-- The camera glides between resting views (Bands.restPixels: never inside the cloud ribbon), while the
+	-- altitude readout counts the true metres from the climb's origin to its target over the same glide.
+	local climbOrigin, trueFromPixels, trueToPixels = 0, 0, 0
+	local function readout(pixels: number, eased: number): number
+		local span = toPixels - fromPixels
+		if math.abs(span) < 1e-6 then
+			return climbOrigin + (target - climbOrigin) * eased
+		end
+		return Bands.pixelsToAltitude(
+			trueFromPixels + (pixels - fromPixels) / span * (trueToPixels - trueFromPixels)
+		)
+	end
 	local climbing = false
 	local gateCrossing = false
 	local ascentAt: number? = nil
@@ -172,26 +206,33 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			-- Negative elapsed = beat 1 (mascot gliding to center): the world holds perfectly still.
 			local u = math.clamp(climbElapsed / math.max(climbTime, 0.001), 0, 1)
 			local rising = toPixels >= fromPixels
-			pixels = fromPixels + (toPixels - fromPixels) * (if rising then glide(u) else u * u * (3 - 2 * u))
-			currentAltitude.Value = Bands.pixelsToAltitude(pixels)
+			local eased = if rising then glide(u) else u * u * (3 - 2 * u)
+			pixels = fromPixels + (toPixels - fromPixels) * eased
+			currentAltitude.Value = readout(pixels, eased)
 			if rising and climbElapsed > 0 then
 				envelope = if u < 0.06 then u / 0.06 elseif u > 0.82 then (1 - u) / 0.18 else 1
 			end
 			if u >= 1 then
 				climbing = false
 				currentAltitude.Value = target
-				pixels = Bands.altitudeToPixels(target)
+				pixels = Bands.restPixels(target)
 			end
 		end
 		intensity += (envelope - intensity) * (1 - math.exp(-dt * 10))
 		local altitude = currentAltitude.Value
-		pixels = pixels or Bands.altitudeToPixels(altitude)
+		pixels = pixels or Bands.restPixels(altitude)
 		track.Position = UDim2.fromOffset(0, FLOOR_PADDING + pixels)
 		local index = Bands.index(altitude)
 		local summit = altitude >= Config.MaxAltitude
 		if summit ~= atSummit or index ~= bandIndex then
 			bandIndex = index
 			bandLabel.Text = if summit then "Moon Gate" else Bands.list[index].name
+			if climbing and gateCrossing and altitude > previous then
+				callout.Text = string.upper(bandLabel.Text)
+				local inset = GuiService:GetGuiInset()
+				callout.Position = UDim2.fromOffset(math.max(inset.X, 12) + 4, inset.Y + 56)
+				calloutTime = 0
+			end
 			atSummit = summit
 			if summit and previous < Config.MaxAltitude and gateCrossing and not reduced then
 				burstTime = 0
@@ -217,6 +258,16 @@ function World.create(parent: Instance, render: (number, number, number, number,
 				spark.Rotation = i * 31 + burstTime * 90
 				spark.BackgroundTransparency = math.min(1, burstTime / 2.5)
 			end
+		end
+		if calloutTime < CALLOUT_IN + CALLOUT_HOLD + CALLOUT_OUT then
+			calloutTime += dt
+			local alpha = if reduced
+				then (if calloutTime < CALLOUT_IN + CALLOUT_HOLD + CALLOUT_OUT then 1 else 0)
+				else math.min(calloutTime / CALLOUT_IN, (CALLOUT_IN + CALLOUT_HOLD + CALLOUT_OUT - calloutTime) / CALLOUT_OUT, 1)
+			alpha = math.clamp(alpha, 0, 1)
+			callout.Visible = alpha > 0
+			callout.TextTransparency = 1 - alpha
+			callout.TextStrokeTransparency = 1 - alpha * 0.6
 		end
 		center += (centerTarget - center) * (if reduced then 1 else 1 - math.exp(-dt * 9))
 		-- The mascot's climb pose follows the tier's rush, not metres per second (which grow with height).
@@ -255,7 +306,7 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		climbing = false
 		gateCrossing = false
 		currentAltitude.Value = target
-		gates.seek(Bands.altitudeToPixels(target))
+		gates.seek(Bands.restPixels(target))
 		intensity = 0
 		strikes.update(0, 0)
 	end
@@ -282,6 +333,8 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			for _, spark in sparks do
 				spark.Visible = false
 			end
+			calloutTime = math.huge
+			callout.Visible = false
 			dimFrom, dimTo, dimElapsed = 1, 1, 0
 			backdrop.BackgroundTransparency = 1
 			backdrop.Visible = false
@@ -314,13 +367,14 @@ function World.create(parent: Instance, render: (number, number, number, number,
 				settle()
 				return
 			end
-			fromPixels = Bands.altitudeToPixels(origin)
-			toPixels = Bands.altitudeToPixels(value)
+			fromPixels = Bands.restPixels(origin)
+			toPixels = Bands.restPixels(value)
+			climbOrigin, trueFromPixels, trueToPixels = origin, Bands.altitudeToPixels(origin), Bands.altitudeToPixels(value)
 			climbElapsed = age
 			if startsAt and gain > 0 then
 				local u = math.clamp(age / climbTime, 0, 1)
 				local livePixels = fromPixels + (toPixels - fromPixels) * glide(u)
-				currentAltitude.Value = Bands.pixelsToAltitude(livePixels)
+				currentAltitude.Value = readout(livePixels, glide(u))
 				gates.seek(livePixels)
 				previous = currentAltitude.Value
 				intensity = math.max(0, math.min(u / 0.06, (1 - u) / 0.18, 1))
@@ -338,7 +392,7 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			target, ascentAt = currentAltitude.Value, nil
 			climbing, intensity, level = false, 0, 0
 			gateCrossing = false
-			gates.seek(Bands.altitudeToPixels(target))
+			gates.seek(Bands.restPixels(target))
 			rushLayer.Visible = false
 			strikes.update(0, 0)
 		end,

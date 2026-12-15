@@ -1,0 +1,55 @@
+# Shared hand aliases: "Answer; alias; alias". Merged into every board answer whose text normalizes
+# the same way (after its own aliases). Aliases that collide with another answer on a board are skipped.
+
+# Interjections and chat words
+Yo; yoo; yooo; yoooo; yo yo; yo bro; ayo; yoyo; yo yo yo
+Hi; hii; hiii; hai; hiya; hi there; hello there; hi guys; hey hi
+Hey; heyy; heyyy; heya; hey there; hey guys; heyo; ey
+Hello; hellooo; helo; hellow; hello there; ello; hullo
+Bro; broo; brooo; bruv; brah; broski; brother
+Bruh; bruhh; bruhhh; bruhhhh; bruh moment; brugh; bru
+What; whatt; whaat; wut; wat; whaaat; wht
+Huh; huhh; huhhh; hah; hmm; huuh; huh what
+Wow; woww; wowww; wowie; woah; whoa; wooow; wow wow
+OMG; omgg; omggg; oh my gosh; oh em gee; omigosh; o m g
+Dang; dangg; daaang; dang it; darn; dagnabbit
+Yes; yess; yesss; yas; yass; yea; yeah; ya
+No; noo; nooo; nope; nah; naw; no way
+Ew; eww; ewww; ewwww; ewie; gross; yuck; eugh
+Oh no; oh noo; oh nooo; oh noes; ohno; o no; ohh no; oh no no no
+Nooo; noooo; nooooo; no no no; noo; nuh uh
+Mhm; mhmm; mmhm; mm hmm; uh huh; mmm hmm
+Yuh; yuhh; yuhhh; yuhh yuh; yah; yuhhh yuh
+Meh; mehh; mehhh; eh; ehh; meh whatever; bleh
+Slay; slayy; slayyy; slayed; slaaay; slay queen; slayin
+W; dub; big w; huge w; massive w; dubs; w w
+L; big l; huge l; massive l; took an l; ls
+Sus; suss; so sus; sussy; suspicious; kinda sus; sussy baka
+Based; basedd; so based; based af; thats based; very based
+Guys; guyss; guysss; you guys; yall; everyone
+Chat; chatt; chat chat; chattt; hey chat; chat pls
+Help; heelp; heeelp; halp; help me; help pls; send help
+Ping; pinging; ping ping; pinged; ping all; pingg
+Poll; polls; poll time; vote; quick poll; pole
+Crowd; crowds; the crowd; crowded; fans in the crowd; crowd of people; audience
+Notes; notes app; note; my notes; apple notes; google keep
+Dawg; dawgg; dog; dogg; dawggg; my dawg; big dawg
+Jisoo; kim jisoo; jisoo blackpink; jisu; jisooo; ji soo
+Who did this; who did this to you; who did that; who did dis; who did this??; who made this
+The mall; mall; malls; shopping mall; the mallll; mal; mall trip; shopping center
+The park; park; parks; the playground; playground; park trip; local park; parkk
+The beach; beach; beaches; beach day; the beech; beachh; ocean; shore
+Mess; hot mess; a mess; messy; mess up; such a mess; total mess
+Slack; slack app; slack chat; slak; slackk; slack messages
+Bro what; bro whatt; bruh what; bro wut; bro wat; brooo what
+
+# Common board answers across topics
+Pizza; piza; pizzaa; pizza pie; pizzas; pitza; pizzza; peetza
+Roblox; roblocks; roblux; rblx; roblox game; robloxx; roblos
+Minecraft; mc; mine craft; minecraf; minecrat; minecraft game; mincraft
+Fortnite; fortnight; fn; fort nite; fortnit; fourtnite; fortnite game
+MrBeast; mr beast; mr. beast; mrbeest; jimmy donaldson; mister beast; beast
+TikTok; tik tok; tic toc; tiktoc; tick tock; tt; tiktok app
+YouTube; yt; you tube; utube; youtub; youtube app
+Dog; doggo; doggy; doggie; dawg; pup; puppy dog; dogg; dogz; doge
+Cat; kitty; kitty cat; kitten cat; catt; catz; kat; meow

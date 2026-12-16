@@ -113,7 +113,21 @@ local function addCard(id: string, mascot: string, emote: string?)
 	card.Size, card.Parent = UDim2.fromOffset(92, 96), host
 	local viewport = Preview.addMascotTile(card, host, mascot, emote)
 	assert(viewport.ClipsDescendants and not viewport.Interactable and not viewport.Active)
-	assert(viewport.Position.Y.Offset == 17 and viewport.Position.Y.Offset + viewport.Size.Y.Offset == 62)
+	-- Pet cards are just the portrait and the name; emote cards keep their price line under the art.
+	local top, bottom = 17, 62
+	if not emote then
+		local tile = Preview.PetTile
+		top, bottom = tile.top, tile.top + tile.height
+		assert(
+			top >= 8 and tile.nameTop >= bottom and tile.nameTop + 16 <= 96 - 6,
+			id .. " pet card rows fit"
+		)
+		local above, below = top - 4, 96 - (tile.nameTop + 16)
+		assert(math.abs(above - below) <= 1, id .. " pet portrait and name sit centred below the rarity line")
+	end
+	assert(
+		viewport.Position.Y.Offset == top and viewport.Position.Y.Offset + viewport.Size.Y.Offset == bottom
+	)
 	local root = assert(viewport:FindFirstChildWhichIsA("Frame"))
 	if emote then
 		local content = assert(root:FindFirstChildWhichIsA("Frame"))
@@ -159,7 +173,10 @@ for sample = 0, 2 do
 			math.max(fill.X, fill.Y) >= 0.6 and math.max(fill.X, fill.Y) <= 0.85,
 			id .. " fills 60–85% on its dominant axis"
 		)
-		assert(((min + max) / 2 - size / 2).Magnitude <= 2, id .. " is centered in its art box")
+		-- 2 px for a 45 px art box. The sway rotates the portrait, which moves its outline's centre in
+		-- proportion to the art's size, so taller boxes (pet cards) get the same share of their height.
+		local tolerance = 2 * math.max(1, size.Y / 45)
+		assert(((min + max) / 2 - size / 2).Magnitude <= tolerance, id .. " is centered in its art box")
 	end
 end
 Screen.reduceMotion = true

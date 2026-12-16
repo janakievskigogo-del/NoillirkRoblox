@@ -6,6 +6,7 @@
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
+local TextService = game:GetService("TextService")
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local Catalog = require(Shared.Catalog)
 local Perks = require(Shared.Perks)
@@ -90,6 +91,12 @@ local PRISMATIC_COLORS = ColorSequence.new({
 	ColorSequenceKeypoint.new(0.5, Color3.fromHex("#EC4899")),
 	ColorSequenceKeypoint.new(1, Color3.fromHex("#38BDF8")),
 })
+-- The reward callout under SHOP: white and gold pixel type with a dark outline.
+local FEATHER_RATE = "1m CLIMBED = +1 FEATHER"
+local FEATHER_RATE_RICH = `<font color="#FFFDF7">1m CLIMBED =</font> <font color="#FACC15">+1 FEATHER</font>`
+local CALLOUT_OUTLINE = Color3.fromHex("#0B1220")
+-- What the detail panel's tag says for items without a rarity, by kind (Skin matches the BALLOONS tab).
+local KIND_TAGS: { [string]: string } = { Skin = "BALLOON", Theme = "THEME", Boost = "BOOST" }
 
 -- Emote definitions by id, so a quick-bar slot can colour its rarity accent line.
 local emoteById: { [string]: any } = {}
@@ -262,6 +269,58 @@ local function accentBar(parent: GuiObject, zIndex: number): Frame
 	})
 end
 
+-- Largest text size from `largest` down to `smallest` that keeps `text` on one line within `width`.
+local function fittedSize(
+	text: string,
+	font: Enum.Font,
+	largest: number,
+	smallest: number,
+	width: number
+): number
+	local size = largest
+	while
+		size > smallest and TextService:GetTextSize(text, size, font, Vector2.new(10000, 10000)).X > width
+	do
+		size -= 1
+	end
+	return size
+end
+
+-- A detail-panel text line at a fixed size: it wraps inside the panel and grows to fit its text, so the
+-- column below it moves down instead of the text shrinking or clipping.
+local function panelText(parent: Instance, order: number, props: { [string]: any }): TextLabel
+	local values: { [string]: any } = {
+		Parent = parent,
+		LayoutOrder = order,
+		Size = UDim2.fromScale(1, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		Font = Theme.BodyBold,
+		TextColor3 = Theme.InkOnDark,
+		TextScaled = false,
+		TextWrapped = true,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextYAlignment = Enum.TextYAlignment.Top,
+	}
+	for key, value in props do
+		values[key] = value
+	end
+	return Ui.text(values)
+end
+
+-- A vertical run of detail-panel rows that sizes itself to its content.
+local function panelGroup(parent: Instance, name: string, order: number, gap: number): Frame
+	local frame = Screen.frame(parent, {
+		Name = name,
+		LayoutOrder = order,
+		Size = UDim2.fromScale(1, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+	})
+	local list = Ui.list(Enum.FillDirection.Vertical, gap, Enum.HorizontalAlignment.Left) :: UIListLayout
+	list.VerticalAlignment = Enum.VerticalAlignment.Top
+	list.Parent = frame
+	return frame
+end
+
 function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	hideBehind = hide or hideBehind
 	holder = Screen.frame(parent, {
@@ -292,15 +351,29 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		ZIndex = hudZ,
 	})
 	title.TextStrokeTransparency = 0.4
-	local subtitle = Screen.label(holder, "EVERY METRE CLIMBED EARNS A FEATHER", {
+	-- One line, sized in layout() to the room between BACK and the Feathers pill (or the full width on
+	-- narrow screens, where it drops under that row).
+	local subtitle = Ui.text({
+		Name = "FeatherRate",
+		Parent = holder,
 		AnchorPoint = Vector2.new(0.5, 0),
-		Size = UDim2.fromOffset(300, 16),
-		Font = Theme.Mono,
-		TextColor3 = Color3.new(1, 1, 1),
-		MaxTextSize = 12,
+		Size = UDim2.fromOffset(300, 20),
+		Font = Theme.Title,
+		RichText = true,
+		Text = FEATHER_RATE_RICH,
+		TextColor3 = Color3.fromHex("#FFFDF7"),
+		TextScaled = false,
+		TextWrapped = false,
+		TextSize = 16,
 		ZIndex = hudZ,
 	})
-	subtitle.TextStrokeTransparency = 0.4
+	Ui.make("UIStroke", {
+		Color = CALLOUT_OUTLINE,
+		Thickness = 2,
+		ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual,
+		LineJoinMode = Enum.LineJoinMode.Miter,
+		Parent = subtitle,
+	})
 	local pill = Screen.panel(
 		holder,
 		{ AnchorPoint = Vector2.new(1, 0), BackgroundColor3 = Theme.LobbyNavy, ZIndex = hudZ },
@@ -334,7 +407,8 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		{ Size = UDim2.fromScale(1, 1) }
 	)
 
-	-- Right panel.
+	-- Right panel: a top-down column of rows at fixed text sizes picked from the panel's width
+	-- (fitPanel), each wrapping to its own height; rows with nothing to say collapse out of the column.
 	local panel = Screen.panel(
 		holder,
 		{ Name = "Details", BackgroundColor3 = Theme.LobbyNavy, ZIndex = hudZ },
@@ -346,74 +420,88 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	panelGradient.Color = PRISMATIC_COLORS
 	panelGradient.Enabled = false
 	panelGradient.Parent = panelAccent
-	Screen.stack(panelScroll, 10, 8)
-	local rarityLabel = Screen.label(panelScroll, "", {
-		Size = UDim2.new(1, 0, 0, 16),
+	Screen.stack(panelScroll, 14, 14)
+	local panelPadding = panelScroll:FindFirstChildOfClass("UIPadding") :: UIPadding
+
+	-- Rarity pill and name.
+	local header = panelGroup(panelScroll, "Header", 1, 6)
+	local rarityPill = Screen.frame(header, {
+		Name = "RarityPill",
+		LayoutOrder = 1,
+		Size = UDim2.fromOffset(0, 22),
+		AutomaticSize = Enum.AutomaticSize.X,
+		BackgroundTransparency = 0.82,
+	})
+	Ui.corner(11).Parent = rarityPill
+	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 9), Parent = rarityPill })
+	local rarityLabel = Ui.text({
+		Name = "Rarity",
+		Parent = rarityPill,
+		Size = UDim2.fromScale(0, 1),
+		AutomaticSize = Enum.AutomaticSize.X,
 		Font = Theme.Mono,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		MaxTextSize = 13,
+		TextScaled = false,
+		TextWrapped = false,
+		TextSize = 12,
 	})
-	local nameLabel = Screen.label(panelScroll, "", {
-		Size = UDim2.new(1, 0, 0, 30),
-		Font = Theme.Title,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextColor3 = Color3.new(1, 1, 1),
-		MaxTextSize = 24,
-	})
-	local blurbLabel = Screen.label(panelScroll, "", {
-		Size = UDim2.new(1, 0, 0, 44),
-		TextWrapped = true,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextYAlignment = Enum.TextYAlignment.Top,
-		TextColor3 = Theme.MutedOnDark,
-		MaxTextSize = 15,
-	})
-	local perkTitle = Screen.label(panelScroll, "", {
-		Name = "PerkTitle",
-		Size = UDim2.new(1, 0, 0, 16),
-		Font = Theme.BodyBold,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextColor3 = Theme.Gold,
-		MaxTextSize = 14,
-	})
-	local perkLabel = Screen.label(panelScroll, "", {
-		Name = "Perk",
-		Size = UDim2.new(1, 0, 0, 42),
-		TextWrapped = true,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextYAlignment = Enum.TextYAlignment.Top,
-		TextColor3 = Theme.InkOnDark,
-		MaxTextSize = 13,
-	})
-	local rankedLabel = Screen.label(panelScroll, Perks.RANKED_NOTE, {
-		Name = "RankedNote",
-		Size = UDim2.new(1, 0, 0, 14),
-		Font = Theme.Mono,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextColor3 = Theme.MutedOnDark,
-		MaxTextSize = 11,
-	})
+	local nameLabel =
+		panelText(header, 2, { Name = "ItemName", Font = Theme.Title, TextColor3 = Color3.new(1, 1, 1) })
+	-- Item description: emotes and boosts only (a mascot's perk below says what it does).
+	local blurbLabel = panelText(panelScroll, 2, { Name = "Blurb", TextColor3 = Theme.MutedOnDark })
+	-- The tier perk: its name, then what it does.
+	local perkGroup = panelGroup(panelScroll, "PerkInfo", 3, 4)
+	local perkTitle = panelText(perkGroup, 1, { Name = "PerkTitle", TextColor3 = Theme.Gold })
+	local perkLabel = panelText(perkGroup, 2, { Name = "Perk" })
+	-- Equip / buy, and how many Feathers are still missing.
+	local actionGroup = panelGroup(panelScroll, "ActionRow", 4, 6)
 	local actionButton = Screen.button(
-		panelScroll,
+		actionGroup,
 		"",
 		function() end,
-		{ Size = UDim2.new(1, 0, 0, 48), Font = Theme.Title }
+		{ Name = "Action", LayoutOrder = 1, Size = UDim2.new(1, 0, 0, 46), Font = Theme.Title }
 	)
-	local need = Screen.label(panelScroll, "", {
-		Size = UDim2.new(1, 0, 0, 16),
-		Font = Theme.Mono,
-		TextColor3 = Theme.Coral,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		MaxTextSize = 12,
-	})
-	local extraTitle = Screen.label(panelScroll, "", {
-		Size = UDim2.new(1, 0, 0, 16),
-		Font = Theme.Mono,
-		TextColor3 = Theme.LobbyCyan,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		MaxTextSize = 12,
-	})
-	local extra = Screen.frame(panelScroll, { Name = "Extra", Size = UDim2.new(1, 0, 0, 120) })
+	local actionPad = 10
+	Ui.make(
+		"UIPadding",
+		{ PaddingLeft = UDim.new(0, actionPad), PaddingRight = UDim.new(0, actionPad), Parent = actionButton }
+	)
+	-- One line at a fitted size (fitAction), so a long BUY label shrinks on phones instead of wrapping.
+	actionButton.TextScaled = false
+	actionButton.TextWrapped = false
+	local need = panelText(actionGroup, 2, { Name = "Need", Font = Theme.Mono, TextColor3 = Theme.Coral })
+	-- IN A ROOM nameplate (mascots) or the emote quick bar.
+	local extraGroup = panelGroup(panelScroll, "ExtraInfo", 5, 6)
+	local extraTitle =
+		panelText(extraGroup, 1, { Name = "ExtraTitle", Font = Theme.Mono, TextColor3 = Theme.LobbyCyan })
+	local extra = Screen.frame(extraGroup, { Name = "Extra", LayoutOrder = 2, Size = UDim2.new(1, 0, 0, 0) })
+
+	local nameSizes = { largest = 24, smallest = 16 }
+	local contentWidth = 200
+	local function fitName()
+		nameLabel.TextSize =
+			fittedSize(nameLabel.Text, Theme.Title, nameSizes.largest, nameSizes.smallest, contentWidth)
+	end
+	local function fitAction()
+		actionButton.TextSize =
+			fittedSize(actionButton.Text, Theme.Title, 16, 11, contentWidth - 2 * actionPad)
+	end
+	-- Text sizes and padding for the panel's width (200-320 px): roomy on desktop, one step down on phones.
+	local function fitPanel(width: number)
+		local compact = width < 260
+		local pad = if compact then 12 else 16
+		panelPadding.PaddingLeft, panelPadding.PaddingRight = UDim.new(0, pad), UDim.new(0, pad)
+		panelPadding.PaddingTop, panelPadding.PaddingBottom = UDim.new(0, pad + 2), UDim.new(0, pad)
+		contentWidth = width - 2 * pad
+		nameSizes.largest, nameSizes.smallest = if compact then 20 else 24, if compact then 14 else 16
+		rarityLabel.TextSize = if compact then 11 else 12
+		blurbLabel.TextSize = if compact then 13 else 15
+		perkTitle.TextSize = if compact then 14 else 16
+		perkLabel.TextSize = if compact then 13 else 15
+		need.TextSize = if compact then 11 else 12
+		extraTitle.TextSize = if compact then 11 else 12
+		fitName()
+		fitAction()
+	end
 
 	local shelf = Screen.panel(holder, {
 		Name = "Shelf",
@@ -648,6 +736,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		end
 		extra.Size = UDim2.fromScale(1, 0)
 		extraTitle.Text = ""
+		extraGroup.Visible = item.kind == "Mascot" or (item.kind == "Emote" and profile ~= nil)
 		if item.kind == "Mascot" then
 			extraTitle.Text = "IN A ROOM"
 			extra.Size = UDim2.new(1, 0, 0, 52)
@@ -706,15 +795,21 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		panelAccent.Visible = accentShown
 		panelAccent.BackgroundColor3 = if prismatic then Color3.new(1, 1, 1) else Catalog.color(item.rarity)
 		panelGradient.Enabled = accentShown and prismatic
-		rarityLabel.Text = if item.rarity then Catalog.mark(item.rarity) else string.upper(item.kind)
-		rarityLabel.TextColor3 = if item.rarity then Catalog.color(item.rarity) else Theme.LobbyCyan
+		rarityLabel.Text = if item.rarity
+			then Catalog.mark(item.rarity)
+			else KIND_TAGS[item.kind] or string.upper(item.kind)
+		local tint = if item.rarity then Catalog.color(item.rarity) else Theme.LobbyCyan
+		rarityLabel.TextColor3, rarityPill.BackgroundColor3 = tint, tint
 		nameLabel.Text = string.upper(item.name)
-		blurbLabel.Text = item.blurb
+		fitName()
+		blurbLabel.Text = if mascot then "" else item.blurb
+		blurbLabel.Visible = blurbLabel.Text ~= ""
 		local perk = if mascot then Perks.forTier(item.rarity) else nil
-		perkTitle.Visible, perkLabel.Visible, rankedLabel.Visible = mascot, mascot, mascot
+		perkGroup.Visible = perk ~= nil
 		perkTitle.Text = if perk then perk.name else ""
 		perkLabel.Text = if perk then perk.text else ""
 		actionButton.Text = label
+		fitAction()
 		actionButton.Interactable = enabled
 		Screen.buttonColors(
 			actionButton,
@@ -723,6 +818,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		)
 		local short = if profile and label:sub(1, 3) == "BUY" then item.price - (profile.feathers or 0) else 0
 		need.Text = if short > 0 then `{Screen.format(short)} more Feathers to go` else ""
+		need.Visible = need.Text ~= ""
 		showExtra(item)
 		Shop.currentAction = run
 	end
@@ -732,12 +828,16 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		end
 	end)
 
-	local cards: { [string]: { frame: TextButton, price: TextLabel, item: Item } } = {}
+	-- price: the status / price line under the name; pet cards have none (their panel shows it).
+	local cards: { [string]: { frame: TextButton, price: TextLabel?, item: Item } } = {}
 	local shelfGradients: { UIGradient } = {}
 	local function refreshCards()
 		for _, card in cards do
-			local label = action(card.item)
-			card.price.Text = if label:sub(1, 3) == "BUY" then Screen.format(card.item.price) else label
+			local price = card.price
+			if price then
+				local label = action(card.item)
+				price.Text = if label:sub(1, 3) == "BUY" then Screen.format(card.item.price) else label
+			end
 			local stroke = card.frame:FindFirstChildOfClass("UIStroke")
 			if stroke then
 				stroke.Color = if selected
@@ -825,24 +925,30 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 					child.Interactable = false
 				end
 			end
+			-- Pet cards carry just the portrait and the name, centred under the rarity line.
+			local pet = item.kind == "Mascot"
 			Screen.label(card, item.name, {
-				Position = UDim2.fromOffset(2, 62),
-				Size = UDim2.new(1, -4, 0, 16),
-				MaxTextSize = 12,
+				Name = "ItemName",
+				Position = UDim2.fromOffset(4, if pet then Preview.PetTile.nameTop else 62),
+				Size = UDim2.new(1, -8, 0, 16),
+				MaxTextSize = if pet then 13 else 12,
 				Active = false,
 				Interactable = false,
 				ZIndex = 2,
 			})
-			local price = Screen.label(card, "", {
-				Position = UDim2.fromOffset(2, 78),
-				Size = UDim2.new(1, -4, 0, 14),
-				Font = Theme.Mono,
-				TextColor3 = Theme.Gold,
-				MaxTextSize = 11,
-				Active = false,
-				Interactable = false,
-				ZIndex = 2,
-			})
+			local price = if pet
+				then nil
+				else Screen.label(card, "", {
+					Name = "Status",
+					Position = UDim2.fromOffset(2, 78),
+					Size = UDim2.new(1, -4, 0, 14),
+					Font = Theme.Mono,
+					TextColor3 = Theme.Gold,
+					MaxTextSize = 11,
+					Active = false,
+					Interactable = false,
+					ZIndex = 2,
+				})
 			if item.kind == "Mascot" or item.kind == "Emote" then
 				-- Same rarity accent line the mascot cards carry, so every emote tier reads at a glance.
 				local bar = accentBar(card, 3)
@@ -855,20 +961,6 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 				else
 					bar.BackgroundColor3 = Catalog.color(item.rarity)
 				end
-			end
-			if item.kind == "Mascot" then
-				local perk = Perks.forTier(item.rarity)
-				Screen.label(card, string.upper(perk.name), {
-					Name = "PerkBadge",
-					Position = UDim2.fromOffset(2, 5),
-					Size = UDim2.new(1, -4, 0, 12),
-					Font = Theme.Mono,
-					TextColor3 = Theme.Gold,
-					MaxTextSize = 9,
-					Active = false,
-					Interactable = false,
-					ZIndex = 2,
-				})
 			end
 			cards[item.kind .. ":" .. item.id] = { frame = card, price = price, item = item }
 		end
@@ -920,20 +1012,31 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		local topLeft, bottomRight = GuiService:GetGuiInset()
 		local top = math.max(topLeft.Y, 60) + 8
 		local narrow = size.X < 640
-		back.Position = UDim2.fromOffset(math.max(12, topLeft.X), top)
+		local left, right = math.max(12, topLeft.X), math.max(12, bottomRight.X)
+		local pillWidth = if narrow then 130 else 170
+		back.Position = UDim2.fromOffset(left, top)
 		title.Position = UDim2.new(0.5, 0, 0, top - 2)
-		subtitle.Position = UDim2.new(0.5, 0, 0, top + 30)
-		subtitle.Visible = not narrow and not focused
-		pill.Size = UDim2.fromOffset(if narrow then 130 else 170, 40)
-		pill.Position = UDim2.new(1, -math.max(12, bottomRight.X), 0, top + 2)
+		pill.Size = UDim2.fromOffset(pillWidth, 40)
+		pill.Position = UDim2.new(1, -right, 0, top + 2)
+		-- The callout sits under SHOP between BACK and the Feathers pill; narrow screens have no room
+		-- there, so it drops below that row and spans the width.
+		local calloutWidth = if narrow
+			then size.X - left - right
+			else math.min(380, size.X - 2 * (math.max(left + 104, right + pillWidth) + 12))
+		subtitle.Size = UDim2.fromOffset(math.max(0, calloutWidth), 20)
+		subtitle.TextSize = fittedSize(FEATHER_RATE, Theme.Title, 16, 9, calloutWidth - 4)
+		subtitle.Position =
+			UDim2.new(0.5, if narrow then (left - right) / 2 else 0, 0, if narrow then top + 48 else top + 31)
+		subtitle.Visible = not focused
 		local shelfHeight = 160
 		shelf.Size = UDim2.new(1, -24, 0, shelfHeight)
 		shelf.Position = UDim2.new(0.5, 0, 1, -8)
-		local bodyTop = top + 54
+		local bodyTop = top + (if narrow then 74 else 54)
 		local bodyHeight = size.Y - bodyTop - shelfHeight - 16
 		local panelWidth = math.clamp(size.X * 0.34, 200, 320)
 		panel.Position = UDim2.new(1, -12 - panelWidth, 0, bodyTop)
 		panel.Size = UDim2.fromOffset(panelWidth, bodyHeight)
+		fitPanel(panelWidth)
 		local stageWidth = size.X - panelWidth - 36
 		normalStageSize = Vector2.new(stageWidth, bodyHeight)
 		-- Stage mode spans the whole screen (so its centre is the screen centre and the backdrop and clouds

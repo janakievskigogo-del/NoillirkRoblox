@@ -146,7 +146,7 @@ local effectPools = 0
 for _, name in { "Weather", "CloudStream", "AirRush" } do
 	effectPools += 1 + Kit.guiCount(assert(world.layer:FindFirstChild(name)))
 end
-assert(effectPools == 434, "Weather (snow only), cloud and rush keep fixed pools")
+assert(effectPools == 424, "Weather (snow only), cloud and rush keep fixed pools (no ribbons or arcs)")
 -- (The valley's living sky and water add ~120 pooled elements; the whole world stays under 950.)
 assert(total - effectPools < 500, "World budget beyond the existing effect pools")
 assert(total < 950, "Every pooled world element stays under 950")
@@ -267,11 +267,14 @@ for a = 0, 1100, 5 do
 end
 local village = nil
 for _, landmark in require("../src/shared/Landmarks") :: any do
-	if landmark.name == "Village Rooftops" then
+	if landmark.name == "Village" then
 		village = landmark.height
 	end
 end
-assert(village == Bands.list[Bands.index(450)].first, "Ruler's Village landmark matches the pill")
+assert(
+	village == 500 and Bands.list[Bands.index(village)].name == "Quilted Vale",
+	"Ruler's 500 m Village is in the village"
+)
 local zones = {
 	{ altitude = 0, planes = { "pond", "deepWoods", "farTrunks", "midTrunks", "rootL", "boughL", "boughR", "mist", "sunbeamA", "sunbeamB" } },
 	{ altitude = 20, planes = { "deepWoods", "farTrunks", "midTrunks", "sideBoughL", "sideBoughR", "climbBeams" } },
@@ -1177,6 +1180,64 @@ assert(cloudStream.Visible, "The Jet Stream cloud stream still plays above 750 m
 assert(visibleIn(airRush, "SpeedStrike") >= 20, "Full strike bursts above 750 m")
 world.setAltitude(3000, 2, nil, now - 5)
 step(0.05)
+
+-- A climb launch rings once under the pet and the ring is gone within 0.35 s (plus its echo's short lag).
+local function descendantsShown(root: Instance, name: string): number
+	local count = 0
+	for _, child in root:GetDescendants() do
+		if child:IsA("GuiObject") and child.Name == name and child.Visible then
+			count += 1
+		end
+	end
+	return count
+end
+-- (WorldAnimator caps a frame at 0.1 s, so the ring clock advances in frames of at most 0.1 s.)
+for _ = 1, 4 do
+	step(0.1)
+end
+assert(visibleIn(world.layer, "LaunchRing") == 0, "No launch ring at rest")
+world.setAltitude(9000, 1, nil, now - 2)
+step(0.05)
+local upperSky = assert(scenery:FindFirstChild("UpperSky", true), "The scenery has an upper sky")
+assert(descendantsShown(upperSky, "SkyStreak") > 0, "Cirrus wisps still drift below 10,000 m")
+assert(descendantsShown(upperSky, "Asteroid") == 0, "No asteroids below 10,000 m")
+world.setAltitude(12000, 2, 3, now, 9000, 6)
+step(0.02)
+assert(visibleIn(world.layer, "LaunchRing") >= 1, "The launch fires a ring under the pet")
+for _ = 1, 4 do
+	step(0.1)
+end
+assert(visibleIn(world.layer, "LaunchRing") == 0, "The ring has expanded and faded out")
+step(0.3)
+assert(not cloudStream.Visible, "No cloud stream once a climb passes 10,000 m")
+world.setAltitude(12000, 2, nil, now - 5)
+step(0.05)
+world.setAltitude(30000, 2, 4, now, 12000, 6)
+for _ = 1, 6 do
+	step(0.1)
+	assert(not cloudStream.Visible, "No clouds above 10,000 m, even on a Sky High climb")
+end
+assert(visibleIn(airRush, "SpeedStrike") >= 20, "Speed strikes still play in open space")
+world.setAltitude(30000, 2, nil, now - 5)
+step(0.05)
+assert(descendantsShown(upperSky, "Asteroid") > 0, "Asteroid clusters drift in open space")
+assert(descendantsShown(upperSky, "StardustWisp") > 0, "Stardust wisps glow in open space")
+-- Above 10 km the streak pool is the shooting stars: only one-art-pixel pieces (no long cirrus wisps).
+local meteorSeen = false
+for _ = 1, 140 do
+	step(0.1)
+	for _, child in upperSky:GetDescendants() do
+		if child:IsA("GuiObject") and child.Name == "SkyStreak" and child.Visible then
+			meteorSeen = true
+			assert(
+				child.Size.Y.Offset <= 8 and child.Size.X.Offset <= 40,
+				"Shooting-star pieces, not cirrus wisps"
+			)
+		end
+	end
+end
+assert(meteorSeen, "Shooting stars glide across the upper sky")
+step(0.05)
 world.reset()
 step(0.05)
 
@@ -1202,6 +1263,11 @@ for _, gate in gates do
 	staticGate = staticGate or (gate.root.Visible and gate.label.Text == "750 m")
 end
 assert(staticGate, "Reduced motion keeps the static ring")
+world.setAltitude(3000, 2, 3, now, 750, 6)
+for _ = 1, 4 do
+	step(0.05)
+	assert(visibleIn(world.layer, "LaunchRing") == 0, "Reduce Motion never shows the launch ring")
+end
 world.reset()
 step(0.05)
 assert(world.currentAltitude.Value == 0 and not dim.Visible, "A new run starts in the undimmed clearing")

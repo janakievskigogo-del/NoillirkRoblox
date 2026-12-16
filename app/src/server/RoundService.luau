@@ -12,6 +12,7 @@ local Remotes = require(Shared.Remotes)
 local Prompts = require(game:GetService("ServerStorage").Prompts)
 local Scoring = require(Shared.Scoring)
 local AltitudeCurve = require(Shared.AltitudeCurve)
+local Landmarks = require(Shared.Landmarks)
 local Scenic = require(Shared.Scenic)
 local Percentile = require(Shared.Percentile)
 local RunSettings = require(Shared.RunSettings)
@@ -39,6 +40,8 @@ type State = {
 	tierHistory: { string },
 	rounds: { { n: number, prompt: string, tier: string?, answer: string?, points: number } },
 	milestones: { number },
+	-- Ruler milestones (Landmarks) whose Feather bonus this run has already credited.
+	landmarkBonus: { [number]: boolean },
 	summit: boolean,
 	guess: string?,
 	lastSubmit: number,
@@ -187,6 +190,7 @@ local function newState(room: Room, player: Player): State
 		tierHistory = {},
 		rounds = {},
 		milestones = {},
+		landmarkBonus = {},
 		summit = false,
 		guess = nil,
 		lastSubmit = -math.huge,
@@ -725,6 +729,18 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 	if endless then
 		grantMilestones(player, state, previousAltitude)
 	end
+	-- Ruler milestones: the first climb past each one in a run credits its small Feather bonus to the run. The
+	-- client flashes the milestone and floats the credited amount the moment its climb passes that height.
+	local landmarkBonus: { { height: number, feathers: number } } = {}
+	for _, landmark in Landmarks do
+		local height = landmark.height
+		if previousAltitude < height and state.altitude >= height and not state.landmarkBonus[height] then
+			state.landmarkBonus[height] = true
+			local granted = DataService.addFeathers(player, landmark.bonus)
+			state.feathers += granted
+			table.insert(landmarkBonus, { height = height, feathers = granted })
+		end
+	end
 	if data and room.daily and data.daily.day == room.daily.day then
 		data.daily.score, data.daily.altitude = state.score, state.altitude
 		data.daily.tierCounts = table.clone(state.tierCounts)
@@ -752,6 +768,7 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 		ascentSeconds = ascentSeconds,
 		gained = points,
 		feathersGained = feathersGained,
+		landmarkBonus = if #landmarkBonus > 0 then landmarkBonus else nil,
 		altitude = state.altitude,
 		score = state.score,
 		balloons = state.balloons,

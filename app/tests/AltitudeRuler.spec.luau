@@ -62,6 +62,34 @@ assert(source:find("local TEXT_STROKE = 2", 1, true), "Labels carry a 2 px navy 
 assert(source:find('pixelPet("PetMarker", PET_SCALE', 1, true), "The local pet is drawn at PetMarkers.scale")
 assert(source:find("UDim2.fromOffset(G.petCenter, half", 1, true), "The pet rides the spine's centre")
 assert(source:find("readout.TextWrapped = false", 1, true), "The pill readout stays on one line")
+-- Milestone-only labels: plain ticks carry no text; the seven biome / gate milestones are the only labels.
+local Landmarks = luau.load(fs.readFile("src/shared/Landmarks.luau"), { debugName = "Landmarks" })()
+local MILESTONES = {
+	{ 500, "Village" },
+	{ 1000, "Foothills" },
+	{ 5000, "Frostspire" },
+	{ 10000, "Stormreach" },
+	{ 25000, "Stratoveil" },
+	{ 50000, "Starfall" },
+	{ 100000, "Moon Gate" },
+}
+assert(#Landmarks == #MILESTONES, "Exactly the seven ruler milestones")
+for i, want in MILESTONES do
+	local landmark = Landmarks[i]
+	assert(
+		landmark.height == want[1] and landmark.name == want[2],
+		`Milestone {i} is {want[1]}m · {want[2]}`
+	)
+	assert(landmark.bonus > 0 and landmark.bonus % 25 == 0, `{want[2]} credits a small Feather bonus`)
+end
+assert(not source:find('markLabel("", IVORY', 1, true), "Plain ticks have no label pool")
+assert(not source:find("tick.label", 1, true), "Plain ticks never show text")
+assert(source:find('Screen.format(landmark.height) .. "m"', 1, true), "Each milestone shows its metres")
+assert(source:find("markLabel(landmark.name, GOLD", 1, true), "Each milestone shows its name in gold")
+-- Crossing a credited milestone flashes it and pops the credited Feathers (pooled; never built per frame).
+assert(source:find("bonus = function(", 1, true), "The ruler takes the server-credited milestone bonuses")
+assert(source:find('Name = "MilestonePop"', 1, true), "Feather pops are pooled")
+
 -- Pooled: the per-frame update never creates instances.
 local update = source:match("\t\tupdate = function%(altitude: number%)(.-)\n\t\tdestroy = function")
 assert(update, "AltitudeBar has an update function")

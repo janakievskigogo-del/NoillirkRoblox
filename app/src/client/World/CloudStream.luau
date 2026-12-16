@@ -4,13 +4,18 @@
 -- every cloud near the bottom edge, so nothing pops or clips. It sits above the sky and any sky takeover but
 -- below the speed lines, the band banner, the mascot and the HUD. Every cloud is pooled once and the World's
 -- single animation loop drives it; Reduce Motion and the end of an ascent hide the whole layer.
+--
+-- Clouds belong to the lower atmosphere only: the stream thins out over the last FADE metres below
+-- CLEAR_ABOVE (10,000 m) and never plays above it (Stormreach and up are open space).
 
 local Kit = require(script.Parent.Parent.Spectacles.Kit)
 local Ui = require(script.Parent.Parent.Ui)
 
-export type Update = (dt: number, level: number, intensity: number) -> ()
+export type Update = (dt: number, level: number, intensity: number, altitude: number?) -> ()
 
 local CloudStream = {}
+CloudStream.CLEAR_ABOVE = 10000
+local FADE = 600
 
 local COUNT = 18
 -- Screen heights per second at each air-rush level (index 3 Jet Stream, 4 Sky High, 5 True Noillirk).
@@ -117,10 +122,11 @@ function CloudStream.create(parent: Instance, zIndex: number): Update
 		cloud.sprite.Visible = true
 	end
 
-	return function(dt: number, level: number, intensity: number)
+	return function(dt: number, level: number, intensity: number, altitude: number?)
 		local size = canvas.AbsoluteSize
 		local w, h = size.X, size.Y
-		local streaming = level >= 3 and intensity > 0.01 and w > 0 and h > 0
+		local thin = if altitude then math.clamp((CloudStream.CLEAR_ABOVE - altitude) / FADE, 0, 1) else 1
+		local streaming = level >= 3 and intensity > 0.01 and thin > 0 and w > 0 and h > 0
 		if not streaming then
 			if active then
 				active = false
@@ -137,7 +143,7 @@ function CloudStream.create(parent: Instance, zIndex: number): Update
 			end
 			canvas.Visible = true
 		end
-		canvas.GroupTransparency = 1 - math.clamp(intensity, 0, 1) * 0.92
+		canvas.GroupTransparency = 1 - math.clamp(intensity, 0, 1) * 0.92 * thin
 		-- Keep sliding (slower) while the ascent eases out, so the layer never freezes mid-fade.
 		local rate = h * (SPEED[math.clamp(level, 3, 5)] or 0.62) * (0.35 + 0.65 * intensity)
 		for _, cloud in clouds do

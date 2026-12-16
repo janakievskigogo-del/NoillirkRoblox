@@ -8,7 +8,14 @@ local Screen = require(script.Parent.Screen)
 local Art = require(script.Parent.World.Art)
 local Ui = require(script.Parent.Ui)
 -- The equipped mascot performs emote previews; Shop keeps this in sync with the profile.
-local Preview = { emoteMascot = "Capybara" }
+-- PetTile: the art box and name row of a 92x96 pet card, which shows only the portrait and the name
+-- (the content block sits centred below the 4 px rarity line).
+local Preview = {
+	emoteMascot = "Capybara",
+	PetTile = { top = 12, height = 58, nameTop = 72 },
+}
+-- Emote cards keep their price line, so their art box stays above it.
+local EMOTE_TILE = { top = 17, height = 45 }
 type Entry = { owner: GuiObject, root: Frame, scroll: ScrollingFrame?, tick: (number) -> () }
 local entries: { [Frame]: Entry } = {}
 local CARD_SWAY = 4
@@ -154,8 +161,8 @@ function Preview.add(parent: Instance, owner: GuiObject, kind: string, id: strin
 end
 
 function Preview.addMascotTile(card: GuiObject, owner: GuiObject, id: string, emoteId: string?): Frame
-	-- Reserve the space between the perk badge and the name row for the art.
-	local top, height = 17, 45
+	local box = if emoteId then EMOTE_TILE else Preview.PetTile
+	local top, height = box.top, box.height
 	local width = card.Size.X.Offset
 	local viewport = Screen.frame(card, {
 		Name = "MascotIcon",

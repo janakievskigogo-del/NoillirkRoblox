@@ -1002,7 +1002,8 @@ layout = function()
 			roomPanel.layout(panelX, panelTop, panelW, height - panelTop - bottom - 96)
 		end
 	end
-	world.layout(center, height, bandY, hud ~= nil)
+	-- The launch ring sits on the pet's paws, scaled with the mascot.
+	world.layout(center, height, bandY, hud ~= nil, scale)
 	notice.Position = UDim2.new(0.5, 0, 0, contentTop)
 end
 
@@ -1083,6 +1084,9 @@ local function show(nextPhase: string, payload: { [string]: any })
 				)
 		end
 		local startsAt = ascentAt
+		-- Milestone Feather bonuses the server credited for this answer (only Reveal payloads carry any): the ruler
+		-- flashes and pops each one the moment the climb passes it.
+		ruler.bonus(payload.landmarkBonus)
 		local ascentDuration = if Screen.reduceMotion then 0 else localAscentSeconds
 		local remainingAscent = if startsAt and ascentDuration > 0
 			then math.max(0, startsAt + ascentDuration - workspace:GetServerTimeNow())

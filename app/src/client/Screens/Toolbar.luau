@@ -49,43 +49,46 @@ function Toolbar.symbol(parent: Instance, name: string, color: Color3, position:
 	return Toolbar.pixel(parent, patterns[name], color, position)
 end
 
+-- Roblox's own topbar buttons (CoreGui TopBarApp): 44 px circles and pills filled #121215 at 0.08
+-- transparency with no border, carrying 24 px #F7F7F8 icons. The Settings gear sits right beside them
+-- and copies that look.
+local NATIVE_FILL = Color3.fromHex("#121215")
+local NATIVE_FILL_TRANSPARENCY = 0.08
+local NATIVE_ICON = Color3.fromHex("#F7F7F8")
+
+-- The Settings gear, one cell per pixel ("#" is drawn).
 local GEAR_ROWS = {
-	"...........xxx...........",
-	"..........x###x..........",
-	".....x....x###x....x.....",
-	"....x#x...x###x...x#x....",
-	"...x###xxx#####xxx###x...",
-	"..x###################x..",
-	"...x#################x...",
-	"....x###############x....",
-	"....x###############x....",
-	"....x#####xxxxx#####x....",
-	".xxx#####x.....x#####xxx.",
-	"x########x.....x########x",
-	"x########x.....x########x",
-	"x########x.....x########x",
-	".xxx#####x.....x#####xxx.",
-	"....x#####xxxxx#####x....",
-	"....x###############x....",
-	"....x###############x....",
-	"...x#################x...",
-	"..x###################x..",
-	"...x###xxx#####xxx###x...",
-	"....x#x...x###x...x#x....",
-	".....x....x###x....x.....",
-	"..........x###x..........",
-	"...........xxx...........",
-}
-local GEAR_COLORS = {
-	["#"] = Color3.fromHex("#E6EAF2"),
-	x = Color3.fromHex("#080B12"),
+	"..........###..........",
+	"..........###..........",
+	"....#.....###.....#....",
+	"...###...#####...###...",
+	"..###################..",
+	"...#################...",
+	"....###############....",
+	"....###############....",
+	"....#####.....#####....",
+	"...#####.......#####...",
+	"########.......########",
+	"########.......########",
+	"########.......########",
+	"...#####.......#####...",
+	"....#####.....#####....",
+	"....###############....",
+	"....###############....",
+	"...#################...",
+	"..###################..",
+	"...###...#####...###...",
+	"....#.....###.....#....",
+	"..........###..........",
+	"..........###..........",
 }
 
 local function drawGear(parent: GuiObject)
 	local root = Screen.frame(parent, {
 		Name = "Gear",
-		Position = UDim2.fromOffset(10, 10),
-		Size = UDim2.fromOffset(25, 25),
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(#GEAR_ROWS[1], #GEAR_ROWS),
 	})
 	for y, row in GEAR_ROWS do
 		local x = 1
@@ -95,10 +98,9 @@ local function drawGear(parent: GuiObject)
 			while row:sub(nextX, nextX) == cell do
 				nextX += 1
 			end
-			local color = GEAR_COLORS[cell]
-			if color then
+			if cell == "#" then
 				Screen.frame(root, {
-					BackgroundColor3 = color,
+					BackgroundColor3 = NATIVE_ICON,
 					BackgroundTransparency = 0,
 					Position = UDim2.fromOffset(x - 1, y - 1),
 					Size = UDim2.fromOffset(nextX - x, 1),
@@ -110,16 +112,24 @@ local function drawGear(parent: GuiObject)
 end
 
 function Toolbar.control(parent: Instance, name: string, action: () -> ()): TextButton
+	if name == "Settings" then
+		-- Outlined = false gives the round 22 px corner and drops the ink border.
+		local gear = Screen.button(parent, "", action, {
+			Name = name,
+			Size = UDim2.fromOffset(44, 44),
+			BackgroundColor3 = NATIVE_FILL,
+			BackgroundTransparency = NATIVE_FILL_TRANSPARENCY,
+			Outlined = false,
+		})
+		drawGear(gear)
+		return gear
+	end
 	local button = Screen.button(parent, "", action, {
 		Name = name,
 		Size = UDim2.fromOffset(44, 44),
 		BackgroundColor3 = Theme.Slate,
 	})
-	if name == "Settings" then
-		drawGear(button)
-	else
-		Toolbar.symbol(button, name, Theme.InkOnDark, UDim2.fromScale(0.5, 0.5))
-	end
+	Toolbar.symbol(button, name, Theme.InkOnDark, UDim2.fromScale(0.5, 0.5))
 	return button
 end
 

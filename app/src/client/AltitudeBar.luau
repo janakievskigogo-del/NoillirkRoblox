@@ -7,6 +7,10 @@
 -- wrapped in a midnight-navy (#0F172A) outline, so it stays sharp over bright cloud, golden sunset, snow,
 -- storm and deep space alike. The local climber's equipped pet rides the line itself as the altitude marker
 -- (there are no dots), with the gold altitude pill beside it; rival climbers ride the line as small pets.
+--
+-- Only the biome and gate milestones (shared Landmarks) carry labels, metres over name on a gold rung; every
+-- other interval is a plain tick. When a climb passes a milestone whose Feather bonus the server credited, the
+-- milestone (and the pill riding over it) flashes gold and the credited Feathers float up beside the pet.
 
 local Players = game:GetService("Players")
 local StarterGui = game:GetService("StarterGui")
@@ -31,11 +35,21 @@ local PET_SCALE = PetMarkers.scale
 local PET_SIZE = PetMarkers.size * PET_SCALE
 local RIVAL_LANES = { 0, -6, 6 }
 local READOUT_MIN, READOUT_MAX = 8, 13
-local TICK_HEIGHT = 14
--- Outlined labels closer than this (centre to centre) would touch, so one of them steps aside.
-local LABEL_SPACING = 17
+-- Milestone labels: two outlined lines (metres over the name) centred on the gold rung, at one fitted size.
+local MILESTONE_LINE = 12
+local MILESTONE_MIN, MILESTONE_MAX = 8, 12
+-- Milestone label blocks closer than this (centre to centre) would touch, so the upper one is dropped.
+local LABEL_SPACING = 2 * MILESTONE_LINE + 2
+-- Passing a credited milestone: a crisp golden flash on its rung, label and the pill, easing out over
+-- FLASH_SECONDS, and a pop of the credited Feathers rising POP_RISE px beside the pet over POP_SECONDS.
+local FLASH_SECONDS = 0.9
+local FLASH_GOLD = Color3.fromHex("#FFF3B0")
+local POP_SECONDS, POP_RISE, POPS = 1.3, 28, 2
+-- The reveal's pixel feather as runs of 2 px cells: { x, y, width } in cells.
+local FEATHER_RUNS =
+	{ { 5, 0, 2 }, { 4, 1, 3 }, { 3, 2, 3 }, { 2, 3, 3 }, { 1, 4, 3 }, { 1, 5, 1 }, { 0, 6, 1 } }
 local PIXELS_PER_POINT = 2
-local TICK_POINTS = 14 -- about one labelled tick per 28 px of ruler
+local TICK_POINTS = 14 -- about one tick per 28 px of ruler
 local NICE = { 1, 2, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000 }
 -- While the question card is open the ruler fades by the same 35% as the world's tint behind the card.
 local DIM = 0.35
@@ -43,8 +57,8 @@ local DIM = 0.35
 -- so ticks and rungs join the line seamlessly.
 local Z_BACKING, Z_SPINE, Z_TICK, Z_MARK, Z_RIVAL, Z_PILL, Z_PET, Z_HEADER = 1, 2, 3, 4, 5, 6, 7, 8
 
--- Fixed tick values, evenly spread along the curve and rounded to a step that suits each height, with an
--- unlabelled minor tick halfway between each pair.
+-- Fixed plain tick values (never labelled: only milestones are), evenly spread along the curve and rounded to a
+-- step that suits each height, with a shorter minor tick halfway between each pair.
 local TICKS: { { meters: number, points: number } } = {}
 local MINORS: { number } = {}
 do
@@ -79,9 +93,26 @@ type Marker = {
 	lane: number,
 	tween: Tween?,
 }
-type Tick = { backing: Frame, bar: Frame, label: TextLabel, meters: number }
+type Tick = { backing: Frame, bar: Frame }
 type Minor = { backing: Frame, bar: Frame }
-type Notch = { backing: Frame, bar: Frame, label: TextLabel, height: number }
+type Notch = {
+	backing: Frame,
+	bar: Frame,
+	metres: TextLabel,
+	name: TextLabel,
+	height: number,
+	flash: number, -- seconds into its golden flash (FLASH_SECONDS = idle)
+	glowing: boolean,
+}
+type Pop = {
+	root: Frame,
+	scale: UIScale,
+	label: TextLabel,
+	stroke: UIStroke,
+	cells: { Frame },
+	age: number,
+	lift: number,
+}
 type Climber = { userId: number, altitude: number, mascot: string? }
 local AltitudeBar = {}
 
@@ -167,14 +198,22 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 		return label
 	end
 	local function markLabel(text: string, colour: Color3, font: Enum.Font): TextLabel
-		return outlined(Screen.label(root, text, {
+		local label = outlined(Screen.label(root, text, {
+			Name = "Milestone",
 			Font = font,
 			TextColor3 = colour,
-			MaxTextSize = 13,
-			Size = UDim2.new(1, -G.labelX - 3, 0, TICK_HEIGHT),
+			MaxTextSize = MILESTONE_MAX,
+			Size = UDim2.new(1, -G.labelX - 3, 0, MILESTONE_LINE),
 			TextXAlignment = Enum.TextXAlignment.Left,
+			Visible = false,
 			ZIndex = Z_MARK,
 		}))
+		-- One line at the size fitMilestones picks for the column (never scaled or wrapped).
+		label.TextScaled = false
+		label.TextWrapped = false
+		local limits = label:FindFirstChildWhichIsA("UITextSizeConstraint") :: UITextSizeConstraint
+		limits.MinTextSize = MILESTONE_MIN
+		return label
 	end
 
 	-- A pooled whole-pixel pet: equipping another pet recolours and repositions the same Frames (no per-frame or
@@ -317,7 +356,7 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 		MaxTextSize = 11,
 	}))
 
-	-- Landmark rungs: a gold bar off the spine and a gold label, never a dot.
+	-- Milestone rungs: a gold bar off the spine with its metres (ivory) over its name (gold), never a dot.
 	local notches: { Notch } = {}
 	for i, landmark in Landmarks do
 		local backing = solid({
@@ -334,11 +373,116 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 			Visible = false,
 			ZIndex = Z_MARK,
 		})
-		local label = markLabel(landmark.name, GOLD, Theme.BodyBold)
-		label.Name = "Landmark"
-		label.Visible = false
-		notches[i] = { backing = backing, bar = bar, label = label, height = landmark.height }
+		notches[i] = {
+			backing = backing,
+			bar = bar,
+			metres = markLabel(Screen.format(landmark.height) .. "m", IVORY, Theme.Mono),
+			name = markLabel(landmark.name, GOLD, Theme.BodyBold),
+			height = landmark.height,
+			flash = FLASH_SECONDS,
+			glowing = false,
+		}
 	end
+	-- Every milestone line shares the largest size (MILESTONE_MAX down to MILESTONE_MIN) at which all of them fit
+	-- the label column: 12 px on the wide ruler, 9 px on a narrow phone ruler.
+	local fitColumn = -1
+	local function fitMilestones(column: number)
+		if column == fitColumn then
+			return
+		end
+		fitColumn = column
+		local size = MILESTONE_MIN
+		for candidate = MILESTONE_MAX, MILESTONE_MIN, -1 do
+			local fits = true
+			for _, notch in notches do
+				for _, label in { notch.metres, notch.name } do
+					local bounds =
+						TextService:GetTextSize(label.Text, candidate, label.Font, Vector2.new(1000, 100))
+					fits = fits and bounds.X <= column
+				end
+			end
+			if fits then
+				size = candidate
+				break
+			end
+		end
+		for _, notch in notches do
+			notch.metres.TextSize, notch.name.TextSize = size, size
+		end
+	end
+
+	-- Pooled Feather pops: the credited amount and the reveal's pixel feather, floating up above the pill.
+	local pops: { Pop } = {}
+	for _ = 1, POPS do
+		local popRoot = Screen.frame(root, {
+			Name = "MilestonePop",
+			AnchorPoint = Vector2.new(0, 1),
+			AutomaticSize = Enum.AutomaticSize.X,
+			Size = UDim2.fromOffset(0, 18),
+			Visible = false,
+			ZIndex = Z_HEADER,
+		})
+		local scale = Ui.make("UIScale", { Parent = popRoot })
+		local row = Ui.list(Enum.FillDirection.Horizontal, 3) :: UIListLayout
+		row.VerticalAlignment = Enum.VerticalAlignment.Center
+		row.Parent = popRoot
+		local label = Screen.label(popRoot, "", {
+			AutomaticSize = Enum.AutomaticSize.X,
+			Size = UDim2.fromOffset(0, 18),
+			Font = Theme.Title,
+			TextColor3 = GOLD,
+			MaxTextSize = 14,
+			LayoutOrder = 1,
+		})
+		label.TextScaled = false
+		label.TextWrapped = false
+		label.TextSize = 14
+		local stroke = Ui.make("UIStroke", {
+			Color = NAVY,
+			Thickness = TEXT_STROKE,
+			ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual,
+			LineJoinMode = Enum.LineJoinMode.Round,
+			Parent = label,
+		})
+		local icon = Screen.frame(popRoot, { Size = UDim2.fromOffset(16, 16), LayoutOrder = 2 })
+		local cells: { Frame } = {}
+		for _, run in FEATHER_RUNS do
+			-- A navy backing one pixel proud of each gold run outlines the feather.
+			table.insert(
+				cells,
+				Screen.frame(icon, {
+					BackgroundTransparency = 0,
+					BackgroundColor3 = NAVY,
+					Position = UDim2.fromOffset(run[1] * 2, run[2] * 2),
+					Size = UDim2.fromOffset(run[3] * 2 + 2, 4),
+					ZIndex = 1,
+				})
+			)
+			table.insert(
+				cells,
+				Screen.frame(icon, {
+					BackgroundTransparency = 0,
+					BackgroundColor3 = GOLD,
+					Position = UDim2.fromOffset(run[1] * 2 + 1, run[2] * 2 + 1),
+					Size = UDim2.fromOffset(run[3] * 2, 2),
+					ZIndex = 2,
+				})
+			)
+		end
+		table.insert(pops, {
+			root = popRoot,
+			scale = scale,
+			label = label,
+			stroke = stroke,
+			cells = cells,
+			age = POP_SECONDS,
+			lift = 0,
+		})
+	end
+	-- Milestone heights the latest settled answer credited a bonus for -> the Feathers credited (Remotes payload).
+	local pending: { [number]: number } = {}
+	-- The altitude the previous update drew, so a crossing is caught whatever the frame step.
+	local crossFrom: number? = nil
 
 	local ticks: { Tick } = {}
 	local minors: { Minor } = {}
@@ -364,9 +508,7 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 			BackgroundColor3 = IVORY,
 			ZIndex = Z_TICK,
 		})
-		local label = markLabel("", IVORY, Theme.BodyBold)
-		label.Name = "Tick"
-		table.insert(ticks, { backing = backing, bar = bar, label = label, meters = -1 })
+		table.insert(ticks, { backing = backing, bar = bar })
 		local minorBacking = solid({
 			Name = "MinorTick",
 			Size = UDim2.fromOffset(G.minorLength + 2, 3),
@@ -412,6 +554,61 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 		)
 	end
 
+	local rulerWidth = AltitudeBar.width(math.huge)
+	-- The golden flash: the rung reaches across the ruler and the rung and label brighten, then ease back.
+	local function paintFlash(notch: Notch, glow: number, reduced: boolean)
+		local reach = if reduced then 0 else glow
+		local length = G.rungLength + math.floor((rulerWidth - G.tickX - 2 - G.rungLength) * reach + 0.5)
+		notch.bar.Size = UDim2.fromOffset(length, 3)
+		notch.backing.Size = UDim2.fromOffset(length + 2, 5)
+		notch.bar.BackgroundColor3 = GOLD:Lerp(FLASH_GOLD, glow)
+		notch.name.TextColor3 = GOLD:Lerp(FLASH_GOLD, glow)
+		notch.metres.TextColor3 = IVORY:Lerp(GOLD, glow)
+	end
+	local pillGlow = 0
+	local function spawnPop(feathers: number)
+		-- Reuse the oldest pop; one that starts while another is still young floats in above it.
+		local pick = pops[1]
+		for _, pop in pops do
+			if pop.age > pick.age then
+				pick = pop
+			end
+		end
+		local young = 0
+		for _, pop in pops do
+			if pop ~= pick and pop.age < 0.6 then
+				young += 1
+			end
+		end
+		pick.age, pick.lift = 0, young * 18
+		pick.label.Text = `+{Screen.format(feathers)}`
+		pick.root.Visible = true
+	end
+	local function stepPops(dt: number, reduced: boolean)
+		for _, pop in pops do
+			if pop.age >= POP_SECONDS then
+				continue
+			end
+			pop.age = math.min(POP_SECONDS, pop.age + dt)
+			local age = pop.age
+			local alpha = math.clamp(math.min(age / 0.12, (POP_SECONDS - age) / 0.4), 0, 1)
+			local rise = if reduced then 0 else POP_RISE * (1 - (1 - age / POP_SECONDS) ^ 2)
+			pop.root.Visible = age < POP_SECONDS
+			pop.root.Position = UDim2.fromOffset(G.pillX, half - G.pillHeight // 2 - 3 - pop.lift - rise)
+			-- A quick overshoot as it appears (held at full size under Reduce Motion).
+			pop.scale.Scale = if reduced
+				then 1
+				elseif age < 0.12 then 0.6 + 0.55 * age / 0.12
+				elseif age < 0.25 then 1.15 - 0.15 * (age - 0.12) / 0.13
+				else 1
+			pop.label.TextTransparency = 1 - alpha
+			pop.stroke.Transparency = 1 - alpha
+			for _, cell in pop.cells do
+				cell.BackgroundTransparency = 1 - alpha
+			end
+		end
+	end
+
 	local function stepFade(dt: number)
 		local duration = if fadeTo > 0 then 0.25 else 0.12
 		if fadeElapsed >= duration then
@@ -433,6 +630,11 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 			placement: RulerPlacement.Placement?
 		)
 			local narrow = width < 640
+			rulerWidth = AltitudeBar.width(width)
+			fitMilestones(rulerWidth - G.labelX - 3)
+			for _, pop in pops do
+				pop.label.TextSize = if narrow then 12 else 14
+			end
 			height = math.max(0, math.floor(availableHeight))
 			half = height // 2
 			local place = placement or AltitudeBar.placement(width, right, right)
@@ -455,8 +657,16 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 			end
 			for i = tickCount + 1, #ticks do
 				local tick, minor = ticks[i], minors[i]
-				tick.backing.Visible, tick.bar.Visible, tick.label.Visible = false, false, false
+				tick.backing.Visible, tick.bar.Visible = false, false
 				minor.backing.Visible, minor.bar.Visible = false, false
+			end
+		end,
+		-- The settled answer's milestone bonuses, as the server credited them: each flashes and pops the moment the
+		-- climb passes its height. A new answer replaces the list.
+		bonus = function(list: { { height: number, feathers: number } }?)
+			table.clear(pending)
+			for _, entry in list or {} do
+				pending[entry.height] = entry.feathers
 			end
 		end,
 		-- Equipping another pet (Shop or Inventory, via the Profile push) swaps the marker at once.
@@ -530,12 +740,15 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 		end,
 		update = function(altitude: number)
 			local now = os.clock()
+			local dt = math.min(now - lastClock, 0.1)
 			stepFade(now - lastClock)
 			lastClock = now
+			local reduced = Screen.reduceMotion
 			local points = AltitudeCurve.points(altitude)
 			local first, last = G.spineTop + 4, height - 6
-			-- Bars stay out from under the pet; labels stay clear of the pet and the pill.
-			local petReach, labelReach = PET_SIZE // 2 + 1, math.max(PET_SIZE // 2, G.pillHeight // 2 + 2) + 3
+			-- Bars stay out from under the pet; milestone labels stay clear of the pill.
+			local petReach = PET_SIZE // 2 + 1
+			local labelReach = G.pillHeight // 2 + MILESTONE_LINE + 2
 			local used = 0
 			for _, mark in TICKS do
 				local y = rowFor(points, mark.points)
@@ -544,19 +757,13 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 					local tick = ticks[used]
 					local clear = math.abs(y - half) > petReach
 					tick.backing.Visible, tick.bar.Visible = clear, clear
-					tick.label.Visible = math.abs(y - half) > labelReach
 					tick.backing.Position = UDim2.fromOffset(G.tickX - 1, y - 2)
 					tick.bar.Position = UDim2.fromOffset(G.tickX, y - 1)
-					tick.label.Position = UDim2.fromOffset(G.labelX, y - TICK_HEIGHT // 2)
-					if tick.meters ~= mark.meters then
-						tick.meters = mark.meters
-						tick.label.Text = Screen.format(mark.meters) .. "m"
-					end
 				end
 			end
 			for i = used + 1, tickCount do
 				local tick = ticks[i]
-				tick.backing.Visible, tick.bar.Visible, tick.label.Visible = false, false, false
+				tick.backing.Visible, tick.bar.Visible = false, false
 			end
 			local usedMinors = 0
 			for _, markPoints in MINORS do
@@ -574,38 +781,62 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 				local minor = minors[i]
 				minor.backing.Visible, minor.bar.Visible = false, false
 			end
-			-- Landmark rungs sit at their true heights (passing behind the pet); a label that would collide with
-			-- the one above it is dropped (the rung stays), and tick labels beside a landmark label are hidden.
+			-- Milestone rungs sit at their true heights (passing behind the pet). Their two-line labels show only
+			-- clear of the pill, the header and the foot, and a label block that would touch the one below it is
+			-- dropped (the rung stays). Passing a milestone whose bonus was credited starts its flash and pop.
 			local lastLabelY = -math.huge
 			local nextLandmark: Notch? = nil
 			local nextIndex = 0
+			local brightest = 0
 			for i, notch in notches do
+				local credited = pending[notch.height]
+				if credited and crossFrom and crossFrom < notch.height and altitude >= notch.height then
+					pending[notch.height] = nil
+					notch.flash = 0
+					spawnPop(credited)
+				end
+				local glow = 0
+				if notch.flash < FLASH_SECONDS then
+					notch.flash = math.min(FLASH_SECONDS, notch.flash + dt)
+					glow = if notch.flash >= FLASH_SECONDS
+						then 0
+						elseif reduced then 1
+						else (1 - notch.flash / FLASH_SECONDS) ^ 2
+				end
+				if glow > 0 or notch.glowing then
+					notch.glowing = glow > 0
+					paintFlash(notch, glow, reduced)
+				end
+				brightest = math.max(brightest, glow)
 				local y = rowFor(points, AltitudeCurve.points(notch.height))
 				local shown = y >= first and y <= last
 				notch.backing.Visible, notch.bar.Visible = shown, shown
-				notch.label.Visible = false
+				local labelled = shown
+					and y - MILESTONE_LINE >= G.spineTop
+					and y + MILESTONE_LINE <= height
+					and math.abs(y - half) > labelReach
+					and math.abs(y - lastLabelY) >= LABEL_SPACING
+				notch.metres.Visible, notch.name.Visible = labelled, labelled
 				if shown then
 					notch.backing.Position = UDim2.fromOffset(G.tickX - 1, y - 2)
 					notch.bar.Position = UDim2.fromOffset(G.tickX, y - 1)
-					notch.label.Position = UDim2.fromOffset(G.labelX, y - TICK_HEIGHT // 2)
-					notch.label.Visible = math.abs(y - lastLabelY) >= LABEL_SPACING
-						and math.abs(y - half) > labelReach
-					if notch.label.Visible then
-						lastLabelY = y
-						for t = 1, used do
-							local tick = ticks[t]
-							if
-								math.abs(tick.label.Position.Y.Offset + TICK_HEIGHT // 2 - y) < LABEL_SPACING
-							then
-								tick.label.Visible = false
-							end
-						end
-					end
+				end
+				if labelled then
+					lastLabelY = y
+					notch.metres.Position = UDim2.fromOffset(G.labelX, y - MILESTONE_LINE)
+					notch.name.Position = UDim2.fromOffset(G.labelX, y)
 				end
 				if not nextLandmark and notch.height > altitude + 0.5 then
 					nextLandmark, nextIndex = notch, i
 				end
 			end
+			crossFrom = altitude
+			-- The pill rides right over the milestone at the moment it is passed, so it flashes with it.
+			if brightest ~= pillGlow then
+				pillGlow = brightest
+				pill.BackgroundColor3 = GOLD:Lerp(FLASH_GOLD, brightest)
+			end
+			stepPops(dt, reduced)
 			if nextLandmark then
 				nextName.Text = string.upper(Landmarks[nextIndex].name)
 				nextDistance.Text = `{Screen.format(nextLandmark.height - altitude)}m to go`

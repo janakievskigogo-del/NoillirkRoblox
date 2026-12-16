@@ -14,8 +14,8 @@ local COUNT_RANGES = {
 local POOL_SIZE = 26
 -- Quiet (Village, below 750 m) bursts: about a third of the tier's strikes, never more than five.
 local QUIET_CAP = 5
-local ROTATION = 30
-local DRIFT = math.tan(math.rad(ROTATION))
+-- Strikes fall straight down: 0 degrees, with no sideways drift.
+local ROTATION = 0
 local TAIL_FADE = NumberSequence.new({
 	NumberSequenceKeypoint.new(0, 1),
 	NumberSequenceKeypoint.new(0.78, 0.42),
@@ -75,8 +75,7 @@ function SpeedStrikes.create(parent: Frame, random: Random?)
 			for i = 1, visible do
 				local strike = pool[i]
 				strike.y = (strike.y + dt * pace * strike.speed) % 1.2
-				local x = (strike.x - strike.y * size.Y / size.X * DRIFT + 0.1) % 1.2
-				strike.frame.Position = UDim2.fromScale(x - 0.1, strike.y - 0.1)
+				strike.frame.Position = UDim2.fromScale(strike.x, strike.y - 0.1)
 				strike.frame.BackgroundTransparency = 1 - intensity * 0.85
 			end
 		end,

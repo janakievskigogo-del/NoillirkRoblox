@@ -6,7 +6,6 @@ local RunService = game:GetService("RunService")
 local Shared = game:GetService("ReplicatedStorage").Shared
 local RunSettings = require(Shared.RunSettings)
 local Theme = require(Shared.Theme)
-local Topics = require(Shared.Topics)
 local Screen = require(script.Parent.Parent.Screen)
 local Ui = require(script.Parent.Parent.Ui)
 local Toolbar = require(script.Parent.Toolbar)
@@ -23,14 +22,12 @@ type Actions = {
 local Home = {}
 local GAP = 12 -- px between the dock's pills and between each of its rows
 local PILL_HEIGHT = 44
+-- Clear space kept under PLAY MULTIPLAYER, so the dock stays put over the pond and the water below it
+-- stays open.
+local POND_CLEARANCE = GAP + 20
 local COMING_SOON = { "Coming soon.", "Coming soon..", "Coming soon..." }
 local DOT_INTERVAL = 0.45
 local CLOSE_OVERLAP = 18 -- px of the Coming soon X that overlaps the card's top-right corner
-
-local function shadowed(label: TextLabel)
-	label.TextStrokeTransparency = 0.35
-	label.TextStrokeColor3 = Theme.LobbyNavy
-end
 
 function Home.create(parent: GuiObject, actions: Actions, overlayParent: Instance)
 	local root = Screen.frame(parent, { Name = "Home", Size = UDim2.fromScale(1, 1) })
@@ -161,14 +158,6 @@ function Home.create(parent: GuiObject, actions: Actions, overlayParent: Instanc
 		MaxTextSize = 84,
 		TextColor3 = Color3.new(1, 1, 1),
 	})
-	local subtitle = Screen.label(root, "", {
-		Name = "ModeSubtitle",
-		AnchorPoint = Vector2.new(0.5, 0),
-		Font = Theme.Mono,
-		MaxTextSize = 14,
-		TextColor3 = Color3.new(1, 1, 1),
-	})
-	shadowed(subtitle)
 
 	local dock = Screen.frame(root, { Name = "LobbyActions", AnchorPoint = Vector2.new(0.5, 1) })
 	local pills = Screen.row(dock, PILL_HEIGHT)
@@ -197,15 +186,10 @@ function Home.create(parent: GuiObject, actions: Actions, overlayParent: Instanc
 		Font = Theme.Title,
 		BackgroundColor3 = Theme.LobbyNavy,
 	})
-	local stats =
-		Screen.label(dock, "", { Font = Theme.Mono, MaxTextSize = 13, TextColor3 = Color3.new(1, 1, 1) })
-	shadowed(stats)
 
-	local current: RunSettings.Settings = RunSettings.defaults()
 	local dailyOn = false
-	local daily: { [string]: any } = {}
-	local function paintMode(selection: RunSettings.Settings?, dailySelected: boolean?)
-		current = selection or current
+	-- The selected run settings no longer show on the lobby; only the Daily / Classic pill lights up.
+	local function paintMode(_selection: RunSettings.Settings?, dailySelected: boolean?)
 		if dailySelected ~= nil then
 			dailyOn = dailySelected
 		end
@@ -218,17 +202,6 @@ function Home.create(parent: GuiObject, actions: Actions, overlayParent: Instanc
 				if on then Theme.LobbyNavy else Theme.InkOnDark
 			)
 		end
-		if dailyOn then
-			local status = if daily.done
-				then "DONE · NEXT AT 00:00 UTC"
-				elseif (daily.round or 0) > 0 then `RESUME AT {math.min(daily.round + 1, 7)}/7`
-				else "SAME 7 PROMPTS FOR EVERYONE"
-			subtitle.Text = `DAILY · {status}`
-			return
-		end
-		local length = `{if current.length == 0 then 7 else current.length} PROMPTS`
-		local topic = string.upper(Topics.Labels[current.topic] or "All Topics")
-		subtitle.Text = `{string.upper(active)} · {string.upper(current.scoring)} · {length} · {topic}`
 	end
 
 	return {
@@ -237,11 +210,7 @@ function Home.create(parent: GuiObject, actions: Actions, overlayParent: Instanc
 		selection = paintMode,
 		update = function(profile: { [string]: any }, _info: { [string]: any })
 			balance.Text = Screen.format(profile.feathers or 0)
-			daily = profile.daily or {}
 			paintMode()
-			stats.Text = `BEST {Screen.format(profile.bestAltitude or 0)}m · WINS {Screen.format(
-				profile.totalWins or 0
-			)}`
 		end,
 		layout = function(
 			width: number,
@@ -278,21 +247,19 @@ function Home.create(parent: GuiObject, actions: Actions, overlayParent: Instanc
 				math.min(usable - (if narrow then 0 else 2 * (pillWidth + 90)), 520),
 				logoHeight
 			)
-			subtitle.Position = UDim2.new(0.5, centerX, 0, logoTop + logoHeight)
-			subtitle.Size = UDim2.fromOffset(math.min(usable, 440), 20)
 
-			local dockHeight = PILL_HEIGHT + GAP + 50 + GAP + 44 + GAP + 20
+			local dockHeight = PILL_HEIGHT + GAP + 50 + GAP + 44
+			local dockBottom = bottom + POND_CLEARANCE
 			local dockWidth = math.min(usable, 420)
 			dock.Size = UDim2.fromOffset(dockWidth, dockHeight)
-			dock.Position = UDim2.new(0.5, centerX, 1, -bottom)
+			dock.Position = UDim2.new(0.5, centerX, 1, -dockBottom)
 			local soloTop = PILL_HEIGHT + GAP
 			local multiTop = soloTop + 50 + GAP
 			solo.Position, solo.Size = UDim2.fromOffset(0, soloTop), UDim2.new(1, 0, 0, 50)
 			multi.Position, multi.Size = UDim2.fromOffset(0, multiTop), UDim2.new(1, 0, 0, 44)
-			stats.Position, stats.Size = UDim2.fromOffset(0, multiTop + 44 + GAP), UDim2.new(1, 0, 0, 20)
 
 			local mascotTop = logoTop + logoHeight + 24
-			local mascotBottom = height - bottom - dockHeight - 10
+			local mascotBottom = height - dockBottom - dockHeight - 10
 			local space = math.max(0, mascotBottom - mascotTop)
 			local scale =
 				math.min(1.2, math.max(0, usable - 20) / mascotBounds.Width, space / mascotBounds.Height)

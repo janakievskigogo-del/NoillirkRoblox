@@ -88,4 +88,23 @@ strikes.update(1 / 60, 1)
 assert(visibleCount() == 0, "An ascent without a settled answer has no strikes")
 assert(#parent:GetChildren() == #pool, "Climbs reuse the original pool")
 
-print("Speed strikes passed all six count ranges, arrival fade, clearing, and pool reuse")
+-- Every strike falls straight down: no rotation and no sideways drift while it falls.
+strikes.start(6)
+strikes.update(1 / 60, 1)
+local columns = {}
+for i, strike in pool do
+	assert(strike.Rotation == 0, "Strikes are vertical")
+	columns[i] = strike.Position.X.Scale
+end
+for _ = 1, 40 do
+	strikes.update(1 / 60, 1)
+end
+for i, strike in pool do
+	if strike.Visible then
+		assert(strike.Position.X.Scale == columns[i], "Strikes never drift sideways")
+	end
+end
+
+print(
+	"Speed strikes passed all six count ranges, arrival fade, clearing, pool reuse, and straight-down falls"
+)

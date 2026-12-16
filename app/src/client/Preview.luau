@@ -18,6 +18,8 @@ local Preview = {
 local EMOTE_TILE = { top = 17, height = 45 }
 type Entry = { owner: GuiObject, root: Frame, scroll: ScrollingFrame?, tick: (number) -> () }
 local entries: { [Frame]: Entry } = {}
+-- Built tile portraits by pet, emote and tile width, kept unparented for Preview.addMascotTile to clone.
+local tileTemplates: { [string]: Frame } = {}
 local CARD_SWAY = 4
 local CARD_SWEEP = math.sin(math.rad(CARD_SWAY))
 local CARD_FILL = 0.85
@@ -160,6 +162,37 @@ function Preview.add(parent: Instance, owner: GuiObject, kind: string, id: strin
 	register(root, owner, tickFrame)
 end
 
+local function tileKey(id: string, emoteId: string?, width: number): string
+	return `{id}|{emoteId or ""}|{width}`
+end
+
+-- The posed, fitted portrait of a tile, built into `parent`.
+local function buildTile(parent: Instance, id: string, emoteId: string?, width: number, height: number): Frame
+	local content = Screen.frame(parent, { Size = UDim2.fromOffset(1, 1) })
+	local _, animate = buildMascot(content, id)
+	animate(0, "idle")
+	if emoteId then
+		EmoteArt.draw(content, emoteId)(0.3)
+	end
+	local scale, center = fitMascotTile(idleArtBounds(content), Vector2.new(width, height))
+	content.Position = UDim2.fromOffset(0.5 - center.X, 0.5 - center.Y)
+	Ui.make("UIScale", { Scale = scale, Parent = content })
+	return content
+end
+
+-- Builds a pet card's portrait ahead of time, off screen and outside the game, so the first shelf to show
+-- it only clones it. Returns false when it was already built.
+function Preview.warmTile(id: string, width: number): boolean
+	local key = tileKey(id, nil, width)
+	if tileTemplates[key] then
+		return false
+	end
+	local content = buildTile(Instance.new("Frame"), id, nil, width, Preview.PetTile.height)
+	content.Parent = nil
+	tileTemplates[key] = content
+	return true
+end
+
 function Preview.addMascotTile(card: GuiObject, owner: GuiObject, id: string, emoteId: string?): Frame
 	local box = if emoteId then EMOTE_TILE else Preview.PetTile
 	local top, height = box.top, box.height
@@ -177,15 +210,14 @@ function Preview.addMascotTile(card: GuiObject, owner: GuiObject, id: string, em
 		Position = UDim2.fromScale(0.5, 0.5),
 		AnchorPoint = Vector2.new(0.5, 0.5),
 	})
-	local content = Screen.frame(root, { Size = UDim2.fromOffset(1, 1) })
-	local _, animate = buildMascot(content, id)
-	animate(0, "idle")
-	if emoteId then
-		EmoteArt.draw(content, emoteId)(0.3)
+	-- A tile's portrait is a still pose (only the root sways), so the first one built for a pet is kept and
+	-- later tiles clone it: a clone costs a few milliseconds where building the richest pets takes up to 35.
+	local template = tileTemplates[tileKey(id, emoteId, width)]
+	if template then
+		template:Clone().Parent = root
+	else
+		tileTemplates[tileKey(id, emoteId, width)] = buildTile(root, id, emoteId, width, height):Clone()
 	end
-	local scale, center = fitMascotTile(idleArtBounds(content), Vector2.new(width, height))
-	content.Position = UDim2.fromOffset(0.5 - center.X, 0.5 - center.Y)
-	Ui.make("UIScale", { Scale = scale, Parent = content })
 	if not emoteId then
 		-- Keep the idle silhouette readable while the centered card portrait sways. The tilt moves in 0.2 degree
 		-- steps and is written only when it steps: the portrait is hundreds of pixel frames, and a new angle every

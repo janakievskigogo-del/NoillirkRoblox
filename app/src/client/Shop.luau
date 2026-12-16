@@ -876,24 +876,25 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	-- price: the status / price line under the name; pet cards have none (their panel shows it).
 	local cards: { [string]: ShelfCard } = {}
 	local shelfGradients: { UIGradient } = {}
+	local function paintCard(card: ShelfCard)
+		local price = card.price
+		if price then
+			local label = action(card.item)
+			price.Text = if label:sub(1, 3) == "BUY" then Screen.format(card.item.price) else label
+		end
+		local isSelected = selected ~= nil and selected.kind == card.item.kind and selected.id == card.item.id
+		local stroke = card.frame:FindFirstChildOfClass("UIStroke")
+		if card.decoration then
+			-- Pet cards paint their own tier rim, which brightens and thickens when selected.
+			card.decoration.select(isSelected)
+		elseif stroke then
+			stroke.Color = if isSelected then Theme.LobbyCyan else Theme.PromptEdge
+			stroke.Thickness = if isSelected then 3 else 1
+		end
+	end
 	local function refreshCards()
 		for _, card in cards do
-			local price = card.price
-			if price then
-				local label = action(card.item)
-				price.Text = if label:sub(1, 3) == "BUY" then Screen.format(card.item.price) else label
-			end
-			local isSelected = selected ~= nil
-				and selected.kind == card.item.kind
-				and selected.id == card.item.id
-			local stroke = card.frame:FindFirstChildOfClass("UIStroke")
-			if card.decoration then
-				-- Pet cards paint their own tier rim, which brightens and thickens when selected.
-				card.decoration.select(isSelected)
-			elseif stroke then
-				stroke.Color = if isSelected then Theme.LobbyCyan else Theme.PromptEdge
-				stroke.Thickness = if isSelected then 3 else 1
-			end
+			paintCard(card)
 		end
 	end
 
@@ -905,25 +906,151 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		refreshCards()
 	end
 
-	local tabButtons: { [string]: TextButton } = {}
-	local function clearShelf()
+	-- A shelf is built across frames, never in one: each frame adds cards until BUILD_BUDGET is spent. The new
+	-- cards are built hidden behind the shelf on show, which stays (no longer clickable) until a whole window
+	-- of new cards is ready; then the two swap in one frame, so the strip never shows a gap or a half-built row.
+	-- The rest of the row joins off screen; old cards are destroyed a few a frame once no build is running. Each
+	-- build carries a token: switching tabs (or closing the Shop) mid-build drops it, and its hidden cards leave
+	-- with the shelf.
+	local BUILD_BUDGET = 0.006
+	local buildToken = 0
+	-- The token of the build in progress (0 when none); a dropped build no longer matches buildToken.
+	local buildingToken = 0
+	local doomed: { Instance } = {}
+	local reaping = false
+	local function retire(list: { GuiObject })
 		local pressed = Screen.pressed
-		if pressed and pressed:IsDescendantOf(strip) then
-			Screen.pressed = nil
+		for _, child in list do
+			child.Visible = false
+			if pressed and (pressed == child or pressed:IsDescendantOf(child)) then
+				Screen.pressed = nil
+			end
+			table.insert(doomed, child)
 		end
+		if reaping then
+			return
+		end
+		reaping = true
+		task.spawn(function()
+			while #doomed > 0 do
+				task.wait()
+				local started = os.clock()
+				while
+					buildingToken ~= buildToken
+					and #doomed > 0
+					and os.clock() - started < BUILD_BUDGET / 2
+				do
+					(table.remove(doomed) :: Instance):Destroy()
+				end
+			end
+			reaping = false
+		end)
+	end
+	local function onShelf(): { GuiObject }
+		local list = {}
 		for _, child in strip:GetChildren() do
-			if child:IsA("GuiObject") then
-				child:Destroy()
+			if child:IsA("GuiObject") and not table.find(doomed, child) then
+				table.insert(list, child)
 			end
 		end
-		table.clear(cards)
-		table.clear(shelfGradients)
+		return list
+	end
+
+	local tabButtons: { [string]: TextButton } = {}
+	local function clearShelf()
+		buildToken += 1
+		retire(onShelf())
+		cards = {}
+		shelfGradients = {}
 		stopScroll()
 		strip.CanvasPosition = Vector2.zero
 	end
+	local function buildCard(i: number, item: Item, gradients: { UIGradient }): ShelfCard
+		-- Pet cards are dressed by CardArt; their crowns rise above the card, so they don't clip.
+		local pet = item.kind == "Mascot"
+		local card = Screen.button(strip, "", function()
+			Shop.select(item)
+		end, {
+			Name = item.id,
+			LayoutOrder = i,
+			Size = UDim2.fromOffset(92, CARD_HEIGHT),
+			BackgroundColor3 = if pet then CardArt.PLATE else Theme.SlateRaised,
+			Active = true,
+			Selectable = true,
+			AutoButtonColor = false,
+			ClipsDescendants = not pet,
+			ZIndex = 4,
+			Cue = "chime",
+			Visible = false,
+		})
+		local art: Frame
+		if pet then
+			art = Preview.addMascotTile(card, holder, item.id)
+		elseif item.kind == "Emote" then
+			art = Preview.addMascotTile(card, holder, Preview.emoteMascot, item.id)
+		else
+			art = Screen.frame(card, {
+				Size = UDim2.fromScale(1, 1),
+				Active = false,
+				Interactable = false,
+			})
+			Preview.add(art, holder, item.kind, item.id, UDim2.fromOffset(46, 38))
+		end
+		for _, child in art:GetDescendants() do
+			if child:IsA("GuiObject") then
+				child.Active = false
+				child.Interactable = false
+			end
+		end
+		-- Pet cards carry only the portrait and the name (on CardArt's nameplate).
+		local decoration = if pet then CardArt.decorate(card, holder, item.def, art) else nil
+		if decoration then
+			for _, gradient in decoration.gradients do
+				table.insert(gradients, gradient)
+			end
+		else
+			Screen.label(card, item.name, {
+				Name = "ItemName",
+				Position = UDim2.fromOffset(4, 62),
+				Size = UDim2.new(1, -8, 0, 16),
+				MaxTextSize = 12,
+				Active = false,
+				Interactable = false,
+				ZIndex = 2,
+			})
+		end
+		local price = if pet
+			then nil
+			else Screen.label(card, "", {
+				Name = "Status",
+				Position = UDim2.fromOffset(2, 78),
+				Size = UDim2.new(1, -4, 0, 14),
+				Font = Theme.Mono,
+				TextColor3 = Theme.Gold,
+				MaxTextSize = 11,
+				Active = false,
+				Interactable = false,
+				ZIndex = 2,
+			})
+		if item.kind == "Emote" then
+			-- Same rarity accent line the pet cards carry, so every emote tier reads at a glance.
+			local bar = accentBar(card, 3)
+			if Catalog.prismatic(item.rarity) then
+				bar.BackgroundColor3 = Color3.new(1, 1, 1)
+				local gradient = Instance.new("UIGradient")
+				gradient.Color = PRISMATIC_COLORS
+				gradient.Parent = bar
+				table.insert(gradients, gradient)
+			else
+				bar.BackgroundColor3 = Catalog.color(item.rarity)
+			end
+		end
+		return { frame = card, price = price, item = item, decoration = decoration }
+	end
 	local function renderShelf(preserveSelection: boolean?)
+		buildToken += 1
+		local token = buildToken
 		local previousSelection = if preserveSelection then selected else nil
-		clearShelf()
 		for name, button in tabButtons do
 			Screen.buttonColors(
 				button,
@@ -933,7 +1060,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		end
 		local items = itemsFor(filter)
 		local nextSelection = items[1]
-		for i, item in items do
+		for _, item in items do
 			if
 				previousSelection
 				and item.kind == previousSelection.kind
@@ -941,96 +1068,95 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 			then
 				nextSelection = item
 			end
-			-- Pet cards are dressed by CardArt; their crowns rise above the card, so they don't clip.
-			local pet = item.kind == "Mascot"
-			local card = Screen.button(strip, "", function()
-				Shop.select(item)
-			end, {
-				Name = item.id,
-				LayoutOrder = i,
-				Size = UDim2.fromOffset(92, CARD_HEIGHT),
-				BackgroundColor3 = if pet then CardArt.PLATE else Theme.SlateRaised,
-				Active = true,
-				Selectable = true,
-				AutoButtonColor = false,
-				ClipsDescendants = not pet,
-				ZIndex = 4,
-				Cue = "chime",
-			})
-			local art: Frame
-			if pet then
-				art = Preview.addMascotTile(card, holder, item.id)
-			elseif item.kind == "Emote" then
-				art = Preview.addMascotTile(card, holder, Preview.emoteMascot, item.id)
-			else
-				art = Screen.frame(card, {
-					Size = UDim2.fromScale(1, 1),
-					Active = false,
-					Interactable = false,
-				})
-				Preview.add(art, holder, item.kind, item.id, UDim2.fromOffset(46, 38))
-			end
-			for _, child in art:GetDescendants() do
-				if child:IsA("GuiObject") then
-					child.Active = false
-					child.Interactable = false
-				end
-			end
-			-- Pet cards carry only the portrait and the name (on CardArt's nameplate).
-			local decoration = if pet then CardArt.decorate(card, holder, item.def, art) else nil
-			if decoration then
-				for _, gradient in decoration.gradients do
-					table.insert(shelfGradients, gradient)
-				end
-			else
-				Screen.label(card, item.name, {
-					Name = "ItemName",
-					Position = UDim2.fromOffset(4, 62),
-					Size = UDim2.new(1, -8, 0, 16),
-					MaxTextSize = 12,
-					Active = false,
-					Interactable = false,
-					ZIndex = 2,
-				})
-			end
-			local price = if pet
-				then nil
-				else Screen.label(card, "", {
-					Name = "Status",
-					Position = UDim2.fromOffset(2, 78),
-					Size = UDim2.new(1, -4, 0, 14),
-					Font = Theme.Mono,
-					TextColor3 = Theme.Gold,
-					MaxTextSize = 11,
-					Active = false,
-					Interactable = false,
-					ZIndex = 2,
-				})
-			if item.kind == "Emote" then
-				-- Same rarity accent line the pet cards carry, so every emote tier reads at a glance.
-				local bar = accentBar(card, 3)
-				if Catalog.prismatic(item.rarity) then
-					bar.BackgroundColor3 = Color3.new(1, 1, 1)
-					local gradient = Instance.new("UIGradient")
-					gradient.Color = PRISMATIC_COLORS
-					gradient.Parent = bar
-					table.insert(shelfGradients, gradient)
-				else
-					bar.BackgroundColor3 = Catalog.color(item.rarity)
-				end
-			end
-			cards[item.kind .. ":" .. item.id] =
-				{ frame = card, price = price, item = item, decoration = decoration }
 		end
-		refreshCards()
-		if nextSelection then
-			Shop.select(nextSelection)
-		else
-			selected = nil
-			clearStage()
-			idleButton.Visible, climbButton.Visible, playButton.Visible = false, false, false
-			refreshPanel()
+		-- The shelf on show (and any hidden cards of a build this one replaces) stays until the swap, but stops
+		-- answering clicks.
+		local leaving = onShelf()
+		for _, child in leaving do
+			if child:IsA("GuiButton") then
+				child.Interactable = false
+			end
 		end
+		-- With no shelf on show (opening the Shop), the stage and panel take the first pick at once and the cards
+		-- follow.
+		local pickedEarly = #leaving == 0 and nextSelection ~= nil
+		if pickedEarly then
+			Shop.select(nextSelection :: Item)
+		end
+		-- A window's worth of cards, plus one half in view at the edge.
+		local window = math.max(4, math.ceil(strip.AbsoluteWindowSize.X / (92 + 6)) + 1)
+		local nextCards: { [string]: ShelfCard } = {}
+		local nextGradients: { UIGradient } = {}
+		local swapped = false
+		local function swap()
+			swapped = true
+			retire(leaving)
+			cards, shelfGradients = nextCards, nextGradients
+			stopScroll()
+			strip.CanvasPosition = Vector2.zero
+			for _, card in nextCards do
+				card.frame.Visible = true
+			end
+		end
+		-- The stage and panel follow the new shelf a frame after it appears, so the two costs never share a frame.
+		local function pick()
+			if pickedEarly then
+				refreshCards()
+			elseif nextSelection then
+				Shop.select(nextSelection)
+			else
+				selected = nil
+				clearStage()
+				idleButton.Visible, climbButton.Visible, playButton.Visible = false, false, false
+				refreshPanel()
+				refreshCards()
+			end
+		end
+		-- Nothing is built in the frame of the click itself; once the window is on show, the rest of the row (off
+		-- screen) takes half the budget.
+		buildingToken = token
+		task.spawn(function()
+			local started = -math.huge
+			local picked = false
+			for i, item in items do
+				if os.clock() - started >= (if swapped then BUILD_BUDGET / 2 else BUILD_BUDGET) then
+					task.wait()
+					if token ~= buildToken or not holder.Parent then
+						return
+					end
+					started = os.clock()
+					if swapped and not picked then
+						picked = true
+						pick()
+						task.wait()
+						if token ~= buildToken or not holder.Parent then
+							return
+						end
+						started = os.clock()
+					end
+				end
+				local card = buildCard(i, item, nextGradients)
+				nextCards[item.kind .. ":" .. item.id] = card
+				if swapped then
+					paintCard(card)
+					card.frame.Visible = true
+				elseif i >= window then
+					swap()
+					started = -math.huge
+				end
+			end
+			if not swapped then
+				swap()
+			end
+			if not picked then
+				task.wait()
+				if token ~= buildToken or not holder.Parent then
+					return
+				end
+				pick()
+			end
+			buildingToken = 0
+		end)
 	end
 	for _, name in FILTERS do
 		local button = Screen.button(tabs, name, function()
@@ -1042,6 +1168,16 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		tabButtons[name] = button
 	end
 	Shop.renderShelf = renderShelf
+	-- Build the pet portraits in the background, one a frame, so the first shelf to show them only clones them.
+	task.spawn(function()
+		for _, def in Config.Mascots do
+			task.wait()
+			if not holder.Parent then
+				return
+			end
+			Preview.warmTile(def.id, 92)
+		end
+	end)
 
 	refreshAll = function()
 		balance.Text = Screen.format(if profile then profile.feathers or 0 else 0)
@@ -1254,13 +1390,21 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 					if s.Visible then
 						-- Per-streak hash: every streak keeps its own lane, speed, length, width and opacity.
 						local middle = i % 5 == 0
-						local x = if middle then 0.32 + hash(i, 1) * 0.36 elseif i % 2 == 0 then 0.02 + hash(i, 1) * 0.30 else 0.68 + hash(i, 1) * 0.30
+						local x = if middle
+							then 0.32 + hash(i, 1) * 0.36
+							elseif i % 2 == 0 then 0.02 + hash(i, 1) * 0.30
+							else 0.68 + hash(i, 1) * 0.30
 						local crisp = hash(i, 2) < 0.4 and not middle
 						local speed = (200 + rank * 42) * (0.55 + hash(i, 3) * 1.15)
 						local y = ((stageClock * speed + hash(i, 4) * 900) % (stageSize.Y + 160)) - 80
-						s.Size = UDim2.fromOffset(if crisp then 2 + hash(i, 5) * 1.5 else 1.5 + hash(i, 5), (20 + rank * 6) * (0.5 + hash(i, 6) * 1.4))
+						s.Size = UDim2.fromOffset(
+							if crisp then 2 + hash(i, 5) * 1.5 else 1.5 + hash(i, 5),
+							(20 + rank * 6) * (0.5 + hash(i, 6) * 1.4)
+						)
 						s.Position = UDim2.new(x, 0, 0, y)
-						s.BackgroundTransparency = if crisp then 0.15 + hash(i, 7) * 0.25 else 0.55 + hash(i, 7) * 0.3
+						s.BackgroundTransparency = if crisp
+							then 0.15 + hash(i, 7) * 0.25
+							else 0.55 + hash(i, 7) * 0.3
 					end
 				end
 			elseif emoteModel and emoteDef then

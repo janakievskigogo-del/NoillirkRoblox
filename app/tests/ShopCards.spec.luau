@@ -188,8 +188,53 @@ Preview.update(0.2)
 for _, card in cards do
 	assert(card.root.Rotation == 0)
 end
+
+-- Later tiles of a pet clone the first one's portrait, and a portrait warmed ahead of time matches one built
+-- on a card: both read exactly like a fresh build, pixel for pixel.
+local function signature(viewport: Instance): string
+	local parts = {}
+	local root = assert(viewport:FindFirstChildWhichIsA("Frame"))
+	for _, d in root:GetDescendants() do
+		local line = d.ClassName .. d.Name
+		if d:IsA("GuiObject") then
+			line ..= tostring(d.Position) .. tostring(d.Size) .. d.Rotation .. tostring(d.BackgroundColor3)
+			line ..= d.BackgroundTransparency .. tostring(d.Visible) .. d.ZIndex
+		elseif d:IsA("UIScale") then
+			line ..= d.Scale
+		end
+		table.insert(parts, line)
+	end
+	return table.concat(parts, "\n")
+end
+local function tile(mascot: string, emote: string?, width: number?): Instance
+	local card = roblox.Instance.new("TextButton")
+	card.Size, card.Parent = UDim2.fromOffset(width or 92, 96), host
+	return Preview.addMascotTile(card, host, mascot, emote)
+end
+-- A second copy of Preview has no portraits yet, so its tiles are built from scratch.
+modules["src/client/Preview"] = nil
+local FreshPreview = load(node("src/client/Preview"))
+for _, def in Config.Mascots do
+	assert(
+		signature(tile(def.id)) == signature(cards[def.id].viewport),
+		def.id .. " clones its first portrait"
+	)
+	assert(not Preview.warmTile(def.id, 92), def.id .. " is warmed once")
+	assert(Preview.warmTile(def.id, 90), def.id .. " warms a new tile width")
+	local card = roblox.Instance.new("TextButton")
+	card.Size, card.Parent = UDim2.fromOffset(90, 96), host
+	assert(
+		signature(tile(def.id, nil, 90)) == signature(FreshPreview.addMascotTile(card, host, def.id)),
+		def.id .. " warmed portrait matches a fresh build"
+	)
+end
+local first = Config.Emotes[1]
+assert(
+	signature(tile(Preview.emoteMascot, first.id)) == signature(cards[`Emote:{first.id}`].viewport),
+	"emote tiles clone their first portrait"
+)
 host:Destroy()
 
 print(
-	`Shop card art fit, sway margins and Reduce Motion verified for {#Config.Mascots} mascots and {#Config.Emotes} Phoenix emotes`
+	`Shop card art fit, sway margins, Reduce Motion and portrait clones verified for {#Config.Mascots} mascots and {#Config.Emotes} Phoenix emotes`
 )

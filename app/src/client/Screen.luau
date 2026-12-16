@@ -70,6 +70,9 @@ function Screen.button(
 	end
 	local outlined = values.Outlined ~= false
 	values.Outlined = nil
+	-- The sound a press makes (a Sounds cue name).
+	local cue = values.Cue or "click"
+	values.Cue = nil
 	local button: TextButton = Ui.make("TextButton", values)
 	Ui.corner(if outlined then nil else Theme.MinTouch / 2).Parent = button
 	if outlined then
@@ -172,7 +175,7 @@ function Screen.button(
 			return -- per-button debounce against double taps
 		end
 		lastFired = os.clock()
-		Sounds.play("click")
+		Sounds.play(cue)
 		Screen.pressed = button
 		action()
 	end)

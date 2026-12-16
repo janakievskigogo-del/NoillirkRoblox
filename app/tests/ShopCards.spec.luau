@@ -118,12 +118,16 @@ local function addCard(id: string, mascot: string, emote: string?)
 	if not emote then
 		local tile = Preview.PetTile
 		top, bottom = tile.top, tile.top + tile.height
+		-- The portrait sits centred in the backdrop between the 4 px tier line and the nameplate, and the
+		-- name sits centred in the plate. The art box keeps its 58 px height, so pets keep their size.
+		assert(tile.height == 58, id .. " pet portrait keeps its size")
+		assert(top >= 4 + 2 and bottom <= tile.plateTop - 2, id .. " pet portrait fits inside the backdrop")
 		assert(
-			top >= 8 and tile.nameTop >= bottom and tile.nameTop + 16 <= 96 - 6,
-			id .. " pet card rows fit"
+			math.abs((top - 4) - (tile.plateTop - bottom)) <= 1,
+			id .. " pet portrait is centred in the backdrop"
 		)
-		local above, below = top - 4, 96 - (tile.nameTop + 16)
-		assert(math.abs(above - below) <= 1, id .. " pet portrait and name sit centred below the rarity line")
+		local above, below = tile.nameTop - tile.plateTop, 96 - (tile.nameTop + 16)
+		assert(above >= 0 and math.abs(above - below) <= 1, id .. " pet name sits centred in the nameplate")
 	end
 	assert(
 		viewport.Position.Y.Offset == top and viewport.Position.Y.Offset + viewport.Size.Y.Offset == bottom

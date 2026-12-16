@@ -8,11 +8,11 @@ local Screen = require(script.Parent.Screen)
 local Art = require(script.Parent.World.Art)
 local Ui = require(script.Parent.Ui)
 -- The equipped mascot performs emote previews; Shop keeps this in sync with the profile.
--- PetTile: the art box and name row of a 92x96 pet card, which shows only the portrait and the name
--- (the content block sits centred below the 4 px rarity line).
+-- PetTile: the rows of a 92x96 pet card (CardArt dresses it). The backdrop runs from the 4 px tier line to
+-- the nameplate at plateTop; the portrait's art box sits centred in it, and the name centred in the plate.
 local Preview = {
 	emoteMascot = "Capybara",
-	PetTile = { top = 12, height = 58, nameTop = 72 },
+	PetTile = { top = 11, height = 58, plateTop = 76, nameTop = 78 },
 }
 -- Emote cards keep their price line, so their art box stays above it.
 local EMOTE_TILE = { top = 17, height = 45 }
@@ -195,6 +195,12 @@ function Preview.addMascotTile(card: GuiObject, owner: GuiObject, id: string, em
 		end)
 	end
 	return viewport
+end
+
+-- Runs `tick` every frame while `owner` is visible and `root` is on screen in its shelf (tick(0) runs once
+-- straight away).
+function Preview.animate(root: Frame, owner: GuiObject, tick: (number) -> ())
+	register(root, owner, tick)
 end
 
 function Preview.update(dt: number)

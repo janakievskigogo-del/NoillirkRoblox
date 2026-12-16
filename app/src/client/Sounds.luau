@@ -12,6 +12,8 @@ local IDS: { [string]: Spec } = {
 	whoosh = { id = "rbxasset://sounds/swoosh.wav" },
 	-- True Noillirk celebration: a brighter, louder ping than the submit chime.
 	sting = { id = "rbxasset://sounds/electronicpingshort.wav", volume = 0.8, speed = 1.5 },
+	-- Shop shelf cards: a short, high 16-bit ding.
+	chime = { id = "rbxasset://sounds/electronicpingshort.wav", volume = 0.35, speed = 2.2 },
 }
 
 local folder = Instance.new("Folder")

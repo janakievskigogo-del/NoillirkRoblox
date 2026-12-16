@@ -7,6 +7,7 @@ local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local TextService = game:GetService("TextService")
+local TweenService = game:GetService("TweenService")
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local Catalog = require(Shared.Catalog)
 local Perks = require(Shared.Perks)
@@ -14,6 +15,7 @@ local Config = require(Shared.Config)
 local Remotes = require(Shared.Remotes)
 local Theme = require(Shared.Theme)
 local Banner = require(script.Parent.Banner)
+local CardArt = require(script.Parent.CardArt)
 local EmoteArt = require(script.Parent.EmoteArt)
 local Emotes = require(script.Parent.Emotes)
 local Mascot = require(script.Parent.Mascot)
@@ -40,6 +42,14 @@ local JET_STREAM_LEVEL = 3
 -- Matches the round's Reduce Motion beat: a short static climb pose.
 local STILL_SECONDS = 1.5
 
+-- The card shelf: the filter tabs, then the card strip, whose top pad leaves room for the crowns on the
+-- wanted pets' cards (CardArt.CROWN_ROOM). The strip's 4 px scroll bar sits under the cards.
+local STRIP_TOP = 48
+local CARD_HEIGHT = 96
+local STRIP_HEIGHT = CardArt.CROWN_ROOM + CARD_HEIGHT + 2 + 4
+local SHELF_HEIGHT = STRIP_TOP + STRIP_HEIGHT + 4
+local SCROLL_EASE = TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+
 -- Same easing as the round's flight alpha and the world's air-rush envelope.
 local function flightAlpha(age: number, duration: number): number
 	return math.clamp(math.min(age / 0.18, (duration - age) / 0.38), 0, 1)
@@ -58,6 +68,8 @@ type Item = {
 	blurb: string,
 	def: any,
 }
+-- A card on the shelf; pet cards carry CardArt's decoration.
+type ShelfCard = { frame: TextButton, price: TextLabel?, item: Item, decoration: CardArt.Decoration? }
 
 local BOOSTS = {
 	{
@@ -513,27 +525,55 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	local strip = Ui.make("ScrollingFrame", {
 		Name = "Strip",
 		Parent = shelf,
-		Position = UDim2.fromOffset(58, 56),
-		Size = UDim2.new(1, -116, 1, -62),
+		Position = UDim2.fromOffset(58, STRIP_TOP),
+		Size = UDim2.new(1, -116, 0, STRIP_HEIGHT),
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		CanvasSize = UDim2.fromOffset(0, 0),
+		AutomaticCanvasSize = Enum.AutomaticSize.X,
 		ScrollingDirection = Enum.ScrollingDirection.X,
 		ScrollBarThickness = 4,
 		ScrollBarImageColor3 = Theme.LobbyCyan,
 	}) :: ScrollingFrame
 	local listLayout =
 		Ui.list(Enum.FillDirection.Horizontal, 6, Enum.HorizontalAlignment.Left) :: UIListLayout
+	listLayout.VerticalAlignment = Enum.VerticalAlignment.Top
 	listLayout.Parent = strip
-	-- Canvas tracks the real card row width, so the far end has no dead space.
-	listLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
-		strip.CanvasSize = UDim2.fromOffset(listLayout.AbsoluteContentSize.X + 8, 0)
-	end)
-	-- Edge padding so the first and last cards sit fully inside the window at either end.
-	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 4), PaddingRight = UDim.new(0, 4), Parent = strip })
+	-- Edge padding so the first and last cards sit fully inside the window at either end, and room on top
+	-- for the crowns. The canvas sizes itself to the card row (AutomaticCanvasSize).
+	Ui.make("UIPadding", {
+		PaddingLeft = UDim.new(0, 4),
+		PaddingRight = UDim.new(0, 4),
+		PaddingTop = UDim.new(0, CardArt.CROWN_ROOM),
+		Parent = strip,
+	})
+	-- The arrows and the mouse wheel glide the shelf; repeated presses add up from where the glide is heading.
+	local scrollTween: Tween? = nil
+	local scrollTarget = 0
+	local function stopScroll()
+		if scrollTween then
+			scrollTween:Cancel()
+			scrollTween = nil
+		end
+	end
 	local function scrollBy(dx: number)
 		local limit = math.max(0, strip.AbsoluteCanvasSize.X - strip.AbsoluteWindowSize.X)
-		strip.CanvasPosition = Vector2.new(math.clamp(strip.CanvasPosition.X + dx, 0, limit), 0)
+		local from = if scrollTween then scrollTarget else strip.CanvasPosition.X
+		scrollTarget = math.clamp(from + dx, 0, limit)
+		stopScroll()
+		if Screen.reduceMotion then
+			strip.CanvasPosition = Vector2.new(scrollTarget, 0)
+			return
+		end
+		local tween =
+			TweenService:Create(strip, SCROLL_EASE, { CanvasPosition = Vector2.new(scrollTarget, 0) })
+		tween.Completed:Once(function()
+			if scrollTween == tween then
+				scrollTween = nil
+			end
+		end)
+		scrollTween = tween
+		tween:Play()
 	end
 	for _, side in { -1, 1 } do
 		Screen.button(shelf, if side < 0 then "<" else ">", function()
@@ -541,7 +581,12 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		end, {
 			Name = if side < 0 then "ScrollLeft" else "ScrollRight",
 			AnchorPoint = Vector2.new(if side < 0 then 0 else 1, 0.5),
-			Position = UDim2.new(if side < 0 then 0 else 1, if side < 0 then 8 else -8, 0, 56 + 47),
+			Position = UDim2.new(
+				if side < 0 then 0 else 1,
+				if side < 0 then 8 else -8,
+				0,
+				STRIP_TOP + CardArt.CROWN_ROOM + CARD_HEIGHT / 2
+			),
 			Size = UDim2.fromOffset(44, 88),
 			BackgroundColor3 = Theme.SlateRaised,
 			Font = Theme.Title,
@@ -829,7 +874,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	end)
 
 	-- price: the status / price line under the name; pet cards have none (their panel shows it).
-	local cards: { [string]: { frame: TextButton, price: TextLabel?, item: Item } } = {}
+	local cards: { [string]: ShelfCard } = {}
 	local shelfGradients: { UIGradient } = {}
 	local function refreshCards()
 		for _, card in cards do
@@ -838,14 +883,16 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 				local label = action(card.item)
 				price.Text = if label:sub(1, 3) == "BUY" then Screen.format(card.item.price) else label
 			end
+			local isSelected = selected ~= nil
+				and selected.kind == card.item.kind
+				and selected.id == card.item.id
 			local stroke = card.frame:FindFirstChildOfClass("UIStroke")
-			if stroke then
-				stroke.Color = if selected
-						and selected.kind == card.item.kind
-						and selected.id == card.item.id
-					then Theme.LobbyCyan
-					else Theme.PromptEdge
-				stroke.Thickness = if stroke.Color == Theme.LobbyCyan then 3 else 1
+			if card.decoration then
+				-- Pet cards paint their own tier rim, which brightens and thickens when selected.
+				card.decoration.select(isSelected)
+			elseif stroke then
+				stroke.Color = if isSelected then Theme.LobbyCyan else Theme.PromptEdge
+				stroke.Thickness = if isSelected then 3 else 1
 			end
 		end
 	end
@@ -871,6 +918,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		end
 		table.clear(cards)
 		table.clear(shelfGradients)
+		stopScroll()
 		strip.CanvasPosition = Vector2.zero
 	end
 	local function renderShelf(preserveSelection: boolean?)
@@ -893,21 +941,24 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 			then
 				nextSelection = item
 			end
+			-- Pet cards are dressed by CardArt; their crowns rise above the card, so they don't clip.
+			local pet = item.kind == "Mascot"
 			local card = Screen.button(strip, "", function()
 				Shop.select(item)
 			end, {
 				Name = item.id,
 				LayoutOrder = i,
-				Size = UDim2.fromOffset(92, 96),
-				BackgroundColor3 = Theme.SlateRaised,
+				Size = UDim2.fromOffset(92, CARD_HEIGHT),
+				BackgroundColor3 = if pet then CardArt.PLATE else Theme.SlateRaised,
 				Active = true,
 				Selectable = true,
 				AutoButtonColor = false,
-				ClipsDescendants = true,
+				ClipsDescendants = not pet,
 				ZIndex = 4,
+				Cue = "chime",
 			})
 			local art: Frame
-			if item.kind == "Mascot" then
+			if pet then
 				art = Preview.addMascotTile(card, holder, item.id)
 			elseif item.kind == "Emote" then
 				art = Preview.addMascotTile(card, holder, Preview.emoteMascot, item.id)
@@ -925,17 +976,23 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 					child.Interactable = false
 				end
 			end
-			-- Pet cards carry just the portrait and the name, centred under the rarity line.
-			local pet = item.kind == "Mascot"
-			Screen.label(card, item.name, {
-				Name = "ItemName",
-				Position = UDim2.fromOffset(4, if pet then Preview.PetTile.nameTop else 62),
-				Size = UDim2.new(1, -8, 0, 16),
-				MaxTextSize = if pet then 13 else 12,
-				Active = false,
-				Interactable = false,
-				ZIndex = 2,
-			})
+			-- Pet cards carry only the portrait and the name (on CardArt's nameplate).
+			local decoration = if pet then CardArt.decorate(card, holder, item.def, art) else nil
+			if decoration then
+				for _, gradient in decoration.gradients do
+					table.insert(shelfGradients, gradient)
+				end
+			else
+				Screen.label(card, item.name, {
+					Name = "ItemName",
+					Position = UDim2.fromOffset(4, 62),
+					Size = UDim2.new(1, -8, 0, 16),
+					MaxTextSize = 12,
+					Active = false,
+					Interactable = false,
+					ZIndex = 2,
+				})
+			end
 			local price = if pet
 				then nil
 				else Screen.label(card, "", {
@@ -949,8 +1006,8 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 					Interactable = false,
 					ZIndex = 2,
 				})
-			if item.kind == "Mascot" or item.kind == "Emote" then
-				-- Same rarity accent line the mascot cards carry, so every emote tier reads at a glance.
+			if item.kind == "Emote" then
+				-- Same rarity accent line the pet cards carry, so every emote tier reads at a glance.
 				local bar = accentBar(card, 3)
 				if Catalog.prismatic(item.rarity) then
 					bar.BackgroundColor3 = Color3.new(1, 1, 1)
@@ -962,7 +1019,8 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 					bar.BackgroundColor3 = Catalog.color(item.rarity)
 				end
 			end
-			cards[item.kind .. ":" .. item.id] = { frame = card, price = price, item = item }
+			cards[item.kind .. ":" .. item.id] =
+				{ frame = card, price = price, item = item, decoration = decoration }
 		end
 		refreshCards()
 		if nextSelection then
@@ -1028,7 +1086,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		subtitle.Position =
 			UDim2.new(0.5, if narrow then (left - right) / 2 else 0, 0, if narrow then top + 48 else top + 31)
 		subtitle.Visible = not focused
-		local shelfHeight = 160
+		local shelfHeight = SHELF_HEIGHT
 		shelf.Size = UDim2.new(1, -24, 0, shelfHeight)
 		shelf.Position = UDim2.new(0.5, 0, 1, -8)
 		local bodyTop = top + (if narrow then 74 else 54)

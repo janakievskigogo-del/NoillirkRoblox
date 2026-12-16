@@ -14,6 +14,13 @@ local RARITY_PRICE = {
 	["OVER THE MOON"] = 120000,
 	["TRUE NOILLIRK"] = 250000,
 }
+-- Prestige pets priced above the rest of their tier; each keeps its tier.
+local PRESTIGE_PRICE = {
+	Macaw = 30000,
+	Phoenix = 100000,
+	MoonFisher = 130000,
+	VoidCore = 150000,
+}
 
 -- Feather prices for emotes by rarity. Tunable; GROUNDED emotes are free.
 local EMOTE_PRICE = {
@@ -230,7 +237,7 @@ local Config = {
 			flight = "winged",
 			name = "Macaw",
 			rarity = "KITE",
-			price = RARITY_PRICE["KITE"],
+			price = PRESTIGE_PRICE.Macaw,
 			color = Color3.fromHex("#D8352A"),
 			trail = { Color3.fromHex("#2F64C8"), Color3.fromHex("#F2C230") },
 			blurb = "Loud, bright and always on the board.",
@@ -434,7 +441,7 @@ local Config = {
 			flight = "winged",
 			name = "Phoenix",
 			rarity = "SKY HIGH",
-			price = RARITY_PRICE["SKY HIGH"],
+			price = PRESTIGE_PRICE.Phoenix,
 			color = Color3.fromHex("#F06A2A"),
 			trail = { Color3.fromHex("#FFD15A"), Color3.fromHex("#FF4D8D") },
 			blurb = "Rises out of every wrong answer brighter than before.",
@@ -483,7 +490,7 @@ local Config = {
 			flight = "magical",
 			name = "Void Core",
 			rarity = "OVER THE MOON",
-			price = RARITY_PRICE["OVER THE MOON"],
+			price = PRESTIGE_PRICE.VoidCore,
 			color = Color3.fromHex("#FFB347"),
 			trail = { Color3.fromHex("#FFB347"), Color3.fromHex("#7D4DFF") },
 			blurb = "Warps the sky into a blazing accretion disk. Light bends to follow.",
@@ -495,7 +502,7 @@ local Config = {
 			flight = "magical",
 			name = "Moon Fisher",
 			rarity = "OVER THE MOON",
-			price = RARITY_PRICE["OVER THE MOON"],
+			price = PRESTIGE_PRICE.MoonFisher,
 			color = Color3.fromHex("#2E2A6B"),
 			trail = { Color3.fromHex("#F4E7A1"), Color3.fromHex("#9FB7FF") },
 			blurb = "Casts a line past the clouds and reels in starlight.",

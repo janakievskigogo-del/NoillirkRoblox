@@ -187,11 +187,20 @@ function Preview.addMascotTile(card: GuiObject, owner: GuiObject, id: string, em
 	content.Position = UDim2.fromOffset(0.5 - center.X, 0.5 - center.Y)
 	Ui.make("UIScale", { Scale = scale, Parent = content })
 	if not emoteId then
-		-- Keep the idle silhouette readable while the centered card portrait sways.
-		local t = 0
+		-- Keep the idle silhouette readable while the centered card portrait sways. The tilt moves in 0.2 degree
+		-- steps and is written only when it steps: the portrait is hundreds of pixel frames, and a new angle every
+		-- frame redraws them all, which a shelf of cards pays for heavily while it scrolls. (Rounded with floor,
+		-- since math.round leaves a negative zero on small negative tilts that the comparison below misses.)
+		local t, tilt = 0, 0
 		register(root, owner, function(dt)
 			t += dt
-			root.Rotation = if Screen.reduceMotion then 0 else math.sin(t * 1.6) * CARD_SWAY
+			local angle = if Screen.reduceMotion
+				then 0
+				else math.floor(math.sin(t * 1.6) * CARD_SWAY * 5 + 0.5) / 5
+			if angle ~= tilt then
+				tilt = angle
+				root.Rotation = angle
+			end
 		end)
 	end
 	return viewport

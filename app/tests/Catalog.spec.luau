@@ -52,6 +52,9 @@ local roster: { Tier } = {
 	},
 }
 
+-- Prestige pets: exact prices above the rest of their tier, each keeping its tier.
+local PRESTIGE = { Macaw = 30000, Phoenix = 100000, MoonFisher = 130000, VoidCore = 150000 }
+
 local knownRarities = {}
 for _, rarity in Config.Rarities do
 	knownRarities[rarity.id] = true
@@ -92,7 +95,8 @@ for _, tier in roster do
 		assert(Config.Mascots[index] == mascot, `Expected {id} at roster index {index}`)
 		assert(mascot.rarity == rarity, `Expected {rarity} for {id}`)
 		if id ~= "Capybara" and mascot.forSale ~= false and not mascot.vip then
-			assert(mascot.price > 0 and mascot.price == price, `Expected tier price {price} for {id}`)
+			local expected = PRESTIGE[id] or price
+			assert(mascot.price > 0 and mascot.price == expected, `Expected price {expected} for {id}`)
 		end
 	end
 end
@@ -101,5 +105,11 @@ assert(byId.RedBalloon.forSale == false, "Red Balloon must remain a showcase")
 assert(byId.AstralSovereign.forSale == false, "Astral Sovereign must remain an unlock")
 assert(byId.TungTungSahur.vip, "Tung-Tung Sahur must remain VIP")
 assert(byId.NoillirkPrime.forSale ~= false and not byId.NoillirkPrime.vip, "Noillirk Prime must be buyable")
+for id, price in PRESTIGE do
+	local mascot = byId[id]
+	assert(mascot.forSale ~= false and not mascot.vip, `{id} must be buyable for Feathers`)
+	assert(mascot.price == price, `{id} costs exactly {price}`)
+end
+assert(byId.Macaw.rarity == "KITE", "Macaw stays a Kite pet")
 
 print(`Catalog: {index} mascots verified`)

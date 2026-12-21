@@ -40,15 +40,14 @@ function Home.create(parent: GuiObject, actions: Actions, overlayParent: Instanc
 		local modal = Screen.frame(overlayParent, {
 			Name = "RankedComingSoon",
 			Size = UDim2.fromScale(1, 1),
-			BackgroundColor3 = Theme.PanelDeep,
-			BackgroundTransparency = 0.35,
 			Active = true,
 			ZIndex = 8,
 		})
+		Screen.backdrop(modal, Theme.PanelDeep, 0.35)
 		local card = Screen.panel(modal, {
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.fromScale(0.5, 0.5),
-			Size = UDim2.new(1, -32, 0, 100),
+			Size = UDim2.new(1, -72, 0, 100),
 			BackgroundColor3 = Theme.Slate,
 			ZIndex = 3,
 		})
@@ -139,6 +138,7 @@ function Home.create(parent: GuiObject, actions: Actions, overlayParent: Instanc
 		Font = Theme.Mono,
 		MaxTextSize = 14,
 	})
+	Screen.singleLine(balance)
 	local shop = Screen.button(left, "SHOP", actions.shop, { Name = "Shop" })
 	Screen.buttonColors(shop, Theme.LobbyCoral, Color3.new(1, 1, 1))
 	local sound, updateSound = Toolbar.sound(root, actions.sound)
@@ -219,9 +219,8 @@ function Home.create(parent: GuiObject, actions: Actions, overlayParent: Instanc
 			topInset: number,
 			rightInset: number,
 			bottom: number,
-			gearX: number,
+			toolbarRight: number?,
 			barY: number,
-			barRight: number,
 			mascotBounds: Rect
 		): (number, number)
 			local usable = width - leftInset - rightInset
@@ -231,34 +230,39 @@ function Home.create(parent: GuiObject, actions: Actions, overlayParent: Instanc
 			left.Position = UDim2.fromOffset(leftInset, topInset)
 			pill.Size, pill.Position = UDim2.fromOffset(pillWidth, 44), UDim2.fromOffset(0, 0)
 			shop.Size, shop.Position = UDim2.fromOffset(70, 44), UDim2.fromOffset(pillWidth + 6, 0)
-			local controlsFit = barRight - gearX >= 152
-			local controlsRight = if controlsFit then barRight - 4 else width - rightInset
-			local controlsY = if controlsFit then barY else topInset
+			local controlsRight = toolbarRight or (width - rightInset)
+			local controlsY = if toolbarRight then barY else topInset
 			sound.Position = UDim2.fromOffset(controlsRight, controlsY)
 			help.Position = UDim2.fromOffset(controlsRight - 96, controlsY)
 
 			local centerX = (leftInset - rightInset) / 2
-			local narrow = usable < 640
-			-- On narrow screens the title drops below the balance + SHOP row.
-			local logoTop = topInset + (if narrow then 52 else 0)
-			local logoHeight = if compact then 44 elseif narrow then 58 else 84
+			local wideDock = compact and usable >= 430
+			local stacked = usable < 520 and not wideDock
+			if wideDock then
+				left.Size = UDim2.fromOffset(pillWidth, 96)
+				shop.Position = UDim2.fromOffset(0, 52)
+				shop.Size = UDim2.fromOffset(pillWidth, 44)
+			end
+			local logoTop = topInset + (if stacked then 56 else 0)
+			local logoHeight = if compact then 46 elseif stacked then 62 else 84
+			local flank = if stacked then 0 elseif wideDock then pillWidth + 10 else pillWidth + 90
 			logo.Position = UDim2.new(0.5, centerX, 0, logoTop)
-			logo.Size = UDim2.fromOffset(
-				math.min(usable - (if narrow then 0 else 2 * (pillWidth + 90)), 520),
-				logoHeight
-			)
+			logo.Size = UDim2.fromOffset(math.min(usable - 2 * flank, 520), logoHeight)
 
-			local dockHeight = PILL_HEIGHT + GAP + 50 + GAP + 44
-			local dockBottom = bottom + POND_CLEARANCE
-			local dockWidth = math.min(usable, 420)
+			local dockHeight = if wideDock then 104 else PILL_HEIGHT + GAP + 50 + GAP + 44
+			local dockBottom = bottom + (if compact then 24 elseif stacked then 58 else POND_CLEARANCE)
+			local dockWidth = math.min(usable, if wideDock then 460 else 420)
 			dock.Size = UDim2.fromOffset(dockWidth, dockHeight)
 			dock.Position = UDim2.new(0.5, centerX, 1, -dockBottom)
 			local soloTop = PILL_HEIGHT + GAP
-			local multiTop = soloTop + 50 + GAP
-			solo.Position, solo.Size = UDim2.fromOffset(0, soloTop), UDim2.new(1, 0, 0, 50)
-			multi.Position, multi.Size = UDim2.fromOffset(0, multiTop), UDim2.new(1, 0, 0, 44)
+			solo.Position = UDim2.fromOffset(0, soloTop)
+			solo.Size = if wideDock then UDim2.new(0.5, -6, 0, 48) else UDim2.new(1, 0, 0, 50)
+			multi.Position = if wideDock
+				then UDim2.new(0.5, 6, 0, soloTop)
+				else UDim2.fromOffset(0, soloTop + 50 + GAP)
+			multi.Size = if wideDock then solo.Size else UDim2.new(1, 0, 0, 44)
 
-			local mascotTop = logoTop + logoHeight + 24
+			local mascotTop = logoTop + logoHeight + (if compact then 6 else 24)
 			local mascotBottom = height - dockBottom - dockHeight - 10
 			local space = math.max(0, mascotBottom - mascotTop)
 			local scale =

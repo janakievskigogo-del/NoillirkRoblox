@@ -93,6 +93,11 @@ local TIER_ICONS: { [string]: { string } } = {
 
 local function makeFloatingText(parent: Instance, text: string, props: { [string]: any }?): TextLabel
 	local label = Screen.label(parent, text, props)
+	if props.AutomaticSize == Enum.AutomaticSize.X then
+		label.TextScaled = false
+		label.TextWrapped = false
+		label.TextSize = props.MaxTextSize or 16
+	end
 	label.TextStrokeTransparency = 0.14
 	label.TextStrokeColor3 = Color3.fromHex("#070B14")
 	return label
@@ -106,13 +111,7 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 	})
 
 	-- Subtle full-screen dim over the world so floating text reads crisply with zero modal box.
-	local shade = Screen.frame(root, {
-		Name = "DimShade",
-		Size = UDim2.fromScale(1, 1),
-		BackgroundTransparency = if startHidden then 1 else 0.65,
-		BackgroundColor3 = Color3.fromHex("#080D18"),
-		ZIndex = 1,
-	})
+	local shade = Screen.backdrop(root, Color3.fromHex("#080D18"), if startHidden then 1 else 0.65)
 
 	local picked = payload.rank and payload.board and payload.board[payload.rank]
 	local tierName: string? = payload.tier
@@ -238,7 +237,7 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 		elseif payload.usedReserve then "Reserve balloon saved your climb!"
 		elseif payload.fell then "Out of balloons — back to Fernhollow"
 		else (payload.text or "")
-	makeFloatingText(centerGroup, answerDisplay, {
+	local answerPill = makeFloatingText(centerGroup, answerDisplay, {
 		Name = "CanonicalAnswer",
 		LayoutOrder = 4,
 		Font = Theme.BodyBold,
@@ -248,6 +247,8 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 		MaxTextSize = 24,
 	})
 
+	Ui.corner(14).Parent = answerPill
+	answerPill.BackgroundColor3 = Theme.LobbyNavy
 	if picked and payload.kind == "Party" and picked.names and #picked.names > 0 then
 		makeFloatingText(centerGroup, `{#picked.names} of {payload.participants} climbers matched`, {
 			LayoutOrder = 5,
@@ -361,20 +362,20 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 			Ui.make("UIScale", { Scale = 0.32, Parent = badge })
 			local _, animate = buildMascot(badge, entry.mascot or "Capybara")
 			animate(0, "idle")
-			Screen.label(row, entry.name, {
+			local playerName = Screen.label(row, entry.name, {
 				Position = UDim2.fromOffset(30, 0),
 				Size = UDim2.new(0.32, -30, 1, 0),
 				TextXAlignment = Enum.TextXAlignment.Left,
 				MaxTextSize = 13,
 			})
-			Screen.label(row, entry.answer, {
+			local answer = Screen.label(row, entry.answer, {
 				Position = UDim2.fromScale(0.32, 0),
 				Size = UDim2.fromScale(0.36, 1),
 				TextXAlignment = Enum.TextXAlignment.Left,
 				TextTruncate = Enum.TextTruncate.AtEnd,
 				MaxTextSize = 13,
 			})
-			Screen.label(row, entry.tier or "-", {
+			local tier = Screen.label(row, entry.tier or "-", {
 				Position = UDim2.fromScale(0.68, 0),
 				Size = UDim2.fromScale(0.18, 1),
 				Font = Theme.Mono,
@@ -383,12 +384,26 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 					else Theme.MutedOnDark,
 				MaxTextSize = 11,
 			})
-			Screen.label(row, `+{entry.points}`, {
+			local points = Screen.label(row, `+{entry.points}`, {
 				Position = UDim2.fromScale(0.86, 0),
 				Size = UDim2.fromScale(0.13, 1),
 				Font = Theme.Mono,
 				MaxTextSize = 12,
 			})
+			Screen.singleLine(points)
+			local function layoutEntry()
+				local stacked = row.AbsoluteSize.X < 390
+				row.Size = UDim2.new(1, -6, 0, if stacked then 54 else 28)
+				playerName.Size = if stacked then UDim2.new(0.72, -30, 0, 27) else UDim2.new(0.32, -30, 1, 0)
+				points.Position = if stacked then UDim2.fromScale(0.72, 0) else UDim2.fromScale(0.86, 0)
+				points.Size = if stacked then UDim2.new(0.27, 0, 0, 27) else UDim2.fromScale(0.13, 1)
+				answer.Position = if stacked then UDim2.fromOffset(8, 27) else UDim2.fromScale(0.32, 0)
+				answer.Size = if stacked then UDim2.new(0.64, -8, 0, 24) else UDim2.fromScale(0.36, 1)
+				tier.Position = if stacked then UDim2.new(0.64, 0, 0, 27) else UDim2.fromScale(0.68, 0)
+				tier.Size = if stacked then UDim2.new(0.36, -4, 0, 24) else UDim2.fromScale(0.18, 1)
+			end
+			drawerScroll:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutEntry)
+			layoutEntry()
 		end
 	end
 
@@ -487,13 +502,33 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 		end,
 		layout = function(width: number, height: number, top: number, bottom: number, contentTop: number)
 			local narrow = width < 640
+			answerPill.BackgroundTransparency = if height < 490 then 0.12 else 1
+			answerPill.Size =
+				UDim2.new(1, if height < 490 then -24 else 0, 0, if height < 490 then 38 else 32)
 			local footerInset = math.max(14, bottom)
 			local drawerW = math.clamp(width - 40, 1, 420)
 			local drawerH = math.clamp(height - top - bottom - 180, 130, 220)
 			local drawerBottom = height - math.max(18, bottom) - 98
 			fitStack.Scale = 1
 			centerGroup.Position = UDim2.new(0.5, if narrow then -16 else 0, 0.45, 0)
-			if boardOpen then
+			if (height < 490 or contentTop > height * 0.45 - 145) and not boardOpen then
+				local available = math.max(1, height - footerInset - 54 - contentTop)
+				fitStack.Scale = math.min(1, available / (if isTrue then 218 else 204))
+				centerGroup.Position = UDim2.fromOffset(width / 2, contentTop + 145 * fitStack.Scale)
+			end
+			local drawerX = width / 2
+			if boardOpen and height < 490 and width >= 580 then
+				-- Beside the result, the answer list has room for full-height rows.
+				drawerW = math.floor(width * 0.4)
+				drawerW = math.min(drawerW, width - 430)
+				drawerX = width - drawerW / 2 - 112
+				drawerBottom = height - footerInset - 42
+				drawerH = math.max(1, drawerBottom - contentTop)
+				fitStack.Scale =
+					math.min(1, drawerH / (if isTrue then 218 else 204), (width - drawerW - 120) / 540)
+				centerGroup.Position =
+					UDim2.fromOffset((width - drawerW - 100) / 2, contentTop + 145 * fitStack.Scale)
+			elseif boardOpen then
 				-- Leave separate bands for the reveal content, scrollable board and countdown.
 				local first = contentTop + 6
 				drawerBottom = height - footerInset - 48
@@ -505,7 +540,7 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 				centerGroup.Position = UDim2.fromOffset(width / 2, first + 145 * fitStack.Scale)
 			end
 			boardDrawer.Size = UDim2.fromOffset(drawerW, drawerH)
-			boardDrawer.Position = UDim2.new(0.5, 0, 0, drawerBottom)
+			boardDrawer.Position = UDim2.fromOffset(drawerX, drawerBottom)
 			footer.Position = UDim2.new(0.5, 0, 1, -footerInset)
 		end,
 	}

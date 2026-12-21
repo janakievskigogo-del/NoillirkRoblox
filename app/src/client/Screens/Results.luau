@@ -66,7 +66,8 @@ local function tierStrip(parent: Instance, rounds: { RoundResult }): { UIGradien
 			BackgroundTransparency = 0,
 		})
 		Ui.corner(2).Parent = square
-		Ui.stroke(if rare then PRISM_EDGE else Color3.fromHex("#10182B"), if rare then 1.5 else 1).Parent = square
+		Ui.stroke(if rare then PRISM_EDGE else Color3.fromHex("#10182B"), if rare then 1.5 else 1).Parent =
+			square
 		if rare then
 			table.insert(prisms, Ui.make("UIGradient", { Parent = square, Color = PRISM, Rotation = 35 }))
 		end
@@ -251,7 +252,9 @@ local function answerRows(
 		local chip = Screen.frame(row, {
 			Position = UDim2.fromOffset(8, 33),
 			Size = UDim2.fromOffset(9, 9),
-			BackgroundColor3 = if rare then Color3.new(1, 1, 1) else Color3.fromHex(Scoring.colorHex(round.tier)),
+			BackgroundColor3 = if rare
+				then Color3.new(1, 1, 1)
+				else Color3.fromHex(Scoring.colorHex(round.tier)),
 			BackgroundTransparency = 0,
 		})
 		Ui.corner(2).Parent = chip
@@ -318,11 +321,16 @@ local function showShare(parent: Frame, content: Frame, text: string)
 	local shade = Screen.frame(parent, {
 		Name = "ShareOverlay",
 		Size = UDim2.fromScale(1, 1),
-		BackgroundColor3 = Theme.PanelDeep,
-		BackgroundTransparency = 0.35,
 		Active = true,
 		ZIndex = 10,
 	})
+	Screen.backdrop(shade, Theme.PanelDeep, 0.35)
+	local owner = content.Destroying:Once(function()
+		shade:Destroy()
+	end)
+	shade.Destroying:Once(function()
+		owner:Disconnect()
+	end)
 	local panel = Screen.panel(shade, {
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
@@ -371,7 +379,13 @@ local function showShare(parent: Frame, content: Frame, text: string)
 	})
 end
 
-function Results.create(parent: Instance, payload: { [string]: any }, home: () -> (), again: (() -> ())?)
+function Results.create(
+	parent: Instance,
+	payload: { [string]: any },
+	home: () -> (),
+	again: (() -> ())?,
+	menus: Frame?
+)
 	local rounds: { RoundResult } = payload.rounds or {}
 	local mode: string = payload.mode
 		or (
@@ -390,11 +404,10 @@ function Results.create(parent: Instance, payload: { [string]: any }, home: () -
 	local root = Screen.frame(parent, {
 		Name = "Results",
 		Size = UDim2.fromScale(1, 1),
-		BackgroundColor3 = Color3.fromHex("#0B142C"),
-		BackgroundTransparency = 0,
 	})
+	local backdrop = Screen.backdrop(root, Color3.fromHex("#0B142C"), 0)
 	Ui.make("UIGradient", {
-		Parent = root,
+		Parent = backdrop,
 		Rotation = 90,
 		Transparency = NumberSequence.new({
 			NumberSequenceKeypoint.new(0, 0.42),
@@ -404,22 +417,13 @@ function Results.create(parent: Instance, payload: { [string]: any }, home: () -
 	})
 	local body = Screen.frame(root, { AnchorPoint = Vector2.new(0.5, 0.5) })
 	Ui.make("UISizeConstraint", { Parent = body, MaxSize = Vector2.new(620, 730) })
-	local function layoutSafeArea()
-		local topLeft, bottomRight = GuiService:GetGuiInset()
-		local left, right = math.max(16, topLeft.X + 8), math.max(16, bottomRight.X + 8)
-		local top, bottom = math.max(60, topLeft.Y) + 8, math.max(12, bottomRight.Y + 8)
-		body.Position = UDim2.new(0.5, (left - right) / 2, 0.5, (top - bottom) / 2)
-		body.Size = UDim2.new(1, -left - right, 1, -top - bottom)
-	end
-	layoutSafeArea()
-	local insetConnection = GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(layoutSafeArea)
-	root.Destroying:Once(function()
-		insetConnection:Disconnect()
-	end)
+	body.Position = UDim2.fromScale(0.5, 0.5)
+	body.Size = UDim2.new(1, -32, 1, -24)
 
 	local content = Screen.frame(body, { Size = UDim2.fromScale(1, 1) })
+	local summary = Screen.scroll(content, UDim2.new(1, 0, 1, -52))
 	local header =
-		Screen.frame(content, { Size = UDim2.fromScale(1, 0), AutomaticSize = Enum.AutomaticSize.Y })
+		Screen.frame(summary, { Size = UDim2.fromScale(1, 0), AutomaticSize = Enum.AutomaticSize.Y })
 	local stack = Screen.stack(header, nil, 4)
 	local prisms = tierStrip(header, rounds)
 	if #prisms > 0 then
@@ -488,6 +492,7 @@ function Results.create(parent: Instance, payload: { [string]: any }, home: () -
 		TextScaled = true,
 		TextWrapped = false,
 	})
+	Screen.singleLine(altitudeLabel)
 	local function layoutAltitude()
 		local height = math.clamp(math.floor(body.AbsoluteSize.Y * 0.15), 80, 96)
 		altitudeLabel.Size = UDim2.new(1, 0, 0, height)
@@ -528,7 +533,7 @@ function Results.create(parent: Instance, payload: { [string]: any }, home: () -
 		bellCurve(header, payload.percentile, payload.percentileZ).LayoutOrder = 6
 	end
 	if #rounds > 0 then
-		local list = Screen.scroll(content, UDim2.fromScale(1, 0))
+		local list = Screen.scroll(summary, UDim2.fromScale(1, 0))
 		list.Name = "AnswerList"
 		Screen.stack(list, nil, 3)
 		local shown = math.min(#rounds, ANSWER_BATCH_SIZE)
@@ -552,7 +557,7 @@ function Results.create(parent: Instance, payload: { [string]: any }, home: () -
 		local function layoutAnswers()
 			local y = stack.AbsoluteContentSize.Y + 4
 			list.Position = UDim2.fromOffset(0, y)
-			list.Size = UDim2.new(1, 0, 0, math.max(0, body.AbsoluteSize.Y - y - 52))
+			list.Size = UDim2.new(1, 0, 0, math.max(152, body.AbsoluteSize.Y - y - 52))
 		end
 		stack:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(layoutAnswers)
 		body:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutAnswers)
@@ -574,7 +579,7 @@ function Results.create(parent: Instance, payload: { [string]: any }, home: () -
 		buttons,
 		Screen.button(actions, "SHARE", function()
 			showShare(
-				body,
+				menus or body,
 				content,
 				shareText(mode, altitude, payload.percentile, rounds, payload.spoilerSafe == true)
 			)

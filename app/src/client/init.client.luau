@@ -39,21 +39,60 @@ local RoomPanel = require(script.RoomPanel)
 local Kit = require(script.Spectacles.Kit)
 
 local player = Players.LocalPlayer
-local gui = Ui.make("ScreenGui", {
-	Name = "NoillirkGui",
+local starterGui = game:GetService("StarterGui")
+task.spawn(function()
+	for _ = 1, 8 do
+		local ok = pcall(function()
+			starterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
+		end)
+		if ok then
+			return
+		end
+		task.wait(0.25)
+	end
+end)
+
+-- Order 0 paints through cutouts. The UI uses device coordinates, with the
+-- interactive content below the live core bar and only its free region reused.
+local playerGui = player:WaitForChild("PlayerGui") :: PlayerGui
+pcall(function()
+	starterGui.ScreenOrientation = Enum.ScreenOrientation.LandscapeSensor
+end)
+pcall(function()
+	playerGui.ScreenOrientation = Enum.ScreenOrientation.LandscapeSensor
+end)
+local art = Ui.make("ScreenGui", {
+	Name = "NoillirkWorld",
 	ResetOnSpawn = false,
-	IgnoreGuiInset = true,
 	ScreenInsets = Enum.ScreenInsets.None,
+	SafeAreaCompatibility = Enum.SafeAreaCompatibility.None,
+	ClipToDeviceSafeArea = false,
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
-	Parent = player:WaitForChild("PlayerGui"),
+	Parent = playerGui,
 }) :: ScreenGui
-local scene = Screen.frame(gui, { Name = "Scene", Size = UDim2.fromScale(1, 1) })
-local mascotLayer = Screen.frame(gui, { Name = "MascotLayer", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
-local phaseLayer = Screen.frame(gui, { Name = "CurrentScreen", Size = UDim2.fromScale(1, 1), ZIndex = 3 })
-local hudLayer = Screen.frame(gui, { Name = "Controls", Size = UDim2.fromScale(1, 1), ZIndex = 4 })
-local overlays = Screen.frame(gui, { Name = "Overlays", Size = UDim2.fromScale(1, 1), ZIndex = 5 })
-local settingsLayer = Screen.frame(gui, { Name = "SettingsLayer", Size = UDim2.fromScale(1, 1), ZIndex = 6 })
-local topbar = Screen.frame(gui, { Name = "Topbar", Size = UDim2.fromScale(1, 1), ZIndex = 7 })
+local function safeGui(name: string, order: number): ScreenGui
+	return Ui.make("ScreenGui", {
+		Name = name,
+		DisplayOrder = order,
+		ResetOnSpawn = false,
+		ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets,
+		SafeAreaCompatibility = Enum.SafeAreaCompatibility.None,
+		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+		Parent = playerGui,
+	})
+end
+local gui = safeGui("NoillirkGui", 2)
+local overlayGui = safeGui("NoillirkMenus", 4)
+local settingsGui = safeGui("NoillirkSettings", 6)
+local scene = Screen.frame(art, { Name = "Scene", Size = UDim2.fromScale(1, 1) })
+local mascotLayer = Screen.frame(art, { Name = "MascotLayer", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
+local safe = Screen.frame(gui, { Name = "SafeContent", Size = UDim2.fromScale(1, 1) })
+local phaseLayer = Screen.frame(safe, { Name = "CurrentScreen", Size = UDim2.fromScale(1, 1), ZIndex = 3 })
+local hudLayer = Screen.frame(safe, { Name = "Controls", Size = UDim2.fromScale(1, 1), ZIndex = 4 })
+local overlays = Screen.frame(overlayGui, { Name = "Overlays", Size = UDim2.fromScale(1, 1), ZIndex = 5 })
+local settingsLayer =
+	Screen.frame(settingsGui, { Name = "SettingsLayer", Size = UDim2.fromScale(1, 1), ZIndex = 6 })
+local topbar = Screen.frame(settingsGui, { Name = "Topbar", Size = UDim2.fromScale(1, 1), ZIndex = 7 })
 
 local selection = RunSettings.defaults()
 local preferences: Settings.Values = { sfx = true, reduceMotion = false, tradeRequests = false }
@@ -67,6 +106,7 @@ local tierHistory: { string } = {}
 local revealedHistory: { string } = {}
 local revealToken = 0
 local perchClearance = 0
+local typingPerch: Vector2? = nil
 local modal: Frame? = nil
 local settingsModal: Frame? = nil
 local lastCode: string? = nil
@@ -236,7 +276,7 @@ end
 
 local function armToggle(key: string, trigger: GuiObject?)
 	local shade: GuiObject? = modal or (if Shop.isOpen() then Shop.shade() else nil)
-	if not shade or not trigger or not trigger:IsDescendantOf(gui) then
+	if not shade or not trigger or not trigger:IsDescendantOf(playerGui) then
 		return
 	end
 	openKey = key
@@ -323,7 +363,7 @@ local home = Home.create(phaseLayer, {
 		end
 		applySelection(nextSelection)
 	end,
-}, gui)
+}, settingsLayer)
 applySelection = function(selected: RunSettings.Settings)
 	selection = selected
 	home.selection(selection, dailySelected)
@@ -337,6 +377,7 @@ local emoteBar = EmoteBar.create(hudLayer)
 local emotesMuted = false
 local roomPanel: any = nil
 local playersOpen = false
+local inParty = false
 local localStage = Screen.frame(mascotLayer, { Name = "LocalStage", Size = UDim2.fromScale(1, 1) })
 local mascot = Mascot.create(localStage)
 
@@ -396,7 +437,7 @@ local function driftOffset(age: number?, duration: number): number
 	if u <= 0 or u >= 1 then
 		return 0
 	end
-	local width = scene.AbsoluteSize.X
+	local width = art.AbsoluteSize.X
 	-- Stay clear of the altitude ruler on the right and the HUD on the left.
 	local limit = math.max(0, width * 0.5 - 170)
 	local amplitude = math.min(width * DRIFT_SWEEP[math.clamp(driftLevel, 1, 5)], limit)
@@ -432,7 +473,14 @@ local world = World.create(scene, function(altitude, climb, dt, time, center)
 	end
 	if roundView then
 		local cardLeft, cardWidth, cardTop = roundView.cardBounds()
-		mascot.perch(cardLeft + cardWidth * 0.08 - scene.AbsoluteSize.X / 2, 0.4, cardTop - perchClearance)
+		local origin = safe.AbsolutePosition - art.AbsolutePosition
+		mascot.perch(
+			if typingPerch
+				then typingPerch.X
+				else origin.X + cardLeft + cardWidth * 0.08 - art.AbsoluteSize.X / 2,
+			if typingPerch then 0 else 0.4,
+			if typingPerch then typingPerch.Y else origin.Y + cardTop - perchClearance
+		)
 	end
 	mascot.drift(drift)
 	mascot.update(
@@ -913,26 +961,36 @@ local function startClimb()
 end
 
 layout = function()
-	local topLeft, bottomRight = GuiService:GetGuiInset()
-	local width, height = scene.AbsoluteSize.X, scene.AbsoluteSize.Y
+	local metrics = Screen.measure(gui)
+	local width, height = metrics.width, metrics.height
 	if width <= 0 or height <= 0 then
 		return
 	end
-	local left, right = math.max(topLeft.X, 12), math.max(bottomRight.X, 12)
-	local top, bottom = math.max(topLeft.Y, 60) + 8, math.max(bottomRight.Y, 12) + 4
-	local bar = GuiService.TopbarInset
-	local gearX = if bar.Width > 0 then bar.Min.X + 8 else left + 210
-	local barY = if bar.Height >= 44 then bar.Max.Y - 44 - math.max(0, (bar.Height - 44) / 2 - 5) else 6
-	local barRight = if bar.Width > 0 then bar.Max.X else width - right
+	local gearX, barY, contentY = metrics.gearX, metrics.barY, metrics.top
 	settingsGear.Position = UDim2.fromOffset(gearX, barY)
-	local showPlayers = hud ~= nil and emoteBar.root.Visible
-	local compactPlayers = showPlayers and not Round.sideBySide(width)
+	Screen.slim(settingsGear, height < 480 or game:GetService("UserInputService").TouchEnabled, 4)
+	for _, layer in { safe, overlays, settingsLayer } do
+		layer.Position = UDim2.fromOffset(0, contentY)
+		layer.Size = UDim2.new(1, 0, 0, height)
+	end
+	Shop.resize(metrics)
+	local origin = gui.AbsolutePosition - art.AbsolutePosition + Vector2.new(0, contentY)
+	local left, right = metrics.padding, metrics.padding
+	local top, bottom = 8, metrics.padding
+	local keyboard = roundView ~= nil and Screen.keyboardHeight > 0
+	typingPerch = nil
+	local showPlayers = hud ~= nil and inParty
+	local compactPlayers = showPlayers and (not Round.sideBySide(width) or height < 480)
 	if not compactPlayers then
 		playersOpen = false
 	end
 	playersToggle.Visible = compactPlayers
 	playersToggle.Text = if playersOpen then "Close" else "Players"
-	local panelW = math.min(250, math.max(180, width * 0.28))
+	local stackPlayers = playersOpen and width < 580
+	local panelW = if stackPlayers then width - left - right else math.min(250, width - left - right)
+	local playWidth = if playersOpen and not stackPlayers then width - panelW - right else width
+	local playerHeight = if stackPlayers then math.clamp(height - 415, 120, 190) else 0
+	local playerTop = top + 150
 	-- The ruler (and the side-by-side players panel beside it) keeps clear of Roblox's Captures toolbar.
 	local rulerPlace = AltitudeBar.placement(
 		width,
@@ -940,6 +998,9 @@ layout = function()
 		right,
 		if showPlayers and not compactPlayers then panelW + 10 else 0
 	)
+	if rulerPlace.side == "Left" and width > height and not (showPlayers and not compactPlayers) then
+		rulerPlace = { side = "Right", offset = right, reserve = AltitudeBar.width(width) }
+	end
 	local rulerRight = if rulerPlace.side == "Right" then rulerPlace.offset else right
 	local panelX = math.max(left, width - (if compactPlayers then right else rulerRight + 102) - panelW)
 	local center, scale = height * 0.54, 1
@@ -953,58 +1014,97 @@ layout = function()
 			top,
 			right,
 			bottom,
-			gearX,
-			barY,
-			barRight,
+			if metrics.free >= 148 then gearX - 8 else nil,
+			barY - contentY,
 			mascot.showcaseBounds(false, true)
 		)
 	elseif hud then
 		local hudBottom = hud.layout(width, left, top, right)
-		bandY = hudBottom + 7
-		playersToggle.Position = UDim2.new(1, -right, 0, hudBottom + 2)
-		local firstRow = bandY + (if compactPlayers then 42 else REVEAL_ROW)
+		bandY = if hudBottom == 0 and not showPlayers then 1 else math.max(44, hudBottom) + 7
+		emoteBar.layout(width, bandY + 2, compactPlayers)
+		playersToggle.Position = UDim2.new(1, -right, 0, bandY + 6)
+		if showPlayers and width < 900 then
+			bandY += if compactPlayers then 62 else 78
+		end
+		local firstRow = bandY + REVEAL_ROW
 		takeoverPill.Position = UDim2.new(0.5, (left - right) / 2, 0, firstRow)
 		takeoverPill.Size = UDim2.fromOffset(math.max(1, width - left - right - 8), 25)
 		local stage = firstRow + (if takeoverPill.Visible then REVEAL_ROW else 0)
+		if compactPlayers then
+			playerTop = math.max(stage, hudBottom + 69)
+			if stackPlayers then
+				stage = playerTop + playerHeight + 8
+			end
+		end
+		local typing = keyboard and height - Screen.keyboardHeight < stage + 155
+		local showRuler = not typing and not playersOpen
+		hud.typing(typing, width)
+		ruler.root.Visible = showRuler
+		playersToggle.Visible = compactPlayers and not typing
+		emoteBar.root.Visible = showPlayers and not typing
 		contentTop = stage
 		if roundView then
+			-- Keep the open room drawer clear of both the question and the submit row.
+			roundView.root.Size = UDim2.new(0, playWidth, 1, 0)
+			roundView.root.Interactable = not playersOpen
 			center, scale = roundView.layout(
-				width,
+				playWidth,
 				height,
 				left,
 				bottom,
 				right,
 				stage,
-				rulerPlace.reserve,
+				if showRuler then rulerPlace.reserve else 0,
 				if showPlayers and not compactPlayers then panelX else nil
 			)
-			perchClearance = mascot.showcaseBounds(false).Max.Y * scale + 12
+			local bounds = mascot.showcaseBounds(false)
+			if typing and metrics.free >= 140 then
+				scale = math.min(scale, 42 / bounds.Height, (metrics.free - 64) / bounds.Width)
+				local x = math.clamp(width / 2, metrics.barStart + 40, gearX - 48)
+				typingPerch = Vector2.new(
+					origin.X + x - art.AbsoluteSize.X / 2,
+					origin.Y - contentY + barY + 22 - (bounds.Min.Y + bounds.Max.Y) * scale / 2
+				)
+			end
+			perchClearance = bounds.Max.Y * scale + 12
 		elseif revealView then
-			revealView.layout(width, height, top, bottom, stage)
+			revealView.root.Size = UDim2.new(0, playWidth, 1, 0)
+			revealView.layout(playWidth, height, top, bottom, stage)
 			center, scale = Round.fit(height, bottom, firstRow)
 		end
-		local rulerBottom = height - bottom - (if roundView then 100 else 0)
-		ruler.layout(width, right, stage, rulerBottom - stage, rulerPlace)
+		local rulerBottom = height
+			- (if keyboard then Screen.keyboardHeight else bottom)
+			- (if roundView then 100 else 0)
+		local rulerTop = if showPlayers
+			then math.max(stage, hudBottom + 86)
+			elseif hudBottom == 0 then 6
+			else stage
+		ruler.layout(width, right, rulerTop, rulerBottom - rulerTop, rulerPlace)
 	end
 	mascot.layout(scale, phase == "Home")
 	if not roundView then
 		mascot.perch(
-			if phase == "Home" then (left - right) / 2 else 0,
+			origin.X + (width - art.AbsoluteSize.X) / 2,
 			Config.CenterGlideSeconds,
-			if revealView then center else nil
+			if revealView then origin.Y + center else nil
 		)
 	end
-	emoteBar.layout(width, height, bottom)
 	if roomPanel then
 		roomPanel.root.Visible = showPlayers and (not compactPlayers or playersOpen)
 		if roomPanel.root.Visible then
-			local panelTop = if compactPlayers then bandY + 42 else top + 150
 			roomPanel.root.BackgroundTransparency = if compactPlayers then 0 else 0.15
-			roomPanel.layout(panelX, panelTop, panelW, height - panelTop - bottom - 96)
+			roomPanel.layout(
+				panelX,
+				playerTop,
+				panelW,
+				if stackPlayers
+					then playerHeight
+					else height - playerTop - bottom - (if compactPlayers then 0 else 96)
+			)
 		end
 	end
 	-- The launch ring sits on the pet's paws, scaled with the mascot.
-	world.layout(center, height, bandY, hud ~= nil, scale)
+	world.layout(origin.Y + center, art.AbsoluteSize.Y, origin.Y + bandY, hud ~= nil and not keyboard, scale)
 	notice.Position = UDim2.new(0.5, 0, 0, contentTop)
 end
 
@@ -1052,7 +1152,8 @@ local function show(nextPhase: string, payload: { [string]: any })
 
 	phase, room, promptId = nextPhase, newRoom, payload.promptId or ""
 	-- Emotes belong to multiplayer rooms only, never the lobby or a solo climb.
-	emoteBar.root.Visible = climbing and payload.kind == "Party"
+	inParty = climbing and payload.kind == "Party"
+	emoteBar.root.Visible = inParty
 	playersOpen = false
 	home.root.Visible = phase == "Home"
 	if phase == "Home" then
@@ -1142,13 +1243,8 @@ local function show(nextPhase: string, payload: { [string]: any })
 			view.mascotFrame(profile.equippedMascot)
 		else
 			local view = Reveal.create(phaseLayer, payload, remainingAscent > 0)
-			-- The reveal's floating text sits above the altitude ruler (ZIndex 2; it crosses it on portrait phones) and its
-			-- dim shade under it, so the ruler stays at full strength through the reveal. clearPrompt clears both.
+			-- The full-screen dim sits below the HUD and the reveal text.
 			view.root.ZIndex = 3
-			local revealShade = view.root:FindFirstChild("DimShade")
-			if revealShade then
-				revealShade.Parent = phaseLayer
-			end
 			revealView = view
 			startTakeover(payload, localAscentSeconds)
 			if remainingAscent > 0 then
@@ -1184,7 +1280,8 @@ local function show(nextPhase: string, payload: { [string]: any })
 				then nil
 				else function()
 					join(payload.kind, rematch)
-				end
+				end,
+			overlays
 		)
 	end
 	updateStats()
@@ -1199,8 +1296,51 @@ observe(UserInputService.InputBegan:Connect(function(input: InputObject)
 		dismiss()
 	end
 end))
-observe(scene:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout))
+local viewportConnection: RBXScriptConnection? = nil
+local function bindCamera()
+	if viewportConnection then
+		viewportConnection:Disconnect()
+		viewportConnection = nil
+	end
+	local camera = workspace.CurrentCamera
+	if camera then
+		viewportConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layout)
+	end
+	layout()
+end
+-- A tap blurs the TextBox before Activated. Hold the last keyboard bounds
+-- until the tap completes so the button cannot move away from the finger.
+local keyboardRevision = 0
+local function keyboardChanged()
+	keyboardRevision += 1
+	local revision = keyboardRevision
+	local function commit()
+		if revision ~= keyboardRevision or not gui.Parent then
+			return
+		end
+		local size = if UserInputService.OnScreenKeyboardVisible
+			then UserInputService.OnScreenKeyboardSize.Y
+			else 0
+		if size ~= Screen.keyboardHeight then
+			Screen.keyboardHeight = size
+			overlays:SetAttribute("KeyboardHeight", size)
+		end
+		layout()
+	end
+	if not UserInputService.OnScreenKeyboardVisible or UserInputService.OnScreenKeyboardSize.Y <= 0 then
+		task.delay(0.24, commit)
+	else
+		commit()
+	end
+end
+for _, property in { "OnScreenKeyboardVisible", "OnScreenKeyboardSize", "OnScreenKeyboardPosition" } do
+	observe(UserInputService:GetPropertyChangedSignal(property):Connect(keyboardChanged))
+end
+observe(workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera))
+observe(gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout))
+observe(art:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout))
 observe(GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(layout))
+bindCamera()
 observe(Remotes.State.OnClientEvent:Connect(show))
 observe(Remotes.Profile.OnClientEvent:Connect(function(value: { [string]: any })
 	local previousMascot = profile.equippedMascot
@@ -1268,12 +1408,18 @@ observe(Remotes.Notice.OnClientEvent:Connect(function(message: string)
 	end)
 end))
 gui.Destroying:Once(function()
+	if viewportConnection then
+		viewportConnection:Disconnect()
+	end
 	for _, connection in connections do
 		connection:Disconnect()
 	end
 	clearClimb()
 	sky.destroy()
 	world.destroy()
+	overlayGui:Destroy()
+	settingsGui:Destroy()
+	art:Destroy()
 end)
 
 applyPreferences()

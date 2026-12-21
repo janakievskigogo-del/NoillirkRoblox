@@ -34,6 +34,7 @@ function Timer.create(parent: Instance, total: number?)
 		MaxTextSize = 20,
 		Size = UDim2.fromScale(1, 1),
 	})
+	Screen.singleLine(digits)
 	local segments = {}
 	for i = 1, SEGMENTS do
 		local angle = (i - 0.5) * ANGLE

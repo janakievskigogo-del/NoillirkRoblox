@@ -279,6 +279,17 @@ local zones = {
 	{ altitude = 0, planes = { "pond", "deepWoods", "farTrunks", "midTrunks", "rootL", "boughL", "boughR", "mist", "sunbeamA", "sunbeamB" } },
 	{ altitude = 20, planes = { "deepWoods", "farTrunks", "midTrunks", "sideBoughL", "sideBoughR", "climbBeams" } },
 	{ altitude = 100, planes = { "canopy", "canopyHemBottom", "deepWoods", "midTrunks" } },
+<<<<<<< HEAD
+	{ altitude = 220, planes = { "canopy", "vale", "valeFringe", "ledges" } },
+	{ altitude = 250, planes = { "canopy", "canopyCore", "vale", "ledges" } },
+	{ altitude = 450, planes = { "vale", "sideRidges", "ledges", "valeBeams", "cumulusBand", "valeHills" } },
+	{ altitude = 600, planes = { "vale", "sideRidges", "cumulusBand", "valeHills", "skyGlow" } },
+	{ altitude = 850, planes = { "vale", "sideRidges", "cumulusBand", "valeHills", "cloudDeck" } },
+	{ altitude = 1100, planes = { "summits", "horizonPeaks", "seaGlow", "seaPath", "seaFront", "mtBeams", "cloudDeck" } },
+	{ altitude = 2500, planes = { "summits", "horizonPeaks", "seaGlow", "seaPath", "seaFront", "mtBeams" } },
+	{ altitude = 5000, planes = { "summits", "horizonPeaks", "seaGlow", "seaPath" } },
+	{ altitude = 13000, planes = { "earth", "stars", "auroraA", "auroraB" } },
+=======
 	{ altitude = 220, planes = { "canopy", "valley", "valeFringe" } },
 	{ altitude = 250, planes = { "canopy", "canopyCore", "valley" } },
 	{ altitude = 450, planes = { "valley", "valleyBeams", "cumulusBand" } },
@@ -291,6 +302,7 @@ local zones = {
 	{ altitude = 7500, planes = { "farRange", "cloudFloor", "massif", "cloudSea" } },
 	-- UpperSky keeps the aurora ribbons to the 11.5 - 15 km window.
 	{ altitude = 13000, planes = { "auroraA", "auroraB", "stars" } },
+>>>>>>> 331a5066451e20b31837fdea9228af8f5cf91ecf
 	{ altitude = 25000, planes = { "earth", "stars" } },
 }
 local sceneryTest = modules.Scenery.create(parent)
@@ -336,7 +348,16 @@ for _, zone in zones do
 			assert(not testShown(name), `The retired {name} is not drawn at {zone.altitude} m`)
 		end
 	end
+<<<<<<< HEAD
+	if zone.altitude < 11300 or zone.altitude > 15300 then
+		assert(not testShown("auroraA") and not testShown("auroraB"), `Aurora stays in the 11.5 - 15 km window ({zone.altitude} m)`)
+	end
+	if zone.altitude >= 2500 then
+		assert(not testShown("cloudDeck"), `The cloud deck has sunk away by {zone.altitude} m`)
+	end
+=======
 	assert(not testShown("cloudDeck"), `The retired full-screen cloud deck is never drawn ({zone.altitude} m)`)
+>>>>>>> 331a5066451e20b31837fdea9228af8f5cf91ecf
 	local sunsetFrame = assert(testRoot:FindFirstChild("Sunset")) :: Frame
 	local glowing = sunsetFrame.Visible and sunsetFrame.BackgroundTransparency < 0.5
 	local inZone = zone.altitude >= 1000 and zone.altitude <= 7500

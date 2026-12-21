@@ -15,6 +15,38 @@ Kit.mascotLimit = 240
 Kit.launchLimit = 48
 Kit.drumFrequency = 1.6
 Kit.drumStrikePhase = 0.19
+-- Tung-Tung Sahur: one Italian brainrot every ~1.67 s, smashed at mid-cycle after a readable wind-up.
+Kit.tungFrequency = 0.6
+Kit.tungStrikePhase = 0.5
+
+-- Tung-Tung's arm and bat angles (degrees) through one cycle. The arm hangs straight down at 0; the bat,
+-- drawn pointing down from his fist, adds its own angle on top (-127 holds it up and out at about 45
+-- degrees). Ready stance, a small anticipation dip, a high coil with the bat cocked back over his head and
+-- a brief hold, a wide level smash with arm and bat fully extended (-90 / 0) on Kit.tungStrikePhase, a
+-- follow-through across his body, then an eased return to the ready stance.
+local TUNG_POSES = {
+	{ 0, -8, -127 }, -- ready
+	{ 0.16, -8, -127 },
+	{ 0.24, 4, -118 }, -- anticipation dip
+	{ 0.4, -150, -45 }, -- coiled high
+	{ 0.44, -152, -48 }, -- hold
+	{ 0.5, -90, 0 }, -- contact: level smash
+	{ 0.64, 25, 15 }, -- follow-through
+	{ 1, -8, -127 }, -- back to ready
+}
+function Kit.tungSwing(phase: number): (number, number)
+	phase = phase % 1
+	for i = 2, #TUNG_POSES do
+		local a, b = TUNG_POSES[i - 1], TUNG_POSES[i]
+		if phase <= b[1] then
+			local u = (phase - a[1]) / math.max(b[1] - a[1], 1e-4)
+			-- The smash accelerates into contact; every other move eases in and out.
+			u = if b[1] == Kit.tungStrikePhase then u ^ 1.5 else u * u * (3 - 2 * u)
+			return a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u
+		end
+	end
+	return TUNG_POSES[1][2], TUNG_POSES[1][3]
+end
 Kit.astralFrequency = 1.64
 
 export type FrameBudget = { reset: () -> (), claim: (number) -> boolean }

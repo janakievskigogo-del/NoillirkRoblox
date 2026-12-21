@@ -43,6 +43,8 @@ local SHOWCASE_ART: { [string]: Rect } = {
 	GoldenEagle = Rect.new(-82, -90, 70, 62),
 	Axolotl = Rect.new(-46, -80, 46, 46),
 	StarAngler = Rect.new(-101, -60, 148, 77),
+	-- The tall kentongan plus his overhead wind-up and level smash.
+	TungTungSahur = Rect.new(-80, -102, 95, 58),
 }
 -- Home includes the full idle sweep of the wings and tail, with room for sway and bob.
 local HOME_IDLE_ART: { [string]: Rect } = {
@@ -53,6 +55,7 @@ local ROYAL_IDLE_ART: { [string]: Rect } = {
 	Phoenix = Rect.new(-116, -132, 116, 132),
 	AstralSovereign = Rect.new(-102, -75, 73, 63),
 	NoillirkPrime = Rect.new(-81, -96, 81, 57),
+	TungTungSahur = Rect.new(-23, -58, 36, 55),
 }
 -- Model pixels to centre the art over its rise line in the full climb pose.
 local CLIMB_CENTER_SHIFT: { [string]: Vector2 } = {

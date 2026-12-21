@@ -19,7 +19,14 @@ local tau = math.pi * 2
 type Pose = (number, number, number, number, boolean, number, number, Vector2?, number?, Rect?) -> ()
 type FieldPose = (number, number, number) -> ()
 type Canvas = { root: CanvasGroup, moving: { GuiObject } }
-type Recipe = { base: Color3, opacity: number, tip: Color3?, fadeRate: number?, build: (Canvas) -> Pose }
+type Recipe = {
+	base: Color3,
+	opacity: number,
+	tip: Color3?,
+	fadeRate: number?,
+	limit: number?,
+	build: (Canvas) -> Pose,
+}
 type Scene = {
 	canvas: Canvas,
 	pose: Pose,
@@ -706,48 +713,214 @@ local function astral(canvas: Canvas): Pose
 	end
 end
 
+-- Tung-Tung's Italian brainrots, one per swing: a sneaker shark, a crocodile bomber plane and a ballerina
+-- cappuccino. k ink, b body, l light, s shade, w accent (sneakers, wings, tutu).
 local props = {
 	{
 		name = "SneakerShark",
-		grid = { "..kk...", ".kbbkk.", "kbbblbk", ".ssskb.", "..ww.ww" },
+		grid = {
+			"....bb....",
+			"...bbb...b",
+			".bbbbbbbbb",
+			"kbllllbbb.",
+			"..ww..ww..",
+			"..ww..ww..",
+		},
 		body = color("#51B6DA"),
-		light = color("#DFEFF6"),
+		light = color("#EAF6FB"),
 		shade = color("#32577C"),
-		shoes = color("#F43F5E"),
+		shoes = color("#3B82F6"),
 	},
 	{
 		name = "BomberCroc",
-		grid = { "..kk...", "kkbbbk.", "kbbbbbk", ".kblksk", "..kskk.", ".ss..ss" },
-		body = color("#8FAD52"),
+		grid = {
+			".....ww.....",
+			"bb..wwww..b.",
+			"kbbbbbbbbbb.",
+			"lbbbbbbbbbbb",
+			"....wwww....",
+			".....ww.....",
+		},
+		body = color("#6E9E45"),
 		light = color("#FACC15"),
-		shade = color("#32472C"),
-		shoes = color("#9A3412"),
+		shade = color("#4B5563"),
+		shoes = color("#9CA3AF"),
 	},
 	{
-		name = "BallerinaCoffeeCup",
-		grid = { ".l.l..", "kkkk..", "kbkkk.", "kbbksk", ".ssss.", "ww..ww" },
-		body = color("#DBAE8C"),
-		light = color("#FDE4C5"),
+		name = "BallerinaCappuccino",
+		grid = {
+			"..llll..",
+			".bbbbbbk",
+			".bkbbkbk",
+			".bbbbbb.",
+			"..bbbb..",
+			".wwwwww.",
+			"...ss...",
+			"..s..s..",
+		},
+		body = color("#E7C9A9"),
+		light = color("#8B5A2B"),
 		shade = color("#F472B6"),
-		shoes = color("#FFB7E3"),
-	},
-	{
-		name = "CactusInShoes",
-		grid = { "..kk..", ".kbkk.", "kbbblk", ".kbkk.", ".ksk..", "ww.ww." },
-		body = color("#52BA69"),
-		light = color("#FBCFE8"),
-		shade = color("#197761"),
-		shoes = color("#60A5FA"),
+		shoes = color("#FBCFE8"),
 	},
 }
 
+local comicRed = color("#E11D2E")
+local comicYellow = color("#FFD633")
+local comicInk = color("#0B101B")
+local comicWhite = color("#FFFFFF")
+
+-- Pixel impact starburst (after the comic reference): an irregular 12-point crimson star around a yellow
+-- inner star and a jagged white core, a stepped black outline, a yellow dithered glow, a small crimson
+-- star at bottom-left and a tiny yellow star at top-right. r red, y yellow, w white, k ink, d dither.
+local BURST = {
+	"..........d.k.d.....d.dkd",
+	".........d.krk.d.....dkyk",
+	"......d.d.dkrkd.d.d.d.dkd",
+	".d.d.d.d.d.krk.d.d.d.d.d.",
+	"d.d.d.d.k.dkrkd.k.d.d.d.d",
+	".dkd.d.krkkrrrkkrk.d.dkd.",
+	"dkrkkkdkrrkrrrkrrkdkkkrkd",
+	".dkkrrkkkrryryrrrkkrrrkd.",
+	"d.d.krrryyryryrrrrrrkkd.d",
+	".d.d.krrryyyyyyyrrrk.d.d.",
+	"..d.kkkyyyywwyyyyyykd.d..",
+	".d.krrrryyywwwwyyrrrkd...",
+	"..dkrrrryyywwwwyyrrrk.d..",
+	".d.dkkyyyyywwyyyyrkk.d...",
+	"..d.dkrrryyyyyyyrrrkd.d..",
+	".d.dkrrrrrryryryyrrrkd.d.",
+	"..dkrrkkkrryryrrrkkrrkd..",
+	".d.dkk.krrkrrrkrrk.kkd.d.",
+	"d.d.d.dkrkkrrrkkrkd.d.d..",
+	".d.d.d.dkd.krk.dkd.d.d...",
+	"d.k.d.d.d.dkrkd.d.d......",
+	".krk.d.d.d.krk.d.d.......",
+	"krrrk.d...dkrkd..........",
+	".krk.d...d.dkd.d.........",
+	"k.k.k.d...d.d.d..........",
+}
+-- Callout backing: a wide spiky crimson-and-yellow comic burst with a black pixel outline.
+local BADGE = {
+	"................k................",
+	"..........kkk..krk..kkk..........",
+	".....kk..krrrkkrrrkkrrrk..kkk....",
+	"....krrkkkrrrryyryyyrrrkkkrrrk...",
+	".....krrrryyyyyyyyyyyyyrrrrkk....",
+	"....kkkryyyyyyyyyyyyyyyyyyykk....",
+	"...krrrryyyyyyyyyyyyyyyyyrrrrk...",
+	"...kkyyyyyyyyyyyyyyyyyyyyyrkkk...",
+	"..krrrrryyyyyyyyyyyyyyyyyrrrrrk..",
+	"...kkkrryyyyyyyyyyyyyyyyyykkkk...",
+	".....krrrryyyyyyyyyyyyyrrrrk.....",
+	"......kkkkrrrryrryyyrrrkkkkrk....",
+	".........krrrkkrrrkkrrrk...k.....",
+	"..........kkk..krk..kkrk.........",
+	"................k.....k..........",
+}
+local PIXEL_PALETTE = { r = comicRed, w = comicWhite, k = comicInk, y = comicYellow, d = comicYellow }
+-- Per-glyph opacity: the dither reads as a soft yellow glow rather than a solid checkerboard.
+local PIXEL_ALPHA: { [string]: number } = { d = 0.45 }
+
+-- Weighted callouts. pickCallout never returns the same phrase three hits in a row.
+local CALLOUTS = {
+	{ text = "POW!", weight = 3 },
+	{ text = "AURA", weight = 3 },
+	{ text = "+AURA", weight = 3 },
+	{ text = "+INFINITE AURA", weight = 2 },
+	{ text = "AURA FARMER", weight = 2 },
+}
+local function pickCallout(rng: Random, banned: string?): string
+	local total = 0
+	for _, c in CALLOUTS do
+		if c.text ~= banned then
+			total += c.weight
+		end
+	end
+	local roll = rng:NextNumber() * total
+	for _, c in CALLOUTS do
+		if c.text ~= banned then
+			roll -= c.weight
+			if roll <= 0 then
+				return c.text
+			end
+		end
+	end
+	return CALLOUTS[1].text
+end
+
+-- A pixel grid packed into scanline strips (one frame per run of up to ten colour changes, coloured by
+-- a stepped UIGradient), laid out in scale units so the sprite stays crisp at any size.
+local function packedSprite(parent: Instance, grid: { string }, palette: { [string]: Color3 })
+	local width, height = #grid[1], #grid
+	for row, pattern in grid do
+		local first = pattern:find("[^.]")
+		if not first then
+			continue
+		end
+		local last = #pattern
+		while pattern:sub(last, last) == "." do
+			last -= 1
+		end
+		local start = first
+		while start <= last do
+			local stop, changes = start + 1, 0
+			while stop <= last do
+				if pattern:sub(stop, stop) ~= pattern:sub(stop - 1, stop - 1) then
+					changes += 1
+					if changes == 10 then
+						break
+					end
+				end
+				stop += 1
+			end
+			local span = stop - start
+			local strip = Instance.new("Frame")
+			strip.Name = "PixelRow"
+			strip.BorderSizePixel = 0
+			strip.BackgroundColor3 = Color3.new(1, 1, 1)
+			strip.Position = UDim2.fromScale((start - 1) / width, (row - 1) / height)
+			strip.Size = UDim2.new(span / width, 0, 1 / height, 1)
+			local colors, opacity = {}, {}
+			local function key(at: number, glyph: string)
+				table.insert(colors, ColorSequenceKeypoint.new(at, palette[glyph] or comicInk))
+				table.insert(opacity, NumberSequenceKeypoint.new(at, if glyph == "." then 1 else PIXEL_ALPHA[glyph] or 0))
+			end
+			key(0, pattern:sub(start, start))
+			for i = start + 1, stop - 1 do
+				local before, after = pattern:sub(i - 1, i - 1), pattern:sub(i, i)
+				if before ~= after then
+					local at = (i - start) / span
+					key(at - 0.001, before)
+					key(at, after)
+				end
+			end
+			key(1, pattern:sub(stop - 1, stop - 1))
+			local gradient = Instance.new("UIGradient")
+			gradient.Color = ColorSequence.new(colors)
+			gradient.Transparency = NumberSequence.new(opacity)
+			gradient.Parent = strip
+			strip.Parent = parent
+			start = stop
+		end
+	end
+end
+
+local function canvasGroup(parent: Instance, name: string): CanvasGroup
+	local group = Instance.new("CanvasGroup")
+	group.Name = name
+	group.AnchorPoint = center
+	group.BackgroundTransparency = 1
+	group.BorderSizePixel = 0
+	group.Visible = false
+	group.Parent = parent
+	return group
+end
+
 local function tungTungSahur(canvas: Canvas): Pose
 	local dawn = aurora(canvas.root, { color("#FB923C"), color("#DC183D"), color("#FDBA74") }, 0.53, -12)
-	local footlights = {}
-	for i = 1, 6 do
-		footlights[i] = ray(canvas.root, if i % 2 == 0 then gold else color("#FB7185"), 0.31)
-	end
 	local sprites: { Frame } = {}
+	local aspects: { number } = {}
 	for i, prop in props do
 		local sprite = pixelSprite(canvas.root, prop.grid, {
 			k = ink,
@@ -758,91 +931,170 @@ local function tungTungSahur(canvas: Canvas): Pose
 		})
 		sprite.Name = prop.name
 		sprites[i] = sprite
+		aspects[i] = #prop.grid / #prop.grid[1]
 	end
-	local shock = Kit.ring(canvas.root, 0, 0, 1, 1, gold, 5, 1)
-	shock.Name = "ImpactWave"
-	local edge = shock:FindFirstChildOfClass("UIStroke") :: UIStroke
-	local label = Screen.label(canvas.root, "", {
-		AnchorPoint = center,
-		Font = Enum.Font.Arcade,
-		TextColor3 = cream,
-		TextStrokeColor3 = ink,
-		TextStrokeTransparency = 0.04,
-		MaxTextSize = 34,
-	})
-	local sparks: { Frame } = {}
+
+	-- The pixel starburst and its eight red and yellow, black-edged spikes shooting outward.
+	local burst = canvasGroup(canvas.root, "ComicBurst")
+	packedSprite(burst, BURST, PIXEL_PALETTE)
+	local wedges: { Frame } = {}
 	for i = 1, 8 do
-		sparks[i] = rect(canvas.root, if i % 2 == 0 then cream else gold, 1)
+		local wedge = rect(canvas.root, if i % 2 == 0 then comicYellow else comicRed, 1, true)
+		wedge.Name = "BurstWedge"
+		wedge.Visible = false
+		wedges[i] = wedge
 	end
-	local bursts = { "BONK!", "POW!", "+AURA" }
+
+	-- Exactly one callout badge: the jagged pixel frame behind blocky pixel lettering and a drop shadow.
+	local badge = canvasGroup(canvas.root, "AuraBadge")
+	packedSprite(badge, BADGE, PIXEL_PALETTE)
+	-- Chunky, tilted comic lettering: a sunlit yellow-to-orange fill, a 2 px black outline and a black
+	-- drop shadow.
+	local function lettering(name: string, offset: number): TextLabel
+		local label = Instance.new("TextLabel")
+		label.Name = name
+		label.BackgroundTransparency = 1
+		label.AnchorPoint = center
+		label.Position = UDim2.new(0.5, offset, 0.5, offset)
+		label.Size = UDim2.fromScale(0.74, 0.46)
+		label.TextScaled = true
+		label.Font = Enum.Font.LuckiestGuy
+		label.TextColor3 = if offset > 0 then comicInk else comicWhite
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = comicInk
+		stroke.Thickness = 2
+		stroke.LineJoinMode = Enum.LineJoinMode.Miter
+		stroke.Parent = label
+		label.Parent = badge
+		return label
+	end
+	local shadow = lettering("CalloutShadow", 3)
+	local callout = lettering("Callout", 0)
+	local sunlit = Instance.new("UIGradient")
+	sunlit.Rotation = 90
+	sunlit.Color = ColorSequence.new(color("#FFE600"), color("#FF9E00"))
+	sunlit.Parent = callout
+
+	local rng = Random.new(math.floor(os.clock() * 1000) % 2147483646 + 1)
+	local lastPick, pickStreak = "", 0
+	local currentHit = -1
+	local turn, tilt = 0, 0
+
+	local HIT = 0.75 -- beats the impact effects stay up (about 1.25 s at Kit.tungFrequency)
+	local APPROACH = 1 -- beats each brainrot spends gliding in, so only one approaches at a time
+	local BEAT = 1 / Kit.tungFrequency -- seconds per beat
+	-- The contact point is locked on the strike frame, so the burst, badge and knockback stay where the
+	-- bat met the brainrot while the bat itself sweeps on into its follow-through.
+	local lockedHit, lockedX, lockedY = -1, 0, 0
 	return function(w, h, t, cycles, still, x, y, impact)
 		dawn(w, h, t)
-		local beamLength = span(w, h) * 0.67
-		for i, light in footlights do
-			local tilt = (i - 3.5) * 10 + math.sin(t * 1.4 + i) * 9
-			place(light, w * (i - 0.5) / #footlights, h * 0.72, beamLength, h * 0.17, -90 + tilt)
-		end
 
-		-- Stagger arrivals by one beat. At contact exactly one prop reaches the bat, then exits across the stage.
-		local beat = if still then -0.45 else cycles - Kit.drumStrikePhase
+		-- One brainrot per beat: it glides in over the beat before the strike, meets the bat at the strike,
+		-- then spins out across the stage.
+		local beat = if still then -0.45 else cycles - Kit.tungStrikePhase
 		local hitAge = beat % 1
-		local hit = not still and beat >= 0 and hitAge < 0.7
-		local struck = math.floor(beat) % #sprites + 1
-		local size = math.clamp(w * 0.083, 36, 68)
+		local hit = not still and beat >= 0 and hitAge < HIT
+		local hitIndex = math.floor(beat)
+		local seconds = hitAge * BEAT
+		local size = math.clamp(w * 0.095, 40, 78)
 		local contactX = if impact then impact.X else x + size * 0.37
 		local contactY = if impact then impact.Y else y + size * 0.14
+		if beat >= 0 and (hitIndex ~= lockedHit or hitAge < 0.03) then
+			lockedHit, lockedX, lockedY = hitIndex, contactX, contactY
+		end
+		local hitX, hitY = if beat >= 0 then lockedX else contactX, if beat >= 0 then lockedY else contactY
+		local count = #sprites
 		for i, sprite in sprites do
-			local age = (beat - (i - 1) + 2.2) % #sprites - 2.2
+			local age = (beat - (i - 1) + APPROACH) % count - APPROACH
 			local side = if i % 2 == 0 then 1 else -1
 			local entry = if side > 0 then w + size else -size
 			local exit = if side > 0 then -size * 2 else w + size * 2
+			local tall = size * aspects[i]
 			sprite.Visible = age < 0.73
 			if age < 0 then
-				local approach = 1 + age / 2.2
+				local approach = 1 + age / APPROACH
+				local glide = approach * approach * (3 - 2 * approach)
 				place(
 					sprite,
-					entry + (contactX - entry) * approach,
-					contactY - math.sin(approach * math.pi) * (30 + i * 11),
+					entry + (contactX - entry) * glide,
+					contactY - math.sin(glide * math.pi) * (26 + i * 9),
 					size,
-					size * 0.73,
-					math.sin(approach * tau) * 12 * side
+					tall,
+					math.sin(approach * tau) * 8 * side
 				)
 			elseif sprite.Visible then
 				local flight = math.clamp(age / 0.73, 0, 1)
 				place(
 					sprite,
-					contactX + (exit - contactX) * (1 - (1 - flight) ^ 2),
-					contactY - flight * h * 0.49 + flight ^ 2 * h * 0.22,
+					hitX + (exit - hitX) * (1 - (1 - flight) ^ 2),
+					hitY - flight * h * 0.49 + flight ^ 2 * h * 0.22,
 					size,
-					size * 0.73,
-					flight * -side * 455
+					tall,
+					flight * -side * 520
 				)
 			end
 		end
-		shock.Visible, label.Visible = hit, hit
-		if hit then
-			local ring = 36 + hitAge * math.min(540, w * 0.98)
-			place(shock, x, y, ring, ring)
-			edge.Transparency = math.clamp(hitAge / 0.7, 0, 1)
-			label.Text = bursts[(struck + math.floor(beat / #sprites) - 1) % #bursts + 1]
-			place(label, contactX, y - size * 1.10 - hitAge * 31, math.min(160, w * 0.42), 45, -9)
-			label.TextTransparency = hitAge ^ 2 * 1.8
+
+		-- A new hit rolls its one callout (never the same phrase three times running) and its angles.
+		if hit and hitIndex ~= currentHit then
+			currentHit = hitIndex
+			local pick = pickCallout(rng, if pickStreak >= 2 then lastPick else nil)
+			pickStreak = if pick == lastPick then pickStreak + 1 else 1
+			lastPick = pick
+			callout.Text = pick
+			shadow.Text = pick
+			turn = rng:NextInteger(-2, 2) * 6
+			tilt = rng:NextNumber(-11, 11)
 		end
-		for i, spark in sparks do
-			spark.Visible = hit
-			if hit then
-				local angle = i * tau / #sparks
-				local radius = 13 + hitAge * (81 + i * 5)
+
+		-- Starburst: pops 0.35x -> 1.15x -> 1.0x over 0.12 s, holds, then dissolves over 0.35 s.
+		local live = hit and seconds < 0.65
+		local scale = if seconds < 0.08
+			then 0.35 + 0.8 * (seconds / 0.08)
+			elseif seconds < 0.12 then 1.15 - 0.15 * ((seconds - 0.08) / 0.04)
+			else 1
+		local fade = math.clamp((seconds - 0.3) / 0.35, 0, 1)
+		local radius = math.clamp(w * 0.07, 52, 96)
+		burst.Visible = live
+		if live then
+			local side = radius * 2 * scale
+			place(burst, hitX, hitY, side, side, turn)
+			burst.GroupTransparency = fade
+		end
+		for i, wedge in wedges do
+			local shoot = math.clamp(seconds / 0.3, 0, 1)
+			wedge.Visible = live and shoot < 1
+			if wedge.Visible then
+				local angle = math.rad(turn + (i - 1) * 45 + 20)
+				local reach = radius * (0.95 + 0.75 * (1 - (1 - shoot) ^ 2))
+				local length = radius * (0.42 - 0.22 * shoot)
 				place(
-					spark,
-					contactX + math.cos(angle) * radius,
-					contactY + math.sin(angle) * radius,
-					9 - hitAge * 9,
-					3,
+					wedge,
+					hitX + math.cos(angle) * reach,
+					hitY + math.sin(angle) * reach,
+					length,
+					math.max(3, radius * 0.07),
 					math.deg(angle)
 				)
-				spark.BackgroundTransparency = math.clamp(hitAge * 1.4, 0, 1)
+				wedge.BackgroundTransparency = shoot ^ 2
 			end
+		end
+
+		-- The single callout pops beside the burst on the side away from Tung-Tung, clear of the HUD.
+		local shown = hit and seconds < 1.15
+		badge.Visible = shown
+		if shown then
+			local width = math.clamp(150 + #callout.Text * 14, 210, 360)
+			local height = width * 15 / 33
+			local pop = if seconds < 0.08
+				then 0.35 + 0.8 * (seconds / 0.08)
+				elseif seconds < 0.12 then 1.15 - 0.15 * ((seconds - 0.08) / 0.04)
+				else 1
+			local away = if hitX >= x then 1 else -1
+			local cx = math.clamp(hitX + away * (radius * 0.55 + width * 0.45), width / 2 + 8, w - width / 2 - 8)
+			local cy = math.clamp(hitY - radius * 0.95 - seconds * 12, 96 + height / 2, math.max(96 + height / 2, h - 110 - height / 2))
+			place(badge, cx, cy, width * pop, height * pop, tilt)
+			badge.GroupTransparency = math.clamp((seconds - 0.8) / 0.35, 0, 1)
 		end
 	end
 end
@@ -865,8 +1117,30 @@ local recipes: { [string]: Recipe } = {
 	RedBalloon = { base = color("#450A0A"), tip = color("#7F1D1D"), opacity = 0.74, build = redBalloon },
 	NoillirkPrime = { base = color("#090D26"), opacity = 0.92, build = prime },
 	AstralSovereign = { base = color("#05070D"), opacity = 1, build = astral },
-	TungTungSahur = { base = color("#280D2F"), tip = color("#9F1239"), opacity = 0.93, build = tungTungSahur },
+	-- The flagship Robux mascot gets a richer GUI budget for its pixel starburst and callout art.
+	TungTungSahur = {
+		base = color("#280D2F"),
+		tip = color("#9F1239"),
+		opacity = 0.93,
+		limit = 150,
+		build = tungTungSahur,
+	},
 }
+
+-- A scene's GUI budget: its own recipe limit, or the shared default.
+function SkyTakeover.limitFor(mascotId: string): number
+	local recipe = recipes[mascotId]
+	return if recipe and recipe.limit then recipe.limit else SkyTakeover.activeLimit
+end
+
+-- The largest scene budget, for the client's whole-frame GUI budget.
+function SkyTakeover.maxLimit(): number
+	local most = SkyTakeover.activeLimit
+	for _, recipe in recipes do
+		most = math.max(most, recipe.limit or 0)
+	end
+	return most
+end
 
 function SkyTakeover.supports(mascotId: string): boolean
 	return recipes[mascotId] ~= nil
@@ -895,7 +1169,7 @@ local function buildScene(parent: GuiObject, mascotId: string, recipe: Recipe): 
 	local canvas: Canvas = { root = root, moving = {} }
 	local pose = recipe.build(canvas)
 	local count = 2 + Kit.guiCount(root) -- includes scene canvas and the takeover container
-	assert(count <= SkyTakeover.activeLimit, mascotId .. " exceeds the takeover GUI budget")
+	assert(count <= (recipe.limit or SkyTakeover.activeLimit), mascotId .. " exceeds the takeover GUI budget " .. count)
 	local dynamicCount = 0
 	for _, frame in canvas.moving do
 		dynamicCount += 1 + Kit.guiCount(frame)

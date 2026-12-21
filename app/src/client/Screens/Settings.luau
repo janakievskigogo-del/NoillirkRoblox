@@ -17,7 +17,7 @@ local Settings = {}
 function Settings.open(parent: Instance, values: Values, change: (Key, boolean) -> (), close: () -> ())
 	local modal, body = Screen.modal(parent, "SETTINGS", nil, Vector2.new(460, 340))
 	local scroll = Screen.scroll(body, UDim2.new(1, 0, 1, -52))
-	Screen.stack(scroll, 4, 8)
+	local list = Screen.stack(scroll, 4, 8)
 	local toggles: { [Key]: TextButton } = {}
 	for _, entry in rows do
 		local row = Screen.panel(
@@ -31,7 +31,7 @@ function Settings.open(parent: Instance, values: Values, change: (Key, boolean) 
 			MaxTextSize = 16,
 			TextXAlignment = Enum.TextXAlignment.Left,
 		})
-		Screen.label(row, entry.description, {
+		local detail = Screen.label(row, entry.description, {
 			Position = UDim2.fromOffset(9, 26),
 			Size = UDim2.new(1, -78, 0, 30),
 			TextColor3 = Theme.InkOnDark,
@@ -41,7 +41,17 @@ function Settings.open(parent: Instance, values: Values, change: (Key, boolean) 
 		})
 		toggles[entry.key] = Screen.button(row, "", function()
 			change(entry.key, not values[entry.key])
-		end, { Position = UDim2.new(1, -62, 0, 8), Size = UDim2.fromOffset(54, 44), Name = entry.key })
+		end, { Position = UDim2.new(1, -62, 0.5, -22), Size = UDim2.fromOffset(54, 44), Name = entry.key })
+		local function fitRow()
+			local available = scroll.AbsoluteSize.Y - 8
+			local gap = math.clamp(math.floor((available - 144) / 2), 5, 8)
+			list.Padding = UDim.new(0, gap)
+			local h = math.clamp(math.floor((available - gap * 2) / 3), 48, 61)
+			row.Size = UDim2.new(1, -6, 0, h)
+			detail.Size = UDim2.new(1, -78, 0, h - 28)
+		end
+		scroll:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitRow)
+		fitRow()
 	end
 	local function update()
 		for key, button in toggles do

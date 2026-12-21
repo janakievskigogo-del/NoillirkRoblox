@@ -14,7 +14,7 @@ function Waiting.create(parent: Instance, phase: string, payload: { [string]: an
 	end
 	local card = Screen.panel(parent, {
 		Name = phase,
-		Position = UDim2.fromScale(0.5, 0.74),
+		Position = UDim2.fromScale(0.5, 0.65),
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Size = UDim2.new(1, -32, 0, 160),
 	}, Theme.GoldEdge)

@@ -3,7 +3,6 @@
 -- open public rooms busiest first) and LEADERBOARD tabs, plus a CREATE A ROOM view.
 -- The server validates every action; the client only pre-checks input.
 
-local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local Shared = game:GetService("ReplicatedStorage").Shared
@@ -97,11 +96,12 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		Name = "Multiplayer",
 		Size = UDim2.fromScale(1, 1),
 		BackgroundColor3 = Theme.LobbyNavy,
-		BackgroundTransparency = 0.45,
+		BackgroundTransparency = 1,
 		Active = true,
 		ZIndex = 50,
 	})
 
+	local dim = Screen.backdrop(root, Theme.LobbyNavy, 0.45)
 	-- Top bar.
 	local corner = Screen.frame(root, { Name = "TopLeft" })
 	local pill = Screen.panel(
@@ -110,11 +110,12 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		Theme.LobbyCyan
 	)
 	Toolbar.symbol(pill, "Feather", Theme.Gold, UDim2.new(0, 18, 0.5, 0))
-	text(pill, Screen.format((context.profile and context.profile.feathers) or 0), {
+	local balance = text(pill, Screen.format((context.profile and context.profile.feathers) or 0), {
 		Position = UDim2.fromOffset(32, 0),
 		Size = UDim2.new(1, -38, 1, 0),
 		MaxTextSize = 14,
 	})
+	Screen.singleLine(balance)
 	local shop = Screen.button(
 		corner,
 		"SHOP",
@@ -176,14 +177,79 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	})
 	local createScroll = Screen.scroll(create, UDim2.fromScale(1, 1))
 	local createGap = 12
-	Screen.stack(createScroll, 2, createGap)
+	local stack = Screen.stack(createScroll, 2, createGap)
+	local scrollTrack = Screen.frame(create, {
+		Position = UDim2.new(1, -14, 0, 4),
+		Size = UDim2.new(0, 7, 1, -40),
+		BackgroundColor3 = Theme.LobbyNavy,
+		BackgroundTransparency = 0.15,
+	})
+	local thumb =
+		Screen.frame(scrollTrack, { BackgroundColor3 = Theme.LobbyCyan, BackgroundTransparency = 0 })
+	local arrow = text(create, "▼", {
+		AnchorPoint = Vector2.new(1, 1),
+		Size = UDim2.fromOffset(26, 26),
+		TextColor3 = Theme.LobbyCyan,
+		MaxTextSize = 22,
+		TextStrokeTransparency = 0,
+	})
+	local function scrollCue()
+		local viewport = createScroll.AbsoluteWindowSize.Y
+		local canvas = createScroll.AbsoluteCanvasSize.Y
+		local limit = math.max(0, canvas - viewport)
+		local h = math.max(0, scrollTrack.AbsoluteSize.Y)
+		local span = math.min(h, math.max(24, h * viewport / math.max(1, canvas)))
+		local fraction = math.clamp(createScroll.CanvasPosition.Y / math.max(1, limit), 0, 1)
+		thumb.Size = UDim2.new(1, 0, 0, span)
+		thumb.Position = UDim2.fromOffset(0, fraction * (h - span))
+		arrow.Visible = scrollTrack.Visible and limit > 1
+		arrow.Text = if fraction >= 0.995 then "▲" else "▼"
+	end
+	for _, prop in { "CanvasPosition", "AbsoluteWindowSize", "AbsoluteCanvasSize" } do
+		createScroll:GetPropertyChangedSignal(prop):Connect(scrollCue)
+	end
+	scrollTrack:GetPropertyChangedSignal("AbsoluteSize"):Connect(scrollCue)
+	local bob = game:GetService("RunService").RenderStepped:Connect(function()
+		if create.Visible and arrow.Visible then
+			local y = if Screen.reduceMotion or arrow.Text == "▲"
+				then 4
+				else 4 + math.round(3 * math.sin(os.clock() * 4))
+			local pos = UDim2.new(1, 2, 1, -y)
+			if arrow.Position ~= pos then
+				arrow.Position = pos
+			end
+		end
+	end)
+	root.Destroying:Once(function()
+		bob:Disconnect()
+	end)
 
+	local shortcuts = Screen.horizontal(column, UDim2.new(1, 0, 0, 52), UDim2.fromOffset(0, 52))
+	shortcuts.Name = "RoomNavigation"
+	local compact = false
 	local tab = "rooms"
 	local info = context.info
 	local board = "altitude"
 
 	local tabs: { [string]: TextButton } = { rooms = roomsTab, board = boardTab }
+	local destinations = {
+		{ "rooms", "ROOMS" },
+		{ "create", "CREATE" },
+		{ "code", "JOIN CODE" },
+		{ "altitude", "LEADERBOARD" },
+		{ "ranked", "RANKED TOP 100" },
+	}
+	local navigation: { [string]: TextButton } = {}
 	local function paintTabs()
+		title.Text = if compact and create.Visible then "CREATE A ROOM" else "PLAY TOGETHER"
+		local active = if create.Visible then "create" elseif tab == "board" then board else tab
+		for name, button in navigation do
+			Screen.buttonColors(
+				button,
+				if name == active then Theme.LobbyCyan else Theme.LobbyNavy,
+				if name == active then Theme.LobbyNavy else Theme.InkOnDark
+			)
+		end
 		for name, button in tabs do
 			Screen.buttonColors(
 				button,
@@ -203,6 +269,10 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		paintTabs()
 		if tab == "board" then
 			local switch = Screen.row(body, 44)
+			switch.Visible = not compact
+			if compact then
+				header(body, if board == "ranked" then "RANKED TOP 100" else "TOP ALTITUDES")
+			end
 			local altitudeButton = Screen.button(switch, "TOP ALTITUDES", function()
 				board = "altitude"
 				renderBody()
@@ -265,79 +335,86 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 			end
 			return
 		end
-		primary(body, "CREATE A ROOM +", function()
-			main.Visible, create.Visible = false, true
-		end, { Name = "CreateRoom" })
-		header(body, "JOIN A PRIVATE ROOM")
-		local codeRow = Screen.row(body, 50)
-		local input = Ui.make("TextBox", {
-			Name = "CodeInput",
-			Parent = codeRow,
-			Size = UDim2.new(1, -96, 1, 0),
-			BackgroundColor3 = Theme.LobbyNavy,
-			BorderSizePixel = 0,
-			TextColor3 = Color3.new(1, 1, 1),
-			PlaceholderText = "6-digit code",
-			PlaceholderColor3 = Theme.MutedOnDark,
-			Text = "",
-			TextSize = 20,
-			Font = Theme.Mono,
-			ClearTextOnFocus = false,
-		}) :: TextBox
-		Ui.corner(8).Parent = input
-		Ui.stroke(Theme.LobbyCyan, 2).Parent = input
-		local problem =
-			text(body, "", { TextColor3 = Theme.Danger, TextXAlignment = Enum.TextXAlignment.Left })
-		input:GetPropertyChangedSignal("Text"):Connect(function()
-			local digits = input.Text:gsub("%D", ""):sub(1, 6)
-			if digits ~= input.Text then
-				input.Text = digits
+		if not compact then
+			primary(body, "CREATE A ROOM +", function()
+				main.Visible, create.Visible = false, true
+			end, { Name = "CreateRoom" })
+		end
+		if not compact or tab == "code" then
+			header(body, "JOIN A PRIVATE ROOM")
+			local codeRow = Screen.row(body, 50)
+			local input = Ui.make("TextBox", {
+				Name = "CodeInput",
+				Parent = codeRow,
+				Size = UDim2.new(1, -96, 1, 0),
+				BackgroundColor3 = Theme.LobbyNavy,
+				BorderSizePixel = 0,
+				TextColor3 = Color3.new(1, 1, 1),
+				PlaceholderText = "6-digit code",
+				PlaceholderColor3 = Theme.MutedOnDark,
+				Text = "",
+				TextSize = 20,
+				Font = Theme.Mono,
+				ClearTextOnFocus = false,
+			}) :: TextBox
+			Ui.corner(8).Parent = input
+			Ui.stroke(Theme.LobbyCyan, 2).Parent = input
+			local problem =
+				text(body, "", { TextColor3 = Theme.Danger, TextXAlignment = Enum.TextXAlignment.Left })
+			input:GetPropertyChangedSignal("Text"):Connect(function()
+				local digits = input.Text:gsub("%D", ""):sub(1, 6)
+				if digits ~= input.Text then
+					input.Text = digits
+				end
+				problem.Text = ""
+			end)
+			local join = Screen.button(codeRow, "JOIN", function()
+				if #input.Text ~= 6 then
+					problem.Text = "Enter all six digits."
+					return
+				end
+				context.joinCode(input.Text)
+			end, {
+				Name = "JoinCode",
+				AnchorPoint = Vector2.new(1, 0),
+				Position = UDim2.fromScale(1, 0),
+				Size = UDim2.new(0, 88, 1, 0),
+			})
+			Screen.buttonColors(join, Theme.LobbyCyan, Theme.LobbyNavy)
+			if context.lastCode then
+				text(
+					body,
+					`Your last private code: {context.lastCode}`,
+					{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.new(1, 1, 1) }
+				)
 			end
-			problem.Text = ""
-		end)
-		local join = Screen.button(codeRow, "JOIN", function()
-			if #input.Text ~= 6 then
-				problem.Text = "Enter all six digits."
+			if compact then
 				return
 			end
-			context.joinCode(input.Text)
-		end, {
-			Name = "JoinCode",
-			AnchorPoint = Vector2.new(1, 0),
-			Position = UDim2.fromScale(1, 0),
-			Size = UDim2.new(0, 88, 1, 0),
-		})
-		Screen.buttonColors(join, Theme.LobbyCyan, Theme.LobbyNavy)
-		if context.lastCode then
-			text(
-				body,
-				`Your last private code: {context.lastCode}`,
-				{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.new(1, 1, 1) }
-			)
 		end
 		header(body, "OPEN ROOMS")
 		local listed = 0
 		for _, room in info.rooms or {} do
 			listed += 1
-			local row = card(body, { Size = UDim2.new(1, -4, 0, 54) })
+			local row = card(body, { Size = UDim2.new(1, -4, 0, 78) })
 			text(row, `{string.upper(room.host)}'S ROOM`, {
 				Position = UDim2.fromOffset(10, 6),
-				Size = UDim2.new(1, -200, 0, 22),
+				Size = UDim2.new(1, -112, 0, 22),
 				Font = Theme.Title,
 				TextXAlignment = Enum.TextXAlignment.Left,
 				MaxTextSize = 15,
 			})
 			text(row, `{room.length} prompts · {room.seconds}s each`, {
 				Position = UDim2.fromOffset(10, 28),
-				Size = UDim2.new(1, -200, 0, 18),
+				Size = UDim2.new(1, -112, 0, 18),
 				TextXAlignment = Enum.TextXAlignment.Left,
 				TextColor3 = Color3.new(1, 1, 1),
 				MaxTextSize = 12,
 			})
 			text(row, `{room.players}/{room.capacity} PLAYING`, {
-				AnchorPoint = Vector2.new(1, 0),
-				Position = UDim2.new(1, -100, 0, 0),
-				Size = UDim2.fromOffset(96, 54),
+				Position = UDim2.fromOffset(10, 49),
+				TextXAlignment = Enum.TextXAlignment.Left,
+				Size = UDim2.new(1, -112, 0, 20),
 				TextColor3 = Theme.LobbyCoral,
 				MaxTextSize = 12,
 			})
@@ -368,18 +445,43 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		Screen.accent(quick, Theme.LobbyCyan)
 	end
 
+	local function navigate(destination: string)
+		create.Visible = destination == "create"
+		main.Visible = not create.Visible
+		if create.Visible then
+			createScroll.CanvasPosition = Vector2.zero
+			paintTabs()
+			return
+		end
+		if destination == "ranked" or destination == "altitude" then
+			tab, board = "board", destination
+		else
+			tab = destination
+		end
+		body.CanvasPosition = Vector2.zero
+		renderBody()
+	end
+	for _, entry in destinations do
+		local key = entry[1]
+		navigation[key] = Screen.button(shortcuts, entry[2], function()
+			navigate(key)
+		end, { Name = key .. "Tab" })
+	end
+
 	roomsTab.Activated:Connect(function()
 		tab = "rooms"
+		body.CanvasPosition = Vector2.zero
 		renderBody()
 	end)
 	boardTab.Activated:Connect(function()
 		tab = "board"
+		body.CanvasPosition = Vector2.zero
 		renderBody()
 	end)
 
 	-- CREATE A ROOM: prompt count, round timer, public or private.
 	local length, seconds, private = 7, 25, false
-	text(
+	local createTitle = text(
 		createScroll,
 		"CREATE A ROOM",
 		{ Size = UDim2.new(1, 0, 0, 28), Font = Theme.Title, MaxTextSize = 24 }
@@ -390,8 +492,10 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Theme.LobbyCoral }
 	)
 	local lengthButtons: { [number]: TextButton } = {}
+	local promptRows = {}
 	for rowIndex = 0, 1 do
 		local row = Screen.row(createScroll, 48)
+		table.insert(promptRows, row)
 		local children: { GuiObject } = {}
 		for i = 1, 3 do
 			local value = RunSettings.RoomLengths[rowIndex * 3 + i]
@@ -450,6 +554,9 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		TextWrapped = false,
 		MaxTextSize = 20,
 	})
+	secondsBadge.TextScaled = false
+	secondsBadge.TextWrapped = false
+	secondsBadge.TextSize = 18
 	secondsBadge.FontFace = Font.new(Font.fromEnum(Theme.Mono).Family, Enum.FontWeight.Bold)
 	Ui.corner(stepSize / 2).Parent = secondsBadge
 	Ui.stroke(Theme.LobbyCyan, 2).Parent = secondsBadge
@@ -577,8 +684,8 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	start = primary(createScroll, "", function()
 		context.create(length, seconds, private)
 	end, { Name = "OpenRoom" })
-	Screen.button(createScroll, "◄ BACK TO ROOMS", function()
-		main.Visible, create.Visible = true, false
+	local backRooms = Screen.button(createScroll, "◄ BACK TO ROOMS", function()
+		navigate("rooms")
 	end, { Name = "BackToRooms", BackgroundColor3 = Theme.LobbyNavy })
 	paintAccess()
 
@@ -595,26 +702,103 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		if size.X <= 0 then
 			return
 		end
-		local inset = GuiService:GetGuiInset()
-		local top = math.max(inset.Y, 60) + 8
-		corner.Position = UDim2.fromOffset(12, top)
-		corner.Size = UDim2.fromOffset(186, 44)
-		sound.Position = UDim2.new(1, -12, 0, top)
-		local width = math.min(size.X - 24, 440)
-		local narrow = size.X < 640
-		column.Position = UDim2.new(0.5, 0, 0, top + (if narrow then 52 else 0))
-		column.Size = UDim2.fromOffset(width, size.Y - top - (if narrow then 52 else 0) - 64)
-		solo.Position = UDim2.new(0.5, 0, 1, -10)
-		subtitle.Visible = not narrow
-		title.Visible = true
+		local short = size.Y < 480
+		local previous = compact
+		compact = short or UserInputService.TouchEnabled
+		dim.BackgroundTransparency = if short or size.X < 640 then 0.25 else 0.45
+		local narrow = size.X < 830
+		local editing = compact and tab == "code" and Screen.keyboardHeight > 0
+		local top = if editing or compact then 2 else 8
+		corner.Visible, sound.Visible, title.Visible = not editing, not editing, not editing
+		corner.Position, corner.Size = UDim2.fromOffset(12, top), UDim2.fromOffset(186, 44)
+		local m = Screen.measure(root:FindFirstAncestorWhichIsA("ScreenGui") :: ScreenGui)
+		sound.Position = if compact and m.free >= 100
+			then UDim2.fromOffset(m.gearX - 6, m.barY - m.top)
+			else UDim2.new(1, -12, 0, top)
+		Screen.slim(sound, compact, 4)
+		stack.Padding = UDim.new(0, if compact then 2 else createGap)
+		createTitle.Visible = not compact
+		title.Text = if compact and create.Visible then "CREATE A ROOM" else "PLAY TOGETHER"
+		scrollTrack.Visible = compact
+		local thickness = if compact then 6 else 10
+		rail.Position = UDim2.new(0, 0, 0.5, -thickness / 2)
+		rail.Size = UDim2.new(1, 0, 0, thickness)
+		local knobSize = if compact then 18 else 22
+		knob.Size = UDim2.fromOffset(knobSize, knobSize)
+		secondsBadge.Size = UDim2.fromOffset(badgeWidth, if compact then 32 else stepSize)
+		secondsBadge.Position = UDim2.new(1, 0, 0, if compact then 6 else 0)
+		createScroll.Size = UDim2.new(1, if compact then -28 else 0, 1, 0)
+		createScroll.ScrollBarThickness = if compact then 0 else 4
+		local single = compact and size.X >= 420
+		promptRows[2].Visible = not single
+		for i, row in promptRows do
+			row.Size = UDim2.new(1, 0, 0, if compact then 44 else 48)
+			if not single or i == 1 then
+				local buttons: { GuiObject } = {}
+				for j = 1, (if single then 6 else 3) do
+					local b = lengthButtons[RunSettings.RoomLengths[(i - 1) * 3 + j]]
+					Screen.slim(b, compact, 7)
+					table.insert(buttons, b)
+				end
+				Screen.columns(row, buttons, if compact then 6 else createGap)
+			end
+		end
+		for _, b in { publicButton, privateButton, minus, plus, start, backRooms, solo, shop } do
+			Screen.slim(b, compact, 6)
+		end
+
+		solo.Size = UDim2.fromOffset(if compact then 184 else 240, 44)
+		scrollCue()
+		local width = math.min(size.X - 24, if compact then 668 else 440)
+		local offset = if (narrow or compact) and not short and not editing then 52 else 0
+		local heading = if editing then 0 elseif short then 44 elseif narrow then 42 else 62
+		shortcuts.Visible = compact
+		tabRow.Visible = not compact
+		shortcuts.Position = UDim2.fromOffset(0, heading)
+		local cell = math.max(106, math.floor((width - 40) / #destinations))
+		for i, entry in destinations do
+			local button = navigation[entry[1]]
+			button.Position = UDim2.fromOffset(4 + (i - 1) * (cell + 8), 4)
+			button.Size = UDim2.fromOffset(cell, 44)
+			Screen.slim(button, true, 6)
+		end
+		if compact then
+			heading += 52
+		end
+		column.Position = UDim2.new(0.5, 0, 0, top + offset)
+		column.Size = UDim2.fromOffset(width, size.Y - top - offset - (if compact then 49 else 64))
+		solo.Position = UDim2.new(0.5, 0, 1, if compact then -2 else -10)
+		subtitle.Visible = not editing and not narrow and not short
+		title.AnchorPoint = Vector2.new(0.5, 0)
+		title.Position = UDim2.new(0.5, if short then 70 else 0, 0, if short then 5 else 0)
+		title.Size = UDim2.fromOffset(if short then math.min(width, size.X - 280) else width, 34)
+		for _, view in { main, create } do
+			view.Position = UDim2.fromOffset(0, heading)
+			view.Size = UDim2.new(1, 0, 1, -heading)
+		end
+		nameBox.Visible = not compact
+		tabRow.Position = UDim2.fromOffset(0, if short then 0 else 52)
+		local listTop = if compact then 0 else 104
+		body.Position = UDim2.fromOffset(0, listTop)
+		body.Size = UDim2.new(1, 0, 1, -listTop)
+		if previous ~= compact and #body:GetChildren() > 2 then
+			if not compact and tab == "code" then
+				tab = "rooms"
+			end
+			renderBody()
+		end
 	end
+	local keyboardConnection = parent:GetAttributeChangedSignal("KeyboardHeight"):Connect(layout)
+	root.Destroying:Once(function()
+		keyboardConnection:Disconnect()
+	end)
 	root:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
 	layout()
 
 	renderBody()
 	refresher = function(latest)
 		info = latest
-		if main.Visible then
+		if main.Visible and tab ~= "code" and not UserInputService:GetFocusedTextBox() then
 			renderBody()
 		end
 	end

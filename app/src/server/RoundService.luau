@@ -12,7 +12,10 @@ local Remotes = require(Shared.Remotes)
 local Prompts = require(game:GetService("ServerStorage").Prompts)
 local Scoring = require(Shared.Scoring)
 local AltitudeCurve = require(Shared.AltitudeCurve)
+<<<<<<< HEAD
+=======
 local Landmarks = require(Shared.Landmarks)
+>>>>>>> 331a5066451e20b31837fdea9228af8f5cf91ecf
 local Scenic = require(Shared.Scenic)
 local Percentile = require(Shared.Percentile)
 local RunSettings = require(Shared.RunSettings)

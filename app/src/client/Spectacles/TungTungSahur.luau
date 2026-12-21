@@ -4,11 +4,13 @@ local Kit = require(script.Parent.Kit)
 local gold = Color3.fromHex("#FBBF24")
 local pale = Color3.fromHex("#FFEDD5")
 local orange = Color3.fromHex("#FB923C")
-local strike = Kit.drumStrikePhase
+local strike = Kit.tungStrikePhase
 
 return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
-	local bat = ctx.body and ctx.body:FindFirstChild("Mallet", true)
-	local contact = kit.bodyAnchor(ctx.body, "Mallet", ctx.front, Vector2.new(14, 12))
+	local arm = ctx.body and ctx.body:FindFirstChild("Mallet", true)
+	local grip = ctx.body and ctx.body:FindFirstChild("BatGrip", true)
+	-- Middle of the barrel, in the bat's own hinge space (follows both the arm and the bat angle).
+	local contact = kit.bodyAnchor(ctx.body, "BatGrip", ctx.front, Vector2.new(1.5, 34.5))
 	kit.emitter({
 		kind = "ember",
 		burstPhase = strike,
@@ -26,20 +28,17 @@ return function(kit: Kit.Tools, ctx: Kit.Context): Kit.Recipe
 		layer = ctx.front,
 	})
 	return {
-		frequency = Kit.drumFrequency,
+		frequency = Kit.tungFrequency,
 		fullSpeed = true,
 		impactAnchor = contact,
 		step = function() end,
 		afterBody = function(phase, alpha)
-			if bat and bat:IsA("Frame") then
+			if arm and arm:IsA("Frame") and grip and grip:IsA("Frame") then
 				local still = ctx.reduceMotion()
-				local recovery = math.clamp((phase - strike) / (1 - strike), 0, 1)
-				local swing = if still
-					then -33
-					elseif phase < strike then -52 + (phase / strike) ^ 2 * 100
-					else 48 - recovery ^ 0.62 * 100
+				local armAngle, batAngle = Kit.tungSwing(if still then 0 else phase)
 				local weight = if still then 1 else math.min(alpha * 8, 1)
-				bat.Rotation += (swing - bat.Rotation) * weight
+				arm.Rotation += (armAngle - arm.Rotation) * weight
+				grip.Rotation += (batAngle - grip.Rotation) * weight
 			end
 		end,
 	}

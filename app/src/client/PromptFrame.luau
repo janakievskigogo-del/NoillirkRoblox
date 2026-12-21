@@ -196,7 +196,7 @@ local function carved(holder: Frame): (number) -> ()
 	end
 	return function(clock: number)
 		-- The bat taps the frame on the same drum beat as Tung-Tung's own swing.
-		local beat = (clock * Kit.drumFrequency - Kit.drumStrikePhase) % 1
+		local beat = (clock * Kit.tungFrequency - Kit.tungStrikePhase) % 1
 		local hit = math.max(0, 1 - beat / 0.22)
 		bat.Rotation = -28 + 9 * hit
 		local tip = bat.AbsolutePosition - holder.AbsolutePosition + Vector2.new(bat.AbsoluteSize.X, 0)

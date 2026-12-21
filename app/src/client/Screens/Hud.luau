@@ -26,6 +26,7 @@ local function readout(parent: Instance, caption: string, color: Color3)
 		MaxTextSize = 20,
 		TextColor3 = color,
 	})
+	Screen.singleLine(digits)
 	return panel, digits
 end
 
@@ -133,22 +134,52 @@ function Hud.create(parent: Instance, pause: () -> (), toggleSound: () -> ())
 		end
 		local usable = width - left - right
 		local progW = applyProgressWidth()
-		local twoRows = usable < progW + 310
-		local readoutWidth = math.clamp((usable - 112) / 2, 68, 116)
+		local m = Screen.measure(root:FindFirstAncestorWhichIsA("ScreenGui") :: ScreenGui)
+		local mobile = m.height < 480 or game:GetService("UserInputService").TouchEnabled
+		local slim = mobile and m.free >= progW + 212
+		Screen.slim(pauseButton, slim, 4)
+		Screen.slim(sound, slim, 4)
+		if slim then
+			local y = m.barY - m.top
+			local w = math.clamp(math.round(width * 0.13), 78, 102)
+			local scoreX = m.gearX - 54 - w
+			pauseButton.Position = UDim2.fromOffset(left, 0)
+			altitude.Position, altitude.Size = UDim2.fromOffset(left + 49, 1), UDim2.fromOffset(w, 42)
+			sound.Position = UDim2.fromOffset(m.gearX - 48, y)
+			score.Position, score.Size = UDim2.fromOffset(scoreX, y + 1), UDim2.fromOffset(w, 42)
+			progress.Position = UDim2.fromOffset(
+				math.clamp(
+					width / 2,
+					m.barStart + progW / 2,
+					math.max(m.barStart + progW / 2, scoreX - progW / 2 - 6)
+				),
+				y
+			)
+			progress.Size = UDim2.fromOffset(progW, 44)
+			return 0
+		end
+		local twoRows = usable < progW + 360
+		local readoutWidth = math.clamp((usable - 116) / 2, 68, 116)
 		pauseButton.Position = UDim2.fromOffset(left, top)
 		altitude.Position, altitude.Size =
-			UDim2.fromOffset(left + 49, top), UDim2.fromOffset(readoutWidth, 44)
+			UDim2.fromOffset(left + 52, top), UDim2.fromOffset(readoutWidth, 44)
 		sound.Position = UDim2.new(1, -right - 44, 0, top)
 		score.Position, score.Size =
-			UDim2.new(1, -right - 49 - readoutWidth, 0, top), UDim2.fromOffset(readoutWidth, 44)
-		progress.Position = UDim2.new(0.5, (left - right) / 2, 0, if twoRows then top + 50 else top)
+			UDim2.new(1, -right - 52 - readoutWidth, 0, top), UDim2.fromOffset(readoutWidth, 44)
+		progress.Position = UDim2.new(0.5, (left - right) / 2, 0, if twoRows then top + 52 else top)
 		progress.Size = UDim2.fromOffset(progW, 44)
-		return top + (if twoRows then 94 else 44)
+		return top + (if twoRows then 96 else 44)
 	end
 
 	return {
 		root = root,
 		sound = setSound,
+		-- Leave the center slot for the question when the keyboard takes half the screen.
+		typing = function(tight: boolean, width: number)
+			progress.Visible = not tight
+			altitude.Visible = not tight or width >= 640
+			score.Visible = altitude.Visible
+		end,
 		altitude = function(value: number)
 			local meters = math.round(value)
 			if meters ~= lastMeters then
@@ -183,7 +214,7 @@ function Hud.create(parent: Instance, pause: () -> (), toggleSound: () -> ())
 						sq.frame.Size = UDim2.fromOffset(sqSize, sqSize)
 						sq.frame.Position = UDim2.new(0, (i - 1) * (sqSize + sqGap), 0.5, 0)
 						local tierName = completed[i]
-						sq.prism.Enabled = tierName == "True Noillirk"
+						sq.prism.Enabled = tierName == "True Noillirk" and not Screen.reduceMotion
 						if tierName == "True Noillirk" then
 							sq.frame.BackgroundColor3 = Color3.new(1, 1, 1)
 							sq.stroke.Color = Color3.fromHex("#FFE680")

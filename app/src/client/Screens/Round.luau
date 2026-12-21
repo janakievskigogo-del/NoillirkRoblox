@@ -24,7 +24,7 @@ function Round.sideBySide(width: number): boolean
 end
 
 function Round.fit(height: number, bottom: number, shelf: number): (number, number, number)
-	local cardHeight = if height < 460 then 67 elseif height < 620 then 88 else 108
+	local cardHeight = math.round(math.clamp(67 + (height - 350) * 0.14, 64, 108))
 	local answerTop = height - bottom - DOCK_HEIGHT
 	local scale = math.clamp((answerTop - shelf - cardHeight - 12) / 215, 0.22, 1)
 	local center = math.min(math.max(shelf + 116 * scale, height * 0.45), answerTop - 10 - cardHeight)
@@ -109,7 +109,6 @@ function Round.create(
 		Position = UDim2.new(1, -78, 0, -21),
 		ZIndex = 3,
 	})
-	local boostMinimum = assert(boosts:FindFirstChildOfClass("UISizeConstraint"))
 
 	local footer = Screen.panel(root, {
 		Name = "Answers",
@@ -221,7 +220,7 @@ function Round.create(
 		return active and not answered and canFocus() and workspace:GetServerTimeNow() < payload.endsAt
 	end
 	local function focus()
-		if canAnswer() then
+		if canAnswer() and not input:IsFocused() then
 			input:CaptureFocus()
 		end
 	end
@@ -235,6 +234,9 @@ function Round.create(
 			submitting = true
 			updateCardOpen()
 			Remotes.Submit:FireServer(payload.promptId, input.Text)
+			if UserInputService.TouchEnabled then
+				task.defer(focus)
+			end
 		end
 	end
 	local submit = Screen.button(
@@ -244,6 +246,11 @@ function Round.create(
 		{ Size = UDim2.fromOffset(73, 44), Position = UDim2.new(1, -81, 0, 32) }
 	)
 	Screen.accent(submit, Theme.Gold)
+	submit.InputBegan:Connect(function(event)
+		if event.UserInputType == Enum.UserInputType.Touch and Screen.keyboardHeight > 0 then
+			task.defer(focus)
+		end
+	end)
 
 	local function lock(_message: string?)
 		local playSubmit = not answered and not payload.answered
@@ -283,6 +290,9 @@ function Round.create(
 		ContextActionService:UnbindAction(CONFIRM_ACTION)
 		if enter then
 			sendGuess()
+			if UserInputService.TouchEnabled and not submitting then
+				task.defer(focus)
+			end
 		end
 	end)
 	task.defer(focus)
@@ -297,23 +307,37 @@ function Round.create(
 			return
 		end
 		local keyboard = UserInputService.OnScreenKeyboardPosition
-		local keyboardHeight = UserInputService.OnScreenKeyboardSize.Y
+		local keyboardHeight = Screen.keyboardHeight
 		local bottom = safeBottom
-		if UserInputService.OnScreenKeyboardVisible then
-			local lift = if keyboard.Y > 0 then height - keyboard.Y else keyboardHeight
+		local tight = Screen.keyboardHeight > 0 and height - keyboardHeight < safeTop + 155
+		local dockHeight = if tight
+				and not hasHint
+				and not bounceLine.Visible
+			then 60
+			elseif tight then 80
+			else DOCK_HEIGHT
+		inputPosition = UDim2.fromOffset(62, dockHeight - 56)
+		input.Position = inputPosition
+		submit.Position = UDim2.new(1, -81, 0, dockHeight - 56)
+		timer.Position = UDim2.fromOffset(5, dockHeight - 34)
+		footer.Size = UDim2.new(1, -left - right, 0, dockHeight)
+		if Screen.keyboardHeight > 0 then
+			local lift = if keyboard.Y > 0
+				then math.max(keyboardHeight, height + root.AbsolutePosition.Y - keyboard.Y)
+				else keyboardHeight
 			bottom = math.clamp(
 				math.max(bottom, lift + 6),
 				safeBottom,
-				math.max(safeBottom, height - DOCK_HEIGHT - 8)
+				math.max(safeBottom, height - dockHeight - 4)
 			)
 		end
-		local footerTop = height - bottom - DOCK_HEIGHT
+		local footerTop = height - bottom - dockHeight
 		local offset = (left - right) / 2
 		footer.Position = UDim2.new(0.5, offset, 1, -bottom)
 		if not closing or forceCardLayout then
 			local minY, maxY, cardHeight, compact =
-				Round.promptVertical(safeTop, footerTop, preferredHeight, hasHint)
-			compactPrompt = compact
+				Round.promptVertical(if tight then 2 else safeTop, footerTop, preferredHeight, hasHint)
+			compactPrompt = compact or tight or width < 640 or height < 420
 			cardTop = math.clamp(math.round(preferredY), minY, maxY)
 			cardLeft = width / 2 + cardX - cardWidth / 2
 			laidOutCard = true
@@ -330,12 +354,11 @@ function Round.create(
 			question.Position =
 				UDim2.fromOffset(if compactPrompt then 8 else 12, if compactPrompt then 2 else 29)
 			question.Size = if compactPrompt then UDim2.new(1, -88, 1, -4) else UDim2.new(1, -24, 1, -35)
-			local boostHeight = if compactPrompt then math.clamp(cardHeight - 4, 0, 44) else 44
-			boostMinimum.MinSize = Vector2.new(Theme.MinTouch, math.min(Theme.MinTouch, boostHeight))
-			boosts.Size = UDim2.fromOffset(72, boostHeight)
-			boosts.Position = if compactPrompt
-				then UDim2.new(1, -78, 0.5, -boostHeight / 2)
-				else UDim2.new(1, -78, 0, -21)
+			boosts.Visible = cardHeight >= 46
+			if not boosts.Visible then
+				question.Size = UDim2.new(1, -16, 1, -4)
+			end
+			boosts.Position = if compactPrompt then UDim2.new(1, -78, 0.5, -22) else UDim2.new(1, -78, 0, -21)
 		end
 		hint.Parent = if compactPrompt then footer else root
 		hint.Position = if compactPrompt
@@ -349,13 +372,6 @@ function Round.create(
 	if payload.answered then
 		lock()
 	end
-	local keyboardConnections = {}
-	for _, property in { "OnScreenKeyboardPosition", "OnScreenKeyboardVisible", "OnScreenKeyboardSize" } do
-		table.insert(
-			keyboardConnections,
-			UserInputService:GetPropertyChangedSignal(property):Connect(positionDock)
-		)
-	end
 	local function cleanup()
 		if not active then
 			return
@@ -364,9 +380,6 @@ function Round.create(
 		updateCardOpen()
 		input:ReleaseFocus()
 		ContextActionService:UnbindAction(CONFIRM_ACTION)
-		for _, connection in keyboardConnections do
-			connection:Disconnect()
-		end
 	end
 	root.Destroying:Once(cleanup)
 
@@ -402,7 +415,7 @@ function Round.create(
 			updateCardOpen()
 			bounceLine.Text = message
 			bounceLine.Visible = true
-			showHint()
+			positionDock()
 			bounceAt = if Screen.reduceMotion then -math.huge else workspace:GetServerTimeNow()
 			-- Clear only the guess that bounced, never text typed while it was in flight.
 			if input.Text == submittedText then
@@ -466,8 +479,11 @@ function Round.create(
 			preferredY = center + 70 * scale + 12
 			if not answered or not laidOutCard then
 				cardX, cardWidth = Round.promptHorizontal(width, left, right + rulerWidth, panelX)
+				if Screen.keyboardHeight > 0 and height - Screen.keyboardHeight < safeTop + 155 then
+					-- The pause and sound buttons flank the question, with readouts on wider screens.
+					cardWidth = math.min(520, width - (if width >= 640 then 384 else 136))
+				end
 			end
-			footer.Size = UDim2.new(1, -left - right, 0, DOCK_HEIGHT)
 			positionDock(true)
 			return center, scale
 		end,

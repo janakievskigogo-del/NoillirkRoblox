@@ -23,7 +23,7 @@ function EmoteBar.create(parent: Instance)
 	}, Theme.LobbyCyan)
 	root.BackgroundTransparency = 0.14
 
-	Screen.label(root, "EMOTES  ·  YOUR BAR", {
+	local heading = Screen.label(root, "EMOTES  ·  YOUR BAR", {
 		Position = UDim2.fromOffset(10, 3),
 		Size = UDim2.new(1, -20, 0, 14),
 		Font = Theme.Mono,
@@ -32,10 +32,7 @@ function EmoteBar.create(parent: Instance)
 		MaxTextSize = 11,
 	})
 
-	local row = Screen.frame(root, {
-		Position = UDim2.fromOffset(6, 18),
-		Size = UDim2.new(1, -12, 0, 44),
-	})
+	local row = Screen.horizontal(root, UDim2.new(1, -8, 0, 52), UDim2.fromOffset(4, 16))
 
 	local slots: { { button: TextButton, holder: Frame, text: TextLabel } } = {}
 	local ids: { string } = {}
@@ -101,14 +98,18 @@ function EmoteBar.create(parent: Instance)
 				slot.button.Visible = def ~= nil
 			end
 		end,
-		layout = function(width: number, _height: number, bottom: number)
-			local barW = math.min(316, width - 24)
-			root.Size = UDim2.fromOffset(barW, 68)
-			root.Position = UDim2.new(0.5, 0, 1, -math.max(8, bottom))
-			local slotW = math.floor((barW - 12 - 12) / Config.EmoteBarSize)
+		layout = function(width: number, y: number, compact: boolean)
+			heading.Visible = not compact
+			root.AnchorPoint = Vector2.new(0, 0)
+			root.Size = UDim2.fromOffset(
+				math.min(356, width - (if compact then 112 else 24)),
+				if compact then 52 else 68
+			)
+			root.Position = UDim2.fromOffset(12, y)
+			row.Position = UDim2.fromOffset(4, if compact then 0 else 16)
 			for i, slot in slots do
-				slot.button.Position = UDim2.fromOffset((i - 1) * (slotW + 4), 0)
-				slot.button.Size = UDim2.fromOffset(slotW, 44)
+				slot.button.Position = UDim2.fromOffset(4 + (i - 1) * 86, 4)
+				slot.button.Size = UDim2.fromOffset(78, 44)
 			end
 		end,
 	}

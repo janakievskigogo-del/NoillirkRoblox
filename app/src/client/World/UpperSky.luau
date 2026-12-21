@@ -2,6 +2,12 @@
 -- The upper sky above 8,000 m, drawn behind the scenery planes. Below 8,000 m it does nothing, so the
 -- approved Forest / Village / Sunset Mountain art is untouched. Everything is keyed in metres and
 -- crossfades over ~300 m, so colours never jump:
+<<<<<<< HEAD
+--   8,000 - 11,500 m  rose-amber afterglow thinning to twilight cobalt, wispy cirrus streaks
+--  11,500 - 15,000 m  deep indigo; the existing aurora ribbons fade in here and out again at 15 km
+--  15,000 m +         velvet space: layered starfield and soft nebulae (SceneArt's moon and ringed
+--                     planet already hang in this sky)
+=======
 --   8,000 - 10,000 m  rose-amber afterglow, wispy cirrus streaks (the last clouds: none above 10 km)
 --  10,000 m +         open space ambiance: pixel shooting stars gliding across the upper sky, small
 --                     asteroid clusters in slow background parallax, and translucent stardust bands
@@ -9,6 +15,7 @@
 --  11,500 - 15,000 m  deep indigo; the existing aurora ribbons fade in here and out again at 15 km
 --  15,000 m +         velvet space: the full layered starfield (SceneArt's moon and ringed planet
 --                     already hang in this sky)
+>>>>>>> 331a5066451e20b31837fdea9228af8f5cf91ecf
 -- Like Scenery, a pure function of (c, time) with pooled frames; properties are written on change only.
 
 local Screen = require(script.Parent.Parent.Screen)
@@ -16,8 +23,11 @@ local Bands = require(script.Parent.Bands)
 local SceneArt = require(script.Parent.SceneArt)
 
 local TRACK_PER_ART: number = SceneArt.TRACK_PER_ART
+<<<<<<< HEAD
+=======
 -- No cloud of any kind above this height (CloudStream.CLEAR_ABOVE); open space ambiance starts here.
 local CLEAR_ABOVE = 10000
+>>>>>>> 331a5066451e20b31837fdea9228af8f5cf91ecf
 
 local UpperSky = {}
 
@@ -123,6 +133,23 @@ function UpperSky.create(parent: Frame, baseTop: Color3, baseBottom: Color3)
 		end
 	end
 
+<<<<<<< HEAD
+	-- Cirrus: long one-pixel wisps that warm with the afterglow, then cool to pale lavender.
+	local cirrus: { Dot } = {}
+	for i = 1, 12 do
+		cirrus[i] = dot("Cirrus", "#F6D6DA", 2)
+	end
+	local warmWisp, coolWisp = Color3.fromHex("#FBDCD6"), Color3.fromHex("#C9D3F6")
+
+	-- Nebulae: each a stack of faint nested ellipses, so the glow steps softly toward its core.
+	local NEBULA = { "#7A3FA0", "#2F6FA8", "#A0407A" }
+	local NEBULA_STEPS = { 1, 0.78, 0.56, 0.36 }
+	local nebulae: { { Dot } } = {}
+	for i = 1, #NEBULA do
+		nebulae[i] = {}
+		for j = 1, #NEBULA_STEPS do
+			nebulae[i][j] = dot("Nebula", NEBULA[i], 1, true)
+=======
 	-- One pool of twelve one-pixel streaks: long cirrus wisps up to 10 km (warming with the afterglow, then
 	-- cooling to pale lavender), and above it three pixel shooting stars of four pieces each (a head and a
 	-- three-step tail). The two never show at the same height.
@@ -206,6 +233,7 @@ function UpperSky.create(parent: Frame, baseTop: Color3, baseBottom: Color3)
 				shade.Parent = d.frame
 			end
 			rocks[i][j] = d
+>>>>>>> 331a5066451e20b31837fdea9228af8f5cf91ecf
 		end
 	end
 
@@ -240,6 +268,24 @@ function UpperSky.create(parent: Frame, baseTop: Color3, baseBottom: Color3)
 			return
 		end
 
+<<<<<<< HEAD
+		-- Cirrus streaks, 8.0 - 11.5 km.
+		local wisps = ramp(c, 8000, 8300) * (1 - ramp(c, 11200, 11500))
+		local warmth = ramp(c, 8600, 9600) * (1 - ramp(c, 10000, 11200))
+		local wispColor = coolWisp:Lerp(warmWisp, warmth)
+		for i, d in cirrus do
+			local bx, by = seed(i, 21), seed(i, 22)
+			local span = height + 40
+			local y = (by * span + (c - UpperSky.START) * 0.5 * k) % span - 20
+			local edge = math.min(1, (y + 20) / 60, (span - 20 - y) / 60)
+			local x = ((bx + t * 0.003 * (1 + bx)) % 1.4 - 0.2) * width
+			local alpha = if wisps > 0 then wisps * math.max(0, edge) * (0.18 + 0.2 * seed(i, 23)) else 0
+			if d.color ~= wispColor and alpha > 0 then
+				d.color = wispColor
+				d.frame.BackgroundColor3 = wispColor
+			end
+			place(d, x, y, alpha, (30 + 90 * seed(i, 24)) * k, k)
+=======
 		-- Cirrus streaks, 8.0 - 10.0 km: thinned out completely by 10,000 m.
 		local open = c >= at(CLEAR_ABOVE)
 		local ambiance = ramp(c, CLEAR_ABOVE, CLEAR_ABOVE + 500)
@@ -291,10 +337,21 @@ function UpperSky.create(parent: Frame, baseTop: Color3, baseBottom: Color3)
 					end
 				end
 			end
+>>>>>>> 331a5066451e20b31837fdea9228af8f5cf91ecf
 		end
 
 		local space = ramp(c, 15000, 15300)
 		local depth = c - at(15000)
+<<<<<<< HEAD
+
+		for i, stack in nebulae do
+			local x = width * (0.18 + (i - 1) * 0.32 + 0.04 * math.sin(t * 0.02 + i))
+			local y = height * (0.22 + 0.18 * seed(i, 31)) - depth * 0.01 * k
+			local w, h = width * (0.42 + 0.12 * seed(i, 32)), height * (0.22 + 0.1 * seed(i, 33))
+			for j, d in stack do
+				local scale = NEBULA_STEPS[j]
+				place(d, x, y, space * 0.045, w * scale, h * scale)
+=======
 		local beyond = c - at(CLEAR_ABOVE)
 
 		-- Stardust bands: very far, so they barely move with the climb; they breathe softly and wrap round.
@@ -340,6 +397,7 @@ function UpperSky.create(parent: Frame, baseTop: Color3, baseBottom: Color3)
 					rock[3] * k,
 					rock[4] * k
 				)
+>>>>>>> 331a5066451e20b31837fdea9228af8f5cf91ecf
 			end
 		end
 
@@ -350,9 +408,13 @@ function UpperSky.create(parent: Frame, baseTop: Color3, baseBottom: Color3)
 			local y = (by * height + depth * PARALLAX[layer] * k) % height
 			local glow = 0.45 + 0.55 * math.sin(t * (0.8 + bx * 2.2) + i * 1.7) ^ 2
 			local size = if layer == 3 and i % 4 == 0 then 2 * k else k
+<<<<<<< HEAD
+			place(d, width * bx, y, space * glow * (0.5 + 0.25 * layer), size, size)
+=======
 			-- A faint share of the starfield comes out with open space at 10 km; all of it from 15 km.
 			local starry = math.max(space, ambiance * 0.45)
 			place(d, width * bx, y, starry * glow * (0.5 + 0.25 * layer), size, size)
+>>>>>>> 331a5066451e20b31837fdea9228af8f5cf91ecf
 		end
 
 	end

@@ -3,7 +3,6 @@
 -- that shows the selected item (mascots with an IDLE | CLIMB showcase, emotes performed by your mascot in
 -- a big speech bubble), a right-hand detail panel, and a bottom shelf of filter tabs and item cards.
 
-local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local TextService = game:GetService("TextService")
@@ -44,10 +43,9 @@ local STILL_SECONDS = 1.5
 
 -- The card shelf: the filter tabs, then the card strip, whose top pad leaves room for the crowns on the
 -- wanted pets' cards (CardArt.CROWN_ROOM). The strip's 4 px scroll bar sits under the cards.
-local STRIP_TOP = 48
+local STRIP_TOP = 56
 local CARD_HEIGHT = 96
 local STRIP_HEIGHT = CardArt.CROWN_ROOM + CARD_HEIGHT + 2 + 4
-local SHELF_HEIGHT = STRIP_TOP + STRIP_HEIGHT + 4
 local SCROLL_EASE = TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
 -- Same easing as the round's flight alpha and the world's air-rush envelope.
@@ -399,18 +397,21 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		MaxTextSize = 15,
 	})
 
+	Screen.singleLine(balance)
+
 	-- Centre stage.
 	local stage = Screen.frame(holder, { Name = "Stage", ClipsDescendants = true, ZIndex = 2 })
-	local sky = SkyTakeover.create(holder, 1, stage)
+	local backdrop = Screen.backdrop(holder, Theme.PanelDeep, 1)
+	local sky = SkyTakeover.create(backdrop, 1, stage)
 	-- The gameplay Jet Stream cloud stream, behind the speed lines and the mascot (sibling order).
 	local stageClouds = CloudStream.create(stage, 1)
 	local spectacle = Screen.frame(stage, { Name = "Spectacle", Size = UDim2.fromScale(1, 1) })
 	local showcase = Screen.frame(stage, { Name = "Showcase", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
 	local controls = Screen.frame(stage, { Name = "Controls", AnchorPoint = Vector2.new(0.5, 1), ZIndex = 3 })
-	local idleButton = Screen.button(controls, "IDLE", function() end, { Size = UDim2.new(0.5, -3, 1, 0) })
+	local idleButton = Screen.button(controls, "IDLE", function() end, { Size = UDim2.new(0.5, -4, 1, 0) })
 	local climbButton = Screen.button(controls, "CLIMB", function() end, {
-		Position = UDim2.new(0.5, 3, 0, 0),
-		Size = UDim2.new(0.5, -3, 1, 0),
+		Position = UDim2.new(0.5, 4, 0, 0),
+		Size = UDim2.new(0.5, -4, 1, 0),
 	})
 	local playButton = Screen.button(
 		controls,
@@ -432,7 +433,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	panelGradient.Color = PRISMATIC_COLORS
 	panelGradient.Enabled = false
 	panelGradient.Parent = panelAccent
-	Screen.stack(panelScroll, 14, 14)
+	local detailsList = Screen.stack(panelScroll, 14, 14)
 	local panelPadding = panelScroll:FindFirstChildOfClass("UIPadding") :: UIPadding
 
 	-- Rarity pill and name.
@@ -485,30 +486,74 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	local extraGroup = panelGroup(panelScroll, "ExtraInfo", 5, 6)
 	local extraTitle =
 		panelText(extraGroup, 1, { Name = "ExtraTitle", Font = Theme.Mono, TextColor3 = Theme.LobbyCyan })
-	local extra = Screen.frame(extraGroup, { Name = "Extra", LayoutOrder = 2, Size = UDim2.new(1, 0, 0, 0) })
+	local extra = Screen.frame(extraGroup, { Name = "Extra", LayoutOrder = 2, Size = UDim2.fromScale(1, 0) })
 
 	local nameSizes = { largest = 24, smallest = 16 }
 	local contentWidth = 200
 	local function fitName()
-		nameLabel.TextSize =
-			fittedSize(nameLabel.Text, Theme.Title, nameSizes.largest, nameSizes.smallest, contentWidth)
+		nameLabel.TextSize = fittedSize(
+			nameLabel.Text,
+			Theme.Title,
+			nameSizes.largest,
+			nameSizes.smallest,
+			contentWidth + nameLabel.Size.X.Offset
+		)
 	end
 	local function fitAction()
 		actionButton.TextSize =
 			fittedSize(actionButton.Text, Theme.Title, 16, 11, contentWidth - 2 * actionPad)
 	end
 	-- Text sizes and padding for the panel's width (200-320 px): roomy on desktop, one step down on phones.
-	local function fitPanel(width: number)
-		local compact = width < 260
-		local pad = if compact then 12 else 16
+	local headerLayout = assert(header:FindFirstChildOfClass("UIListLayout"))
+	local perkLayout = assert(perkGroup:FindFirstChildOfClass("UIListLayout"))
+	local extraLayout = assert(extraGroup:FindFirstChildOfClass("UIListLayout"))
+	local roomScale = 1
+	local inlineRoom = false
+	local function fitRoom()
+		local preview = extra:FindFirstChild("RoomPreview")
+		local beside = inlineRoom and preview ~= nil
+		extraLayout.FillDirection = if beside
+			then Enum.FillDirection.Horizontal
+			else Enum.FillDirection.Vertical
+		extraTitle.Size = if beside then UDim2.fromOffset(72, 16) else UDim2.fromScale(1, 0)
+		extraTitle.TextYAlignment = if beside then Enum.TextYAlignment.Center else Enum.TextYAlignment.Top
+		extraLayout.VerticalAlignment = if beside
+			then Enum.VerticalAlignment.Center
+			else Enum.VerticalAlignment.Top
+		if preview and preview:IsA("Frame") then
+			local scale = assert(preview:FindFirstChildOfClass("UIScale"))
+			scale.Scale = roomScale
+			preview.Size = UDim2.new(1 / roomScale, 0, 0, 48)
+			extra.Size = UDim2.new(1, if beside then -78 else 0, 0, math.ceil(48 * roomScale) + 2)
+		end
+	end
+	local function fitPanel(width: number, height: number)
+		local density = math.clamp((height - 175) / 155, 0, 1)
+		local compact = density < 0.8
+		local pad = math.round(7 + density * 9)
+		inlineRoom = height < 198
+		local tight = height < 170
+		detailsList.Padding = UDim.new(0, if tight then 1 else math.round(3 + 11 * density))
+		perkLayout.Padding = UDim.new(0, math.round(1 + 3 * density))
+		extraLayout.Padding = UDim.new(0, math.round(1 + 5 * density))
+		headerLayout.FillDirection = if compact
+			then Enum.FillDirection.Horizontal
+			else Enum.FillDirection.Vertical
+		headerLayout.VerticalAlignment = if compact
+			then Enum.VerticalAlignment.Center
+			else Enum.VerticalAlignment.Top
+		nameLabel.Size = UDim2.new(1, if compact then -110 else 0, 0, 0)
+		roomScale = if tight then 0.56 else 0.7 + 0.3 * density
+		fitRoom()
 		panelPadding.PaddingLeft, panelPadding.PaddingRight = UDim.new(0, pad), UDim.new(0, pad)
-		panelPadding.PaddingTop, panelPadding.PaddingBottom = UDim.new(0, pad + 2), UDim.new(0, pad)
+		panelPadding.PaddingTop, panelPadding.PaddingBottom =
+			UDim.new(0, if tight then 4 else pad + 2), UDim.new(0, if tight then 2 else pad)
 		contentWidth = width - 2 * pad
-		nameSizes.largest, nameSizes.smallest = if compact then 20 else 24, if compact then 14 else 16
+		nameSizes.largest, nameSizes.smallest = math.round(16 + 8 * density), if compact then 12 else 16
 		rarityLabel.TextSize = if compact then 11 else 12
 		blurbLabel.TextSize = if compact then 13 else 15
 		perkTitle.TextSize = if compact then 14 else 16
-		perkLabel.TextSize = if compact then 13 else 15
+		perkLabel.TextSize = if height < 190 then 12 elseif compact then 13 else 15
 		need.TextSize = if compact then 11 else 12
 		extraTitle.TextSize = if compact then 11 else 12
 		fitName()
@@ -521,12 +566,13 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		BackgroundColor3 = Theme.LobbyNavy,
 		ZIndex = hudZ,
 	}, Theme.PromptEdge)
-	local tabs = Screen.frame(shelf, { Position = UDim2.fromOffset(8, 6), Size = UDim2.new(1, -16, 0, 44) })
+	local tabs = Screen.horizontal(shelf, UDim2.new(1, -12, 0, 52), UDim2.fromOffset(6, 2))
+	local stripSlot = Screen.frame(shelf, { Name = "CardWindow" })
+	local stripScale: UIScale = Ui.make("UIScale", { Parent = stripSlot })
 	local strip = Ui.make("ScrollingFrame", {
 		Name = "Strip",
-		Parent = shelf,
-		Position = UDim2.fromOffset(58, STRIP_TOP),
-		Size = UDim2.new(1, -116, 0, STRIP_HEIGHT),
+		Parent = stripSlot,
+		Size = UDim2.fromScale(1, 1),
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		CanvasSize = UDim2.fromOffset(0, 0),
@@ -575,8 +621,9 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		scrollTween = tween
 		tween:Play()
 	end
+	local arrows: { [number]: TextButton } = {}
 	for _, side in { -1, 1 } do
-		Screen.button(shelf, if side < 0 then "<" else ">", function()
+		arrows[side] = Screen.button(shelf, if side < 0 then "<" else ">", function()
 			scrollBy(side * math.max(98, strip.AbsoluteWindowSize.X * 0.8))
 		end, {
 			Name = if side < 0 then "ScrollLeft" else "ScrollRight",
@@ -781,11 +828,20 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		end
 		extra.Size = UDim2.fromScale(1, 0)
 		extraTitle.Text = ""
+		fitRoom()
 		extraGroup.Visible = item.kind == "Mascot" or (item.kind == "Emote" and profile ~= nil)
 		if item.kind == "Mascot" then
 			extraTitle.Text = "IN A ROOM"
 			extra.Size = UDim2.new(1, 0, 0, 52)
-			Banner.create(extra, item.id, Players.LocalPlayer.DisplayName, { Size = UDim2.new(1, 0, 0, 48) })
+			local preview = Screen.frame(extra, { Name = "RoomPreview" })
+			Ui.make("UIScale", { Parent = preview })
+			Banner.create(
+				preview,
+				item.id,
+				Players.LocalPlayer.DisplayName,
+				{ Size = UDim2.new(1, 0, 0, 48) }
+			)
+			fitRoom()
 		elseif item.kind == "Emote" and profile then
 			local bar = profile.emoteBar or {}
 			extraTitle.Text = `QUICK BAR · {#bar} OF {Config.EmoteBarSize}`
@@ -826,6 +882,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	end
 
 	local function refreshPanel()
+		panelScroll.CanvasPosition = Vector2.zero
 		local item = selected
 		panel.Visible = item ~= nil
 		if not item then
@@ -1084,7 +1141,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 			Shop.select(nextSelection :: Item)
 		end
 		-- A window's worth of cards, plus one half in view at the edge.
-		local window = math.max(4, math.ceil(strip.AbsoluteWindowSize.X / (92 + 6)) + 1)
+		local window = math.max(4, math.ceil(strip.AbsoluteWindowSize.X / (stripScale.Scale * (92 + 6))) + 1)
 		local nextCards: { [string]: ShelfCard } = {}
 		local nextGradients: { UIGradient } = {}
 		local swapped = false
@@ -1186,75 +1243,110 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	end
 
 	local function layoutTabs()
-		local gap = 6
+		local gap = 8
 		local width = math.floor((tabs.AbsoluteSize.X - (#FILTERS - 1) * gap) / #FILTERS)
-		width = math.clamp(width, Theme.MinTouch, 96)
+		width = math.clamp(width, 90, 96)
 		for i, name in FILTERS do
 			local button = tabButtons[name]
-			button.Size = UDim2.fromOffset(width, 40)
-			button.Position = UDim2.fromOffset((i - 1) * (width + gap), 0)
+			button.Size = UDim2.fromOffset(width, 44)
+			button.Position = UDim2.fromOffset(2 + (i - 1) * (width + gap), 3)
 		end
 	end
 	tabs:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutTabs)
 	layoutTabs()
 
-	local function layout()
-		local size = holder.AbsoluteSize
-		if size.X <= 0 then
-			return
-		end
-		local topLeft, bottomRight = GuiService:GetGuiInset()
-		local top = math.max(topLeft.Y, 60) + 8
-		local narrow = size.X < 640
-		local left, right = math.max(12, topLeft.X), math.max(12, bottomRight.X)
-		local pillWidth = if narrow then 130 else 170
-		back.Position = UDim2.fromOffset(left, top)
-		title.Position = UDim2.new(0.5, 0, 0, top - 2)
-		pill.Size = UDim2.fromOffset(pillWidth, 40)
-		pill.Position = UDim2.new(1, -right, 0, top + 2)
-		-- The callout sits under SHOP between BACK and the Feathers pill; narrow screens have no room
-		-- there, so it drops below that row and spans the width.
-		local calloutWidth = if narrow
-			then size.X - left - right
-			else math.min(380, size.X - 2 * (math.max(left + 104, right + pillWidth) + 12))
-		subtitle.Size = UDim2.fromOffset(math.max(0, calloutWidth), 20)
-		subtitle.TextSize = fittedSize(FEATHER_RATE, Theme.Title, 16, 9, calloutWidth - 4)
-		subtitle.Position =
-			UDim2.new(0.5, if narrow then (left - right) / 2 else 0, 0, if narrow then top + 48 else top + 31)
-		subtitle.Visible = not focused
-		local shelfHeight = SHELF_HEIGHT
-		shelf.Size = UDim2.new(1, -24, 0, shelfHeight)
-		shelf.Position = UDim2.new(0.5, 0, 1, -8)
-		local bodyTop = top + (if narrow then 74 else 54)
-		local bodyHeight = size.Y - bodyTop - shelfHeight - 16
-		local panelWidth = math.clamp(size.X * 0.34, 200, 320)
-		panel.Position = UDim2.new(1, -12 - panelWidth, 0, bodyTop)
-		panel.Size = UDim2.fromOffset(panelWidth, bodyHeight)
-		fitPanel(panelWidth)
-		local stageWidth = size.X - panelWidth - 36
-		normalStageSize = Vector2.new(stageWidth, bodyHeight)
-		-- Stage mode spans the whole screen (so its centre is the screen centre and the backdrop and clouds
-		-- start flush at the straight top edge); the mascot keeps its screen height via stageTopShift.
+	local bounds = Vector2.zero
+	local stageInset, stageTop = 0, 0
+	local function placeStage()
 		local u = focusBlend * focusBlend * (3 - 2 * focusBlend)
-		local x = 12 * (1 - u)
-		local y = math.round(bodyTop * (1 - u))
-		local width = stageWidth + (size.X - stageWidth) * u
-		local height = bodyHeight + (size.Y - bodyHeight) * u
-		stageTopShift = bodyTop - y
-		stage.Position = UDim2.fromOffset(math.round(x), y)
-		stage.Size = UDim2.fromOffset(math.round(width), math.round(height))
-		controls.Position = UDim2.new(0.5, 0, 1, -4)
-		controls.Size = UDim2.fromOffset(math.min(186, math.max(0, stageWidth - 8)), 44)
+		local y = math.round(stageTop * (1 - u))
+		local size = normalStageSize:Lerp(bounds, u)
+		stageTopShift = stageTop - y
+		stage.Position = UDim2.fromOffset(math.round(stageInset * (1 - u)), y)
+		stage.Size = UDim2.fromOffset(math.round(size.X), math.round(size.Y))
 	end
-	relayout = layout
-	holder:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
-	local insetConnection = GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(layout)
-	layout()
+
+	-- The topbar is in device coordinates. The shop itself starts below it.
+	-- Scale only the card window, keeping tabs, arrows and stage controls at touch size.
+	local function layout(metrics: Screen.Metrics)
+		local width, height = metrics.width, metrics.height
+		local margin = metrics.padding
+		local factor = math.clamp((height - 310) / 285, 0, 1)
+		local inline = (height < 465 or game:GetService("UserInputService").TouchEnabled)
+			and metrics.free >= 278
+		local backW = if inline then 78 else 104
+		local pillW = if inline then math.clamp(width * 0.136, 96, 116) else 170
+		local lineY = if inline then metrics.barY - metrics.top else 8
+		local start = if inline then metrics.barStart else margin
+		local finish = if inline then metrics.gearX - 8 else width - margin
+		back.Position = if inline then UDim2.fromOffset(margin, 0) else UDim2.fromOffset(start, lineY)
+		for _, b in { back, idleButton, climbButton, actionButton } do
+			Screen.slim(b, inline, if b == actionButton then 9 else 7)
+		end
+		for _, b in tabButtons do
+			Screen.slim(b, inline, 7)
+		end
+		for _, b in arrows do
+			Screen.slim(b, inline, 6)
+		end
+		back.Size = UDim2.fromOffset(backW, 44)
+		pill.Size = UDim2.fromOffset(pillW, if inline then 30 else 40)
+		pill.Position = UDim2.fromOffset(finish, lineY + (if inline then 7 else 2))
+		local mid = if inline
+			then math.clamp(width / 2, start + 86, math.max(start + 86, finish - pillW - 86))
+			else width / 2
+		local room =
+			math.max(0, 2 * math.min(mid - start - (if inline then 0 else backW), finish - pillW - mid) - 16)
+		local captionH = if inline then 21 else 34
+		title.Size = UDim2.fromOffset(math.min(300, room), captionH)
+		title.Position = UDim2.fromOffset(mid, lineY - (if inline then 0 else 2))
+		local calloutWidth = math.min(380, room)
+		subtitle.Size = UDim2.fromOffset(calloutWidth, 20)
+		subtitle.TextSize = fittedSize(FEATHER_RATE, Theme.Title, 16, 9, math.max(1, calloutWidth - 4))
+		subtitle.Position = UDim2.fromOffset(mid, lineY + captionH - 3)
+		subtitle.Visible = not focused and room >= 140
+		backdrop.BackgroundTransparency = 0.92 + 0.08 * factor
+
+		local scale = math.clamp(0.58 + (height - 310) * 0.0016, 0.5, 1)
+		local stripTop = math.round(46 + (STRIP_TOP - 46) * factor)
+		local shelfH = stripTop + math.ceil(STRIP_HEIGHT * scale) + 4
+		local bottom = math.round(6 + 4 * factor)
+		shelf.Size = UDim2.new(1, -2 * margin, 0, shelfH)
+		shelf.Position = UDim2.new(0.5, 0, 1, -bottom)
+		stripScale.Scale = scale
+		stripSlot.Position = UDim2.fromOffset(60, stripTop)
+		stripSlot.Size = UDim2.fromOffset(math.max(1, width - 2 * margin - 120) / scale, STRIP_HEIGHT)
+		for side, arrow in arrows do
+			arrow.Position = UDim2.new(
+				if side < 0 then 0 else 1,
+				-side * 8,
+				0,
+				stripTop + (CardArt.CROWN_ROOM + CARD_HEIGHT / 2) * scale
+			)
+			arrow.Size = UDim2.fromOffset(44, math.max(44, math.floor(88 * scale)))
+		end
+		stageTop = if inline then 2 else 64
+		stageInset = margin
+		local panelW = math.clamp(math.round(width * (0.44 - 0.1 * factor)), 248, 320)
+		local bodyH = math.max(1, height - stageTop - bottom - shelfH - margin)
+		panel.Position = UDim2.new(1, -margin - panelW, 0, stageTop)
+		panel.Size = UDim2.fromOffset(panelW, bodyH)
+		fitPanel(panelW, bodyH)
+		normalStageSize = Vector2.new(width - panelW - 3 * margin, bodyH)
+		bounds = Vector2.new(width, height)
+		controls.Position = UDim2.new(0.5, 0, 1, -4)
+		controls.Size = UDim2.fromOffset(math.min(if inline then 148 else 186, normalStageSize.X - 8), 44)
+		placeStage()
+	end
+	Shop.resize = layout
+	relayout = function()
+		subtitle.Visible = not focused and subtitle.Size.X.Offset >= 140
+		placeStage()
+	end
 
 	-- One frame loop, only while the shop is open.
 	local frameConnection: RBXScriptConnection? = nil
 	holder.Destroying:Once(function()
-		insetConnection:Disconnect()
 		clearStage()
 		sky.destroy()
 		if frameConnection then
@@ -1291,7 +1383,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 				focusBlend = if Screen.reduceMotion or math.abs(focusTarget - focusBlend) < 0.01
 					then focusTarget
 					else focusBlend + (focusTarget - focusBlend) * (1 - math.exp(-dt * 12))
-				layout()
+				placeStage()
 			end
 			local stageSize = stage.AbsoluteSize
 			if stageMascot then
@@ -1444,6 +1536,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	end
 end
 
+Shop.resize = function(_metrics: Screen.Metrics) end
 Shop.currentAction = nil :: (() -> ())?
 Shop.select = function(_item: Item) end
 Shop.renderShelf = function(_preserveSelection: boolean?) end

@@ -436,6 +436,19 @@ local Config = {
 			motif = "ripples",
 			vip = false,
 		},
+		-- The Phoenix opens the Sky High tier.
+		{
+			id = "Phoenix",
+			flight = "winged",
+			name = "Phoenix",
+			rarity = "SKY HIGH",
+			price = PRESTIGE_PRICE.Phoenix,
+			color = Color3.fromHex("#F06A2A"),
+			trail = { Color3.fromHex("#FFD15A"), Color3.fromHex("#FF4D8D") },
+			blurb = "Rises out of every wrong answer brighter than before.",
+			motif = "flames",
+			vip = false,
+		},
 		{
 			id = "SkyWhale",
 			flight = "hovering",
@@ -471,18 +484,6 @@ local Config = {
 			trail = { Color3.fromHex("#8FF7FF"), Color3.fromHex("#FFD477") },
 			blurb = "Its star-shaped tail lights up every leap.",
 			motif = "stars",
-			vip = false,
-		},
-		{
-			id = "Phoenix",
-			flight = "winged",
-			name = "Phoenix",
-			rarity = "SKY HIGH",
-			price = PRESTIGE_PRICE.Phoenix,
-			color = Color3.fromHex("#F06A2A"),
-			trail = { Color3.fromHex("#FFD15A"), Color3.fromHex("#FF4D8D") },
-			blurb = "Rises out of every wrong answer brighter than before.",
-			motif = "flames",
 			vip = false,
 		},
 		{

@@ -31,12 +31,12 @@ local WIDE_ART: { [string]: Rect } = {
 	Albatross = Rect.new(-108, -40, 108, 91),
 	GoldenEagle = Rect.new(-82, -90, 70, 62),
 	Axolotl = Rect.new(-46, -80, 46, 46),
-	Phoenix = Rect.new(-159, -147, 159, 148),
+	Phoenix = Rect.new(-187, -190, 177, 205),
 }
 -- Stage-local extents across both poses, including the attached wakes and lure effects.
 local SHOWCASE_ART: { [string]: Rect } = {
 	Albatross = Rect.new(-140, -42, 114, 174),
-	Phoenix = Rect.new(-159, -147, 159, 148),
+	Phoenix = Rect.new(-187, -190, 177, 205),
 	AstralSovereign = Rect.new(-116, -128, 94, 86),
 	BoneDragon = Rect.new(-78, -84, 120, 60),
 	NoillirkPrime = Rect.new(-128, -148, 111, 85),
@@ -50,9 +50,10 @@ local SHOWCASE_ART: { [string]: Rect } = {
 local HOME_IDLE_ART: { [string]: Rect } = {
 	AstralSovereign = Rect.new(-117, -89, 82, 73),
 	NoillirkPrime = Rect.new(-96, -117, 102, 69),
+	Phoenix = Rect.new(-160, -138, 170, 157),
 }
 local ROYAL_IDLE_ART: { [string]: Rect } = {
-	Phoenix = Rect.new(-116, -132, 116, 132),
+	Phoenix = Rect.new(-148, -130, 156, 144),
 	AstralSovereign = Rect.new(-102, -75, 73, 63),
 	NoillirkPrime = Rect.new(-81, -96, 81, 57),
 	TungTungSahur = Rect.new(-23, -58, 36, 55),
@@ -233,6 +234,7 @@ function Mascot.create(parent: Instance)
 		end
 	end
 	local tilt = 0
+	local phoenixBank = 0 -- Phoenix: -1..1 share of its lean given to banking into the drift
 	local crowned = false
 	local burstX, burstY = 0, -66
 	local poppedBalloon = 0
@@ -289,7 +291,7 @@ function Mascot.create(parent: Instance)
 			root:Destroy()
 		end,
 		cancelFlight = function()
-			lastClimb, tilt, driftX, driftVel, aim, weave = 0, 0, 0, 0, 0, 0
+			lastClimb, tilt, driftX, driftVel, aim, weave, phoenixBank = 0, 0, 0, 0, 0, 0, 0
 			faceTo(1)
 			local easePrime = profileMascot == "NoillirkPrime" and not Screen.reduceMotion
 			if not easePrime then
@@ -613,6 +615,18 @@ function Mascot.create(parent: Instance)
 				body.Rotation += aim + tilt * weave
 				body:SetAttribute("Facing", facing)
 				body:SetAttribute("Pitch", aim)
+			end
+			-- The Phoenix climbs nose-up in place of the generic lean: 12 degrees on a slow climb, 15 on a full one (the
+			-- Shop's CLIMB), riding the shared 4 degree sway. In a run (the Shop never calls drift) it banks up to 15
+			-- degrees into its S-curve instead, passing through upright as the drift turns.
+			if profileMascot == "Phoenix" then
+				local drifting = previewClimb == nil and lastClimb > 0.07 and os.clock() - driftAt < 0.5
+				local target = if drifting then math.clamp(driftVel / 320, -1, 1) else 0
+				phoenixBank += (target - phoenixBank) * (1 - math.exp(-math.clamp(dt, 0, 1 / 15) * 5))
+				local eased = tilt / 9 -- tilt eases toward 9 x lastClimb, which runs 0.45-1 while climbing
+				local pitch = (12 + 3 * math.clamp((eased - 0.45) / 0.55, 0, 1))
+					* math.clamp(eased / 0.45, 0, 1)
+				body.Rotation += tilt - pitch * (1 - math.abs(phoenixBank)) + 15 * phoenixBank
 			end
 			MascotSpectacle.poseBody(parent)
 			local remaining = spectacle.remainingParticleBudget()

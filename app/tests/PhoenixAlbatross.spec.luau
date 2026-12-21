@@ -137,31 +137,6 @@ end
 assert(Catalog.mascot("Albatross").name == "ALBATROSS")
 assert(Catalog.mascot("Albatross").rarity == "JET STREAM")
 
-local function checkTail(plumes)
-	for _, plume in plumes do
-		local count = #plume:GetChildren()
-		assert(count >= 6 and count <= 10, "Every tail flame has six to ten linked segments")
-		local endpoint
-		for i = 1, count do
-			local strip = assert(plume:FindFirstChild("Ribbon" .. i))
-			local point = Vector2.new(strip.Position.X.Offset, strip.Position.Y.Offset)
-			local angle = math.rad(strip.Rotation)
-			local axis = Vector2.new(math.cos(angle), math.sin(angle))
-			local width = strip.Size.Y.Offset
-			local extension = if i == count then 1 else width * 0.5
-			local span = (strip.Size.X.Offset - extension) * 0.5
-			local keys = assert(strip:FindFirstChildOfClass("UIGradient")).Color.Keypoints
-			local seam = (point - axis * span - (endpoint or Vector2.zero)).Magnitude
-			assert(seam < 2.5, "Tail segments overlap after the GUI rounds their offsets")
-			assert(
-				keys[1].Value == roblox.Color3.fromHex("#3A0A06")
-					and math.abs(width * keys[3].Time - 1) < 0.001
-			)
-			endpoint = point + axis * span
-		end
-	end
-end
-
 local reference = roblox.Instance.new("Frame")
 local function artCorners(body: Frame, model: Frame, check: (Vector2) -> ())
 	for _, strip in model:GetDescendants() do
@@ -180,36 +155,132 @@ do
 	local build = load(node("src/client/Mascots/Phoenix"))
 	local model, animate = build(host)
 	local twin, replay = build(host)
-	local head = model.Head
-	local lastAngle, lastStart, starts = 0, 0, 0
-	local moving = false
-	for i = 1, 260 do
-		animate(0.05, "idle")
-		replay(0.05, "idle")
-		assert(
-			head.Rotation == twin.Head.Rotation and head.Position == twin.Head.Position,
-			"Glances are seeded"
-		)
-		local delta = math.abs(head.Rotation - lastAngle)
-		assert(delta < 6 and math.abs(head.Rotation) <= 12, "The head eases to a bounded glance")
-		assert(math.abs(head.Position.X.Offset + 3) <= 4)
-		if delta > 0.00001 and not moving then
-			local interval = i * 0.05 - lastStart
-			assert(interval >= 1.44 and interval <= 4.06, "Phoenix glances every 1.5–4 seconds")
-			lastStart, starts = i * 0.05, starts + 1
+	local frames = 1
+	for _, item in model:GetDescendants() do
+		if item:IsA("GuiObject") then
+			frames += 1
 		end
-		moving, lastAngle = delta > 0.00001, head.Rotation
 	end
-	assert(starts >= 3)
-	for _, particle in named(model, "IdleEmber") do
-		assert(particle.Visible)
+	assert(frames < 160, `The Phoenix rig draws both poses in under 160 GUI frames ({frames})`)
+	local zoom = model:FindFirstChildOfClass("UIScale")
+	local head, lid = model.Head, model.Head.EyeBlinkOverlay
+	local leftWing, rightWing = model.LeftWing, model.RightWing
+	local leftTip, rightTip = leftWing.LeftWingtip, rightWing.RightWingtip
+	local plumes = { model.TailPlume1, model.TailPlume2, model.TailPlume3 }
+	assert(lid.ZIndex > 2 and not lid.Visible, "The blink lid sits above the eye, open at rest")
+	local function embers(): number
+		local lit = 0
+		for _, child in model:GetChildren() do
+			if child.Name == "Ember" and child.Visible then
+				lit += 1
+				assert(child.Size == UDim2.fromOffset(3, 3), "Embers are single square art cells")
+			end
+		end
+		return lit
 	end
-	assert(#named(model, "IdleEmber") == 4 and #named(model, "TailEyespot") == 3)
+	local function still(): string
+		local parts = {}
+		for _, item in model:GetDescendants() do
+			if item:IsA("GuiObject") and item.Visible then
+				table.insert(
+					parts,
+					item:GetFullName() .. tostring(item.Position) .. tostring(item.Size) .. item.Rotation
+				)
+			end
+		end
+		table.sort(parts)
+		return table.concat(parts, "|")
+	end
 	animate(0, "idle")
-	assert(head.Rotation == 0 and head.Position == UDim2.fromOffset(-3, -10))
-	for i = 1, 5 do
-		assert(model["FlameLick" .. i].Visible)
+	local idleStill = still()
+
+	-- IDLE hover: a 2.2 Hz mirrored beat from -16 to +14 degrees, the primaries trailing by 0.08 s, the
+	-- plumes swaying out of phase, and 4 degree head tilts, all seeded so twin rigs stay in step.
+	local minWing, maxWing, maxHead, maxPlume, maxEmbers = math.huge, -math.huge, 0, 0, 0
+	local sawPhase, crossings, lastWing = false, 0, nil
+	local closures, shutFrames, lastClose, shut = {}, 0, nil, false
+	for i = 1, 1800 do
+		animate(1 / 60, "idle")
+		replay(1 / 60, "idle")
+		assert(
+			head.Rotation == twin.Head.Rotation and lid.Visible == twin.Head.EyeBlinkOverlay.Visible,
+			"Glances and blinks are seeded"
+		)
+		assert(math.abs(leftWing.Rotation + rightWing.Rotation) < 1e-6, "The arm beat is mirrored")
+		assert(math.abs(leftTip.Rotation + rightTip.Rotation) < 1e-6, "The primaries are mirrored")
+		assert(zoom.Scale == 2, "The idle rig keeps its scale")
+		minWing, maxWing = math.min(minWing, leftWing.Rotation), math.max(maxWing, leftWing.Rotation)
+		maxHead = math.max(maxHead, math.abs(head.Rotation))
+		for _, plume in plumes do
+			maxPlume = math.max(maxPlume, math.abs(plume.Rotation))
+		end
+		sawPhase = sawPhase
+			or (plumes[1].Rotation ~= plumes[2].Rotation and plumes[2].Rotation ~= plumes[3].Rotation)
+		if lastWing and lastWing < 0 and leftWing.Rotation >= 0 then
+			crossings += 1
+		end
+		lastWing = leftWing.Rotation
+		maxEmbers = math.max(maxEmbers, embers())
+		if lid.Visible then
+			shutFrames += 1
+			if not shut then
+				table.insert(closures, i / 60)
+			end
+		end
+		shut = lid.Visible
 	end
+	assert(
+		minWing <= -15.5 and minWing >= -16.01 and maxWing >= 13.5 and maxWing <= 14.01,
+		"Idle wings beat -16..+14"
+	)
+	-- The arm crosses zero upward once per beat: about 2.2 beats a second over 30 seconds.
+	assert(crossings >= 63 and crossings <= 69, `The idle hover beats at 2.2 Hz ({crossings})`)
+	assert(maxHead >= 2 and maxHead <= 4.001, `Head micro-tilts stay within 4 degrees ({maxHead})`)
+	assert(sawPhase and maxPlume >= 9.5 and maxPlume <= 10.001, "Idle plumes sway 10 degrees out of phase")
+	assert(maxEmbers >= 1 and maxEmbers <= 8, "Idle embers drift from a pool of eight")
+	local doubles = 0
+	for k = 2, #closures do
+		local gap = closures[k] - closures[k - 1]
+		if gap < 1 then
+			doubles += 1
+			assert(gap >= 0.18 and gap <= 0.23, "A double blink reopens briefly")
+		else
+			assert(gap >= 2.48 and gap <= 4.53, `Blinks come every 2.5-4.5 s ({gap})`)
+		end
+	end
+	assert(#closures - doubles >= 7, "The Phoenix blinks through a 30 second hover")
+	local perClosure = shutFrames / #closures
+	assert(perClosure >= 6 and perClosure <= 7.5, `Each blink shuts for about 110 ms ({perClosure} frames)`)
+
+	-- CLIMB: the swap launches the body upward, then a faster high-V stroke from -22 to +28 degrees.
+	local lowest, minWing2, maxWing2, maxPlume2 = 0, math.huge, -math.huge, 0
+	for i = 1, 240 do
+		animate(1 / 60, "climb")
+		assert(zoom.Scale == 2, "CLIMB keeps 100% of the IDLE scale")
+		if i <= 30 then
+			lowest = math.min(lowest, model.Position.Y.Offset)
+		elseif i > 90 then
+			minWing2, maxWing2 = math.min(minWing2, leftWing.Rotation), math.max(maxWing2, leftWing.Rotation)
+			for _, plume in plumes do
+				maxPlume2 = math.max(maxPlume2, math.abs(plume.Rotation))
+			end
+		end
+		assert(math.abs(leftWing.Rotation + rightWing.Rotation) < 1e-6)
+		assert(embers() <= 8)
+	end
+	assert(lowest <= -10, `The climb launches with a snappy upward kick ({lowest})`)
+	assert(minWing2 <= -21 and maxWing2 >= 27 and maxWing2 <= 28.01, "Climb wings beat -22..+28")
+	assert(maxPlume2 >= 15 and maxPlume2 <= 16.5, `Climb plumes sway up to 16 degrees ({maxPlume2})`)
+
+	-- Still frames: stopping recycles every ember, opens the lid, squares the joints and redraws the art.
+	animate(0, "climb")
+	assert(embers() == 0 and not lid.Visible and leftWing.Rotation == 0 and head.Rotation == 0)
+	assert(model.Position == UDim2.fromOffset(0, 0) and model.Rotation == 0)
+	animate(0, "idle")
+	assert(still() == idleStill, "Stopping redraws the idle reference exactly")
+	animate(1 / 60, "cheer")
+	animate(0, "cheer")
+	assert(embers() == 0 and leftWing.Rotation == 0, "A frozen frame (Reduce Motion) holds the still pose")
 	host:Destroy()
 end
 
@@ -223,7 +294,10 @@ for _, id in { "Phoenix", "Albatross" } do
 	local width = card.Size.X.Offset * viewport.Size.X.Scale + viewport.Size.X.Offset
 	local height = viewport.Size.Y.Offset
 	assert(viewport.ClipsDescendants and viewport.Rotation == 0, id .. " clips to its tile's art area")
-	assert(left >= 0 and left + width <= card.Size.X.Offset and top >= 17 and top + height <= 62)
+	-- Pet cards centre a 58 px portrait between the tier line and the nameplate (Preview.PetTile).
+	local tile = Preview.PetTile
+	assert(left >= 0 and left + width <= card.Size.X.Offset and top == tile.top and height == tile.height)
+	assert(top >= 6 and top + height <= tile.plateTop - 2)
 
 	local root = assert(viewport:FindFirstChildWhichIsA("Frame"))
 	root.AbsolutePosition = Vector2.new(left, top)
@@ -259,8 +333,9 @@ for _, id in { "Phoenix", "Albatross" } do
 	local stageBody = stage.StageBody
 	local model = assert(stageBody:FindFirstChildWhichIsA("Frame"))
 	local left, right = model.LeftWing, model.RightWing
-	local leftOuter = assert(model:FindFirstChild("LeftWingOuter", true))
-	local rightOuter = assert(model:FindFirstChild("RightWingOuter", true))
+	local outer = if id == "Phoenix" then "Wingtip" else "WingOuter"
+	local leftOuter = assert(model:FindFirstChild("Left" .. outer, true))
+	local rightOuter = assert(model:FindFirstChild("Right" .. outer, true))
 	local back = assert(stage.SpectacleBack:FindFirstChildWhichIsA("Frame"))
 	local front = assert(stage.SpectacleFront:FindFirstChildWhichIsA("Frame"))
 	local function checkStage()
@@ -284,7 +359,7 @@ for _, id in { "Phoenix", "Albatross" } do
 	end
 	local plumes = {}
 	if id == "Phoenix" then
-		for i = 1, 7 do
+		for i = 1, 3 do
 			plumes[i] = assert(model:FindFirstChild("TailPlume" .. i))
 		end
 		local count = 0
@@ -293,8 +368,8 @@ for _, id in { "Phoenix", "Albatross" } do
 				count += 1
 			end
 		end
-		assert(count == 7, "Phoenix owns seven independently hinged tail flames")
-		checkTail(plumes)
+		assert(count == 3, "Phoenix owns three independently hinged ribbon plumes")
+		assert(not model:FindFirstChild("Balloon", true), "The Phoenix flies without balloons")
 	else
 		assert(left.Rotation == 0 and right.Rotation == 0, "Albatross begins in a horizontal glide")
 		assert(model.AviatorScarf and model.ScarfEnd1 and model.ScarfEnd2)
@@ -303,16 +378,11 @@ for _, id in { "Phoenix", "Albatross" } do
 		mascot.update(0, 1 / 60, i / 60, center, false)
 		assert(mascot.activeEffects() <= Kit.mascotLimit, id .. " idle stays within the mascot GUI budget")
 		checkStage()
-		if id == "Phoenix" then
-			checkTail(plumes)
-		end
 	end
 
 	mascot.setCount(4, false, 4)
 	local maxSweep, maxFx = 0, 0
 	local sawLag, sawRipple = false, false
-	local tailStrip = if id == "Phoenix" then model.TailPlume4.Ribbon4 else nil
-	local stripPos = if tailStrip then tailStrip.Position else nil
 	for i = 1, 125 do
 		local time = i / 60
 		mascot.update(65, 1 / 60, time, center, true, time, 1)
@@ -323,19 +393,16 @@ for _, id in { "Phoenix", "Albatross" } do
 		maxSweep = math.max(maxSweep, math.abs(right.Rotation))
 		sawLag = sawLag or math.abs(rightOuter.Rotation - right.Rotation) > 2
 		if id == "Phoenix" then
-			checkTail(plumes)
+			-- The rig sheds its own pooled square embers off the wingtips and plume tips.
 			local embers = 0
-			for _, frame in named(front, "PhoenixEmber") do
+			for _, frame in named(model, "Ember") do
 				if frame.Visible then
 					embers += 1
 				end
 			end
 			maxFx = math.max(maxFx, embers)
 			sawRipple = sawRipple
-				or (
-					tailStrip.Position ~= stripPos
-					and plumes[1].Ribbon3.Rotation ~= plumes[2].Ribbon3.Rotation
-				)
+				or (plumes[1].Rotation ~= plumes[2].Rotation and plumes[2].Rotation ~= plumes[3].Rotation)
 		else
 			assert(left.Rotation <= 0 and right.Rotation >= 0 and rightOuter.Rotation >= 0, "No upward V")
 			sawRipple = sawRipple or model.ScarfEnd1.Rotation ~= model.ScarfEnd2.Rotation
@@ -349,11 +416,11 @@ for _, id in { "Phoenix", "Albatross" } do
 	)
 
 	if id == "Phoenix" then
-		assert(
-			maxFx == 16 and maxFx <= Kit.particleLimit,
-			`Phoenix keeps the full sixteen-ember flight pool ({maxFx})`
-		)
-		assert(#back:GetChildren() == 0, "Phoenix spectacle does not overlay a second set of wings")
+		assert(maxFx >= 2 and maxFx <= 8, `Phoenix sheds embers from its pool of eight ({maxFx})`)
+		-- The spectacle's back layer holds only its falling ember sprites: plain squares, never a second set of wings.
+		for _, item in back:GetDescendants() do
+			assert(not item.Name:find("Wing") and (item:IsA("Frame") or item:IsA("UIScale")))
+		end
 	else
 		local build = load(node("src/client/Mascots/Albatross"))
 		local poseStage = roblox.Instance.new("Frame")
@@ -416,7 +483,7 @@ for _, id in { "Phoenix", "Albatross" } do
 	Screen.reduceMotion = true
 	mascot.update(65, 1 / 60, 3, 260, nil, 3, 1)
 	assert(left.Rotation == 0 and right.Rotation == 0, "Reduce Motion holds a neutral wing pose")
-	for _, ember in named(front, "PhoenixEmber") do
+	for _, ember in named(model, "Ember") do
 		assert(not ember.Visible, "Reduce Motion clears the ember pool")
 	end
 	Screen.reduceMotion = false
@@ -522,6 +589,7 @@ for _, id in { "NoillirkPrime", "AstralSovereign", "Phoenix", "Albatross", "Star
 				sawEffect = sawEffect
 					or item.Name == "Jetstream"
 					or item.Name == "PhoenixEmber"
+					or item.Name == "Ember"
 					or item.Name == "AnglerLightCone"
 					or (astralParticles ~= nil and item:IsDescendantOf(astralParticles))
 				if royal then

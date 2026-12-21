@@ -39,7 +39,7 @@ local roster: { Tier } = {
 		price = 60000,
 		ids = { "Satellite", "Thundercloud", "FlyingSaucer", "Albatross", "SolarKoi" },
 	},
-	{ rarity = "SKY HIGH", price = 90000, ids = { "SkyWhale", "SkyDragon", "CometGecko", "Phoenix" } },
+	{ rarity = "SKY HIGH", price = 90000, ids = { "Phoenix", "SkyWhale", "SkyDragon", "CometGecko" } },
 	{
 		rarity = "OVER THE MOON",
 		price = 120000,
@@ -118,11 +118,15 @@ for id, price in PRESTIGE do
 	assert(mascot.price == price, `{id} costs exactly {price}`)
 end
 assert(byId.Macaw.rarity == "KITE", "Macaw stays a Kite pet")
--- Each tier builds up to its chase pet: the prestige pets close their tiers on the shelf.
-for _, id in { "Macaw", "Phoenix", "VoidCore" } do
+-- Macaw and Void Core close their tiers on the shelf; the Phoenix opens Sky High.
+for _, id in { "Macaw", "VoidCore" } do
 	local at = table.find(Config.Mascots, byId[id]) :: number
 	local following = Config.Mascots[at + 1]
 	assert(following == nil or following.rarity ~= byId[id].rarity, `{id} is the last pet of its tier`)
+end
+do
+	local at = table.find(Config.Mascots, byId.Phoenix) :: number
+	assert(Config.Mascots[at - 1].rarity ~= "SKY HIGH", "Phoenix is the first Sky High pet")
 end
 
 print(`Catalog: {index} mascots verified`)

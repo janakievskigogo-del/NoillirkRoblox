@@ -182,16 +182,16 @@ local function image(parent: Instance, sprite: Sprite, z: number): ImageLabel
 	local studio = select(2, pcall(function()
 		return game:GetService("RunService"):IsStudio()
 	end)) == true
-	local localAtlas = ((SceneArt :: any).localAtlases or {})[sprite.atlas] or ""
-	-- Studio playtests read a not-yet-uploaded atlas straight from Studio's content folder (probing
-	-- EditableImage there logs a warning while the API is disabled); live servers use AtlasPixels.
-	local content = if id == "" and not (studio and localAtlas ~= "") then embeddedAtlas(sprite.atlas) else nil
-	if content then
-		label.ImageContent = content
-	elseif id == "" and studio then
-		label.Image = localAtlas
+	-- Studio has a complete local set, including atlases whose uploaded IDs may be unavailable.
+	if studio then
+		label.Image = `rbxasset://textures/noillirk/atlas{sprite.atlas}.png`
 	else
-		label.Image = id
+		local content = if id == "" then embeddedAtlas(sprite.atlas) else nil
+		if content then
+			label.ImageContent = content
+		else
+			label.Image = id
+		end
 	end
 	label.ImageRectOffset = Vector2.new(sprite.x, sprite.y)
 	label.ImageRectSize = Vector2.new(sprite.w, sprite.h)

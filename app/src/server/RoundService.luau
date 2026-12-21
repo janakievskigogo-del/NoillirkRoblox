@@ -12,9 +12,12 @@ local Remotes = require(Shared.Remotes)
 local Prompts = require(game:GetService("ServerStorage").Prompts)
 local Scoring = require(Shared.Scoring)
 local AltitudeCurve = require(Shared.AltitudeCurve)
+<<<<<<< HEAD
+=======
+local Landmarks = require(Shared.Landmarks)
+>>>>>>> 331a5066451e20b31837fdea9228af8f5cf91ecf
 local Scenic = require(Shared.Scenic)
 local Percentile = require(Shared.Percentile)
-local FuzzyMatcher = require(Shared.FuzzyMatcher)
 local RunSettings = require(Shared.RunSettings)
 local Daily = require(Shared.Daily)
 local DataService = require(script.Parent.DataService)
@@ -35,10 +38,13 @@ type State = {
 	feathers: number,
 	rank: number?,
 	tier: Scoring.Tier?,
+	offBoard: string?, -- canonical text of a valid answer that is not on the ranked board (scores Kite)
 	lastTier: string?,
 	tierHistory: { string },
 	rounds: { { n: number, prompt: string, tier: string?, answer: string?, points: number } },
 	milestones: { number },
+	-- Ruler milestones (Landmarks) whose Feather bonus this run has already credited.
+	landmarkBonus: { [number]: boolean },
 	summit: boolean,
 	guess: string?,
 	lastSubmit: number,
@@ -85,6 +91,15 @@ type Room = {
 }
 
 local RoundService = {}
+-- Valid answers that miss the ranked board confirm at this tier (16 pts), never higher.
+local OFF_BOARD_TIER: Scoring.Tier = (function()
+	for _, tier in Scoring.Tiers do
+		if tier.name == "Kite" then
+			return tier
+		end
+	end
+	error("Scoring has no Kite tier")
+end)()
 local rooms: { [Player]: Room } = {}
 local party: Room?
 local privateRooms: { [string]: Room } = {}
@@ -173,10 +188,12 @@ local function newState(room: Room, player: Player): State
 		feathers = 0,
 		rank = nil,
 		tier = nil,
+		offBoard = nil,
 		lastTier = nil,
 		tierHistory = {},
 		rounds = {},
 		milestones = {},
+		landmarkBonus = {},
 		summit = false,
 		guess = nil,
 		lastSubmit = -math.huge,
@@ -188,7 +205,7 @@ local function newState(room: Room, player: Player): State
 		reported = false,
 		shieldUsed = false,
 		cushionUsed = false,
-		outcomes = { board = 0, top = 0, passed = 0, timeout = 0, missed = 0 },
+		outcomes = { board = 0, top = 0, offboard = 0, passed = 0, timeout = 0, missed = 0 },
 		tierCounts = counts,
 		view = nil,
 	}
@@ -329,12 +346,37 @@ local function altitude(room: Room, only: Player?)
 	end
 end
 
--- One non-repeating deck per Solo player for the whole server session (cleared when they leave).
+-- Merged prompt history of everyone in `members`, read live at each draw so late joiners count too.
+local function recallFor(members: { [Player]: boolean }): () -> PromptDeck.Ages
+	return function()
+		local histories = {}
+		for player in members do
+			local data = DataService.get(player)
+			if data then
+				table.insert(histories, data.recentPrompts)
+			end
+		end
+		return PromptDeck.ages(histories)
+	end
+end
+
+-- Saves the dealt prompt into every member's history (persisted with their profile).
+local function remember(members: { [Player]: boolean }, id: number)
+	for player in members do
+		local data = DataService.get(player)
+		if data then
+			PromptDeck.record(data.recentPrompts, id)
+		end
+	end
+end
+
+-- One non-repeating deck per Solo player for the whole server session (cleared when they leave); their
+-- saved history carries freshness across sessions.
 local soloDecks: { [Player]: PromptDeck.Deck } = {}
 local function soloDeck(player: Player): PromptDeck.Deck
 	local deck = soloDecks[player]
 	if not deck then
-		deck = PromptDeck.new(Prompts)
+		deck = PromptDeck.new(Prompts, nil, recallFor({ [player] = true }))
 		soloDecks[player] = deck
 	end
 	return deck
@@ -416,8 +458,16 @@ function RoundService.submit(player: Player, promptId: any, text: any)
 	end
 	state.lastSubmit = submittedAt
 	local answers = room.prompt.answers
-	local rank, answer = FuzzyMatcher.match(text, answers)
-	if not rank or not answer then
+	-- Ranked board first; a valid answer that missed the board confirms at Kite; anything else bounces
+	-- back with no penalty so the player can keep guessing.
+	local rank, answer, offBoard = Prompts.resolve(room.prompt, text)
+	if rank and answer then
+		state.rank = rank
+		state.tier = Scoring.tier(room.settings.scoring, answer.share, rank, #answers)
+	elseif offBoard then
+		state.offBoard = offBoard
+		state.tier = OFF_BOARD_TIER
+	else
 		Remotes.Bounce:FireClient(
 			player,
 			room.promptId,
@@ -425,8 +475,6 @@ function RoundService.submit(player: Player, promptId: any, text: any)
 		)
 		return
 	end
-	state.rank = rank
-	state.tier = Scoring.tier(room.settings.scoring, answer.share, rank, #answers)
 	state.guess = text
 	state.submittedAt = submittedAt
 	state.action = "submit"
@@ -619,14 +667,19 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 	end
 	local passed = state.action == "pass" or state.action == "skip"
 	local top = rank ~= nil and rank == (if scoring == "Crowd" then 1 else count)
-	local outcome = if top then "top" elseif rank then "board" elseif passed then "passed" else "timeout"
+	local outcome = if top
+		then "top"
+		elseif rank then "board"
+		elseif state.offBoard then "offboard"
+		elseif passed then "passed"
+		else "timeout"
 	state.outcomes[outcome] += 1
 	if tier then
 		state.tierCounts[tier.name] += 1
 		state.lastTier = tier.name
 	end
 	table.insert(state.tierHistory, if tier then tier.name else "Miss")
-	local canonical = if rank then prompt.answers[rank].text else nil
+	local canonical = if rank then prompt.answers[rank].text else state.offBoard
 	table.insert(state.rounds, {
 		n = room.round,
 		prompt = prompt.text,
@@ -679,6 +732,18 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 	if endless then
 		grantMilestones(player, state, previousAltitude)
 	end
+	-- Ruler milestones: the first climb past each one in a run credits its small Feather bonus to the run. The
+	-- client flashes the milestone and floats the credited amount the moment its climb passes that height.
+	local landmarkBonus: { { height: number, feathers: number } } = {}
+	for _, landmark in Landmarks do
+		local height = landmark.height
+		if previousAltitude < height and state.altitude >= height and not state.landmarkBonus[height] then
+			state.landmarkBonus[height] = true
+			local granted = DataService.addFeathers(player, landmark.bonus)
+			state.feathers += granted
+			table.insert(landmarkBonus, { height = height, feathers = granted })
+		end
+	end
 	if data and room.daily and data.daily.day == room.daily.day then
 		data.daily.score, data.daily.altitude = state.score, state.altitude
 		data.daily.tierCounts = table.clone(state.tierCounts)
@@ -701,10 +766,12 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 		guess = state.guess,
 		submittedAt = state.submittedAt,
 		canonical = canonical,
+		offBoard = state.offBoard ~= nil,
 		lift = lift,
 		ascentSeconds = ascentSeconds,
 		gained = points,
 		feathersGained = feathersGained,
+		landmarkBonus = if #landmarkBonus > 0 then landmarkBonus else nil,
 		altitude = state.altitude,
 		score = state.score,
 		balloons = state.balloons,
@@ -800,6 +867,7 @@ local function reveal(room: Room, prompt: Prompts.Prompt)
 				ascentSeconds = (state.view :: { [string]: any }).ascentSeconds,
 				answer = if state.rank
 					then prompt.answers[state.rank].text
+					elseif state.offBoard then `{state.offBoard} (off the board)`
 					elseif state.action == "pass" or state.action == "skip" then "Passed"
 					else "No answer",
 				tier = if state.tier then state.tier.name else nil,
@@ -841,6 +909,9 @@ local function playRound(room: Room)
 	local prompt = nextPrompt(room)
 	room.prompt = prompt
 	room.promptId = tostring(room.id) .. "/" .. tostring(room.round) .. "/" .. prompt.id
+	-- Everyone here has now been dealt this prompt: it stays out of their next runs until the topic
+	-- (or the whole bank, for All Topics) has been played through.
+	remember(room.members, prompt.id)
 	if room.daily then
 		-- Record the prompt as shown before anyone sees it, and save, so leaving cannot reroll it.
 		for player in room.members do
@@ -857,6 +928,7 @@ local function playRound(room: Room)
 		room.endsAt = math.max(room.endsAt, state.answerEndsAt)
 		room.states[player] = state
 		state.rank, state.action, state.hinted, state.reported = nil, nil, false, false
+		state.offBoard = nil
 		state.tier, state.guess, state.submittedAt = nil, nil, nil
 	end
 	broadcast(room)
@@ -1106,17 +1178,19 @@ function RoundService.join(player: Player, kind: any, rawSettings: any)
 			code = string.format("%06d", math.random(0, 999999))
 		until not codeRooms[code :: string]
 	end
+	local members = { [player] = true }
 	local room: Room = {
 		id = nextRoomId,
 		kind = kind,
 		code = code,
 		host = player.DisplayName,
 		settings = settings,
-		members = { [player] = true },
+		members = members,
 		states = {},
 		departed = {},
-		-- Solo players keep their deck across runs this session; Party rooms get a fresh one.
-		deck = if kind == "Solo" then soloDeck(player) else PromptDeck.new(Prompts),
+		-- Solo players keep their deck across runs this session; Party rooms get a fresh one that
+		-- remembers every member's saved history.
+		deck = if kind == "Solo" then soloDeck(player) else PromptDeck.new(Prompts, nil, recallFor(members)),
 		phase = if kind == "Party" then "Gather" else "Starting",
 		endsAt = now() + (if isPrivate
 			then Config.PrivateGatherSeconds
@@ -1423,6 +1497,7 @@ function RoundService.startRanked(a: Player, b: Player)
 		})
 	end
 	nextRoomId += 1
+	local members = { [a] = true, [b] = true }
 	local room: Room = {
 		id = nextRoomId,
 		kind = "Party",
@@ -1434,10 +1509,10 @@ function RoundService.startRanked(a: Player, b: Player)
 			topic = topics[math.random(#topics)],
 			seconds = Ranked.SECONDS,
 		},
-		members = { [a] = true, [b] = true },
+		members = members,
 		states = {},
 		departed = {},
-		deck = PromptDeck.new(Prompts),
+		deck = PromptDeck.new(Prompts, nil, recallFor(members)),
 		phase = "Gather",
 		endsAt = now() + Config.RankedVsSeconds,
 		round = 0,

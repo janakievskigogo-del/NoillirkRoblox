@@ -1,0 +1,144 @@
+# Noillirk lexicons. "[name]" starts a pool; entries are "entry/alias/alias" separated by ";".
+# A rule "in:<pool>" accepts any entry as a valid off-board answer (Kite); "is:<pool>" only checks
+# that every ranked answer belongs to the pool. Keep entries family-friendly.
+
+[apps]
+TikTok/tik tok; YouTube/yt; YouTube Kids; Instagram/insta/ig; Snapchat/snap; Roblox; Pinterest; Netflix; Discord
+Minecraft; Fortnite; Spotify; Reddit; Twitch; X/twitter; Facebook/fb; Disney Plus/disney+; Candy Crush; Block Blast
+Duolingo; CapCut; Subway Surfers; Brawl Stars; Clash Royale; Clash of Clans; Hulu; Threads; Webtoon; Wattpad
+Crunchyroll; Lemon8; BeReal; Tumblr; Shein; Amazon; Temu; Google; Wikipedia; Geometry Dash; Pokemon GO; Among Us
+Stumble Guys; Gacha Life; Toca Boca/toca world; Monopoly GO; Royal Match; Prime Video/amazon prime; Max/hbo max
+Paramount Plus; Peacock; Apple Music; SoundCloud; ChatGPT; Telegram; WhatsApp; Messenger; Messenger Kids
+iMessage/messages/text; FaceTime; Google Messages/android messages; Google Chat/gchat; Gmail/email; Microsoft Teams/teams
+Zoom; Google Meet; GroupMe; Signal; Xbox app/xbox; PlayStation app/playstation; WeChat; Line; Viber; Marco Polo; Remind
+Slack; JusTalk Kids/justalk; KakaoTalk/kakao; Steam; Skype; Kik; Life360; Bluesky; Uber Eats; DoorDash; Google Maps
+Waze; Shazam; Safari; Chrome; Kindle; Audible; Libby; Khan Academy; Quizlet; Photomath; Google Classroom; Canvas
+Schoology; Kahoot; Blooket; Gimkit; Prodigy; ClassDojo; PBS Kids; Tubi; Pluto TV; ESPN; Apple TV
+Pokemon TCG Pocket; Squad Busters; Clash Mini; Hay Day; Pou; Talking Tom; Fruit Ninja; Temple Run; Angry Birds
+Crossy Road; Flappy Bird; 8 Ball Pool; Episode; Genshin Impact; Honkai Star Rail; Call of Duty Mobile/cod mobile
+PUBG Mobile; Free Fire; Mario Kart Tour; Plants vs Zombies; Wordle; Chess.com/chess; Marvel Snap; Paper.io; Hole.io
+Picsart; VSCO; Canva; Notion; Google Drive; Google Docs; Calculator; Photos; Camera; Clock; Weather
+
+[emoji]
+Skull/💀; Loudly crying/😭/crying; Fire/🔥; Heart/❤️/red heart; Crying laughing/😂/tears of joy/laughing
+Moai/🗿; Eyes/👀; Pleading face/🥺/pleading; Sparkles/✨; Melting face/🫠/melting; Salute/🫡; Clown/🤡
+Nail polish/💅/nails; Goat/🐐; Hundred/💯/100; Thumbs up/👍; Praying hands/🙏/pray; Heart hands/🫶
+Rolling laughing/🤣/rofl; Smirk/😏; Eye roll/🙄; Flushed/😳; Nerd/🤓; Cowboy/🤠; Ghost/👻; Sunglasses/😎
+Mind blown/🤯; Upside-down face/🙃/upside down; Grimacing/😬/grimace; Sweat smile/😅; Smiling with hearts/🥰/hearts face
+Heart eyes/😍; Crown/👑; Clapping/👏/clap; Raised eyebrow/🤨; Party popper/🎉; Crying cat/😿; Joy cat/😹
+Rocket/🚀; Star/⭐; Rainbow/🌈; Popcorn/🍿; Pointing/🫵; Wave/👋; Shrug/🤷; Facepalm/🤦; Thinking/🤔
+Angry/😡/😠; Poop/💩; Alien/👽; Robot/🤖; Money face/🤑; Cold face/🥶; Broken heart/💔; Peace sign/✌️/peace
+Fingers crossed/🤞; Flexing/💪/flex; Coffin/⚰️; Headstone/🪦; Hand over mouth/🤭; Dizzy face/😵; See no evil/🙈
+Smile/😊/🙂; Grin/😁; Sad/😢; Sleeping/😴; Goofy/🤪; Party face/🥳; Angel/😇; Hug/🤗; Shush/🤫; Raised hands/🙌
+Money/💸; Pizza/🍕; Burger/🍔; Fries/🍟; Taco/🌮; Donut/🍩; Cookie/🍪; Ice cream/🍦; Chocolate/🍫
+Soccer ball/⚽; Basketball/🏀; Football/🏈; Baseball/⚾; Video game/🎮; Phone/📱; Headphones/🎧; Shark/🦈
+Crocodile/🐊; Lion/🦁; Monkey/🐒/🐵; Gorilla/🦍; Frog/🐸; Duck/🦆; Penguin/🐧; Dinosaur/🦖; Unicorn/🦄
+Cat/🐱; Dog/🐶; Gasp/🫢; Standing person/🧍; Dotted face/🫥; Happy tears/🥹; Weary/😩; Huff/😤; Scream/😱
+Peeking/🫣; Smile tear/🥲; Wink/😉; Tongue out/😛; Thumbs down/👎; Sweat; Hot face; Zany face
+
+[slang]
+Rizz/rizzler; Skibidi; 6 7/67/six seven; Sigma; Aura/aura farming; Mid; Bussin; No cap/cap; Delulu; Mog/mogging
+Crash out/crashing out; Cooked; Glazing/glaze; Fanum tax/fanum; Ohio; Mewing/mew; Sus; Slay; Bet; Lowkey; Highkey
+Its giving/giving; Ate; Yap/yapping; Unc; Jit; Pookie; Brainrot/brain rot; NPC; Goated/goat; Bruh; Sheesh
+Periodt/period; Locked in/lock in; Yeet; Gagged; Chat/chat is this real; Skill issue; Touch grass; Main character
+Ratio; Bestie; Vibe check; Say less; Stan; Drip; Tea; Salty; Extra; Flex; Ick; Chill; Vibe; Bro; Fire; Peak; W; L
+Slaps; Hard; Lit; Elite; Cracked; Valid; Based; Cooking/let him cook; Banger; Hits different; Top tier; Dope; Sick
+Gas; Heat; Mint; Clutch; Fr/for real; Ong/on god; Fumble/fumbled; Rent free; Caught in 4k; Its joever
+Maxxing/sleepmaxxing; Aura points; Tuff; Twin; Gang; Glaze
+Boujee; Snatched; Shook; Iykyk; Fomo; Yolo; Lowkey highkey; Mood; Same; Big yikes; Cringe; Basic; Ghosted
+Gatekeep; Girlboss; Hits; Its the for me; Living rent free; Understood the assignment
+Clocked; Pick me; Ate and left no crumbs; Mother; Serve; Slay queen; Bop; Vibes; Moots; Oomf; Pov; Ong fr
+
+[creators]
+Khaby Lame; Charli D'Amelio/charli damelio; MrBeast/mr beast; Bella Poarch; Addison Rae; Zach King; Salish Matter
+IShowSpeed/speed; Kai Cenat; Brent Rivera; Alan Chikin Chow; Keith Lee; Nick DiGiovanni; Jojo Siwa
+Dixie D'Amelio/dixie damelio; Baby Gronk; Spencer X; Lexi Rivera; Mark Rober; Stokes Twins; Livvy Dunne
+Noah Beck; Avani Gregg; Loren Gray; Michael Le/justmaiko; Ryan Kaji/ryans world; Emma Chamberlain
+Brittany Broski; Alix Earle; Mikayla Nogueira; Jools Lebron; Josh Richards; Hannah Stocking; Daniel LaBelle
+Benoftheweek; Ashton Hall; Zhong; Dylan Lemay; Jason Derulo; Bretman Rock; Rybka Twins; Kris Collins/kallmekris
+Tabitha Brown; Dude Perfect; Jake Fellman; Ninja Kidz; Topper Guild; Larray; Preston; Unspeakable
+Markiplier; Jacksepticeye; PewDiePie; Dream; Technoblade; GeorgeNotFound; Sapnap; TommyInnit; Ranboo; Tubbo
+Ninja; Pokimane; Valkyrae; xQc; Shroud; Tfue; Clix; Bugha; Ludwig; Jynxzi; CaseOh; TheBurntPeanut; Caedrel
+zackrawrr/asmongold; TypicalGamer; Fanum; Duke Dennis; Sketch; Agent 00; Flamingo/albert; KreekCraft
+ItsFunneh/funneh; Thinknoodles; DanTDM; Denis; Sub; Sabrina; Leah Ashe; Janet and Kate; Aphmau; LankyBox
+Ryguyrocky; Kreek; Jelly; Typical Gamer; SSundee; Mumbo Jumbo; Grian; Stampy; Captain Sparklez; Skeppy; BadBoyHalo
+Ibai; AuronPlay; TheGrefg; Rubius; Kwebbelkop; Airrack; Nick DiGiovanni; Stokes Twins; Ryan Trahan; Michelle Khare
+Dhar Mann; Sidemen; KSI; Miniminter; Zerkaa; Vikkstar; Behzinga; W2S; TBJZL; Beta Squad; Niko Omilana
+Speed; Marlon; Rosanna Pansino; Zach Choi; Bayashi; Smosh; Good Mythical Morning/rhett and link
+Mark Wiens; Lizzy Capri
+Unspeakable; Ninja Kidz TV; Vlad and Niki; Like Nastya; Diana and Roma; Kids Diana Show; Blippi; Ms Rachel
+TanqR/tanqr; Caylus; Tofuu; Russo/russoplays; Linkmon99/linkmon; Gamer Chad; Inquisitormaster/inquisitor; iamSanna/sanna
+Seedeng; Bandites; SharkBlox; KonekoKitten/koneko; Gravycatman/gravy; MeganPlays/megan; Gaming with Kev/kev; LaurenzSide/laurenz
+Kubz Scouts/kubz; Conor3D/conor; AlvinBlox/alvin; EthanGamer/ethan gamer tv; Mrflimflam/flimflam; SSundee
+
+[singers]
+Taylor Swift; Sabrina Carpenter; Billie Eilish; Olivia Rodrigo; Ariana Grande; Bruno Mars; Rosé/rose; Chappell Roan
+The Weeknd/weeknd; Drake; Bad Bunny; Benson Boone; Alex Warren; Lady Gaga; Justin Bieber; Kendrick Lamar; SZA
+Doja Cat; Tate McRae; Gracie Abrams; Dua Lipa; Ed Sheeran; Selena Gomez; Miley Cyrus; Harry Styles; Post Malone
+Morgan Wallen; Zach Bryan; Lil Nas X; Ice Spice; Doechii; Jennie; Lisa; Jungkook; Lorde; Sombr; Beyonce/beyoncé
+Rihanna; Katy Perry; Shaboozey; Teddy Swims; Myles Smith; Djo; Hozier; Noah Kahan; Lana Del Rey; Laufey; Conan Gray
+Addison Rae; EJAE; Olivia Dean; Ravyn Lenae; KATSEYE; Travis Scott; Jimin; V/taehyung; Charli XCX; Shakira; Karol G
+Peso Pluma; Coldplay; Imagine Dragons; Twenty One Pilots; Adele; Bebe Rexha; Camila Cabello; Shawn Mendes
+Charlie Puth; Lizzo; Meghan Trainor; Cardi B; Nicki Minaj; Megan Thee Stallion; Eminem; Snoop Dogg
+Pitbull; Jason Derulo; Sia; Halsey; Khalid; Lewis Capaldi; Sam Smith; Demi Lovato; Jonas Brothers; Nick Jonas
+Michael Jackson; Elvis Presley; Whitney Houston; Mariah Carey; Britney Spears; Usher; Bruno; Marshmello; Alan Walker
+Kygo; Calvin Harris; David Guetta; Avicii; Ava Max; Lauv; Niall Horan; Louis Tomlinson; Zayn; One Direction
+Sabrina Claudio; JVKE; Tyla; Rema; Burna Boy; Wizkid; Tems; Becky G; Anitta; J Balvin; Ozuna; Feid; Rauw Alejandro
+Kenny Chesney; Luke Combs; Chris Stapleton; Lainey Wilson; Kacey Musgraves; Carrie Underwood; Dolly Parton
+Jack Harlow; Lil Baby; Future; 21 Savage; Metro Boomin; Juice WRLD; Lil Uzi Vert; Gunna
+NF; Logic; J. Cole; Childish Gambino; Tyler the Creator; Frank Ocean; Daniel Caesar; Steve Lacy; Mac DeMarco
+Gigi Perez; Chappell; Sabrina; Ariana; Billie; Olivia; Gwen Stefani; Kelly Clarkson; Pink; Hailee Steinfeld
+Ava; Joji; Rex Orange County; Clairo; beabadoobee; Mitski; Phoebe Bridgers; boygenius; Paramore
+
+[holidays]
+Christmas/xmas; Halloween; Valentine's Day/valentines day; Thanksgiving; New Year's/new years; New Year's Day
+New Year's Eve/nye; Fourth of July/4th of july/independence day; Easter; Mother's Day; Father's Day
+St. Patrick's Day/st patricks day; April Fools/april fools day; Christmas Eve; Lunar New Year/chinese new year
+Diwali; Hanukkah/chanukah; Eid/eid al fitr; Eid al Adha; Earth Day; Dia de los Muertos/day of the dead
+Cinco de Mayo; Star Wars Day/may the fourth; Pi Day; Friendsgiving; Juneteenth; Kwanzaa; Galentine's Day
+National Pizza Day; Labor Day; Memorial Day; Groundhog Day; Boxing Day; MLK Day/martin luther king day
+Mardi Gras; Veterans Day; Presidents' Day/presidents day; Holi; Rosh Hashanah; Canada Day; Bastille Day; Passover
+Yom Kippur; Ramadan; National Donut Day; National Pet Day; Leap Day; Columbus Day; Indigenous Peoples' Day
+Arbor Day; Flag Day; Grandparents Day; Teacher Appreciation Day; Earth Hour; Christmas in July; Good Friday
+Palm Sunday; Ash Wednesday; Saint Nicholas Day; Epiphany; Three Kings Day; Chuseok; Songkran; Nowruz; Vesak
+Obon; Mid-Autumn Festival/moon festival; Dragon Boat Festival; Hogmanay; Guy Fawkes Night; Remembrance Day
+Victoria Day; Australia Day; Anzac Day; Thanksgiving Day; Black Friday; Cyber Monday; Super Bowl Sunday
+Halloween night; Spring break; Summer solstice; Winter solstice; Birthday; Saint Valentine's Day; Hanukah
+
+[brands]
+Nike; Lululemon/lulu; Adidas; Hollister; American Eagle/ae; Aritzia; Jordan/air jordan; Hoka; On Cloud/on running
+New Balance; Brandy Melville; Essentials/fear of god; Stussy; Carhartt; Crocs; UGG/uggs; The North Face/north face
+Abercrombie/abercrombie and fitch; Supreme; Vans; Converse; Gymshark; Alo/alo yoga; Patagonia; Champion; Shein
+Zara; Pacsun; Garage; Uniqlo; Puma; Under Armour/under armor; Ralph Lauren/polo; Levi's/levis; Vuori; Gucci
+Louis Vuitton; Golden Goose; Chrome Hearts; Reebok; Fila; Tommy Hilfiger; H&M/h and m; Old Navy; Gap
+Calvin Klein; Columbia; Timberland; Birkenstock; Dr. Martens/doc martens; Skechers; Vineyard Vines; Free People
+Aerie; Bape; Off-White; Balenciaga; Prada; Moncler; Canada Goose; Kith; Palace; Corteiz; Coach; Michael Kors
+Lacoste; Billabong; Quiksilver; Roxy; Volcom; Primitive; Asics; Salomon; Oakley; Ray-Ban; Hurley; RVCA; Lands End
+Guess; Kate Spade; Fossil; Steve Madden; Dior; Chanel; Versace; Burberry; Fendi; Yeezy; Fashion Nova; Forever 21
+Target brand; Walmart brand; Kohl's; Justice; Children's Place; Carter's; Disney; Sanrio; Hello Kitty; Cotton On
+
+[brainrot]
+Tung Tung Tung Sahur/tung tung sahur/tung sahur; Tralalero Tralala/tralalero/tralala; Bombardiro Crocodilo/bombardiro
+Ballerina Cappuccina/ballerina cappuccino; Chimpanzini Bananini/chimpanzini; Lirili Larila/lirili; Brr Brr Patapim/patapim
+Cappuccino Assassino; Bombombini Gusini/bombombini; Trippi Troppi; Boneca Ambalabu/boneca; La Vaca Saturno Saturnita/vaca saturno
+Udin Din Din Din Dun/udin din din dun; Frigo Camelo; Tric Trac Baraboom/tric trac; Glorbo Fruttodrillo/glorbo
+Giraffa Celeste; Cocofanto Elefanto/cocofanto; Burbaloni Lulilolli/burbaloni; Ta Ta Ta Ta Sahur; Bobrito Bandito/bobrito
+Trulimero Trulicina/trulimero; Il Cacto Hipopotamo/cacto hipopotamo; Strawberry Elephant/strawberrelli flamingelli
+Meowl; La Grande Combinasion/grande combinasion; Los Tralaleritos/tralaleritos; Garama and Madundung/garama
+Dragon Cannelloni/dragon canneloni; Tim Cheese; Noobini Pizzanini/noobini; Pot Hotspot; Svinino Bombondino/svinino
+Rhino Toasterino; Orangutini Ananassini/orangutini; Chicleteira Bicicleteira/chicleteira; Matteo/mateo; Odin Din Din Dun
+Nuclearo Dinossauro; Esok Sekolah; Ketupat Kepat; Job Job Job Sahur; Tortuginni Dragonfrutini; Fluriflura; Talpa di Fero
+Pandaccini Bananini; Gattatino Nyanino; Lionel Cactuseli; Trenostruzzo Turbo 3000; Ballerino Lololo; Los Crocodillitos
+Cavallo Virtuoso; Spaghetti Tualetti; Tigrrullini Watermellini; Bananita Dolphinita; Spioniro Golubiro
+Zibra Zubra Zibralini; Tang Tang Krampulang; Torrtuginni Festivini; Jolly Moby; Cooki and Milki; Bird Bros; Griffin
+Headless Horseman; Las Vaquitas Saturnitas
+Chef Crabracadabra; Sigma Boy; Los Combinasionas; Nooo My Hotspot; Karkerkar Kurkur; Piccione Macchina
+Ganganzelli Trulala; Avocadini Guffo; Perochello Lemonchello; Salamino Penguino
+Penguino Cocosino; Ti Ti Ti Sahur; Agarrini la Palini; Sammyni Spyderini; Pakrahmatmamat; Bambini Crostini
+
+[states]
+Alabama/bama; Alaska; Arizona; Arkansas; California/cali; Colorado; Connecticut; Delaware; Florida/fl; Georgia
+Hawaii/hawai; Idaho; Illinois; Indiana; Iowa; Kansas; Kentucky; Louisiana; Maine; Maryland; Massachusetts; Michigan
+Minnesota; Mississippi; Missouri; Montana; Nebraska; Nevada; New Hampshire/nh; New Jersey/nj/jersey; New Mexico
+New York/ny; North Carolina/nc; North Dakota/nd; Ohio; Oklahoma; Oregon; Pennsylvania/pa; Rhode Island; South Carolina/sc
+South Dakota/sd; Tennessee; Texas/tx; Utah; Vermont; Virginia; Washington; West Virginia/wv; Wisconsin; Wyoming

@@ -116,6 +116,48 @@ local ACCENTS: { [string]: string } = {
 	["İ"] = "i",
 }
 
+-- Emoji kids type on phones read as their names, so "💀" matches a "Skull" answer and "🐐" matches "GOAT".
+-- (tools/prompt_bank/build.js keeps an identical copy for its collision checks.)
+local EMOJI: { [string]: string } = {}
+for _, pair in
+	string.split(
+		"💀 skull|☠ skull|😭 crying|😂 laughing|🤣 rofl|❤ heart|🧡 heart|💛 heart|💚 heart|💙 heart|💜 heart|"
+			.. "🖤 heart|🤍 heart|🩷 heart|🔥 fire|🙏 pray|🥺 pleading|😍 heart eyes|🥰 hearts face|👍 thumbs up|"
+			.. "👎 thumbs down|✨ sparkles|💯 100|😊 smile|🙂 smile|😁 grin|😆 laughing|😅 sweat smile|"
+			.. "😎 sunglasses|🤡 clown|🗿 moai|👀 eyes|🫡 salute|🤔 thinking|💅 nails|😩 weary|🥹 happy tears|"
+			.. "🫶 heart hands|😤 huff|🙄 eye roll|😳 flushed|🤯 mind blown|🥶 cold face|🤑 money face|"
+			.. "🫠 melting|🧢 cap|🐐 goat|👑 crown|✌ peace|🤞 fingers crossed|💔 broken heart|😏 smirk|"
+			.. "😡 angry|😠 angry|😢 sad|😴 sleeping|🤓 nerd|🤪 goofy|🥳 party face|😇 angel|🤗 hug|"
+			.. "🤫 shush|😬 grimace|🤷 shrug|🤦 facepalm|👏 clap|🙌 raised hands|💪 flex|👻 ghost|"
+			.. "💩 poop|🍿 popcorn|🫵 pointing|👋 wave|🎉 party popper|🥲 smile tear|😱 scream|🫣 peeking|"
+			.. "🤠 cowboy|👽 alien|🤖 robot|💸 money|🚀 rocket|⭐ star|🌟 star|🌈 rainbow|🐱 cat|🐶 dog|"
+			.. "🙃 upside down|🤨 raised eyebrow|😿 crying cat|😹 joy cat|⚰ coffin|🪦 headstone|🤭 hand over mouth|"
+			.. "😵 dizzy face|🙈 see no evil|🫢 gasp|🧍 standing person|🫥 dotted face|😉 wink|😛 tongue out|"
+			.. "😜 winking tongue|🤘 rock on|🤙 shaka|✋ raised hand|👌 ok hand|🤝 handshake|🫰 finger heart|"
+			.. "🍕 pizza|🍔 burger|🍟 fries|🌮 taco|🍩 donut|🍪 cookie|🍦 ice cream|🍫 chocolate|⚽ soccer|"
+			.. "🏀 basketball|🏈 football|⚾ baseball|🎮 gaming|📱 phone|🎧 headphones|🦈 shark|🐊 crocodile|"
+			.. "🦁 lion|🐒 monkey|🐵 monkey|🦍 gorilla|🐸 frog|🦆 duck|🐧 penguin|🦖 dinosaur|🦄 unicorn",
+		"|"
+	)
+do
+	local emoji, word = pair:match("^(%S+) (.+)$")
+	EMOJI[emoji :: string] = " " .. (word :: string) .. " "
+end
+
+-- Lowercase, with accented letters and known emoji spelled out. Every accent and emoji key is
+-- multi-byte, so plain ASCII text (nearly every board form) skips the per-character pass.
+local function fold(input: string): string
+	local low = input:lower()
+	if not low:find("[\128-\255]") then
+		return low
+	end
+	return (
+		low:gsub(utf8.charpattern, function(character)
+			return ACCENTS[character] or EMOJI[character] or character
+		end)
+	)
+end
+
 local function singular(word: string): string
 	if #word > 4 and word:sub(-3) == "ies" then
 		return word:sub(1, -4) .. "y"
@@ -127,10 +169,17 @@ local function singular(word: string): string
 	return word
 end
 
+-- Bounded memo tables: board forms repeat on every guess, player guesses never stop arriving.
+local CACHE_LIMIT = 100000
+local normalizeCache: { [string]: string } = {}
+local normalizeCount = 0
+
 function FuzzyMatcher.normalize(input: string): string
-	local s = input:lower():gsub(utf8.charpattern, function(character)
-		return ACCENTS[character] or character
-	end)
+	local cached = normalizeCache[input]
+	if cached then
+		return cached
+	end
+	local s = fold(input)
 	s = s:gsub("&", " and "):gsub("[^%w%s]", ""):gsub("%s+", " ")
 	s = s:match("^%s*(.-)%s*$") or ""
 	s = s:gsub("^the ", ""):gsub("^an ", ""):gsub("^a ", "")
@@ -138,7 +187,14 @@ function FuzzyMatcher.normalize(input: string): string
 	for w in s:gmatch("%S+") do
 		table.insert(words, singular(w))
 	end
-	return table.concat(words, " ")
+	local result = table.concat(words, " ")
+	if normalizeCount >= CACHE_LIMIT then
+		table.clear(normalizeCache)
+		normalizeCount = 0
+	end
+	normalizeCache[input] = result
+	normalizeCount += 1
+	return result
 end
 
 -- Optimal-string-alignment Damerau-Levenshtein distance.
@@ -169,6 +225,73 @@ function FuzzyMatcher.distance(a: string, b: string): number
 	return d[la][lb]
 end
 
+-- Row buffers for `within`, reused across calls (it never yields, so calls cannot interleave).
+local rowA: { number }, rowB: { number }, rowC: { number } = {}, {}, {}
+
+-- math.min(distance(a, b), limit + 1), computed only near the diagonal: a path costing at most `limit`
+-- never strays more than `limit` cells from it, and every cell outside holds at least limit + 1. It
+-- builds no tables and stops as soon as a whole row is over the limit, which keeps a wrong guess
+-- cheap against a full board (the matcher only ever needs to know "within 1 or 2 edits?").
+function FuzzyMatcher.within(a: string, b: string, limit: number): number
+	local la, lb = #a, #b
+	local over = limit + 1
+	if math.abs(la - lb) > limit then
+		return over
+	elseif la == 0 or lb == 0 then
+		return math.max(la, lb)
+	end
+	local twoUp, up, row = rowA, rowB, rowC
+	for j = 0, math.min(lb, limit) do
+		up[j] = j
+	end
+	if over <= lb then
+		up[over] = over
+	end
+	for i = 1, la do
+		local lo, hi = math.max(1, i - limit), math.min(lb, i + limit)
+		row[0] = math.min(i, over)
+		if lo > 1 then
+			row[lo - 1] = over
+		end
+		local rowMin = if lo == 1 then row[0] else over
+		local ai = string.byte(a, i)
+		local aPrev = if i > 1 then string.byte(a, i - 1) else 0
+		for j = lo, hi do
+			local bj = string.byte(b, j)
+			local v = up[j] + 1
+			local left = row[j - 1] + 1
+			if left < v then
+				v = left
+			end
+			local diag = up[j - 1] + (if ai == bj then 0 else 1)
+			if diag < v then
+				v = diag
+			end
+			if i > 1 and j > 1 and ai == string.byte(b, j - 1) and aPrev == bj then
+				local swap = twoUp[j - 2] + 1
+				if swap < v then
+					v = swap
+				end
+			end
+			if v > over then
+				v = over
+			end
+			row[j] = v
+			if v < rowMin then
+				rowMin = v
+			end
+		end
+		if hi < lb then
+			row[hi + 1] = over
+		end
+		if rowMin > limit then
+			return over
+		end
+		twoUp, up, row = up, row, twoUp
+	end
+	return math.min(up[lb], over)
+end
+
 local function allowed(len: number): number
 	if len <= 4 then
 		return 0
@@ -178,29 +301,46 @@ local function allowed(len: number): number
 	return 2
 end
 
-local function tokens(s: string): { [string]: boolean }
-	local t = {}
-	for w in s:gmatch("%S+") do
-		t[w] = true
+-- Word set and distinct-word count of a normalized form (memoized: board forms repeat every guess).
+local tokenCache: { [string]: { set: { [string]: boolean }, size: number } } = {}
+local tokenCount = 0
+local function tokens(s: string): { set: { [string]: boolean }, size: number }
+	local cached = tokenCache[s]
+	if cached then
+		return cached
 	end
-	return t
+	local set, size = {}, 0
+	for w in s:gmatch("%S+") do
+		if not set[w] then
+			set[w] = true
+			size += 1
+		end
+	end
+	if tokenCount >= CACHE_LIMIT then
+		table.clear(tokenCache)
+		tokenCount = 0
+	end
+	cached = { set = set, size = size }
+	tokenCache[s] = cached
+	tokenCount += 1
+	return cached
 end
 
 -- Every word of the guess appears in the candidate and covers more than half of it
 -- ("golden gate" ~ "golden gate bridge", but "gate" alone is not "golden gate").
 local function subset(guess: string, candidate: string): boolean
+	if #guess < 4 then
+		return false
+	end
 	local cand = tokens(candidate)
-	local n, total = 0, 0
+	local n = 0
 	for w in guess:gmatch("%S+") do
-		if not cand[w] then
+		if not cand.set[w] then
 			return false
 		end
 		n += 1
 	end
-	for _ in cand do
-		total += 1
-	end
-	return n * 2 > total and #guess >= 4
+	return n * 2 > cand.size
 end
 
 -- Natural-phrase layer: shorthands, negation concept, filler words and light stemming, so
@@ -343,7 +483,24 @@ do
 	intent("trip", { "wipe out", "wiped out", "wiping out", "wipeout", "wipes out" })
 end
 
+-- Every phrase starts at a word boundary, so a text holding none of the phrases' first words cannot
+-- change; checking those words first skips ~100 pattern scans for nearly every form.
+local INTENT_FIRST: { [string]: boolean } = {}
+for _, rule in INTENTS do
+	INTENT_FIRST[rule[1]:match("^%S+") :: string] = true
+end
+
 local function applyIntents(s: string): string
+	local any = false
+	for word in s:gmatch("%w+") do
+		if INTENT_FIRST[word] then
+			any = true
+			break
+		end
+	end
+	if not any then
+		return s
+	end
 	for _, rule in INTENTS do
 		s = s:gsub("%f[%w]" .. rule[1] .. "%f[%W]", rule[2])
 	end
@@ -492,6 +649,7 @@ local function stem(word: string): string
 end
 
 local canonicalCache: { [string]: { string } } = {}
+local canonicalCount = 0
 
 -- Ordered canonical tokens. Forms whose every word is a filler word keep their words
 -- so a board answer like "The Who" still exists; player input never does.
@@ -501,9 +659,12 @@ function FuzzyMatcher.canonical(input: string, keepFiller: boolean?): { string }
 	if cached then
 		return cached
 	end
-	local s = input:lower():gsub(utf8.charpattern, function(character)
-		return ACCENTS[character] or character
-	end)
+	if canonicalCount >= CACHE_LIMIT then
+		table.clear(canonicalCache)
+		canonicalCount = 0
+	end
+	canonicalCount += 1
+	local s = fold(input)
 	s = s:gsub("['’`]", ""):gsub("&", " and "):gsub("[^%w%s]", " ")
 	s = s:gsub("mc%s+donald", "mcdonald"):gsub("xbox%s+one", "xbox"):gsub("xbox%s+series%s*[xs]?", "xbox")
 	s = s:gsub("nintendo%s+switch", "switch")
@@ -549,7 +710,7 @@ local function tokenMatches(a: string, b: string): boolean
 		return true
 	end
 	local limit = allowed(math.min(#a, #b))
-	return limit > 0 and math.abs(#a - #b) <= limit and FuzzyMatcher.distance(a, b) <= limit
+	return limit > 0 and math.abs(#a - #b) <= limit and FuzzyMatcher.within(a, b, limit) <= limit
 end
 
 -- How many of `need` are found somewhere in `have`.
@@ -584,22 +745,19 @@ local function phraseScore(guess: { string }, form: { string }): number
 	return math.huge
 end
 
--- Returns the 1-based rank of the best matching answer and the answer, or nil when nothing matches.
-function FuzzyMatcher.match(input: string, answers: { Answer }): (number?, Answer?)
+-- Returns the 1-based rank of the best matching answer, the answer and its score (lower is better,
+-- 0 is exact), or nil when nothing matches.
+function FuzzyMatcher.match(input: string, answers: { Answer }): (number?, Answer?, number?)
 	local guess = FuzzyMatcher.normalize(input)
 	if guess == "" then
-		return nil, nil
+		return nil, nil, nil
 	end
 	local phrase = FuzzyMatcher.canonical(input)
 	local bestRank, bestScore = nil, math.huge
 	for rank, answer in answers do
-		local forms = { answer.text }
-		if answer.aliases then
-			for _, alias in answer.aliases do
-				table.insert(forms, alias)
-			end
-		end
-		for _, form in forms do
+		local aliases = answer.aliases
+		for i = 0, if aliases then #aliases else 0 do
+			local form = if i == 0 then answer.text else (aliases :: { string })[i]
 			local norm = FuzzyMatcher.normalize(form)
 			local score: number
 			if norm == guess then
@@ -607,21 +765,31 @@ function FuzzyMatcher.match(input: string, answers: { Answer }): (number?, Answe
 			elseif subset(guess, norm) then
 				score = 0.5
 			else
-				local dist = FuzzyMatcher.distance(guess, norm)
-				score = if dist <= allowed(math.min(#guess, #norm)) then dist else math.huge
+				-- Edit distance is at least the length gap, so skip forms that cannot be close enough.
+				local limit = allowed(math.min(#guess, #norm))
+				if limit > 0 and math.abs(#guess - #norm) <= limit then
+					local dist = FuzzyMatcher.within(guess, norm, limit)
+					score = if dist <= limit then dist else math.huge
+				else
+					score = math.huge
+				end
 			end
 			if score > 0 then
 				score = math.min(score, phraseScore(phrase, FuzzyMatcher.canonical(form, true)))
 			end
 			if score < bestScore then
+				if score == 0 then
+					-- Only an exact form scores 0: nothing beats it and later ranks lose ties, so stop here.
+					return rank, answer, 0
+				end
 				bestRank, bestScore = rank, score
 			end
 		end
 	end
 	if bestRank then
-		return bestRank, answers[bestRank]
+		return bestRank, answers[bestRank], bestScore
 	end
-	return nil, nil
+	return nil, nil, nil
 end
 
 -- "Answer/alias:share|Answer:share" -> ranked answer list.

@@ -1,0 +1,521 @@
+# Everyday & School, part 3 (5028-5040).
+
+@5028 C
+Name something you hear on the morning announcements
+Pledge of Allegiance; pledge; the pledge; pledge of allegience
+Lunch menu; lunch; whats for lunch; todays lunch
+Birthdays; birthday shoutouts; happy birthday; birthday announcements
+Good morning; good morning students; morning greeting; good morning everyone
+Weather; weather report; todays weather; forecast
+Sports scores; game results; scores; sports news
+Upcoming events; events; school events; whats happening
+Today's date; the date; date; day of the week
+Club meetings; clubs; club announcements; meetings
+Moment of silence; silence; quiet moment; moment of reflection
+The principal; principal talking; principals message; principal speaking
+School rules; rules; rule reminders; behavior reminders
+Spirit week; spirit day; dress up day; theme day
+Have a great day; have a good day; great day; have an awesome day
+Field trip reminders; field trip; trip reminder; permission slips due
+Picture day; picture day reminder; school pictures; photo day
+Lost and found; lost items; lost and found reminder; lost stuff
+Fundraisers; fundraiser; bake sale; book fair
+Student of the month; student of the week; awards; shoutouts
+Bus changes; bus announcements; bus numbers; bus info
+School song; school chant; fight song; school anthem
+Quote of the day; daily quote; inspirational quote; motivational quote
+Joke of the day; jokes; daily joke; funny joke
+Dismissal changes; dismissal; early dismissal; dismissal info
+Tryouts; tryout; sports tryouts; team tryouts
+Assembly; assemblies; assembly today; pep rally
+Dress code reminder; dress code; dress code rules; uniform reminder
+Testing reminders; testing; test day; state testing
+Static; mic feedback; loud screech; crackling
+Fire drill; drill; drill reminder; safety drill
+Yearbook orders; yearbook; buy your yearbook; yearbook sale
+Library news; library; new books; library reminder
+Kindness reminders; be kind; kindness; kindness challenge
+Snow day info; snow day; weather closing; school closing
+Days off; holiday; holidays; no school days
+Countdown to break; countdown; days until break; break countdown
++ Attendance; Tardies; Late students; Visitors; Guest speaker; National anthem; Music; Song; Contest winners; Spelling bee; Science fair; Talent show; School dance; Dance; Homecoming; Graduation; Report cards; Parent teacher conferences; Late start; Detention; Phones away; Cafeteria rules; Recycling; Earth Day; Pajama day; Hat day; Crazy hair day; Twin day; Hot chocolate sale; Halloween; Christmas; Thanksgiving; Spring break; Summer; Weekend; Riddle; Fun fact; Word of the day; Bell schedule; Schedule change
+
+@5029 C
+Name a reason you'd stay home from school
+Sick; being sick; im sick; got sick; illness
+Fever; high fever; temperature; i have a fever
+Snow day; snow; snowstorm; school canceled
+Doctor appointment; doctors appointment; appointment; checkup
+Cold; bad cold; got a cold; runny nose
+Flu; the flu; influenza; got the flu
+Stomach ache; stomach bug; tummy ache; throwing up
+Holiday; holidays; day off; no school
+Vacation; family vacation; going on vacation; trip
+Dentist; dentist appointment; orthodontist; braces
+Family emergency; emergency; family thing; family stuff
+Faking sick; fake sick; pretending to be sick; playing sick
+Headache; migraine; bad headache; head hurts
+Too tired; tired; exhausted; sleepy
+Funeral; family funeral; funerals; memorial
+Sore throat; strep throat; strep; throat hurts
+Covid; covid 19; corona; coronavirus
+Mental health day; mental health; self care day; rest day
+Bad weather; storm; hurricane; tornado
+Pink eye; pinkeye; eye infection; red eye
+Broken bone; broken arm; broken leg; cast
+Lice; head lice; nits; lice check
+Chickenpox; chicken pox; pox; rash
+Power outage; no power; power out; blackout
+Test day; big test; skipping a test; test tomorrow
+Car broke down; car trouble; no ride; missed the bus
+Overslept; slept in; woke up late; slept through my alarm
+Teacher workday; teacher work day; staff day; in service day
+Surgery; operation; hospital; got surgery
+Allergies; allergy; allergic reaction; hay fever
+Birthday; my birthday; birthday party; bday
+Religious holiday; religious day; holy day; church holiday
+Grandparents visiting; grandma visiting; family visiting; relatives in town
+Moving; moving houses; moving day; new house
+Babysitting; babysit; watch my sibling; watch my little brother
+Sports tournament; tournament; game; travel team
++ Earache; Ear infection; Cough; Coughing; Sneezing; Food poisoning; Pneumonia; Asthma; Injury; Hurt; Sprained ankle; Concussion; New baby; Baby sister; Family wedding; Wedding; Passport appointment; Lazy; Didn't want to go; Boring; Fortnite update; Skip day; Senior skip day; Ice; Flood; Heat wave; No heat; No AC; School closed; Teacher strike; Haircut; Eye doctor; Therapist; Bullying; Mean kids; Lost my voice; Chills
+
+@5030 C
+Name something you do on summer vacation
+Swim; swimming; go swimming; pool; swim in the pool
+Go to the beach; beach; beach trip; beach day
+Sleep in; sleep late; sleeping in; sleep all day
+Play video games; video games; gaming; game all day
+Travel; go on a trip; road trip; traveling
+Summer camp; camp; day camp; sleepaway camp
+Eat ice cream; ice cream; popsicles; ice cream truck
+Hang out with friends; friends; see friends; chill with friends
+Amusement park; theme park; six flags; roller coasters
+Camping; go camping; tent; campfire
+Watch movies; movies; movie; go to the movies
+Ride bikes; bike; bike riding; ride my bike
+Go to the lake; lake; lake house; lake trip
+Fireworks; 4th of july; fourth of july; july 4th
+Visit grandparents; grandma; grandparents house; visit grandma
+Water park; waterpark; water slides; splash pad
+Fly on a plane; airplane; plane ride; fly somewhere
+Fishing; go fishing; fish; catch fish
+Disney World; disney; disneyland; go to disney
+BBQ; barbecue; cookout; grill out
+Summer reading; read books; reading; read
+Play outside; outside; go outside; play in the yard
+Get a sunburn; sunburn; sunburned; get burned
+Sports camp; basketball camp; soccer camp; football camp
+Stay up late; up late; stay up all night; late nights
+Lemonade stand; lemonade; sell lemonade; lemonade stands
+Hiking; hike; go hiking; trail
+Sleepovers; sleepover; slumber party; sleep over
+Water balloon fights; water balloons; water fight; water guns
+Go on a cruise; cruise; cruise ship; cruises
+Catch fireflies; fireflies; lightning bugs; firefly
+Summer job; get a job; job; work
+Scroll on my phone; phone; tiktok; scroll
+Boating; boat; boat ride; tubing
+Mow lawns; mowing lawns; lawn mowing; mow the lawn
+Summer school; summer classes; summer program; summer school classes
++ Roblox; Minecraft; Fortnite; Netflix; Travel abroad; Visit family; Family reunion; Go to the zoo; Zoo; Aquarium; Museum; Picnic; Kayaking; Canoeing; Paddle board; Surfing; Skateboarding; Rollerblading; Trampoline; Sprinkler; Slip n slide; Build sandcastles; Sandcastles; Snorkeling; Scuba diving; Tennis; Golf; Baseball; Softball; Soccer; Basketball; Volleyball; Mini golf; Go karts; Arcade; Bowling; Laser tag; Carnival; County fair; Fair; Festival; Concert; Gardening; Chill; Relax; Nothing; Nap; Draw; Learn to drive; Work out; Grow taller
+
+@5031 C
+Name a place you'd go on a school field trip
+Zoo; the zoo; zoos; zoo trip
+Museum; museums; history museum; art museum
+Aquarium; aquariums; sea aquarium; fish aquarium
+Science center; science museum; science centre; discovery center
+Farm; farms; dairy farm; petting zoo
+Planetarium; planetariums; space museum; star show
+Theater; see a play; play; theatre
+Pumpkin patch; pumpkin farm; pumpkins; pumpkin picking
+Natural history museum; dinosaur museum; dino museum; nat history museum
+Fire station; firehouse; fire department; fire house
+Park; state park; national park; city park
+Apple orchard; orchard; apple picking; apple farm
+State capitol; capitol; capitol building; capital building
+Nature center; nature preserve; nature trail; nature walk
+Bowling alley; bowling; bowl; bowling trip
+Movie theater; movies; cinema; the movies
+Library; public library; the library; library trip
+Ice skating rink; ice skating; skating rink; ice rink
+Trampoline park; sky zone; urban air; trampolines
+Historic site; historical site; history site; battlefield
+Factory tour; factory; chocolate factory; factory visit
+Washington DC; dc; washington; the white house
+Theme park; amusement park; six flags; roller coasters
+Bakery; bakery tour; donut shop; pizza place
+College campus; college; university; college visit
+Airport; airport tour; airplanes; the airport
+Police station; police department; cops; police
+Hospital; hospital tour; doctors office; childrens hospital
+Grocery store; supermarket; grocery tour; store
+Beach; ocean; seaside; the ocean
+Outdoor school; overnight camp; nature camp; camp
+Caves; cave; caverns; cave tour
+Lighthouse; light house; lighthouses; lighthouse tour
+Symphony; orchestra concert; concert; ballet
+Sports game; baseball game; basketball game; stadium
+Recycling center; recycling plant; dump; landfill
++ Space center; NASA; Kennedy Space Center; Ellis Island; Statue of Liberty; Smithsonian; Mount Rushmore; Grand Canyon; Disney; Disneyland; Universal; Legoland; Hershey Park; Water park; Escape room; Laser tag; Arcade; Mini golf; Go karts; Air and space museum; Botanical garden; Garden; Greenhouse; Butterfly house; Bird sanctuary; Safari; Ranch; Horse ranch; Corn maze; Strawberry picking; Ski resort; Mountain; Hiking trail; River; Lake; Bridge; Dam; Wind farm; TV station; Radio station; Courthouse; City hall; Post office; Bank; Restaurant; Fair; State fair; Rodeo; High school; Nursing home; Battleship; Submarine; Ship; Ferry; Musical; Broadway; Puppet show; Circus
+
+@5032 C
+Name something you'd find in a kitchen junk drawer
+Batteries; battery; dead batteries; aa batteries
+Rubber bands; rubber band; elastic bands; elastic band
+Pens; pen; old pens; dead pens
+Scissors; scissor; kitchen scissors; sizzors
+Tape; scotch tape; duct tape; masking tape
+Keys; random keys; old keys; spare keys
+Takeout menus; menus; take out menus; pizza menus
+Twist ties; twist tie; bread ties; bag ties
+Coupons; coupon; old coupons; expired coupons
+Paper clips; paperclips; paper clip; clips
+Birthday candles; candles; birthday candle; old candles
+Matches; matchbook; lighter; match
+Screwdriver; screwdrivers; tools; screw driver
+Receipts; receipt; old receipts; random receipts
+Coins; change; pennies; loose change
+Flashlight; flash light; torch; mini flashlight
+Chargers; charger; old chargers; charging cables
+Sticky notes; post its; post it notes; sticky note
+Thumbtacks; thumb tacks; push pins; pushpins
+Glue; super glue; glue stick; gorilla glue
+Sauce packets; ketchup packets; soy sauce packets; packets
+Chopsticks; chop sticks; chopstick; takeout chopsticks
+Pencils; pencil; golf pencils; old pencils
+Tape measure; measuring tape; measuring tapes; ruler
+Zip ties; zip tie; cable ties; zipties
+Bottle opener; can opener; openers; opener
+Magnets; fridge magnets; magnet; magnet clips
+Band-aids; bandaids; band aid; bandages
+Gum; old gum; chewing gum; pack of gum
+String; twine; yarn; ribbon
+Hair ties; hair tie; ponytail holders; scrunchie
+Instruction manuals; manuals; instructions; user manuals
+Chip clips; chip clip; bag clips; clothespins
+Sharpies; sharpie; markers; permanent marker
+Business cards; business card; old business cards; cards
+Toothpicks; toothpick; tooth picks; tooth pick
++ Gift cards; Stamps; Envelopes; Old phone; Earbuds; Headphones; Remote; Lightbulb; Lightbulbs; Fuses; Allen wrench; Hammer; Nails; Screws; Stapler; Staples; Notepad; Calendar; Recipe cards; Recipes; Birthday cards; Playing cards; Dice; Bottle caps; Straws; Plastic forks; Spoons; Napkins; Salt packets; Sugar packets; Measuring spoons; Cookie cutters; Nail clippers; Tweezers; Sunglasses; Glasses; Money; Cash; Raffle tickets; Tickets; Warranty; Mail; Bills; Paperwork; Crumbs; Dust; Random cables; Cables; Random stuff; Junk; Everything
+
+@5033 C
+Name something you need when the power goes out
+Flashlight; flash light; torch; flashlights
+Candles; candle; light candles; candlelight
+Batteries; battery; extra batteries; aa batteries
+Phone flashlight; phone light; iphone flashlight; phone
+Generator; generators; backup generator; power generator
+Blankets; blanket; warm blanket; extra blankets
+Matches; lighter; matchbox; match
+Lantern; lanterns; camping lantern; battery lantern
+Power bank; portable charger; battery pack; charging bank
+Water; bottled water; drinking water; water bottles
+Snacks; food; canned food; non perishable food
+Board games; games; card games; cards
+Radio; battery radio; weather radio; hand crank radio
+Headlamp; head lamp; headlight; head torch
+Glow sticks; glow stick; glowsticks; light sticks
+Cooler; ice; ice chest; cooler with ice
+Warm clothes; jacket; sweater; hoodie
+Books; book; read a book; reading
+Patience; calm; stay calm; dont panic
+Fan; battery fan; handheld fan; portable fan
+Fireplace; fire; firewood; wood stove
+Parents; mom; dad; family
+Wi-Fi; wifi; internet; hotspot
+Charged phone; full battery; charged devices; fully charged phone
+Can opener; manual can opener; opener; can openers
+First aid kit; first aid; medicine; bandages
+Sleeping bag; sleeping bags; sleep bag; camping gear
+Grill; bbq; barbecue; camp stove
+String lights; fairy lights; led lights; battery lights
+Night light; nightlight; nite light; battery night light
+Puzzles; puzzle; jigsaw puzzle; jigsaw
+Stuffed animal; teddy bear; plushie; stuffie
+Hot chocolate; cocoa; hot cocoa; hot drink
+Electricity; power; the power back; electric company
+Solar charger; solar panel; solar power; solar lights
+Ghost stories; scary stories; stories; tell stories
++ Light; Lights; Lamp; Candy; Chips; Cookies; Sandwich; Peanut butter; Bread; Cereal; Pillows; Coat; Socks; Gloves; Hat; Friends; Siblings; Dog; Cat; Pets; Sleep; Nap; Bed; Tablet; iPad; Laptop; Nintendo Switch; Downloaded movies; Music; Guitar; Drawing; Coloring book; Crayons; Paper; Pencil; Notebook; Journal; Car; Car charger; Gas; Ice cream; Freezer; Fridge; Hand warmers; Heater; Space heater; Extension cord; Circuit breaker; Breaker; Electrician
+
+@5034 C
+Name a place you're not allowed to use your phone
+School; class; classroom; in class
+Dinner table; at dinner; the table; dinner
+Movie theater; movies; cinema; theater
+Church; at church; place of worship; temple
+Testing room; during a test; test; exam room
+Bed; in bed; bedroom; after bedtime
+Pool; swimming pool; in the pool; swimming
+Library; the library; quiet library; libraries
+Hospital; doctors office; doctor; er
+Airplane; plane; on a plane; flight
+Bathroom; in the bathroom; shower; toilet
+Gas station; at the pump; gas pump; pumping gas
+Driving; while driving; car; behind the wheel
+Funeral; funerals; wake; memorial
+Courtroom; court; courthouse; jury
+Concert; concerts; symphony; recital
+Theater show; play; musical; broadway
+Grandma's house; grandmas house; grandparents house; grandmas
+Locker room; locker rooms; changing room; dressing room
+Museum; museums; art gallery; gallery
+Gym class; gym; pe; p e
+Family time; family game night; game night; family movie night
+Bus; school bus; on the bus; bus ride
+Wedding; weddings; ceremony; wedding ceremony
+Cafeteria; lunchroom; lunch; lunch table
+Restaurant; restaurants; fancy restaurant; dining out
+Work; at work; job; the office
+Summer camp; camp; sleepaway camp; overnight camp
+Hallway; hall; halls; hallways
+Assembly; assemblies; school assembly; auditorium
+Dentist; dentist chair; at the dentist; orthodontist
+Job interview; interview; interviews; meeting
+Hair salon; haircut; barber; salon
+Roller coaster; rollercoaster; rides; theme park ride
+Airport security; security line; tsa; security check
+Bathtub; bath; in the bath; tub
++ Parent teacher conference; Principal's office; Office; Detention; Nurse; Exam; Quiz; Field trip; Swim meet; Practice; Game; Sports game; Basketball court; Field; Dance; Prom; Graduation; Mosque; Synagogue; Prayer; Bedtime; Sleep; Kitchen; Stove; Cooking; Beach; Ocean; Lake; Water park; Hospital room; Operating room; Lab; Science lab; Chemistry lab; Prison; Jail; Military base; Bank; Vault; Space; Rocket; Mars; Shower
+
+@5035 C
+Name something people do when they're bored
+Scroll on their phone; phone; scroll; scrolling; on their phone
+Sleep; nap; take a nap; sleeping
+Eat; snack; eat snacks; snacking
+Play video games; video games; games; gaming
+Watch TV; tv; television; watch a show
+Watch YouTube; youtube; yt; youtube videos
+Scroll TikTok; tiktok; tiktoks; watch tiktok
+Text friends; text; texting; message friends
+Stare at the wall; stare; staring; stare at the ceiling
+Draw; drawing; doodle; sketch
+Read; read a book; reading; books
+Listen to music; music; songs; play music
+Complain; complaining; whine; im bored
+Go for a walk; walk; walking; take a walk
+Clean; cleaning; clean my room; tidy up
+Twiddle their thumbs; twiddle thumbs; thumb twiddling; twiddling
+Daydream; daydreaming; zone out; dream
+Bake; baking; cook; cooking
+Call someone; call friends; facetime; phone call
+Open the fridge; check the fridge; fridge; look in the fridge
+Exercise; workout; work out; go to the gym
+Play with pets; play with the dog; pet the cat; pets
+Online shopping; shop; shopping; go shopping
+Bounce a ball; ball; bounce; throw a ball
+Sigh; sighing; yawn; groan
+Spin in a chair; spin; spinning; chair spinning
+Make slime; slime; play with slime; slime making
+Write; writing; journal; write a story
+Puzzles; puzzle; jigsaw; crossword
+Fidget; fidget toy; fidgeting; fidget spinner
+Annoy their siblings; annoy siblings; bother people; annoy someone
+Take selfies; selfies; selfie; pictures
+Count things; count; counting; count tiles
+Rearrange their room; rearrange furniture; redecorate; move furniture
+Learn something new; learn; learning; study
+Organize; organizing; sort stuff; organize my stuff
++ Roblox; Fortnite; Minecraft; Netflix; Anime; Paint; Painting; Sing; Dance; Play guitar; Play piano; Ride a bike; Skateboard; Go outside; Play outside; Swim; Hang out; Sleepover; Prank; Bake cookies; Order food; Online games; Chess; Solitaire; Cards; Build Lego; Lego; Knit; Crochet; Sew; Make TikToks; Overthink; Think; Cry; Talk to myself; Pace; Bite nails; Play with hair; Lie down; Rest; Relax; Chill; Nothing; Do nothing; Homework; Chores; Shower; Take a bath; Eat chips; Eat candy; Drink water; Tap their foot; Tapping
+
+@5036 C
+Name something you'd find in your mom's purse
+Wallet; money; cash; credit card; credit cards
+Phone; her phone; cell phone; iphone
+Keys; car keys; house keys; key
+Lipstick; lip gloss; lip balm; chapstick
+Makeup; make up; makeup bag; mascara
+Gum; chewing gum; mints; breath mints
+Tissues; kleenex; tissue; napkins
+Hand sanitizer; sanitizer; purell; germ x
+Snacks; snack; granola bar; fruit snacks
+Receipts; receipt; old receipts; crumpled receipts
+Sunglasses; shades; glasses; sun glasses
+Hairbrush; brush; comb; hair brush
+Pens; pen; pencil; pencils
+Lotion; hand lotion; hand cream; moisturizer
+Hair ties; hair tie; scrunchie; claw clip
+Band-aids; bandaids; band aid; bandages
+Perfume; perfumes; body spray; fragrance
+Coupons; coupon; store coupons; gift cards
+Charger; phone charger; portable charger; charging cable
+Mirror; compact mirror; pocket mirror; compact
+Medicine; tylenol; pain reliever; advil
+Water bottle; water; stanley; bottle of water
+Candy; candies; lollipop; chocolate
+Wipes; baby wipes; wet wipes; cleaning wipes
+Earbuds; airpods; headphones; ear buds
+Coins; change; loose change; pennies
+ID; drivers license; license; id card
+Toys; my toys; kids toys; small toys
+Crumbs; crumb; cookie crumbs; dirt
+Grocery list; shopping list; lists; to do list
+Checkbook; checks; check book; check
+Nail file; nail clippers; emery board; file
+Bobby pins; bobby pin; hair clips; hair pins
+Diapers; diaper; baby stuff; pacifier
+Planner; calendar; notebook; notepad
+Everything; literally everything; the whole house; anything
++ Library card; Insurance card; Membership card; Business cards; Photos; Pictures; Bills; Letters; Mail; Envelopes; Stamps; Deodorant; Dry shampoo; Hairspray; Sunscreen; Bug spray; Umbrella; Scarf; Goldfish; Cheerios; Juice box; Gummies; Keychain; Lanyard; Badge; Work badge; Tablet; Kindle; Book; Magazine; Jewelry; Rings; Earrings; Watch; Glasses case; Eye drops; Hand warmers; Socks; Spare clothes; Trash; Wrappers; Gum wrappers
+
+@5037 C
+Name a game your family plays on game night
+Monopoly; monopoly deal; monoply; monopoly junior
+Uno; uno cards; uno flip; uno no mercy
+Candy Land; candyland; candy land game; candy lands
+Chess; chess game; chess board; play chess
+Checkers; checker; draughts; checkers game
+Scrabble; scrabble game; scrabbles; scrable
+Sorry!; sorry game; sorry board game; sorry boardgame
+Clue; cluedo; clue game; clue board game
+Connect 4; connect four; connect 4 game; connect4
+Jenga; jenga game; jenga tower; genga
+The Game of Life; game of life; life; life game
+Battleship; battle ship; battleships; battleship game
+Chutes and Ladders; snakes and ladders; chutes n ladders; chutes and ladder
+Trouble; trouble game; pop o matic trouble; trouble board game
+Yahtzee; yatzee; yahtzee game; yahtzee dice
+Go Fish; go fish game; gofish; go fish cards
+Twister; twister game; twist; twister mat
+Charades; charade; charades game; act it out
+Guess Who; guess who game; guess who board game; guesswho
+Exploding Kittens; exploding kitten; exploding kittens game; kittens
+Pictionary; pictionary game; drawing game; pictionery
+Apples to Apples; apples 2 apples; apple to apple; apples to apples game
+Phase 10; phase ten; phase 10 cards; phase10
+Hungry Hungry Hippos; hungry hippos; hippos; hungry hungry hippo
+Mario Party; mario party jamboree; mario party game; mario partys
+Catan; settlers of catan; catan game; settlers
+Ticket to Ride; ticket 2 ride; ticket to ride game; ticket ride
+Taboo; taboo game; tabu; taboo cards
+Boggle; boggle game; bogle; boggle words
+Rummikub; rummikub game; rummy cube; rumikub
+Crazy Eights; crazy 8s; crazy 8; crazy eight
+Spot It; spot it game; dobble; spot it cards
+Old Maid; old maid cards; old maid game; oldmaid
+Operation; operation game; operation board game; doctor game
+Dominoes; domino; dominos; dominoes game
+Just Dance; just dance game; just dance 2026; dance game
++ Risk; Stratego; Othello; Backgammon; Cribbage; Rummy; Gin rummy; Spoons; War; Slapjack; Speed; Solitaire; Hearts; Spades; Euchre; Skip-Bo; Dutch Blitz; Sequence; Codenames; Telestrations; Hedbanz; Heads Up; Scattergories; Pie Face; Don't Break the Ice; Kerplunk; Perfection; Sushi Go; Carcassonne; Pandemic; Splendor; Dixit; Mastermind; Bingo; Chinese checkers; Labyrinth; Zingo; Five Crowns; Qwirkle; Blokus; Bananagrams; Trivial Pursuit; Mad Gab; Cranium; Mouse Trap; Pokemon cards; Mario Kart; Wii Sports; Smash Bros; Kahoot; Hide and seek; Card games; Board games; Trivia; Puzzles
+
+@5038 C
+Name something kids hide from their teacher
+Phone; phones; cell phone; their phone
+Gum; chewing gum; bubble gum; gum in their mouth
+Snacks; snack; candy; food
+Earbuds; airpods; headphones; ear buds
+Bad grades; bad test; bad grade; failed test
+Notes; passing notes; secret notes; note
+Games on their Chromebook; chromebook games; games; video games
+Fidget toys; fidget; fidget spinner; fidgets
+Missing homework; homework they didnt do; unfinished homework; homework
+Toys; toy; small toys; little toys
+Pokemon cards; pokemon card; cards; trading cards
+Drawings; doodles; drawing; sketches
+Smartwatch; apple watch; watch; smart watch
+Cheat sheet; cheat sheets; answers; cheating
+Drinks; soda; energy drink; drink
+Feelings; emotions; being sad; their feelings
+Yawning; yawns; being tired; sleepy
+Slime; putty; squishy; slime container
+Makeup; lip gloss; mirror; nail polish
+Laughing; giggles; laugh; giggling
+Hall pass; the hall pass; extra hall pass; pass
+Stickers; sticker; sticker book; sticker collection
+Permission slip; unsigned permission slip; forms; slip
+Hats; hat; hood; hoodie
+Report card; report cards; progress report; grades
+Comic books; comics; manga; comic book
+Rubik's cube; rubiks cube; cube; speed cube
+Gossip; secrets; drama; rumors
+Nintendo Switch; switch; tablet; ipad
+Messy desk; desk mess; messy cubby; messy locker
+Sunglasses; shades; sun glasses; glasses
+Overdue library book; library book; overdue book; late book
+Lunch money; money; cash; wallet
+Phone charger; charger; chargers; charging cable
+Mistakes; mistake; wrong answers; errors
+Being late; tardy; late; tardies
++ Yo-yo; Bouncy ball; Ball; Basketball; Football; Markers; Marker; Glue; Scissors; Paper airplane; Paper ball; Rubber band; Erasers; Lego; Lollipop; Chips; Takis; Hot Cheetos; Cookies; Juice; Coffee; Starbucks; Keys; Jewelry; Necklace; Bracelet; Ring; Hair tie; Brush; Comb; Perfume; Cologne; Deodorant; Diary; Journal; Book; Kindle; Notebook; Phone case; PopSocket; Laser pointer; Attitude; Eye rolls; Smile; Pimples; Embarrassment; Crying; Tears
+
+@5039 C
+Name something kids worry about on the first day of school
+Making friends; friends; no friends; finding friends; new friends
+Getting lost; lost; getting lost in school; cant find my class
+Mean teacher; teacher; strict teacher; teachers
+Outfit; clothes; what to wear; first day outfit
+Where to sit at lunch; lunch table; who to sit with; lunch
+Homework; too much homework; lots of homework; work
+Being late; late; tardy; showing up late
+Lockers; locker; locker combination; opening my locker
+Bullies; bully; mean kids; getting bullied
+Finding classes; schedule; class schedule; finding my classroom
+Hard classes; harder classes; difficult classes; hard work
+Being embarrassed; embarrassed; embarrassing myself; embarrassment
+Being the new kid; new kid; new school; first day at a new school
+Hair; bad hair day; hairstyle; hair looking bad
+Missing the bus; the bus; bus; wrong bus
+Classmates; who is in my class; class list; other kids
+Fitting in; fit in; being liked; being cool
+Tests; test; quizzes; exams
+Forgetting supplies; supplies; school supplies; forgot my supplies
+Grades; good grades; bad grades; report card
+Getting called on; being called on; answering questions; called on in class
+Introducing myself; introduce myself; icebreakers; introductions
+Shoes; new shoes; sneakers; dirty shoes
+Waking up early; early; getting up early; morning
+Gym class; gym; pe; dressing out
+Summer ending; missing summer; summer is over; end of summer
+Backpack; new backpack; bag; book bag
+Acne; pimples; breakouts; zits
+Bathroom; finding the bathroom; bathroom pass; needing the bathroom
+Seating chart; assigned seats; where to sit; seats
+Tryouts; sports tryouts; making the team; tryout
+Phone rules; phones taken away; no phones; phone policy
+Braces; glasses; new glasses; retainer
+Recess; who to play with; recess games; playing at recess
+Being nervous; nervous; anxiety; butterflies
+Nothing; not worried; nothing at all; im not worried
++ Parents embarrassing me; Mom; Dad; Drop off; Car line; Crying; Throwing up; Being sick; Sweating; Smelling bad; Body odor; Deodorant; Lunch food; Cafeteria food; Allergies; Teachers not liking me; Principal; Detention; Rules; Dress code; Uniform; Being tall; Being short; Height; Voice cracking; Reading out loud; Math; Science; Spanish; Chromebook; Password; Login; Locker partner; Bus seat; Bus driver; Walking; Older kids; Upperclassmen; Social media; Followers; Old friends; Best friend in another class
+
+@5040 C
+Name something you'd see on a school bus
+Seats; seat; bus seats; green seats
+Bus driver; driver; the bus driver; bus drivers
+Kids; students; children; other kids
+Backpacks; backpack; book bags; bags
+Windows; window; bus windows; open windows
+Gum under the seats; gum; gum under seat; chewed gum
+Emergency exit; emergency door; back door; exit
+Stop sign; stop arm; stop sign arm; bus stop sign
+Mirrors; mirror; big mirror; rear view mirror
+Seat belts; seatbelt; seat belt; seatbelts
+Trash; garbage; wrappers; litter
+Graffiti; writing on seats; drawings on seats; scribbles
+Steering wheel; wheel; big steering wheel; steering
+Kids arguing; arguing; fights; kids fighting
+Loud kids; noise; yelling; screaming
+Phones; phone; kids on phones; cell phones
+Fire extinguisher; extinguisher; fire extinguishers; fire ext
+Lunchboxes; lunchbox; lunch boxes; lunch bags
+Steps; stairs; bus steps; bus stairs
+Camera; cameras; security camera; bus camera
+Rules sign; bus rules; rules; rule sign
+Instruments; trumpet case; band instruments; violin case
+First aid kit; first aid; first aid box; medical kit
+Sleeping kids; sleeping; kids sleeping; people sleeping
+Bus number; number; numbers; seat number
+Flashing lights; lights; red lights; yellow lights
+Friends; best friends; my friends; friend
+Ripped seats; torn seats; holes in seats; cracks in seats
+Snacks; candy; chips; food
+Lost jackets; lost items; lost stuff; forgotten jackets
+Radio; music; bus radio; radio station
+Bus monitor; monitor; bus aide; aide
+Wheelchair lift; lift; wheelchair ramp; ramp
+Sports bags; sports equipment; balls; gym bags
+Pencils; pencil; pens; markers
+Water bottles; water bottle; drinks; bottles
++ Yellow; Yellow paint; Hatch; Roof hatch; Ceiling; Floor; Mud; Wheels; Tires; Horn; Doors; Door; Handle; Handrail; Rails; Kindergarteners; High schoolers; Bullies; Gossip; TikTok; Games; Nintendo Switch; Homework; Books; Snow; Rain; Fog on the windows; Window drawings; Pranks; Paper airplanes; Hats; Hoodies; Jackets; Umbrellas; Bugs; Spider; Bee; Heater; Vents; Speed bumps; Bus stop; Stop

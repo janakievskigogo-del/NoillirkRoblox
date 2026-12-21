@@ -330,7 +330,9 @@ applySelection = function(selected: RunSettings.Settings)
 end
 home.selection(selection)
 
-local ruler = AltitudeBar.create(phaseLayer)
+local ruler = AltitudeBar.create(phaseLayer, function()
+	layout()
+end)
 local emoteBar = EmoteBar.create(hudLayer)
 local emotesMuted = false
 local roomPanel: any = nil
@@ -931,7 +933,15 @@ layout = function()
 	playersToggle.Visible = compactPlayers
 	playersToggle.Text = if playersOpen then "Close" else "Players"
 	local panelW = math.min(250, math.max(180, width * 0.28))
-	local panelX = math.max(left, width - right - (if compactPlayers then 0 else 102) - panelW)
+	-- The ruler (and the side-by-side players panel beside it) keeps clear of Roblox's Captures toolbar.
+	local rulerPlace = AltitudeBar.placement(
+		width,
+		left,
+		right,
+		if showPlayers and not compactPlayers then panelW + 10 else 0
+	)
+	local rulerRight = if rulerPlace.side == "Right" then rulerPlace.offset else right
+	local panelX = math.max(left, width - (if compactPlayers then right else rulerRight + 102) - panelW)
 	local center, scale = height * 0.54, 1
 	local bandY = top
 	local contentTop = top + 50
@@ -965,7 +975,7 @@ layout = function()
 				bottom,
 				right,
 				stage,
-				AltitudeBar.width(width),
+				rulerPlace.reserve,
 				if showPlayers and not compactPlayers then panelX else nil
 			)
 			perchClearance = mascot.showcaseBounds(false).Max.Y * scale + 12
@@ -974,7 +984,7 @@ layout = function()
 			center, scale = Round.fit(height, bottom, firstRow)
 		end
 		local rulerBottom = height - bottom - (if roundView then 100 else 0)
-		ruler.layout(width, right, stage, rulerBottom - stage)
+		ruler.layout(width, right, stage, rulerBottom - stage, rulerPlace)
 	end
 	mascot.layout(scale, phase == "Home")
 	if not roundView then
@@ -993,7 +1003,8 @@ layout = function()
 			roomPanel.layout(panelX, panelTop, panelW, height - panelTop - bottom - 96)
 		end
 	end
-	world.layout(center, height, bandY, hud ~= nil)
+	-- The launch ring sits on the pet's paws, scaled with the mascot.
+	world.layout(center, height, bandY, hud ~= nil, scale)
 	notice.Position = UDim2.new(0.5, 0, 0, contentTop)
 end
 
@@ -1029,6 +1040,7 @@ local function show(nextPhase: string, payload: { [string]: any })
 	clearPrompt(sameClimb and nextPhase == "Reveal" and payload.promptId == promptId)
 	if nextPhase ~= "Round" then
 		world.dim(false)
+		ruler.dim(false)
 	end
 	world.gateLabels(nextPhase ~= "Reveal")
 	if not sameClimb then
@@ -1073,6 +1085,9 @@ local function show(nextPhase: string, payload: { [string]: any })
 				)
 		end
 		local startsAt = ascentAt
+		-- Milestone Feather bonuses the server credited for this answer (only Reveal payloads carry any): the ruler
+		-- flashes and pops each one the moment the climb passes it.
+		ruler.bonus(payload.landmarkBonus)
 		local ascentDuration = if Screen.reduceMotion then 0 else localAscentSeconds
 		local remainingAscent = if startsAt and ascentDuration > 0
 			then math.max(0, startsAt + ascentDuration - workspace:GetServerTimeNow())
@@ -1115,14 +1130,25 @@ local function show(nextPhase: string, payload: { [string]: any })
 						and not Shop.isOpen()
 				end,
 				function(open)
-					world.dim(open and phase == "Round" and not leaving)
+					local dimmed = open and phase == "Round" and not leaving
+					world.dim(dimmed)
+					ruler.dim(dimmed)
 				end
 			)
+			-- Above the altitude ruler (ZIndex 2): on portrait phones the answer dock stays on top of it.
+			view.root.ZIndex = 3
 			roundView = view
 			view.theme(profile.equippedTheme or "Parchment")
 			view.mascotFrame(profile.equippedMascot)
 		else
 			local view = Reveal.create(phaseLayer, payload, remainingAscent > 0)
+			-- The reveal's floating text sits above the altitude ruler (ZIndex 2; it crosses it on portrait phones) and its
+			-- dim shade under it, so the ruler stays at full strength through the reveal. clearPrompt clears both.
+			view.root.ZIndex = 3
+			local revealShade = view.root:FindFirstChild("DimShade")
+			if revealShade then
+				revealShade.Parent = phaseLayer
+			end
 			revealView = view
 			startTakeover(payload, localAscentSeconds)
 			if remainingAscent > 0 then
@@ -1203,6 +1229,7 @@ observe(Remotes.Profile.OnClientEvent:Connect(function(value: { [string]: any })
 		layout()
 	end
 	emoteBar.mascot(profile.equippedMascot or "Capybara")
+	ruler.pet(profile.equippedMascot)
 	emoteBar.set(profile.emoteBar)
 	if roundView then
 		roundView.theme(profile.equippedTheme or "Parchment")

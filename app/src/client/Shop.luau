@@ -6,6 +6,8 @@
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
+local TextService = game:GetService("TextService")
+local TweenService = game:GetService("TweenService")
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local Catalog = require(Shared.Catalog)
 local Perks = require(Shared.Perks)
@@ -13,6 +15,7 @@ local Config = require(Shared.Config)
 local Remotes = require(Shared.Remotes)
 local Theme = require(Shared.Theme)
 local Banner = require(script.Parent.Banner)
+local CardArt = require(script.Parent.CardArt)
 local EmoteArt = require(script.Parent.EmoteArt)
 local Emotes = require(script.Parent.Emotes)
 local Mascot = require(script.Parent.Mascot)
@@ -39,6 +42,14 @@ local JET_STREAM_LEVEL = 3
 -- Matches the round's Reduce Motion beat: a short static climb pose.
 local STILL_SECONDS = 1.5
 
+-- The card shelf: the filter tabs, then the card strip, whose top pad leaves room for the crowns on the
+-- wanted pets' cards (CardArt.CROWN_ROOM). The strip's 4 px scroll bar sits under the cards.
+local STRIP_TOP = 48
+local CARD_HEIGHT = 96
+local STRIP_HEIGHT = CardArt.CROWN_ROOM + CARD_HEIGHT + 2 + 4
+local SHELF_HEIGHT = STRIP_TOP + STRIP_HEIGHT + 4
+local SCROLL_EASE = TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+
 -- Same easing as the round's flight alpha and the world's air-rush envelope.
 local function flightAlpha(age: number, duration: number): number
 	return math.clamp(math.min(age / 0.18, (duration - age) / 0.38), 0, 1)
@@ -57,6 +68,8 @@ type Item = {
 	blurb: string,
 	def: any,
 }
+-- A card on the shelf; pet cards carry CardArt's decoration.
+type ShelfCard = { frame: TextButton, price: TextLabel?, item: Item, decoration: CardArt.Decoration? }
 
 local BOOSTS = {
 	{
@@ -90,6 +103,12 @@ local PRISMATIC_COLORS = ColorSequence.new({
 	ColorSequenceKeypoint.new(0.5, Color3.fromHex("#EC4899")),
 	ColorSequenceKeypoint.new(1, Color3.fromHex("#38BDF8")),
 })
+-- The reward callout under SHOP: white and gold pixel type with a dark outline.
+local FEATHER_RATE = "1m CLIMBED = +1 FEATHER"
+local FEATHER_RATE_RICH = `<font color="#FFFDF7">1m CLIMBED =</font> <font color="#FACC15">+1 FEATHER</font>`
+local CALLOUT_OUTLINE = Color3.fromHex("#0B1220")
+-- What the detail panel's tag says for items without a rarity, by kind (Skin matches the BALLOONS tab).
+local KIND_TAGS: { [string]: string } = { Skin = "BALLOON", Theme = "THEME", Boost = "BOOST" }
 
 -- Emote definitions by id, so a quick-bar slot can colour its rarity accent line.
 local emoteById: { [string]: any } = {}
@@ -262,6 +281,58 @@ local function accentBar(parent: GuiObject, zIndex: number): Frame
 	})
 end
 
+-- Largest text size from `largest` down to `smallest` that keeps `text` on one line within `width`.
+local function fittedSize(
+	text: string,
+	font: Enum.Font,
+	largest: number,
+	smallest: number,
+	width: number
+): number
+	local size = largest
+	while
+		size > smallest and TextService:GetTextSize(text, size, font, Vector2.new(10000, 10000)).X > width
+	do
+		size -= 1
+	end
+	return size
+end
+
+-- A detail-panel text line at a fixed size: it wraps inside the panel and grows to fit its text, so the
+-- column below it moves down instead of the text shrinking or clipping.
+local function panelText(parent: Instance, order: number, props: { [string]: any }): TextLabel
+	local values: { [string]: any } = {
+		Parent = parent,
+		LayoutOrder = order,
+		Size = UDim2.fromScale(1, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		Font = Theme.BodyBold,
+		TextColor3 = Theme.InkOnDark,
+		TextScaled = false,
+		TextWrapped = true,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextYAlignment = Enum.TextYAlignment.Top,
+	}
+	for key, value in props do
+		values[key] = value
+	end
+	return Ui.text(values)
+end
+
+-- A vertical run of detail-panel rows that sizes itself to its content.
+local function panelGroup(parent: Instance, name: string, order: number, gap: number): Frame
+	local frame = Screen.frame(parent, {
+		Name = name,
+		LayoutOrder = order,
+		Size = UDim2.fromScale(1, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+	})
+	local list = Ui.list(Enum.FillDirection.Vertical, gap, Enum.HorizontalAlignment.Left) :: UIListLayout
+	list.VerticalAlignment = Enum.VerticalAlignment.Top
+	list.Parent = frame
+	return frame
+end
+
 function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	hideBehind = hide or hideBehind
 	holder = Screen.frame(parent, {
@@ -292,15 +363,29 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		ZIndex = hudZ,
 	})
 	title.TextStrokeTransparency = 0.4
-	local subtitle = Screen.label(holder, "EVERY METRE CLIMBED EARNS A FEATHER", {
+	-- One line, sized in layout() to the room between BACK and the Feathers pill (or the full width on
+	-- narrow screens, where it drops under that row).
+	local subtitle = Ui.text({
+		Name = "FeatherRate",
+		Parent = holder,
 		AnchorPoint = Vector2.new(0.5, 0),
-		Size = UDim2.fromOffset(300, 16),
-		Font = Theme.Mono,
-		TextColor3 = Color3.new(1, 1, 1),
-		MaxTextSize = 12,
+		Size = UDim2.fromOffset(300, 20),
+		Font = Theme.Title,
+		RichText = true,
+		Text = FEATHER_RATE_RICH,
+		TextColor3 = Color3.fromHex("#FFFDF7"),
+		TextScaled = false,
+		TextWrapped = false,
+		TextSize = 16,
 		ZIndex = hudZ,
 	})
-	subtitle.TextStrokeTransparency = 0.4
+	Ui.make("UIStroke", {
+		Color = CALLOUT_OUTLINE,
+		Thickness = 2,
+		ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual,
+		LineJoinMode = Enum.LineJoinMode.Miter,
+		Parent = subtitle,
+	})
 	local pill = Screen.panel(
 		holder,
 		{ AnchorPoint = Vector2.new(1, 0), BackgroundColor3 = Theme.LobbyNavy, ZIndex = hudZ },
@@ -334,7 +419,8 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		{ Size = UDim2.fromScale(1, 1) }
 	)
 
-	-- Right panel.
+	-- Right panel: a top-down column of rows at fixed text sizes picked from the panel's width
+	-- (fitPanel), each wrapping to its own height; rows with nothing to say collapse out of the column.
 	local panel = Screen.panel(
 		holder,
 		{ Name = "Details", BackgroundColor3 = Theme.LobbyNavy, ZIndex = hudZ },
@@ -346,74 +432,88 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	panelGradient.Color = PRISMATIC_COLORS
 	panelGradient.Enabled = false
 	panelGradient.Parent = panelAccent
-	Screen.stack(panelScroll, 10, 8)
-	local rarityLabel = Screen.label(panelScroll, "", {
-		Size = UDim2.new(1, 0, 0, 16),
+	Screen.stack(panelScroll, 14, 14)
+	local panelPadding = panelScroll:FindFirstChildOfClass("UIPadding") :: UIPadding
+
+	-- Rarity pill and name.
+	local header = panelGroup(panelScroll, "Header", 1, 6)
+	local rarityPill = Screen.frame(header, {
+		Name = "RarityPill",
+		LayoutOrder = 1,
+		Size = UDim2.fromOffset(0, 22),
+		AutomaticSize = Enum.AutomaticSize.X,
+		BackgroundTransparency = 0.82,
+	})
+	Ui.corner(11).Parent = rarityPill
+	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 9), Parent = rarityPill })
+	local rarityLabel = Ui.text({
+		Name = "Rarity",
+		Parent = rarityPill,
+		Size = UDim2.fromScale(0, 1),
+		AutomaticSize = Enum.AutomaticSize.X,
 		Font = Theme.Mono,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		MaxTextSize = 13,
+		TextScaled = false,
+		TextWrapped = false,
+		TextSize = 12,
 	})
-	local nameLabel = Screen.label(panelScroll, "", {
-		Size = UDim2.new(1, 0, 0, 30),
-		Font = Theme.Title,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextColor3 = Color3.new(1, 1, 1),
-		MaxTextSize = 24,
-	})
-	local blurbLabel = Screen.label(panelScroll, "", {
-		Size = UDim2.new(1, 0, 0, 44),
-		TextWrapped = true,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextYAlignment = Enum.TextYAlignment.Top,
-		TextColor3 = Theme.MutedOnDark,
-		MaxTextSize = 15,
-	})
-	local perkTitle = Screen.label(panelScroll, "", {
-		Name = "PerkTitle",
-		Size = UDim2.new(1, 0, 0, 16),
-		Font = Theme.BodyBold,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextColor3 = Theme.Gold,
-		MaxTextSize = 14,
-	})
-	local perkLabel = Screen.label(panelScroll, "", {
-		Name = "Perk",
-		Size = UDim2.new(1, 0, 0, 42),
-		TextWrapped = true,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextYAlignment = Enum.TextYAlignment.Top,
-		TextColor3 = Theme.InkOnDark,
-		MaxTextSize = 13,
-	})
-	local rankedLabel = Screen.label(panelScroll, Perks.RANKED_NOTE, {
-		Name = "RankedNote",
-		Size = UDim2.new(1, 0, 0, 14),
-		Font = Theme.Mono,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextColor3 = Theme.MutedOnDark,
-		MaxTextSize = 11,
-	})
+	local nameLabel =
+		panelText(header, 2, { Name = "ItemName", Font = Theme.Title, TextColor3 = Color3.new(1, 1, 1) })
+	-- Item description: emotes and boosts only (a mascot's perk below says what it does).
+	local blurbLabel = panelText(panelScroll, 2, { Name = "Blurb", TextColor3 = Theme.MutedOnDark })
+	-- The tier perk: its name, then what it does.
+	local perkGroup = panelGroup(panelScroll, "PerkInfo", 3, 4)
+	local perkTitle = panelText(perkGroup, 1, { Name = "PerkTitle", TextColor3 = Theme.Gold })
+	local perkLabel = panelText(perkGroup, 2, { Name = "Perk" })
+	-- Equip / buy, and how many Feathers are still missing.
+	local actionGroup = panelGroup(panelScroll, "ActionRow", 4, 6)
 	local actionButton = Screen.button(
-		panelScroll,
+		actionGroup,
 		"",
 		function() end,
-		{ Size = UDim2.new(1, 0, 0, 48), Font = Theme.Title }
+		{ Name = "Action", LayoutOrder = 1, Size = UDim2.new(1, 0, 0, 46), Font = Theme.Title }
 	)
-	local need = Screen.label(panelScroll, "", {
-		Size = UDim2.new(1, 0, 0, 16),
-		Font = Theme.Mono,
-		TextColor3 = Theme.Coral,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		MaxTextSize = 12,
-	})
-	local extraTitle = Screen.label(panelScroll, "", {
-		Size = UDim2.new(1, 0, 0, 16),
-		Font = Theme.Mono,
-		TextColor3 = Theme.LobbyCyan,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		MaxTextSize = 12,
-	})
-	local extra = Screen.frame(panelScroll, { Name = "Extra", Size = UDim2.new(1, 0, 0, 120) })
+	local actionPad = 10
+	Ui.make(
+		"UIPadding",
+		{ PaddingLeft = UDim.new(0, actionPad), PaddingRight = UDim.new(0, actionPad), Parent = actionButton }
+	)
+	-- One line at a fitted size (fitAction), so a long BUY label shrinks on phones instead of wrapping.
+	actionButton.TextScaled = false
+	actionButton.TextWrapped = false
+	local need = panelText(actionGroup, 2, { Name = "Need", Font = Theme.Mono, TextColor3 = Theme.Coral })
+	-- IN A ROOM nameplate (mascots) or the emote quick bar.
+	local extraGroup = panelGroup(panelScroll, "ExtraInfo", 5, 6)
+	local extraTitle =
+		panelText(extraGroup, 1, { Name = "ExtraTitle", Font = Theme.Mono, TextColor3 = Theme.LobbyCyan })
+	local extra = Screen.frame(extraGroup, { Name = "Extra", LayoutOrder = 2, Size = UDim2.new(1, 0, 0, 0) })
+
+	local nameSizes = { largest = 24, smallest = 16 }
+	local contentWidth = 200
+	local function fitName()
+		nameLabel.TextSize =
+			fittedSize(nameLabel.Text, Theme.Title, nameSizes.largest, nameSizes.smallest, contentWidth)
+	end
+	local function fitAction()
+		actionButton.TextSize =
+			fittedSize(actionButton.Text, Theme.Title, 16, 11, contentWidth - 2 * actionPad)
+	end
+	-- Text sizes and padding for the panel's width (200-320 px): roomy on desktop, one step down on phones.
+	local function fitPanel(width: number)
+		local compact = width < 260
+		local pad = if compact then 12 else 16
+		panelPadding.PaddingLeft, panelPadding.PaddingRight = UDim.new(0, pad), UDim.new(0, pad)
+		panelPadding.PaddingTop, panelPadding.PaddingBottom = UDim.new(0, pad + 2), UDim.new(0, pad)
+		contentWidth = width - 2 * pad
+		nameSizes.largest, nameSizes.smallest = if compact then 20 else 24, if compact then 14 else 16
+		rarityLabel.TextSize = if compact then 11 else 12
+		blurbLabel.TextSize = if compact then 13 else 15
+		perkTitle.TextSize = if compact then 14 else 16
+		perkLabel.TextSize = if compact then 13 else 15
+		need.TextSize = if compact then 11 else 12
+		extraTitle.TextSize = if compact then 11 else 12
+		fitName()
+		fitAction()
+	end
 
 	local shelf = Screen.panel(holder, {
 		Name = "Shelf",
@@ -425,27 +525,55 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	local strip = Ui.make("ScrollingFrame", {
 		Name = "Strip",
 		Parent = shelf,
-		Position = UDim2.fromOffset(58, 56),
-		Size = UDim2.new(1, -116, 1, -62),
+		Position = UDim2.fromOffset(58, STRIP_TOP),
+		Size = UDim2.new(1, -116, 0, STRIP_HEIGHT),
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		CanvasSize = UDim2.fromOffset(0, 0),
+		AutomaticCanvasSize = Enum.AutomaticSize.X,
 		ScrollingDirection = Enum.ScrollingDirection.X,
 		ScrollBarThickness = 4,
 		ScrollBarImageColor3 = Theme.LobbyCyan,
 	}) :: ScrollingFrame
 	local listLayout =
 		Ui.list(Enum.FillDirection.Horizontal, 6, Enum.HorizontalAlignment.Left) :: UIListLayout
+	listLayout.VerticalAlignment = Enum.VerticalAlignment.Top
 	listLayout.Parent = strip
-	-- Canvas tracks the real card row width, so the far end has no dead space.
-	listLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
-		strip.CanvasSize = UDim2.fromOffset(listLayout.AbsoluteContentSize.X + 8, 0)
-	end)
-	-- Edge padding so the first and last cards sit fully inside the window at either end.
-	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 4), PaddingRight = UDim.new(0, 4), Parent = strip })
+	-- Edge padding so the first and last cards sit fully inside the window at either end, and room on top
+	-- for the crowns. The canvas sizes itself to the card row (AutomaticCanvasSize).
+	Ui.make("UIPadding", {
+		PaddingLeft = UDim.new(0, 4),
+		PaddingRight = UDim.new(0, 4),
+		PaddingTop = UDim.new(0, CardArt.CROWN_ROOM),
+		Parent = strip,
+	})
+	-- The arrows and the mouse wheel glide the shelf; repeated presses add up from where the glide is heading.
+	local scrollTween: Tween? = nil
+	local scrollTarget = 0
+	local function stopScroll()
+		if scrollTween then
+			scrollTween:Cancel()
+			scrollTween = nil
+		end
+	end
 	local function scrollBy(dx: number)
 		local limit = math.max(0, strip.AbsoluteCanvasSize.X - strip.AbsoluteWindowSize.X)
-		strip.CanvasPosition = Vector2.new(math.clamp(strip.CanvasPosition.X + dx, 0, limit), 0)
+		local from = if scrollTween then scrollTarget else strip.CanvasPosition.X
+		scrollTarget = math.clamp(from + dx, 0, limit)
+		stopScroll()
+		if Screen.reduceMotion then
+			strip.CanvasPosition = Vector2.new(scrollTarget, 0)
+			return
+		end
+		local tween =
+			TweenService:Create(strip, SCROLL_EASE, { CanvasPosition = Vector2.new(scrollTarget, 0) })
+		tween.Completed:Once(function()
+			if scrollTween == tween then
+				scrollTween = nil
+			end
+		end)
+		scrollTween = tween
+		tween:Play()
 	end
 	for _, side in { -1, 1 } do
 		Screen.button(shelf, if side < 0 then "<" else ">", function()
@@ -453,7 +581,12 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		end, {
 			Name = if side < 0 then "ScrollLeft" else "ScrollRight",
 			AnchorPoint = Vector2.new(if side < 0 then 0 else 1, 0.5),
-			Position = UDim2.new(if side < 0 then 0 else 1, if side < 0 then 8 else -8, 0, 56 + 47),
+			Position = UDim2.new(
+				if side < 0 then 0 else 1,
+				if side < 0 then 8 else -8,
+				0,
+				STRIP_TOP + CardArt.CROWN_ROOM + CARD_HEIGHT / 2
+			),
 			Size = UDim2.fromOffset(44, 88),
 			BackgroundColor3 = Theme.SlateRaised,
 			Font = Theme.Title,
@@ -648,6 +781,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		end
 		extra.Size = UDim2.fromScale(1, 0)
 		extraTitle.Text = ""
+		extraGroup.Visible = item.kind == "Mascot" or (item.kind == "Emote" and profile ~= nil)
 		if item.kind == "Mascot" then
 			extraTitle.Text = "IN A ROOM"
 			extra.Size = UDim2.new(1, 0, 0, 52)
@@ -706,15 +840,21 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		panelAccent.Visible = accentShown
 		panelAccent.BackgroundColor3 = if prismatic then Color3.new(1, 1, 1) else Catalog.color(item.rarity)
 		panelGradient.Enabled = accentShown and prismatic
-		rarityLabel.Text = if item.rarity then Catalog.mark(item.rarity) else string.upper(item.kind)
-		rarityLabel.TextColor3 = if item.rarity then Catalog.color(item.rarity) else Theme.LobbyCyan
+		rarityLabel.Text = if item.rarity
+			then Catalog.mark(item.rarity)
+			else KIND_TAGS[item.kind] or string.upper(item.kind)
+		local tint = if item.rarity then Catalog.color(item.rarity) else Theme.LobbyCyan
+		rarityLabel.TextColor3, rarityPill.BackgroundColor3 = tint, tint
 		nameLabel.Text = string.upper(item.name)
-		blurbLabel.Text = item.blurb
+		fitName()
+		blurbLabel.Text = if mascot then "" else item.blurb
+		blurbLabel.Visible = blurbLabel.Text ~= ""
 		local perk = if mascot then Perks.forTier(item.rarity) else nil
-		perkTitle.Visible, perkLabel.Visible, rankedLabel.Visible = mascot, mascot, mascot
+		perkGroup.Visible = perk ~= nil
 		perkTitle.Text = if perk then perk.name else ""
 		perkLabel.Text = if perk then perk.text else ""
 		actionButton.Text = label
+		fitAction()
 		actionButton.Interactable = enabled
 		Screen.buttonColors(
 			actionButton,
@@ -723,6 +863,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		)
 		local short = if profile and label:sub(1, 3) == "BUY" then item.price - (profile.feathers or 0) else 0
 		need.Text = if short > 0 then `{Screen.format(short)} more Feathers to go` else ""
+		need.Visible = need.Text ~= ""
 		showExtra(item)
 		Shop.currentAction = run
 	end
@@ -732,21 +873,28 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		end
 	end)
 
-	local cards: { [string]: { frame: TextButton, price: TextLabel, item: Item } } = {}
+	-- price: the status / price line under the name; pet cards have none (their panel shows it).
+	local cards: { [string]: ShelfCard } = {}
 	local shelfGradients: { UIGradient } = {}
+	local function paintCard(card: ShelfCard)
+		local price = card.price
+		if price then
+			local label = action(card.item)
+			price.Text = if label:sub(1, 3) == "BUY" then Screen.format(card.item.price) else label
+		end
+		local isSelected = selected ~= nil and selected.kind == card.item.kind and selected.id == card.item.id
+		local stroke = card.frame:FindFirstChildOfClass("UIStroke")
+		if card.decoration then
+			-- Pet cards paint their own tier rim, which brightens and thickens when selected.
+			card.decoration.select(isSelected)
+		elseif stroke then
+			stroke.Color = if isSelected then Theme.LobbyCyan else Theme.PromptEdge
+			stroke.Thickness = if isSelected then 3 else 1
+		end
+	end
 	local function refreshCards()
 		for _, card in cards do
-			local label = action(card.item)
-			card.price.Text = if label:sub(1, 3) == "BUY" then Screen.format(card.item.price) else label
-			local stroke = card.frame:FindFirstChildOfClass("UIStroke")
-			if stroke then
-				stroke.Color = if selected
-						and selected.kind == card.item.kind
-						and selected.id == card.item.id
-					then Theme.LobbyCyan
-					else Theme.PromptEdge
-				stroke.Thickness = if stroke.Color == Theme.LobbyCyan then 3 else 1
-			end
+			paintCard(card)
 		end
 	end
 
@@ -758,82 +906,123 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		refreshCards()
 	end
 
-	local tabButtons: { [string]: TextButton } = {}
-	local function clearShelf()
+	-- A shelf is built across frames, never in one: each frame adds cards until BUILD_BUDGET is spent. The new
+	-- cards are built hidden behind the shelf on show, which stays (no longer clickable) until a whole window
+	-- of new cards is ready; then the two swap in one frame, so the strip never shows a gap or a half-built row.
+	-- The rest of the row joins off screen; old cards are destroyed a few a frame once no build is running. Each
+	-- build carries a token: switching tabs (or closing the Shop) mid-build drops it, and its hidden cards leave
+	-- with the shelf.
+	local BUILD_BUDGET = 0.006
+	local buildToken = 0
+	-- The token of the build in progress (0 when none); a dropped build no longer matches buildToken.
+	local buildingToken = 0
+	local doomed: { Instance } = {}
+	local reaping = false
+	local function retire(list: { GuiObject })
 		local pressed = Screen.pressed
-		if pressed and pressed:IsDescendantOf(strip) then
-			Screen.pressed = nil
-		end
-		for _, child in strip:GetChildren() do
-			if child:IsA("GuiObject") then
-				child:Destroy()
+		for _, child in list do
+			child.Visible = false
+			if pressed and (pressed == child or pressed:IsDescendantOf(child)) then
+				Screen.pressed = nil
 			end
+			table.insert(doomed, child)
 		end
-		table.clear(cards)
-		table.clear(shelfGradients)
-		strip.CanvasPosition = Vector2.zero
-	end
-	local function renderShelf(preserveSelection: boolean?)
-		local previousSelection = if preserveSelection then selected else nil
-		clearShelf()
-		for name, button in tabButtons do
-			Screen.buttonColors(
-				button,
-				if name == filter then Theme.LobbyCyan else Theme.LobbyNavy,
-				if name == filter then Theme.LobbyNavy else Theme.InkOnDark
-			)
+		if reaping then
+			return
 		end
-		local items = itemsFor(filter)
-		local nextSelection = items[1]
-		for i, item in items do
-			if
-				previousSelection
-				and item.kind == previousSelection.kind
-				and item.id == previousSelection.id
-			then
-				nextSelection = item
-			end
-			local card = Screen.button(strip, "", function()
-				Shop.select(item)
-			end, {
-				Name = item.id,
-				LayoutOrder = i,
-				Size = UDim2.fromOffset(92, 96),
-				BackgroundColor3 = Theme.SlateRaised,
-				Active = true,
-				Selectable = true,
-				AutoButtonColor = false,
-				ClipsDescendants = true,
-				ZIndex = 4,
-			})
-			local art: Frame
-			if item.kind == "Mascot" then
-				art = Preview.addMascotTile(card, holder, item.id)
-			elseif item.kind == "Emote" then
-				art = Preview.addMascotTile(card, holder, Preview.emoteMascot, item.id)
-			else
-				art = Screen.frame(card, {
-					Size = UDim2.fromScale(1, 1),
-					Active = false,
-					Interactable = false,
-				})
-				Preview.add(art, holder, item.kind, item.id, UDim2.fromOffset(46, 38))
-			end
-			for _, child in art:GetDescendants() do
-				if child:IsA("GuiObject") then
-					child.Active = false
-					child.Interactable = false
+		reaping = true
+		task.spawn(function()
+			while #doomed > 0 do
+				task.wait()
+				local started = os.clock()
+				while
+					buildingToken ~= buildToken
+					and #doomed > 0
+					and os.clock() - started < BUILD_BUDGET / 2
+				do
+					(table.remove(doomed) :: Instance):Destroy()
 				end
 			end
+			reaping = false
+		end)
+	end
+	local function onShelf(): { GuiObject }
+		local list = {}
+		for _, child in strip:GetChildren() do
+			if child:IsA("GuiObject") and not table.find(doomed, child) then
+				table.insert(list, child)
+			end
+		end
+		return list
+	end
+
+	local tabButtons: { [string]: TextButton } = {}
+	local function clearShelf()
+		buildToken += 1
+		retire(onShelf())
+		cards = {}
+		shelfGradients = {}
+		stopScroll()
+		strip.CanvasPosition = Vector2.zero
+	end
+	local function buildCard(i: number, item: Item, gradients: { UIGradient }): ShelfCard
+		-- Pet cards are dressed by CardArt; their crowns rise above the card, so they don't clip.
+		local pet = item.kind == "Mascot"
+		local card = Screen.button(strip, "", function()
+			Shop.select(item)
+		end, {
+			Name = item.id,
+			LayoutOrder = i,
+			Size = UDim2.fromOffset(92, CARD_HEIGHT),
+			BackgroundColor3 = if pet then CardArt.PLATE else Theme.SlateRaised,
+			Active = true,
+			Selectable = true,
+			AutoButtonColor = false,
+			ClipsDescendants = not pet,
+			ZIndex = 4,
+			Cue = "chime",
+			Visible = false,
+		})
+		local art: Frame
+		if pet then
+			art = Preview.addMascotTile(card, holder, item.id)
+		elseif item.kind == "Emote" then
+			art = Preview.addMascotTile(card, holder, Preview.emoteMascot, item.id)
+		else
+			art = Screen.frame(card, {
+				Size = UDim2.fromScale(1, 1),
+				Active = false,
+				Interactable = false,
+			})
+			Preview.add(art, holder, item.kind, item.id, UDim2.fromOffset(46, 38))
+		end
+		for _, child in art:GetDescendants() do
+			if child:IsA("GuiObject") then
+				child.Active = false
+				child.Interactable = false
+			end
+		end
+		-- Pet cards carry only the portrait and the name (on CardArt's nameplate).
+		local decoration = if pet then CardArt.decorate(card, holder, item.def, art) else nil
+		if decoration then
+			for _, gradient in decoration.gradients do
+				table.insert(gradients, gradient)
+			end
+		else
 			Screen.label(card, item.name, {
-				Position = UDim2.fromOffset(2, 62),
-				Size = UDim2.new(1, -4, 0, 16),
+				Name = "ItemName",
+				Position = UDim2.fromOffset(4, 62),
+				Size = UDim2.new(1, -8, 0, 16),
 				MaxTextSize = 12,
 				Active = false,
 				Interactable = false,
 				ZIndex = 2,
 			})
-			local price = Screen.label(card, "", {
+		end
+		local price = if pet
+			then nil
+			else Screen.label(card, "", {
+				Name = "Status",
 				Position = UDim2.fromOffset(2, 78),
 				Size = UDim2.new(1, -4, 0, 14),
 				Font = Theme.Mono,
@@ -843,44 +1032,131 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 				Interactable = false,
 				ZIndex = 2,
 			})
-			if item.kind == "Mascot" or item.kind == "Emote" then
-				-- Same rarity accent line the mascot cards carry, so every emote tier reads at a glance.
-				local bar = accentBar(card, 3)
-				if Catalog.prismatic(item.rarity) then
-					bar.BackgroundColor3 = Color3.new(1, 1, 1)
-					local gradient = Instance.new("UIGradient")
-					gradient.Color = PRISMATIC_COLORS
-					gradient.Parent = bar
-					table.insert(shelfGradients, gradient)
-				else
-					bar.BackgroundColor3 = Catalog.color(item.rarity)
+		if item.kind == "Emote" then
+			-- Same rarity accent line the pet cards carry, so every emote tier reads at a glance.
+			local bar = accentBar(card, 3)
+			if Catalog.prismatic(item.rarity) then
+				bar.BackgroundColor3 = Color3.new(1, 1, 1)
+				local gradient = Instance.new("UIGradient")
+				gradient.Color = PRISMATIC_COLORS
+				gradient.Parent = bar
+				table.insert(gradients, gradient)
+			else
+				bar.BackgroundColor3 = Catalog.color(item.rarity)
+			end
+		end
+		return { frame = card, price = price, item = item, decoration = decoration }
+	end
+	local function renderShelf(preserveSelection: boolean?)
+		buildToken += 1
+		local token = buildToken
+		local previousSelection = if preserveSelection then selected else nil
+		for name, button in tabButtons do
+			Screen.buttonColors(
+				button,
+				if name == filter then Theme.LobbyCyan else Theme.LobbyNavy,
+				if name == filter then Theme.LobbyNavy else Theme.InkOnDark
+			)
+		end
+		local items = itemsFor(filter)
+		local nextSelection = items[1]
+		for _, item in items do
+			if
+				previousSelection
+				and item.kind == previousSelection.kind
+				and item.id == previousSelection.id
+			then
+				nextSelection = item
+			end
+		end
+		-- The shelf on show (and any hidden cards of a build this one replaces) stays until the swap, but stops
+		-- answering clicks.
+		local leaving = onShelf()
+		for _, child in leaving do
+			if child:IsA("GuiButton") then
+				child.Interactable = false
+			end
+		end
+		-- With no shelf on show (opening the Shop), the stage and panel take the first pick at once and the cards
+		-- follow.
+		local pickedEarly = #leaving == 0 and nextSelection ~= nil
+		if pickedEarly then
+			Shop.select(nextSelection :: Item)
+		end
+		-- A window's worth of cards, plus one half in view at the edge.
+		local window = math.max(4, math.ceil(strip.AbsoluteWindowSize.X / (92 + 6)) + 1)
+		local nextCards: { [string]: ShelfCard } = {}
+		local nextGradients: { UIGradient } = {}
+		local swapped = false
+		local function swap()
+			swapped = true
+			retire(leaving)
+			cards, shelfGradients = nextCards, nextGradients
+			stopScroll()
+			strip.CanvasPosition = Vector2.zero
+			for _, card in nextCards do
+				card.frame.Visible = true
+			end
+		end
+		-- The stage and panel follow the new shelf a frame after it appears, so the two costs never share a frame.
+		local function pick()
+			if pickedEarly then
+				refreshCards()
+			elseif nextSelection then
+				Shop.select(nextSelection)
+			else
+				selected = nil
+				clearStage()
+				idleButton.Visible, climbButton.Visible, playButton.Visible = false, false, false
+				refreshPanel()
+				refreshCards()
+			end
+		end
+		-- Nothing is built in the frame of the click itself; once the window is on show, the rest of the row (off
+		-- screen) takes half the budget.
+		buildingToken = token
+		task.spawn(function()
+			local started = -math.huge
+			local picked = false
+			for i, item in items do
+				if os.clock() - started >= (if swapped then BUILD_BUDGET / 2 else BUILD_BUDGET) then
+					task.wait()
+					if token ~= buildToken or not holder.Parent then
+						return
+					end
+					started = os.clock()
+					if swapped and not picked then
+						picked = true
+						pick()
+						task.wait()
+						if token ~= buildToken or not holder.Parent then
+							return
+						end
+						started = os.clock()
+					end
+				end
+				local card = buildCard(i, item, nextGradients)
+				nextCards[item.kind .. ":" .. item.id] = card
+				if swapped then
+					paintCard(card)
+					card.frame.Visible = true
+				elseif i >= window then
+					swap()
+					started = -math.huge
 				end
 			end
-			if item.kind == "Mascot" then
-				local perk = Perks.forTier(item.rarity)
-				Screen.label(card, string.upper(perk.name), {
-					Name = "PerkBadge",
-					Position = UDim2.fromOffset(2, 5),
-					Size = UDim2.new(1, -4, 0, 12),
-					Font = Theme.Mono,
-					TextColor3 = Theme.Gold,
-					MaxTextSize = 9,
-					Active = false,
-					Interactable = false,
-					ZIndex = 2,
-				})
+			if not swapped then
+				swap()
 			end
-			cards[item.kind .. ":" .. item.id] = { frame = card, price = price, item = item }
-		end
-		refreshCards()
-		if nextSelection then
-			Shop.select(nextSelection)
-		else
-			selected = nil
-			clearStage()
-			idleButton.Visible, climbButton.Visible, playButton.Visible = false, false, false
-			refreshPanel()
-		end
+			if not picked then
+				task.wait()
+				if token ~= buildToken or not holder.Parent then
+					return
+				end
+				pick()
+			end
+			buildingToken = 0
+		end)
 	end
 	for _, name in FILTERS do
 		local button = Screen.button(tabs, name, function()
@@ -892,6 +1168,16 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		tabButtons[name] = button
 	end
 	Shop.renderShelf = renderShelf
+	-- Build the pet portraits in the background, one a frame, so the first shelf to show them only clones them.
+	task.spawn(function()
+		for _, def in Config.Mascots do
+			task.wait()
+			if not holder.Parent then
+				return
+			end
+			Preview.warmTile(def.id, 92)
+		end
+	end)
 
 	refreshAll = function()
 		balance.Text = Screen.format(if profile then profile.feathers or 0 else 0)
@@ -920,20 +1206,31 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		local topLeft, bottomRight = GuiService:GetGuiInset()
 		local top = math.max(topLeft.Y, 60) + 8
 		local narrow = size.X < 640
-		back.Position = UDim2.fromOffset(math.max(12, topLeft.X), top)
+		local left, right = math.max(12, topLeft.X), math.max(12, bottomRight.X)
+		local pillWidth = if narrow then 130 else 170
+		back.Position = UDim2.fromOffset(left, top)
 		title.Position = UDim2.new(0.5, 0, 0, top - 2)
-		subtitle.Position = UDim2.new(0.5, 0, 0, top + 30)
-		subtitle.Visible = not narrow and not focused
-		pill.Size = UDim2.fromOffset(if narrow then 130 else 170, 40)
-		pill.Position = UDim2.new(1, -math.max(12, bottomRight.X), 0, top + 2)
-		local shelfHeight = 160
+		pill.Size = UDim2.fromOffset(pillWidth, 40)
+		pill.Position = UDim2.new(1, -right, 0, top + 2)
+		-- The callout sits under SHOP between BACK and the Feathers pill; narrow screens have no room
+		-- there, so it drops below that row and spans the width.
+		local calloutWidth = if narrow
+			then size.X - left - right
+			else math.min(380, size.X - 2 * (math.max(left + 104, right + pillWidth) + 12))
+		subtitle.Size = UDim2.fromOffset(math.max(0, calloutWidth), 20)
+		subtitle.TextSize = fittedSize(FEATHER_RATE, Theme.Title, 16, 9, calloutWidth - 4)
+		subtitle.Position =
+			UDim2.new(0.5, if narrow then (left - right) / 2 else 0, 0, if narrow then top + 48 else top + 31)
+		subtitle.Visible = not focused
+		local shelfHeight = SHELF_HEIGHT
 		shelf.Size = UDim2.new(1, -24, 0, shelfHeight)
 		shelf.Position = UDim2.new(0.5, 0, 1, -8)
-		local bodyTop = top + 54
+		local bodyTop = top + (if narrow then 74 else 54)
 		local bodyHeight = size.Y - bodyTop - shelfHeight - 16
 		local panelWidth = math.clamp(size.X * 0.34, 200, 320)
 		panel.Position = UDim2.new(1, -12 - panelWidth, 0, bodyTop)
 		panel.Size = UDim2.fromOffset(panelWidth, bodyHeight)
+		fitPanel(panelWidth)
 		local stageWidth = size.X - panelWidth - 36
 		normalStageSize = Vector2.new(stageWidth, bodyHeight)
 		-- Stage mode spans the whole screen (so its centre is the screen centre and the backdrop and clouds
@@ -1093,13 +1390,21 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 					if s.Visible then
 						-- Per-streak hash: every streak keeps its own lane, speed, length, width and opacity.
 						local middle = i % 5 == 0
-						local x = if middle then 0.32 + hash(i, 1) * 0.36 elseif i % 2 == 0 then 0.02 + hash(i, 1) * 0.30 else 0.68 + hash(i, 1) * 0.30
+						local x = if middle
+							then 0.32 + hash(i, 1) * 0.36
+							elseif i % 2 == 0 then 0.02 + hash(i, 1) * 0.30
+							else 0.68 + hash(i, 1) * 0.30
 						local crisp = hash(i, 2) < 0.4 and not middle
 						local speed = (200 + rank * 42) * (0.55 + hash(i, 3) * 1.15)
 						local y = ((stageClock * speed + hash(i, 4) * 900) % (stageSize.Y + 160)) - 80
-						s.Size = UDim2.fromOffset(if crisp then 2 + hash(i, 5) * 1.5 else 1.5 + hash(i, 5), (20 + rank * 6) * (0.5 + hash(i, 6) * 1.4))
+						s.Size = UDim2.fromOffset(
+							if crisp then 2 + hash(i, 5) * 1.5 else 1.5 + hash(i, 5),
+							(20 + rank * 6) * (0.5 + hash(i, 6) * 1.4)
+						)
 						s.Position = UDim2.new(x, 0, 0, y)
-						s.BackgroundTransparency = if crisp then 0.15 + hash(i, 7) * 0.25 else 0.55 + hash(i, 7) * 0.3
+						s.BackgroundTransparency = if crisp
+							then 0.15 + hash(i, 7) * 0.25
+							else 0.55 + hash(i, 7) * 0.3
 					end
 				end
 			elseif emoteModel and emoteDef then

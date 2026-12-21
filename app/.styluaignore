@@ -1,2 +1,3 @@
 src/shared/Prompts/*.luau
 !src/shared/Prompts/init.luau
+!src/shared/Prompts/Bank.luau

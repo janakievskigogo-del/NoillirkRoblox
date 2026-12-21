@@ -456,4 +456,4 @@ function jet() {
 	return img;
 }
 
-module.exports = { U, cloudDeck, summits, SUMMITS, horizonPeaks, seaGlow, seaPath, PATH, seaFront, jet };
+module.exports = { U, cloudDeck, summits, SUMMITS, horizonPeaks, seaGlow, seaPath, PATH, seaFront, jet, mass };

@@ -113,7 +113,25 @@ local function addCard(id: string, mascot: string, emote: string?)
 	card.Size, card.Parent = UDim2.fromOffset(92, 96), host
 	local viewport = Preview.addMascotTile(card, host, mascot, emote)
 	assert(viewport.ClipsDescendants and not viewport.Interactable and not viewport.Active)
-	assert(viewport.Position.Y.Offset == 17 and viewport.Position.Y.Offset + viewport.Size.Y.Offset == 62)
+	-- Pet cards are just the portrait and the name; emote cards keep their price line under the art.
+	local top, bottom = 17, 62
+	if not emote then
+		local tile = Preview.PetTile
+		top, bottom = tile.top, tile.top + tile.height
+		-- The portrait sits centred in the backdrop between the 4 px tier line and the nameplate, and the
+		-- name sits centred in the plate. The art box keeps its 58 px height, so pets keep their size.
+		assert(tile.height == 58, id .. " pet portrait keeps its size")
+		assert(top >= 4 + 2 and bottom <= tile.plateTop - 2, id .. " pet portrait fits inside the backdrop")
+		assert(
+			math.abs((top - 4) - (tile.plateTop - bottom)) <= 1,
+			id .. " pet portrait is centred in the backdrop"
+		)
+		local above, below = tile.nameTop - tile.plateTop, 96 - (tile.nameTop + 16)
+		assert(above >= 0 and math.abs(above - below) <= 1, id .. " pet name sits centred in the nameplate")
+	end
+	assert(
+		viewport.Position.Y.Offset == top and viewport.Position.Y.Offset + viewport.Size.Y.Offset == bottom
+	)
 	local root = assert(viewport:FindFirstChildWhichIsA("Frame"))
 	if emote then
 		local content = assert(root:FindFirstChildWhichIsA("Frame"))
@@ -159,7 +177,10 @@ for sample = 0, 2 do
 			math.max(fill.X, fill.Y) >= 0.6 and math.max(fill.X, fill.Y) <= 0.85,
 			id .. " fills 60–85% on its dominant axis"
 		)
-		assert(((min + max) / 2 - size / 2).Magnitude <= 2, id .. " is centered in its art box")
+		-- 2 px for a 45 px art box. The sway rotates the portrait, which moves its outline's centre in
+		-- proportion to the art's size, so taller boxes (pet cards) get the same share of their height.
+		local tolerance = 2 * math.max(1, size.Y / 45)
+		assert(((min + max) / 2 - size / 2).Magnitude <= tolerance, id .. " is centered in its art box")
 	end
 end
 Screen.reduceMotion = true
@@ -167,8 +188,53 @@ Preview.update(0.2)
 for _, card in cards do
 	assert(card.root.Rotation == 0)
 end
+
+-- Later tiles of a pet clone the first one's portrait, and a portrait warmed ahead of time matches one built
+-- on a card: both read exactly like a fresh build, pixel for pixel.
+local function signature(viewport: Instance): string
+	local parts = {}
+	local root = assert(viewport:FindFirstChildWhichIsA("Frame"))
+	for _, d in root:GetDescendants() do
+		local line = d.ClassName .. d.Name
+		if d:IsA("GuiObject") then
+			line ..= tostring(d.Position) .. tostring(d.Size) .. d.Rotation .. tostring(d.BackgroundColor3)
+			line ..= d.BackgroundTransparency .. tostring(d.Visible) .. d.ZIndex
+		elseif d:IsA("UIScale") then
+			line ..= d.Scale
+		end
+		table.insert(parts, line)
+	end
+	return table.concat(parts, "\n")
+end
+local function tile(mascot: string, emote: string?, width: number?): Instance
+	local card = roblox.Instance.new("TextButton")
+	card.Size, card.Parent = UDim2.fromOffset(width or 92, 96), host
+	return Preview.addMascotTile(card, host, mascot, emote)
+end
+-- A second copy of Preview has no portraits yet, so its tiles are built from scratch.
+modules["src/client/Preview"] = nil
+local FreshPreview = load(node("src/client/Preview"))
+for _, def in Config.Mascots do
+	assert(
+		signature(tile(def.id)) == signature(cards[def.id].viewport),
+		def.id .. " clones its first portrait"
+	)
+	assert(not Preview.warmTile(def.id, 92), def.id .. " is warmed once")
+	assert(Preview.warmTile(def.id, 90), def.id .. " warms a new tile width")
+	local card = roblox.Instance.new("TextButton")
+	card.Size, card.Parent = UDim2.fromOffset(90, 96), host
+	assert(
+		signature(tile(def.id, nil, 90)) == signature(FreshPreview.addMascotTile(card, host, def.id)),
+		def.id .. " warmed portrait matches a fresh build"
+	)
+end
+local first = Config.Emotes[1]
+assert(
+	signature(tile(Preview.emoteMascot, first.id)) == signature(cards[`Emote:{first.id}`].viewport),
+	"emote tiles clone their first portrait"
+)
 host:Destroy()
 
 print(
-	`Shop card art fit, sway margins and Reduce Motion verified for {#Config.Mascots} mascots and {#Config.Emotes} Phoenix emotes`
+	`Shop card art fit, sway margins, Reduce Motion and portrait clones verified for {#Config.Mascots} mascots and {#Config.Emotes} Phoenix emotes`
 )

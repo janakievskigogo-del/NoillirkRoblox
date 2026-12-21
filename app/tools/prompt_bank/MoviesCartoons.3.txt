@@ -1,0 +1,521 @@
+# Movies & Cartoons, part 3 (8028-8040).
+
+@8028 C
+Name a Pixar movie
+Toy Story; toystory; toy story 1; toy story movie; toy storey
+Cars; cars movie; cars pixar; cars 1; carz
+Finding Nemo; nemo; finding nemo movie; finding nimo; findingnemo
+Inside Out; insideout; inside out movie; inside out 1; inside outt
+Up; up movie; up pixar; up disney; carl and ellie; up balloon movie
+Coco; coco movie; coco pixar; koko; coco disney
+Monsters Inc; monsters inc movie; monsters incorporated; mike and sully; monsters inc pixar
+The Incredibles; the incredibles movie; incredibles 1; incredables; mr incredible movie; incredibles pixar
+Toy Story 5; toystory 5; toy story 5 movie; toy story 5 pixar; ts5; toy story 2026
+Inside Out 2; insideout 2; inside out 2 movie; inside out sequel; anxiety movie; inside out 2 pixar
+Ratatouille; ratatoullie; ratatouile; remy movie; rat movie; ratatouille pixar
+WALL-E; wall e; wally movie; walle movie; wall e pixar; wally pixar
+Luca; luca movie; luca pixar; luka; luca and alberto
+Elio; elio movie; elio pixar; elio disney; eleo
+Elemental; elemental movie; elemental pixar; ember and wade; elemantal
+Soul; soul movie; soul pixar; soul disney; joe gardner
+Turning Red; turningred; turning red movie; red panda movie; turning read
+Brave; brave movie; brave pixar; merida movie; brave disney
+Finding Dory; dory; finding dory movie; finding dorie; findingdory
+Monsters University; monsters university movie; monsters u; monsters uni; monster universty
+Incredibles 2; incredibles 2 movie; incredibles sequel; incredables 2; jack jack movie; incredibles2
+Toy Story 4; toystory 4; toy story 4 movie; forky movie; toy story 4 pixar; gabby gabby movie
+Toy Story 3; toystory 3; toy story 3 movie; toy story 3 pixar; toy story 3 ending; lotso movie
+Onward; onward movie; onward pixar; ian and barley; onword
+Lightyear; light year; lightyear movie; buzz lightyear movie; lightyear pixar
+A Bug's Life; bugs life movie; flik movie; a bugs life pixar; bugslife; ants movie pixar
+Toy Story 2; toystory 2; toy story 2 movie; toy story 2 pixar; toy story sequel; woodys roundup movie
+Cars 2; cars 2 movie; cars 2 pixar; cars 2 spy movie; mater spy movie; cars2
+Cars 3; cars 3 movie; cars 3 pixar; cruz ramirez movie; cars3; jackson storm movie
+Hoppers; hoppers movie; hoppers pixar; hopers; beaver movie
+The Good Dinosaur; good dinosaur movie; good dino; arlo movie; arlo and spot
+Bao; bao short; bao pixar; bao dumpling; dumpling short
+Piper; piper short; piper pixar; piper bird; sandpiper short
+Lava; lava short; lava pixar; i lava you; volcano short
+La Luna; la luna short; la luna pixar; laluna; moon short pixar
+For the Birds; for the birds short; for the birds pixar; birds on a wire; pixar birds short
++ Luxo Jr; Partly Cloudy; Day and Night; Kitbull; Purl; Geri's Game; Boundin'; One Man Band; Presto; Lifted; Knick Knack; Tin Toy; Red's Dream; Jack-Jack Attack; Mike's New Car; Dug's Special Mission; Toy Story Toons; Hawaiian Vacation; Small Fry; Partysaurus Rex; Toy Story of Terror; Toy Story That Time Forgot; Forky Asks a Question; Dug Days; Cars on the Road; Win or Lose; Monsters at Work; Lamp Life; Sanjay's Super Team; Burrow; Float; Auntie Edna; George and AJ; Your Friend the Rat; Mater's Tall Tales; Tales from Radiator Springs
+
+@8029 C
+Name a DreamWorks movie
+Shrek; shrek movie; shrek 1; shreck; shrek dreamworks
+Kung Fu Panda; kungfu panda; kung fu panda movie; kung fu panda 4; kung foo panda; po movie
+How to Train Your Dragon; httyd; how to train ur dragon; how to train your dragon live action; how to train you dragon; toothless movie
+Madagascar; madagascar movie; madagaskar; madagascar 2; madagascar dreamworks
+Trolls; trolls movie; trolls band together; trolls world tour; troll movie
+The Wild Robot; wild robot movie; roz movie; wildrobot; the wild robot dreamworks
+The Boss Baby; boss baby movie; boss baby 2; bossbaby; boss baby family business
+The Bad Guys; bad guys movie; bad guys 2; badguys; the bad guys dreamworks
+Puss in Boots; puss in boots movie; puss in boots the last wish; the last wish; puss n boots
+Dog Man; dogman; dog man movie; dogg man; dog man dreamworks
+Megamind; mega mind; megamind movie; megamind vs the doom syndicate; megamin
+Shrek 2; shrek 2 movie; shrek2; shrek sequel; shrek too
+Gabby's Dollhouse The Movie; gabbys dollhouse movie; gabby movie; gabbys doll house movie; gabby dollhouse movie
+Bee Movie; bee movie 2007; bee movie dreamworks; barry b benson; be movie
+Shark Tale; sharktale; shark tail; shark tale movie; oscar fish movie
+Over the Hedge; over the hedge movie; overthehedge; over the hedge raccoon; over da hedge
+Monsters vs. Aliens; monsters versus aliens; monsters and aliens movie; susan giant movie; monsters vs aliens dreamworks; ginormica
+The Croods; croods movie; the croods new age; croods 2; cavemen movie dreamworks; kroods
+Spirit: Stallion of the Cimarron; spirit; spirit stallion; spirit untamed; spirit horse movie
+Rise of the Guardians; rise of guardians; rise of the guardians movie; jack frost movie; guardians movie
+Chicken Run; chicken run movie; chickenrun; chicken run dreamworks; chicken movie
+Captain Underpants; captain underpants movie; capt underpants; captain under pants; captain underpants the first epic movie
+Turbo; turbo movie; turbo snail; turbo dreamworks; snail racing movie
+Home; home dreamworks; home 2015; boov movie; oh and tip; home the movie
+Abominable; abominable movie; abominable yeti; everest yeti movie; abominible
+Mr. Peabody & Sherman; mr peabody; peabody and sherman; mister peabody and sherman; peabody movie; mr peabody sherman
+Shrek the Third; shrek 3; shrek the 3rd; shrek third; shrek 3 movie
+Shrek Forever After; shrek 4; shrek forever; shrek the final chapter; shrek 4 movie
+Penguins of Madagascar; penguins movie; madagascar penguins; penguins of madagascar movie; skipper movie
+Antz; antz movie; ants dreamworks; antz 1998; z the ant
+The Prince of Egypt; prince of egypt movie; moses movie; prince of egpyt; prince egypt; the prince of egypt dreamworks
+Ruby Gillman Teenage Kraken; ruby gillman; teenage kraken; ruby gillman movie; kraken movie
+Flushed Away; flushed away movie; flushedaway; rat sewer movie; flush away
+The Road to El Dorado; el dorado; road to eldorado; tulio and miguel; el dorado movie
+Orion and the Dark; orion and the dark movie; orion dark; orion netflix; orion and dark
+Wallace & Gromit: The Curse of the Were-Rabbit; curse of the were rabbit; were rabbit; wallace and gromit movie; wallace and gromit were rabbit
++ Sinbad; Sinbad Legend of the Seven Seas; The Hidden World; Madagascar Escape 2 Africa; Trolls World Tour; Trolls Band Together; The Boss Baby Family Business; The Bad Guys 2; Spirit Untamed; Joseph King of Dreams; Scared Shrekless; Kung Fu Panda Holiday; Trollhunters; Dragons Race to the Edge; Voltron Legendary Defender; Kipo; She-Ra and the Princesses of Power; Fast and Furious Spy Racers; Spirit Riding Free; The Boss Baby Back in Business; Jurassic World Camp Cretaceous; Jurassic World Chaos Theory; Dragons Rescue Riders; Dinotrux
+
+@8030 C
+Name a movie or show based on a video game
+A Minecraft Movie; minecraft; minecraft the movie; mincraft movie; jack black minecraft; mine craft movie
+The Super Mario Bros. Movie; mario movie; super mario movie; mario bros movie; mario 2023 movie
+The Super Mario Galaxy Movie; mario galaxy movie; super mario galaxy; mario galaxy; galaxy movie mario
+Sonic the Hedgehog; sonic movie; sonic; sonic the hedgehog movie; sonic 3
+Five Nights at Freddy's; fnaf; fnaf movie; five nights at freddys movie; fnaf 2
+Pokemon; pokemon show; pokemon anime; pokemon movie; pokemon horizons
+Detective Pikachu; pokemon detective pikachu; detective pikachu movie; detective pikachu ryan reynolds; detectiv pikachu
+The Angry Birds Movie; angry birds; angry birds 2; angry birds the movie; angry birds 3; angry birds film
+Sonic Prime; sonic prime show; sonic netflix; sonicprime; sonic prime netflix
+Knuckles; knuckles show; knuckles series; knuckles paramount; knuckles idris elba
+Uncharted; uncharted movie; uncharted tom holland; uncharted film; uncharterd
+Rampage; rampage movie; rampage the rock; rampage gorilla; rampage film
+Ratchet & Clank; ratchet and clank movie; ratchet clank; ratchet n clank; ratchet movie; clank movie
+Tomb Raider; tomb raider movie; lara croft; tomb raider 2018; tombraider
+Street Fighter; street fighter movie; streetfighter; street fighter 2026; street figher
+Warcraft; warcraft movie; world of warcraft movie; war craft; warcraft film
+Need for Speed; need for speed movie; nfs movie; need 4 speed; need for speed film
+Prince of Persia; prince of persia movie; prince of persia sands of time; sands of time; prince persia
+Pac-Man and the Ghostly Adventures; pac man show; pacman show; pac man cartoon; ghostly adventures
+The Super Mario Bros. Super Show; mario super show; super show mario; do the mario; mario show 1989; mario cartoon 80s
+Sonic X; sonic x anime; sonicx; sonic x show; sonic x cartoon
+Sonic Boom; sonic boom show; sonic boom cartoon; sonicboom; sonic boom series
+The Cuphead Show; cuphead show; cuphead; cuphead netflix; cup head show
+Skylanders Academy; skylanders; skylanders academy show; skylanders show; sky landers
+Kirby: Right Back at Ya; kirby anime; kirby show; kirby right back at ya; kirby cartoon
+Angry Birds Toons; angry birds cartoon; angry birds show; angry birds summer madness; angry birds mystery island; angry bird toon show
+Rabbids Invasion; rabbids; raving rabbids show; rabbids invasion show; rabbids cartoon
+Assassin's Creed; assassins creed movie; ac movie; assasins creed; assassin creed film; assasin creed movie
+Monster Hunter; monster hunter movie; monsterhunter; monster hunter film; monster hunters
+Super Mario Bros 1993; mario 1993 movie; super mario 1993; live action mario; mario movie 1993; super mario bros live action
+Adventures of Sonic the Hedgehog; sonic satam; sonic cartoon 90s; adventures of sonic; sonic 90s show
+Donkey Kong Country; donkey kong country show; dk country cartoon; donkey kong show; dkc show
+Captain N: The Game Master; captain n; captain n show; captain n game master; captain n cartoon
+Mega Man: Fully Charged; mega man show; megaman cartoon; mega man fully charged; megaman show
+Gran Turismo; gran turismo movie; gt movie; gran turismo film; granturismo
+Carmen Sandiego; carmen sandiego netflix; carmen sandiego show; carmen san diego; where in the world is carmen sandiego
++ Arcane; Dragon Quest Your Story; Dragon Quest; Sonic 2; Halo; Pokemon Concierge; Pokemon Journeys; Mewtwo Strikes Back; Final Fantasy The Spirits Within; Ace Attorney; Professor Layton and the Eternal Diva; Sonic Underground; Legend of Zelda movie; The Legend of Zelda cartoon; Super Mario World cartoon; Adventures of Super Mario Bros 3; Mega Man; Mega Man cartoon; Pikmin Short Movies; Angry Birds Mystery Island; Knuckles series
+
+@8031 C
+Name a movie that's based on a book
+Harry Potter; harry potter movie; harry potter movies; hary potter; harry potter and the sorcerers stone
+Diary of a Wimpy Kid; wimpy kid; diary of a wimpy kid movie; dairy of a wimpy kid; greg heffley
+Percy Jackson; percy jackson and the lightning thief; lightning thief; percy jackson movie; percy jakson
+The Hunger Games; hunger games movie; catching fire; mockingjay; hungergames; sunrise on the reaping
+Charlie and the Chocolate Factory; chocolate factory; willy wonka; willy wonka and the chocolate factory; charlie chocolate factory; wonka
+The Wild Robot; wild robot movie; roz movie; wildrobot; the wild robot book movie
+Dog Man; dogman; dog man movie; dogg man; dog man film
+Matilda; matilda movie; matilda the musical; matilda wormwood; matilda roald dahl
+The Lord of the Rings; lotr; lord of the rings movie; lord of rings; fellowship of the ring; return of the king
+The Chronicles of Narnia; narnia; lion the witch and the wardrobe; narnia movie; magicians nephew
+The Hobbit; hobbit movie; bilbo baggins; an unexpected journey; desolation of smaug; the hobit
+Wonder; wonder movie; wonder 2017; auggie pullman; wonder book movie
+Holes; holes movie; stanley yelnats; holes 2003; hole movie
+Captain Underpants; captain underpants movie; capt underpants; captain under pants; tree house comix
+The Cat in the Hat; cat in the hat movie; cat in hat; the cat and the hat; dr seuss cat in the hat; cat in the hat 2003
+The Grinch; how the grinch stole christmas; grinch movie; dr seuss grinch; the grinch 2018; grinch who stole christmas
+Charlotte's Web; charlottes web movie; charlotte and wilbur; wilbur pig movie; charlotte spider movie; charlottes webb
+Coraline; caroline; coraline movie; coralline; coraline book
+James and the Giant Peach; giant peach; james giant peach; james and the giant peach movie; james and giant peach
+How to Train Your Dragon; httyd; how to train ur dragon; how to train your dragon book; hiccup movie
+Shrek; shrek movie; shrek book; shreck; shrek william steig
+The BFG; big friendly giant; bfg movie; bfg roald dahl; bfg giant; big friendly giant movie
+Paddington; paddington movie; paddington bear; padington; paddington 2
+Winnie the Pooh; pooh movie; winnie the pooh movie; pooh bear movie; winnie the poo
+Alice in Wonderland; alice in wonderland movie; alice wonderland; alice in wonderland 2010; alice and wonderland
+The Jungle Book; jungle book movie; mowgli movie; jungle book 2016; junglebook; the jungle book disney
+Cloudy with a Chance of Meatballs; cloudy meatballs; meatballs movie; cloudy with meatballs; cloudy w a chance of meatballs; cloudy with a chance
+Bridge to Terabithia; terabithia; bridge to terabithia movie; bridge to terebithia; bridge terabithia
+The Lorax; lorax movie; dr seuss lorax; the lorax 2012; once ler; lorax film
+Mary Poppins; mary poppins movie; mary popins; mary poppins returns; poppins
+Fantastic Mr. Fox; mr fox; fantastic mr fox movie; fantastic mister fox; fantastic fox; mr fox movie
+Stuart Little; stuart little movie; stewart little; stuart little mouse; stuart little 2
+Jumanji; jumanji movie; jumanji welcome to the jungle; jumanji 1995; jumangi
+The Polar Express; polar express movie; the polar expres; polar express book; polar train movie; polar express tom hanks
+Where the Wild Things Are; wild things; where the wild things are movie; wild things movie; max and the wild things
+The Bad Guys; bad guys movie; bad guys 2; aaron blabey bad guys; mr wolf movie; badguys
++ Wicked; Wicked For Good; The Wizard of Oz; Twilight; The Maze Runner; Maze Runner; Divergent; Because of Winn-Dixie; A Series of Unfortunate Events; Goosebumps; The Spiderwick Chronicles; Spiderwick; Ramona and Beezus; The One and Only Ivan; Big Fish; Hugo; A Wrinkle in Time; Peter Rabbit; Pinocchio; Peter Pan; 101 Dalmatians; Bambi; The Little Mermaid; The Little Prince; Horton Hears a Who; The Iron Giant; Howl's Moving Castle; Ella Enchanted; The Princess Diaries; Freaky Friday; Hoot; Flipped; The Giver; Ender's Game; Little Women; Anne of Green Gables; Black Beauty; Old Yeller; Where the Red Fern Grows; Marley and Me; A Dog's Purpose; Jurassic Park; Dune; Ready Player One; The Martian; Life of Pi; The Outsiders; Fantastic Beasts; Tuck Everlasting; Inkheart; City of Ember; Nim's Island; Journey to the Center of the Earth; Treasure Island; The Secret Garden; A Little Princess; Heidi; The Secret of NIMH; Watership Down; Harry Potter and the Sorcerer's Stone; Goblet of Fire; Deathly Hallows; Order of the Phoenix; Half-Blood Prince; Chamber of Secrets; Prisoner of Azkaban; The Two Towers; Prince Caspian; Voyage of the Dawn Treader; The Lion the Witch and the Wardrobe; Rodrick Rules; Dog Days; The Long Haul; The Witches; The Twits; Paddington in Peru; Christopher Robin; The Tale of Despereaux; Judy Moody; Hatchet; Frankenstein; Wonka
+
+@8032 C
+Name a superpower
+Flying; fly; flight; ability to fly; flyin
+Invisibility; invisible; turn invisible; going invisible; invisability
+Super strength; super strong; strength; superstrength; super strenght
+Super speed; speed; superspeed; running fast; super fast
+Teleportation; teleport; teleporting; teleportaion; telaport
+Mind reading; read minds; reading minds; telepathy; mindreading
+Time travel; time traveling; going back in time; timetravel; time travle
+Laser eyes; laser vision; heat vision; lazer eyes; shooting lasers
+Healing; healing powers; heal people; healing factor; heal
+Shapeshifting; shape shifting; shapeshift; shape shifter; turn into anything
+Freezing time; stop time; freeze time; time stop; pause time
+Telekinesis; move things with your mind; mind powers; telekinetic; telekenisis
+Fire powers; fire; fire control; shoot fire; pyrokinesis
+Ice powers; ice; freeze things; ice control; elsa powers
+X-ray vision; x ray vision; see through walls; xray; xray eyes; see through things
+Super jump; jump really high; high jump; super jumping; mega jump
+Breathing underwater; breathe underwater; water breathing; underwater breathing; breath underwater
+Talking to animals; talk to animals; speak to animals; animal talking; animal communication
+Shrinking; shrink; getting tiny; shrinking power; become small
+Stretching; stretchy; stretch; rubber body; elastic powers
+Web slinging; webs; shoot webs; spider powers; web shooting
+Electricity powers; electricity; lightning powers; shoot lightning; electric powers
+Force fields; bubble shield; shields; forcefield; energy shield
+Mind control; control minds; controlling minds; mindcontrol; hypnosis
+Immortality; immortal; living forever; live forever; cant die
+Growing giant; get giant; growing huge; giant powers; super size
+Water powers; water control; water bending; control water; hydrokinesis
+Weather control; control the weather; weather powers; storm powers; make it rain
+Cloning yourself; clones; duplication; copy yourself; make clones
+Super hearing; hear everything; super ears; enhanced hearing; super hearing powers
+Night vision; see in the dark; dark vision; nightvision; night sight
+Wall climbing; climb walls; wall crawling; sticking to walls; walk on walls
+Copying powers; power copying; power mimic; steal powers; mimic powers
+Portals; making portals; portal powers; open portals; portal gun
+Magic; magic powers; spells; casting spells; wizard powers
+Earth powers; earth control; earth bending; rock powers; control rocks
++ Super intelligence; Genius level intellect; Super smart; Plant powers; Plant control; Wind powers; Air bending; Sonic scream; Super breath; Freeze breath; Regeneration; Elasticity; Invulnerability; Bulletproof skin; Super durability; Energy blasts; Precognition; Seeing the future; Danger sense; Spider sense; Super luck; Gravity control; Magnetism; Metal control; Sound powers; Light powers; Shadow powers; Darkness powers; Phasing; Walking through walls; Intangibility; Summoning; Animal transformation; Turning into animals; Super senses; Photographic memory; Invincibility; Dimension travel; Time control; Reality warping; Wish granting; Lava powers; Glowing; Camouflage; Wings; Breathing fire; Fire breath; Super swimming; Super flexibility; Sand powers; Rubber powers; Lightning; Thunder powers; Energy absorption; Power absorption; Super vision; Telescopic vision; Laser beams; Levitation; Hovering; Floating; Size changing; Density control; Sorcery; Psychic powers; Astral projection; Speed force; Super reflexes; Sticky hands; Breathing in space; Infinite stamina
+
+@8033 C
+Name a cartoon character who wears a hat
+Mario; super mario; mario bros; mario hat; marioo
+The Cat in the Hat; cat in hat; the cat and the hat; dr seuss cat; cat in the hat dr seuss; catinthehat
+Woody; sheriff woody; woody toy story; woodie; woody cowboy
+Ash Ketchum; ash; ash pokemon; ash ketchup; ash ketchem
+Luigi; luigi mario; luigi bros; luiji; weegee
+Luffy; monkey d luffy; straw hat luffy; luffy one piece; strawhat
+Frosty the Snowman; frosty; frosty snowman; frosty the snow man; frosti
+Donald Duck; donald; donald duck disney; donnald duck; donald the duck
+Dipper Pines; dipper; dipper gravity falls; dipper pine; diper
+Mickey Mouse; mickey; sorcerer mickey; mikey mouse; micky mouse
+Jessie; jessie toy story; jessy; cowgirl jessie; jesse
+Timmy Turner; timmy; timmy fairly odd parents; timmy turner pink hat; timmy tuner
+Finn the Human; finn; finn adventure time; fin the human; finn human
+Perry the Platypus; perry; agent p; perry platypus; perry the platypus fedora
+Smurfs; smurfette; papa smurf; smurf cartoon; blue smurfs; smurfs hat
+Bob the Builder; bob builder; bob the bulder; can we fix it; bob the builder show
+Popeye; popeye the sailor; popeye sailor man; popeye spinach; popey
+Goofy; goofy disney; goofey; goofy hat; goof
+Scrooge McDuck; scrooge; uncle scrooge; scrooge mcduck ducktales; scrooge mc duck
+Pinocchio; pinochio; pinnochio; pinocchio puppet; pinocchio hat
+Peter Pan; peter pan hat; peterpan; peter pan disney; peter pann
+Captain Hook; hook; capt hook; captain hook peter pan; james hook
+Puss in Boots; puss; puss n boots; puss in boot; pus in boots
+Grunkle Stan; stan pines; grunkle stan fez; stan gravity falls; grunkel stan
+Yosemite Sam; yosemite; sam cowboy; yosemity sam; yosemite sam looney tunes
+Elmer Fudd; elmer; elmer fud; fudd; elmer fudd hunter
+Speedy Gonzales; speedy; speedy gonzalez; speedy mouse; speedy sombrero
+Seven Dwarfs; dwarfs; seven dwarves; 7 dwarfs; dopey; snow white dwarfs
+Robin Hood; robin hood fox; robinhood; robin hood disney; robin hood cartoon
+Paddington; paddington bear; padington; paddington hat; paddington movie
+Inspector Gadget; gadget; inspector gadget hat; inspecter gadget; go go gadget
+Carmen Sandiego; carmen; carmen san diego; carmen sandiego hat; carman sandiego
+Yogi Bear; yogi; yogi bear hat; yogie bear; yogi the bear
+The Man with the Yellow Hat; yellow hat man; curious george man; man in the yellow hat; ted curious george; the yellow hat guy
+Mad Hatter; mad hater; hatter; mad hatter alice; madhatter
+Arnold; hey arnold; arnold shortman; arnold football head; arnald
++ Abu; Aladdin; Wario; Waluigi; Smokey Bear; Huey Dewey and Louie; Huey; Dewey; Louie; Chopper; Tony Tony Chopper; Portgas D Ace; Trafalgar Law; Brook; Santa Claus; Santa; Grinch; Sam-I-Am; Merlin; Jiminy Cricket; Geppetto; Mr. Potato Head; Bo Peep; Stinky Pete; Sheriff Callie; Russell; Chef Skinner; Linguini; Bill Cipher; Soos; Wendy; Pops; Patchy the Pirate; Flying Dutchman; SpongeBob; Squidward; Sandy Cheeks; Mr. Krabs; Smee; Top Cat; Huckleberry Hound; Quick Draw McGraw; Magilla Gorilla; Ranger Smith; Snidely Whiplash; Dudley Do-Right; Rocky the Flying Squirrel; Muttley; Granny; Marvin the Martian; Penelope Pitstop; Mojo Jojo; Eustace; Bowler Hat Guy; Detective Pikachu; Basil; Sherlock Gnomes; Gnomeo; Snufkin; Shock; Megumin; Marshall; Chase; Rubble; Paw Patrol; Freddy Fazbear; Little John; Sheriff of Nottingham; Launchpad McQuack; Doc; Grumpy; Sleepy; Bashful; Sneezy; Serena; Dawn; Red; Link; Inspector Clouseau; Snoopy; Witch; Wizard; Cowboy; Pirate; Chef; Leprechaun; Lucky the Leprechaun; Mr. Peanut; Uncle Sam; Sorting Hat
+
+@8034 C
+Name a cartoon character who is yellow
+SpongeBob; spongebob squarepants; sponge bob; spongebob square pants; spongy; sponge bob yellow
+Pikachu; pika; pikachu pokemon; pikachoo; pikachuu; pikachu yellow
+Minions; kevin the minion; bob the minion; stuart; minions despicable me; banana guys
+Homer Simpson; homer; homer simpsons; homer j simpson; homer simpson dad; homer simpsom
+Bart Simpson; bart; bart simpsons; el barto; bartholomew; bart simpsen
+Tweety; tweety bird; tweetie; tweety looney tunes; tweety pie; tweetybird
+Winnie the Pooh; pooh; pooh bear; winnie the poo; winnie; pooh yellow bear
+The Simpsons; simpson family; simpsons characters; yellow family; simpsons cartoon; the simpsons show
+Jake the Dog; jake; jake adventure time; jake dog; jake the dogg; jake from adventure time
+Lisa Simpson; lisa; lisa simpsons; lisa saxophone; lisa simpsom; leesa simpson
+Marge Simpson; marge; marge simpsons; marjorie simpson; marge blue hair; marj simpson
+Maggie Simpson; maggie; maggie simpsons; baby maggie; maggie pacifier; magie simpson
+Joy; joy inside out; joy from inside out; inside out joy; joyy; joy emotion
+Woodstock; woodstock bird; woodstock peanuts; woodstock snoopy; wood stock; woodstok
+Pac-Man; pac man; pacman ghostly adventures; pakman; pac man cartoon; pacman yellow
+Flounder; flounder fish; flounder little mermaid; flownder; flounder ariel; flounder the fish
+Bumblebee; bumble bee; bumblebee transformers; bee transformers; bumblebee robot; bumblebe
+Psyduck; psy duck; psyduck pokemon; sydduck; psyduk; psiduck
+Fluttershy; flutter shy; fluttershy pony; fluttershy mlp; flutershy; fluttershy my little pony
+Chuck; chuck angry birds; yellow angry bird; chuck bird; angry birds chuck; chuk
+Tails; miles tails prower; tails sonic; tails the fox; tailz; tails fox
+Cruz Ramirez; cruz; cruz cars; cruz ramirez cars 3; cruz ramires; yellow race car
+Super Sonic; supersonic; golden sonic; super sonic yellow; super sonik; gold sonic
+Barry B. Benson; barry bee; barry bee movie; barry benson; bee movie bee; barry the bee
+Lemongrab; earl of lemongrab; lemon grab; lemongrab adventure time; unacceptable; lemmongrab
+Banana Joe; banana joe gumball; bananajoe; banana joe cartoon; banana man gumball; banana jo
+Pichu; pichu pokemon; pichu baby pikachu; pichoo; pitchu
+Jolteon; jolteon pokemon; jolteon eevee; joltion; joltean
+Little Miss Sunshine; miss sunshine; little miss sunshine mr men; lil miss sunshine; little miss sunshine cartoon; little miss sunshin
+Mr. Happy; mister happy; mr happy mr men; mr men happy; mr happi; mr happy yellow
+Cheese; cheese fosters; cheese fosters home; i like chocolate milk; cheese imaginary friend; cheez fosters
+Ray the Flying Squirrel; ray squirrel; ray sonic; ray the squirrel; ray flying squirrel
+Yellow M&M; yellow mms; peanut m and m; yellow mnm; yellow m m; yellow candy guy
+Pompompurin; pompom purin; pompompurin sanrio; purin; pom pom purin; pompompurrin
+Gudetama; gudetama egg; lazy egg; gudetama sanrio; gudatama; gude tama
+Maya the Bee; maya bee; maya the bee cartoon; maja the bee; maya bee show; maya
++ Chica; Golden Freddy; Big Bird; Laa-Laa; Rubber Ducky; Ms. Pac-Man; Mr. Burns; Milhouse; Ned Flanders; Ralph Wiggum; Nelson; Moe; Electabuzz; Zapdos; Sandshrew; Drowzee; Hypno; Abra; Kadabra; Alakazam; Joltik; Kero; Simba; Lumiere; Mr. Peanut; Charmy Bee; Peep; Twinkie the Kid; Pikachu Libre; Kevin; Bob; Sun Baby; Teletubbies sun; Penny Fitzgerald; Barry; Yellow bird; Chick; Baby chick; Tweety Pie; Pooh Bear; Homer; Bart; Lisa; Marge; Maggie
+
+@8035 C
+Name a famous duo from a movie or cartoon
+Tom and Jerry; tom n jerry; tom jerry; tom and jery; tom n jery; tom and jerry duo
+SpongeBob and Patrick; spongebob patrick; spongebob n patrick; patrick and spongebob; sponge bob and patrick; patrick spongebob
+Woody and Buzz; buzz and woody; woody buzz; woody and buzz lightyear; buzz woody; woody n buzz
+Timon and Pumbaa; timon pumbaa; timon and pumba; timone and pumbaa; pumbaa and timon; hakuna matata duo
+Phineas and Ferb; phineas ferb; phinias and ferb; phineas n ferb; ferb and phineas; phineas and ferb duo
+Mario and Luigi; mario luigi; mario bros; luigi and mario; mario n luigi; super mario brothers
+Shrek and Donkey; shrek donkey; donkey and shrek; shrek n donkey; shrek and donky; ogre and donkey
+Mike and Sully; mike sully; sully and mike; mike wazowski and sully; mike n sully; sulley and mike
+Lilo and Stitch; lilo stitch; stitch and lilo; lilo n stitch; lilo and stich; lilo and stitch duo
+Batman and Robin; batman robin; robin and batman; dynamic duo; batman n robin; bat man and robin
+Scooby and Shaggy; shaggy and scooby; scooby doo and shaggy; scooby shaggy; shaggy scooby; scoob and shaggy
+Anna and Elsa; elsa and anna; anna elsa; frozen sisters; elsa anna; anna n elsa
+Nick and Judy; judy and nick; nick wilde and judy hopps; zootopia duo; judy hopps and nick wilde; nick n judy
+Rumi and Jinu; jinu and rumi; rumi jinu; rumi and jinu kpop demon hunters; rumi n jinu; jinu rumi
+Mickey and Minnie; minnie and mickey; mickey minnie; mickey and minnie mouse; micky and minnie; mickey n minnie
+Finn and Jake; jake and finn; finn jake; adventure time duo; fin and jake; finn n jake
+Chip and Dale; chip n dale; chip dale; dale and chip; chip and dale chipmunks; chip an dale
+Bluey and Bingo; bingo and bluey; bluey bingo; bluey n bingo; bluey and bingo heeler; bluie and bingo
+Lightning McQueen and Mater; mcqueen and mater; mater and mcqueen; lightning and mater; mater and lightning; mcqueen mater
+Wallace and Gromit; wallace gromit; wallace n gromit; wallace and grommit; gromit and wallace; wallis and gromit
+Mordecai and Rigby; rigby and mordecai; mordecai rigby; regular show duo; mordecai n rigby; mordekai and rigby
+Gumball and Darwin; darwin and gumball; gumball darwin; gumball n darwin; gumbal and darwin; gumball and darwin watterson
+Dipper and Mabel; mabel and dipper; dipper mabel; mystery twins; dipper n mabel; dipper and mable
+Sonic and Tails; tails and sonic; sonic tails; sonic n tails; sonic and tails duo; sonic and tails the fox
+Han Solo and Chewbacca; han and chewie; han solo and chewie; chewie and han; han chewbacca; chewbacca and han solo
+R2-D2 and C-3PO; c3po and r2d2; r2 and 3po; artoo and threepio; r2 d2 and c 3po; droids r2 and c3po
+Harry and Ron; harry potter and ron; ron and harry; harry ron; harry and ron weasley; harry n ron
+Ash and Pikachu; pikachu and ash; ash pikachu; ash ketchum and pikachu; ash n pikachu; ash and pika
+Ladybug and Cat Noir; cat noir and ladybug; ladybug cat noir; marinette and adrien; ladybug and chat noir; ladybug n cat noir
+Pinky and the Brain; pinky brain; brain and pinky; pinky n the brain; pinky and brain; pinkie and the brain
+Thing 1 and Thing 2; thing 1 thing 2; things 1 and 2; dr seuss things; thing 2 and thing 1; the things cat in the hat
+Sylvester and Tweety; tweety and sylvester; sylvester tweety; tweety sylvester; sylvester n tweety; silvester and tweety
+Bugs Bunny and Daffy Duck; bugs and daffy; daffy and bugs; bugs bunny daffy duck; bugs n daffy; daffy duck and bugs bunny
+Wile E. Coyote and Road Runner; coyote and road runner; road runner and coyote; wile e coyote and roadrunner; roadrunner and coyote; coyote and roadrunner
+Frodo and Sam; sam and frodo; frodo sam; frodo and samwise; frodo n sam; frodo and sam lotr
+Rocky and Bullwinkle; bullwinkle and rocky; rocky bullwinkle; moose and squirrel; rocky n bullwinkle; rocky and bulwinkle
++ Gru and the Minions; Gru and Minions; Kim and Ron; Kim Possible and Ron; Mr. Peabody and Sherman; Peabody and Sherman; Bert and Ernie; Laurel and Hardy; Abbott and Costello; Lady and the Tramp; Beauty and the Beast; Simba and Nala; Simba and Mufasa; Ariel and Flounder; Ariel and Sebastian; Marlin and Dory; Nemo and Dory; Woody and Jessie; Garfield and Odie; Snoopy and Woodstock; Charlie Brown and Snoopy; Steve and Alex; Mario and Peach; Spider-Man and Miles; Miles and Gwen; Rocket and Groot; Captain America and Bucky; Thor and Loki; Shrek and Fiona; Puss and Kitty; Hiccup and Toothless; Po and Tigress; Carl and Russell; Russell and Dug; Remy and Linguini; WALL-E and EVE; Joy and Sadness; Miguel and Hector; Luca and Alberto; Ember and Wade; Ian and Barley; Ralph and Vanellope; Hiro and Baymax; Moana and Maui; Aladdin and Jasmine; Aladdin and Genie; Aladdin and Abu; Rapunzel and Flynn; Tiana and Naveen; Belle and Beast; Mulan and Mushu; Kristoff and Sven; Olaf and Sven; Barbie and Ken; Elphaba and Glinda; Max and Duke; Bolt and Mittens; Pongo and Perdita; Tod and Copper; Sonic and Knuckles; Sonic and Shadow; Ratchet and Clank; Jak and Daxter; Banjo and Kazooie; Ed Edd n Eddy; Squidward and SpongeBob; Plankton and Karen; Mr. Krabs and Plankton; Sandy and SpongeBob; Arnold and Gerald; Tommy and Chuckie; Phil and Lil; Cosmo and Wanda; Timmy and Cosmo; Dexter and Dee Dee; Courage and Muriel; Blossom and Bubbles; Ben and Gwen; Danny and Sam; Jimmy and Carl; Lincoln and Clyde; Mac and Bloo; Ice King and Gunter; Finn and Marceline; Steven and Connie; Ruby and Sapphire; Robin and Starfire; Aang and Katara; Zuko and Iroh; Sokka and Katara; Naruto and Sasuke; Goku and Vegeta; Tanjiro and Nezuko; Edward and Alphonse; Saitama and Genos; Doraemon and Nobita; Popeye and Olive Oyl; Fred and Barney; Fred and Wilma; George and Jane; Yogi and Boo-Boo; Scooby and Scrappy; Daphne and Fred; Luke and Leia; Han and Luke; Obi-Wan and Anakin; Mando and Grogu; Rey and Finn; Harry and Hermione; Ron and Hermione; Fred and George; Merry and Pippin; Gandalf and Frodo; Marty and Doc; Bill and Ted; Woody and Bo Peep; Rumi and Mira; Zoey and Mira; Kevin and Bob; Stitch and Angel; Lilo and Nani; Elsa and Olaf; Anna and Kristoff
+
+@8036 C
+Name a famous movie monster
+Godzilla; godzila; godzilla movie; gojira; godzilla x kong
+King Kong; kong; king kong movie; kingkong; giant gorilla
+Frankenstein; frankenstein monster; frankenstien; frankenstine; frankenstein movie; franken stein
+Dracula; count dracula; drac; dracula vampire; draculla
+Sully; sulley; james p sullivan; sully monsters inc; big blue monster
+Mike Wazowski; mike; mike wazowski monsters inc; mike wazowsky; wazowski
+Freddy Fazbear; freddy; fnaf; freddy fazbear fnaf; freddy faz bear
+The Mummy; mummy movie; mummy monster; mumy; imhotep; wrapped mummy
+Werewolf; wolf man; the wolfman; werewolves; were wolf
+Gremlins; gizmo; gremlins movie; stripe gremlin; mogwai; gremlinz
+Shrek; shrek ogre; shrek the ogre; shreck; ogre
+The Grinch; mr grinch; grinch monster; grinchy; grinch movie; grinch who stole christmas
+Oogie Boogie; oogie; oogie boogie man; boogie man; oggie boogie
+Stay Puft Marshmallow Man; marshmallow man; stay puft; stay puffed marshmallow man; ghostbusters marshmallow
+Slimer; slimer ghostbusters; green ghost; slimer ghost; slimmer
+Kaiju; pacific rim monster; pacific rim; giant monster; kaiju monster
+Mothra; mothra godzilla; giant moth; mothra monster; motra
+King Ghidorah; ghidorah; three headed dragon; king ghidora; ghidora
+Venom; venom marvel; venom symbiote; eddie brock; venum
+The Other Mother; beldam; coraline mom; button eye mom; coraline other mother; other mom
+Jaws; jaws shark; great white shark jaws; jaws movie; bruce the shark
+Kraken; release the kraken; kraken monster; giant squid; kracken
+Gollum; smeagol; my precious; golum; gollum lotr
+Smaug; smaug dragon; smaug hobbit; smog; smaug the dragon
+Slappy; slappy the dummy; goosebumps dummy; slappy goosebumps; slapy
+Bigfoot; big foot; sasquatch; bigfoot monster; bigfoot movie
+Yeti; abominable snowman; abominable; yeti monster; yetti
+Monster House; monster house monster; haunted house monster; nebbercracker house; monster house movie
+The Blob; blob movie; blob monster; giant blob; slime blob; the blob 1958
+Creature from the Black Lagoon; gill man; black lagoon creature; creature from black lagoon; lagoon monster
+Cyclops; cyclopes; one eyed giant; cyclops monster; sinbad cyclops
+Medusa; medusa snake hair; gorgon; medusa monster; madusa
+Zombie; zombies; zombie movie; undead; zombi; zombie monster
+Vampire; vampire monster; vampyre; vampier; vampire movie; vampire fangs
+Ghost; spooky ghost; ghost monster; goast; boo ghost; haunting ghost
+Randall; randall boggs; randall monsters inc; randal; chameleon monster
++ Mechagodzilla; Rodan; Gamera; Megalodon; The Meg; Godzilla Minus One; Bride of Frankenstein; Wolfman; Invisible Man; Phantom of the Opera; Mavis; Murray; Wayne; Griffin; Blobby; Bonnie; Chica; Foxy; Springtrap; Golden Freddy; Mangle; Marionette; Waternoose; Henry J Waternoose; Celia; Johnny Worthington; Loch Ness Monster; Nessie; Chupacabra; Mothman; Leviathan; Sea monster; Sea serpent; Basilisk; Dementor; Aragog; Troll; Cave troll; Balrog; Orc; Shelob; Giant spider; Lycan; Ghoul; Goblin; Bogeyman; Boogeyman; Monster; Alien; Cloverfield monster; Graboid; Gargoyle; Minotaur; Hydra; Cerberus; Chimera; Sandworm; Rancor; Wampa; Sarlacc; Krayt dragon; Demogorgon; Vecna; Mind Flayer; Insectosaurus; Ginormica; Missing Link; Predator; Skull Crawler; Biollante; Destoroyah; Anguirus; Jabberwocky; Headless Horseman; Grim Reaper; Swamp Thing; Pumpkinhead; Mr. Hyde; Creature; Werewolves; Vampires; Ghosts; Zombies; Mummies; Kong; Ghidorah
+
+@8037 C
+Name a Disney animal sidekick
+Pascal; pascal tangled; pascal chameleon; paskal; pascal rapunzel
+Abu; abu aladdin; abu monkey; aboo; abu the monkey
+Flounder; flounder fish; flounder little mermaid; flownder; flounder ariel
+Timon; timon lion king; timon meerkat; timone; timmon
+Pumbaa; pumba; pumbaa warthog; pumbaa lion king; pumbah
+Mushu; mushu dragon; mushu mulan; moo shoo; mooshu
+Sebastian; sebastian crab; sebastian little mermaid; sebastien; sebastion
+Hei Hei; heihei; hei hei chicken; hey hey; hei hei moana
+Sven; sven reindeer; sven frozen; svenn; sven kristoff
+Meeko; meeko raccoon; meeko pocahontas; miko; meeko racoon
+Rajah; rajah tiger; raja; jasmine tiger; rajah aladdin
+Maximus; maximus horse; maximus tangled; max horse; maximus the horse
+Pua; pua pig; pua moana; puah; pua the pig
+Zazu; zazu bird; zazu lion king; zazoo; zazu hornbill
+Iago; iago parrot; iago aladdin; yago; iago bird
+Dug; dug the dog; dug up; doug up; dug dog
+Dante; dante coco; dante dog; xolo dog; dante the dog; dantay
+Gus; gus gus; gus mouse; gus cinderella; gusgus
+Jaq; jaq mouse; jaq cinderella; jacques; jack mouse
+Thumper; thumper rabbit; thumper bambi; thumper bunny; thumpr
+Flower; flower skunk; flower bambi; flower the skunk; flour skunk
+Bruni; bruni salamander; fire salamander; bruni frozen 2; brunie; bruni frozen
+Jiminy Cricket; jiminy; jimminy cricket; jiminy cricket pinocchio; jiminy crickett
+Cri-Kee; crikee; cri kee cricket; lucky cricket; cricket mulan
+Baloo; baloo bear; baloo jungle book; balu; baloo the bear
+Bagheera; bagheera panther; bagheera jungle book; bageera; bagira
+Rafiki; rafiki monkey; rafiki lion king; rafikki; rafiki baboon
+Figaro; figaro cat; figaro pinocchio; figero; figaro kitten
+Little Brother; little brother dog; mulan dog; little brother mulan; lil brother
+Percy; percy pug; percy pocahontas; percy dog; persy
+Flit; flit hummingbird; flit pocahontas; flitt; hummingbird pocahontas
+Tuk Tuk; tuktuk; tuk tuk raya; tuk tuk bug; raya pet; tuk tuk the bug
+Scuttle; scuttle seagull; scuttle little mermaid; skuttle; scuttle bird; scuttle the seagull
+Ray; ray firefly; ray the firefly; rae firefly; ray princess and the frog; firefly ray
+Louis; louis alligator; louis gator; louie alligator; louis princess and the frog; louis the alligator
+Timothy Q. Mouse; timothy mouse; timothy dumbo; timothy; dumbo mouse
++ Pegasus; Khan; Archimedes; Max; Rhino; Terk; Tantor; Valentino; Little John; Morph; Friend Owl; Owl; Bruno; Major; Samson; Cleo; Evinrude; Big Mama; Tito; Rutt; Tuke; Kevin; Pepita; Squirt; Crush; Stitch; Chip; Dale; Pluto; Bullseye; Lucky; Mochi; Dinah; Heimlich; Gurgi; Toby; Basil; Sergeant Tibbs; Colonel; Pain; Panic
+
+@8038 C
+Name a show on Disney Channel
+Bluey; bluey show; bluey disney; bluie; bluey cartoon
+Phineas and Ferb; phineas ferb; phinias and ferb; phineas n ferb; ferb and phineas; phineas and ferb show
+Hannah Montana; hanna montana; hannah montanna; miley cyrus show; hannah montana show
+Wizards of Waverly Place; wizards beyond waverly place; waverly place; wizards show; wizzards of waverly place; wizards of waverley place
+Big City Greens; big city greens show; bcg; big city greens disney; cricket green
+Gravity Falls; gravityfalls; gravity falls show; gravity falls disney; gravity fals
+Jessie; jessie show; jessie disney channel; jessy show; jessie ross
+Kiff; kiff show; kiff disney; kif; kiff and barry
+Good Luck Charlie; good luck charlie show; gluck charlie; good luck charley; teddy and charlie
+Miraculous Ladybug; miraculous; ladybug and cat noir; miraculous ladybug show; miraculous tales
+Liv and Maddie; liv and maddy; liv maddie; liv and maddie show; liv n maddie; liv and madie
+Austin & Ally; austin ally; austin and ally show; austin n ally; austin and allie; austin & ally disney
+Bunk'd; bunked; bunk d; camp kikiwaka; bunkd show; bunkd disney
+That's So Raven; thats so raven show; so raven; raven show; that so raven disney; thats so raven 2000s
+Raven's Home; ravens home show; raven baxter; ravens house; ravenshome; raven symone show
+Kim Possible; kim possible show; kimpossible; kim possible cartoon; kim posible
+The Suite Life of Zack & Cody; suite life; zack and cody; suite life on deck; sweet life of zack and cody; suite life zack cody
+Girl Meets World; riley and maya; girl meets world disney; girl meets world show; riley matthews show
+Sonny with a Chance; sonny with a chance show; sonny chance; so random; demi lovato show
+Andi Mack; andi mack show; andy mack; andi mac; andi mack disney
+The Owl House; owl house show; owl house disney; luz owl house; owlhouse; the owl house cartoon
+Amphibia; amphibia show; anne boonchuy; amfibia; amphibia disney
+Star vs. the Forces of Evil; star butterfly show; star vs; star vs forces of evil; star versus the forces of evil; svtfoe
+Lilo & Stitch: The Series; lilo and stitch show; stitch show; lilo stitch series; lilo and stitch cartoon; lilo & stitch tv
+The Proud Family; proud family louder and prouder; penny proud; proud family show; proudfamily; the proud fam
+Hailey's On It!; haileys on it show; hailey show disney; hailey banks; haileys onit; hayleys on it
+Moon Girl and Devil Dinosaur; moon girl; moon girl and devil dinosaur show; devil dinosaur; moongirl
+Hamster & Gretel; hamster gretel; hamster n gretel; hamster and gretel show; hamster and gretal; hamster & gretel disney
+Mickey Mouse Clubhouse; mickey mouse clubhouse show; mickey clubhouse; mickey mouse club house; mickey mouse funhouse
+Spidey and His Amazing Friends; spidey and his amazing friends show; spidey; spidey and friends; spidey amazing friends
+Doc McStuffins; doc mcstuffins show; doc mc stuffins; doc mcstuffin; doc mcstuffins disney
+Sofia the First; sofia; sofia the first show; sophia the first; princess sofia
+PJ Masks; pj masks show; pjmasks; pajama masks; catboy owlette gekko
+DuckTales; duck tales; ducktales 2017; ducktales show; ducktails
+Shake It Up; shake it up show; shake it up disney; cece and rocky; shake it up zendaya; shakeitup
+Lizzie McGuire; lizzie mcguire show; lizzy mcguire; lizzie maguire; lizzie mcguire disney
++ Zombies; Descendants; High School Musical; Camp Rock; Teen Beach Movie; Halloweentown; Twitches; Wizards Beyond Waverly Place; Electric Bloom; Primos; Ariel; SuperKitties; Firebuds; Vampirina; Puppy Dog Pals; The Lion Guard; Elena of Avalor; Big Hero 6 The Series; Zombies The Re-Animated Series; Gabby Duran and the Unsittables; Sydney to the Max; Coop and Cami Ask the World; Stuck in the Middle; Bizaardvark; Best Friends Whenever; K.C. Undercover; Dog with a Blog; A.N.T. Farm; Jonas; Phil of the Future; Even Stevens; Cory in the House; The Replacements; American Dragon Jake Long; Fish Hooks; Pickle and Peanut; Wander Over Yonder; Milo Murphy's Law; Tangled The Series; Rapunzel's Tangled Adventure; Handy Manny; Jake and the Never Land Pirates; Little Einsteins; Special Agent Oso; Imagination Movers; Mickey Mouse Funhouse; Mickey Mouse Mixed-Up Adventures; T.O.T.S.; Alice's Wonderland Bakery; Fancy Nancy; Muppet Babies; Pupstruction; Kindergarten The Musical; Suite Life on Deck; Lab Rats; Kickin' It; Mighty Med; Recess; Pepper Ann; The Weekenders; Lloyd in Space; Brandy and Mr. Whiskers; The Emperor's New School; Austin and Ally; Liv and Maddie show
+
+@8039 C
+Name a famous movie star
+Dwayne Johnson; the rock; dwayne the rock johnson; rock johnson; dwane johnson
+Tom Holland; tom holland spiderman; tom holand; tommy holland; holland
+Jack Black; jackblack; jack black minecraft; jack blac; steve jack black
+Zendaya; zendaya actress; zendeya; zendaya coleman; zen daya
+Ryan Reynolds; ryan renolds; reynolds; ryan reynolds actor; ryan reynols; ryan raynolds
+Tom Cruise; tom cruse; cruise; tom cruise mission impossible; tom cruz
+Keanu Reeves; keanu; keanu reaves; keanu reeves actor; keanu reevs
+Chris Pratt; chris prat; pratt; chris pratt mario; star lord actor
+Kevin Hart; kevin heart; kevin hart actor; hart; kev hart
+Leonardo DiCaprio; leo dicaprio; dicaprio; leonardo di caprio; leo
+Will Smith; will smith actor; fresh prince; willsmith; will smit
+Jason Momoa; momoa; jason mamoa; jason momoa minecraft; aquaman actor
+Adam Sandler; sandler; adam sandlar; adam sandler happy gilmore; adam sandeler
+Tom Hanks; hanks; tom hanks woody; tom hanks forrest gump; tom hanx
+Timothée Chalamet; timothy chalamet; timmy chalamet; chalamet; timothee; timothy shalamay
+Robert Downey Jr.; rdj; robert downey junior; iron man actor; downey jr; robert downy jr
+Margot Robbie; margot; margot robby; margo robbie; barbie actress
+Ryan Gosling; gosling; ryan goslin; ken actor; ryan gosling ken
+Pedro Pascal; pedro; pedro pascal actor; pedro pascale; mandalorian actor
+Jenna Ortega; jenna; jenna ortega wednesday; jena ortega; wednesday actress
+Millie Bobby Brown; millie bobby brown actress; millie brown; mbb; eleven actress
+Chris Hemsworth; hemsworth; chris hemsworth thor; thor actor; chris hemswork
+Chris Evans; chris evens; captain america actor; chris evans cap; evans
+Scarlett Johansson; scarlett; scarlet johansson; black widow actress; scarlett johanson
+Will Ferrell; will ferell; will farrell; elf actor; ferrell
+Jim Carrey; jim carey; jim carrey grinch; carrey; robotnik actor
+Ariana Grande; ariana; ariana grande glinda; ari grande; arianna grande
+Cynthia Erivo; cynthia; elphaba actress; cynthia erivo wicked; cinthia erivo
+Morgan Freeman; freeman; morgan freedman; morgan freeman voice; morgan freemen
+Samuel L. Jackson; samuel jackson; sam jackson; nick fury actor; samuel l jackson actor; samual jackson
+Denzel Washington; denzel; denzel washington actor; densel washington; washington
+Jackie Chan; jacky chan; jackie chan actor; chan; jackie chann
+Hugh Jackman; jackman; wolverine actor; hugh jackmen; hugh jackman wolverine
+Emma Watson; hermione actress; emma watson actress; emma whatson; watson
+Daniel Radcliffe; harry potter actor; daniel radcliff; radcliffe; dan radcliffe
+John Cena; cena; john sena; you cant see me; john cena actor
++ Brad Pitt; Johnny Depp; Vin Diesel; Jason Statham; Sylvester Stallone; Arnold Schwarzenegger; Mark Wahlberg; Matt Damon; Ben Affleck; Christian Bale; Robert Pattinson; Henry Cavill; David Corenswet; Gal Gadot; Brie Larson; Florence Pugh; Paul Rudd; Tom Hiddleston; Benedict Cumberbatch; Mark Ruffalo; Eddie Murphy; Steve Carell; Owen Wilson; Ben Stiller; Seth Rogen; Jonah Hill; Michael B. Jordan; Chadwick Boseman; Letitia Wright; Lupita Nyong'o; Anya Taylor-Joy; Emma Stone; Jennifer Lawrence; Sandra Bullock; Julia Roberts; Meryl Streep; Anne Hathaway; Jennifer Lopez; Jennifer Aniston; Reese Witherspoon; Selena Gomez; Hailee Steinfeld; Austin Butler; Glen Powell; Harrison Ford; Mark Hamill; Daisy Ridley; Ewan McGregor; Natalie Portman; Keira Knightley; Orlando Bloom; Elijah Wood; Ian McKellen; Viola Davis; Octavia Spencer; Tom Felton; Rupert Grint; Emma Myers; Danielle Brooks; Jennifer Coolidge; Ben Schwartz; Idris Elba; Zac Efron; Vanessa Hudgens; Dove Cameron; Sofia Carson; Olivia Rodrigo; Miley Cyrus; Halle Bailey; Rachel Zegler; Auli'i Cravalho; Kristen Bell; Idina Menzel; Josh Gad; Jonathan Groff; Nicolas Cage; Steve Martin; Robin Williams; Bill Murray; Matthew McConaughey; Keegan-Michael Key; Charlie Day; Awkwafina; Simu Liu; Ke Huy Quan; Michelle Yeoh; Oscar Isaac; Mahershala Ali; Jamie Foxx; Kevin Costner; Tom Hardy; Cillian Murphy; Robert De Niro; Al Pacino; Jack Nicholson; Bruce Willis; Liam Neeson; Hugh Grant; Emma Thompson; Helena Bonham Carter; Gary Oldman; Ralph Fiennes; Alan Rickman; Maggie Smith; Jeff Goldblum; Chris Pine; Zoe Saldana; Karen Gillan; Dave Bautista; Bradley Cooper; Mila Kunis; Cameron Diaz; Antonio Banderas; Mike Myers; Eddie Redmayne; Jude Law; Tobey Maguire; Andrew Garfield; Shameik Moore; Jake Gyllenhaal; Emily Blunt; John Krasinski; Dakota Fanning; Elle Fanning; Saoirse Ronan; Sadie Sink; Finn Wolfhard; Noah Schnapp; Gaten Matarazzo; Caleb McLaughlin; Winona Ryder; David Harbour; Jacob Tremblay; Walker Scobell; Leah Sava Jeffries; Aryan Simhadri
+
+@8040 C starts:b
+Name a cartoon character whose name starts with B
+Bugs Bunny; bugs; bugs bunny looney tunes; bugz bunny; bugs buny; whats up doc
+Bluey; bluey heeler; bluie; bluey dog; blooey
+Bart Simpson; bart; bart simpsons; el barto; bart simpsen
+Batman; bat man; batman cartoon; bruce wayne; batman animated; batmen
+Buzz Lightyear; buzz; buzz light year; buzzlightyear; lightyear
+Bowser; king koopa; bowzer; bowser mario; bowser koopa
+Belle; belle beauty and the beast; bell; belle disney; princess belle
+Bingo; bingo heeler; bingo bluey; bingo dog; bingoo
+Baymax; bay max; baymax big hero 6; baymaxx; baymax robot
+Barbie; barbie doll; barbie movie; barbie cartoon; barbi; barbie roberts
+Bambi; bambi deer; bambi disney; bamby; bambie
+Baloo; baloo bear; baloo jungle book; balu; baloo the bear
+Ben 10; ben 10 omnitrix; ben tennyson; ben10; ben 10 alien force
+Bubbles; bubbles powerpuff; bubbles powerpuff girls; bubbels; bubbles ppg
+Blossom; blossom powerpuff; blossom powerpuff girls; blosom; blossom ppg
+Buttercup; buttercup powerpuff; buttercup powerpuff girls; butter cup; buttercup ppg
+Bob the Builder; bob builder; bob the bulder; can we fix it; bob the builder show
+Barney; barney the dinosaur; barney purple dinosaur; barny; barneys world
+Boo; boo monsters inc; boo from monsters inc; boo girl; booo
+Beast Boy; beastboy; beast boy teen titans; beast boi; garfield logan
+Bumblebee; bumble bee; bumblebee transformers; bee transformers; bumblebee robot
+Boots; boots the monkey; boots dora; boots monkey; botts
+Bullseye; bullseye horse; bulls eye; bullseye toy story; bulleye
+Bo Peep; bo; bopeep; bo peep toy story; little bo peep
+Bagheera; bagheera panther; bagheera jungle book; bageera; bagira
+Blue; blues clues; blue dog; blue from blues clues; blue puppy; blue clues dog
+Beast; beast disney; beast beauty and the beast; beasty; prince adam
+Boo-Boo; boo boo; boo boo bear; boo boo yogi; booboo bear; yogi friend boo boo
+Brock; brock pokemon; brock harrison; brok; brock gym leader
+Bulbasaur; bulbasaur pokemon; bulbasuar; bulba; bulbasor
+Blastoise; blastoise pokemon; blastoys; blastois; blastoise turtle
+Benson; benson regular show; benson gumball machine; bensen; benson boss
+Bloo; blooregard; bloo fosters; bloo fosters home; blue blob
+The Brain; brain mouse; pinky and the brain; brain cartoon; brain from pinky; braine
+Bubblegum; princess bubblegum; bubble gum; pb adventure time; bubblegum princess
+Bowser Jr.; bowser junior; baby bowser; bowser son; bowser jr mario; bowsers kid
++ Barnacle Boy; Bubble Bass; Betty Boop; Bullwinkle; Boris; Baby Shark; Bill Cipher; Benny the Cab; Bebop; Bandit; Brandy; Blaze; Bonnie; Bonnie Hopps; Bogo; Bellwether; Benjamin Clawhauser; Baby Herman; Beaker; Bert; Big Bird; Bob; Bob the Minion; Banana Joe; Birdo; Blaziken; Bidoof; Bellsprout; Butterfree; Beedrill; Buneary; Boruto; Bakugo; Bulma; Broly; Byakuya; Buggy; Brook; Boa Hancock; Blackbeard; BMO; Billy; Buford; Baljeet; Basil; Bernard; Bianca; Bashful; Bruni; Bruno; Bolt; Bandit Heeler; Barry B. Benson; Bentley; Blinky; Batgirl; Black Panther; Black Widow; Bucky; Blue Beetle; Booster Gold; Brainiac; Bane; Bizarro; Black Canary; Bulkhead; Barricade; Butch; Babs Bunny; Buster Bunny; Barney Rubble; Bamm-Bamm; Betty Rubble; Boss Baby; Bob Parr; Baby Bop; BJ; Baby Yoda; Bilbo; Baby Groot; Black Cat; Big Chungus; Brobee; Badtz-Maru; Bunnicula; Boomer; Bloom

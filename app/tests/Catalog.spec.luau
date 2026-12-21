@@ -27,7 +27,7 @@ local roster: { Tier } = {
 	{
 		rarity = "KITE",
 		price = 25000,
-		ids = { "Macaw", "HotAirBalloon", "Dragonfly", "Owl", "NimbusAlpaca" },
+		ids = { "HotAirBalloon", "Dragonfly", "Owl", "NimbusAlpaca", "Macaw" },
 	},
 	{
 		rarity = "CLOUD NINE",
@@ -39,11 +39,11 @@ local roster: { Tier } = {
 		price = 60000,
 		ids = { "Satellite", "Thundercloud", "FlyingSaucer", "Albatross", "SolarKoi" },
 	},
-	{ rarity = "SKY HIGH", price = 90000, ids = { "Phoenix", "SkyWhale", "SkyDragon", "CometGecko" } },
+	{ rarity = "SKY HIGH", price = 90000, ids = { "SkyWhale", "SkyDragon", "CometGecko", "Phoenix" } },
 	{
 		rarity = "OVER THE MOON",
 		price = 120000,
-		ids = { "VoidCore", "MoonFisher", "BoneDragon", "StarAngler", "RedBalloon" },
+		ids = { "BoneDragon", "StarAngler", "RedBalloon", "MoonFisher", "VoidCore" },
 	},
 	{
 		rarity = "TRUE NOILLIRK",
@@ -51,6 +51,9 @@ local roster: { Tier } = {
 		ids = { "NoillirkPrime", "AstralSovereign", "TungTungSahur" },
 	},
 }
+
+-- Prestige pets: exact prices above the rest of their tier, each keeping its tier.
+local PRESTIGE = { Macaw = 30000, Phoenix = 100000, MoonFisher = 130000, VoidCore = 150000 }
 
 local knownRarities = {}
 for _, rarity in Config.Rarities do
@@ -67,8 +70,15 @@ local validFlights = {
 	hovering = true,
 	other_self_flying = true,
 }
-local balloonAssisted =
-	{ Capybara = true, Krill = true, SkyFrog = true, Snail = true, Squirrel = true, MossTurtle = true, Axolotl = true }
+local balloonAssisted = {
+	Capybara = true,
+	Krill = true,
+	SkyFrog = true,
+	Snail = true,
+	Squirrel = true,
+	MossTurtle = true,
+	Axolotl = true,
+}
 for _, mascot in Config.Mascots do
 	assert(not byId[mascot.id], `Duplicate mascot id {mascot.id}`)
 	assert(knownRarities[mascot.rarity], `Unknown rarity {mascot.rarity} for {mascot.id}`)
@@ -92,7 +102,8 @@ for _, tier in roster do
 		assert(Config.Mascots[index] == mascot, `Expected {id} at roster index {index}`)
 		assert(mascot.rarity == rarity, `Expected {rarity} for {id}`)
 		if id ~= "Capybara" and mascot.forSale ~= false and not mascot.vip then
-			assert(mascot.price > 0 and mascot.price == price, `Expected tier price {price} for {id}`)
+			local expected = PRESTIGE[id] or price
+			assert(mascot.price > 0 and mascot.price == expected, `Expected price {expected} for {id}`)
 		end
 	end
 end
@@ -101,5 +112,17 @@ assert(byId.RedBalloon.forSale == false, "Red Balloon must remain a showcase")
 assert(byId.AstralSovereign.forSale == false, "Astral Sovereign must remain an unlock")
 assert(byId.TungTungSahur.vip, "Tung-Tung Sahur must remain VIP")
 assert(byId.NoillirkPrime.forSale ~= false and not byId.NoillirkPrime.vip, "Noillirk Prime must be buyable")
+for id, price in PRESTIGE do
+	local mascot = byId[id]
+	assert(mascot.forSale ~= false and not mascot.vip, `{id} must be buyable for Feathers`)
+	assert(mascot.price == price, `{id} costs exactly {price}`)
+end
+assert(byId.Macaw.rarity == "KITE", "Macaw stays a Kite pet")
+-- Each tier builds up to its chase pet: the prestige pets close their tiers on the shelf.
+for _, id in { "Macaw", "Phoenix", "VoidCore" } do
+	local at = table.find(Config.Mascots, byId[id]) :: number
+	local following = Config.Mascots[at + 1]
+	assert(following == nil or following.rarity ~= byId[id].rarity, `{id} is the last pet of its tier`)
+end
 
 print(`Catalog: {index} mascots verified`)

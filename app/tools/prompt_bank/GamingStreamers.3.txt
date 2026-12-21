@@ -1,0 +1,521 @@
+# Gaming & Streamers, part 3 (4028-4040).
+
+@4028 C
+Name a game kids play on their school Chromebook
+Blooket; blooket game; blookit; blooket play
+Slope; slope game; slope unblocked; slope ball
+Retro Bowl; retro bowl game; retrobowl; retro bowl college
+Cool Math Games; coolmath games; coolmath; cool math
+Gimkit; gim kit; gimkit live; gimkit game
+Kahoot; kahoot game; kahoot quiz; kahoots
+Chrome Dino game; dino game; dinosaur game; chrome dino; t rex game
+Run 3; run 3 game; run three; run 2
+Fireboy and Watergirl; fireboy watergirl; fire and water; fireboy and watergirl game
+Geometry Dash; geometry dash lite; geo dash; gd
+Moto X3M; motox3m; moto x3m bike race; moto x 3m
+1v1.LOL; 1v1 lol; 1v1lol; one v one lol
+Bloxd.io; bloxd; bloxd io; bloxdio
+Prodigy; prodigy math; prodigy math game; prodigy game
+Basketball Stars; basketball stars game; bball stars; basketball star
+Eggy Car; eggy car game; eggycar; egg car
+Snake; google snake; snake game; nokia snake
+Tunnel Rush; tunnel rush game; tunnelrush; tunnel run
+Drift Boss; driftboss; drift boss game; drift bos
+OvO; ovo game; o v o; ovo unblocked
+Paper.io; paper io; paperio; paper io 2
+Slither.io; slither io; slitherio; slither
+Smash Karts; smash kart; smashkarts; smash karts io
+Polytrack; poly track; polytrack game; polytrack racing
+Basket Random; basket random game; basketball random; basket randoms
+Papa's Pizzeria; papas pizzeria; papa pizzeria; papas games
+Cookie Clicker; cookie clicker game; cookieclicker; cookie clickr
+Nitro Type; nitrotype; nitro type game; nitro typing
+Monkey Mart; monkey mart game; monkeymart; monkey market
+Snow Rider 3D; snow rider; snowrider; snow rider 3d game
+Shell Shockers; shell shocker; shellshockers; egg shooter
+Wordle; wordle game; wordel; nyt wordle
+Minecraft Classic; minecraft web; classic minecraft; minecraft browser
+Tiny Fishing; tiny fishing game; tinyfishing; tiny fish
+Gartic Phone; gartic; gartic phone game; garticphone
+Quizlet Live; quizlet; quizlet game; quizlet live game
++ Agar.io; Krunker; Subway Surfers; Stickman Hook; Skribbl.io/skribbl; Connections; Diep.io; Tetris; 2048; Minesweeper; Chess; Chess.com; Ships 3D; Vex; Getaway Shootout; Highway Racer; Crossy Road; Duck Life; Bob the Robber; Raft Wars; Bloons TD; Learn to Fly; Doodle Jump; Fruit Ninja; Cut the Rope; Infinite Craft; Escape Road; Drive Mad; Ice Dodo; Block Blast; Bubble Shooter; Solitaire; Sudoku; Run 1; Hole.io; Happy Glass; Stack; Helix Jump; Wheely; Papa's Freezeria; Papa's Burgeria; Rooftop Snipers; Gun Mayhem; Super Mario 64 Online; Pac-Man; Google Doodle games; Baseball Bros; Football Bros; Soccer Random; Volley Random; Boxing Random; Retro Goal; Blook Rush; Typing Club; Duck Duck Clicker
+
+@4029 C
+Name a super hard video game that makes people rage
+Geometry Dash; geo dash; gd; geometry dash extreme
+Getting Over It; getting over it with bennett foddy; pot game; man in a pot
+Flappy Bird; flappy; flappybird; flappy birds
+Dark Souls; dark souls 3; darksouls; souls game
+Elden Ring; elden ring nightreign; eldenring; elden
+Cuphead; cup head; cuphead game; cuphead dlc
+Only Up!; only up; onlyup; only up game
+Jump King; jumpking; jump king game; jump kings
+Hollow Knight; hollow knight silksong; silksong; hollow night
+Celeste; celeste game; celest; celeste climbing
+Chained Together; chained together game; chained; chain together
+Slope; slope game; slope run; slope ball
+Sekiro; sekiro shadows die twice; sekiro game; sekro
+The World's Hardest Game; worlds hardest game; hardest game ever; worlds hardest game 2
+Super Meat Boy; meat boy; super meatboy; meat boy forever
+A Difficult Game About Climbing; difficult game about climbing; climbing game; adgac
+OvO; ovo game; o v o; ovo unblocked
+The Impossible Quiz; impossible quiz; impossible quiz game; impossible quiz 2
+The Impossible Game; impossible game; the impossible game 2; impossible game app
+Pogostuck; pogo stuck; pogostuck game; pogo game
+QWOP; qwop game; q w o p; qwop running
+Baby Steps; baby steps game; baby steps foddy; babysteps
+Cat Mario; syobon action; cat mario game; syobon
+Kaizo Mario; kaizo; kaizo levels; kaizo mario world
+I Wanna Be the Guy; iwbtg; i wanna be the guy game; i wanna be the boshy
+Undertale; sans fight; undertale sans; bad time
+Battletoads; battle toads; battletoads nes; battletoads turbo tunnel
+Mike Tyson's Punch-Out!!; punch out; mike tyson punch out; punchout
+Golfing Over It; golfing over it game; golf over it; golfing over it with alva majo
+Ghosts 'n Goblins; ghosts n goblins; ghost and goblins; ghouls n ghosts
+Contra; contra game; contra nes; contra 3
+Ninja Gaiden; ninja gaiden nes; ninja gaiden 2; ninja gaiden 4
+Mega Man; megaman; mega man 2; mega man x
+Spelunky; spelunky 2; spelunky game; spelunk
+Dead Cells; deadcells; dead cells game; dead cell
+Super Mario Bros.: The Lost Levels; lost levels; mario lost levels; smb2 japan
++ Pogo3D; Furi; Shovel Knight; Hades; Ori; Lies of P; Nioh; Returnal; Bloodborne; Super Mario Maker 2; Trials; Trials Fusion; Rhythm Heaven; Touhou; Ikaruga; Battle Kid; Dustforce; N++; Tetris 99; Clustertruck; Super Monkey Ball; Marble Madness; Silver Surfer; Teenage Mutant Ninja Turtles; Thumper; Rocket League; Fall Guys; Stumble Guys; Mario Kart; Chess; Smash Bros; Only Climb; Jump Space; Climbing game; Rage game; Escape Road; Level Devil; Happy Wheels
+
+@4030 C
+Name a video game company
+Nintendo; nintendo company; nintendo co; nintendoo
+Sony; playstation; sony interactive; sony playstation
+Microsoft; xbox; microsoft xbox; xbox game studios
+Epic Games; epic; epicgames; epic games store
+Roblox Corporation; roblox; roblox corp; roblox company; roblox inc
+Mojang; mojang studios; mojang ab; mojang minecraft
+EA; electronic arts; ea sports; ea games
+Activision; activision blizzard; activison; activision games
+Ubisoft; ubi soft; ubisoft games; ubisoft montreal
+Rockstar Games; rockstar; rock star games; rockstar north
+Valve; valve corporation; valve steam; steam
+Sega; sega games; sega corp; segaa
+Capcom; capcom games; cap com; capcomm
+The Pokemon Company; pokemon company; tpc; pokemon co
+Game Freak; gamefreak; game freak inc; gamefreak pokemon
+Riot Games; riot; riot games company; riotgames
+Blizzard; blizzard entertainment; blizard; blizzard games
+Bethesda; bethesda softworks; bethesda games; bethseda
+Bandai Namco; namco; bandai; bandai namco games
+Square Enix; square; squaresoft; square enix games
+Supercell; super cell; supercell games; supercel
+2K; 2k games; 2k sports; two k
+Konami; konami games; konamy; konami corp
+HoYoverse; mihoyo; hoyo; hoyoverse games
+Tencent; tencent games; tensent; tencent company
+Naughty Dog; naughtydog; naughty dog studio; naughty dogs
+Insomniac Games; insomniac; insomniac studio; insomniak
+Bungie; bungie studios; bungee; bungie games
+Take-Two; take two; take 2; take two interactive
+King; king games; king candy crush; king digital
+Rovio; rovio entertainment; rovio games; angry birds company
+Niantic; niantic labs; niantic games; pokemon go company
+FromSoftware; from software; fromsoft; from soft
+Santa Monica Studio; santa monica; sms; santa monica studios
+Sucker Punch; sucker punch productions; suckerpunch; sucker punch studio
+CD Projekt Red; cd projekt; cdpr; cd project red
++ Respawn; Treyarch; Infinity Ward; id Software; Obsidian; Remedy; Kojima Productions; Atlus; Koei Tecmo; Level-5; HAL Laboratory; Retro Studios; Intelligent Systems; Monolith Soft; PlatinumGames; Bluepoint; Guerrilla; Media Molecule; Rare; Playground Games; Halo Studios/343 Industries; Innersloth; Re-Logic; ConcernedApe; Team Cherry; Mediatonic; Psyonix; Scopely; Zynga; Gameloft; Kiloo; SYBO; Imangi; Halfbrick; Miniclip; Poki; Kongregate; Big Games; Gamefam; Uplift Games; Toca Boca; Warner Bros. Games; Nexon; NetEase; Krafton; Garena; Atari; Telltale; Double Fine; Devolver Digital; Team17; Paradox; Frontier; Codemasters; Criterion; DICE; BioWare; Maxis; Firaxis; Gearbox; Larian; Embark Studios; Hello Games; Coffee Stain; Landfall; Klei; Unknown Worlds; Moon Studios; Arkane; MachineGames; Ninja Theory; TT Games; Moon Active; Voodoo; RobTop; Kabam; Activision Blizzard King; Mihoyo
+
+@4031 C
+Name something that happens when your game lags
+Freeze; freezes; frozen; game freezes; screen freezes
+Teleport; teleporting; you teleport; teleports back
+You die; die; dying; you get killed; you get eliminated
+Rubberbanding; rubber banding; rubber band; rubberband
+Disconnect; disconnected; get kicked; kicked; dc
+Slow motion; slowmo; slow mo; everything slows down; slows down
+Delay; input delay; delayed; laggy controls; late inputs
+Glitching; glitches; glitchy; it glitches; glitch out
+Stuttering; stutter; stutters; choppy; studdering
+Ping goes up; high ping; ping spike; ping spikes; red ping
+Frame drops; low fps; fps drops; frames drop; fps drop
+You lose; lose; you lose the game; losing; you lose the round
+Crash; game crashes; crashes; crashing; crashed
+You rage; rage; get mad; angry; raging
+Can't move; cant move; stuck; character stuck; cannot move
+Loading circle; spinning wheel; loading wheel; buffering circle; loading symbol
+Black screen; screen goes black; blackscreen; screen black
+Hits don't register; no reg; shots dont register; hit reg; hitreg
+Characters T-pose; t pose; tpose; t posing; players t pose
+Players jump around; people teleport; enemies teleport; players teleporting; jumpy players
+Fall through the map; fall through map; falling through the map; fall out of the map
+Buffering; buffer; buffers; buffring; it buffers
+Kicked to lobby; sent to lobby; back to lobby; kicked to menu; lobby
+Audio cuts out; sound cuts out; audio glitch; no sound; sound glitch
+Textures don't load; textures dont load; missing textures; invisible textures; no textures
+Desync; de sync; desynced; out of sync; desynchronized
+Blurry screen; blurry; pixelated; low quality; pixely
+Restart the router; restart router; reset wifi; unplug the router; reset the router
+Lose progress; lost progress; progress lost; lose your progress
+Error message; error; error code; connection error; error 277
+Robot voice; robot voices; voice chat breaks; robotic voice; mic glitches
+Red wifi icon; wifi icon; connection icon; red wifi; bad connection icon
+Characters slide; sliding; moonwalking; ice skating; players slide
+Packet loss; packets lost; packet loss icon; losing packets; packetloss
+Timer skips; timer jumps; clock skips; time skips; timer glitch
+Chat delayed; chat lag; messages delayed; delayed chat; chat stops
++ Lag spike; Controls stop working; Map doesn't load; Respawn; Ghosting; Phantom hits; Invisible players; Floating; Skipping; Shaking; Screen tearing; Jitter; Freeze frame; Game closes; Quit; Rejoin; Ping; Lag; Laggy; Spinning circle; Not responding; Game not responding; Unresponsive; Dying; Getting killed; Rage quitting; Yelling; Screaming
+
+@4032 C
+Name a reason your parents make you stop playing video games
+Homework; do your homework; hw; homework time
+Bedtime; bed time; time for bed; go to bed; sleep
+Dinner; dinner time; dinner is ready; time to eat
+Chores; do your chores; clean up; housework
+Too much screen time; screen time; screen time limit; too much screen
+School night; its a school night; school tomorrow; school in the morning
+Clean your room; clean room; messy room; your room is messy
+Go outside; go play outside; get some fresh air; outside
+Bad grades; grades; bad report card; your grades
+Yelling; you were yelling; too loud; screaming
+You've been playing too long; playing too long; too long; hours of gaming
+It's late; too late; its too late; past your bedtime
+Family time; family dinner; spend time with family; family night
+Grounded; you're grounded; being grounded; got grounded
+Bath time; take a bath; bath; time for a bath
+Shower; take a shower; go shower; shower time
+Going somewhere; we're leaving; get in the car; we have to go
+Rage quitting; raging; you got mad; angry at the game
+Read a book; reading time; go read; read
+Practice; piano practice; sports practice; soccer practice
+Sibling's turn; your brother's turn; share with your sister; sisters turn
+Guests coming over; company coming; visitors; guests
+Errands; run errands; grocery shopping; going to the store
+Walk the dog; walk dog; take the dog out; dog walk
+Feed the pet; feed the dog; feed the cat; feed pets
+Eye strain; hurting your eyes; bad for your eyes; your eyes
+Need the TV; they want the tv; mom wants the tv; tv time
+Brush your teeth; brush teeth; teeth; brushing teeth
+Take out the trash; trash; take the trash out; garbage
+Do the dishes; dishes; wash dishes; dish duty
+Babysit; watch your sibling; babysit your sister; babysitting
+Electric bill; electricity bill; power bill; wasting electricity
+Phone curfew; curfew; device curfew; screen curfew
+Too early; its too early; early morning; its early
+Get some exercise; exercise; go work out; be active
+Call grandma; call your grandma; grandma on the phone; facetime grandma
++ Lunch; Breakfast; Wake up; Doctor appointment; Dentist; Haircut; Tutoring; Piano lessons; Swim lessons; Visit relatives; Holiday; Birthday party; Movie night; Power outage; Storm; Data limit; Bills; Low battery; Controller charging; Quiet time; Nap time; Study; Test tomorrow; Project due; Fight with sibling; Being rude; Talking back; Bad attitude; Brain rot; Rots your brain; Your eyes will go square; Get a job; Practice instrument; Yard work; Mow the lawn; Help cook; Set the table; Fold laundry; Laundry; Go to sleep; Too loud; Time is up; Times up; Timer went off; Mom said so; Because I said so
+
+@4033 C
+Name a superhero video game
+Marvel's Spider-Man; spider-man; spiderman ps4; marvels spiderman; spider man game
+Marvel Rivals; rivals marvel; marvel rival; marvelrivals
+Spider-Man 2; marvels spider-man 2; spiderman 2; spider man 2
+Spider-Man: Miles Morales; miles morales; miles morales game; spiderman miles morales
+LEGO Marvel Super Heroes; lego marvel; lego marvel superheroes; lego avengers
+LEGO Batman; lego batman game; lego batman 3; lego batman legacy of the dark knight
+Batman: Arkham Knight; batman; arkham knight; batman arkham; arkham
+Injustice 2; injustice; injustice gods among us; injustice game
+Marvel's Avengers; avengers game; marvel avengers; avengers
+Marvel Ultimate Alliance; ultimate alliance; mua3; marvel ultimate alliance 3
+Marvel Snap; snap; marvel snap game; marvelsnap
+Marvel Contest of Champions; contest of champions; mcoc; marvel contest
+Batman: Arkham City; arkham city; batman arkham city; arkham citty
+Batman: Arkham Asylum; arkham asylum; batman arkham asylum; arkham asylm
+Marvel's Guardians of the Galaxy; guardians of the galaxy; gotg game; guardians game
+Marvel vs. Capcom; marvel vs capcom; mvc; marvel vs capcom 3
+Gotham Knights; gotham knight; gotham knights game; gotham
+Marvel Strike Force; strike force; msf; marvel strike
+Teen Titans GO!; teen titans; teen titans go game; ttg
+The Incredibles; incredibles game; incredibles; lego incredibles
+PJ Masks; pj masks game; pj masks heroes of the night; pjmasks
+Marvel's Midnight Suns; midnight suns; midnight sun; marvels midnight suns
+Infamous; infamous second son; infamous 2; in famous
+LEGO DC Super-Villains; lego dc; lego dc villains; lego super villains
+Ultimate Spider-Man; ultimate spiderman game; ultimate spider man; usm
+The Amazing Spider-Man; amazing spiderman game; amazing spider man; tasm game
+DC Universe Online; dcuo; dc universe; dc online
+My Hero One's Justice; my hero ones justice; mha game; ones justice
+Superman 64; superman; superman game; superman n64
+Spider-Man: Shattered Dimensions; shattered dimensions; spiderman shattered dimensions; shattered
+X-Men Legends; x men legends; xmen legends; x men; x-men game
+Marvel's Iron Man VR; iron man; iron man vr; iron man game; marvels iron man
+Hulk: Ultimate Destruction; hulk; hulk ultimate destruction; hulk game; ultimate destruction
+Captain America: Super Soldier; captain america; captain america game; super soldier; cap america game
+Marvel Puzzle Quest; puzzle quest; marvel puzzle; mpq
+The Wonderful 101; wonderful 101; w101; wonderful one oh one
++ Marvel's Wolverine/wolverine; Batman: Arkham Shadow; Batman: Arkham Origins; Disney Infinity; Lego Marvel's Avengers; Marvel Heroes; Spider-Man: Web of Shadows; Spider-Man 3; Spider-Man 2 (2004); Ultimate Alliance 2; Megamind; Sky High; Batman: The Telltale Series; Batman Arkham VR; Green Lantern: Rise of the Manhunters; Young Justice: Legacy; Justice League Heroes; Marvel Future Fight; Marvel Future Revolution; Marvel Super War; Marvel Dimension of Heroes; Marvel Tokon; One Punch Man: A Hero Nobody Knows; Jump Force; Spider-Man Remastered; Spider-Man 2018; Miles Morales; Batman; Superman; Flash; The Flash; Wonder Woman; Aquaman; Green Lantern; Black Panther; Thor; Fantastic Four; Deadpool
+
+@4034 C
+Name a scary video game
+Five Nights at Freddy's; fnaf; five nights at freddys; freddys; fnaf security breach
+Poppy Playtime; poppy playtime chapter 4; poppy; huggy wuggy game
+Granny; granny game; granny horror; granny 3
+Hello Neighbor; hello neighbour; hello neighbor 2; the neighbor game
+Bendy and the Ink Machine; bendy; batim; bendy and the dark revival
+Baldi's Basics; baldis basics; baldi; baldis basic
+Phasmophobia; phasmo; phasmophobia game; fasmophobia
+Little Nightmares; little nightmares 2; little nightmares 3; little nightmare
+Lethal Company; lethal; lethal company game; lethal co
+R.E.P.O.; repo; r e p o; repo game
+Garten of Banban; garten of banban 7; banban; garten of ban ban
+Ice Scream; ice scream game; ice scream 8; icescream
+Slender: The Eight Pages; slender; slenderman game; slender the arrival
+Siren Head; siren head game; sirenhead; siren head horror
+Luigi's Mansion; luigis mansion; luigi mansion; luigis mansion 3
+Choo-Choo Charles; choo choo charles; charles train; choo choo
+Content Warning; content warning game; contentwarning; content warning horror
+Escape the Backrooms; backrooms; the backrooms game; escape the backrooms game
+Scary Teacher 3D; scary teacher; scary teacher game; miss t
+Mr. Meat; mr meat game; mister meat; mr meat 2
+Dark Deception; dark deception game; dark deceptions; deception
+Fears to Fathom; fears to fathom game; fears to fathom home alone; fears 2 fathom
+Indigo Park; indigo park game; rambley; indigo park chapter 1
+Amanda the Adventurer; amanda the adventurer game; amanda; amanda the adventurer 2
+Tattletail; tattletail game; tattle tail; mama tattletail
+Limbo; limbo game; playdead limbo; limbo dark game
+Slendrina; slendrina game; slendrina the cellar; slenderina
+Dark Riddle; dark riddle game; dark riddle 2; darkriddle
+Spooky's Jump Scare Mansion; spookys jump scare mansion; spookys house; spookys mansion
+Pacify; pacify game; pacify horror; pacifiy
+Ghost Watchers; ghost watchers game; ghostwatchers; ghost watcher
+Labyrinthine; labyrinthine game; labyrinthine horror; labrynthine
+Midnight Ghost Hunt; midnight ghost hunt game; ghost hunt; mgh
+Horrorfield; horrorfield game; horror field; horrorfield multiplayer
+Death Park; death park game; deathpark; death park clown
+Ao Oni; ao oni game; aooni; ao oni horror
++ Doors; Pressure; Piggy; The Mimic; Dandy's World; Forsaken; 99 Nights in the Forest; Evade; Apeiro; Rainbow Friends; Resident Evil; Silent Hill; Until Dawn; Amnesia; Alien Isolation; The Last of Us; Dead by Daylight; Friday the 13th; Inside; Ib; Secret of the Mimic; Hello Neighbor 2; Granny 3; Granny Chapter Two; Hello Puppets; Andy's Apple Farm; Subnautica; Sons of the Forest; The Forest; Layers of Fear; Alan Wake; The Quarry; Little Hope; FNAF Security Breach; Bendy and the Dark Revival; Sister Location; Undertale
+
+@4035 C
+Name something you'd see on a streamer's screen
+Chat; chat box; live chat; stream chat
+Facecam; webcam; face cam; camera; their face
+Donations; donation; donation alerts; dono
+Gameplay; the game; game screen; game footage
+Subscriber alerts; sub alerts; new sub alert; subscriber alert; subs
+Viewer count; viewers; live viewers; view count
+Emotes; emote; twitch emotes; emojis
+Follower goal; follow goal; follower count goal; followers goal
+Overlay; stream overlay; overlays; border
+Sub goal; subscriber goal; sub count; subgoal
+Their room; bedroom; background; gaming room
+RGB lights; rgb; led lights; neon lights
+Microphone; mic; big mic; microphone arm
+Headset; headphones; gaming headset; head set
+Polls; poll; chat poll; voting poll
+Green screen; greenscreen; green background; no background
+Text to speech; tts; tts messages; text-to-speech
+Raid alert; raid; raids; incoming raid
+Hype train; hypetrain; hype train bar; hype trains
+Donation goal; dono goal; charity goal; fundraising goal
+Socials; social media links; twitter handle; instagram handle
+Logo; stream logo; channel logo; logos
+Starting soon screen; starting soon; stream starting soon; intro screen
+BRB screen; brb; be right back screen; brb scene
+Ending screen; outro; stream ending; ending scene
+Countdown timer; timer; countdown; subathon timer
+Now playing; song name; music playing; spotify widget
+Predictions; prediction; channel points prediction; predict
+Leaderboard; top donators; top donors; top supporters
+Sponsor logo; sponsors; sponsor; ad banner
+Mod messages; mods; moderators; mod chat
+Bits; cheers; bit alerts; cheer alerts
+Clips; clip; highlight clips; clip alerts
+Schedule; stream schedule; schedule panel; next stream
+Ads; ad break; commercial; commercials
+Merch; merch link; merch store; merch ad
++ Their pet; Cat; Dog; Snacks; Water bottle; Gaming chair; Posters; Figures; Plushies; Commands; Discord link; Uptime; Stream title; Category; Game title; Viewer list; Followers; Subscribers; Hearts; Likes; Gifts; Roses; Coins; Battles; Win streak; Wheel spin; Challenges; Goal bar; Progress bar; Alerts; Sound alerts; Memes; Stickers; Captions; Subtitles; Webcam frame; Mascot; VTuber model; Avatar; PNGTuber; Clock; Weather; Map; Minimap; Health bar; Kill feed; Scoreboard
+
+@4036 C
+Name something viewers type in a stream chat
+W; w chat; w streamer; ww
+L; l streamer; l chat; l take; l play
+LOL; lolol; lool; laughing; haha
+Hi; hi streamer; hii chat; hiii chat
+GG; good game; ggs; gg wp; g g
+First; first!; im first; frist; 1st
+Clip it; clip that; clip; clippp
+Pog; poggers; pogchamp; pog chat
+KEKW; kek; kekw emote; kekw chat
+Emotes; emote spam; emojis; emote
+Plus 2; +2; plus two; +2 chat; plus 2 chat
+Chat is this real; is this real; cistr; chat real
+Real; so real; real real; too real; realll
+Cap; capping; thats cap; cappp
+Sus; sus streamer; so sus chat; sussy chat
+Ratio; ratioed; ratio chat; ratiod
+Bro; bro chat; brooooo; bro come on
+Bruh; bruh moment chat; bruh chat; bruhhhhh
+Lets go; lets gooo; lesgo; lets goo
+Ez; ez clap; easy; ezz
+Aura; plus aura; aura farming; aura chat
+6 7; six seven; 67; 6 7 chat
+Followed; just followed; i followed; new follower
+Subbed; just subbed; i subbed; gifted subs
+Hello from; hello from texas; watching from; greetings from
+Skill issue; skill issues; skillissue; skill iss
+Goated; goat; so goated; goated streamer
+Cooked; ur cooked; youre cooked; so cooked
+Copium; cope; coping; hopium
+Sadge; sad; so sad; sadge emote
+MonkaS; monka s; monka; monkas emote
+Mods; mod; mods ban him; mod me
+Shoutout; shout out; shoutout me; shout me out
+Hype; hype hype; hyped; hypee
+Glazing; glaze; stop glazing; glazer
+RIP; rest in peace; ripp; rip bro
++ Ayo; Yo; Gn; Gm; Xd; Clutch; F; Unlucky; Massive; Insane; Crazy; No way; Wow; Omg; Brb; Afk; Hey; Sheesh; Slay; Peak; Mid; Lowkey; Highkey; Fr; Frfr; Ong; No cap; Bet; Fax; Facts; True; Based; Cringe; Yikes; Oof; Nice; LUL; OMEGALUL; Kappa; Jebaited; ResidentSleeper; Catjam; Hello chat; Love the stream; Good stream; Lurk; Lurking; Back; Here; Who's here; First time chatter
+
+@4037 C
+Name a free-to-play game
+Fortnite; fortnite free; fortnite br; fortnite battle royale
+Roblox; roblox free; free roblox; roblox app
+Apex Legends; apex; apex legend; apex mobile
+Rocket League; rocket leauge; rl; rocket league free
+Call of Duty: Warzone; warzone; cod warzone; warzone 2
+Valorant; valo; valorant game; valorent
+Fall Guys; fall guy; fallguys; fall guys free
+Genshin Impact; genshin; genshin impact game; genshin impac
+Marvel Rivals; marvel rivals game; rivals marvel; marvel rival
+Brawl Stars; brawlstars; brawl star; brawl stars game
+Clash Royale; clash royal; cr; clashroyale
+Pokemon Go; pokemongo; pokemon go game; pogo
+Clash of Clans; coc; clash of clan; clashofclans
+Overwatch 2; overwatch; ow2; over watch
+Free Fire; garena free fire; freefire; free fire max
+Stumble Guys; stumble guy; stumbleguys; stumble guys free
+League of Legends; league; lol; league of legend
+Pokemon Unite; unite; pokemon unite game; pokemon unite moba
+PUBG Mobile; pubg; pubg mobile game; pubgm
+Call of Duty: Mobile; cod mobile; codm; call of duty mobile game
+Subway Surfers; subway surfer; subway surf; subwaysurfers
+Candy Crush; candy crush saga; candycrush; candy crush soda
+Pokemon TCG Pocket; tcg pocket; pokemon pocket; ptcgp
+Gorilla Tag; gtag; gorilla tag vr; gorilla tagg
+Honkai: Star Rail; honkai star rail; hsr; star rail
+Marvel Snap; snap; marvel snap game; marvelsnap
+Brawlhalla; brawl halla; brawlhalla game; brawlhala
+Destiny 2; destiny; destiny two; d2
+Warframe; war frame; warframe game; warfram
+The Finals; finals; the finals game; finals game
+Zenless Zone Zero; zzz; zenless; zenless zone
+Wuthering Waves; wuwa; wuthering; wuthering wave
+Asphalt Legends; asphalt; asphalt 9; asphalt unite
+Dota 2; dota; dota two; dota2
+Eggy Party; eggy party game; eggy; eggyparty
+Rec Room; recroom; rec room vr; rec room game
++ Among Us; Paladins; Smite; World of Tanks; War Thunder; Krunker; Bloxd.io; Pokemon Masters; Mario Kart Tour; Cookie Run Kingdom; Honkai Impact 3rd; Tower of Fantasy; Infinity Nikki; Delta Force; Bloons TD Battles 2; Hill Climb Racing; 8 Ball Pool; Geometry Dash Lite; Hearthstone; Team Fortress 2; Counter-Strike 2; Splitgate; Fortnite Festival; Rocket Racing; Monopoly Go; Royal Match; Block Blast; Temple Run; Fruit Ninja; Crossy Road; Hungry Shark; My Talking Tom; Pou; Toca Boca World/toca world; Gacha Life; Gacha Club; Pixel Gun 3D; Shell Shockers; Slither.io; Agar.io; Smash Karts; Wordle; Chess.com; Lichess; Blooket; Kahoot; Prodigy; Animal Jam; Old School RuneScape; MapleStory; Trove; EVE Online; Fortnite OG; Steal a Brainrot; Grow a Garden; Adopt Me
+
+@4038 C
+Name a video game set in space
+Among Us; amongus; among us game; amogus
+Super Mario Galaxy; mario galaxy; super mario galaxy 2; galaxy
+Halo; halo infinite; halo 3; halo game
+Star Wars Battlefront; battlefront; star wars battlefront 2; swbf2
+No Man's Sky; no mans sky; nms; nomanssky
+Astro Bot; astrobot; astro bot game; astros playroom
+Space Invaders; space invader; spaceinvaders; space invaders game
+Starfield; star field; starfield game; starfeild
+Kerbal Space Program; kerbal; ksp; kerbal space program 2
+Destiny 2; destiny; destiny two; d2
+Ratchet & Clank; ratchet and clank; ratchet; ratchet clank rift apart
+LEGO Star Wars; lego star wars skywalker saga; lego starwars; lego star wars game
+Star Fox; starfox; star fox 64; star fox zero
+Metroid; metroid prime; metroid dread; metroid prime 4
+Galaga; galaga game; galaga arcade; galaxian
+Asteroids; asteroid; asteroids game; atari asteroids
+Lethal Company; lethal; lethal company game; lethal co
+Mass Effect; mass effect 2; mass effect game; masseffect
+Spore; spore game; spore space stage; spore galactic
+Star Wars Jedi: Survivor; jedi survivor; star wars jedi; jedi fallen order
+Outer Wilds; outer wilds game; outerwilds; outer wild
+Astroneer; astro neer; astroneer game; astroner
+Sonic Colors; sonic colours; sonic colors ultimate; sonic colors game
+Star Wars Outlaws; outlaws; star wars outlaws game; sw outlaws
+Elite Dangerous; elite dangerous game; elite; ed
+Star Citizen; starcitizen; star citizen game; star citzen
+Starbound; star bound; starbound game; starbond
+Space Engineers; space engineer; spaceengineers; space engineers game
+EVE Online; eve; eve online game; eveonline
+Stellaris; stellaris game; stelaris; stellaris space
+Mario + Rabbids Sparks of Hope; sparks of hope; mario rabbids; mario and rabbids
+Star Wars: Squadrons; squadrons; star wars squadrons game; sw squadrons
+FTL: Faster Than Light; ftl; faster than light; ftl game
+Everspace 2; everspace; everspace game; ever space
+Starlink: Battle for Atlas; starlink; starlink game; battle for atlas
+Hardspace: Shipbreaker; hardspace; shipbreaker; hardspace shipbreaker
++ Dead Space; The Outer Worlds; Mass Effect Andromeda; Star Wars Knights of the Old Republic/kotor; Kirby Planet Robobot; Kirby Star Allies; Alien Isolation; Prey; Doom; Returnal; Planet Crafter; Lunar Lander; Defender; Gradius; R-Type; Star Ocean; Xenoblade Chronicles X; Phantasy Star; Space Station 13; Star Trek Online; Galaxy on Fire; Outer Worlds; Rocket League; Pikmin; Super Mario Odyssey; Starship Simulator; Spaceflight Simulator; Rocket games; Space Simulator; Universe Sandbox; SpaceEngine; Interstellar; Out There; Endless Space; Sins of a Solar Empire; Homeworld; Freelancer; Star Wars: The Old Republic; Battlefront 2
+
+@4039 C
+Name a famous item or power-up from a video game
+Super Mushroom; mushroom; mario mushroom; red mushroom; super shroom
+Fire Flower; fire flower mario; fireflower; flower power
+Super Star; star; invincibility star; mario star; star power
+Master Sword; master sword zelda; the master sword; link sword
+Poke Ball; pokeball; poke ball pokemon; pokeballs
+Diamond Sword; diamond sword minecraft; dia sword; diamond swords
+Blue Shell; spiny shell; mario kart blue shell; blue shel
+Chug Jug; chugjug; chug jug fortnite; the chug jug
+Triforce; tri force; the triforce; triforce zelda
+1-Up Mushroom; 1 up; one up; green mushroom; extra life
+Golden Apple; gapple; gold apple; golden apple minecraft
+Ender Pearl; ender pearls; enderpearl; pearl minecraft
+Totem of Undying; totem; totem of undying minecraft; totem minecraft
+Chaos Emeralds; chaos emerald; seven chaos emeralds; emeralds sonic
+Rings; sonic rings; gold rings; sonic ring
+Power Pellet; pac man pellet; power pellets; pellet
+Master Ball; masterball; master ball pokemon; purple pokeball
+Rare Candy; rare candies; rarecandy; candy pokemon
+Slurp Juice; slurp; slurp juice fortnite; slurpjuice
+Shield Potion; shield pot; big shield; mini shield
+Banana Peel; banana; mario kart banana; banana peels
+Heart Container; heart containers; heart piece; extra heart
+Elytra; elytra wings; elytra minecraft; wings
+Netherite; netherite armor; netherite sword; netherite ingot
+Keyblade; key blade; kingdom hearts keyblade; keyblades
+Portal Gun; portal gun portal; portalgun; portal device
+Super Leaf; raccoon leaf; tanooki leaf; leaf
+Cape Feather; cape; feather; mario cape
+Maxim Tomato; maxim tomato kirby; tomato; kirby tomato
+Warp Star; warpstar; kirby warp star; warp
+Bob-omb; bobomb; bomb mario; bob omb
+Boogie Bomb; boogie; boogie bomb fortnite; dance bomb
+Hookshot; hook shot; clawshot; hookshot zelda
+Buster Sword; buster sword ff7; cloud sword; buster
+Gravity Gun; gravity gun half life; gravitygun; physics gun
+Phoenix Down; phoenix down ff; phoenix feather; revive feather
++ Hylian Shield; Ocarina; Boomerang; Bow; Bombs; Bow and Arrow; Pickaxe; Diamond Pickaxe; Trident; Mace; TNT; Redstone; Potion; Elixir; Ether; Hi-Potion; Mega Stone; Z-Crystal; Exp. Share; Lucky Egg; Great Ball; Ultra Ball; Energy Sword; Ray Gun; Golden Gun; Grappler; Launch Pad; Shockwave Grenade; Med Kit; Bandages; Propeller Mushroom; Penguin Suit; Tanooki Suit; Ice Flower; Mega Mushroom; Mini Mushroom; Bee Mushroom; Super Bell; Double Cherry; Elephant Fruit; Wonder Flower; Power Star; Shine Sprite; Power Moon; Cappy; Coins; Blue Coin; Star Coin; Red Coin; Golden Mushroom; Bullet Bill; Lightning; Golden Feather; Spirit Orb; Korok Seed; Rupee; Bombchu; Deku Nut; Lens of Truth; Pegasus Boots; Power Glove; Mirror Shield; Ultrahand; Paraglider; Sheikah Slate; Morph Ball; Screw Attack; Varia Suit; Arm Cannon; E-Tank; Health pack; Shield
+
+@4040 C
+Name a game you'd play on a long car ride
+I Spy; i spy game; ispy; i spy with my little eye
+20 Questions; twenty questions; 20 questions game; 20qs
+Minecraft; minecraft on my tablet; minecraft pe; minecraft pocket edition
+License plate game; license plates; plate game; licence plate game
+Would You Rather; would u rather; wyr; would you rather game
+Roblox; roblox on my phone; roblox mobile; roblox on ipad
+Subway Surfers; subway surfer; subway surf; subwaysurfers
+Pokemon; pokemon on switch; pokemon game; pokemon scarlet
+Mario Kart; mario kart world; mario kart 8; mk8; mario cart
+Rock Paper Scissors; rock paper scissor; rps; roshambo
+Uno; uno cards; uno game; uno card game
+Mad Libs; madlibs; mad lib; mad libs book
+Tic-tac-toe; tic tac toe; tictactoe; noughts and crosses
+The Quiet Game; quiet game; who can be quiet longest; silent game
+Geometry Dash; geo dash; gd; geometry dash lite
+Candy Crush; candy crush saga; candycrush; candy crush soda
+Alphabet game; abc game; alphabet signs; alphabet road game
+Fortnite; fortnite mobile; fortnite on switch; fortnite on phone
+Among Us; amongus; among us game; amogus
+Brawl Stars; brawlstars; brawl star; brawl stars game
+Clash Royale; clash royal; cr; clashroyale
+Block Blast; blockblast; block blast puzzle; block blast game
+Animal Crossing; animal crossing new horizons; acnh; animal crosing
+Name that tune; guess the song; song game; name that song
+Car bingo; road trip bingo; bingo; travel bingo
+Card games; cards; deck of cards; playing cards
+Go Fish; go fish game; gofish; go fish cards
+Tetris; tetris game; tetris 99; tetris on phone
+Word games; word game; word search; crossword
+Two truths and a lie; 2 truths and a lie; two truths one lie; two truths
+Categories; categories game; name a category; scattergories
+Count the cows; counting cows; cow counting; count cows
+Spot the yellow car; yellow car; spot the car; color car game
+Story game; make up a story; storytelling; one word story
+Road trip scavenger hunt; scavenger hunt; car scavenger hunt; road scavenger hunt
+Geography; geography game; place name game; last letter game
++ Telephone; Charades; Simon says; Riddles; Trivia; Guess the animal; Animal game; Name game; Sing along; Karaoke; Rhyming game; Hot or cold; Thumb war; Thumb wrestling; Cootie catcher/fortune teller; MASH; Dots and boxes; Connect 4; Battleship; Chess; Checkers; Rubik's cube; Pop it; Brain teasers; Sudoku; Coloring; Clash of Clans; Stumble Guys; Temple Run; Hill Climb Racing; Fruit Ninja; Angry Birds; Crossy Road; Pokemon Go; Kahoot; Heads Up; Psych; GeoGuessr; Hangman; Spot it; Go Fish; Old Maid; Crazy Eights; War; Slapjack; Uno Flip; Phase 10; Yahtzee; Boggle; Scrabble; Wordle; Who am I; Guess who; Hide and seek; Count the trucks; Car colors; Fortnite Festival; Roblox games; Switch games; Phone games; Tablet games

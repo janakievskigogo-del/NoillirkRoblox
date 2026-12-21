@@ -1,0 +1,561 @@
+# Sports, part 2 (9014-9027).
+
+@9014 C
+Name a WWE wrestler
+John Cena; cena; you cant see me; jon cena; john cena wwe
+Roman Reigns; roman; reigns; tribal chief; roman rains
+The Rock; dwayne johnson; dwayne the rock johnson; rock wwe; people's champ
+Cody Rhodes; cody; rhodes; american nightmare; cody rhodes wwe
+Rey Mysterio; mysterio; rey; 619; rey misterio
+The Undertaker; taker; deadman; dead man; under taker
+Logan Paul; logan; logan paul wwe; maverick logan paul; logan paul wrestler
+Seth Rollins; rollins; seth; seth freakin rollins; the visionary
+Randy Orton; orton; rko; the viper; randy
+CM Punk; punk; cmpunk; phil brooks; cm punk wwe
+Stone Cold Steve Austin; stone cold; steve austin; austin 316; stonecold
+Jey Uso; jey; yeet; main event jey; jey uso yeet
+Rhea Ripley; rhea; ripley; rhea ripley wwe; ria ripley
+Triple H; hhh; hunter hearst helmsley; paul levesque; tripleh
+Kane; big red machine; kane wwe; glenn jacobs; kain
+Big Show; paul wight; big show wwe; bigshow; the giant wcw
+Andre the Giant; andre; giant; andre giant; andre the giant wwe
+LA Knight; megastar; la night; l a knight; la knight yeah
+Becky Lynch; becky; lynch; becky linch; big time becks
+Bianca Belair; bianca; belair; bianca bel air; est of wwe
+Charlotte Flair; charlotte; flair; charlotte flare; queen charlotte
+Gunther; gunter; ring general; gunther wwe; walter
+Shawn Michaels; hbk; heartbreak kid; michaels; shawn michaels wwe
+Macho Man Randy Savage; macho man; randy savage; savage; macho
+Batista; dave bautista; batista wwe; bautista; dave batista
+Dominik Mysterio; dominik; dom; dom mysterio; dominic mysterio
+Drew McIntyre; drew; mcintyre; drew mcintire; scottish warrior
+Liv Morgan; liv; morgan; liv morgan wwe; liv morgen
+Jimmy Uso; jimmy; jimmy uso wwe; jimmy oso; jimmy uce
+Bron Breakker; bron; breakker; bron breaker; bronbreakker
+Tiffany Stratton; tiffany; stratton; tiffy time; tiffany straton
+Kofi Kingston; kofi; kingston; new day kofi; kofie kingston
+Edge; adam copeland; edge wwe; edge wrestler; copeland
+Sami Zayn; sami; zayn; sami zane; sammy zayn
+Kevin Owens; ko; owens; kevin owens wwe; kevin ownes
+Jade Cargill; jade; cargill; jade cargil; jade cargill wwe
++ Hulk Hogan/hogan/hulkster; Brock Lesnar/lesnar/the beast incarnate; The Usos/usos/uso brothers; Iyo Sky; Asuka; Bayley; Naomi; Nia Jax; Penta; Rusev; Oba Femi; Jacob Fatu; Solo Sikoa; Damian Priest; AJ Styles; Finn Bálor/finn balor; Sheamus; The Miz/miz; Braun Strowman; Big E; Xavier Woods; Mick Foley; Mankind; Ultimate Warrior; Bret Hart; Goldberg; Trish Stratus; Lita; The Great Khali/khali; Bray Wyatt; The Fiend; Sting; Eddie Guerrero; Kurt Angle; Ronda Rousey; Alexa Bliss; Chelsea Green; Natalya; Carmella; Lyra Valkyria; Roxanne Perez; Giulia; Stephanie Vaquer; Trick Williams; Carmelo Hayes; Chad Gable; Otis; Omos; Jinder Mahal; Shinsuke Nakamura; Bobby Lashley; Montez Ford; Booker T; Mark Henry; Rikishi; Yokozuna; Big Boss Man; Mr. Perfect; Ricky Steamboat; Ted DiBiase; Junkyard Dog; Rowdy Roddy Piper; Hacksaw Jim Duggan; Matt Hardy; Zelina Vega; Raquel Rodriguez; Kairi Sane; Dakota Kai; Sasha Banks; Ricochet; El Grande Americano; Rey Fenix; Ludwig Kaiser; Grayson Waller; Austin Theory; Pete Dunne; Tyler Bate; Ilja Dragunov; Karrion Kross; Andrade; Santos Escobar
+
+@9015 C
+Name a pro sports team
+Dallas Cowboys; cowboys; america's team; cowboys nfl; dalas cowboys
+Los Angeles Lakers; lakers; la lakers; lakers nba; lakers basketball
+Kansas City Chiefs; chiefs; kc chiefs; chiefs kingdom; chiefs nfl
+Golden State Warriors; warriors; gsw; golden state; dubs
+New York Yankees; yankees; yanks; ny yankees; bronx bombers
+Real Madrid; madrid; real madrid cf; los blancos; hala madrid
+Philadelphia Eagles; eagles; philly eagles; go birds; eagles nfl
+Chicago Bulls; bulls; bulls nba; da bulls; chicago bulls basketball
+Boston Celtics; celtics; celts; celtics nba; boston celtics basketball
+Seattle Seahawks; seahawks; sea hawks; legion of boom; seahawks nfl
+FC Barcelona; barcelona; barca; barcelona fc; blaugrana
+New England Patriots; patriots; pats; new england; patriots nfl
+Miami Heat; heat; heat nba; heat nation; miami heat basketball
+Los Angeles Dodgers; dodgers; la dodgers; dodger blue; dodgers baseball
+Green Bay Packers; packers; green bay; pack; cheeseheads
+Manchester United; man united; man utd; man u; red devils
+Pittsburgh Steelers; steelers; steel curtain; steelers nfl; stillers
+New York Knicks; knicks; ny knicks; knickerbockers; knicks nba
+San Francisco 49ers; 49ers; niners; sf 49ers; forty niners
+Buffalo Bills; bills; bills nfl; buffalo football; bils
+Chicago Bears; bears; da bears; bears nfl; monsters of the midway
+Inter Miami; inter miami cf; messi team; inter miami fc; inter maimi
+Boston Red Sox; red sox; sox; redsox; red sox baseball
+Chicago Cubs; cubs; cubbies; cubs baseball; cubs mlb
+Detroit Lions; lions; lions nfl; motor city lions; detriot lions
+Baltimore Ravens; ravens; ravens nfl; ravenz; baltimore football
+Oklahoma City Thunder; thunder; okc; okc thunder; oklahoma city
+Las Vegas Raiders; raiders; raider nation; oakland raiders; vegas raiders
+New York Giants; giants; ny giants; big blue; giants nfl
+Milwaukee Brewers; brewers; brew crew; brewers baseball; milwaukee baseball
+Carolina Hurricanes; hurricanes; canes; hurricanes hockey; carolina hockey
+Toronto Maple Leafs; maple leafs; leafs; leafs nation; maple leafs hockey
+Harlem Globetrotters; globetrotters; globe trotters; harlem; trotters
+Manchester City; man city; mancity; manchester city fc; sky blues
+Liverpool; liverpool fc; lfc; ynwa; liverpool football club
+Indiana Fever; fever; fever wnba; caitlin clark team; indiana basketball
++ Atlanta Hawks/hawks; Atlanta Falcons/falcons; Atlanta Braves/braves; Atlanta Dream; Atlanta United; Denver Broncos/broncos; Denver Nuggets/nuggets; Colorado Avalanche/avalanche/avs; Colorado Rockies/rockies; Houston Rockets/rockets; Houston Texans/texans; Houston Astros/astros; San Antonio Spurs/spurs; Cleveland Cavaliers/cavaliers/cavs; Cleveland Browns/browns; Cleveland Guardians/guardians; Cincinnati Bengals/bengals; Cincinnati Reds; Minnesota Vikings/vikings; Minnesota Timberwolves/timberwolves/wolves; Minnesota Twins/twins; Minnesota Wild; Minnesota Lynx/lynx; Phoenix Suns/suns; Phoenix Mercury; Arizona Cardinals; St. Louis Cardinals/cardinals; St. Louis Blues; Arizona Diamondbacks/diamondbacks/dbacks; Seattle Mariners/mariners; Seattle Kraken/kraken; Seattle Storm; Texas Rangers/rangers; New York Rangers; New York Jets/jets; Winnipeg Jets; New York Mets/mets; New York Liberty/liberty; New York Islanders/islanders; Brooklyn Nets/nets; Philadelphia 76ers/76ers/sixers; Philadelphia Phillies/phillies; Philadelphia Flyers/flyers; Pittsburgh Penguins/penguins; Pittsburgh Pirates/pirates; Boston Bruins/bruins; Chicago Blackhawks/blackhawks; Chicago White Sox/white sox; Chicago Sky; Detroit Pistons/pistons; Detroit Red Wings/red wings; Detroit Tigers/tigers; Los Angeles Rams/rams; Los Angeles Chargers/chargers; Los Angeles Clippers/clippers; Los Angeles Kings/la kings; Los Angeles Angels/angels; Los Angeles Sparks; LA Galaxy/galaxy; LAFC; Anaheim Ducks/ducks; San Diego Padres/padres; San Francisco Giants/sf giants; Sacramento Kings/kings; Portland Trail Blazers/trail blazers/blazers; Utah Jazz/jazz; Utah Mammoth; Memphis Grizzlies/grizzlies; New Orleans Pelicans/pelicans; New Orleans Saints/saints; Tampa Bay Buccaneers/buccaneers/bucs; Tampa Bay Lightning/lightning; Tampa Bay Rays/rays; Florida Panthers; Carolina Panthers/panthers; Jacksonville Jaguars/jaguars/jags; Tennessee Titans/titans; Indianapolis Colts/colts; Indiana Pacers/pacers; Washington Commanders/commanders; Washington Wizards/wizards; Washington Capitals/capitals/caps; Washington Nationals/nationals/nats; Washington Mystics; Washington Spirit; Orlando Magic/magic; Orlando City; Orlando Pride; Charlotte Hornets/hornets; Charlotte FC; Toronto Raptors/raptors; Toronto Blue Jays/blue jays; Toronto FC; Montreal Canadiens/canadiens/habs; Edmonton Oilers/oilers; Calgary Flames/flames; Vancouver Canucks/canucks; Ottawa Senators; Vegas Golden Knights/golden knights; Las Vegas Aces/aces; Dallas Mavericks/mavericks/mavs; Dallas Stars/stars; Dallas Wings; New Jersey Devils/devils; Columbus Blue Jackets/blue jackets; Nashville Predators/predators/preds; Buffalo Sabres/sabres; Kansas City Royals/royals; Kansas City Current; Athletics/oakland athletics; Miami Dolphins/dolphins; Miami Marlins/marlins; Baltimore Orioles/orioles; Milwaukee Bucks/bucks; Golden State Valkyries/valkyries; Connecticut Sun; Seattle Sounders/sounders; Portland Timbers/timbers; Arsenal; Chelsea; Tottenham Hotspur/tottenham; Paris Saint-Germain/psg; Bayern Munich/bayern; Juventus/juve; AC Milan; Inter Milan; Atletico Madrid/atletico; Borussia Dortmund/dortmund; Al Nassr; Rangers FC; Ajax; Benfica; Flamengo; Boca Juniors; Club America
+
+@9016 C
+Name a soccer club
+Real Madrid; madrid; los blancos; hala madrid; real madrid cf
+FC Barcelona; barcelona; barca; barcelona fc; blaugrana
+Manchester United; man united; man utd; man u; red devils
+Inter Miami; inter miami cf; messi team; inter miami fc; inter maimi
+Manchester City; man city; mancity; manchester city fc; sky blues
+Liverpool; liverpool fc; lfc; ynwa; liverpol
+Paris Saint-Germain; psg; paris; paris saint germain; paris sg
+Arsenal; arsenal fc; gunners; afc; arsenel
+Chelsea; chelsea fc; blues; cfc; chelsey
+Bayern Munich; bayern; fc bayern; bayern munchen; munich
+Al Nassr; al-nassr; ronaldo team; al nasr; nassr
+Juventus; juve; juventus fc; juventis; juventus turin
+Tottenham Hotspur; tottenham; spurs; hotspur; tottenham spurs
+AC Milan; milan; ac milano; acmilan; milan fc
+Inter Milan; inter; internazionale; inter milano; fc inter
+Borussia Dortmund; dortmund; bvb; borussia; dortmund fc
+Atlético Madrid; atletico; atleti; atletico de madrid; atletico madrid fc
+Al Hilal; al-hilal; hilal; al hilal fc; al hilal saudi
+LA Galaxy; galaxy; la galaxy fc; los angeles galaxy; galaxy soccer
+Celtic; celtic fc; glasgow celtic; celtic glasgow; hoops
+Napoli; ssc napoli; naples; napoli fc; napoli italy
+Ajax; afc ajax; ajax amsterdam; ajax fc; ajax netherlands
+Benfica; sl benfica; benfica lisbon; benfica fc; benfika
+Santos; santos fc; pele team; neymar santos; santos brazil
+Boca Juniors; boca; boca jrs; boca juniors fc; la bombonera
+Flamengo; cr flamengo; flamengo fc; mengao; flamengo rio
+Newcastle United; newcastle; magpies; toon; newcastle utd
+Aston Villa; villa; aston villa fc; avfc; aston vila
+LAFC; los angeles fc; los angeles football club; la fc; lafc soccer
+Porto; fc porto; porto fc; dragoes; porto portugal
+Club América; america; aguilas; club america mexico; america fc
+Seattle Sounders; sounders; seattle sounders fc; sounders fc; seattle soccer
+Roma; as roma; roma fc; rome; roma italy
+Everton; everton fc; toffees; efc; evertn
+Atlanta United; atlanta united fc; atl utd; five stripes; atlanta utd
+Wrexham; wrexham afc; wrexham fc; ryan reynolds team; red dragons
++ Galatasaray; Fenerbahçe/fenerbahce; Beşiktaş/besiktas; Sporting CP/sporting lisbon/sporting; Bayer Leverkusen/leverkusen; RB Leipzig/leipzig; Eintracht Frankfurt/frankfurt; Schalke; Hamburg SV/hamburg; VfB Stuttgart/stuttgart; Wolfsburg; Lazio; Fiorentina; Atalanta; Bologna; Olympique de Marseille/marseille; Lyon/olympique lyonnais; Monaco/as monaco; Lille; PSV Eindhoven/psv; Feyenoord; Club Brugge; Anderlecht; Rangers FC/rangers; Red Star Belgrade; Olympiacos; Panathinaikos; River Plate; Racing Club; Independiente; Palmeiras; Corinthians; São Paulo FC/sao paulo; Fluminense; Botafogo; Grêmio/gremio; Internacional; Cruzeiro; Atlético Mineiro; Chivas/guadalajara; Cruz Azul; Pumas; Tigres; Monterrey; Al Ittihad; Al Ahli; Zamalek; Kaizer Chiefs; Orlando Pirates; Leeds United/leeds; West Ham/west ham united; Brighton; Crystal Palace; Fulham; Brentford; Nottingham Forest; Wolves/wolverhampton; Bournemouth; Sunderland; Burnley; Leicester City/leicester; Southampton; Ipswich Town; Sheffield United; Coventry City; Birmingham City; Middlesbrough; Real Sociedad; Real Betis/betis; Sevilla; Valencia; Villarreal; Athletic Bilbao/athletic club; Girona; Celta Vigo; Espanyol; Osasuna; Mallorca; New York Red Bulls/red bulls; New York City FC/nycfc; Orlando City; Columbus Crew; FC Cincinnati; Philadelphia Union; Toronto FC; CF Montréal/cf montreal; Vancouver Whitecaps; Portland Timbers; San Diego FC; Austin FC; Nashville SC; Charlotte FC; Chicago Fire; Houston Dynamo; FC Dallas; Real Salt Lake; Colorado Rapids; Sporting Kansas City; Minnesota United; New England Revolution; DC United; St. Louis City SC; San Jose Earthquakes; Orlando Pride; Kansas City Current; Washington Spirit; Portland Thorns; San Diego Wave; Angel City FC; Gotham FC; North Carolina Courage; Seattle Reign; Chicago Stars; Racing Louisville; Houston Dash; Utah Royals; Bay FC; Denver Summit; Boston Legacy
+
+@9017 C
+Name a country that's great at soccer
+Brazil; brasil; brazill; brazil soccer; selecao
+Spain; españa; spain soccer; la roja; spanish team
+Argentina; argentine; argentina soccer; la albiceleste; argentinia
+Portugal; portugual; portugal soccer; ronaldo country; portugese
+France; les bleus; french team; francia; france soccer
+Germany; deutschland; german team; die mannschaft; germony
+England; english team; three lions; england soccer; inglaterra
+Italy; italia; azzurri; italian team; itlay
+Mexico; el tri; mexican team; mexico soccer; mejico
+USA; united states; america; usmnt; united states of america
+Netherlands; holland; dutch team; oranje; nederland
+Croatia; hrvatska; croatian team; croatia soccer; kroatia
+Belgium; belgian team; red devils; belgie; belguim
+Morocco; moroccan team; atlas lions; maroc; marocco
+Uruguay; uruguayan team; la celeste; uraguay; uruguay soccer
+Colombia; columbia; colombian team; los cafeteros; colombia soccer
+Japan; japanese team; samurai blue; nippon; japan soccer
+Senegal; senegalese team; lions of teranga; senegal soccer; senagal
+South Korea; korea; korean team; south korean; taeguk warriors
+Nigeria; super eagles; nigerian team; naija; nigeria soccer
+Egypt; pharaohs; egyptian team; egypt soccer; egipt
+Cameroon; indomitable lions; cameroun; camaroon; cameroon soccer
+Ghana; black stars; ghanaian team; ghana soccer; gana
+Chile; chilean team; chile soccer; la roja chile; chilie
+Denmark; danish team; danes; danish dynamite; danmark
+Switzerland; swiss; swiss team; suisse; swizerland
+Sweden; swedish team; sverige; swedes; sweeden
+Norway; norwegian team; norge; norway soccer; haaland country
+Canada; canadian team; canmnt; canada soccer; les rouges
+Ecuador; ecuadorian team; la tri; ecuador soccer; equador
+Poland; polish team; polska; poland soccer; lewandowski country
+Ivory Coast; cote divoire; elephants; ivorian team; ivory coast soccer
+Scotland; scottish team; tartan army; scotland soccer; scottland
+Australia; socceroos; matildas; aussie team; australia soccer
+Serbia; serbian team; srbija; serbia soccer; serbja
+Turkey; türkiye; turkish team; crescent stars; turkey soccer
++ Paraguay; Peru; Venezuela; Bolivia; Costa Rica; Panama; Honduras; Jamaica; Haiti; Curaçao/curacao; Cape Verde/cabo verde; Jordan; Uzbekistan; New Zealand; Iran; Saudi Arabia; Qatar; Iraq; Algeria; Tunisia; South Africa; Mali; DR Congo/congo; Austria; Czechia/czech republic; Slovakia; Slovenia; Hungary; Romania; Bulgaria; Greece; Wales; Northern Ireland; Ireland/republic of ireland; Iceland; Finland; Albania; Georgia; Bosnia and Herzegovina/bosnia; North Macedonia; Kosovo; Montenegro; El Salvador; Guatemala; Trinidad and Tobago; Zambia; Burkina Faso; Guinea; Gabon; United Kingdom/uk/great britain/britain; China
+
+@9018 C
+Name a celebration athletes do after they score
+Siuuu; siu; suii; ronaldo celebration; siuuuu
+Griddy; griddy dance; hit the griddy; grid; griddie
+Dab; dabbing; dab on em; dabbin; dab pose
+Backflip; back flip; flip; do a flip; backflipping
+Dance; dancing; touchdown dance; end zone dance; happy dance
+Chest bump; bump chests; chestbump; chest bumping; jump and chest bump
+High five; hi five; highfive; high five teammates; slap hands
+Point to the sky; point up; pointing to the sky; finger to the sky; messi celebration
+Knee slide; slide; slide on knees; slide on your knees; power slide
+6-7; six seven; 6 7; sixseven; 67 hands
+Cold Palmer; cole palmer; palmer cold; shiver celebration; shivering
+Bolt pose; lightning bolt; usain bolt pose; to di world; bolt
+Night night; steph curry night night; goodnight; good night; sleep celebration
+Flex; flexing; flex muscles; muscle flex; show muscles
+Spike the ball; spike; ball spike; spiking the ball; touchdown spike
+Hug teammates; hug; group hug; team hug; hugging teammates
+Lambeau Leap; lambeau; jump into the crowd; jump into the stands; leap into crowd
+Bat flip; flip the bat; bat flipping; batflip; toss the bat
+Shush the crowd; shush; silence the crowd; finger on lips; shhh
+Airplane; airplane arms; plane celebration; wings out; fly like a plane
+Heart hands; heart sign; make a heart; heart symbol; hand heart
+Scream; yell; roar; shout; scream loud
+Jump; jumping; leap; jump up; jump for joy
+Fist pump; fistpump; pump fist; fist pumping; tiger woods fist pump
+Bow; bow to crowd; take a bow; bowing; bow down
+Salute; military salute; saluting; salute the crowd; salute fans
+Moonwalk; moon walk; michael jackson moonwalk; moonwalking; moonwalk dance
+Floss; flossing; floss dance; floss emote; flosing
+Cartwheel; cart wheel; do a cartwheel; round off; cartwheeling
+Fortnite emote; fortnite dance; emote; take the l; default dance
+Arms crossed; crossed arms; mbappe celebration; mbappe pose; arms folded
+Meditation pose; zen; haaland celebration; meditate; meditating
+Phone call; phone celebration; call phone; pretend phone call; telephone celebration
+Ice in my veins; ice in veins; ice veins; tap wrist; ice in my veins celebration
+Rock the baby; baby rock; cradle; rocking baby; baby celebration
+Jersey pop; pop the jersey; show the jersey; point to jersey; jersey grab
++ Too small; Front flip; Somersault; Run to the fans; Victory lap; Give the ball to a fan; Glove tap; Stick tap; Celly; Fist bump; Handshake; Wave; Clap; Clapping; Smile; Cry; Tears of joy; Kneel; Pray; Prayer; Sign of the cross; Bow and arrow; Superman pose; Thumbs up; Peace sign; Spin; Twirl; Sprint; Kick the corner flag; Hang on the crossbar; Climb the fence; Dogpile; Pile on; Hold up the ball; Hands to ears; Cup your ears; Calm down; Calma; Point to the name; Binoculars; Goggles; Glasses celebration; Throw hats; Rally cap; Home run trot; Electric slide; The worm/worm; The robot/robot; Running man; Orange justice; Mic drop; Crown; Brush off shoulders/brush shoulders; Chest pound; Thump chest; Arms out; Arms wide; Howl; Wolf howl; Eagle wings; Penguin slide; Belly slide; Snow angel; Fake sleep; Point at teammate; Hug coach; Run to the bench; Jump on teammate; Piggyback; Point at fans; Wave to fans; Hold up fingers; Show number
+
+@9019 C
+Name something you see at a baseball game
+Hot dogs; hotdog; hot dog vendor; dodger dog; franks
+Home run; homerun; homer; dinger; hr
+Fans; crowd; people; audience; spectators
+Baseball; ball; base ball; hardball; baseball flying
+Players; baseball players; athletes; ball players; ballplayers
+Bat; baseball bat; wooden bat; bats swinging; bat rack
+Mascot; team mascot; phillie phanatic; mr met; mascott
+Popcorn; pop corn; popcorn bucket; kettle corn; popcorn vendor
+Peanuts; peanut vendor; roasted peanuts; peanut shells; bag of peanuts
+Jumbotron; big screen; jumbo tron; video board; giant screen
+Pitcher; pitching; pitcher throwing; starting pitcher; pitchers mound
+Umpire; ump; referee; home plate umpire; umpir
+Scoreboard; score board; score; scoreboard lights; out of town scoreboard
+Foul ball; catching a foul ball; foul; ball in the stands; foul tip
+Cracker Jack; crackerjack; caramel corn; caramel popcorn; cracker jack box
+Nachos; nachos with cheese; ballpark nachos; chips and cheese; nacho cheese
+Baseball glove; glove; mitt; catcher's mitt; baseball mitt
+Cotton candy; cotton candi; candy floss; fairy floss; cotton candy vendor
+Bases; first base; home plate; second base; third base
+Seventh-inning stretch; seventh inning stretch; 7th inning stretch; stretch; inning stretch
+Dugout; dug out; bench; team bench; dugot
+Hats; caps; baseball caps; baseball hats; ball caps
+Dance cam; dancing on the big screen; fan cam; dance cam jumbotron; dancecam
+Catcher; catching; catcher's gear; catcher mask; backstop
+Batter; hitter; batting; batter up; slugger
+Field; grass; diamond; baseball diamond; outfield
+Pretzels; soft pretzel; giant pretzel; pretzel stand; pretzle
+Fireworks; fireworks show; home run fireworks; fire works; firework show
+Strikeout; strike out; strike; strike three; struck out
+Sunflower seeds; seeds; sunflower seed shells; spitting seeds; sunflowers
+Dippin' Dots; dipping dots; dipin dots; dots ice cream; beaded ice cream
+Ice cream helmet; helmet sundae; ice cream; ice cream bar; mini helmet
+Take Me Out to the Ball Game; take me out to the ballgame; ballgame song; baseball song; singing
+Bullpen; bull pen; relief pitchers; relievers; warmup area
+Stadium lights; lights; light towers; floodlights; night game lights
+Rally towels; towels; waving towels; rally rags; towel wave
++ Programs; Scorecard; Souvenir shop; Merch; Team store; Gift shop; Batting helmet; Helmets; Bubble gum; Gum; Soda; Lemonade; Pizza; Burgers; Fries; Chicken tenders; Churros; Funnel cake; Garlic fries; Cheesesteak; Sausage; Bratwurst; Corn dog; Water bottle; Sunscreen; Sunglasses; Foam finger; Signs; Posters; Banners; Flags; Pennants; Baseball cards; Autographs; Selfies; The wave/wave; Organ music; Organ; Walk-up song; National anthem; First pitch; Coaches; Manager; Base coach; Bat boy; Ball boy; Grounds crew; Tarp; Rain delay; Rain; Sun; Birds; Seagulls; Pigeons; Vendors; Cups; Parking lot; Tailgate; Tickets; Seats; Bleachers; Stands; Luxury box; Press box; Announcer; TV cameras; Cameras; Phones; Pitch clock; Mound; Batter's box; Chalk lines; Foul pole; Outfield wall; Green Monster; Ivy; Warning track; On-deck circle; Rosin bag; Pine tar; Batting gloves; Cleats; Uniforms; Jerseys; Socks; Chest protector; Shin guards; Bat flip; Stolen base; Double play; Grand slam; Walk-off; Triple play; Bunt; Slide; Diving catch; Error; Ejection; Mound visit; Pitching change; Closer; Bobblehead; T-shirt cannon; Mascot race; Hot dog race; Sausage race; Pierogi race; Presidents race; Kids running the bases; Families; Kids; Babies; Security; Ushers; Concession stand; Lines; Bathroom; Sky; Moon; Airplanes; Blimp; Drone; Clouds
+
+@9020 C
+Name something people look forward to on Super Bowl Sunday
+Commercials; ads; super bowl commercials; super bowl ads; funny commercials
+Halftime show; half time show; halftime; halftime performance; super bowl halftime
+The game; football game; watching the game; big game; football
+Food; snacks; eating; super bowl food; party food
+Chicken wings; wings; buffalo wings; hot wings; boneless wings
+Party; super bowl party; watch party; partying; get together
+Pizza; pizza delivery; ordering pizza; pizza party; pizzza
+Touchdowns; td; tds; scoring; touch downs
+Family time; family; hanging out with family; being with family; family together
+Puppy Bowl; puppies; dog bowl; puppy bowl dogs; animal planet puppy bowl
+Chips and dip; chips; dip; chips and salsa; queso
+Celebrities; celebs; famous people; stars in the stands; celebrity sightings
+Friends coming over; friends; hanging out with friends; friends over; guests
+Nachos; loaded nachos; nachos supreme; nacho platter; sheet pan nachos
+Winning; my team winning; team winning; win; victory
+The trophy; lombardi trophy; super bowl trophy; lombardi; vince lombardi trophy
+National anthem; anthem; star spangled banner; singing the anthem; anthem singer
+Kickoff; kick off; opening kickoff; kickoff time; start of the game
+Coin toss; coin flip; heads or tails; coin; toss
+Gatorade shower; gatorade bath; gatorade dump; gatorade color; dumping gatorade
+Movie trailers; trailers; new trailers; movie ads; teasers
+Guacamole; guac; guacamole dip; avocado dip; guacomole
+Hot dogs; hotdog; franks; hot dog bar; chili dogs
+Pigs in a blanket; pigs in blankets; mini hot dogs; lil smokies; pigs n blankets
+Burgers; hamburgers; cheeseburgers; sliders; grilled burgers
+Desserts; cookies; brownies; cupcakes; sweets
+MVP; super bowl mvp; most valuable player; mvp award; mvp trophy
+Soda; pop; soft drinks; coke; fizzy drinks
+Jerseys; wearing jerseys; team jersey; football jerseys; team colors
+Highlights; great plays; amazing plays; best plays; big plays
+Fireworks; halftime fireworks; fire works; pyrotechnics; fireworks show
+Staying up late; stay up late; late night; staying up; bedtime later
+Cheering; cheering for my team; screaming; yelling; going crazy
+Buffalo chicken dip; buffalo dip; chicken dip; buffalo chicken; buffalo chicken dip recipe
+Predictions; picking a winner; guessing the winner; who will win; guess the score
+Big TV; new tv; huge tv; big screen tv; watching on a big tv
++ Bad Bunny; Taylor Swift; Travis Kelce; Patrick Mahomes; Kendrick Lamar; Usher; Rihanna; Shakira; Beyoncé/beyonce; Coldplay; Katy Perry; Bruno Mars; Lady Gaga; Prince; Seahawks; Patriots; Chiefs; Eagles; Sub sandwiches; Subs; Hoagies; Meatballs; Chili; Seven-layer dip; Salsa; Tacos; Mac and cheese; Pretzels; Popcorn; Cake; Ice cream; Candy; Veggie tray; Fruit tray; Cheese tray; Ribs; BBQ; Pulled pork; Brisket; Fried chicken; Chicken tenders; Mozzarella sticks; Jalapeño poppers/jalapeno poppers; Potato skins; Deviled eggs; Spinach dip; Ranch; Party games; Football cookies; Interceptions; Field goals; Sacks; Hail Mary; Overtime; Comeback; Upset; Confetti; Trophy presentation; Celebration; Parade; Disney World; Postgame; Pregame show; Pregame; Tailgate; Kitten Bowl; Doritos; Face paint; Foam fingers; Banners; Flags; Watching with dad; Day off; Grandparents; Cousins; Neighbors; Touchdown dance; Cheerleaders; Marching band; Flyover; Fighter jets; Drones; Light show; Blimp; Commentators; Announcers; Replay; Instant replay; Leftovers; Snack table; Snack stadium; Watching with friends; FaceTime; Group chat; Memes; Super Bowl memes; Posting on social media; TikToks; Trick plays; Big hits; Two-point conversion; Kicker; Field goal; Safety
+
+@9021 C
+Name something you do in gym class
+Dodgeball; dodge ball; play dodgeball; dodging balls; dodgball
+Run laps; laps; running laps; running; run
+Pacer test; pacer; fitnessgram pacer test; beep test; pacer run
+Basketball; basket ball; shoot hoops; hoops; bball
+Stretch; stretching; toe touches; warm up stretches; stretch out
+Push-ups; push ups; do push ups; pushup test; push up challenge
+Sit-ups; sit ups; crunches; curl ups; do sit ups
+Soccer; play soccer; soccer game; futbol; indoor soccer
+Volleyball; volley ball; play volleyball; volley; vollyball
+Jumping jacks; jacks; star jumps; jumpin jacks; jumping jack exercise
+Play games; games; play; gym games; fun games
+Kickball; kick ball; play kickball; kickbal; kick base
+Change clothes; change; get changed; locker room; change into gym clothes
+Mile run; mile; run a mile; timed mile; mile test
+Badminton; badmitten; badmiton; birdie; badminton rackets
+Pickleball; pickle ball; play pickleball; pickle; pickelball
+Parachute; parachute game; rainbow parachute; parachute day; play parachute
+Scooters; scooter boards; gym scooters; scooter races; scooter tag
+Capture the flag; ctf; capture flag; capture the flag game; flag tag
+Tag; freeze tag; play tag; tag game; tagg
+Relay races; relay; relay runs; baton relay; team relay
+Climb the rope; rope climb; rope climbing; climbing rope; climb rope
+Jump rope; jumping rope; skip rope; skipping rope; double dutch
+Flag football; football; flag foot ball; flag football game; touch football
+Floor hockey; hockey; gym hockey; hockey sticks; floor hocky
+Four square; 4 square; foursquare; four square game; 4square
+Pick teams; picking teams; choose teams; captains pick; team captains
+Fitness test; fitness testing; fitnessgram; physical fitness test; presidential fitness test
+Sprints; sprinting; dashes; 40 yard dash; wind sprints
+Exercise; exercising; workout; work out; get exercise
+Pull-ups; pull ups; chin ups; flexed arm hang; pull up bar
+Squats; squatting; air squats; squat jumps; do squats
+Warm up; warmup; warm ups; warming up; warm up exercises
+Burpees; burpies; burpee test; do burpees; burpee challenge
+Gaga ball; gaga; ga ga ball; gaga pit; gagaball
+Hula hoop; hula hooping; hoola hoop; hula; hoop spinning
++ Four corners; Sharks and minnows; Steal the bacon; Red rover; Crab walk; Bear crawl; Cup stacking; Bowling; Archery; Yoga; Dance; Dancing; Tumbling; Gymnastics; Cartwheels; Weightlifting; Lift weights; Weights; Baseball; Softball; Wiffle ball; Tennis; Ping pong; Table tennis; Frisbee; Ultimate frisbee; Track; Hurdles; Long jump; High jump; Shuttle run; Sit and reach; Trust falls; Rock wall; Climbing wall; Obstacle course; Cones; Agility ladder; Ladder drills; Sit out; Sit on the bleachers; Line up; Roll call; Count off; Listen to the teacher; Take attendance; Water break; Get a drink of water; Gym shoes; Sweat; Get tired; Get hit by a ball; Pass the ball; Throwing and catching; Throw; Catch; Skip; Hop; Gallop; Wall sits; Planks; Mountain climbers; Lunges; High knees; Arm circles; Tug of war; Simon says; Red light green light; Duck duck goose; Cornhole; Bean bag toss; Juggling; Roller skating; Swimming; Lacrosse; Field hockey; Handball; Wall ball; Spikeball; Bocce; Golf; Mini golf; Cricket; Rugby; Wrestling; Karate; Zumba; Just Dance; Trampoline; Balance beam; Kick the ball; Shoot baskets; Free throws; Layups; Dribbling; Racing; Running races; Bench press; Plank challenge
+
+@9022 C
+Name something a coach yells during practice
+Hustle; hustle up; hustle hustle; hussle; lets hustle
+Run; run faster; keep running; go run; running
+Again; do it again; one more time; again again; run it back
+Faster; go faster; speed up; quicker; move faster
+Let's go; letsgo; lez go; come on lets go; lets gooo
+Water break; water; get water; hydrate; drink water
+Pick it up; pick up the pace; step it up; pick up; pick it up now
+Laps; run laps; take a lap; give me a lap; go run laps
+Come on; cmon; come on guys; come on now; comon
+Good job; good work; nice job; great job; way to go
+Hurry up; hurry; quick; hurry it up; move it
+Move; move your feet; get moving; keep moving; mooove
+Focus; focus up; concentrate; stay focused; lock in
+Listen up; listen; listen to me; ears open; are you listening
+Bring it in; huddle up; huddle; circle up; everybody in
+Line up; get on the line; on the line; baseline; get in line
+Defense; d up; play defense; get back on defense; defence
+Pass the ball; pass; pass it; give it up; pass pass
+Shoot; shoot it; shoot the ball; take the shot; shot
+Keep going; keep it going; dont stop; keep pushing; dont stop now
+Push-ups; drop and give me 20; give me 20; push ups; drop and give me twenty
+Don't quit; never give up; dont give up; no quitting; never quit
+Eyes on the ball; watch the ball; eye on the ball; keep your eye on the ball; eyes on ball
+Talk; communicate; communication; talk to each other; call for the ball
+Hands up; get your hands up; hands; arms up; hands high
+Pay attention; attention; pay attention please; wake up; eyes up
+Go go go; go; gogogo; go go; go go go go
+Spread out; spread the floor; get open; space out; find space
+Box out; box; boxout; box out rebound; block out
+Sprint; full speed; all out; sprint it; sprint sprint
+Line drills; down and backs; ladders; sideline to sideline; gassers
+Breathe; take a breath; deep breaths; breath; relax
+Head up; keep your head up; chin up; heads high; stay positive
+Switch; switch sides; rotate; switch it; swap
+Nice; nice one; nice shot; nice pass; niiice
+Get low; stay low; bend your knees; low; get down
++ What are you doing; Are you kidding me; Wrong way; Pick up the cones; Grab a ball; Partner up; Two lines; Ball; Man on; Mark up; Stay in position; Follow through; Take a knee; Time; Whistle; Reset; Do it right; Again from the top; Huddle break; Hit the showers; Rest; Break; Stretch; Warm up; Cool down; Nice work; Great effort; Effort; Hustle back; Get back; Transition; Fast break; Run the play; Run the drill; Set up; Ready; Ready set go; On my whistle; Teamwork; Together; Have fun; Be loud; Louder; I can't hear you; Speak up; One more; Last one; Two more; Ten more; Get up; Shake it off; Next play; Forget it; Move on; Be aggressive; Attack; Attack the ball; Attack the basket; Drive; Dribble; Use your left; Weak hand; Sprint back; Beat your man; Lock down; Pressure; Press; Zone; Man to man; Rebound; Finish; Follow; Push yourself; No excuses; Tie your shoes; Up and down; Down; Up; Set; Hike; Hut; Hands in; Team on three; Give it your all; Leave it all on the field; 100 percent; Toughness; Be tough; Grind; Work hard; Hard work; Earn it; No days off; Tempo; Go hard; Get in your stance; Stance; Swing the bat; Catch the ball; Run through the line; Finish strong; Yes; Stop; Freeze; Wait; Look up; Believe; Heart; Pride
+
+@9023 C
+Name a sport in the Winter Olympics
+Ice hockey; hockey; hokey; ice hocky; nhl
+Figure skating; ice skating; skating; figure skate; figure skater
+Skiing; ski; skier; snow skiing; going skiing
+Snowboarding; snowboard; snow boarding; snowboarder; snowboard racing
+Bobsled; bobsledding; bobsleigh; bob sled; bobsled racing
+Curling; curl; curling stones; curlin; curling broom
+Speed skating; speedskating; speed skate; long track; speed skater
+Luge; luging; luge racing; sledding; luge sled
+Ski jumping; ski jump; skijumping; ski jumper; ski flying
+Skeleton; skeleton sled; skeleton racing; head first sled; skeleton sledding
+Biathlon; biathalon; ski and shoot; skiing and shooting; biathlete
+Cross-country skiing; cross country skiing; cross country; xc skiing; nordic skiing
+Ice dancing; ice dance; dancing on ice; ice dancers; pairs dancing
+Freestyle skiing; freestyle; freeski; freestyle ski; ski tricks
+Slalom; slalom skiing; slolam; slalom race; slalom ski race
+Moguls; mogul skiing; bumps; mogul run; moguls race
+Halfpipe; half pipe; snowboard halfpipe; ski halfpipe; superpipe
+Short track; short track speed skating; short track skating; shorttrack; short track racing
+Alpine skiing; alpine; alpine ski racing; ski racing; alpine skiing events
+Pairs skating; skating pairs; pairs figure skating; pairs; couples skating
+Snowboard cross; boardercross; sbx; boarder cross; snowboardcross
+Ski cross; skicross; skier cross; ski cross racing; ski x
+Big air; big air snowboarding; big air skiing; bigair; big air jumps
+Slopestyle; slope style; slopestyle snowboarding; slopestyle skiing; slopestyle event
+Nordic combined; nordic combo; ski jumping and cross country; nordic; combined
+Aerials; aerial skiing; ski aerials; flips on skis; aerial jumps
+Super-G; super g; super giant; super giant slalom; super g skiing
+Ski mountaineering; skimo; ski climbing; mountain skiing; ski mountaineer
+Giant slalom; gs; giant slalom skiing; giant slolam; gs skiing
+Downhill; downhill skiing; downhill racing; downhill ski; downhil
+Monobob; mono bob; womens monobob; one person bobsled; monobob sled
+Parallel giant slalom; parallel slalom; pgs; snowboard slalom; parallel snowboarding
+Mass start; mass start speed skating; mass start race; massstart; mass start skating
+Team pursuit; team pursuit speed skating; pursuit; team pursuit skating; teampursuit
+Doubles luge; double luge; luge doubles; two person luge; doubles sledding
+Mixed doubles curling; mixed curling; curling doubles; mixed doubles; doubles curling
++ Two man bob; Four man bob; Mens singles; Womens singles; Singles skating; Biathlon relay; Team relay; Relay; Sprint; Team sprint; Alpine combined; Team combined; Ski jumping team; Large hill; Normal hill; Womens hockey; Mens hockey; Sled; Sleigh; Snowboard parallel slalom; Mixed team relay; Skiathlon; Skate skiing; Team event; Speed skating relay; Short track relay
+
+@9024 C
+Name a track and field event
+100-meter dash; 100m; 100 meter dash; 100 meters; 100m dash
+Hurdles; hurdling; jumping hurdles; hurdle race; hurdle running
+Long jump; longjump; long jumping; broad jump; long jumper
+High jump; highjump; high jumping; high jumper; fosbury flop
+Relay race; relay; baton relay; relay team; relay running
+Pole vault; pole vaulting; polevault; pole vaulter; pole jump
+Shot put; shotput; shot putting; shot; shot putter
+Running; run; track running; running race; runing
+Javelin; javelin throw; javelin throwing; javlin; spear throw
+Discus; discus throw; disc throw; discus throwing; diskus
+Sprint; sprinting; dash; sprinter; sprint race
+Mile; mile run; 1 mile; one mile; mile race
+200-meter dash; 200m; 200 meter dash; 200 meters; 200m sprint
+Triple jump; triplejump; triple jumping; hop skip and jump; hop step and jump
+Marathon; 26 miles; marathon race; marrathon; marathoner
+400-meter dash; 400m; 400 meter dash; 400 meters; quarter mile
+4x100 relay; 4x100; 4 by 100; four by one; 4x1
+800 meters; 800m; 800 meter run; half mile; 800
+Hammer throw; hammer; hammer throwing; hammer toss; hamer throw
+Decathlon; decathalon; decathlete; 10 events; decathlon event
+4x400 relay; 4x400; 4 by 400; four by four; 4x4
+1500 meters; 1500m; metric mile; 1500 meter run; 1500
+Heptathlon; heptathalon; heptathlete; 7 events; heptathlon event
+5000 meters; 5k; 5000m; 5000 meter run; 5 k
+10K run; 10k; 10000 meters; 10000m; ten k
+Steeplechase; steeple chase; 3000m steeplechase; steeplechase race; water jump
+Race walking; racewalk; race walk; speed walking; racewalking
+400m hurdles; 400 meter hurdles; 400 hurdles; intermediate hurdles; long hurdles
+3200 meters; 3200m; two mile; 2 mile; 3200 meter run
+60 meters; 60m; 60 meter dash; 60m dash; indoor 60
+Half marathon; halfmarathon; 13 miles; 21k; half marathon race
+Pentathlon; pentathalon; pentathlete; 5 events; indoor pentathlon
+3000 meters; 3000m; 3000 meter run; 3k; 3000 meter race
+Mixed relay; mixed 4x400; mixed relay race; mixed 4x400 relay; coed relay
+Weight throw; weight throwing; 35 lb weight; indoor weight throw; weight toss
+Sprint hurdles; 110m hurdles; 100m hurdles; 110 hurdles; high hurdles
++ 1600 meters; 1600m; 300m hurdles; 55 meters; 50 meters; 50 yard dash; 100 yard dash; Standing broad jump; Softball throw; Vortex throw; Shuttle relay; Sprint medley relay; Distance medley relay; Medley relay; 4x200 relay; 4x800 relay; 4x1600 relay; Mile relay; Middle distance; Jumping; Throwing; Field events; Track events; Combined events; Indoor track; Outdoor track; 20k race walk; 35k race walk
+
+@9025 C
+Name a basketball move
+Dunk; slam dunk; dunking; slam; jam
+Crossover; cross over; cross; killer crossover; crossover dribble
+Layup; lay up; lay in; layup shot; lay-in
+Three-pointer; three pointer; 3 pointer; three; 3 point shot
+Spin move; spin; spin cycle; spinning; spin dribble
+Alley-oop; alley oop; ally oop; oop; lob
+Euro step; eurostep; euro; euro step layup; euro stepping
+Between the legs; btl; through the legs; between legs dribble; between the legs dribble
+Behind the back; behind the back dribble; behind back; btb; behind the back pass
+Jump shot; jumpshot; jumper; jump shooter; pull up jumper
+Fadeaway; fade away; fadeaway jumper; fade; fadeaway shot
+Ankle breaker; break ankles; ankles; breaking ankles; ankle breaking
+Step-back; step back; stepback three; step back jumper; harden step back
+Free throw; free throw line; foul shot; free shot; ft
+Windmill dunk; windmill; windmill slam; windmil; windmill jam
+Hook shot; hook; sky hook; skyhook; hookshot
+Rebound; rebounding; boards; grab the rebound; box out rebound
+Block; blocked shot; swat; rejection; blocking
+Steal; stealing; pick pocket; pickpocket; swipe
+Dribble; dribbling; dribble move; bounce; handles
+Pump fake; shot fake; fake; pump; up fake
+Bank shot; off the glass; bank; banker; glass shot
+360 dunk; 360; three sixty; 360 layup; 360 spin
+Hesitation; hesi; hesi pull up; hesitation dribble; hezi
+Tomahawk dunk; tomahawk; tomahawk jam; tomahawk slam; tommahawk
+Pick and roll; pick n roll; screen and roll; pnr; pick and roll play
+Floater; teardrop; runner; floater shot; flaoter
+Chest pass; pass; two hand pass; chest passing; chest pass basketball
+Bounce pass; bounce it; bounce passing; floor pass; bounce pass basketball
+No-look pass; no look pass; no look; nolook; blind pass
+Posterize; poster dunk; poster; posterized; posterizer
+Reverse layup; reverse; reverse lay up; reverse finish; reverse layin
+Post up; posting up; back down; post move; low post
+Shammgod; shamgod; sham god; shammgod dribble; god shammgod
+Dream shake; dream shake move; hakeem; olajuwon; dreamshake
+Finger roll; fingeroll; finger roll layup; iceman finger roll; finger rol
++ Tip-in; Putback; Double clutch; Up and under; Jab step; Triple threat; Give and go; Backdoor cut; Outlet pass; Baseball pass; Skip pass; Overhead pass; Self-oop; Tweener; Hop step; Gather step; Snatchback; Between the legs dunk; Double pump; Box out; Fast break; Screen; Pick; Cut; Pivot; Jump stop; Head fake; Shimmy; Baby hook; Granny shot; Logo shot; Half court shot; Buzzer beater; Free throw line dunk; Turnaround jumper; Turnaround; Mid-range; Corner three; Deep three; Splash; Swish; Flop; Iso; Isolation; Shake and bake; Dribble drive; Drive; Behind the back crossover; Pull-up; Alley-oop dunk; Lob pass; Hang time
+
+@9026 C
+Name a soccer move or skill
+Bicycle kick; bicycle; overhead kick; scissor kick; bike kick
+Rainbow flick; rainbow; rainbow kick; flick; rainbow flick skill
+Nutmeg; megs; nutmegged; through the legs; nut meg
+Elastico; flip flap; flipflap; elastico move; ronaldinho elastico
+Step over; stepover; scissors; double step over; stepover skill
+Dribbling; dribble; dribbling skills; dribble past; dribling
+Header; heading; head the ball; head ball; diving header
+Free kick; freekick; set piece; direct free kick; free kick goal
+Penalty kick; penalty; pk; spot kick; penalty shot
+Rabona; rabona kick; rabona cross; rabona shot; rabonna
+Maradona turn; marseille turn; 360 turn; maradona spin; zidane turn
+Cruyff turn; cruyff; cryuff turn; johan cruyff turn; cruff turn
+Slide tackle; sliding tackle; slide; slidetackle; slide tackling
+Juggling; juggle; keepy uppy; keepie uppie; kick ups
+Chip shot; chip; chipping; chip the keeper; lob shot
+Knuckleball; knuckle ball; knuckle shot; knuckleball shot; knuckler
+Panenka; panenka penalty; chip penalty; panenka kick; panenka pk
+Sombrero flick; sombrero; flick up; flick over head; hat flick
+Ronaldo chop; chop; cr7 chop; ronaldo chop move; chop behind
+La Croqueta; croqueta; iniesta croqueta; croketa; la croqueta move
+Volley; volley shot; volley goal; first time volley; volly
+Through ball; through pass; thru ball; killer pass; throughball
+Cross; crossing; cross the ball; cross pass; whipped cross
+Tackle; tackling; standing tackle; block tackle; win the ball
+Long ball; long pass; switch the play; diagonal ball; long kick
+Toe poke; toe punt; toe kick; toepoke; toe ball
+Trivela; outside of the foot; outside foot shot; trivela shot; trivella
+Body feint; feint; fake; shoulder drop; body fake
+Back heel; backheel; back heel pass; backheel goal; heel flick
+Scorpion kick; scorpion; scorpion goal; higuita scorpion; scorpian kick
+Diving save; dive; goalkeeper save; save; diving
+First touch; trap; trapping; chest trap; control the ball
+Corner kick; corner; corner kick goal; inswinging corner; corner ball
+Throw-in; throw in; long throw; flip throw; throw ins
+Give and go; one two; wall pass; 1 2; give n go
+Shooting; shoot; power shot; strike; finesse shot
++ Passing; Pass; Short pass; One touch pass; Hocus pocus; Okocha; Drag back; Pull back; V move; Inside cut; Outside cut; Cut back; L turn; Fake shot; Fake pass; Akka; Around the world; Panna; Seal dribble; Scoop; Lob; Curl; Curve; Bend; Banana kick; Olympic goal; Goal kick; Punt; Drop kick; Punch; Parry; Penalty save; Catch; Offside trap; Pressing; Counter press; Gegenpress; Marking; Man marking; Shielding; Shield the ball; Hold up play; Overlap; Tiki-taka/tiki taka; Rondo; Finesse; Placement; Cut inside; Speed; Weak foot; Left foot; Knee juggle; Head juggle; Heel lift; Turn; Spin; Sprint; Kickoff; Kick; Pass and move
+
+@9027 C
+Name something that can stop a game
+Rain; rain delay; raining; rainstorm; downpour
+Lightning; lightning strike; lightening; lightning delay; lighting
+Injury; someone gets hurt; player injury; hurt player; injured player
+Timeout; time out; call timeout; team timeout; time out please
+Fight; brawl; fighting; players fighting; bench clearing brawl
+Weather; bad weather; weather delay; crazy weather; weather warning
+Referee; ref; umpire; official; ump
+Snow; snowstorm; blizzard; snowing; snow storm
+Thunderstorm; thunder; storm; thunder storm; bad storm
+Power outage; power out; blackout; lights out; power goes out
+Fan on the field; field invader; pitch invader; fan runs on the field; crazy fan
+Animal on the field; dog on the field; cat on the field; squirrel; animal
+Halftime; half time; end of the half; halftime break; intermission
+Foul; foul call; fouled; personal foul; flagrant foul
+Penalty; penalty flag; flag; yellow flag; flag on the play
+Fire alarm; fire; fire drill; alarm; fire alarm going off
+Darkness; dark; getting dark; sunset; too dark
+Tornado; tornado warning; twister; tornado siren; funnel cloud
+Earthquake; earth quake; quake; tremor; earthquake shaking
+Mercy rule; mercy; run rule; 10 run rule; mercy rule baseball
+VAR; video review; replay review; instant replay; replay
+Red card; ejection; ejected; kicked out; red card ejection
+Commercial break; commercials; tv timeout; ad break; tv break
+Medical emergency; emergency; ambulance; medical timeout; paramedics
+Hail; hailstorm; hail storm; hailing; hail stones
+Fog; foggy; fog delay; thick fog; fogg
+Heat; extreme heat; too hot; heat wave; heat delay
+Flooding; flood; flooded field; puddles; field flooded
+Broken equipment; broken net; broken backboard; broken hoop; shattered backboard
+Lost ball; ball lost; ball over the fence; lost the ball; ball stuck in a tree
+Wind; high winds; windy; strong wind; gusts
+Hurricane; hurricane warning; tropical storm; cyclone; hurricane season
+Mom calling; mom; mom yelling; dinner time; parents calling
+Car coming; car; traffic; car on the street; vehicle
+Bees; wasps; bee swarm; hornets; bees on the field
+Wildfire smoke; smoke; air quality; wildfire; fire smoke
++ Pandemic; Covid; Sprinklers; Sprinklers turning on; Streetlights; Whistle; Siren; Police; Security; Coach; Challenge; Coaches challenge; Review; Disqualification; Forfeit; Tie; Out of bounds; Dead ball; Substitution; Sub; Two-minute warning; End of the quarter; Pitching change; Mound visit; Delay of game; Bad call; Arguing with the ref; Snake; Bird; Seagulls; Raccoon; Bear; Deer; Bugs; Mosquitoes; Locusts; Ice; Icy field; Frozen field; Mud; Muddy field; Leaky roof; Roof leak; Clock malfunction; Broken shot clock; Broken glass; Broken goalpost; Stadium lights out; Fireworks; Volcano; Tsunami; Solar eclipse; Eclipse; Flat ball; Popped ball; Ball on the roof; Broken window; Neighbor; Bedtime; Homework; Recess ending; School bell; Bell; Teacher; Principal; Ice cream truck; Parents; Dad; Grandma; Too tired; Everyone went home; Quit; Rage quit; Wi-Fi going out; Bad Wi-Fi; Lag; Dead controller; Battery died; Server down; Pause; Pause button; Nosebleed; Concussion; Broken bone; Broken leg; Broken arm; Sprained ankle; Cramp; Fainting; Passing out; Throwing up; Lost contact lens; Lost shoe; Shoe came off; Jersey problem; Equipment check; Rainout; Rain out; Wet field; Sinkhole; Gas leak; Power surge; Scoreboard malfunction; Sun glare; Sun in eyes

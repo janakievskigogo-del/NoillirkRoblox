@@ -1,13 +1,14 @@
 --!strict
 -- Downward-rushing air during an ascent, scaled by the answer's tier:
 --   1 Grounded / Treetop / Kite: gentle breeze lines and soft air puffs.
---   2 Cloud Nine: crisp diagonal streaks and light slipstream trails.
---   3 Jet Stream: dense white/cyan torrents, curved slipstream arcs beside the balloons, wind ribbons.
+--   2 Cloud Nine: crisp streaks.
+--   3 Jet Stream: dense white/cyan torrents.
 --   4 Sky High: everything above plus thicker torrents and outer-edge speed lines.
---   5 True Noillirk: gold/cyan/magenta torrents, golden-prismatic aurora, shooting stars, gold edge aura.
--- No rings or circles around the mascot: all motion is vertical/diagonal streaks. Every sprite is pooled
--- once; a tier only switches on its share of the pool (strict caps), and the whole layer is driven by
--- the World's single RenderStepped loop, so it adds no connections.
+--   5 True Noillirk: gold/cyan/magenta torrents, golden-prismatic aurora, prism streaks, gold edge aura.
+-- Every streak falls straight down (0 degrees: no tilt, no sideways drift), and nothing is pinned beside the
+-- mascot: the only mark under it is the World's brief launch ring. Every sprite is pooled once; a tier only
+-- switches on its share of the pool (strict caps), and the whole layer is driven by the World's single
+-- RenderStepped loop, so it adds no connections.
 
 local Art = require(script.Parent.Art)
 
@@ -18,12 +19,10 @@ local AirRush = {}
 local STREAKS = 160
 local STREAK_CAP = { 60, 100, 130, 160, 160 }
 local EDGE_LINES = 24
-local ARCS = 4
 local PUFFS = 10
-local RIBBONS = 6
-local SHOOTING_STARS = 6
--- Answers settled below QUIET_BELOW metres keep the Village crisp: no air puffs, ribbons, arcs or
--- edge lines, and only a sparse, faint set of streaks.
+local PRISM_STREAKS = 6
+-- Answers settled below QUIET_BELOW metres keep the Village crisp: no air puffs or edge lines, and only a
+-- sparse, faint set of streaks.
 local QUIET_STREAKS = 10
 AirRush.QUIET_BELOW = 750
 
@@ -111,42 +110,7 @@ function AirRush.create(parent: Frame): Update
 			length = 1,
 		}
 	end
-	-- Curved slipstream arcs: tall ellipse strokes masked to their outer half, so each reads as a
-	-- "(" or ")" peeling down beside the balloons, never a circle around the mascot.
-	local arcs = {}
-	for i = 1, ARCS do
-		local side = if i % 2 == 0 then 1 else -1
-		local frame = Art.box(parent, 0, 0, 1, 1, WHITE)
-		frame.BackgroundTransparency = 1
-		frame.AnchorPoint = Vector2.new(0.5, 0.5)
-		frame.Visible = false
-		round(frame)
-		local stroke = Instance.new("UIStroke")
-		stroke.Color = if i <= 2 then WHITE else CYAN
-		stroke.Thickness = 2.5
-		stroke.Parent = frame
-		local gradient = Instance.new("UIGradient")
-		gradient.Rotation = if side < 0 then 0 else 180
-		gradient.Transparency = NumberSequence.new({
-			NumberSequenceKeypoint.new(0, 0),
-			NumberSequenceKeypoint.new(0.3, 0.2),
-			NumberSequenceKeypoint.new(0.45, 1),
-			NumberSequenceKeypoint.new(1, 1),
-		})
-		gradient.Parent = stroke
-		arcs[i] = { frame = frame, stroke = stroke, side = side, phase = math.floor((i - 1) / 2) * 0.5 }
-	end
-	-- Trailing wind ribbons that stream down either side of the balloons.
-	local ribbons = {}
-	for i = 1, RIBBONS do
-		local frame = Art.box(parent, 0, 0, 5, 120, if i % 2 == 0 then CYAN else WHITE)
-		frame.AnchorPoint = Vector2.new(0.5, 0)
-		frame.Visible = false
-		round(frame)
-		fade(frame, 0.2, 1)
-		ribbons[i] = { frame = frame, side = if i % 2 == 0 then 1 else -1, lane = math.ceil(i / 2) }
-	end
-	-- True Noillirk only: aurora shimmer, gold edge aura and diagonal shooting stars.
+	-- True Noillirk only: aurora shimmer, gold edge aura and prismatic streaks.
 	local aurora = Art.box(parent, 0, 0, 1, 1, WHITE)
 	aurora.Size = UDim2.fromScale(1.6, 1)
 	aurora.AnchorPoint = Vector2.new(0.5, 0)
@@ -170,18 +134,18 @@ function AirRush.create(parent: Frame): Update
 		fade(edge, 0, 1, if i == 1 then 0 else 180)
 		edges[i] = edge
 	end
+	-- Long prismatic streaks with a bright head and a tail fading out above it, falling straight down.
 	local stars: { Streak } = {}
-	for i = 1, SHOOTING_STARS do
-		local frame = Art.box(parent, 0, 0, 90, 3, PRISM[i % 3 + 1])
-		frame.AnchorPoint = Vector2.new(1, 0.5)
-		frame.Rotation = 35
+	for i = 1, PRISM_STREAKS do
+		local frame = Art.box(parent, 0, 0, 3, 90, PRISM[i % 3 + 1])
+		frame.AnchorPoint = Vector2.new(0.5, 1)
 		frame.Visible = false
 		round(frame)
-		fade(frame, 1, 0, 0)
+		fade(frame, 1, 0)
 		stars[i] = {
 			frame = frame,
-			x = rng:NextNumber(-0.4, 0.7),
-			y = (i - 1) / SHOOTING_STARS,
+			x = rng:NextNumber(0.04, 0.96),
+			y = (i - 1) / PRISM_STREAKS,
 			speed = rng:NextNumber(0.9, 1.4),
 			length = rng:NextNumber(0.7, 1.2),
 		}
@@ -191,8 +155,6 @@ function AirRush.create(parent: Frame): Update
 		streaks = 0,
 		edges = false,
 		puffs = false,
-		arcs = false,
-		ribbons = false,
 		stars = false,
 		aura = false,
 	}
@@ -208,9 +170,9 @@ function AirRush.create(parent: Frame): Update
 		end
 	end
 
-	return function(dt: number, time: number, level: number, intensity: number, centerY: number, quiet: boolean?)
+	return function(dt: number, time: number, level: number, intensity: number, _centerY: number, quiet: boolean?)
 		local size = parent.AbsoluteSize
-		local w, h = size.X, size.Y
+		local h = size.Y
 		local active = intensity > 0.01 and level > 0 and h > 0
 		local full = active and not quiet
 		local prism = full and level >= 5
@@ -240,22 +202,18 @@ function AirRush.create(parent: Frame): Update
 			shown.streaks = cap
 		end
 		if cap > 0 then
-			local fast = level >= 3
 			local base = if level >= 5
 				then 3.0
 				elseif level == 4 then 2.6
 				elseif level == 3 then 2.0
 				elseif level == 2 then 1.2
 				else 0.55
-			local tilt = if level == 2 then 18 elseif level == 1 then 8 else 4
 			local long = if level >= 4 then 110 elseif level == 3 then 80 elseif level == 2 then 60 else 44
 			for i = 1, cap do
 				local s = streaks[i]
 				s.y = (s.y + dt * base * s.speed) % 1.2
-				local drift = if level == 2 then -0.12 * s.y else 0
-				s.frame.Position = UDim2.fromScale(s.x + drift, s.y - 0.1)
+				s.frame.Position = UDim2.fromScale(s.x, s.y - 0.1)
 				s.frame.Size = UDim2.fromOffset(s.thick or 2, long * s.length)
-				s.frame.Rotation = tilt
 				s.frame.BackgroundTransparency = 1 - intensity * (1 - (s.trans or 0.5)) * (if quiet then 0.45 else 1)
 			end
 		end
@@ -267,33 +225,6 @@ function AirRush.create(parent: Frame): Update
 				p.frame.Position = UDim2.fromScale(p.x + math.sin(time + i) * 0.02, p.y - 0.1)
 				p.frame.BackgroundTransparency = 1
 					- intensity * 0.35 * math.sin(math.clamp(p.y / 1.2, 0, 1) * math.pi)
-			end
-		end
-		local slip = full and level >= 2
-		toggle(ribbons, slip, "ribbons")
-		if slip then
-			for i, r in ribbons do
-				local spread = 36 + r.lane * 22
-				r.frame.Position =
-					UDim2.new(0.5, r.side * spread + math.sin(time * 6 + i) * 6, 0, centerY - 40)
-				r.frame.Size = UDim2.fromOffset(
-					if level >= 3 then 5 else 3,
-					(if level >= 3 then 170 else 90) + math.sin(time * 4 + i) * 20
-				)
-				r.frame.BackgroundTransparency = 1 - intensity * (if level >= 3 then 0.7 else 0.4)
-			end
-		end
-		local jet = full and level >= 3
-		toggle(arcs, jet, "arcs")
-		if jet then
-			for _, a in arcs do
-				local age = (time * (if level >= 4 then 1.6 else 1.15) + a.phase) % 1
-				-- Wide of the balloons and tilted outward, so the pair never brackets the mascot as a ring.
-				a.frame.Position =
-					UDim2.fromOffset(w / 2 + a.side * (125 + age * 45), centerY - 110 + age * 230)
-				a.frame.Size = UDim2.fromOffset(34, 120)
-				a.frame.Rotation = a.side * 18
-				a.stroke.Transparency = 1 - intensity * math.sin(age * math.pi) * 0.85
 			end
 		end
 		local sky = full and level >= 4
@@ -317,12 +248,12 @@ function AirRush.create(parent: Frame): Update
 			end
 			for _, s in stars do
 				s.y += dt * s.speed * 0.55
-				if s.y > 1.2 then
-					s.y, s.x = -0.2, rng:NextNumber(-0.4, 0.7)
+				if s.y > 1.3 then
+					s.y, s.x = -0.1, rng:NextNumber(0.04, 0.96)
 				end
-				-- Diagonal fall (down-right at the frame's 35° heading), tail fading behind the head.
-				s.frame.Position = UDim2.fromScale(s.x + s.y * 0.7, s.y)
-				s.frame.Size = UDim2.fromOffset(90 * s.length, 3)
+				-- Straight down: the head leads at the bottom and the tail fades out above it.
+				s.frame.Position = UDim2.fromScale(s.x, s.y)
+				s.frame.Size = UDim2.fromOffset(3, 90 * s.length)
 				s.frame.BackgroundTransparency = 1 - intensity * 0.95
 			end
 		end

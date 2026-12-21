@@ -37,6 +37,8 @@ local DataService = luau.load(fs.readFile("src/server/DataService.luau"), {
 		require = function(module)
 			return module
 		end,
+		-- DataService keeps each player's recent prompt ids through PromptDeck (a sibling module).
+		script = { Parent = { PromptDeck = require("../src/server/PromptDeck") } },
 	},
 })()
 

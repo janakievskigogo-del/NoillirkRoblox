@@ -63,8 +63,24 @@ end
 -- Climb strength reported to the mascot per air-rush level, so its climb pose follows the tier.
 local CLIMB_FOR_LEVEL = { 20, 45, 80, 150, 170 }
 
+-- Launch ring: the moment a climb launches, a quick wind-ring pulse expands and fades out under the pet within
+-- RING_SECONDS, so nothing is left standing beside it. A flat ellipse (RING_FLAT) whose near arc is brighter,
+-- widening from RING_FROM to RING_TO px and sinking RING_SINK px as the pet lifts away. Never under Reduce Motion.
+local RING_SECONDS = 0.35
+local RING_FROM, RING_TO, RING_FLAT, RING_SINK = 40, 150, 0.3, 16
+-- The ring starts centred on the pet's paws, RING_FEET px below the camera centre (the pet's centre) at mascot
+-- display scale 1; layout passes the display scale, which shrinks the pet on short screens.
+local RING_FEET = 34
+-- { colour, delay (s), size scale }: a white outer ring and a slightly later, smaller cyan echo.
+local RINGS = {
+	{ Color3.fromHex("#FFFFFF"), 0, 1 },
+	{ Color3.fromHex("#9FEFFF"), 0.05, 0.72 },
+}
+local RING_END = RING_SECONDS + RINGS[#RINGS][2]
+
 local World = {}
 World.altitudeToPixels = Bands.altitudeToPixels
+World.restPixels = Bands.restPixels
 World.climbDuration = climbDuration
 World.glide = glide
 
@@ -82,8 +98,8 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		camera,
 		{ Name = "WorldTrack", Size = UDim2.fromScale(1, 0), AnchorPoint = Vector2.new(0, 1) }
 	)
-	local planeLayer = Screen.frame(camera, { Name = "Planes", Size = UDim2.fromScale(1, 1) })
-	local planes = Planes.create(planeLayer)
+	-- The upper sky's airliners fly in Scenery's Airliners layer (between the cloud sea and the cliffs).
+	local planes = Planes.create(scenery.airliners)
 	local weatherLayer = Screen.frame(world, { Name = "Weather", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
 	local weather = Weather.create(weatherLayer)
 	-- Layer order: scenery (1) < weather and any sky takeover (2) < Jet Stream+ cloud stream (3)
@@ -92,6 +108,31 @@ function World.create(parent: Instance, render: (number, number, number, number,
 	local rushLayer = Screen.frame(world, { Name = "AirRush", Size = UDim2.fromScale(1, 1), ZIndex = 4 })
 	local rush = AirRush.create(rushLayer)
 	local strikes = SpeedStrikes.create(rushLayer)
+	local rings: { { frame: Frame, stroke: UIStroke, delay: number, scale: number } } = {}
+	for _, spec in RINGS do
+		local ring = Screen.frame(world, {
+			Name = "LaunchRing",
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Interactable = false,
+			Visible = false,
+			ZIndex = 4,
+		})
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(0.5, 0)
+		corner.Parent = ring
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = spec[1]
+		stroke.Thickness = 3
+		stroke.Parent = ring
+		local gradient = Instance.new("UIGradient")
+		gradient.Rotation = 90
+		gradient.Transparency = NumberSequence.new(0.55, 0)
+		gradient.Parent = stroke
+		table.insert(rings, { frame = ring, stroke = stroke, delay = spec[2], scale = spec[3] })
+	end
+	-- Seconds since the last launch ring fired (RING_END = idle), and whether the current climb still owes one.
+	local ringAge, launchPending = RING_END, false
+	local feet = RING_FEET
 	local skyCovered = false
 	-- Set when an answer settles below AirRush.QUIET_BELOW: no cloud stream or puffs, a small strike burst.
 	local quietRush = false
@@ -169,6 +210,18 @@ function World.create(parent: Instance, render: (number, number, number, number,
 	-- the glide profile at every altitude), advanced inside the single RenderStepped loop.
 	local target = 0
 	local fromPixels, toPixels, climbElapsed, climbTime = 0, 0, 0, 0
+	-- The camera glides between resting views (Bands.restPixels: never inside the cloud ribbon), while the
+	-- altitude readout counts the true metres from the climb's origin to its target over the same glide.
+	local climbOrigin, trueFromPixels, trueToPixels = 0, 0, 0
+	local function readout(pixels: number, eased: number): number
+		local span = toPixels - fromPixels
+		if math.abs(span) < 1e-6 then
+			return climbOrigin + (target - climbOrigin) * eased
+		end
+		return Bands.pixelsToAltitude(
+			trueFromPixels + (pixels - fromPixels) / span * (trueToPixels - trueFromPixels)
+		)
+	end
 	local climbing = false
 	local gateCrossing = false
 	local ascentAt: number? = nil
@@ -193,20 +246,21 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			-- Negative elapsed = beat 1 (mascot gliding to center): the world holds perfectly still.
 			local u = math.clamp(climbElapsed / math.max(climbTime, 0.001), 0, 1)
 			local rising = toPixels >= fromPixels
-			pixels = fromPixels + (toPixels - fromPixels) * (if rising then glide(u) else u * u * (3 - 2 * u))
-			currentAltitude.Value = Bands.pixelsToAltitude(pixels)
+			local eased = if rising then glide(u) else u * u * (3 - 2 * u)
+			pixels = fromPixels + (toPixels - fromPixels) * eased
+			currentAltitude.Value = readout(pixels, eased)
 			if rising and climbElapsed > 0 then
 				envelope = if u < 0.06 then u / 0.06 elseif u > 0.82 then (1 - u) / 0.18 else 1
 			end
 			if u >= 1 then
 				climbing = false
 				currentAltitude.Value = target
-				pixels = Bands.altitudeToPixels(target)
+				pixels = Bands.restPixels(target)
 			end
 		end
 		intensity += (envelope - intensity) * (1 - math.exp(-dt * 10))
 		local altitude = currentAltitude.Value
-		pixels = pixels or Bands.altitudeToPixels(altitude)
+		pixels = pixels or Bands.restPixels(altitude)
 		track.Position = UDim2.fromOffset(0, FLOOR_PADDING + pixels)
 		local index = Bands.index(altitude)
 		local summit = altitude >= Config.MaxAltitude
@@ -256,6 +310,30 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			callout.TextStrokeTransparency = 1 - alpha * 0.6
 		end
 		center += (centerTarget - center) * (if reduced then 1 else 1 - math.exp(-dt * 9))
+		-- The ring fires on the first frame the climb moves (after beat 1's glide to centre), once per climb.
+		if launchPending and climbing and climbElapsed > 0 then
+			launchPending = false
+			ringAge = if reduced then RING_END else 0
+		end
+		if ringAge < RING_END or reduced then
+			ringAge = if reduced then RING_END else ringAge + dt
+			local grow = 0.85 + 0.06 * math.clamp(level, 1, 5)
+			for _, ring in rings do
+				local p = (ringAge - ring.delay) / RING_SECONDS
+				local on = p >= 0 and p < 1
+				if ring.frame.Visible ~= on then
+					ring.frame.Visible = on
+				end
+				if on then
+					local eased = 1 - (1 - p) ^ 3
+					local width = (RING_FROM + (RING_TO - RING_FROM) * eased) * ring.scale * grow
+					ring.frame.Size = UDim2.fromOffset(width, width * RING_FLAT)
+					ring.frame.Position = UDim2.new(0.5, 0, 0, center + feet + eased * RING_SINK)
+					ring.stroke.Thickness = 3 - 1.5 * eased
+					ring.stroke.Transparency = p ^ 1.6
+				end
+			end
+		end
 		-- The mascot's climb pose follows the tier's rush, not metres per second (which grow with height).
 		local climb = if altitude < previous - 0.01
 			then (altitude - previous) / math.max(dt, 0.001)
@@ -273,7 +351,7 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		-- Unlike the speed lines, the cloud stream also plays over a sky takeover. It follows the raw
 		-- envelope (not the smoothed intensity) at the tail, so every cloud has faded out exactly when the
 		-- ascent ends and none is left standing.
-		clouds(dt, if reduced or quietRush then 0 else level, math.min(intensity, envelope))
+		clouds(dt, if reduced or quietRush then 0 else level, math.min(intensity, envelope), altitude)
 		planes(dt, altitude, pixels, center, reduced)
 		gates.update(pixels, center, halfHeight * 2, time, reduced, gateCrossing)
 		scenery.update(pixels, halfHeight * 2, time, reduced, center)
@@ -291,8 +369,9 @@ function World.create(parent: Instance, render: (number, number, number, number,
 	local function settle()
 		climbing = false
 		gateCrossing = false
+		launchPending = false
 		currentAltitude.Value = target
-		gates.seek(Bands.altitudeToPixels(target))
+		gates.seek(Bands.restPixels(target))
 		intensity = 0
 		strikes.update(0, 0)
 	end
@@ -353,13 +432,14 @@ function World.create(parent: Instance, render: (number, number, number, number,
 				settle()
 				return
 			end
-			fromPixels = Bands.altitudeToPixels(origin)
-			toPixels = Bands.altitudeToPixels(value)
+			fromPixels = Bands.restPixels(origin)
+			toPixels = Bands.restPixels(value)
+			climbOrigin, trueFromPixels, trueToPixels = origin, Bands.altitudeToPixels(origin), Bands.altitudeToPixels(value)
 			climbElapsed = age
 			if startsAt and gain > 0 then
 				local u = math.clamp(age / climbTime, 0, 1)
 				local livePixels = fromPixels + (toPixels - fromPixels) * glide(u)
-				currentAltitude.Value = Bands.pixelsToAltitude(livePixels)
+				currentAltitude.Value = readout(livePixels, glide(u))
 				gates.seek(livePixels)
 				previous = currentAltitude.Value
 				intensity = math.max(0, math.min(u / 0.06, (1 - u) / 0.18, 1))
@@ -371,13 +451,16 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			strikes.start(if gain > 0 then tierIndex else nil, quietRush)
 			-- An untimed phase snapshot can reposition the camera when joining or resuming a round.
 			gateCrossing = gain > 0 and (startsAt ~= nil or seconds ~= 0)
+			-- Only a live launch rings: not a climb joined part-way through, nor an untimed snapshot.
+			launchPending = gateCrossing and age <= 0.1
 			climbing = true
 		end,
 		cancelAscent = function()
 			target, ascentAt = currentAltitude.Value, nil
 			climbing, intensity, level = false, 0, 0
 			gateCrossing = false
-			gates.seek(Bands.altitudeToPixels(target))
+			launchPending = false
+			gates.seek(Bands.restPixels(target))
 			rushLayer.Visible = false
 			strikes.update(0, 0)
 		end,
@@ -393,8 +476,15 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		shimmer = function()
 			shimmer = 0.35
 		end,
-		layout = function(centerY: number, height: number, topInset: number, showBanner: boolean)
+		layout = function(
+			centerY: number,
+			height: number,
+			topInset: number,
+			showBanner: boolean,
+			petScale: number?
+		)
 			centerTarget, halfHeight = centerY, height / 2
+			feet = RING_FEET * (petScale or 1)
 			if not positioned then
 				center = centerY
 				positioned = true

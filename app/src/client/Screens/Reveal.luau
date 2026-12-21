@@ -91,32 +91,6 @@ local TIER_ICONS: { [string]: { string } } = {
 	},
 }
 
-local function flavorFor(tierName: string?, scoring: string?, outcome: string?): string
-	local rare = scoring == "Rare"
-	if tierName == TRUE_NAME then
-		return "#1 answer with 60%+ of the crowd. Ultra-rare — clip it!"
-	elseif tierName == "Sky High" then
-		return if rare
-			then "Rarest gem on the board! Pure instinct."
-			else "#1 on the board! Peak sky-high answer."
-	elseif tierName == "Jet Stream" then
-		return if rare then "Ultra-rare pick. Riding the jet stream!" else "Top four. Riding the jet stream!"
-	elseif tierName == "Cloud Nine" then
-		return "Top nine. Cruising high above the clouds."
-	elseif tierName == "Kite" then
-		return "Caught a clean updraft. Steady lift!"
-	elseif tierName == "Treetop" then
-		return "Cleared the forest canopy. Keep rising!"
-	elseif tierName == "Grounded" then
-		return "Just made the board — every metre counts."
-	elseif outcome == "passed" then
-		return "Saved your energy for the next prompt."
-	elseif outcome == "timeout" then
-		return "Clock ran out before an answer locked in."
-	end
-	return "Not on the board this time — keep climbing!"
-end
-
 local function makeFloatingText(parent: Instance, text: string, props: { [string]: any }?): TextLabel
 	local label = Screen.label(parent, text, props)
 	label.TextStrokeTransparency = 0.14
@@ -258,6 +232,7 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 	-- 4. Quoted canonical answer (or prompt/outcome note).
 	local answerDisplay = if picked
 		then `"{picked.text}"`
+		elseif payload.offBoard and payload.canonical then `"{payload.canonical}" · off the board`
 		elseif payload.perkNote then payload.perkNote
 		elseif payload.saved then "Re-Inflate saved your climb!"
 		elseif payload.usedReserve then "Reserve balloon saved your climb!"
@@ -352,18 +327,6 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 		})
 		restoredLabel.LayoutOrder = 4
 	end
-
-	-- 6. Short flavor line.
-	local flavor = flavorFor(tierName, payload.settings and payload.settings.scoring, payload.outcome)
-	makeFloatingText(centerGroup, flavor, {
-		Name = "Flavor",
-		LayoutOrder = 7,
-		Font = Theme.Body,
-		TextColor3 = Color3.fromHex("#CBD5E1"),
-		TextWrapped = true,
-		Size = UDim2.new(1, 0, 0, 22),
-		MaxTextSize = 15,
-	})
 
 	-- Multiplayer-only drawer listing every climber's answer this round (no full answer board).
 	local boardOpen = payload.players ~= nil and #payload.players > 1
@@ -537,7 +500,7 @@ function Reveal.create(parent: Instance, payload: { [string]: any }, startHidden
 				local available = math.max(2, drawerBottom - first)
 				drawerH = math.min(drawerH, math.floor(available * 0.40))
 				local stackSpace = math.max(1, available - drawerH - 6)
-				local contentHeight = if isTrue then 248 else 234
+				local contentHeight = if isTrue then 218 else 204
 				fitStack.Scale = math.min(1, stackSpace / contentHeight)
 				centerGroup.Position = UDim2.fromOffset(width / 2, first + 145 * fitStack.Scale)
 			end

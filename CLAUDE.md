@@ -8,9 +8,9 @@
 
 ## LihFolk Vault V2 & Skills
 
-Vault: C:\Users\janak\Desktop\ClaudeClone\.claude\plugins\marketplaces\lihfolk\LihFolk Vault V2
-All skills: C:\Users\janak\Desktop\ClaudeClone\.claude\plugins\marketplaces\lihfolk\skills
-UI skill: C:\Users\janak\Desktop\ClaudeClone\.claude\plugins\marketplaces\lihfolk\skills\lihfolk-ui
+Vault: %USERPROFILE%\Desktop\ClaudeClone\.claude\plugins\marketplaces\lihfolk\LihFolk Vault V2
+All skills: %USERPROFILE%\.claude\skills
+UI skill: %USERPROFILE%\.claude\skills\lihfolk-ui
 
 Before planning or editing, read the vault's ROUTER.md and INDEX_SLIM.md (or INDEX.md), then the relevant vault notes and skills. For UI work, read lihfolk-ui\SKILL.md and use roblox-ui-builder as appropriate. For Noillirk's 2D pixel art, start with 51 2D Game Development\2D Game Development Start Here.md.
 

@@ -8,6 +8,7 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	local rightEar = part(6, -7, { ".ss", "sbl", ".bb" })
 	local leg = part(-13, 22, { "bbb", "bbs", ".ss" })
 	local foot = part(8, 22, { "bbb", "bbs", ".ss" })
+	leg.Name, foot.Name = "Leg", "Leg" -- these tuck in under the body for the wind-up of the opening drop
 	part(-23, 0, {
 		"...bbbbbbbbbb..",
 		".bbbllllllbbbb.",
@@ -20,7 +21,7 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	})
 	local eyes = part(0, 5, { "sss.sss", ".kk..kk" })
 	local nose = part(11, 11, { ".llll", "lllkk", "lllkk", ".lsss" })
-	part(-5, -12, { "..mm.", ".aaa.", "aggaa", "aaaaa", ".aaa." })
+	part(-5, -12, { "..mm.", ".aaa.", "aggaa", "aaaaa", ".aaa." }).Name = "Tangerine"
 
 	return model,
 		Pixel.motion(function(t, energy, flinch, lift)

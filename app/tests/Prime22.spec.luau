@@ -23,7 +23,11 @@ local function node(path: string): any
 end
 
 local modules: { [string]: any } = {
-	["src/client/Sounds"] = { play = function() end, stop = function() end },
+	["src/client/Sounds"] = setmetatable({}, {
+		__index = function()
+			return function() end
+		end,
+	}) :: any,
 }
 local function load(module: any): any
 	local path = module.path

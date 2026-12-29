@@ -145,7 +145,9 @@ end
 
 -- RP bar: fill fraction plus a "from / to RP" readout that never wraps.
 function RankedUi.bar(parent: Instance, rp: number, props: { [string]: any }?): (Frame, Frame, TextLabel)
-	local track = Screen.panel(parent, props, Theme.LobbyCyan)
+	local values: { [string]: any } = table.clone(props or {})
+	values.Skin = false
+	local track = Screen.panel(parent, values, Theme.LobbyCyan)
 	track.BackgroundColor3 = Color3.fromHex("#0B1222")
 	local fill = Screen.frame(track, {
 		Name = "Fill",

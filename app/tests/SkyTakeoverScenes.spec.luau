@@ -5,7 +5,12 @@ local roblox = require("@lune/roblox")
 
 -- Run the real recipes against Roblox instances. Lune needs the module paths, services
 -- and viewport coordinates supplied by the test since there is no running DataModel.
-local modules: { [string]: any } = { Sounds = {} }
+local modules: { [string]: any } =
+	{ Sounds = setmetatable({}, {
+		__index = function()
+			return function() end
+		end,
+	}) :: any }
 local paths = {
 	Ui = "Ui",
 	Screen = "Screen",

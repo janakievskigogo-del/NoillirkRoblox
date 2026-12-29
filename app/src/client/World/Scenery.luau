@@ -174,17 +174,56 @@ local function embeddedAtlas(index: number): any
 	return nil
 end
 
+-- Studio can retain a failed local fetch after a version update. Prefer the
+-- generator's content-hashed copies when installed, keeping plain names for older setups.
+local studioPaths: { [number]: string } = {}
+local pending: { [number]: { ImageLabel } } = {}
+local function studioImage(label: ImageLabel, index: number)
+	local plain = `rbxasset://textures/noillirk/atlas{index}.png`
+	label.Image = studioPaths[index] or plain
+	local versioned = SceneArt.localAtlases[index]
+	if studioPaths[index] or not versioned or versioned == "" then
+		return
+	end
+	if pending[index] then
+		table.insert(pending[index], label)
+		return
+	end
+	local labels = { label }
+	pending[index] = labels
+	task.defer(function()
+		local loaded = false
+		local ok = pcall(function()
+			game:GetService("ContentProvider"):PreloadAsync({ versioned }, function(_, status)
+				loaded = status == Enum.AssetFetchStatus.Success
+			end)
+		end)
+		studioPaths[index] = if ok and loaded then versioned else plain
+		pending[index] = nil
+		if ok and loaded then
+			for _, node in labels do
+				if node.Parent then
+					node.Image = versioned
+				end
+			end
+		end
+	end)
+end
+
 local function image(parent: Instance, sprite: Sprite, z: number): ImageLabel
 	local label = Instance.new("ImageLabel")
 	label.BackgroundTransparency = 1
 	label.BorderSizePixel = 0
 	local id = (SceneArt.atlases :: { string })[sprite.atlas] or ""
-	local studio = select(2, pcall(function()
-		return game:GetService("RunService"):IsStudio()
-	end)) == true
+	local studio = select(
+		2,
+		pcall(function()
+			return game:GetService("RunService"):IsStudio()
+		end)
+	) == true
 	-- Studio has a complete local set, including atlases whose uploaded IDs may be unavailable.
 	if studio then
-		label.Image = `rbxasset://textures/noillirk/atlas{sprite.atlas}.png`
+		studioImage(label, sprite.atlas)
 	else
 		local content = if id == "" then embeddedAtlas(sprite.atlas) else nil
 		if content then
@@ -317,7 +356,8 @@ function Scenery.create(parent: Frame)
 	veilGradient.Parent = veil
 	-- The upper sky's white airliners (Planes.luau) cross high over the cloud deck: in front of the cloud sea
 	-- (z 3.9 -> ZIndex 39), behind the cliffs (41 / 42) and every HUD element.
-	local airliners = Screen.frame(mountainWorld, { Name = "Airliners", Size = UDim2.fromScale(1, 1), ZIndex = 40 })
+	local airliners =
+		Screen.frame(mountainWorld, { Name = "Airliners", Size = UDim2.fromScale(1, 1), ZIndex = 40 })
 	local fx = Screen.frame(root, { Name = "Effects", Size = UDim2.fromScale(1, 1), ZIndex = 3 })
 	-- In front of every world: anything flying here (the valley's red biplane) is never hidden behind a cloud.
 	local skyFront = Screen.frame(planes, { Name = "SkyFront", Size = UDim2.fromScale(1, 1), ZIndex = 120 })
@@ -361,10 +401,12 @@ function Scenery.create(parent: Frame)
 			streaks = {},
 		}
 		for i = 1, RIPPLES_RIVER + RIPPLES_OUTFLOW do
-			set.ripples[i] = waterFrame(copy, "RiverRipple", if i % 3 == 0 then "#F2FFFC" else "#C8FBF2", copy.ZIndex + 1)
+			set.ripples[i] =
+				waterFrame(copy, "RiverRipple", if i % 3 == 0 then "#F2FFFC" else "#C8FBF2", copy.ZIndex + 1)
 		end
 		for i = 1, #data.sparkles do
-			set.sparkles[i] = waterFrame(copy, "RiverSparkle", if i % 3 == 0 then "#FFFFFF" else "#FFF0B8", copy.ZIndex + 2)
+			set.sparkles[i] =
+				waterFrame(copy, "RiverSparkle", if i % 3 == 0 then "#FFFFFF" else "#FFF0B8", copy.ZIndex + 2)
 		end
 		for i = 1, FOAM do
 			set.foam[i] = waterFrame(copy, "FallFoam", "#FFFFFF", copy.ZIndex + 2)
@@ -495,7 +537,11 @@ function Scenery.create(parent: Frame)
 	local function copyAt(layer: Layer, index: number): ImageLabel
 		local copy = layer.copies[index]
 		if not copy then
-			copy = image(worldParents[layer.entry.world or ""] or planes, layer.sprite, math.round(layer.entry.z * 10))
+			copy = image(
+				worldParents[layer.entry.world or ""] or planes,
+				layer.sprite,
+				math.round(layer.entry.z * 10)
+			)
 			copy.Name = layer.entry.sprite
 			layer.copies[index] = copy
 			if layer.attach then
@@ -566,7 +612,8 @@ function Scenery.create(parent: Frame)
 	end
 	local leaves: { Effect } = {}
 	for i = 1, 10 do
-		leaves[i] = effect("Leaf", if i % 3 == 0 then "#A9E07A" elseif i % 3 == 1 then "#4BA54C" else "#74C25A", 92)
+		leaves[i] =
+			effect("Leaf", if i % 3 == 0 then "#A9E07A" elseif i % 3 == 1 then "#4BA54C" else "#74C25A", 92)
 	end
 	-- ---------- the valley's living sky (~280 m - 1,050 m) ----------
 	-- Drawn inside the valley world, so it sits in front of the valley plane but behind Leafcrown's
@@ -640,7 +687,10 @@ function Scenery.create(parent: Frame)
 		for j = 2, n do
 			local rank = j // 2
 			local side = if j % 2 == 0 then -1 else 1
-			table.insert(list, { -rank * 6 * scale, (side * rank * 2.4 + (if j % 3 == 0 then 0.6 else 0)) * scale })
+			table.insert(
+				list,
+				{ -rank * 6 * scale, (side * rank * 2.4 + (if j % 3 == 0 then 0.6 else 0)) * scale }
+			)
 		end
 		return list
 	end
@@ -717,7 +767,8 @@ function Scenery.create(parent: Frame)
 	end
 	local twinkles: { Effect } = {}
 	for i = 1, 16 do
-		twinkles[i] = effect("Twinkle", if i % 4 == 0 then "#FFE9B0" elseif i % 4 == 1 then "#CFE9FF" else "#FFFFFF", 6)
+		twinkles[i] =
+			effect("Twinkle", if i % 4 == 0 then "#FFE9B0" elseif i % 4 == 1 then "#CFE9FF" else "#FFFFFF", 6)
 	end
 	local meteor = effect("ShootingStar", "#F2FAFF", 7, NumberSequence.new(1, 0))
 	meteor.frame.Rotation = 22
@@ -776,7 +827,9 @@ function Scenery.create(parent: Frame)
 		local birdW, birdH = sprite.w / 2, sprite.h
 		local spread = (-shape[#shape][1] + birdW) * k
 		local outer = if spec.lane < 0 then -0.12 * width else 1.12 * width
-		local inner = if spec.lane < 0 then width * CORRIDOR[1] - spread - 2 * k else width * CORRIDOR[2] + spread + 2 * k
+		local inner = if spec.lane < 0
+			then width * CORRIDOR[1] - spread - 2 * k
+			else width * CORRIDOR[2] + spread + 2 * k
 		local length = math.max(1, math.abs(inner - outer))
 		local cycle = (t * spec.speed * k / length + spec.phase) % 2
 		local tri = if cycle < 1 then cycle else 2 - cycle
@@ -821,7 +874,18 @@ function Scenery.create(parent: Frame)
 		local rows = height / k
 		for i, spec in MOUNTAIN_FLOCKS do
 			local base = math.round(rows * spec.y + (c - 855) * spec.f) * k
-			flyFlock(mountainBirds[i], mountainShapes[i], SPRITES.skyBirdFar, spec, base, i, width, height, t, paint)
+			flyFlock(
+				mountainBirds[i],
+				mountainShapes[i],
+				SPRITES.skyBirdFar,
+				spec,
+				base,
+				i,
+				width,
+				height,
+				t,
+				paint
+			)
 		end
 	end
 	local lifeAlpha = -1
@@ -838,7 +902,8 @@ function Scenery.create(parent: Frame)
 		end
 		local treeline = height
 		if valleyEntry then
-			treeline = math.clamp(math.round(anchor + (c * valleyEntry.f - valleyEntry.o - TREELINE) * k), 0, height)
+			treeline =
+				math.clamp(math.round(anchor + (c * valleyEntry.f - valleyEntry.o - TREELINE) * k), 0, height)
 			setSize(life, UDim2.new(1, 0, 0, treeline))
 		end
 		-- Sinking toward the trees, an element dissolves before the clip could cut it.
@@ -865,7 +930,9 @@ function Scenery.create(parent: Frame)
 			local label = balloonLabels[i]
 			local sprite = SPRITES[spec.sprite]
 			local w, h = sprite.w * k, sprite.h * k
-			local bottom = (passing(c, spec.f, spec.o, rows) + math.round(math.sin(t * 0.5 + spec.bob * 2) * 2)) * k
+			local bottom = (
+				passing(c, spec.f, spec.o, rows) + math.round(math.sin(t * 0.5 + spec.bob * 2) * 2)
+			) * k
 			local a, b = spec.lane[1], spec.lane[2]
 			local x = width * (a + (b - a) * (0.5 + 0.5 * math.sin(t * spec.sway + spec.bob * 1.3)))
 			if b <= 0.5 then
@@ -945,7 +1012,10 @@ function Scenery.create(parent: Frame)
 			local fade = 1 - age / (PLANE_TRAIL * INTERVAL)
 			-- Puffs swell from 1 to 2 art px, then fade as they drift a little upward.
 			local puff = if j == 1 then k else 2 * k
-			setPosition(dot, UDim2.fromOffset(math.round(dx - planeW / 2 + 2 * k), math.round(dy + k - age * 0.5 * k)))
+			setPosition(
+				dot,
+				UDim2.fromOffset(math.round(dx - planeW / 2 + 2 * k), math.round(dy + k - age * 0.5 * k))
+			)
 			setSize(dot, UDim2.fromOffset(puff, puff))
 			setAlpha(dot, if dx < px then 0.95 * fade * planeWeight else 0)
 		end
@@ -957,7 +1027,10 @@ function Scenery.create(parent: Frame)
 		local i = math.clamp(math.floor(f), 1, n - 1)
 		local a, b = path[i], path[i + 1]
 		local s = f - i
-		return a[1] + (b[1] - a[1]) * s, a[2] + (b[2] - a[2]) * s, a[3] + (b[3] - a[3]) * s, (if s < 0.5 then a[4] else b[4]) == 1
+		return a[1] + (b[1] - a[1]) * s,
+			a[2] + (b[2] - a[2]) * s,
+			a[3] + (b[3] - a[3]) * s,
+			(if s < 0.5 then a[4] else b[4]) == 1
 	end
 	local function updateWater(t: number)
 		for _, set in waterSets do
@@ -994,7 +1067,11 @@ function Scenery.create(parent: Frame)
 			for i, bubble in set.foam do
 				local u = (t * 0.7 + i / FOAM) % 1
 				local angle = i * 1.9
-				at(bubble, pool.x + math.cos(angle) * pool.w * 0.35 * (0.3 + u * 0.7), pool.y + math.sin(angle) * 1.5 * u - u)
+				at(
+					bubble,
+					pool.x + math.cos(angle) * pool.w * 0.35 * (0.3 + u * 0.7),
+					pool.y + math.sin(angle) * 1.5 * u - u
+				)
 				local size = math.round(1 + u * 2.5) * k
 				setSize(bubble, UDim2.fromOffset(size, size))
 				setAlpha(bubble, 0.95 * (1 - u))
@@ -1078,7 +1155,8 @@ function Scenery.create(parent: Frame)
 			for i, puff in train.steam do
 				local beat = (t * 0.9 + i / #train.steam) % 1
 				local s = math.max(1, math.round((1 + beat * 2.6) * k))
-				puff.Position = UDim2.new(stackX, -(beat * 9 + math.sin(beat * 5 + i)) * k, stackY, -(1 + beat * 6) * k)
+				puff.Position =
+					UDim2.new(stackX, -(beat * 9 + math.sin(beat * 5 + i)) * k, stackY, -(1 + beat * 6) * k)
 				puff.Size = UDim2.fromOffset(s, s)
 				puff.BackgroundTransparency = 0.15 + beat * 0.85
 			end
@@ -1107,7 +1185,14 @@ function Scenery.create(parent: Frame)
 		end
 	end
 
-	local function updateLayer(layer: Layer, width: number, height: number, anchor: number, c: number, t: number)
+	local function updateLayer(
+		layer: Layer,
+		width: number,
+		height: number,
+		anchor: number,
+		c: number,
+		t: number
+	)
 		local entry, sprite = layer.entry, layer.sprite
 		local alpha = showAlpha(entry.show, c)
 		if entry.sway then
@@ -1119,7 +1204,8 @@ function Scenery.create(parent: Frame)
 		if entry.special == "earth" then
 			local e = SceneArt.earth :: any
 			bottom = height
-				+ (e.sink + math.max(0, e.rise - c) * e.riseRate + math.max(0, c - e.drift) * e.driftRate) * k
+				+ (e.sink + math.max(0, e.rise - c) * e.riseRate + math.max(0, c - e.drift) * e.driftRate)
+					* k
 		elseif entry.special == "sky" then
 			bottom = height * (entry.y or 0) + h + math.max(0, SceneArt.SKY_RISE - c) * entry.f * k
 		elseif entry.special == "stars" then
@@ -1129,7 +1215,10 @@ function Scenery.create(parent: Frame)
 			if entry.deck then
 				-- The cloud deck rolls in: below DECK.to it sits lower by (1 - progress) of the lift that puts its
 				-- first painted row exactly on the screen's bottom edge at DECK.from, and eases up into place.
-				local lift = math.max(0, height / k - (anchor / k + DECK.from * entry.f - entry.o - sprite.h + entry.deck))
+				local lift = math.max(
+					0,
+					height / k - (anchor / k + DECK.from * entry.f - entry.o - sprite.h + entry.deck)
+				)
 				bottom += (1 - smooth((c - DECK.from) / (DECK.to - DECK.from))) * lift * k
 			end
 		end
@@ -1241,20 +1330,30 @@ function Scenery.create(parent: Frame)
 	local veilLine, veilGlow, veilStep = -1, -1, -1
 	local veilTop: Color3?, veilBottom: Color3? = nil, nil
 	local function updateVeil(c: number, glow: number, top: Color3, bottom: Color3)
-		local line = -DECK.haze + (1 + DECK.haze) * math.clamp((c - DECK.veil[1]) / (DECK.veil[2] - DECK.veil[1]), 0, 1)
+		local line = -DECK.haze
+			+ (1 + DECK.haze) * math.clamp((c - DECK.veil[1]) / (DECK.veil[2] - DECK.veil[1]), 0, 1)
 		local on = c > DECK.from - 1 and line < 1
 		setVisible(veil, on)
 		if not on then
 			return
 		end
 		line = math.round(line * 400) / 400
-		if line == veilLine and glow == veilGlow and sunsetStep == veilStep and top == veilTop and bottom == veilBottom then
+		if
+			line == veilLine
+			and glow == veilGlow
+			and sunsetStep == veilStep
+			and top == veilTop
+			and bottom == veilBottom
+		then
 			return
 		end
 		veilLine, veilGlow, veilStep, veilTop, veilBottom = line, glow, sunsetStep, top, bottom
 		local colors = {}
 		for i, position in sunsetPositions do
-			table.insert(colors, ColorSequenceKeypoint.new(position, top:Lerp(bottom, position):Lerp(sunsetColors[i], glow)))
+			table.insert(
+				colors,
+				ColorSequenceKeypoint.new(position, top:Lerp(bottom, position):Lerp(sunsetColors[i], glow))
+			)
 		end
 		veilGradient.Color = ColorSequence.new(colors)
 		local times = { 0 }
@@ -1271,7 +1370,13 @@ function Scenery.create(parent: Frame)
 		veilGradient.Transparency = NumberSequence.new(points)
 	end
 
-	local function update(pixels: number, viewportHeight: number, time: number, reduced: boolean, center: number?)
+	local function update(
+		pixels: number,
+		viewportHeight: number,
+		time: number,
+		reduced: boolean,
+		center: number?
+	)
 		local size = root.AbsoluteSize
 		local width = size.X
 		local height = if size.Y > 0 then size.Y else viewportHeight

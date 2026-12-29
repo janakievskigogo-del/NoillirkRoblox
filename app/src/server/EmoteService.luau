@@ -1,6 +1,7 @@
 --!strict
 -- Emotes: the server only relays an approved emote id from the player's own bar, with a per-emote
--- cooldown on top of the shared remote rate limit. Clients never send text.
+-- cooldown on top of the shared remote rate limit. Clients never send text. The points on the Score Card are drawn here,
+-- so that everyone sees the same ones.
 
 local Players = game:GetService("Players")
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
@@ -31,8 +32,12 @@ function EmoteService.play(player: Player, id: any)
 		return
 	end
 	readyAt[player] = now + emote.cooldown
+	local score = if emote.id == "ScoreCard"
+		then Config.EmoteScores[math.random(#Config.EmoteScores)]
+		else nil
+	local pet = DataService.pet(data)
 	for _, member in RoundService.audience(player) do
-		Remotes.Emote:FireClient(member, player.UserId, emote.id, player.DisplayName, data.equippedMascot)
+		Remotes.Emote:FireClient(member, player.UserId, emote.id, score, pet, data.equippedSkin)
 	end
 end
 

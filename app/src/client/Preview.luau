@@ -3,23 +3,20 @@ local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
 local buildMascot = require(script.Parent.Mascots)
 local buildBalloons = require(script.Parent.Balloons)
 local EmoteArt = require(script.Parent.EmoteArt)
-local Emotes = require(script.Parent.Emotes)
+local EmotePen = require(script.Parent.EmotePen)
 local Screen = require(script.Parent.Screen)
 local Art = require(script.Parent.World.Art)
 local Ui = require(script.Parent.Ui)
--- The equipped mascot performs emote previews; Shop keeps this in sync with the profile.
 -- PetTile: the rows of a 92x96 pet card (CardArt dresses it). The backdrop runs from the 4 px tier line to
 -- the nameplate at plateTop; the portrait's art box sits centred in it, and the name centred in the plate.
 local Preview = {
-	emoteMascot = "Capybara",
 	PetTile = { top = 11, height = 58, plateTop = 76, nameTop = 78 },
 }
--- Emote cards keep their price line, so their art box stays above it.
-local EMOTE_TILE = { top = 17, height = 45 }
 type Entry = { owner: GuiObject, root: Frame, scroll: ScrollingFrame?, tick: (number) -> () }
 local entries: { [Frame]: Entry } = {}
--- Built tile portraits by pet, emote and tile width, kept unparented for Preview.addMascotTile to clone.
+-- Built tile portraits by pet and tile width, kept unparented for Preview.addMascotTile to clone.
 local tileTemplates: { [string]: Frame } = {}
+local skinCards = 0
 local CARD_SWAY = 4
 local CARD_SWEEP = math.sin(math.rad(CARD_SWAY))
 local CARD_FILL = 0.85
@@ -105,25 +102,12 @@ function Preview.add(parent: Instance, owner: GuiObject, kind: string, id: strin
 	local tickFrame: (number) -> ()
 	local t = 0
 	if kind == "Emote" then
-		local emote = Emotes.get(id)
-		local built, model, animate = "", nil :: Frame?, nil :: any
-		Ui.make("UIScale", { Scale = 0.7, Parent = content })
-		tickFrame = function(dt)
-			t += dt
-			if built ~= Preview.emoteMascot then
-				if model then
-					model:Destroy()
-				end
-				built = Preview.emoteMascot
-				model, animate = buildMascot(content, built)
-			end
-			-- Loop: perform, then rest briefly.
-			local cycle = t % (emote.duration + 0.8)
-			local dx, dy, rotation = Emotes.pose(emote.motion, cycle, emote.duration)
-			content.Position = UDim2.fromOffset(dx, dy)
-			content.Rotation = rotation
-			animate(dt, if cycle < emote.duration then "cheer" else "idle")
+		-- Its own picture, two screen pixels to each of its pixels: what happens in it is shown on the stage.
+		local picture = EmoteArt.icon(id)
+		if picture then
+			EmotePen.still(content, picture, 2)
 		end
+		tickFrame = function() end
 	elseif kind == "Mascot" then
 		local _, animate = buildMascot(content, id)
 		Ui.make("UIScale", { Scale = 0.8, Parent = content })
@@ -133,26 +117,25 @@ function Preview.add(parent: Instance, owner: GuiObject, kind: string, id: strin
 			content.Rotation = math.sin(t * 1.6) * CARD_SWAY
 		end
 	elseif kind == "Skin" then
-		Ui.make("UIScale", { Scale = 0.45, Parent = content })
-		content.Position = UDim2.fromOffset(0, 20)
+		-- Half size: one screen pixel for each of its pixels.
+		Ui.make("UIScale", { Scale = 0.5, Parent = content })
+		content.Position = UDim2.fromOffset(0, 24)
 		local bundle = buildBalloons(content)
 		bundle.skin(id)
+		-- The card moves when its pictures change, 12 times a second, and the cards take turns: a balloon is a
+		-- hundred strips, and moving a whole shelf of them every frame costs more than the rest of the Shop.
+		skinCards = (skinCards + 5) % 12
+		local turn, beat = skinCards / 12, -1
 		tickFrame = function(dt)
 			t += dt
-			bundle.update(t, 3, 0, false, 0)
+			local now = math.floor(t * 12 + turn)
+			if now ~= beat then
+				beat = now
+				bundle.update(t, 3, 0, false, 0)
+			end
 		end
 	else
-		if kind == "Theme" then
-			local palette = Theme.CardThemes[id]
-			local panel = Art.box(content, -23, -15, 46, 30, Theme.PromptFill:Lerp(palette.card, 0.12))
-			Ui.stroke(palette.panel, 1).Parent = panel
-			Art.box(panel, 4, 4, 13, 3, Theme.Gold)
-			Art.box(panel, 4, 11, 35, 3, Theme.InkOnDark)
-			Art.box(panel, 4, 16, 21, 3, Theme.InkOnDark)
-			Art.box(panel, 4, 23, 25, 2, palette.panel)
-		else
-			icon(content, id)
-		end
+		icon(content, id)
 		tickFrame = function(dt)
 			t += dt
 			content.Position = UDim2.fromOffset(0, math.sin(t * 2) * 2)
@@ -162,18 +145,15 @@ function Preview.add(parent: Instance, owner: GuiObject, kind: string, id: strin
 	register(root, owner, tickFrame)
 end
 
-local function tileKey(id: string, emoteId: string?, width: number): string
-	return `{id}|{emoteId or ""}|{width}`
+local function tileKey(id: string, width: number): string
+	return `{id}|{width}`
 end
 
 -- The posed, fitted portrait of a tile, built into `parent`.
-local function buildTile(parent: Instance, id: string, emoteId: string?, width: number, height: number): Frame
+local function buildTile(parent: Instance, id: string, width: number, height: number): Frame
 	local content = Screen.frame(parent, { Size = UDim2.fromOffset(1, 1) })
 	local _, animate = buildMascot(content, id)
 	animate(0, "idle")
-	if emoteId then
-		EmoteArt.draw(content, emoteId)(0.3)
-	end
 	local scale, center = fitMascotTile(idleArtBounds(content), Vector2.new(width, height))
 	content.Position = UDim2.fromOffset(0.5 - center.X, 0.5 - center.Y)
 	Ui.make("UIScale", { Scale = scale, Parent = content })
@@ -183,19 +163,18 @@ end
 -- Builds a pet card's portrait ahead of time, off screen and outside the game, so the first shelf to show
 -- it only clones it. Returns false when it was already built.
 function Preview.warmTile(id: string, width: number): boolean
-	local key = tileKey(id, nil, width)
+	local key = tileKey(id, width)
 	if tileTemplates[key] then
 		return false
 	end
-	local content = buildTile(Instance.new("Frame"), id, nil, width, Preview.PetTile.height)
+	local content = buildTile(Instance.new("Frame"), id, width, Preview.PetTile.height)
 	content.Parent = nil
 	tileTemplates[key] = content
 	return true
 end
 
-function Preview.addMascotTile(card: GuiObject, owner: GuiObject, id: string, emoteId: string?): Frame
-	local box = if emoteId then EMOTE_TILE else Preview.PetTile
-	local top, height = box.top, box.height
+function Preview.addMascotTile(card: GuiObject, owner: GuiObject, id: string): Frame
+	local top, height = Preview.PetTile.top, Preview.PetTile.height
 	local width = card.Size.X.Offset
 	local viewport = Screen.frame(card, {
 		Name = "MascotIcon",
@@ -212,29 +191,27 @@ function Preview.addMascotTile(card: GuiObject, owner: GuiObject, id: string, em
 	})
 	-- A tile's portrait is a still pose (only the root sways), so the first one built for a pet is kept and
 	-- later tiles clone it: a clone costs a few milliseconds where building the richest pets takes up to 35.
-	local template = tileTemplates[tileKey(id, emoteId, width)]
+	local template = tileTemplates[tileKey(id, width)]
 	if template then
 		template:Clone().Parent = root
 	else
-		tileTemplates[tileKey(id, emoteId, width)] = buildTile(root, id, emoteId, width, height):Clone()
+		tileTemplates[tileKey(id, width)] = buildTile(root, id, width, height):Clone()
 	end
-	if not emoteId then
-		-- Keep the idle silhouette readable while the centered card portrait sways. The tilt moves in 0.2 degree
-		-- steps and is written only when it steps: the portrait is hundreds of pixel frames, and a new angle every
-		-- frame redraws them all, which a shelf of cards pays for heavily while it scrolls. (Rounded with floor,
-		-- since math.round leaves a negative zero on small negative tilts that the comparison below misses.)
-		local t, tilt = 0, 0
-		register(root, owner, function(dt)
-			t += dt
-			local angle = if Screen.reduceMotion
-				then 0
-				else math.floor(math.sin(t * 1.6) * CARD_SWAY * 5 + 0.5) / 5
-			if angle ~= tilt then
-				tilt = angle
-				root.Rotation = angle
-			end
-		end)
-	end
+	-- Keep the idle silhouette readable while the centered card portrait sways. The tilt moves in 0.2 degree
+	-- steps and is written only when it steps: the portrait is hundreds of pixel frames, and a new angle every
+	-- frame redraws them all, which a shelf of cards pays for heavily while it scrolls. (Rounded with floor,
+	-- since math.round leaves a negative zero on small negative tilts that the comparison below misses.)
+	local t, tilt = 0, 0
+	register(root, owner, function(dt)
+		t += dt
+		local angle = if Screen.reduceMotion
+			then 0
+			else math.floor(math.sin(t * 1.6) * CARD_SWAY * 5 + 0.5) / 5
+		if angle ~= tilt then
+			tilt = angle
+			root.Rotation = angle
+		end
+	end)
 	return viewport
 end
 

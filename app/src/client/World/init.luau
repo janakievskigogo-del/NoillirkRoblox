@@ -4,6 +4,7 @@ local GuiService = game:GetService("GuiService")
 local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
 local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
 local Screen = require(script.Parent.Screen)
+local Sounds = require(script.Parent.Sounds)
 local AirRush = require(script.AirRush)
 local SpeedStrikes = require(script.SpeedStrikes)
 local CloudStream = require(script.CloudStream)
@@ -81,6 +82,7 @@ local RING_END = RING_SECONDS + RINGS[#RINGS][2]
 local World = {}
 World.altitudeToPixels = Bands.altitudeToPixels
 World.restPixels = Bands.restPixels
+World.bed = Bands.bed
 World.climbDuration = climbDuration
 World.glide = glide
 
@@ -134,6 +136,10 @@ function World.create(parent: Instance, render: (number, number, number, number,
 	local ringAge, launchPending = RING_END, false
 	local feet = RING_FEET
 	local skyCovered = false
+	-- Noillirk Prime's cloud climb: no launch ring and no cloud stream, so only the clouds it uses are in the sky.
+	local hushed = false
+	-- The place name's sign: wanted by the layout, and put away while the shop covers the scenery.
+	local bannerWanted, bannerAside = false, false
 	-- Set when an answer settles below AirRush.QUIET_BELOW: no cloud stream or puffs, a small strike burst.
 	local quietRush = false
 	local currentAltitude = Instance.new("NumberValue")
@@ -158,16 +164,24 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		backdrop.BackgroundTransparency = dimTo + (dimFrom - dimTo) * remaining ^ 3
 		backdrop.Visible = backdrop.BackgroundTransparency < 1
 	end
-	local banner = Screen.panel(
-		world,
-		{ Name = "Band", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(138, 25), ZIndex = 6 },
-		Theme.GoldEdge
-	)
+	local banner = Screen.panel(world, {
+		Name = "Band",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Size = UDim2.fromOffset(138, 25),
+		ZIndex = 6,
+		SkinOptions = { deco = 3, seed = 4 },
+	}, Theme.GoldEdge)
 	local bandLabel = Screen.label(
 		banner,
 		Bands.list[1].name,
 		{ Size = UDim2.fromScale(1, 1), MaxTextSize = 14, TextColor3 = Theme.Gold }
 	)
+	if Screen.skin then
+		-- The location's name on its own small sign, in its accent colour.
+		bandLabel.Font = Theme.Title
+		bandLabel.Position, bandLabel.Size = UDim2.fromOffset(12, 0), UDim2.new(1, -24, 1, 0)
+		Screen.tint(bandLabel)
+	end
 
 	-- Burst from both ends of the summit banner, once per arrival.
 	local sparks: { Frame } = {}
@@ -204,6 +218,10 @@ function World.create(parent: Instance, render: (number, number, number, number,
 	})
 	local CALLOUT_IN, CALLOUT_HOLD, CALLOUT_OUT = 0.35, 1.7, 0.6
 	local calloutTime = math.huge
+	-- With the framed HUD the location sign already names the place, so the callout stays off.
+	local named = Screen.skin ~= nil
+	-- Bottom of the HUD's top row while it shows.
+	local headroom: number? = nil
 	local gates = Gates.create(track, FLOOR_PADDING)
 
 	-- Ascent state: one delta-time glide per climb in track-pixel space (so the scroll speed is exactly
@@ -223,6 +241,8 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		)
 	end
 	local climbing = false
+	-- The opening drop (Arrival) holds the camera at these track pixels; nil hands it back to the altitude.
+	local dropPixels: number? = nil
 	local gateCrossing = false
 	local ascentAt: number? = nil
 	local level = 0
@@ -236,12 +256,20 @@ function World.create(parent: Instance, render: (number, number, number, number,
 	local halfHeight = 450
 	local shake = 0
 	local shimmer = 0
+	-- Noillirk Prime climbs without a sound.
+	local mute = false
+	local streaksDue = false
+	local wind: string? = nil
+	local zoneAt = -math.huge
 	local animation = WorldAnimator.connect(function(dt, time)
 		local reduced = Screen.reduceMotion
 		updateDim(dt)
 		local envelope = 0
 		local pixels
-		if climbing then
+		if dropPixels then
+			pixels = dropPixels
+			currentAltitude.Value = Bands.pixelsToAltitude(pixels)
+		elseif climbing then
 			climbElapsed = if ascentAt then workspace:GetServerTimeNow() - ascentAt else climbElapsed + dt
 			-- Negative elapsed = beat 1 (mascot gliding to center): the world holds perfectly still.
 			local u = math.clamp(climbElapsed / math.max(climbTime, 0.001), 0, 1)
@@ -254,6 +282,9 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			end
 			if u >= 1 then
 				climbing = false
+				if rising and gateCrossing and not mute then
+					Sounds.play("settle_stop")
+				end
 				currentAltitude.Value = target
 				pixels = Bands.restPixels(target)
 			end
@@ -266,8 +297,15 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		local summit = altitude >= Config.MaxAltitude
 		if summit ~= atSummit or index ~= bandIndex then
 			bandIndex = index
-			bandLabel.Text = if summit then "Moon Gate" else Bands.list[index].name
-			if climbing and gateCrossing and altitude > previous then
+			local place = if summit then "Moon Gate" else Bands.list[index].name
+			bandLabel.Text = if Screen.skin then string.upper(place) else place
+			if climbing and gateCrossing and altitude > previous and not summit and not mute then
+				if os.clock() - zoneAt > 1.2 then
+					zoneAt = os.clock()
+					Sounds.play("new_zone_banner")
+				end
+			end
+			if climbing and gateCrossing and altitude > previous and not named then
 				callout.Text = string.upper(bandLabel.Text)
 				local inset = GuiService:GetGuiInset()
 				callout.Position = UDim2.fromOffset(math.max(inset.X, 12) + 4, inset.Y + 56)
@@ -275,6 +313,7 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			end
 			atSummit = summit
 			if summit and previous < Config.MaxAltitude and gateCrossing and not reduced then
+				Sounds.play("moon_gate")
 				burstTime = 0
 			end
 		end
@@ -303,7 +342,11 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			calloutTime += dt
 			local alpha = if reduced
 				then (if calloutTime < CALLOUT_IN + CALLOUT_HOLD + CALLOUT_OUT then 1 else 0)
-				else math.min(calloutTime / CALLOUT_IN, (CALLOUT_IN + CALLOUT_HOLD + CALLOUT_OUT - calloutTime) / CALLOUT_OUT, 1)
+				else math.min(
+					calloutTime / CALLOUT_IN,
+					(CALLOUT_IN + CALLOUT_HOLD + CALLOUT_OUT - calloutTime) / CALLOUT_OUT,
+					1
+				)
 			alpha = math.clamp(alpha, 0, 1)
 			callout.Visible = alpha > 0
 			callout.TextTransparency = 1 - alpha
@@ -313,7 +356,17 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		-- The ring fires on the first frame the climb moves (after beat 1's glide to centre), once per climb.
 		if launchPending and climbing and climbElapsed > 0 then
 			launchPending = false
-			ringAge = if reduced then RING_END else 0
+			ringAge = if reduced or hushed then RING_END else 0
+			if not (reduced or hushed or mute) then
+				Sounds.play("launch_ring")
+				streaksDue = level >= 2
+			end
+		end
+		if streaksDue and (not climbing or climbElapsed > 0.25) then
+			streaksDue = false
+			if climbing and rushLayer.Visible then
+				Sounds.play("speed_strike")
+			end
 		end
 		if ringAge < RING_END or reduced then
 			ringAge = if reduced then RING_END else ringAge + dt
@@ -348,12 +401,33 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			rush(dt, time, level, intensity, center, quietRush)
 		end
 		strikes.update(dt, if rushLayer.Visible then math.min(intensity, envelope) else 0)
+		local gust = if reduced or mute or level <= 0 then 0 else math.min(intensity, envelope)
+		local blowing = if gust <= 0.01
+			then nil
+			elseif level >= 5 then "wind_lvl_5"
+			elseif level >= 3 then "wind_lvl_3_4"
+			else "wind_lvl_1_2"
+		if wind and wind ~= blowing then
+			Sounds.loop(wind, 0, 0.25)
+		end
+		wind = blowing
+		if blowing then
+			Sounds.loop(blowing, gust, 0.15)
+		end
 		-- Unlike the speed lines, the cloud stream also plays over a sky takeover. It follows the raw
 		-- envelope (not the smoothed intensity) at the tail, so every cloud has faded out exactly when the
 		-- ascent ends and none is left standing.
-		clouds(dt, if reduced or quietRush then 0 else level, math.min(intensity, envelope), altitude)
+		clouds(
+			dt,
+			if reduced or quietRush or hushed then 0 else level,
+			math.min(intensity, envelope),
+			altitude
+		)
 		planes(dt, altitude, pixels, center, reduced)
-		gates.update(pixels, center, halfHeight * 2, time, reduced, gateCrossing)
+		-- The opening drop is scenery only: no milestone lines or metre tags.
+		if not dropPixels then
+			gates.update(pixels, center, halfHeight * 2, time, reduced, gateCrossing, headroom)
+		end
 		scenery.update(pixels, halfHeight * 2, time, reduced, center)
 		shake = if reduced then 0 else math.max(0, shake - dt)
 		shimmer = if reduced then 0 else math.max(0, shimmer - dt)
@@ -380,6 +454,10 @@ function World.create(parent: Instance, render: (number, number, number, number,
 		layer = world,
 		currentAltitude = currentAltitude,
 		gateLabels = gates.setLabels,
+		placeName = function(shown: boolean)
+			bannerAside = not shown
+			banner.Visible = bannerWanted and not bannerAside
+		end,
 		dim = function(on: boolean)
 			-- A 35% slate tint under the card, mascot, biome pill and HUD; lifted the moment an answer is sent.
 			local targetTransparency = if on then 0.65 else 1
@@ -387,6 +465,13 @@ function World.create(parent: Instance, render: (number, number, number, number,
 				dimFrom, dimTo, dimElapsed = backdrop.BackgroundTransparency, targetTransparency, 0
 				updateDim(0)
 			end
+		end,
+		drop = function(pixels: number?)
+			if dropPixels and not pixels then
+				currentAltitude.Value = target
+				previous = target
+			end
+			dropPixels = pixels
 		end,
 		reset = function()
 			target, ascentAt = 0, nil
@@ -434,7 +519,8 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			end
 			fromPixels = Bands.restPixels(origin)
 			toPixels = Bands.restPixels(value)
-			climbOrigin, trueFromPixels, trueToPixels = origin, Bands.altitudeToPixels(origin), Bands.altitudeToPixels(value)
+			climbOrigin, trueFromPixels, trueToPixels =
+				origin, Bands.altitudeToPixels(origin), Bands.altitudeToPixels(value)
 			climbElapsed = age
 			if startsAt and gain > 0 then
 				local u = math.clamp(age / climbTime, 0, 1)
@@ -490,14 +576,27 @@ function World.create(parent: Instance, render: (number, number, number, number,
 				positioned = true
 			end
 			banner.Position = UDim2.new(0.5, 0, 0, topInset)
-			banner.Visible = showBanner
+			local cell = Screen.cell()
+			if cell > 0 then
+				banner.Size = if cell == 3 then UDim2.fromOffset(186, 42) else UDim2.fromOffset(148, 30)
+			end
+			bannerWanted = showBanner
+			banner.Visible = bannerWanted and not bannerAside
+			headroom = if named and showBanner then topInset else nil
 		end,
 		takeover = function(covered: boolean)
 			skyCovered = covered
 			rushLayer.Visible = not Screen.reduceMotion and not covered and intensity > 0.01 and level > 0
 		end,
+		-- silent: no climb sounds either.
+		hush = function(on: boolean, silent: boolean?)
+			hushed, mute = on, silent == true
+		end,
 		destroy = function()
 			animation:Disconnect()
+			if wind then
+				Sounds.loop(wind, 0)
+			end
 			world:Destroy()
 		end,
 	}

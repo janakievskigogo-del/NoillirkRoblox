@@ -69,7 +69,11 @@ local function load(module: any): any
 	return modules[path]
 end
 
-modules["src/client/Sounds"] = { play = function() end }
+modules["src/client/Sounds"] = setmetatable({}, {
+	__index = function()
+		return function() end
+	end,
+}) :: any
 local Mascot = load(node("src/client/Mascot"))
 local Kit = load(node("src/client/Spectacles/Kit"))
 local Screen = load(node("src/client/Screen"))
@@ -118,7 +122,7 @@ type Stage = {
 local function create(id: string): Stage
 	local host = roblox.Instance.new("Frame")
 	local mascot = Mascot.create(host)
-	mascot.colors("Polka", id)
+	mascot.colors("Crew", id)
 	mascot.layout(1)
 	mascot.update(0, 0, 0, 260, false)
 	local rig = assert(host:FindFirstChild("Mascot"))

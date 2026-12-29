@@ -22,13 +22,6 @@ local PRESTIGE_PRICE = {
 	VoidCore = 150000,
 }
 
--- Feather prices for emotes by rarity. Tunable; GROUNDED emotes are free.
-local EMOTE_PRICE = {
-	TREETOP = 5000,
-	KITE = 10000,
-	["CLOUD NINE"] = 20000,
-}
-
 local Config = {
 	GameName = "Noillirk",
 
@@ -64,18 +57,32 @@ local Config = {
 		{ metres = 25000, feathers = 3000, summit = true },
 	} :: { { metres: number, feathers: number, summit: boolean? } },
 	RunFinishFeathers = 10 * FEATHERS_PER_COIN,
-	StreakFeathers = 20 * FEATHERS_PER_COIN, -- times the streak day, capped at StreakCap
-	StreakCap = 7,
 
 	-- Saved data keeps its original key so existing players never lose progress.
 	DataStoreName = "Noillirk_PlayerData_v1",
 	DataKeyPrefix = "Noillirk_",
 	AutosaveSeconds = 120,
+	-- One short record per trade while it is being saved (see DataService.trade).
+	TradeStoreName = "Noillirk_Trades_v1",
+	TradePets = 4, -- the most pets one player can give in a trade
+	TradeConfirmSeconds = 4, -- both players look at the final trade this long before CONFIRM works
+	TradeIdleSeconds = 120, -- a table nobody touches closes
+	TradeAskSeconds = 60, -- a request nobody answers goes away
+	TradeAgainSeconds = 30, -- after a no, the same player cannot be asked again for this long
 	-- Studio blocks DataStores unless "Enable Studio Access to API Services" is on; set true after enabling it.
 	StudioSaves = false,
 	-- With an ID of 0, Studio playtests grant the item free so the flow can be tested; set false to turn that off.
 	StudioFreePurchases = true,
 	Badges = { EndlessSummit25k = 0 },
+	-- The Roblox community (group) behind the Rewards window's Community tab: the number in its link.
+	-- 0: there is none yet, and the tab says COMING SOON. Players in it can take the gift as soon as this is set.
+	GroupId = 0,
+	-- Background music, in a new order every visit. gain: 1 as recorded.
+	Music = {
+		{ id = 105741923166266, gain = 1 }, -- Echoes of a Gentle Breeze
+		{ id = 84153703257340, gain = 1 }, -- Floating Through Stillness
+		{ id = 76914553556274, gain = 1 }, -- Quiet Hours
+	} :: { { id: number, gain: number } },
 
 	-- shortcut: IDs are 0 until the products exist on the Creator Hub; with 0, Studio grants a free test
 	-- activation and live servers say the item is not on sale yet.
@@ -102,14 +109,80 @@ local Config = {
 		{ id = "OVER THE MOON", mark = "◆★", color = "#EC4899" },
 		{ id = "TRUE NOILLIRK", mark = "♦", color = "#FACC15" },
 	},
+	-- Balloons, cheapest first: sets of three, drawn in client/BalloonArt. The first is what every new player starts with.
 	Skins = {
-		{ id = "Sunrise", price = 0, color = Color3.fromRGB(242, 120, 90) },
-		{ id = "Mint", price = 150 * FEATHERS_PER_COIN, color = Color3.fromRGB(120, 214, 170) },
-		{ id = "Grape", price = 250 * FEATHERS_PER_COIN, color = Color3.fromRGB(150, 110, 210) },
-		{ id = "Ember", price = 400 * FEATHERS_PER_COIN, color = Color3.fromRGB(230, 80, 50) },
-		{ id = "Polka", price = 600 * FEATHERS_PER_COIN, color = Color3.fromRGB(245, 160, 200) },
-		{ id = "Starlight", price = 1000 * FEATHERS_PER_COIN, color = Color3.fromRGB(250, 220, 110) },
+		{
+			id = "Classics",
+			name = "Classics",
+			price = 0,
+			blurb = "Three good old balloons. Everybody starts with these.",
+		},
+		{
+			id = "Crew",
+			name = "The Crew",
+			price = 100 * FEATHERS_PER_COIN,
+			blurb = "Three friends with moods. They cheer, grumble and nap with you.",
+		},
+		{
+			id = "Puffers",
+			name = "Puffers",
+			price = 200 * FEATHERS_PER_COIN,
+			blurb = "Pufferfish that puff up with spikes when you climb.",
+		},
+		{
+			id = "Twisties",
+			name = "Twisties",
+			price = 300 * FEATHERS_PER_COIN,
+			blurb = "Twisted balloon toys. The dog runs, the flower spins.",
+		},
+		{
+			id = "BooCrew",
+			name = "Boo Crew",
+			price = 500 * FEATHERS_PER_COIN,
+			blurb = "Ghosts. Shy when you wait, loud when you fly.",
+		},
+		{
+			id = "FishBubbles",
+			name = "Fish Bubbles",
+			price = 600 * FEATHERS_PER_COIN,
+			blurb = "Real water inside. It sloshes, and somebody lives there.",
+		},
+		{
+			id = "ShortFuse",
+			name = "Short Fuse",
+			price = 800 * FEATHERS_PER_COIN,
+			blurb = "Bombs. The fuse burns down with your answer clock.",
+		},
+		{
+			id = "LoudLetters",
+			name = "Loud Letters",
+			price = 1400 * FEATHERS_PER_COIN,
+			blurb = "SKY while you wait, WOW when you score, OOF when one pops.",
+		},
+		{
+			id = "PocketPlanets",
+			name = "Pocket Planets",
+			short = "Planets",
+			price = 1700 * FEATHERS_PER_COIN,
+			blurb = "They really turn, and spin up when you climb.",
+		},
+		{
+			id = "SkyHoles",
+			name = "Holes in the Sky",
+			short = "Sky Holes",
+			price = 2000 * FEATHERS_PER_COIN,
+			blurb = "Windows into space. One whale swims behind all three.",
+		},
 	},
+	-- New players start with the Cracked Egg. This many finished games fill it; opening it hands over the Capybara and
+	-- unlocks the shop, Daily, Ranked and multiplayer.
+	EggGames = 3,
+	-- Studio playtests without saves start here: 0 = brand-new player, 1-3 = games finished, 4 = already hatched.
+	-- Only read inside Studio: real players always start with the egg, whatever this says.
+	StudioEgg = 4,
+	-- Studio playtests without saves fill the TOP 100 boards with made-up players: "full", or "first" to be #1 yourself.
+	-- "" shows them as they are. Only read inside Studio.
+	StudioTops = "full",
 	DefaultMascotStageScale = 1.3,
 	Mascots = {
 		{
@@ -589,136 +662,132 @@ local Config = {
 			vip = true,
 		},
 	},
-	-- Emotes: fixed, pre-approved bubble text only (players never type emote text). The first four are
-	-- free and start on everyone's bar. Motions are played by the equipped mascot (client Emotes.luau).
+	-- Emotes: little scenes the pet plays itself (client EmoteActs). Players never type anything. The first four are free
+	-- and start on everyone's bar; the ones with `hits` land on the rival's pet. `duration` is as long as the scene.
 	EmoteBarSize = 4,
+	-- What the SCORE CARD may show; the server draws one, so that everybody sees the same number.
+	EmoteScores = { 0, 0, 1, 0, 2, 0, 1, 10 },
 	Emotes = {
 		{
 			id = "GG",
-			blurb = "Confetti for a good game.",
 			text = "GG",
+			blurb = "Good game. Or not.",
 			rarity = "GROUNDED",
 			price = 0,
-			motion = "hop",
-			duration = 1.6,
+			duration = 1.9,
 			cooldown = 3,
 		},
 		{
-			id = "Hehehe",
-			blurb = "Laughing so hard the tears come out.",
-			text = "HEHEHE",
+			id = "Haha",
+			text = "HAHA",
+			blurb = "Laugh with them. Or at them.",
 			rarity = "GROUNDED",
 			price = 0,
-			motion = "shake",
-			duration = 1.6,
+			duration = 2,
 			cooldown = 3,
 		},
 		{
 			id = "Nice",
-			blurb = "A sparkle for a great answer.",
-			text = "NICE!",
+			text = "NICE",
+			blurb = "One nod says it all.",
 			rarity = "GROUNDED",
 			price = 0,
-			motion = "nod",
-			duration = 1.4,
+			duration = 1.9,
 			cooldown = 3,
 		},
 		{
 			id = "Oops",
-			blurb = "One bead of sweat. It happens.",
 			text = "OOPS",
+			blurb = "That was not the plan.",
 			rarity = "GROUNDED",
 			price = 0,
-			motion = "wave",
-			duration = 1.6,
+			duration = 2,
 			cooldown = 3,
 		},
 		{
-			id = "LetsGo",
-			blurb = "Plant the flag and go.",
-			text = "LET'S GO!",
+			id = "Popcorn",
+			text = "POPCORN",
+			blurb = "You already answered. They are still typing.",
 			rarity = "TREETOP",
-			price = EMOTE_PRICE.TREETOP,
-			motion = "bounce",
-			duration = 1.8,
-			cooldown = 4,
+			price = 5000,
+			duration = 4.4,
+			cooldown = 7,
 		},
 		{
-			id = "SoClose",
-			blurb = "A tiny raincloud for a near miss.",
-			text = "SO CLOSE",
+			id = "SlowClap",
+			text = "SLOW CLAP",
+			blurb = "They got 4 points. Wonderful.",
 			rarity = "TREETOP",
-			price = EMOTE_PRICE.TREETOP,
-			motion = "droop",
-			duration = 1.8,
-			cooldown = 4,
+			price = 8000,
+			duration = 4.3,
+			cooldown = 7,
 		},
 		{
-			id = "GoodLuck",
-			blurb = "A four-leaf clover for the next prompt.",
-			text = "GOOD LUCK",
-			rarity = "TREETOP",
-			price = EMOTE_PRICE.TREETOP,
-			motion = "wave",
-			duration = 1.8,
-			cooldown = 4,
-		},
-		{
-			id = "Wow",
-			blurb = "Eyes wide, sparkles everywhere.",
-			text = "WOW",
+			id = "TinyViolin",
+			text = "TINY VIOLIN",
+			blurb = "They are complaining again.",
 			rarity = "KITE",
-			price = EMOTE_PRICE.KITE,
-			motion = "flip",
-			duration = 1.6,
-			cooldown = 4,
+			price = 12000,
+			duration = 4.8,
+			cooldown = 7,
 		},
 		{
-			id = "Hmm",
-			blurb = "Thinking it over...",
-			text = "HMM...",
+			id = "ScoreCard",
+			text = "SCORE CARD",
+			blurb = "Judge their answer. It is almost never a 10.",
 			rarity = "KITE",
-			price = EMOTE_PRICE.KITE,
-			motion = "tilt",
-			duration = 2.0,
-			cooldown = 4,
+			price = 15000,
+			duration = 3.9,
+			cooldown = 7,
 		},
 		{
-			id = "Zzz",
-			blurb = "Nightcap on. Wake me at the summit.",
-			text = "ZZZ",
-			rarity = "KITE",
-			price = EMOTE_PRICE.KITE,
-			motion = "float",
-			duration = 2.2,
-			cooldown = 5,
-		},
-		{
-			id = "SkyHigh",
-			blurb = "Sprout little wings and float.",
-			text = "SKY HIGH!",
+			id = "Tomato",
+			text = "TOMATO",
+			blurb = "Their answer was that bad.",
 			rarity = "CLOUD NINE",
-			price = EMOTE_PRICE["CLOUD NINE"],
-			motion = "spin",
-			duration = 1.8,
-			cooldown = 5,
+			price = 30000,
+			duration = 4.2,
+			cooldown = 8,
+			hits = true,
 		},
 		{
-			id = "Bravo",
-			blurb = "Hold up the trophy.",
-			text = "BRAVO",
+			id = "CrybabyBath",
+			text = "CRYBABY BATH",
+			blurb = "You lost. Or they did, and you are helping.",
 			rarity = "CLOUD NINE",
-			price = EMOTE_PRICE["CLOUD NINE"],
-			motion = "flip",
-			duration = 1.8,
-			cooldown = 5,
+			price = 35000,
+			duration = 5.6,
+			cooldown = 8,
 		},
-	},
-	Themes = {
-		{ id = "Parchment", price = 0 },
-		{ id = "Night Sky", price = 300 * FEATHERS_PER_COIN },
-		{ id = "Meadow", price = 300 * FEATHERS_PER_COIN },
-		{ id = "Candy", price = 500 * FEATHERS_PER_COIN },
+		{
+			id = "BigBrain",
+			text = "BIG BRAIN",
+			blurb = "You guessed. Pretend you knew.",
+			rarity = "JET STREAM",
+			price = 45000,
+			duration = 5,
+			cooldown = 8,
+		},
+		{
+			id = "TheStare",
+			text = "THE STARE",
+			blurb = "Say nothing. Make them nervous.",
+			rarity = "SKY HIGH",
+			price = 70000,
+			duration = 5,
+			cooldown = 8,
+			hits = true,
+		},
+		{
+			id = "Clowned",
+			text = "CLOWNED",
+			blurb = "Honk. They know what they did.",
+			rarity = "OVER THE MOON",
+			price = 85000,
+			duration = 5,
+			cooldown = 8,
+			hits = true,
+		},
 	},
 }
 

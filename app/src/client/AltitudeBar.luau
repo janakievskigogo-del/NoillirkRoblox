@@ -18,10 +18,12 @@ local TextService = game:GetService("TextService")
 local TweenService = game:GetService("TweenService")
 local Shared = game:GetService("ReplicatedStorage").Shared
 local AltitudeCurve = require(Shared.AltitudeCurve)
+local Catalog = require(Shared.Catalog)
 local Config = require(Shared.Config)
 local Landmarks = require(Shared.Landmarks)
 local Theme = require(Shared.Theme)
 local Screen = require(script.Parent.Screen)
+local Sounds = require(script.Parent.Sounds)
 local PetMarkers = require(script.Parent.PetMarkers)
 local RulerPlacement = require(script.Parent.RulerPlacement)
 local Ui = require(script.Parent.Ui)
@@ -158,6 +160,12 @@ end
 -- relayout runs when the Captures toolbar is shown or hidden, so the whole HUD can make room again.
 function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 	local G = RulerPlacement.geometry(AltitudeBar.width(math.huge), PET_SIZE)
+	local framed = Screen.skin ~= nil
+	if framed then
+		-- The spine is drawn as a 10 px climbing pole, so the rungs start at its edge.
+		G.tickX += 4
+		G.labelX += 4
+	end
 	-- Above the round and reveal screens in the same layer (the reveal's dim shade included), like the HUD: only
 	-- the ruler's own dim fades it.
 	local root = Screen.frame(parent, { Name = "AltitudeRuler", AnchorPoint = Vector2.new(1, 0), ZIndex = 2 })
@@ -166,6 +174,7 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 	-- instances register once when created, so fading never creates anything.
 	local faded: { { any } } = {}
 	local fade = 0
+	local poles: { GuiObject } = {} -- boxes with location art, which fades with them
 	local function track(inst: Instance, prop: string)
 		local base = (inst :: any)[prop] :: number
 		table.insert(faded, { inst, prop, base })
@@ -177,6 +186,9 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 		for _, entry in faded do
 			local base = entry[3]
 			entry[1][entry[2]] = base + (1 - base) * fade
+		end
+		for _, box in poles do
+			Screen.fade(box, fade)
 		end
 	end
 	local function solid(props: { [string]: any }): Frame
@@ -232,7 +244,8 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 				return
 			end
 			shown = id
-			local marker = PetMarkers.markers[id] or PetMarkers.markers[Config.Mascots[1].id]
+			-- The Cracked Egg has one marker for all of its stages.
+			local marker = PetMarkers.markers[id] or PetMarkers.markers[Catalog.mascot(id).id]
 			local colours: { Color3 } = {}
 			for i, hex in marker.palette do
 				colours[i] = Color3.fromHex(hex)
@@ -280,6 +293,8 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 		"Transparency"
 	)
 
+	Screen.dress(spine, "pole", { cell = 2 })
+
 	-- The gold altitude pill, level with the pet on the line and to its right.
 	local pill = solid({
 		Name = "CurrentAltitude",
@@ -291,6 +306,7 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 	})
 	Ui.corner(G.pillHeight // 2).Parent = pill
 	track(Ui.make("UIStroke", { Color = NAVY, Thickness = G.pillStroke, Parent = pill }), "Transparency")
+	Screen.dress(pill, "rim", { cell = 2, outset = 6 })
 	local readout = Screen.label(pill, "0m", {
 		TextColor3 = NAVY,
 		Font = Theme.Mono,
@@ -355,6 +371,16 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 		TextXAlignment = Enum.TextXAlignment.Left,
 		MaxTextSize = 11,
 	}))
+
+	if framed then
+		Screen.dress(nextPanel, "plate", { deco = 0, seed = 9, cell = 2, outset = 8 })
+		track(nextPanel, "BackgroundTransparency")
+		nextName.Font = Theme.Title
+		for _, label in { nextName, nextDistance } do
+			label.TextXAlignment = Enum.TextXAlignment.Center
+		end
+	end
+	poles = { spine, pill, nextPanel }
 
 	-- Milestone rungs: a gold bar off the spine with its metres (ivory) over its name (gold), never a dot.
 	local notches: { Notch } = {}
@@ -486,6 +512,17 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 
 	local ticks: { Tick } = {}
 	local minors: { Minor } = {}
+	local tickColor, minorColor, edgeColor = IVORY, IVORY, NAVY
+	if framed then
+		-- Rungs in the location's metal.
+		Screen.skin.follow(root, function()
+			tickColor, minorColor, edgeColor = Screen.skin.metal()
+			for i, tick in ticks do
+				tick.bar.BackgroundColor3, tick.backing.BackgroundColor3 = tickColor, edgeColor
+				minors[i].bar.BackgroundColor3, minors[i].backing.BackgroundColor3 = minorColor, edgeColor
+			end
+		end)
+	end
 	local markers: { [number]: Marker } = {}
 	local spare: { Marker } = {}
 	local created = 0
@@ -499,26 +536,26 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 		local backing = solid({
 			Name = "Tick",
 			Size = UDim2.fromOffset(G.majorLength + 2, 5),
-			BackgroundColor3 = NAVY,
+			BackgroundColor3 = edgeColor,
 			ZIndex = Z_BACKING,
 		})
 		local bar = solid({
 			Name = "Tick",
 			Size = UDim2.fromOffset(G.majorLength, 3),
-			BackgroundColor3 = IVORY,
+			BackgroundColor3 = tickColor,
 			ZIndex = Z_TICK,
 		})
 		table.insert(ticks, { backing = backing, bar = bar })
 		local minorBacking = solid({
 			Name = "MinorTick",
 			Size = UDim2.fromOffset(G.minorLength + 2, 3),
-			BackgroundColor3 = NAVY,
+			BackgroundColor3 = edgeColor,
 			ZIndex = Z_BACKING,
 		})
 		local minorBar = solid({
 			Name = "MinorTick",
 			Size = UDim2.fromOffset(G.minorLength, 1),
-			BackgroundColor3 = IVORY,
+			BackgroundColor3 = minorColor,
 			ZIndex = Z_TICK,
 		})
 		table.insert(minors, { backing = minorBacking, bar = minorBar })
@@ -794,6 +831,9 @@ function AltitudeBar.create(parent: Instance, relayout: (() -> ())?)
 					pending[notch.height] = nil
 					notch.flash = 0
 					spawnPop(credited)
+					if notch.height < Config.MaxAltitude then
+						Sounds.bell()
+					end
 				end
 				local glow = 0
 				if notch.flash < FLASH_SECONDS then

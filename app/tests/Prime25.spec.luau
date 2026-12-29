@@ -27,7 +27,11 @@ local function node(path: string): any
 end
 
 local modules: { [string]: any } = {
-	["src/client/Sounds"] = { play = function() end, stop = function() end },
+	["src/client/Sounds"] = setmetatable({}, {
+		__index = function()
+			return function() end
+		end,
+	}) :: any,
 	["src/client/Screens/Toolbar"] = {
 		control = function(parent: Instance)
 			return roblox.Instance.new("Frame", parent)

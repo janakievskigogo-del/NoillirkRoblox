@@ -12,12 +12,10 @@ local Remotes = require(Shared.Remotes)
 local Prompts = require(game:GetService("ServerStorage").Prompts)
 local Scoring = require(Shared.Scoring)
 local AltitudeCurve = require(Shared.AltitudeCurve)
-<<<<<<< HEAD
-=======
 local Landmarks = require(Shared.Landmarks)
->>>>>>> 331a5066451e20b31837fdea9228af8f5cf91ecf
 local Scenic = require(Shared.Scenic)
 local Percentile = require(Shared.Percentile)
+local PrimeClimb = require(Shared.PrimeClimb)
 local RunSettings = require(Shared.RunSettings)
 local Daily = require(Shared.Daily)
 local DataService = require(script.Parent.DataService)
@@ -85,7 +83,17 @@ type Room = {
 	worker: thread?,
 	-- Ranked 1v1 only: both climbers as shown on the VS face-off, the forfeiting player, and players
 	-- whose RP was already settled (left during the final reveal).
-	ranked: { { userId: number, name: string, display: string, mascot: string, rp: number, label: string } }?,
+	ranked: {
+		{
+			userId: number,
+			name: string,
+			display: string,
+			mascot: string,
+			skin: string,
+			rp: number,
+			badge: number,
+		}
+	}?,
 	forfeit: Player?,
 	rankedSettled: { [Player]: boolean }?,
 }
@@ -165,6 +173,11 @@ local function now(): number
 	return workspace:GetServerTimeNow()
 end
 
+local function petOf(player: Player): string
+	local data = DataService.get(player)
+	return if data then DataService.pet(data) else Config.Mascots[1].id
+end
+
 local function newState(room: Room, player: Player): State
 	local data = DataService.get(player)
 	local perk: Perks.Perk? = nil
@@ -184,7 +197,7 @@ local function newState(room: Room, player: Player): State
 		best = 0,
 		bestBeforeRun = if data then data.bestAltitude else 0,
 		balloons = Config.StartBalloons,
-		reserveBalloon = DataService.hasPass(player, "ExtraBalloon"),
+		reserveBalloon = not room.ranked and DataService.hasPass(player, "ExtraBalloon"),
 		feathers = 0,
 		rank = nil,
 		tier = nil,
@@ -212,6 +225,26 @@ local function newState(room: Room, player: Player): State
 end
 
 local function publicRoom(room: Room): { [string]: any }
+	-- The matchmaking rating remains server-only, including during placements.
+	local roster
+	if room.ranked then
+		roster = {}
+		for _, entry in room.ranked do
+			local member = Players:GetPlayerByUserId(entry.userId)
+			local state = if member then room.states[member] else nil
+			table.insert(roster, {
+				userId = entry.userId,
+				name = entry.name,
+				display = entry.display,
+				mascot = entry.mascot,
+				skin = entry.skin,
+				badge = entry.badge,
+				score = if state then state.score else nil,
+				altitude = if state then state.altitude else nil,
+				balloons = if state then state.balloons else nil,
+			})
+		end
+	end
 	return {
 		room = room.id,
 		kind = room.kind,
@@ -221,7 +254,8 @@ local function publicRoom(room: Room): { [string]: any }
 		endsAt = room.endsAt,
 		promptId = room.promptId,
 		code = room.code,
-		ranked = room.ranked,
+		ranked = if room.phase ~= "Results" then roster else nil,
+		duelRoster = if room.phase == "Results" then roster else nil,
 	}
 end
 
@@ -253,13 +287,17 @@ local function homeInfo(excluding: Player?): { [string]: any }
 	local list = {}
 	for id, room in publicRooms do
 		local count = 0
-		for _ in room.members do
+		-- Who is inside, so a new player's list can show only the rooms their friends are in.
+		local members = {}
+		for member in room.members do
 			count += 1
+			table.insert(members, member.UserId)
 		end
 		table.insert(list, {
 			id = id,
 			host = room.host,
 			players = count,
+			members = members,
 			capacity = Config.PartyCapacity,
 			length = room.settings.length,
 			seconds = room.settings.seconds or Config.RoundSeconds,
@@ -331,17 +369,17 @@ local function altitude(room: Room, only: Player?)
 		table.insert(list, {
 			userId = player.UserId,
 			name = player.DisplayName,
-			mascot = if data then data.equippedMascot else Config.Mascots[1].id,
+			mascot = if data then DataService.pet(data) else Config.Mascots[1].id,
 			altitude = state.altitude,
 			balloons = state.balloons,
 			score = state.score,
 		})
 	end
 	if only then
-		Remotes.Altitude:FireClient(only, room.id, list)
+		Remotes.Altitude:FireClient(only, room.id, list, room.promptId, room.phase)
 	else
 		for player in room.members do
-			Remotes.Altitude:FireClient(player, room.id, list)
+			Remotes.Altitude:FireClient(player, room.id, list, room.promptId, room.phase)
 		end
 	end
 end
@@ -538,6 +576,7 @@ function RoundService.redeem(player: Player, name: any, roomId: any, promptId: a
 	local data = DataService.get(player)
 	if
 		not room
+		or room.ranked ~= nil
 		or roomId ~= room.id
 		or not room.prompt
 		or not state
@@ -677,6 +716,9 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 	if tier then
 		state.tierCounts[tier.name] += 1
 		state.lastTier = tier.name
+		if tier.name == "True Noillirk" then
+			DataService.trueNoillirk(player)
+		end
 	end
 	table.insert(state.tierHistory, if tier then tier.name else "Miss")
 	local canonical = if rank then prompt.answers[rank].text else state.offBoard
@@ -755,6 +797,13 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 	local ascentSeconds = if lift > 0 and not reduceMotion
 		then (if points >= 150 then 4.6 elseif points >= 64 then 4.0 elseif points >= 16 then 2.5 else 1.8)
 		else 0
+	-- Noillirk Prime swims from cloud to cloud, more often for a better answer. Duels keep the short climb: two pets
+	-- share that sky.
+	local climb: number? = nil
+	if ascentSeconds > 0 and not room.ranked and petOf(player) == PrimeClimb.MASCOT then
+		climb = PrimeClimb.trips(points)
+		ascentSeconds = PrimeClimb.SECONDS[climb]
+	end
 	state.view = {
 		text = prompt.text,
 		category = Prompts.Labels[prompt.topic],
@@ -769,6 +818,7 @@ local function settleRound(room: Room, prompt: Prompts.Prompt, player: Player, s
 		offBoard = state.offBoard ~= nil,
 		lift = lift,
 		ascentSeconds = ascentSeconds,
+		climb = climb,
 		gained = points,
 		feathersGained = feathersGained,
 		landmarkBonus = if #landmarkBonus > 0 then landmarkBonus else nil,
@@ -798,7 +848,7 @@ local function partyStandings(room: Room): { Standing }
 			userId = player.UserId,
 			score = state.score,
 			altitude = state.altitude,
-			mascot = (DataService.get(player) or {} :: any).equippedMascot or Config.Mascots[1].id,
+			mascot = petOf(player),
 		})
 	end
 	table.sort(standings, function(a, b)
@@ -810,6 +860,9 @@ local function partyStandings(room: Room): { Standing }
 	end
 	return standings
 end
+
+-- What a room gets to read the table after the longest climb has landed.
+local READ_SECONDS = 4
 
 local function reveal(room: Room, prompt: Prompts.Prompt)
 	room.phase = "Reveal"
@@ -831,7 +884,7 @@ local function reveal(room: Room, prompt: Prompts.Prompt)
 		end
 	end
 	local leaderboardChanged = false
-	local maxAscent = 0
+	local maxAscent, celebration = 0, 0
 	for player, state in room.states do
 		leaderboardChanged = settleRound(room, prompt, player, state) or leaderboardChanged
 		local view = state.view :: { [string]: any }
@@ -841,13 +894,20 @@ local function reveal(room: Room, prompt: Prompts.Prompt)
 			room.finish = true
 		end
 		view.finished = finalRound(room)
+		if view.finished and view.climb and room.kind == "Solo" then
+			celebration = PrimeClimb.celebration(view.gained)
+		end
 		DataService.sendProfile(player)
 	end
 	local soloWait = if maxAscent > 0 then Config.CenterGlideSeconds + maxAscent else 0.4
 	local ascentAt = now() + Config.CenterGlideSeconds
 	room.endsAt = ascentAt
 		- Config.CenterGlideSeconds
-		+ (if room.kind == "Party" then Config.RevealSeconds else soloWait)
+		+ (
+			if room.kind == "Party"
+				then math.max(Config.RevealSeconds, soloWait + READ_SECONDS)
+				else soloWait + celebration
+		)
 	for _, state in room.states do
 		if state.view then
 			state.view.ascentAt = ascentAt
@@ -862,7 +922,7 @@ local function reveal(room: Room, prompt: Prompts.Prompt)
 				userId = player.UserId,
 				username = player.Name,
 				name = player.DisplayName,
-				mascot = if data then data.equippedMascot else Config.Mascots[1].id,
+				mascot = if data then DataService.pet(data) else Config.Mascots[1].id,
 				lift = (state.view :: { [string]: any }).lift,
 				ascentSeconds = (state.view :: { [string]: any }).ascentSeconds,
 				answer = if state.rank
@@ -979,11 +1039,11 @@ local function finishRun(room: Room, player: Player, state: State): (number, boo
 	-- Feather perks pay a share of the run's climb and finish Feathers at the end.
 	local perk = state.perk
 	if perk and perk.feathers then
-		-- `feathers` already includes any 2x pass; halve the share so addFeathers doesn't double it twice.
-		local share = feathers * perk.feathers / (if DataService.hasPass(player, "DoubleCoins") then 2 else 1)
+		-- `feathers` already includes the 2x pass and the friend boost, and addFeathers counts them again.
+		local share = feathers * perk.feathers / DataService.featherRate(player)
 		feathers += DataService.addFeathers(player, math.floor(share))
 	end
-	feathers += DataService.finishRun(player, room.settings.scoring, state.score, state.best, won)
+	DataService.finishRun(player, room.settings.scoring, state.score, state.best, won)
 	return feathers, won
 end
 
@@ -1011,6 +1071,7 @@ local function rankedOutcome(room: Room, player: Player): (string, number, strin
 		opponent.name
 end
 
+local joinRun: (Player, any, any) -> ()
 local function results(room: Room)
 	room.phase = "Results"
 	local mode: "DAILY" | "ENDLESS" | "PARTY" | "CLASSIC" | "RANKED" = if room.ranked
@@ -1082,7 +1143,7 @@ local function results(room: Room)
 	end
 	close(room)
 	for _, player in queued do
-		RoundService.join(player, "Party", room.settings)
+		joinRun(player, "Party", room.settings) -- a new player who came for a friend stays with the room
 	end
 	RoundService.refreshHome()
 end
@@ -1108,7 +1169,21 @@ local function play(room: Room)
 	end
 end
 
+-- Until the egg is opened a new player climbs solo or joins a friend's room (joinCode, joinRoom).
 function RoundService.join(player: Player, kind: any, rawSettings: any)
+	if kind ~= "Solo" and DataService.get(player) and not DataService.hatched(player) then
+		Remotes.Notice:FireClient(
+			player,
+			if kind == "Daily"
+				then "Hatch your egg to open the Daily."
+				else "Hatch your egg to open multiplayer. You can still join a friend."
+		)
+		return
+	end
+	joinRun(player, kind, rawSettings)
+end
+
+joinRun = function(player: Player, kind: any, rawSettings: any)
 	RankedService.cancel(player)
 	local settings = RunSettings.read(rawSettings)
 	if
@@ -1303,6 +1378,17 @@ function RoundService.joinDaily(player: Player)
 	task.spawn(worker, room)
 end
 
+-- True when someone in the room is this player's friend. Yields.
+local function friendInside(player: Player, room: Room): boolean
+	for member in table.clone(room.members) do
+		local ok, friends = pcall(player.IsFriendsWithAsync, player, member.UserId)
+		if ok and friends then
+			return true
+		end
+	end
+	return false
+end
+
 -- Joins an open public room picked from the room list.
 function RoundService.joinRoom(player: Player, id: any)
 	RankedService.cancel(player)
@@ -1310,6 +1396,14 @@ function RoundService.joinRoom(player: Player, id: any)
 		return
 	end
 	local room = publicRooms[id]
+	if room and not room.closed and not DataService.hatched(player) and not friendInside(player, room) then
+		Remotes.Notice:FireClient(player, "Hatch your egg first, or join a room with a friend in it.")
+		return
+	end
+	-- The friend check yields, so look again.
+	if rooms[player] or player.Parent ~= Players then
+		return
+	end
 	if not room or room.closed then
 		Remotes.Notice:FireClient(player, "That room has closed.")
 		return
@@ -1491,9 +1585,12 @@ function RoundService.startRanked(a: Player, b: Player)
 			userId = player.UserId,
 			name = player.Name,
 			display = player.DisplayName,
-			mascot = data.equippedMascot,
+			mascot = DataService.pet(data),
+			skin = data.equippedSkin,
 			rp = data.ranked.rp,
-			label = Ranked.label(data.ranked.rp),
+			badge = if data.ranked.placements < Ranked.PLACEMENTS
+				then 1
+				else Ranked.tierIndex(data.ranked.rp) + 1,
 		})
 	end
 	nextRoomId += 1
@@ -1553,6 +1650,7 @@ function RoundService.audience(player: Player): { Player }
 end
 
 function RoundService.sync(player: Player)
+	RankedService.sync(player)
 	DataService.sendProfile(player)
 	local pendingCode = pendingTeleportCodes[player]
 	if pendingCode and not rooms[player] and DataService.get(player) then

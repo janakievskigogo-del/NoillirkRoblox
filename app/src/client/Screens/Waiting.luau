@@ -4,8 +4,14 @@ local Theme = require(game:GetService("ReplicatedStorage").Shared.Theme)
 local Screen = require(script.Parent.Parent.Screen)
 local Ui = require(script.Parent.Parent.Ui)
 local RankedUi = require(script.Parent.RankedUi)
+local Toolbar = require(script.Parent.Toolbar)
 
 local Waiting = {}
+
+-- Where a pet stands on the card: the top of its name sign, in px of a layer this high.
+function Waiting.beam(height: number): number
+	return height * 0.65 - 66 - 35 - Screen.cell()
+end
 
 function Waiting.create(parent: Instance, phase: string, payload: { [string]: any }, home: () -> ())
 	if phase == "Gather" and payload.ranked then
@@ -16,30 +22,32 @@ function Waiting.create(parent: Instance, phase: string, payload: { [string]: an
 		Name = phase,
 		Position = UDim2.fromScale(0.5, 0.65),
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		Size = UDim2.new(1, -32, 0, 160),
+		Size = UDim2.new(1, -76, 0, 132),
+		BackgroundColor3 = Theme.Slate,
+		Skin = "board",
+		SkinOptions = {},
 	}, Theme.GoldEdge)
-	Ui.make("UISizeConstraint", { MaxSize = Vector2.new(440, 160), Parent = card })
-	Screen.label(
+	Ui.make("UISizeConstraint", { MaxSize = Vector2.new(440, 132), Parent = card })
+	Screen.sign(
 		card,
 		if phase == "Gather"
-			then (if payload.code then `Party code {payload.code}` else "Party gathering")
-			else "Match in progress",
+			then (if payload.code then `PARTY CODE {payload.code}` else "PARTY GATHERING")
+			else "MATCH IN PROGRESS",
 		{
-			Font = Theme.Title,
-			TextColor3 = Theme.Gold,
-			MaxTextSize = 26,
-			Position = UDim2.fromOffset(8, 12),
-			Size = UDim2.new(1, -16, 0, 36),
+			Position = UDim2.fromOffset(0, -12) + UDim2.fromScale(0.5, 0),
+			Size = UDim2.new(1, -90, 0, 46),
+			MaxTextSize = 21,
 		}
 	)
 	local detail =
-		Screen.label(card, "", { Position = UDim2.fromOffset(8, 55), Size = UDim2.new(1, -16, 0, 30) })
-	Screen.button(
+		Screen.label(card, "", { Position = UDim2.fromOffset(16, 22), Size = UDim2.new(1, -32, 0, 34) })
+	local back = Screen.button(
 		card,
-		"Home",
+		"HOME",
 		home,
-		{ Size = UDim2.new(1, -24, 0, 44), Position = UDim2.fromOffset(12, 101) }
+		{ Size = UDim2.new(1, -44, 0, 48), Position = UDim2.fromOffset(22, 66), Cue = "ui_back_close" }
 	)
+	Toolbar.mark(back, "home", 2)
 	return function()
 		if phase == "Gather" then
 			local seconds = math.max(0, math.ceil(payload.endsAt - workspace:GetServerTimeNow()))

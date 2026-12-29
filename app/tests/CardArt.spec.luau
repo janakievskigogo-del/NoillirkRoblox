@@ -71,7 +71,13 @@ local services: { [string]: any } = {
 	},
 }
 
-local modules: { [string]: any } = { ["src/client/Sounds"] = {} }
+local modules: { [string]: any } = {
+	["src/client/Sounds"] = setmetatable({}, {
+		__index = function()
+			return function() end
+		end,
+	}) :: any,
+}
 -- The modules' clock: still unless the spec moves it, so the lights ease by exactly the dt they are given.
 local clock = 0
 local fakeOs = setmetatable({

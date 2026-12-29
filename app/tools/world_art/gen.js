@@ -278,10 +278,12 @@ layer("sunbeamB", 0.85, -40, { z: 8.5, sway: 2.6, show: [-2, -1, 50, 90] });
 // Foreground redwoods frame both edges.
 layer("rootL", 1.25, -82, { ax: 0, x: -14, z: 20 });
 layer("shaftL", 1.25, 30, { ax: 0, x: -14, z: 20 });
+layer("trunkTopL", 1.25, 400, { ax: 0, x: -14, z: 20 });
 layer("leavesL", 1.25, 372, { ax: 0, x: -40, z: 21 });
 layer("boughL", 1.25, 40, { ax: 0, x: -14, z: 21 });
 layer("rootR", 1.25, -82, { ax: 1, x: 14, z: 20 });
 layer("shaftR", 1.25, 30, { ax: 1, x: 14, z: 20 });
+layer("trunkTopR", 1.25, 400, { ax: 1, x: 14, z: 20 });
 layer("leavesR", 1.25, 372, { ax: 1, x: 40, z: 21 });
 layer("boughR", 1.25, 40, { ax: 1, x: 14, z: 21 });
 // Open boughs reaching in from the framing trunks at staggered heights up the climb (sides only).
@@ -432,13 +434,21 @@ const atlasImgs = atlases.map((at) => new Img(ATLAS, Math.min(ATLAS, Math.max(..
 for (const [name, r] of Object.entries(rects)) atlasImgs[r.atlas].blit(sprites[name], r.x, r.y);
 // Aliases: sub-rects of already-packed sprites (no new atlas pixels, so uploaded atlases never change).
 // canopyCore = the canopy's solid foliage rows (its hole-filled core, 0.45h - 0.75h).
-const ALIASES = { canopyCore: { of: "canopy", y: 81, h: 54 } };
+// trunkTop = a stretch of the framing trunks' own bark (without the twigs beside it) that carries them on up into the
+// leaves; its last row meets the shaft's first.
+const ALIASES = {
+	canopyCore: { of: "canopy", y: 81, h: 54 },
+	trunkTopL: { of: "shaftL", x: 0, w: 66, y: 304, h: 57 },
+	trunkTopR: { of: "shaftR", x: 30, w: 66, y: 304, h: 57 },
+};
 for (const [name, a] of Object.entries(ALIASES)) {
 	const src = sprites[a.of];
-	const img = new Img(src.w, a.h, true);
-	img.blit(src, 0, -a.y);
+	const x = a.x ?? 0;
+	const w = a.w ?? src.w;
+	const img = new Img(w, a.h, a.w === undefined);
+	img.blit(src, -x, -a.y);
 	sprites[name] = img;
-	rects[name] = { ...rects[a.of], y: rects[a.of].y + a.y, h: a.h };
+	rects[name] = { ...rects[a.of], x: rects[a.of].x + x, y: rects[a.of].y + a.y, w, h: a.h };
 }
 atlasImgs.forEach((img, i) => fs.writeFileSync(path.join(OUT, `atlas${i + 1}.png`), img.png()));
 

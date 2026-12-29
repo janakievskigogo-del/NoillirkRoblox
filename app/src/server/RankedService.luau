@@ -26,9 +26,9 @@ local function serverTime(): number
 	return workspace:GetServerTimeNow()
 end
 
-local function status(player: Player)
+local function status(player: Player, reason: string?)
 	local entry = queue[player]
-	Remotes.Ranked:FireClient(player, "queue", if entry then { since = entry.since } else nil)
+	Remotes.Ranked:FireClient(player, "queue", if entry then { since = entry.since } else nil, reason)
 end
 
 -- Ranked boards only exist when DataStores do; Studio without saves uses the live server players.
@@ -169,6 +169,12 @@ end
 function RankedService.cancel(player: Player)
 	if queue[player] then
 		queue[player] = nil
+		status(player, "cancelled")
+	end
+end
+
+function RankedService.sync(player: Player)
+	if queue[player] then
 		status(player)
 	end
 end
@@ -186,13 +192,27 @@ function RankedService.request(player: Player, action: any)
 	if action == "ack" then
 		DataService.ackSeasonClaim(player)
 	elseif action == "cancel" then
-		RankedService.cancel(player)
+		if queue[player] then
+			RankedService.cancel(player)
+		elseif not busy(player) then
+			status(player, "cancelled")
+		end
+	elseif action == "status" then
+		status(player, if busy(player) then "paired" else "idle")
 	elseif action == "queue" then
 		local data = DataService.get(player)
 		if not data then
+			status(player, "loading")
 			Remotes.Notice:FireClient(player, "Your profile is still loading. Try again in a moment.")
-		elseif not queue[player] and not busy(player) then
-			queue[player] = { since = serverTime(), rp = data.ranked.rp }
+		elseif not DataService.hatched(player) then
+			status(player, "busy")
+			Remotes.Notice:FireClient(player, "Hatch your egg to open Ranked.")
+		elseif busy(player) then
+			status(player, "busy")
+		else
+			if not queue[player] then
+				queue[player] = { since = serverTime(), rp = data.ranked.rp }
+			end
 			status(player)
 		end
 	end
@@ -204,8 +224,11 @@ end
 local function pairUp()
 	local list: { Player } = {}
 	for player in queue do
-		if player.Parent ~= Players or busy(player) then
+		if player.Parent ~= Players or busy(player) or not DataService.get(player) then
 			queue[player] = nil
+			if player.Parent == Players then
+				status(player, "busy")
+			end
 		else
 			table.insert(list, player)
 		end
@@ -234,8 +257,8 @@ local function pairUp()
 		if best then
 			taken[a], taken[best] = true, true
 			queue[a], queue[best] = nil, nil
-			status(a)
-			status(best)
+			status(a, "paired")
+			status(best, "paired")
 			startMatch(a, best)
 		end
 	end

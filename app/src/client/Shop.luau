@@ -1,7 +1,7 @@
 --!strict
 -- Noillirk shop: a full-screen view over the live scenery. Top bar (BACK, title, Feathers), a centre stage
--- that shows the selected item (mascots with an IDLE | CLIMB showcase, emotes performed by your mascot in
--- a big speech bubble), a right-hand detail panel, and a bottom shelf of filter tabs and item cards.
+-- that shows the selected item (mascots with an IDLE | CLIMB showcase, balloons with POP too, emotes performed by
+-- your mascot, on another pet when they are meant for one), a right-hand detail panel, and a bottom shelf of filter tabs and item cards.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -11,35 +11,42 @@ local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local Catalog = require(Shared.Catalog)
 local Perks = require(Shared.Perks)
 local Config = require(Shared.Config)
+local PrimeClimb = require(Shared.PrimeClimb)
 local Remotes = require(Shared.Remotes)
 local Theme = require(Shared.Theme)
 local Banner = require(script.Parent.Banner)
 local CardArt = require(script.Parent.CardArt)
 local EmoteArt = require(script.Parent.EmoteArt)
+local EmotePen = require(script.Parent.EmotePen)
 local Emotes = require(script.Parent.Emotes)
+local BalloonArt = require(script.Parent.BalloonArt)
 local Mascot = require(script.Parent.Mascot)
 local MascotSpectacle = require(script.Parent.MascotSpectacle)
 local Preview = require(script.Parent.Preview)
 local Screen = require(script.Parent.Screen)
+local Sounds = require(script.Parent.Sounds)
 local SkyTakeover = require(script.Parent.SkyTakeover)
 local Ui = require(script.Parent.Ui)
 local Toolbar = require(script.Parent.Screens.Toolbar)
-local CloudStream = require(script.Parent.World.CloudStream)
-local buildMascot = require(script.Parent.Mascots)
 local redeem = (Remotes.Product.Parent :: Folder):WaitForChild("Redeem") :: RemoteEvent
 
 local Shop = {}
 
 -- Mascots whose CLIMB button plays one full gameplay ascent instead of the looping showcase. The Shop
--- clears its chrome into a full-width stage, holds the centred lobby pose for a beat, runs the Jet Stream
--- ascent (server timing for 64+ points, air-rush level 3), then settles back into the idle pose with every
--- cloud gone and restores the normal Shop layout.
+-- clears its chrome into a full-width stage, holds the centred lobby pose for a beat, runs Noillirk Prime's
+-- top-answer cloud climb with new clouds each time, then settles back into the idle pose and restores the
+-- normal Shop layout.
 local ASCENT_PREVIEW: { [string]: boolean } = { NoillirkPrime = true }
 local ASCENT_DELAY = 0.5
-local JET_STREAM_SECONDS = 4.0
-local JET_STREAM_LEVEL = 3
+local PREVIEW_TRIPS = 2
+local PREVIEW_LEVEL = 4
 -- Matches the round's Reduce Motion beat: a short static climb pose.
 local STILL_SECONDS = 1.5
+local POP_REST = 1 -- the pause between a pop on the stage and the balloons being back
+local EMOTE_REST = 1.2 -- and the one before an emote starts again
+local CLICK_REST = 0.18 -- the click of a card is over before the emote it starts
+-- What the props of an emote take above and beside a pet, at the pet's own scale.
+local EMOTE_ABOVE, EMOTE_BESIDE, EMOTE_BETWEEN = 78, 34, 44
 
 -- The card shelf: the filter tabs, then the card strip, whose top pad leaves room for the crowns on the
 -- wanted pets' cards (CardArt.CROWN_ROOM). The strip's 4 px scroll bar sits under the cards.
@@ -48,13 +55,9 @@ local CARD_HEIGHT = 96
 local STRIP_HEIGHT = CardArt.CROWN_ROOM + CARD_HEIGHT + 2 + 4
 local SCROLL_EASE = TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
--- Same easing as the round's flight alpha and the world's air-rush envelope.
+-- Same easing as the round's flight alpha.
 local function flightAlpha(age: number, duration: number): number
 	return math.clamp(math.min(age / 0.18, (duration - age) / 0.38), 0, 1)
-end
-local function rushEnvelope(age: number, duration: number): number
-	local u = math.clamp(age / duration, 0, 1)
-	return if u < 0.06 then u / 0.06 elseif u > 0.82 then (1 - u) / 0.18 else 1
 end
 
 type Item = {
@@ -64,6 +67,7 @@ type Item = {
 	price: number,
 	rarity: string?,
 	blurb: string,
+	short: string?, -- the name on the card, where the full one is too long for small phones
 	def: any,
 }
 -- A card on the shelf; pet cards carry CardArt's decoration.
@@ -91,11 +95,10 @@ local BOOSTS = {
 		pass = false,
 	},
 }
-local FILTERS = { "ALL", "EMOTES", "OWNED", "BALLOONS", "THEMES", "BOOSTS" }
-local SECTION_TO_FILTER =
-	{ Mascots = "ALL", Emotes = "EMOTES", Skins = "BALLOONS", Themes = "THEMES", Boosts = "BOOSTS" }
+local FILTERS = { "ALL", "EMOTES", "OWNED", "BALLOONS", "BOOSTS" }
+local SECTION_TO_FILTER = { Mascots = "ALL", Emotes = "EMOTES", Skins = "BALLOONS", Boosts = "BOOSTS" }
 local OWNERSHIP_KEYS: { [string]: string } =
-	{ Mascot = "ownedMascots", Emote = "ownedEmotes", Skin = "ownedSkins", Theme = "ownedThemes" }
+	{ Mascot = "ownedMascots", Emote = "ownedEmotes", Skin = "ownedSkins" }
 local PRISMATIC_COLORS = ColorSequence.new({
 	ColorSequenceKeypoint.new(0, Color3.fromHex("#FACC15")),
 	ColorSequenceKeypoint.new(0.5, Color3.fromHex("#EC4899")),
@@ -106,7 +109,7 @@ local FEATHER_RATE = "1m CLIMBED = +1 FEATHER"
 local FEATHER_RATE_RICH = `<font color="#FFFDF7">1m CLIMBED =</font> <font color="#FACC15">+1 FEATHER</font>`
 local CALLOUT_OUTLINE = Color3.fromHex("#0B1220")
 -- What the detail panel's tag says for items without a rarity, by kind (Skin matches the BALLOONS tab).
-local KIND_TAGS: { [string]: string } = { Skin = "BALLOON", Theme = "THEME", Boost = "BOOST" }
+local KIND_TAGS: { [string]: string } = { Skin = "BALLOON", Boost = "BOOST" }
 
 -- Emote definitions by id, so a quick-bar slot can colour its rarity accent line.
 local emoteById: { [string]: any } = {}
@@ -119,6 +122,7 @@ local profile: { [string]: any }? = nil
 local round: { roomId: number, promptId: string }? = nil
 local filter = "ALL"
 local selected: Item? = nil
+local asked: { kind: string, id: string, at: number }? = nil
 local hideBehind: (boolean) -> () = function(_hidden: boolean) end
 local refreshAll: () -> () = function() end
 
@@ -126,8 +130,8 @@ local function owned(kind: string, id: string): boolean
 	if not profile then
 		return false
 	end
-	local key = OWNERSHIP_KEYS[kind] or "ownedThemes"
-	return table.find(profile[key] or {}, id) ~= nil
+	local key = OWNERSHIP_KEYS[kind]
+	return key ~= nil and table.find(profile[key] or {}, id) ~= nil
 end
 
 local function ownershipChanged(previous: { [string]: any }?, current: { [string]: any }): boolean
@@ -165,6 +169,7 @@ local function itemsFor(name: string): { Item }
 				price = data.price or 0,
 				rarity = data.rarity,
 				blurb = data.blurb or "",
+				short = data.short,
 				def = def,
 			})
 		end
@@ -175,15 +180,12 @@ local function itemsFor(name: string): { Item }
 		add("Emote", Config.Emotes)
 	elseif name == "BALLOONS" then
 		add("Skin", Config.Skins)
-	elseif name == "THEMES" then
-		add("Theme", Config.Themes)
 	elseif name == "BOOSTS" then
 		add("Boost", BOOSTS)
 	else
 		add("Mascot", Config.Mascots, true)
 		add("Emote", Config.Emotes, true)
 		add("Skin", Config.Skins, true)
-		add("Theme", Config.Themes, true)
 	end
 	return items
 end
@@ -237,10 +239,7 @@ local function action(item: Item): (string, boolean, () -> ())
 				Remotes.Buy:FireServer("Emote", item.id)
 			end
 	end
-	local equippedKey = if item.kind == "Mascot"
-		then "equippedMascot"
-		elseif item.kind == "Skin" then "equippedSkin"
-		else "equippedTheme"
+	local equippedKey = if item.kind == "Mascot" then "equippedMascot" else "equippedSkin"
 	if p[equippedKey] == item.id then
 		return "WEARING", false, none
 	end
@@ -343,20 +342,36 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	local hudZ = 3
 
 	-- Top bar.
-	local back = Screen.button(
-		holder,
-		"◄ BACK",
-		function()
-			Shop.close()
-			onClose()
-		end,
-		{ Name = "Back", Size = UDim2.fromOffset(104, 44), BackgroundColor3 = Theme.LobbyNavy, ZIndex = hudZ }
-	)
+	local back = Screen.button(holder, if Screen.skin then "BACK" else "◄ BACK", function()
+		Shop.close()
+		onClose()
+	end, {
+		Name = "Back",
+		Size = UDim2.fromOffset(104, 44),
+		BackgroundColor3 = Theme.LobbyNavy,
+		ZIndex = hudZ,
+		Cue = "ui_back_close",
+	})
+	if Screen.skin then
+		Toolbar.mark(back, "back")
+	end
+	-- The shop's name on a sign hanging from the top of the screen (on phones it is just the title).
+	local nameSign = Screen.frame(holder, {
+		Name = "NameSign",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Visible = false,
+		ZIndex = hudZ - 1,
+		BackgroundTransparency = 0,
+		BackgroundColor3 = Theme.LobbyNavy,
+	})
+	Screen.dress(nameSign, "plate", { deco = 3, seed = 2 })
+	Screen.hang(nameSign, 44)
+	local signed = false
 	local title = Screen.label(holder, "SHOP", {
 		AnchorPoint = Vector2.new(0.5, 0),
 		Size = UDim2.fromOffset(300, 34),
 		Font = Theme.Title,
-		TextColor3 = Color3.new(1, 1, 1),
+		TextColor3 = if Screen.skin then Color3.fromHex("#FF8FB0") else Color3.new(1, 1, 1),
 		MaxTextSize = 30,
 		ZIndex = hudZ,
 	})
@@ -392,9 +407,10 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	Toolbar.symbol(pill, "Feather", Theme.Gold, UDim2.new(0, 18, 0.5, 0))
 	local balance = Screen.label(pill, "", {
 		Position = UDim2.fromOffset(32, 0),
-		Size = UDim2.new(1, -38, 1, 0),
-		Font = Theme.Mono,
-		MaxTextSize = 15,
+		Size = UDim2.new(1, -40, 1, 0),
+		Font = Enum.Font.GothamBold,
+		TextColor3 = Color3.fromRGB(255, 243, 220),
+		MaxTextSize = 24,
 	})
 
 	Screen.singleLine(balance)
@@ -403,16 +419,12 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	local stage = Screen.frame(holder, { Name = "Stage", ClipsDescendants = true, ZIndex = 2 })
 	local backdrop = Screen.backdrop(holder, Theme.PanelDeep, 1)
 	local sky = SkyTakeover.create(backdrop, 1, stage)
-	-- The gameplay Jet Stream cloud stream, behind the speed lines and the mascot (sibling order).
-	local stageClouds = CloudStream.create(stage, 1)
 	local spectacle = Screen.frame(stage, { Name = "Spectacle", Size = UDim2.fromScale(1, 1) })
 	local showcase = Screen.frame(stage, { Name = "Showcase", Size = UDim2.fromScale(1, 1), ZIndex = 2 })
 	local controls = Screen.frame(stage, { Name = "Controls", AnchorPoint = Vector2.new(0.5, 1), ZIndex = 3 })
-	local idleButton = Screen.button(controls, "IDLE", function() end, { Size = UDim2.new(0.5, -4, 1, 0) })
-	local climbButton = Screen.button(controls, "CLIMB", function() end, {
-		Position = UDim2.new(0.5, 4, 0, 0),
-		Size = UDim2.new(0.5, -4, 1, 0),
-	})
+	local idleButton = Screen.button(controls, "IDLE", function() end, {})
+	local climbButton = Screen.button(controls, "CLIMB", function() end, { Cue = "none" }) -- the pet's voice
+	local popButton = Screen.button(controls, "POP", function() end, { Cue = "none" }) -- the balloon's own pop
 	local playButton = Screen.button(
 		controls,
 		"PREVIEW: PLAY",
@@ -429,6 +441,9 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	)
 	local panelScroll = Screen.scroll(panel, UDim2.fromScale(1, 1))
 	local panelAccent = accentBar(panel, 2)
+	if Screen.skin then
+		panelAccent.Size, panelAccent.Position = UDim2.new(1, -28, 0, 4), UDim2.fromOffset(14, 7)
+	end
 	local panelGradient = Instance.new("UIGradient")
 	panelGradient.Color = PRISMATIC_COLORS
 	panelGradient.Enabled = false
@@ -467,12 +482,13 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	local perkLabel = panelText(perkGroup, 2, { Name = "Perk" })
 	-- Equip / buy, and how many Feathers are still missing.
 	local actionGroup = panelGroup(panelScroll, "ActionRow", 4, 6)
-	local actionButton = Screen.button(
-		actionGroup,
-		"",
-		function() end,
-		{ Name = "Action", LayoutOrder = 1, Size = UDim2.new(1, 0, 0, 46), Font = Theme.Title }
-	)
+	local actionButton = Screen.button(actionGroup, "", function() end, {
+		Name = "Action",
+		LayoutOrder = 1,
+		Size = UDim2.new(1, 0, 0, 46),
+		Font = Theme.Title,
+		Cue = "none", -- see its Activated
+	})
 	local actionPad = 10
 	Ui.make(
 		"UIPadding",
@@ -530,7 +546,8 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	local function fitPanel(width: number, height: number)
 		local density = math.clamp((height - 175) / 155, 0, 1)
 		local compact = density < 0.8
-		local pad = math.round(7 + density * 9)
+		-- Inside the frame, where there is one.
+		local pad = math.round(7 + density * 9) + (if Screen.skin then 3 else 0)
 		inlineRoom = height < 198
 		local tight = height < 170
 		detailsList.Padding = UDim.new(0, if tight then 1 else math.round(3 + 11 * density))
@@ -566,6 +583,9 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		BackgroundColor3 = Theme.LobbyNavy,
 		ZIndex = hudZ,
 	}, Theme.PromptEdge)
+	-- A market stall: the pet shelf under a striped awning.
+	local awning = Screen.frame(shelf, { Name = "Awning", AnchorPoint = Vector2.new(0.5, 0), ZIndex = 2 })
+	Screen.dress(awning, "stall")
 	local tabs = Screen.horizontal(shelf, UDim2.new(1, -12, 0, 52), UDim2.fromOffset(6, 2))
 	local stripSlot = Screen.frame(shelf, { Name = "CardWindow" })
 	local stripScale: UIScale = Ui.make("UIScale", { Parent = stripSlot })
@@ -627,6 +647,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 			scrollBy(side * math.max(98, strip.AbsoluteWindowSize.X * 0.8))
 		end, {
 			Name = if side < 0 then "ScrollLeft" else "ScrollRight",
+			Cue = "ui_shop_scroll",
 			AnchorPoint = Vector2.new(if side < 0 then 0 else 1, 0.5),
 			Position = UDim2.new(
 				if side < 0 then 0 else 1,
@@ -648,8 +669,12 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 
 	-- Stage state.
 	local stageMascot: typeof(Mascot.create(showcase))? = nil
+	local stagePet = "" -- the pet on the stage: the picked one, or the wearer of the picked balloons
 	local stageSky: string? = nil
-	local stageMode = "idle"
+	local stageMode: "idle" | "climb" | "pop" = "idle"
+	-- POP takes one balloon a click. A click during a pop waits for it to end, and after a rest they all come back.
+	local balloonsLeft, popAgain = 3, false
+	local popEndsAt = -math.huge
 	local stageClock = 0
 	local nextStageLaunch = 0
 	-- One-shot ascent preview (ASCENT_PREVIEW mascots): stage clock of ignition, and whether it fired.
@@ -662,6 +687,29 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 	-- Pixels the stage top has moved up from its normal Shop position (stage mode reaches the screen top).
 	local stageTopShift = 0
 	local relayout: () -> () = function() end
+	-- The buttons under the pet, in whole pixels: side by side, or on top of each other where the stage is too narrow
+	-- for three (an upright phone).
+	local controlWidth = 89
+	local stackedRoom = 0 -- what a stack takes from the pet, above the usual single row
+	local function placeControls()
+		local row = if popButton.Visible
+			then { idleButton, climbButton, popButton }
+			else { idleButton, climbButton }
+		local count = #row
+		local width = math.min(controlWidth, math.floor((normalStageSize.X - 8 * count) / count))
+		local stacked = count == 3 and width < 60
+		if stacked then
+			width = math.min(controlWidth, normalStageSize.X - 8)
+		end
+		width = math.max(1, width - width * count % 2) -- an odd row would be centred on half a pixel
+		stackedRoom = if stacked then 2 * (44 + 8) else 0
+		local across, down = if stacked then 0 else width + 8, if stacked then 44 + 8 else 0
+		controls.Size = UDim2.fromOffset(width + across * (count - 1), 44 + down * (count - 1))
+		for i, button in row do
+			button.Position = UDim2.fromOffset((i - 1) * across, (i - 1) * down)
+			button.Size = UDim2.fromOffset(width, 44)
+		end
+	end
 	local function setFocus(on: boolean)
 		if focused == on then
 			return
@@ -669,7 +717,9 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		focused = on
 		-- The chrome (BACK and the IDLE | CLIMB toggle included) hides and returns at once; only the stage
 		-- glides, out to the full screen so the backdrop and clouds run flush to the top edge.
-		title.Visible, pill.Visible, panel.Visible, shelf.Visible = not on, not on, not on, not on
+		title.Visible, pill.Visible, panel.Visible, shelf.Visible =
+			not on and title.Size.X.Offset >= 64, not on, not on, not on
+		nameSign.Visible = signed and not on
 		back.Visible, controls.Visible = not on, not on
 		relayout()
 	end
@@ -684,10 +734,9 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		streak.Parent = spectacle
 		streaks[i] = streak
 	end
-	local emoteTick: ((number) -> ())? = nil
-	local emoteModel: { animate: any, holder: Frame }? = nil
-	local emoteDef: any = nil
-	local emoteInStaticPose = false
+	-- The emote on the stage: the player's own pet, the one it teases when it is meant for somebody, and the next start.
+	type Act = { pet: any, target: any?, id: string, seconds: number, startsAt: number, loud: boolean }
+	local act: Act? = nil
 
 	-- Cuts a running ascent preview: no cue keeps ringing and no cloud stays on the stage.
 	local function stopAscent()
@@ -695,7 +744,6 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 			stageMascot.cancelFlight()
 		end
 		ascentAt, ascentLaunched = nil, false
-		stageClouds(0, 0, 0)
 		setFocus(false)
 	end
 
@@ -709,87 +757,114 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		if stageMascot then
 			stageMascot.destroy()
 		end
+		if act then
+			act.pet.destroy()
+			if act.target then
+				act.target.destroy()
+			end
+			Sounds.hushEmote()
+		end
 		for _, child in showcase:GetChildren() do
 			child:Destroy()
 		end
-		stageMascot, emoteTick, emoteModel, emoteDef = nil, nil, nil, nil
+		stageMascot, act = nil, nil
 		stageSky = nil
 		sky.reset()
-		emoteInStaticPose = false
 		for _, s in streaks do
 			s.Visible = false
 		end
 	end
 
+	local modeButtons = { idle = idleButton, climb = climbButton, pop = popButton }
 	local function paintToggle()
-		Screen.buttonColors(
-			idleButton,
-			if stageMode == "idle" then Theme.LobbyCyan else Theme.LobbyNavy,
-			if stageMode == "idle" then Theme.LobbyNavy else Theme.InkOnDark
-		)
-		Screen.buttonColors(
-			climbButton,
-			if stageMode == "climb" then Theme.LobbyCyan else Theme.LobbyNavy,
-			if stageMode == "climb" then Theme.LobbyNavy else Theme.InkOnDark
-		)
+		for mode, button in modeButtons do
+			Screen.buttonColors(
+				button,
+				if stageMode == mode then Theme.LobbyCyan else Theme.LobbyNavy,
+				if stageMode == mode then Theme.LobbyNavy else Theme.InkOnDark
+			)
+		end
+	end
+	local function returnBalloons()
+		popAgain = false
+		if balloonsLeft < 3 and stageMascot then
+			stageMascot.setCount(3, false, 0)
+		end
+		balloonsLeft = 3
+	end
+	local function popBalloon()
+		if balloonsLeft == 0 then
+			returnBalloons()
+		end
+		balloonsLeft -= 1
+		popAgain = false
+		popEndsAt = stageClock + BalloonArt.popSeconds(if selected then selected.id else "")
+		if stageMascot then
+			stageMascot.setCount(balloonsLeft, true, 0)
+		end
 	end
 
-	local function showStage(item: Item)
+	-- heard: the player clicked it, so an emote starts right after the click and with its sound.
+	local function showStage(item: Item, heard: boolean?)
 		clearStage()
 		stageClock, nextStageLaunch = 0, 0
-		idleButton.Visible = item.kind == "Mascot"
-		climbButton.Visible = item.kind == "Mascot"
+		balloonsLeft, popAgain, popEndsAt = 3, false, -math.huge
+		if stageMode == "pop" then
+			stageMode = "idle"
+		end
+		idleButton.Visible = item.kind == "Mascot" or item.kind == "Skin"
+		climbButton.Visible = idleButton.Visible
+		popButton.Visible = item.kind == "Skin"
+		placeControls()
 		playButton.Visible = item.kind == "Emote"
-		if item.kind == "Mascot" then
+		if item.kind == "Mascot" or item.kind == "Skin" then
+			local balloons = if profile
+				then profile.equippedSkin or Config.Skins[1].id
+				else Config.Skins[1].id
+			stagePet = item.id
+			if item.kind == "Skin" then
+				-- Balloons are shown on the player's own pet, or on the Capybara when that one flies without any.
+				balloons = item.id
+				local own = if profile then profile.equippedMascot else nil
+				stagePet = if own and Catalog.mascot(own).flight == "balloon_assisted"
+					then own
+					else "Capybara"
+			end
 			local mascot = Mascot.create(showcase)
-			mascot.colors(if profile then profile.equippedSkin or "Sunrise" else "Sunrise", item.id)
+			mascot.colors(balloons, stagePet)
 			stageMascot = mascot
-			if SkyTakeover.supports(item.id) then
+			if item.kind == "Mascot" and SkyTakeover.supports(item.id) then
 				stageSky = item.id
 				sky.prepare(item.id)
 			end
-			local def = Catalog.mascot(item.id)
+			local def = Catalog.mascot(stagePet)
 			local trail = def.trail or { def.color }
 			for i, s in streaks do
 				s.BackgroundColor3 = if i % 3 == 0 then trail[1] else Color3.new(1, 1, 1)
 			end
 			paintToggle()
 		elseif item.kind == "Emote" then
-			emoteDef = Emotes.get(item.id)
-			local bubble = Screen.panel(showcase, {
-				Name = "Bubble",
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.fromScale(0.5, 0.46),
-				Size = UDim2.fromOffset(230, 210),
-				BackgroundColor3 = Color3.new(1, 1, 1),
-			}, Theme.Ink)
-			Ui.corner(10).Parent = bubble
-			local tail = Screen.frame(bubble, {
-				AnchorPoint = Vector2.new(0.5, 0),
-				Position = UDim2.new(0.5, 0, 1, -2),
-				Size = UDim2.fromOffset(18, 14),
-				BackgroundTransparency = 0,
-				BackgroundColor3 = Color3.new(1, 1, 1),
-			})
-			tail.Rotation = 45
-			local stageHolder =
-				Screen.frame(bubble, { Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromOffset(1, 1) })
-			Ui.make("UIScale", { Scale = 1.7, Parent = stageHolder })
-			local mascotHolder = Screen.frame(stageHolder, { Size = UDim2.fromOffset(1, 1) })
-			local _, animate = buildMascot(
-				mascotHolder,
-				if profile then profile.equippedMascot or "Capybara" else "Capybara"
+			local own = if profile then profile.equippedMascot or "Capybara" else "Capybara"
+			-- The pet that is hit goes in first: whoever does the emote is in front.
+			local target = nil
+			if Emotes.hits(item.id) then
+				-- Never the same pet twice.
+				target = Mascot.create(showcase)
+				target.colors(Config.Skins[1].id, if own == "Owl" then "PrismOwl" else "Owl")
+			end
+			local pet = Mascot.create(showcase)
+			pet.colors(
+				if profile then profile.equippedSkin or Config.Skins[1].id else Config.Skins[1].id,
+				own
 			)
-			emoteModel = { animate = animate, holder = mascotHolder }
-			emoteTick = EmoteArt.draw(stageHolder, item.id)
-			Screen.label(bubble, emoteDef.text, {
-				AnchorPoint = Vector2.new(0.5, 1),
-				Position = UDim2.new(0.5, 0, 1, -8),
-				Size = UDim2.new(1, -20, 0, 28),
-				Font = Theme.Title,
-				TextColor3 = Theme.Ink,
-				MaxTextSize = 22,
-			})
+			act = {
+				pet = pet,
+				target = target,
+				id = item.id,
+				seconds = Emotes.get(item.id).duration,
+				startsAt = if heard then CLICK_REST else 0.35,
+				loud = heard == true,
+			}
 		else
 			local frame = Screen.frame(
 				showcase,
@@ -802,23 +877,44 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 
 	idleButton.Activated:Connect(function()
 		stopAscent()
+		returnBalloons()
 		stageMode = "idle"
+		paintToggle()
+	end)
+	popButton.Activated:Connect(function()
+		stopAscent()
+		stageMode = "pop"
+		if stageClock < popEndsAt then
+			popAgain = true
+		else
+			popBalloon()
+		end
 		paintToggle()
 	end)
 	climbButton.Activated:Connect(function()
 		stopAscent()
+		returnBalloons()
 		stageMode = "climb"
 		nextStageLaunch = stageClock
+		-- Noillirk Prime climbs in silence.
+		if not selected or ASCENT_PREVIEW[selected.id] or not Sounds.voice(selected.id) then
+			Sounds.play("ui_click")
+		end
 		if selected and ASCENT_PREVIEW[selected.id] then
 			-- Clear the stage, hold the centred lobby pose for a beat, then run the full ascent once
 			-- (clicking again replays it).
 			setFocus(true)
 			ascentAt = stageClock + ASCENT_DELAY
+			if stageMascot then
+				stageMascot.clouds(PREVIEW_TRIPS, tostring(math.random(1, 1e6)))
+			end
 		end
 		paintToggle()
 	end)
 	playButton.Activated:Connect(function()
-		stageClock = 0
+		if act then
+			act.startsAt, act.loud = stageClock, true
+		end
 	end)
 
 	-- Panel extras: nameplate preview for mascots, quick bar for emotes.
@@ -852,7 +948,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 					if id then
 						for _, candidate in itemsFor("EMOTES") do
 							if candidate.id == id then
-								Shop.select(candidate)
+								Shop.select(candidate, true)
 							end
 						end
 					end
@@ -860,6 +956,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 					Position = UDim2.new((i - 1) / 4, 2, 0, 0),
 					Size = UDim2.new(0.25, -4, 0, 66),
 					BackgroundColor3 = if id == item.id then Theme.LobbyCyan else Theme.SlateRaised,
+					Skin = false,
 				})
 				if id then
 					-- Rarity accent line on each quick-bar slot, matching the emote cards.
@@ -868,14 +965,10 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 					accent.BackgroundColor3 = if Catalog.prismatic(rarity)
 						then Color3.new(1, 1, 1)
 						else Catalog.color(rarity)
-					local mini = Screen.frame(
-						slot,
-						{ Position = UDim2.fromScale(0.5, 0.6), Size = UDim2.fromOffset(1, 1) }
-					)
-					Ui.make("UIScale", { Scale = 0.55, Parent = mini })
-					local _, animate = buildMascot(mini, profile.equippedMascot or "Capybara")
-					animate(0, "idle")
-					EmoteArt.draw(mini, id)(0.3)
+					local picture = EmoteArt.icon(id)
+					if picture then
+						EmotePen.still(slot, picture, 1.5)
+					end
 				end
 			end
 		end
@@ -925,9 +1018,17 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		Shop.currentAction = run
 	end
 	actionButton.Activated:Connect(function()
-		if Shop.currentAction then
-			Shop.currentAction()
+		if not Shop.currentAction or not selected then
+			return
 		end
+		-- What Feathers pay for, and what is put on, sounds once the server has agreed (Shop.refresh).
+		if need.Visible then
+			Sounds.play("ui_disabled")
+		elseif actionButton.Text:find("ROBUX") or selected.kind == "Boost" then
+			Sounds.play("ui_click")
+		end
+		asked = { kind = selected.kind, id = selected.id, at = os.clock() }
+		Shop.currentAction()
 	end)
 
 	-- price: the status / price line under the name; pet cards have none (their panel shows it).
@@ -955,9 +1056,9 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		end
 	end
 
-	function Shop.select(item: Item)
+	function Shop.select(item: Item, heard: boolean?)
 		selected = item
-		showStage(item)
+		showStage(item, heard)
 		panelScroll.CanvasPosition = Vector2.zero
 		refreshPanel()
 		refreshCards()
@@ -1026,7 +1127,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		-- Pet cards are dressed by CardArt; their crowns rise above the card, so they don't clip.
 		local pet = item.kind == "Mascot"
 		local card = Screen.button(strip, "", function()
-			Shop.select(item)
+			Shop.select(item, true)
 		end, {
 			Name = item.id,
 			LayoutOrder = i,
@@ -1037,14 +1138,13 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 			AutoButtonColor = false,
 			ClipsDescendants = not pet,
 			ZIndex = 4,
-			Cue = "chime",
+			Cue = "ui_shop_select",
 			Visible = false,
+			Skin = false,
 		})
 		local art: Frame
 		if pet then
 			art = Preview.addMascotTile(card, holder, item.id)
-		elseif item.kind == "Emote" then
-			art = Preview.addMascotTile(card, holder, Preview.emoteMascot, item.id)
 		else
 			art = Screen.frame(card, {
 				Size = UDim2.fromScale(1, 1),
@@ -1066,7 +1166,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 				table.insert(gradients, gradient)
 			end
 		else
-			Screen.label(card, item.name, {
+			Screen.label(card, item.short or item.name, {
 				Name = "ItemName",
 				Position = UDim2.fromOffset(4, 62),
 				Size = UDim2.new(1, -8, 0, 16),
@@ -1165,6 +1265,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 				selected = nil
 				clearStage()
 				idleButton.Visible, climbButton.Visible, playButton.Visible = false, false, false
+				popButton.Visible = false
 				refreshPanel()
 				refreshCards()
 			end
@@ -1221,10 +1322,15 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 				filter = name
 				renderShelf()
 			end
-		end, { Name = name })
+		end, { Name = name, Cue = "ui_tab_switch" })
 		tabButtons[name] = button
 	end
 	Shop.renderShelf = renderShelf
+	Shop.narrow = function(only: boolean)
+		for name, button in tabButtons do
+			button.Visible = not only or name == "BOOSTS"
+		end
+	end
 	-- Build the pet portraits in the background, one a frame, so the first shelf to show them only clones them.
 	task.spawn(function()
 		for _, def in Config.Mascots do
@@ -1244,12 +1350,12 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 
 	local function layoutTabs()
 		local gap = 8
-		local width = math.floor((tabs.AbsoluteSize.X - (#FILTERS - 1) * gap) / #FILTERS)
-		width = math.clamp(width, 90, 96)
+		local width = math.floor((tabs.AbsoluteSize.X - 8 - (#FILTERS - 1) * gap) / #FILTERS)
+		width = math.clamp(width, 90, if Screen.cell() == 3 then 114 else 96)
 		for i, name in FILTERS do
 			local button = tabButtons[name]
 			button.Size = UDim2.fromOffset(width, 44)
-			button.Position = UDim2.fromOffset(2 + (i - 1) * (width + gap), 3)
+			button.Position = UDim2.fromOffset(4 + (i - 1) * (width + gap), 3)
 		end
 	end
 	tabs:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutTabs)
@@ -1273,14 +1379,14 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		local margin = metrics.padding
 		local factor = math.clamp((height - 310) / 285, 0, 1)
 		local inline = (height < 465 or game:GetService("UserInputService").TouchEnabled)
-			and metrics.free >= 278
+			and metrics.free >= 226
 		local backW = if inline then 78 else 104
-		local pillW = if inline then math.clamp(width * 0.136, 96, 116) else 170
+		local pillW = if inline then math.clamp(width * 0.158, 112, 136) else 204
 		local lineY = if inline then metrics.barY - metrics.top else 8
 		local start = if inline then metrics.barStart else margin
-		local finish = if inline then metrics.gearX - 8 else width - margin
+		local finish = if inline then metrics.barEnd else width - margin
 		back.Position = if inline then UDim2.fromOffset(margin, 0) else UDim2.fromOffset(start, lineY)
-		for _, b in { back, idleButton, climbButton, actionButton } do
+		for _, b in { back, idleButton, climbButton, popButton, actionButton } do
 			Screen.slim(b, inline, if b == actionButton then 9 else 7)
 		end
 		for _, b in tabButtons do
@@ -1292,6 +1398,11 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		back.Size = UDim2.fromOffset(backW, 44)
 		pill.Size = UDim2.fromOffset(pillW, if inline then 30 else 40)
 		pill.Position = UDim2.fromOffset(finish, lineY + (if inline then 7 else 2))
+		if Screen.cell() > 0 then
+			pill.Size = UDim2.fromOffset(pillW, if inline then 38 else 46)
+			pill.Position =
+				UDim2.fromOffset(finish - (if inline then 0 else 4), lineY + (if inline then 3 else 0))
+		end
 		local mid = if inline
 			then math.clamp(width / 2, start + 86, math.max(start + 86, finish - pillW - 86))
 			else width / 2
@@ -1300,42 +1411,76 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 		local captionH = if inline then 21 else 34
 		title.Size = UDim2.fromOffset(math.min(300, room), captionH)
 		title.Position = UDim2.fromOffset(mid, lineY - (if inline then 0 else 2))
-		local calloutWidth = math.min(380, room)
+		local calloutWidth = math.min(if Screen.skin and not inline then 280 else 380, room)
 		subtitle.Size = UDim2.fromOffset(calloutWidth, 20)
 		subtitle.TextSize = fittedSize(FEATHER_RATE, Theme.Title, 16, 9, math.max(1, calloutWidth - 4))
 		subtitle.Position = UDim2.fromOffset(mid, lineY + captionH - 3)
 		subtitle.Visible = not focused and room >= 140
+		title.Visible = not focused and room >= 64
+		signed = Screen.skin ~= nil and not inline and room >= 180
+		nameSign.Visible = signed and not focused
+		if signed then
+			nameSign.Position = UDim2.fromOffset(mid, lineY - 3)
+			nameSign.Size = UDim2.fromOffset(math.min(324, room), 70)
+			title.Position += UDim2.fromOffset(0, 6)
+			subtitle.Position += UDim2.fromOffset(0, 5)
+		end
 		backdrop.BackgroundTransparency = 0.92 + 0.08 * factor
 
 		local scale = math.clamp(0.58 + (height - 310) * 0.0016, 0.5, 1)
 		local stripTop = math.round(46 + (STRIP_TOP - 46) * factor)
 		local shelfH = stripTop + math.ceil(STRIP_HEIGHT * scale) + 4
 		local bottom = math.round(6 + 4 * factor)
-		shelf.Size = UDim2.new(1, -2 * margin, 0, shelfH)
+		-- Boards with thick beams where there is room, thin plates on phones.
+		local cell = Screen.cell()
+		local roomy = cell == 3 and not inline
+		local reach = if roomy then 8 * cell else cell
+		local gutter = math.max(margin, reach + (if roomy then 2 else 4))
+		local canopy = 0
+		if cell > 0 then
+			Screen.dress(shelf, if roomy then "board" else "plate", { deco = 0, seed = 3, small = roomy })
+			Screen.dress(panel, if roomy then "board" else "plate", { deco = 0, seed = 8 })
+			bottom = reach + (if roomy then 3 else 4)
+			canopy = if roomy then 30 else 14
+			awning.Position = UDim2.new(0.5, 0, 0, -canopy)
+			awning.Size = UDim2.new(1, if roomy then 2 * reach - 12 else 0, 0, 9 * cell)
+			shelfH += if roomy then 4 else 8
+			stripTop += if roomy then 0 else 6
+			tabs.Position = UDim2.fromOffset(if roomy then 14 else 10, if roomy then 2 else 6)
+			tabs.Size = UDim2.new(1, if roomy then -28 else -20, 0, 52)
+		end
+		shelf.Size = UDim2.new(1, -2 * gutter, 0, shelfH)
 		shelf.Position = UDim2.new(0.5, 0, 1, -bottom)
 		stripScale.Scale = scale
-		stripSlot.Position = UDim2.fromOffset(60, stripTop)
-		stripSlot.Size = UDim2.fromOffset(math.max(1, width - 2 * margin - 120) / scale, STRIP_HEIGHT)
+		local arrowX = if roomy then 16 elseif cell > 0 then 10 else 8
+		stripSlot.Position = UDim2.fromOffset(arrowX + 52, stripTop)
+		stripSlot.Size =
+			UDim2.fromOffset(math.max(1, width - 2 * gutter - 2 * arrowX - 104) / scale, STRIP_HEIGHT)
 		for side, arrow in arrows do
 			arrow.Position = UDim2.new(
 				if side < 0 then 0 else 1,
-				-side * 8,
+				-side * arrowX,
 				0,
 				stripTop + (CardArt.CROWN_ROOM + CARD_HEIGHT / 2) * scale
 			)
 			arrow.Size = UDim2.fromOffset(44, math.max(44, math.floor(88 * scale)))
 		end
-		stageTop = if inline then 2 else 64
+		stageTop = if inline then 2 + cell elseif cell > 0 then 80 else 64
 		stageInset = margin
 		local panelW = math.clamp(math.round(width * (0.44 - 0.1 * factor)), 248, 320)
-		local bodyH = math.max(1, height - stageTop - bottom - shelfH - margin)
-		panel.Position = UDim2.new(1, -margin - panelW, 0, stageTop)
-		panel.Size = UDim2.fromOffset(panelW, bodyH)
-		fitPanel(panelW, bodyH)
-		normalStageSize = Vector2.new(width - panelW - 3 * margin, bodyH)
+		local bodyH =
+			math.max(1, height - stageTop - bottom - shelfH - (if cell > 0 then canopy + 4 else margin))
+		-- The details board starts beside the name sign, just under the feather count.
+		local panelTop = if roomy then stageTop + 2 else stageTop
+		local panelH = if roomy then stageTop + bodyH - panelTop - reach else bodyH
+		panel.Position = UDim2.new(1, -gutter - panelW, 0, panelTop)
+		panel.Size = UDim2.fromOffset(panelW, panelH)
+		fitPanel(panelW, panelH)
+		normalStageSize = Vector2.new(width - panelW - 2 * margin - gutter - reach, bodyH)
 		bounds = Vector2.new(width, height)
 		controls.Position = UDim2.new(0.5, 0, 1, -4)
-		controls.Size = UDim2.fromOffset(math.min(if inline then 148 else 186, normalStageSize.X - 8), 44)
+		controlWidth = if inline then 70 else 89
+		placeControls()
 		placeStage()
 	end
 	Shop.resize = layout
@@ -1374,9 +1519,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 			for _, gradient in shelfGradients do
 				gradient.Offset = offset
 			end
-			if not (emoteModel and Screen.reduceMotion) then
-				stageClock += dt
-			end
+			stageClock += dt
 			-- Glide the stage between the normal Shop layout and the full-width ascent stage.
 			local focusTarget = if focused then 1 else 0
 			if focusBlend ~= focusTarget then
@@ -1387,13 +1530,29 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 			end
 			local stageSize = stage.AbsoluteSize
 			if stageMascot then
-				local def = selected and Catalog.mascot(selected.id)
-				local rank = if def then Catalog.rank(def.rarity) else 1
+				local def = Catalog.mascot(stagePet)
+				local rank = Catalog.rank(def.rarity)
+				if selected and selected.kind == "Skin" then
+					-- A stand-in for the answer clock, so a fuse can be seen burning.
+					stageMascot.clock(math.clamp(1.15 - stageClock % 8 / 7, 0, 1))
+				end
+				if stageMode == "pop" and stageClock >= popEndsAt then
+					if popAgain then
+						popBalloon()
+					elseif stageClock >= popEndsAt + POP_REST then
+						returnBalloons()
+						stageMode = "idle"
+						paintToggle()
+					end
+				end
 				-- Reduce Motion still shows the static climb pose; only the moving wind streaks stop.
 				local climbing = stageMode == "climb"
 				local sequence = selected ~= nil and ASCENT_PREVIEW[selected.id] == true
 				local age: number?, alpha: number? = nil, nil
-				local duration = if Screen.reduceMotion then STILL_SECONDS else JET_STREAM_SECONDS
+				local windup: number? = nil -- negative seconds: the wind-up a round plays before it takes off
+				local duration = if Screen.reduceMotion
+					then STILL_SECONDS
+					else PrimeClimb.SECONDS[PREVIEW_TRIPS]
 				if sequence then
 					local startsAt = ascentAt
 					if startsAt and stageClock - startsAt >= duration then
@@ -1410,7 +1569,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 						alpha = flightAlpha(age :: number, duration)
 						if not ascentLaunched then
 							ascentLaunched = true
-							stageMascot.setCount(3, false, JET_STREAM_LEVEL)
+							stageMascot.setCount(3, false, PREVIEW_LEVEL)
 						end
 					elseif not startsAt and climbing then
 						-- A run cut short by closing the Shop: show the toggle at rest.
@@ -1418,6 +1577,9 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 						paintToggle()
 					end
 					climbing = age ~= nil
+					if startsAt and not age and stageClock > startsAt - Config.CenterGlideSeconds then
+						windup = stageClock - startsAt
+					end
 				elseif climbing and not Screen.reduceMotion and stageClock >= nextStageLaunch then
 					stageMascot.setCount(3, false, 4)
 					nextStageLaunch = stageClock + 3.2
@@ -1426,7 +1588,9 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 				-- the stage's centre line (the screen centre in stage mode) carries it horizontally.
 				local scale, pivot = Mascot.fitShowcase(
 					stageMascot.showcaseBounds(climbing),
-					if sequence and normalStageSize.X > 0 then normalStageSize else stageSize
+					if sequence and normalStageSize.X > 0
+						then normalStageSize
+						else stageSize - Vector2.new(0, stackedRoom)
 				)
 				stageMascot.layout(scale)
 				-- Stage mode glides the anchor onto the stage's centre line (X = 0.5 of the screen).
@@ -1439,7 +1603,7 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 						stageClock,
 						pivot.Y + stageTopShift,
 						nil,
-						age,
+						age or windup,
 						alpha,
 						duration
 					)
@@ -1463,14 +1627,6 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 					)
 				else
 					sky.stop()
-				end
-				if sequence then
-					-- Dense Jet Stream clouds slide down behind the mascot and are fully faded by touchdown.
-					stageClouds(
-						dt,
-						if age and not Screen.reduceMotion then JET_STREAM_LEVEL else 0,
-						if age then rushEnvelope(age, duration) else 0
-					)
 				end
 				local streakCount = if climbing
 						and not Screen.reduceMotion
@@ -1499,36 +1655,39 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 							else 0.55 + hash(i, 7) * 0.3
 					end
 				end
-			elseif emoteModel and emoteDef then
-				if Screen.reduceMotion then
-					if not emoteInStaticPose then
-						emoteModel.holder.Position = UDim2.fromOffset(0, 0)
-						emoteModel.holder.Rotation = 0
-						emoteModel.animate(0, "idle")
-						if emoteTick then
-							emoteTick(0.3)
-						end
-						emoteInStaticPose = true
+			elseif act then
+				local now = act
+				if stageClock >= now.startsAt then
+					-- Reduce Motion shows one still moment, without gaps.
+					now.startsAt = stageClock + now.seconds + (if Screen.reduceMotion then 0 else EMOTE_REST)
+					local score = Config.EmoteScores[math.random(#Config.EmoteScores)]
+					now.pet.emote(now.id, { score = score, rival = now.target, side = 1 })
+					if now.target then
+						now.target.struck(now.id, { side = 1 })
 					end
-					sky.update(dt)
-					return
+					-- It repeats without its sound, which may ring out over the next start.
+					if now.loud then
+						now.loud = false
+						Sounds.hushEmote()
+						Sounds.emote(now.id, true)
+					end
 				end
-				emoteInStaticPose = false
-				local duration = emoteDef.duration
-				local t = stageClock
-				local playing = t < duration + 0.6
-				local dx, dy, rotation = 0, 0, 0
-				if playing then
-					dx, dy, rotation = Emotes.pose(emoteDef.motion, t, duration)
-				end
-				emoteModel.holder.Position = UDim2.fromOffset(dx, dy)
-				emoteModel.holder.Rotation = rotation
-				emoteModel.animate(dt, if t < duration then "cheer" else "idle")
-				if emoteTick then
-					emoteTick(t)
-				end
-				if t > duration + 1.6 then
-					stageClock = 0 -- loop the preview
+				local own = now.pet.showcaseBounds(false)
+				local other = if now.target then now.target.showcaseBounds(false) else nil
+				local top = if other then math.min(own.Min.Y, other.Min.Y) else own.Min.Y
+				local low = if other then math.max(own.Max.Y, other.Max.Y) else own.Max.Y
+				local width = own.Width + (if other then other.Width + EMOTE_BETWEEN else 0)
+				local whole =
+					Rect.new(-width / 2 - EMOTE_BESIDE, top - EMOTE_ABOVE, width / 2 + EMOTE_BESIDE, low)
+				local scale, pivot = Mascot.fitShowcase(whole, stageSize)
+				local x = pivot.X - (width / 2 + own.Min.X) * scale
+				now.pet.layout(scale)
+				now.pet.perch(x, 0)
+				now.pet.update(0, dt, stageClock, pivot.Y, false)
+				if now.target and other then
+					now.target.layout(scale)
+					now.target.perch(pivot.X + (width / 2 - other.Max.X) * scale, 0)
+					now.target.update(0, dt, stageClock, pivot.Y, false)
 				end
 			end
 			sky.update(dt)
@@ -1538,11 +1697,14 @@ end
 
 Shop.resize = function(_metrics: Screen.Metrics) end
 Shop.currentAction = nil :: (() -> ())?
-Shop.select = function(_item: Item) end
+Shop.select = function(_item: Item, _heard: boolean?) end
 Shop.renderShelf = function(_preserveSelection: boolean?) end
 Shop.setRunning = function(_on: boolean) end
+Shop.narrow = function(_only: boolean) end
 
-function Shop.open(section: string?, context: { roomId: number, promptId: string }?)
+-- only: just this section, without the other tabs.
+function Shop.open(section: string?, context: { roomId: number, promptId: string }?, only: boolean?)
+	Shop.narrow(only == true)
 	filter = SECTION_TO_FILTER[section or "Mascots"] or "ALL"
 	round = context
 	holder.Visible = true
@@ -1569,10 +1731,54 @@ function Shop.close()
 	Shop.setRunning(false)
 end
 
+-- What the player last pressed for, until the profile shows it.
+local function answered(before: { [string]: any }?, p: { [string]: any })
+	local want = asked
+	if not want or not before then
+		return
+	end
+	if os.clock() - want.at > 180 then
+		asked = nil
+		return
+	end
+	local kind, id = want.kind, want.id
+	if kind == "Boost" then
+		local function count(from: { [string]: any }): number
+			return ((from.tokens or {})[id] or 0) + (if (from.passes or {})[id] then 1 else 0)
+		end
+		if count(p) > count(before) then
+			asked = nil
+			Sounds.play("ui_robux_grant")
+		end
+		return
+	end
+	local list = OWNERSHIP_KEYS[kind]
+	local function has(from: { [string]: any }): boolean
+		return table.find(from[list] or {}, id) ~= nil
+	end
+	local worn = `equipped{kind}`
+	if has(p) and not has(before) then
+		asked = nil
+		local def = if kind == "Mascot" then Catalog.mascot(id) else nil
+		Sounds.play(if def and def.vip then "ui_robux_grant" else "ui_buy")
+	elseif kind == "Emote" then
+		local on = table.find(p.emoteBar or {}, id) ~= nil
+		if on ~= (table.find(before.emoteBar or {}, id) ~= nil) then
+			asked = nil
+			Sounds.play("ui_equip")
+		end
+	elseif p[worn] == id and before[worn] ~= id then
+		asked = nil
+		if kind ~= "Mascot" or not Sounds.voice(id) then
+			Sounds.play("ui_equip")
+		end
+	end
+end
+
 function Shop.refresh(p: { [string]: any })
 	local previousProfile = profile
+	answered(previousProfile, p)
 	profile = p
-	Preview.emoteMascot = p.equippedMascot or "Capybara"
 	if holder and holder.Visible then
 		if filter == "OWNED" and ownershipChanged(previousProfile, p) then
 			Shop.renderShelf(true)

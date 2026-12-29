@@ -1,60 +1,340 @@
 --!strict
--- Noillirk sounds are created once and reused.
+-- Noillirk sounds, on the player's own device only. SoundList holds each sound's loudness and asset id; every sound is
+-- created once and reused.
 
+local ContentProvider = game:GetService("ContentProvider")
+local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
+local List = require(script.Parent.SoundList)
 
-type Spec = { id: string, volume: number?, speed: number? }
-local IDS: { [string]: Spec } = {
+-- Roblox's built-in sounds, for a cue whose own file has no asset id yet.
+type Old = { id: string, volume: number?, speed: number? }
+local OLD: { [string]: Old } = {
 	click = { id = "rbxasset://sounds/button.wav" },
 	tick = { id = "rbxasset://sounds/button.wav" },
 	submit = { id = "rbxasset://sounds/electronicpingshort.wav" },
 	pop = { id = "rbxasset://sounds/snap.mp3" },
-	whoosh = { id = "rbxasset://sounds/swoosh.wav" },
-	-- True Noillirk celebration: a brighter, louder ping than the submit chime.
 	sting = { id = "rbxasset://sounds/electronicpingshort.wav", volume = 0.8, speed = 1.5 },
-	-- Shop shelf cards: a short, high 16-bit ding.
 	chime = { id = "rbxasset://sounds/electronicpingshort.wav", volume = 0.35, speed = 2.2 },
+}
+local LOCAL = "rbxasset://sounds/noillirk/"
+local BED_FADE = 2 -- s for one zone's background to give way to the next
+local OVERLAP = 1.5 -- s a big moment keeps smaller ones quiet
+-- Pets whose file is not simply their id.
+local VOICES = {
+	SkyFrog = "mascot_pond_frog",
+	Snail = "mascot_garden_snail",
+	Balloon = "mascot_sad_balloon",
+	TungTungSahur = "mascot_tung_tung_drum",
 }
 
 local folder = Instance.new("Folder")
 folder.Name = "NoillirkSounds"
 folder.Parent = SoundService
 
-local sounds: { [string]: Sound } = {}
-for name, spec in IDS do
-	local sound = Instance.new("Sound")
-	sound.Name = name
-	sound.SoundId = spec.id
-	sound.Volume = spec.volume or 0.5
-	sound.PlaybackSpeed = spec.speed or 1
-	sound.Parent = folder
-	sounds[name] = sound
+local Sounds = {}
+local level = 1
+local copies = false -- Studio has the local files
+type Voice = { sound: Sound, volume: number, speed: number, gain: number }
+local made: { [string]: Voice } = {}
+type Loop = { name: string, gain: number, goal: number, rate: number }
+local loops: { [string]: Loop } = {}
+local bed: string? = nil
+local stepping: RBXScriptConnection? = nil
+local pending: { cue: string, plain: boolean }? = nil
+local big = { rank = 0, at = -math.huge, name = "" }
+
+local watching = false
+local silent = false
+local spotted: { [string]: boolean } = {}
+
+-- "HotAirBalloon" to "hot_air_balloon".
+local function snake(id: string): string
+	return (id:gsub("(%l)(%u)", "%1_%2")):lower()
 end
 
-local Sounds = {}
-local enabled = true
+local function source(name: string): string?
+	local cue = List[name]
+	if not cue then
+		return nil
+	end
+	local file = cue.as or name
+	local from = List[file]
+	if from.id and from.id ~= 0 then
+		return `rbxassetid://{from.id}`
+	end
+	return if copies then `{LOCAL}{file}.{if from.ogg then "ogg" else "mp3"}` else nil
+end
 
-function Sounds.setEnabled(value: boolean)
-	enabled = value
-	if not enabled then
-		for _, sound in sounds do
-			sound:Stop()
+local function create(name: string, id: string, volume: number, speed: number): Voice
+	local sound = Instance.new("Sound")
+	sound.Name = name
+	sound.SoundId = id
+	sound.Volume = volume * level
+	sound.PlaybackSpeed = speed
+	sound.Parent = folder
+	local voice = { sound = sound, volume = volume, speed = speed, gain = 1 }
+	made[name] = voice
+	return voice
+end
+
+local function get(name: string): Voice?
+	if made[name] then
+		return made[name]
+	end
+	local cue, id = List[name], source(name)
+	if id then
+		return create(name, id, cue.volume, cue.speed or 1)
+	end
+	local key = if cue then cue.old else name
+	local old = key and OLD[key]
+	if not key or not old then
+		return nil
+	end
+	return made[key] or create(key, old.id, old.volume or 0.5, old.speed or 1)
+end
+
+-- Loads the short sounds ahead of their first use. Pets' voices and zone backgrounds wait until they are needed.
+local function warm()
+	for name, cue in List do
+		if not name:find("^mascot_") and not name:find("^biome_") and not cue.as then
+			get(name)
 		end
 	end
 end
 
-function Sounds.play(name: string)
-	local sound = sounds[name]
-	if sound and enabled then
-		sound:Play()
+if RunService:IsStudio() and List.ui_click.id == 0 then
+	task.spawn(function()
+		local probe = Instance.new("Sound")
+		probe.SoundId = LOCAL .. "ui_click.mp3"
+		ContentProvider:PreloadAsync({ probe }, function(_, status)
+			copies = status == Enum.AssetFetchStatus.Success
+		end)
+		probe:Destroy()
+		if copies then
+			for _, voice in made do
+				voice.sound:Destroy()
+			end
+			table.clear(made)
+		end
+		warm()
+	end)
+else
+	warm()
+end
+
+-- Ends a loop. The long zone backgrounds give their memory back too.
+local function silence(name: string)
+	local voice = made[name]
+	if not voice then
+		return
+	end
+	if name:find("^biome_") then
+		made[name] = nil
+		voice.sound:Destroy()
+	elseif voice.sound.Looped then
+		voice.sound.Looped = false
+		voice.sound:Stop()
+	end
+end
+
+local function step(dt: number)
+	local live = false
+	for key, loop in loops do
+		loop.gain = if loop.gain < loop.goal
+			then math.min(loop.goal, loop.gain + dt * loop.rate)
+			else math.max(loop.goal, loop.gain - dt * loop.rate)
+		if loop.gain <= 0 and loop.goal <= 0 then
+			loops[key] = nil
+			silence(loop.name)
+			continue
+		end
+		live = true
+		if level <= 0 then
+			silence(loop.name)
+			continue
+		end
+		local voice = get(loop.name)
+		if voice then
+			voice.gain = loop.gain
+			voice.sound.Volume = voice.volume * voice.gain * level
+			if not voice.sound.Looped then
+				voice.sound.Looped = true
+				voice.sound:Play()
+			end
+		end
+	end
+	if not live and stepping then
+		stepping:Disconnect()
+		stepping = nil
+	end
+end
+
+-- Runs a looping sound at `gain` (0 to 1), getting there in `fade` seconds; 0 fades it out and stops it.
+function Sounds.loop(name: string, gain: number, fade: number?)
+	local loop = loops[name]
+	if not loop then
+		if gain <= 0 then
+			return
+		end
+		loop = { name = name, gain = 0, goal = 0, rate = 1 }
+		loops[name] = loop
+	end
+	loop.goal = gain
+	loop.rate = 1 / math.max(fade or 0.15, 0.01)
+	if not stepping then
+		stepping = RunService.Heartbeat:Connect(step)
+	end
+end
+
+-- The quiet background of the zone the player is in.
+function Sounds.bed(name: string?)
+	if bed == name then
+		return
+	end
+	if bed then
+		Sounds.loop(bed, 0, BED_FADE)
+	end
+	bed = name
+	if name then
+		Sounds.loop(name, 1, BED_FADE)
+	end
+end
+
+-- 0 to 1.
+function Sounds.volume(value: number)
+	level = value
+	for _, voice in made do
+		voice.sound.Volume = voice.volume * voice.gain * value
+		if value == 0 and not voice.sound.Looped then
+			voice.sound:Stop()
+		end
+	end
+end
+
+-- gain: of the cue's own loudness. Plays in place of the click of the button that caused it.
+function Sounds.play(name: string, gain: number?)
+	pending = nil
+	local cue = List[name]
+	local rank = if cue then cue.rank or 0 else 0
+	if rank > 0 then
+		local before = made[big.name]
+		if before and before.sound.IsPlaying and big.name ~= name then
+			if big.rank > rank and os.clock() - big.at < OVERLAP then
+				return
+			end
+			before.sound:Stop()
+		end
+		big.rank, big.at, big.name = rank, os.clock(), name
+	end
+	local voice = if level > 0 then get(name) else nil
+	if voice then
+		voice.gain = gain or 1
+		voice.sound.Volume = voice.volume * voice.gain * level
+		voice.sound.TimePosition = if cue then cue.from or 0 else 0
+		voice.sound:Play()
+	end
+end
+
+-- A button press. Its sound waits until the button's own action has run, which may name a better one.
+function Sounds.press(cue: string?)
+	local press = { cue = cue or "ui_click", plain = cue == nil }
+	pending = press
+	task.defer(function()
+		if pending == press then
+			Sounds.play(press.cue)
+		end
+	end)
+end
+
+-- What a plain button turned out to do, such as open a window. Nothing outside a press.
+function Sounds.instead(cue: string)
+	if pending and pending.plain then
+		pending.cue = cue
+	end
+end
+
+-- The voice of a pet; false when it has none.
+function Sounds.voice(id: string): boolean
+	local name = (VOICES :: { [string]: string })[id] or `mascot_{snake(id)}`
+	if not List[name] or not source(name) then
+		return false
+	end
+	Sounds.play(name)
+	return true
+end
+
+-- Rare sights sound once per question, and only during a climb. A quiet climb (Noillirk Prime) has neither
+-- sights nor milestone bells.
+function Sounds.turn(climbing: boolean, quiet: boolean?)
+	table.clear(spotted)
+	silent = quiet == true
+	watching = climbing and not silent
+end
+
+function Sounds.bell()
+	if not silent then
+		Sounds.play("milestone_bell")
+	end
+end
+
+function Sounds.spot(name: string)
+	if watching and not spotted[name] then
+		spotted[name] = true
+		Sounds.play(name)
+	end
+end
+
+-- An emote's own sound, on the beats of what happens in it; other players' are softer. `wait`: s before it starts.
+local told = 0
+local telling: string? = nil
+-- Set by the client: how long the music steps back for an emote.
+Sounds.overMusic = function(_seconds: number) end
+function Sounds.emote(id: string, mine: boolean, wait: number?)
+	local name = `emote_{snake(id)}`
+	local cue = List[name]
+	if not cue then
+		return
+	end
+	told += 1
+	telling = name
+	local turn = told
+	local function sound()
+		Sounds.play(name, if mine then 1 else 0.5)
+		local voice = made[name]
+		if voice and level > 0 then
+			local long = voice.sound.TimeLength - (cue.from or 0)
+			Sounds.overMusic(if long > 0 then long else 1.5)
+		end
+	end
+	for _, at in cue.at or { 0 } do
+		local after = at + (wait or 0)
+		if after <= 0 then
+			sound()
+		else
+			task.delay(after, function()
+				if told == turn then
+					sound()
+				end
+			end)
+		end
+	end
+end
+-- Leaves out the rest of the last emote's sound.
+function Sounds.hushEmote()
+	told += 1
+	if telling then
+		Sounds.stop(telling)
+		telling = nil
+		Sounds.overMusic(0)
 	end
 end
 
 -- Silences a cue that is still ringing (for example when the player leaves mid-ascent).
 function Sounds.stop(name: string)
-	local sound = sounds[name]
-	if sound then
-		sound:Stop()
+	local voice = made[name]
+	if voice then
+		voice.sound:Stop()
 	end
 end
 

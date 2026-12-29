@@ -12,12 +12,18 @@ local ShopService = require(script.ShopService)
 local MonetizationService = require(script.MonetizationService)
 local EmoteService = require(script.EmoteService)
 local RankedService = require(script.RankedService)
+local TradeService = require(script.TradeService)
+local RewardService = require(script.RewardService)
+local TopService = require(script.TopService)
 
--- Token bucket per player shared by every client -> server remote, except Leave, which has its own
--- bucket so spamming guesses or settings can never block a player from exiting a run.
+-- Token bucket per player shared by every client -> server remote, except Leave, Trade, Rewards and Tops,
+-- which have their own so spamming guesses or settings can never block a player from exiting a run or a trade.
 type Bucket = { tokens: number, at: number }
 local buckets: { [Player]: Bucket } = {}
 local leaveBuckets: { [Player]: Bucket } = {}
+local tradeBuckets: { [Player]: Bucket } = {}
+local rewardBuckets: { [Player]: Bucket } = {}
+local topBuckets: { [Player]: Bucket } = {}
 local function allow(player: Player, pool: { [Player]: Bucket }?): boolean
 	local store = pool or buckets
 	local t = os.clock()
@@ -34,10 +40,18 @@ end
 Players.PlayerRemoving:Connect(function(player)
 	buckets[player] = nil
 	leaveBuckets[player] = nil
+	tradeBuckets[player] = nil
+	rewardBuckets[player] = nil
+	topBuckets[player] = nil
 end)
 
 local function on(name: string, handler: (Player, ...any) -> ())
-	local pool = if name == "Leave" then leaveBuckets else nil
+	local pool = if name == "Leave"
+		then leaveBuckets
+		elseif name == "Trade" then tradeBuckets
+		elseif name == "Rewards" then rewardBuckets
+		elseif name == "Tops" then topBuckets
+		else nil
 	Remotes[name].OnServerEvent:Connect(function(player, ...)
 		if allow(player, pool) then
 			handler(player, ...)
@@ -66,11 +80,25 @@ on("Emote", EmoteService.play)
 on("Product", MonetizationService.request)
 on("Redeem", RoundService.redeem)
 on("Ranked", RankedService.request)
+on("Hatch", DataService.hatch)
+on("Trade", TradeService.request)
+on("Rewards", RewardService.request)
+on("Tops", TopService.request)
 redeem.Parent = Remotes.Product.Parent
 
 RoundService.start()
 RankedService.start(RoundService.busy, RoundService.startRanked)
 DataService.onLoad = RoundService.refreshHome
-DataService.onRemoving = RoundService.playerRemoving
+DataService.onRemoving = function(player)
+	TradeService.playerRemoving(player)
+	RewardService.playerRemoving(player)
+	RoundService.playerRemoving(player)
+	TopService.playerRemoving(player)
+end
 DataService.start()
 MonetizationService.start()
+RewardService.start()
+TopService.start()
+TradeService.start(function(player)
+	return RoundService.busy(player) or RankedService.inQueue(player)
+end)

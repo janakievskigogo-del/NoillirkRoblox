@@ -12,6 +12,7 @@
 local GuiService = game:GetService("GuiService")
 
 local Art = require(script.Parent.Art)
+local Sounds = require(script.Parent.Parent.Sounds)
 local Bands = require(script.Parent.Bands)
 
 export type Update = (dt: number, altitude: number, pixels: number, center: number, reduced: boolean) -> ()
@@ -117,6 +118,7 @@ function Planes.create(parent: Frame): Update
 				if not plane.active then
 					local zoom = rng:NextNumber(0.9, 1.3)
 					plane.active = true
+					Sounds.spot("spot_airliner")
 					plane.zoom.Scale = zoom
 					plane.dir = if rng:NextNumber() < 0.5 then 1 else -1
 					-- In from just off the screen edge, nose first.

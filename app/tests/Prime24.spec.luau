@@ -61,7 +61,6 @@ end
 local Pixel = load(node("src/client/Mascots/Pixel"))
 local Kit = load(node("src/client/Spectacles/Kit"))
 local Mascot = load(node("src/client/Mascot"))
-local Emotes = load(node("src/client/Emotes"))
 local build = load(node("src/client/Mascots/NoillirkPrime"))
 local dt = 1 / 60
 
@@ -73,6 +72,42 @@ local function rig()
 	local flight = { phase = 0, power = 1, lift = 0, prep = 0, brake = 0, bob = 0, launch = nil :: number? }
 	Pixel.setFlight(stage, flight)
 	return stage, model, animate, flight
+end
+
+-- Studio refuses a gradient with more than twenty keys, which lune does not. A strip that shows something must also keep
+-- its place and size from one paint to the next, since the engine can draw its new colours a frame late.
+local function watchBody(model: Frame): () -> ()
+	local art = model:FindFirstChild("BodyArt") :: Frame
+	local last: { [Frame]: { shown: boolean, position: any, size: any } } = {}
+	return function()
+		for _, strip in art:GetChildren() do
+			local gradient = strip:FindFirstChildOfClass("UIGradient") :: UIGradient
+			local colors, opacity = gradient.Color.Keypoints, gradient.Transparency.Keypoints
+			assert(#colors <= 20 and #opacity <= 20, "A body strip fits the gradient's twenty keys")
+			local shown = #opacity > 2 or opacity[1].Value == 0
+			local before = last[strip :: Frame]
+			if before then
+				assert(before.size == (strip :: Frame).Size, "A body strip never resizes")
+				assert(
+					not before.shown or before.position == (strip :: Frame).Position,
+					"A resting body strip clears before it moves"
+				)
+			end
+			last[strip :: Frame] =
+				{ shown = shown, position = (strip :: Frame).Position, size = (strip :: Frame).Size }
+		end
+	end
+end
+do
+	local stage, model, animate = rig()
+	Pixel.setFlight(stage, nil)
+	local check = watchBody(model)
+	check()
+	for _ = 1, 240 do
+		animate(1 / 30, "idle")
+		check()
+	end
+	stage:Destroy()
 end
 
 local stage, model, animate, flight = rig()
@@ -208,7 +243,7 @@ assert(turns >= 3 and checked >= 60, "Both directions and multiple drift reversa
 
 assert((gameplayFluke() - idleFluke()).Magnitude <= 1, "Touchdown recoils to the idle coil")
 mascot.setCount(2, true, 0)
-assert(#cues == 1 and cues[1] == "pop", "A failed answer still plays the pop")
+assert(#cues == 1 and cues[1] == "balloon_pop", "A failed answer still plays the pop")
 idleStage:Destroy()
 mascot.destroy()
 host:Destroy()
@@ -225,11 +260,8 @@ spinFlight.lift = 0.35
 for _ = 1, 17 do
 	animateSpin(dt, "climb")
 end
-local wow = Emotes.get("Wow")
-local wrapFrame = math.ceil(wow.duration * 0.6 / dt)
-local _, _, before = Emotes.pose(wow.motion, (wrapFrame - 1) * dt, wow.duration)
-local _, _, after = Emotes.pose(wow.motion, wrapFrame * dt, wow.duration)
-assert(before > 350 and after == 0, "The Wow test crosses the end of a full spin")
+-- The end of a full spin: the turn jumps from almost all the way round back to none.
+local before, after = 354, 0
 spinBody.Rotation = before
 animateSpin(dt, "climb")
 local torsoBefore, flukeBefore = torso.Rotation, fluke()

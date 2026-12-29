@@ -1,0 +1,21 @@
+// node src/build.js -> ../index.html. The lobby preview's page with calm.js and topbar.js added; the rest is shared.
+const fs=require('fs'),p=require('path'),at=(...a)=>p.join(__dirname,...a);
+let s=fs.readFileSync(at('../../lobby_preview/index.html'),'utf8');
+const swap=(a,b)=>{if(s.split(a).length!==2)throw Error('found '+(s.split(a).length-1)+'x: '+a);s=s.replace(a,()=>b)};
+const cut=(a,b,n)=>{const i=s.indexOf(a),j=s.indexOf(b,i);if(i<0||j<0)throw Error('cut '+a);s=s.slice(0,i)+n(s.slice(i,j))+s.slice(j)};
+swap('<title>Noillirk lobby and ranks preview','<title>Noillirk lobby after your drawing');
+swap("const btn=(k,x,y,w,h,kind","const btnWood=(k,x,y,w,h,kind");
+swap("const S={view:q.get('view')||'lobby'","const S={look:'flat',plan:q.get('plan')||'new',stand:q.get('stand')||'pets',more:q.get('more')||'no',dev:q.get('dev')||'pc',view:q.get('view')||'lobby'");
+swap("phone:q.get('phone')==='1'","phone:(q.get('dev')||'pc')!=='pc'");
+swap('function lay(){return S.phone?','function lay(){return S.plan===\'new\'?lay2():S.phone?');
+swap('function lobby(){','function lobby(){if(S.plan===\'new\')return lobby2();');
+swap("function windowFrame(w,h,title){const L=lay(),","function windowFrame(w,h,title){const L=lay();w=Math.min(w,L.w-14);if(L.win)h=Math.min(h,L.h-L.win-5);const ");
+swap('y=Math.round((L.h-h)/2+(S.phone?10:18)),m=px===3','y=L.win||Math.round((L.h-h)/2+(S.phone?10:18)),m=px===3');
+swap('const VIEWS={',fs.readFileSync(at('calm.js'),'utf8')+'\n'+fs.readFileSync(at('topbar.js'),'utf8')+'\nconst VIEWS={setup(){lobby();setup();topRow()},');
+swap('settings(){lobby();settings()}',"settings(){lobby();settings();topRow()}");
+swap('hit(\'begin\',X,Y+45*s,298*s,44*s,()=>{})',"hit('begin',X,Y+45*s,298*s,44*s,()=>set('setup'))");
+swap('<div class="g"><button id="phone" aria-pressed="false">Phone size</button>','<div class="g" id="plans"><span>Layout</span></div><div class="g" id="stands"><span>Shop and Market</span></div><div class="g" id="mores"><span>Later</span></div><div class="g" id="devs"><span>Screen</span></div><div class="g"><button id="phone" hidden></button>');
+cut("for(const[v,l]of[['lobby','Lobby']",'\nRANKS.forEach',()=>"for(const[v,l]of[['lobby','Lobby'],['setup','Solo climb'],['settings','Settings']])add('views',l,v,()=>{if(v!=='lobby')S.fresh=false;set(v)});\nfor(const[v,l]of[['now','Now'],['new','New']])add('plans',l,v,()=>{S.plan=v;if(v==='now'&&S.dev==='tall')S.dev='pc',S.phone=false;sync()});\nfor(const[v,l]of[['no','Two buttons'],['yes','With more buttons']])add('mores',l,v,()=>{S.more=v;S.plan='new';S.view='lobby';sync()});\nfor(const[v,l]of[['pets','1  Peeking pets'],['tiles','2  Simple squares'],['clouds','3  Clouds']])add('stands',l,v,()=>{S.stand=v;S.plan='new';S.view='lobby';sync()});\nfor(const[v,l]of[['pc','Computer'],['phone','Phone sideways'],['tall','Phone upright']])add('devs',l,v,()=>{S.dev=v;S.phone=v!=='pc';if(v==='tall')S.plan='new';sync()});");
+swap('function sync(){',"function sync(){for(const[i,k]of[['plans','plan'],['stands','stand'],['mores','more'],['devs','dev']])for(const b of $(i).querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===S[k]);");
+for(const m of s.matchAll(/<script>([\s\S]*?)<\/script>/g))new(require('vm').Script)(m[1]);
+fs.writeFileSync(at('../index.html'),s);console.log('ok',s.length);

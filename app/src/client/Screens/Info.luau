@@ -60,7 +60,8 @@ local tierArt: { { pixels: { string }, color: Color3 } } = {
 
 function Info.open(parent: Instance, close: () -> ()): Frame
 	local modal, body = Screen.modal(parent, "HOW TO PLAY", nil)
-	local scroll = Screen.scroll(body, UDim2.new(1, 0, 1, -52))
+	Screen.seat(modal, Vector2.new(570, 560))
+	local scroll = Screen.scroll(body, UDim2.new(1, 0, 1, if Screen.skin then -60 else -52))
 	Screen.stack(scroll, 4, 6)
 	for i, rule in
 		{
@@ -71,7 +72,7 @@ function Info.open(parent: Instance, close: () -> ()): Frame
 			"Points give more lift as you climb. Seven Sky High answers earn 700 points. True Noillirk earns twice as many points per answer.",
 			"Daily: the same 7 prompts for everyone, one attempt per UTC day. Leave and come back to resume.",
 			"Classic: 7 prompts (or 10, 15, 20), 25 seconds each, play as often as you like.",
-			"Ranked (PLAY MULTIPLAYER): 1v1, 7 prompts. Win RP to climb from Breeze to True Noillirk.",
+			"Ranked (the board in the lobby): 1v1, 7 prompts. Win RP to climb from Bronze to Ascendant.",
 		}
 	do
 		local row = Screen.row(scroll, 50)
@@ -92,16 +93,16 @@ function Info.open(parent: Instance, close: () -> ()): Frame
 	for i, tier in Scoring.Tiers do
 		local row = Screen.panel(
 			scroll,
-			{ Size = UDim2.new(1, -4, 0, 34), BackgroundColor3 = Theme.SlateRaised },
+			{ Size = UDim2.new(1, -4, 0, 34), BackgroundColor3 = Theme.SlateRaised, Skin = "well" },
 			Theme.PromptEdge
 		)
 		local art = tierArt[i]
-		Toolbar.pixel(row, art.pixels, art.color, UDim2.new(0, 16, 0.5, 0), 2)
+		Toolbar.pixel(row, art.pixels, art.color, UDim2.new(0, 20, 0.5, 0), 2)
 		local rule = RANKS[tier.name]
 		local points = `{tier.points} pts`
 		Screen.label(row, tier.name, {
-			Position = UDim2.fromOffset(30, 0),
-			Size = UDim2.new(0.3, -30, 1, 0),
+			Position = UDim2.fromOffset(34, 0),
+			Size = UDim2.new(0.3, -34, 1, 0),
 			TextXAlignment = Enum.TextXAlignment.Left,
 			MaxTextSize = 15,
 		})
@@ -119,12 +120,19 @@ function Info.open(parent: Instance, close: () -> ()): Frame
 		})
 		Screen.label(row, `up to {Screen.format(classicPeak(tier.points))} m`, {
 			Position = UDim2.fromScale(0.76, 0),
-			Size = UDim2.fromScale(0.23, 1),
+			Size = UDim2.new(0.24, -10, 1, 0),
 			Font = Theme.Mono,
 			MaxTextSize = 12,
 		})
 	end
-	Screen.accent(Screen.button(body, "GOT IT", close, { Position = UDim2.new(0, 0, 1, -44) }), Theme.Gold)
+	Screen.accent(
+		Screen.button(body, "GOT IT", close, {
+			Cue = "ui_modal_close",
+			Position = UDim2.new(0, 8, 1, -46),
+			Size = UDim2.new(1, -16, 0, 44),
+		}),
+		Theme.Gold
+	)
 	return modal
 end
 

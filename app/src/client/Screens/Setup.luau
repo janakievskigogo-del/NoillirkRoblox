@@ -20,8 +20,13 @@ function Setup.open(
 		settings.length = 7 -- solo setup is Classic only; Ranked is a 1v1 in PLAY MULTIPLAYER
 	end
 	local modal, body = Screen.modal(parent, "SOLO CLIMB", nil, Vector2.new(570, 560))
-	local scroll = Screen.scroll(body, UDim2.new(1, 0, 1, -52))
+	Screen.seat(modal, Vector2.new(570, 560))
+	local scroll = Screen.scroll(body, UDim2.new(1, 0, 1, if Screen.skin then -60 else -52))
 	Screen.stack(scroll, 4, 8)
+	local edges = scroll:FindFirstChildOfClass("UIPadding")
+	if edges then
+		edges.PaddingRight = UDim.new(0, 12) -- the scroll bar has its own lane beside the buttons
+	end
 
 	local function choices<T>(
 		label: string,
@@ -40,7 +45,7 @@ function Setup.open(
 			for value, button in buttons do
 				Screen.buttonColors(
 					button,
-					if value == key then Theme.Gold else Theme.SlateRaised,
+					if value == key then Theme.LobbyCyan else Theme.SlateRaised,
 					if value == key then Theme.Ink else Theme.InkOnDark
 				)
 			end
@@ -74,7 +79,7 @@ function Setup.open(
 				row:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
 				layout()
 			else
-				Screen.columns(row, children, 4)
+				Screen.columns(row, children, 8)
 			end
 		end
 		paint(selected)
@@ -127,12 +132,12 @@ function Setup.open(
 
 	local footer = Screen.row(body, 44)
 	footer.Position = UDim2.new(0, 0, 1, -44)
-	local cancel = Screen.button(footer, "CANCEL", close)
+	local cancel = Screen.button(footer, "CANCEL", close, { Cue = "ui_back_close" })
 	local start = Screen.button(footer, "START CLIMB", function()
 		play(settings)
-	end)
-	Screen.accent(start, Theme.Gold)
-	Screen.columns(footer, { cancel, start })
+	end, { Cue = "ui_primary_btn" })
+	Screen.buttonColors(start, Theme.LobbyCoral, Color3.new(1, 1, 1))
+	Screen.columns(footer, { cancel, start }, 10)
 	return modal
 end
 

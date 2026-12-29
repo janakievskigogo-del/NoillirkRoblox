@@ -12,6 +12,23 @@ export type Band = {
 	top: string,
 }
 
+-- The quiet background sound of each zone.
+local BEDS = {
+	Fernhollow = "biome_fernhollow",
+	["Timber Hall"] = "biome_timber_leafcrown",
+	Leafcrown = "biome_timber_leafcrown",
+	["Quilted Vale"] = "biome_quilted_vale",
+	Cloudharbor = "biome_cloudharbor",
+	Frostspire = "biome_frostspire",
+	Stormreach = "biome_stormreach",
+	["Aurora Veil"] = "biome_aurora_veil",
+	["Velvet Deep"] = "biome_velvet_starwake",
+	Starwake = "biome_velvet_starwake",
+	Stratoveil = "biome_stratoveil_deep",
+	["Lunar Reach"] = "biome_stratoveil_deep",
+	["Deep Field"] = "biome_stratoveil_deep",
+}
+
 -- Track pixels = the original hand-tuned band layout (lower bands use more pixels per meter to give
 -- nearby scenery room; each segment starts at the final pixel of its predecessor) PLUS a fixed number
 -- of pixels per point on the shared AltitudeCurve. Every answer therefore scrolls the world by at
@@ -75,6 +92,11 @@ function Bands.index(altitude: number): number
 		end
 	end
 	return 1
+end
+
+-- The background sound at an altitude.
+function Bands.bed(altitude: number): string
+	return BEDS[Bands.list[Bands.index(altitude)].name]
 end
 
 function Bands.altitudeToPixels(altitude: number): number

@@ -8,7 +8,13 @@ roblox.implementProperty("Instance", "Destroying", function()
 	return { Once = function() end }
 end)
 
-local modules: { [string]: any } = { ["src/client/Sounds"] = {} }
+local modules: { [string]: any } = {
+	["src/client/Sounds"] = setmetatable({}, {
+		__index = function()
+			return function() end
+		end,
+	}) :: any,
+}
 local function node(path: string): any
 	return setmetatable({ path = path }, {
 		__index = function(_, key: string)
@@ -108,16 +114,15 @@ end
 
 local host = roblox.Instance.new("Frame")
 local cards = {}
-local function addCard(id: string, mascot: string, emote: string?)
+local function addCard(id: string, mascot: string)
 	local card = roblox.Instance.new("TextButton")
 	card.Size, card.Parent = UDim2.fromOffset(92, 96), host
-	local viewport = Preview.addMascotTile(card, host, mascot, emote)
+	local viewport = Preview.addMascotTile(card, host, mascot)
 	assert(viewport.ClipsDescendants and not viewport.Interactable and not viewport.Active)
-	-- Pet cards are just the portrait and the name; emote cards keep their price line under the art.
-	local top, bottom = 17, 62
-	if not emote then
-		local tile = Preview.PetTile
-		top, bottom = tile.top, tile.top + tile.height
+	-- Pet cards are just the portrait and the name.
+	local tile = Preview.PetTile
+	local top, bottom = tile.top, tile.top + tile.height
+	do
 		-- The portrait sits centred in the backdrop between the 4 px tier line and the nameplate, and the
 		-- name sits centred in the plate. The art box keeps its 58 px height, so pets keep their size.
 		assert(tile.height == 58, id .. " pet portrait keeps its size")
@@ -133,19 +138,16 @@ local function addCard(id: string, mascot: string, emote: string?)
 		viewport.Position.Y.Offset == top and viewport.Position.Y.Offset + viewport.Size.Y.Offset == bottom
 	)
 	local root = assert(viewport:FindFirstChildWhichIsA("Frame"))
-	if emote then
-		local content = assert(root:FindFirstChildWhichIsA("Frame"))
-		assert(#content:GetChildren() > 2, id .. " draws emote props alongside the mascot and scale")
-	end
 	root.AbsolutePosition = Vector2.zero
 	cards[id] = { viewport = viewport, root = root }
 end
 for _, def in Config.Mascots do
 	addCard(def.id, def.id)
 end
-Preview.emoteMascot = "Phoenix"
+-- Emote cards show the emote's own small picture, which has to fit over the name and the price.
 for _, def in Config.Emotes do
-	addCard(`Emote:{def.id}`, Preview.emoteMascot, def.id)
+	local picture = assert(load(node("src/client/EmoteArt")).icon(def.id), def.id .. " has no picture")
+	assert(picture.w <= 34 and picture.h <= 19, def.id .. " picture is too large for its card")
 end
 
 for sample = 0, 2 do
@@ -206,10 +208,10 @@ local function signature(viewport: Instance): string
 	end
 	return table.concat(parts, "\n")
 end
-local function tile(mascot: string, emote: string?, width: number?): Instance
+local function tile(mascot: string, width: number?): Instance
 	local card = roblox.Instance.new("TextButton")
 	card.Size, card.Parent = UDim2.fromOffset(width or 92, 96), host
-	return Preview.addMascotTile(card, host, mascot, emote)
+	return Preview.addMascotTile(card, host, mascot)
 end
 -- A second copy of Preview has no portraits yet, so its tiles are built from scratch.
 modules["src/client/Preview"] = nil
@@ -224,17 +226,12 @@ for _, def in Config.Mascots do
 	local card = roblox.Instance.new("TextButton")
 	card.Size, card.Parent = UDim2.fromOffset(90, 96), host
 	assert(
-		signature(tile(def.id, nil, 90)) == signature(FreshPreview.addMascotTile(card, host, def.id)),
+		signature(tile(def.id, 90)) == signature(FreshPreview.addMascotTile(card, host, def.id)),
 		def.id .. " warmed portrait matches a fresh build"
 	)
 end
-local first = Config.Emotes[1]
-assert(
-	signature(tile(Preview.emoteMascot, first.id)) == signature(cards[`Emote:{first.id}`].viewport),
-	"emote tiles clone their first portrait"
-)
 host:Destroy()
 
 print(
-	`Shop card art fit, sway margins, Reduce Motion and portrait clones verified for {#Config.Mascots} mascots and {#Config.Emotes} Phoenix emotes`
+	`Shop card art fit, sway margins, Reduce Motion and portrait clones verified for {#Config.Mascots} mascots and the pictures of {#Config.Emotes} emotes`
 )

@@ -562,6 +562,20 @@ const MARKERS = [
 		"..NN....NN....",
 		"..nn....nn....",
 	] },
+	// The starter pet, not a roster mascot: one marker for all of its stages (Catalog.isEgg).
+	{ id: "CrackedEgg", pal: { E: "#F6E6C8", e: "#D3AD7F" }, rows: [
+		".....EEE......",
+		"....EEEEEE....",
+		"...EEEEEEEe...",
+		"..EEEEEEEEe...",
+		"..EEEEkEEEee..",
+		".EEEEkEEEEee..",
+		".EEEEEkEEEee..",
+		".EEEEkEEEeee..",
+		".EEEEEEEEeee..",
+		"..EEEEEEeee...",
+		"...EEEeeee....",
+	] },
 ];
 
 function hexRgb(h) {

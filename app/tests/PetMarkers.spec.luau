@@ -27,14 +27,16 @@ for _, mascot in Config.Mascots do
 	ids[mascot.id] = true
 	assert(PetMarkers.markers[mascot.id], `{mascot.id} ({mascot.name}) has its own ruler marker`)
 end
+ids.CrackedEgg = true -- the starter pet: every stage shares one marker
+assert(PetMarkers.markers.CrackedEgg, "The Cracked Egg has its own ruler marker")
 local count = 0
 for id in PetMarkers.markers do
 	count += 1
 	assert(ids[id], `Marker {id} matches a mascot in Config.Mascots`)
 end
 assert(
-	count == #Config.Mascots and count == 39,
-	`39 markers for 39 mascots (got {count} / {#Config.Mascots})`
+	count == #Config.Mascots + 1 and count == 40,
+	`40 markers for 39 mascots and the egg (got {count} / {#Config.Mascots})`
 )
 
 local function paint(id: string): { { string? } }

@@ -10,6 +10,7 @@ local Config = require(Shared.Config)
 local RunSettings = require(Shared.RunSettings)
 local Theme = require(Shared.Theme)
 local Screen = require(script.Parent.Parent.Screen)
+local Sounds = require(script.Parent.Parent.Sounds)
 local Ui = require(script.Parent.Parent.Ui)
 local Toolbar = require(script.Parent.Toolbar)
 local RankedUi = require(script.Parent.RankedUi)
@@ -25,6 +26,7 @@ export type Context = {
 	joinRoom: (number) -> (),
 	shop: () -> (),
 	sound: () -> (),
+	guest: boolean?, -- the starter egg is unopened: joining a friend only
 }
 
 local Multiplayer = {}
@@ -71,6 +73,10 @@ local function card(parent: Instance, props: { [string]: any }?): Frame
 		then props.BackgroundTransparency
 		else 0.35
 	Ui.corner(10).Parent = frame
+	if Screen.skin then
+		frame.BackgroundTransparency = 0
+		Screen.dress(frame, "well")
+	end
 	return frame
 end
 
@@ -81,7 +87,7 @@ local function header(parent: Instance, value: string, props: { [string]: any }?
 		Size = UDim2.new(1, 0, 0, 24),
 		Font = Theme.BodyBold,
 		MaxTextSize = 15,
-		TextColor3 = Theme.LobbyCoral,
+		TextColor3 = Theme.Gold,
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextStrokeTransparency = 1,
 	}
@@ -91,7 +97,31 @@ local function header(parent: Instance, value: string, props: { [string]: any }?
 	return text(parent, value, values)
 end
 
+-- userId -> are they this player's friend. Each player on the server is asked about once.
+local friends: { [number]: boolean } = {}
+local function friendsHere(changed: () -> ())
+	for _, other in Players:GetPlayers() do
+		if other ~= Players.LocalPlayer and friends[other.UserId] == nil then
+			friends[other.UserId] = false
+			task.spawn(function()
+				local ok, answer = pcall(function()
+					return Players.LocalPlayer:IsFriendsWithAsync(other.UserId)
+				end)
+				if not ok then
+					friends[other.UserId] = nil
+				elseif answer then
+					friends[other.UserId] = true
+					changed()
+				end
+			end)
+		end
+	end
+end
+
 function Multiplayer.open(parent: Instance, close: () -> (), context: Context): Frame
+	-- A player whose egg is unopened can join a friend, but not make or browse rooms yet.
+	local guest = context.guest == true
+	local headline = if guest then "JOIN A FRIEND" else "PLAY TOGETHER"
 	local root = Screen.frame(parent, {
 		Name = "Multiplayer",
 		Size = UDim2.fromScale(1, 1),
@@ -112,8 +142,10 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	Toolbar.symbol(pill, "Feather", Theme.Gold, UDim2.new(0, 18, 0.5, 0))
 	local balance = text(pill, Screen.format((context.profile and context.profile.feathers) or 0), {
 		Position = UDim2.fromOffset(32, 0),
-		Size = UDim2.new(1, -38, 1, 0),
-		MaxTextSize = 14,
+		Size = UDim2.new(1, -40, 1, 0),
+		Font = Enum.Font.GothamBold,
+		TextColor3 = Color3.fromRGB(255, 243, 220),
+		MaxTextSize = 20,
 	})
 	Screen.singleLine(balance)
 	local shop = Screen.button(
@@ -123,15 +155,26 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		{ Position = UDim2.fromOffset(116, 0), Size = UDim2.fromOffset(70, 44) }
 	)
 	Screen.buttonColors(shop, Theme.LobbyCoral, Color3.new(1, 1, 1))
+	shop.Visible = not guest
 	local sound = Toolbar.control(root, "Sound", context.sound)
 	sound.AnchorPoint = Vector2.new(1, 0)
 
+	-- One hanging board on big screens, one plate on phones.
+	local frame = Screen.frame(root, {
+		Name = "Board",
+		AnchorPoint = Vector2.new(0.5, 0),
+		BackgroundColor3 = Theme.Slate,
+		BackgroundTransparency = if Screen.skin then 0 else 1,
+		Visible = Screen.skin ~= nil,
+	})
+	local nameSign, signText = Screen.sign(frame, headline, { MaxTextSize = 23 })
+	local ropes = Screen.hang(frame, 56, 24)
 	local column = Screen.frame(root, { Name = "Column", AnchorPoint = Vector2.new(0.5, 0) })
-	local title = text(column, "PLAY TOGETHER", {
+	local title = text(column, headline, {
 		Size = UDim2.new(1, 0, 0, 34),
 		Font = Theme.Title,
 		MaxTextSize = 30,
-		TextColor3 = Theme.LobbyCoral,
+		TextColor3 = if Screen.skin then Theme.Gold else Theme.LobbyCoral,
 	})
 	local subtitle = text(column, "Everyone answers the same prompt on the same clock.", {
 		Position = UDim2.fromOffset(0, 36),
@@ -147,7 +190,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	)
 	local nameBox = card(main, { Size = UDim2.new(1, 0, 0, 44) })
 	text(nameBox, "PLAYING AS", {
-		Position = UDim2.fromOffset(10, 0),
+		Position = UDim2.fromOffset(16, 0),
 		Size = UDim2.fromScale(0.35, 1),
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextColor3 = Theme.LobbyCoral,
@@ -156,17 +199,27 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	-- The Roblox username, so a friend can find the exact account in the room.
 	text(nameBox, Players.LocalPlayer.Name, {
 		Position = UDim2.fromScale(0.35, 0),
-		Size = UDim2.new(0.65, -10, 1, 0),
+		Size = UDim2.new(0.65, -16, 1, 0),
 		TextXAlignment = Enum.TextXAlignment.Right,
 		Font = Theme.Title,
 		MaxTextSize = 16,
 	})
 	local tabRow = Screen.frame(main, { Position = UDim2.fromOffset(0, 52), Size = UDim2.new(1, 0, 0, 44) })
-	local roomsTab = Screen.button(tabRow, "ROOMS", function() end, { Name = "RoomsTab" })
-	local boardTab = Screen.button(tabRow, "LEADERBOARD", function() end, { Name = "LeaderboardTab" })
+	local roomsTab = Screen.button(
+		tabRow,
+		"ROOMS",
+		function() end,
+		{ Name = "RoomsTab", Cue = "ui_tab_switch" }
+	)
+	local boardTab = Screen.button(
+		tabRow,
+		"LEADERBOARD",
+		function() end,
+		{ Name = "LeaderboardTab", Cue = "ui_tab_switch" }
+	)
 	Screen.columns(tabRow, { roomsTab, boardTab }, 8)
 	local body = Screen.scroll(main, UDim2.new(1, 0, 1, -104), UDim2.fromOffset(0, 104))
-	Screen.stack(body, 2, 8)
+	Screen.stack(body, 4, 8)
 
 	-- Create view.
 	local create = Screen.frame(column, {
@@ -177,7 +230,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	})
 	local createScroll = Screen.scroll(create, UDim2.fromScale(1, 1))
 	local createGap = 12
-	local stack = Screen.stack(createScroll, 2, createGap)
+	local stack = Screen.stack(createScroll, 4, createGap)
 	local scrollTrack = Screen.frame(create, {
 		Position = UDim2.new(1, -14, 0, 4),
 		Size = UDim2.new(0, 7, 1, -40),
@@ -227,7 +280,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	local shortcuts = Screen.horizontal(column, UDim2.new(1, 0, 0, 52), UDim2.fromOffset(0, 52))
 	shortcuts.Name = "RoomNavigation"
 	local compact = false
-	local tab = "rooms"
+	local tab = if guest then "code" else "rooms"
 	local info = context.info
 	local board = "altitude"
 
@@ -239,9 +292,13 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		{ "altitude", "LEADERBOARD" },
 		{ "ranked", "RANKED TOP 100" },
 	}
+	if guest then
+		destinations = { { "code", "JOIN CODE" }, { "rooms", "FRIENDS' ROOMS" } }
+	end
 	local navigation: { [string]: TextButton } = {}
 	local function paintTabs()
-		title.Text = if compact and create.Visible then "CREATE A ROOM" else "PLAY TOGETHER"
+		title.Text = if compact and create.Visible then "CREATE A ROOM" else headline
+		signText.Text = if create.Visible then "CREATE A ROOM" else headline
 		local active = if create.Visible then "create" elseif tab == "board" then board else tab
 		for name, button in navigation do
 			Screen.buttonColors(
@@ -276,18 +333,18 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 			local altitudeButton = Screen.button(switch, "TOP ALTITUDES", function()
 				board = "altitude"
 				renderBody()
-			end, { Name = "TopAltitudes" })
+			end, { Name = "TopAltitudes", Cue = "ui_tab_switch" })
 			local rankedButton = Screen.button(switch, "RANKED TOP 100", function()
 				board = "ranked"
 				renderBody()
-			end, { Name = "RankedTop" })
+			end, { Name = "RankedTop", Cue = "ui_tab_switch" })
 			Screen.columns(switch, { altitudeButton, rankedButton }, 8)
 			local boardTabs: { [string]: TextButton } = { altitude = altitudeButton, ranked = rankedButton }
 			for name, button in boardTabs do
 				Screen.buttonColors(
 					button,
-					if board == name then Theme.LobbyCoral else Theme.LobbyNavy,
-					Color3.new(1, 1, 1)
+					if board == name then Theme.LobbyCyan else Theme.LobbyNavy,
+					if board == name then Theme.LobbyNavy else Theme.InkOnDark
 				)
 			end
 			local rows = ((info.boards or {}) :: any)[board] or {}
@@ -335,10 +392,12 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 			end
 			return
 		end
-		if not compact then
-			primary(body, "CREATE A ROOM +", function()
+		if not compact and not guest then
+			local open = primary(body, "CREATE A ROOM", function()
 				main.Visible, create.Visible = false, true
-			end, { Name = "CreateRoom" })
+				paintTabs()
+			end, { Name = "CreateRoom", Size = UDim2.new(1, 0, 0, 58) })
+			Toolbar.mark(open, "plus")
 		end
 		if not compact or tab == "code" then
 			header(body, "JOIN A PRIVATE ROOM")
@@ -359,6 +418,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 			}) :: TextBox
 			Ui.corner(8).Parent = input
 			Ui.stroke(Theme.LobbyCyan, 2).Parent = input
+			Screen.dress(input, "well", { edge = "#5ce1e6" })
 			local problem =
 				text(body, "", { TextColor3 = Theme.Danger, TextXAlignment = Enum.TextXAlignment.Left })
 			input:GetPropertyChangedSignal("Text"):Connect(function()
@@ -371,6 +431,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 			local join = Screen.button(codeRow, "JOIN", function()
 				if #input.Text ~= 6 then
 					problem.Text = "Enter all six digits."
+					Sounds.play("party_code_bad")
 					return
 				end
 				context.joinCode(input.Text)
@@ -392,9 +453,18 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 				return
 			end
 		end
-		header(body, "OPEN ROOMS")
+		header(body, if guest then "FRIENDS' ROOMS" else "OPEN ROOMS")
 		local listed = 0
 		for _, room in info.rooms or {} do
+			if guest then
+				local known = false
+				for _, userId in room.members or {} do
+					known = known or friends[userId] == true
+				end
+				if not known then
+					continue
+				end
+			end
 			listed += 1
 			local row = card(body, { Size = UDim2.new(1, -4, 0, 78) })
 			text(row, `{string.upper(room.host)}'S ROOM`, {
@@ -430,11 +500,20 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 			Screen.buttonColors(enter, Theme.LobbyCoral, Color3.new(1, 1, 1))
 		end
 		if listed == 0 then
-			text(body, "No open rooms right now. Create one, or quick-join to start one.", {
-				Size = UDim2.new(1, 0, 0, 40),
-				TextWrapped = true,
-				TextColor3 = Color3.new(1, 1, 1),
-			})
+			text(
+				body,
+				if guest
+					then "No friend is in a room right now. Ask them for their room code."
+					else "No open rooms right now. Create one, or quick-join to start one.",
+				{
+					Size = UDim2.new(1, 0, 0, 40),
+					TextWrapped = true,
+					TextColor3 = Color3.new(1, 1, 1),
+				}
+			)
+		end
+		if guest then
+			return
 		end
 		local quick = Screen.button(
 			body,
@@ -443,6 +522,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 			{ Name = "QuickJoin", BackgroundColor3 = Theme.LobbyNavy }
 		)
 		Screen.accent(quick, Theme.LobbyCyan)
+		Toolbar.mark(quick, "bolt", 2)
 	end
 
 	local function navigate(destination: string)
@@ -465,7 +545,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		local key = entry[1]
 		navigation[key] = Screen.button(shortcuts, entry[2], function()
 			navigate(key)
-		end, { Name = key .. "Tab" })
+		end, { Name = key .. "Tab", Cue = "ui_tab_switch" })
 	end
 
 	roomsTab.Activated:Connect(function()
@@ -481,7 +561,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 
 	-- CREATE A ROOM: prompt count, round timer, public or private.
 	local length, seconds, private = 7, 25, false
-	local createTitle = text(
+	local createTitle: TextLabel = text(
 		createScroll,
 		"CREATE A ROOM",
 		{ Size = UDim2.new(1, 0, 0, 28), Font = Theme.Title, MaxTextSize = 24 }
@@ -489,7 +569,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	text(
 		createScroll,
 		"PROMPTS PER CLIMB",
-		{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Theme.LobbyCoral }
+		{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Theme.Gold }
 	)
 	local lengthButtons: { [number]: TextButton } = {}
 	local promptRows = {}
@@ -525,7 +605,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	text(
 		createScroll,
 		"SECONDS PER PROMPT",
-		{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Theme.LobbyCoral }
+		{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Theme.Gold }
 	)
 	local stepSize, badgeWidth = 44, 64
 	local sliderRow = Screen.row(createScroll, stepSize)
@@ -560,6 +640,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	secondsBadge.FontFace = Font.new(Font.fromEnum(Theme.Mono).Family, Enum.FontWeight.Bold)
 	Ui.corner(stepSize / 2).Parent = secondsBadge
 	Ui.stroke(Theme.LobbyCyan, 2).Parent = secondsBadge
+	Screen.dress(secondsBadge, "well", { edge = "#5ce1e6" })
 	local trackLeft = stepSize + createGap
 	local trackRight = plusRight + stepSize + createGap
 	local track = Screen.frame(sliderRow, {
@@ -572,6 +653,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		Position = UDim2.new(0, 0, 0.5, -5),
 		Size = UDim2.new(1, 0, 0, 10),
 		BackgroundColor3 = Theme.LobbyNavy,
+		Skin = false,
 	}, Theme.PromptEdge)
 	local fill = Screen.frame(
 		rail,
@@ -581,6 +663,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Size = UDim2.fromOffset(22, 22),
 		BackgroundColor3 = Color3.new(1, 1, 1),
+		Skin = false,
 	}, Theme.LobbyNavy)
 	local start: TextButton
 	local function setSeconds(value: number)
@@ -647,11 +730,7 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		endDrag()
 	end)
 
-	text(
-		createScroll,
-		"WHO CAN JOIN",
-		{ TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Theme.LobbyCoral }
-	)
+	text(createScroll, "WHO CAN JOIN", { TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Theme.Gold })
 	local accessRow = Screen.row(createScroll, 48)
 	local publicButton = Screen.button(accessRow, "PUBLIC", function() end, { Name = "Public" })
 	local privateButton = Screen.button(accessRow, "PRIVATE", function() end, { Name = "Private" })
@@ -684,18 +763,27 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	start = primary(createScroll, "", function()
 		context.create(length, seconds, private)
 	end, { Name = "OpenRoom" })
-	local backRooms = Screen.button(createScroll, "◄ BACK TO ROOMS", function()
-		navigate("rooms")
-	end, { Name = "BackToRooms", BackgroundColor3 = Theme.LobbyNavy })
+	local backRooms = Screen.button(
+		createScroll,
+		if Screen.skin then "BACK TO ROOMS" else "◄ BACK TO ROOMS",
+		function()
+			navigate("rooms")
+		end,
+		{ Name = "BackToRooms", BackgroundColor3 = Theme.LobbyNavy, Cue = "ui_back_close" }
+	)
+	Toolbar.mark(backRooms, "back", 2)
 	paintAccess()
 
 	-- Bottom: back to the solo lobby.
-	local solo = Screen.button(root, "◄ CLIMB SOLO", close, {
+	local solo = Screen.button(root, if Screen.skin then "CLIMB SOLO" else "◄ CLIMB SOLO", close, {
 		Name = "ClimbSolo",
+		Cue = "ui_back_close",
 		AnchorPoint = Vector2.new(0.5, 1),
 		Size = UDim2.fromOffset(240, 44),
 		BackgroundColor3 = Theme.LobbyNavy,
+		ZIndex = 3,
 	})
+	Toolbar.mark(solo, "back", 2)
 
 	local function layout()
 		local size = root.AbsoluteSize
@@ -710,15 +798,18 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		local editing = compact and tab == "code" and Screen.keyboardHeight > 0
 		local top = if editing or compact then 2 else 8
 		corner.Visible, sound.Visible, title.Visible = not editing, not editing, not editing
-		corner.Position, corner.Size = UDim2.fromOffset(12, top), UDim2.fromOffset(186, 44)
+		-- On a short screen the title stands beside the feathers.
+		local coins = if short then 110 else 144
+		corner.Position, corner.Size = UDim2.fromOffset(12, top), UDim2.fromOffset(coins + 76, 44)
+		pill.Size, shop.Position = UDim2.fromOffset(coins, 44), UDim2.fromOffset(coins + 6, 0)
 		local m = Screen.measure(root:FindFirstAncestorWhichIsA("ScreenGui") :: ScreenGui)
-		sound.Position = if compact and m.free >= 100
-			then UDim2.fromOffset(m.gearX - 6, m.barY - m.top)
+		sound.Position = if compact and m.free >= 48
+			then UDim2.fromOffset(m.barEnd, m.barY - m.top)
 			else UDim2.new(1, -12, 0, top)
 		Screen.slim(sound, compact, 4)
 		stack.Padding = UDim.new(0, if compact then 2 else createGap)
 		createTitle.Visible = not compact
-		title.Text = if compact and create.Visible then "CREATE A ROOM" else "PLAY TOGETHER"
+		title.Text = if compact and create.Visible then "CREATE A ROOM" else headline
 		scrollTrack.Visible = compact
 		local thickness = if compact then 6 else 10
 		rail.Position = UDim2.new(0, 0, 0.5, -thickness / 2)
@@ -750,12 +841,16 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		solo.Size = UDim2.fromOffset(if compact then 184 else 240, 44)
 		scrollCue()
 		local width = math.min(size.X - 24, if compact then 668 else 440)
+		if guest and compact and size.X - 232 >= 420 then
+			-- JOIN sits at the right edge: keep it clear of Roblox's Captures toolbar (116 px in, see AltitudeBar).
+			width = math.min(width, size.X - 232)
+		end
 		local offset = if (narrow or compact) and not short and not editing then 52 else 0
 		local heading = if editing then 0 elseif short then 44 elseif narrow then 42 else 62
 		shortcuts.Visible = compact
-		tabRow.Visible = not compact
+		tabRow.Visible = not compact and not guest
 		shortcuts.Position = UDim2.fromOffset(0, heading)
-		local cell = math.max(106, math.floor((width - 40) / #destinations))
+		local cell = math.max(106, math.floor((width - (if Screen.skin then 52 else 40)) / #destinations))
 		for i, entry in destinations do
 			local button = navigation[entry[1]]
 			button.Position = UDim2.fromOffset(4 + (i - 1) * (cell + 8), 4)
@@ -778,9 +873,52 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 		end
 		nameBox.Visible = not compact
 		tabRow.Position = UDim2.fromOffset(0, if short then 0 else 52)
-		local listTop = if compact then 0 else 104
+		local listTop = if compact then 0 elseif guest then 52 else 104
 		body.Position = UDim2.fromOffset(0, listTop)
 		body.Size = UDim2.new(1, 0, 1, -listTop)
+		if Screen.skin then
+			local cell = Screen.cell()
+			nameSign.Visible = not compact
+			for _, rope in ropes do
+				rope.Visible = not compact
+			end
+			if compact then
+				-- A thin plate under the tabs and the list.
+				local plateTop = top + offset + math.max(0, heading - 52) - 1
+				Screen.dress(frame, "plate", { deco = 0, seed = 5 })
+				frame.Position = UDim2.new(0.5, 0, 0, plateTop)
+				frame.Size = UDim2.fromOffset(width + 12, size.Y - plateTop - 47)
+				for _, view in { shortcuts, main, create } do
+					view.Position += UDim2.fromOffset(6, 3)
+					view.Size -= UDim2.fromOffset(12, if view == shortcuts then 0 else 9)
+				end
+			else
+				local beam = 8 * cell
+				local signH = if cell == 3 then 46 else 32
+				local down = if size.X < 950 then 52 else 0
+				local boxTop = top + down + beam // 2 + signH // 2 + cell - 4
+				local boxFloor = size.Y - beam // 2 - 26 - 2 * cell
+				local wide = math.min(size.X - 2 * beam - 8, 492)
+				Screen.dress(frame, "board", {})
+				frame.Position = UDim2.new(0.5, 0, 0, boxTop)
+				frame.Size = UDim2.fromOffset(wide, boxFloor - boxTop)
+				nameSign.Position = UDim2.new(0.5, 0, 0, -beam // 2)
+				nameSign.Size = UDim2.fromOffset(math.min(wide - 60, 336), signH)
+				solo.Size = UDim2.fromOffset(240, 52)
+				solo.Position = UDim2.new(0.5, 0, 0, boxFloor + beam // 2 + 26)
+				-- Everything else between the posts, clear of the sign above and the button below.
+				local head = signH // 2 - beam // 2 + cell + 2
+				column.Position = UDim2.new(0.5, 0, 0, boxTop + head)
+				column.Size =
+					UDim2.fromOffset(wide - 12 * cell, boxFloor - boxTop - head - (26 - beam // 2 + cell + 4))
+				title.Visible, createTitle.Visible, subtitle.Visible = false, false, true
+				subtitle.Position = UDim2.fromOffset(0, 2)
+				for _, view in { main, create } do
+					view.Position = UDim2.fromOffset(0, 26)
+					view.Size = UDim2.new(1, 0, 1, -26)
+				end
+			end
+		end
 		if previous ~= compact and #body:GetChildren() > 2 then
 			if not compact and tab == "code" then
 				tab = "rooms"
@@ -796,9 +934,23 @@ function Multiplayer.open(parent: Instance, close: () -> (), context: Context): 
 	layout()
 
 	renderBody()
+	if guest then
+		friendsHere(function()
+			if root.Parent and refresher then
+				refresher(info)
+			end
+		end)
+	end
 	refresher = function(latest)
 		info = latest
-		if main.Visible and tab ~= "code" and not UserInputService:GetFocusedTextBox() then
+		if guest then
+			friendsHere(function()
+				if root.Parent and refresher then
+					refresher(info)
+				end
+			end)
+		end
+		if main.Visible and (tab ~= "code" or not compact) and not UserInputService:GetFocusedTextBox() then
 			renderBody()
 		end
 	end

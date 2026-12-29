@@ -4,12 +4,10 @@
 -- IDLE hover (wings spread, three plumes curling below) and the CLIMB soar (wings raised in a V, plumes streaming
 -- down-left), so the climb never resizes the bird.
 --
--- Each art row (or column, whichever needs fewer) is ONE frame whose UIGradient carries up to ten hard-edged colour
--- runs plus the transparent gaps between them. Both poses share one pool of these strips, re-skinned on a pose swap,
--- so the whole rig (strips, joints, blink lid and ember pool) stays under 160 GuiObjects. Joints: the head; the near
--- (left) and far (right) inner wings, each carrying its outer wingtip on a wrist hinge; three tail plumes. There is
--- no RunService loop here: Mascot, Preview and the Shop drive animate(), and a still render (dt 0) parks every joint,
--- opens the eye and puts the embers away.
+-- Both shoulders live in the breast's fixed twenty columns [-10, 10).
+-- Six pre-drawn feather fans per mode meet the breast on that same pixel grid.
+-- Only the neck and ribbons have independent rotating joints. All art shares a
+-- single reusable pool of RLE strips driven by Mascot, Preview or the Shop.
 local Pixel = require(script.Parent.Pixel)
 local Screen = require(script.Parent.Parent.Screen)
 local Ui = require(script.Parent.Parent.Ui)
@@ -42,173 +40,126 @@ local PALETTE: { [string]: Color3 } = {
 	b = Color3.fromHex("#E09F14"), -- beak shade
 }
 
--- Art: x, y are the part's top-left cell relative to the model origin (the body's centre), rows are its cells (one
--- character per cell, "." clear). Pivots, wingtip/plume tips and the eye (top-left of its 3x2 white-and-pupil block)
--- are in the same cells. Parts tuck their hidden edges under the part in front so a turning joint never opens a gap.
+-- Positions are in art cells, relative to the body center.
 local IDLE: Pose = {
 	parts = {
-		RO = { x = 13, y = -7, rows = {
-			"...c",
-			"..cco",
-			".cccco",
-			".ccccco",
-			".cccdcco",
-			".dddeccco",
-			".fffefcccoo",
-			".gggfdffccco",
-			"fffeggoefffco",
-			"fffdeggooooo",
-			"eeefofggo",
-			"..ofooooo",
-			"...o",
-		} },
-		RI = { x = 5, y = -9, rows = {
-			".......oo",
-			"......offoo",
-			".....occccfo",
-			"ddoooccccccf",
-			"ddddcccdddd",
-			"ddddddddddd",
-			"ddooddddcdd",
-			"ddodddddccd",
-			"ddoddddddee",
-			"ddodddedeee",
-			"ddoeeeeeee",
-			"ddoeeeeeee",
-			"ddooofoeeo",
-			".....o.oo",
-		} },
-		P3 = { x = -4, y = 6, rows = {
-			".oo",
-			"oeeo",
-			"oeo",
-			"oeo",
-			"oeo",
-			"oeeo",
-			"oefo.....oooo",
-			"oeffo..ooyyyyoo",
-			"oeffooogyyyyyayo",
-			".oeggggggaoooyyyo",
-			"..ooggggoo...ooyo",
-			"....oooo.......o",
-		} },
-		P2 = { x = -12, y = 6, rows = {
-			"....oo.oo",
-			"...ofeoeeo",
-			"...ofeoeeo",
-			"..ofeooeeo",
-			"..ofeooefo",
-			".ofeo.oefo",
-			".ofeo.oefo",
-			"ofeo..oego",
-			"ofeo..oego",
-			"ogeo..oggo",
-			"oggo..oggo",
-			"oggo..ogggoooo",
-			"ogggooooggyyyyo",
-			".oayggyyyyyyyyyo",
-			"..oyyyyyaaaooyyyo",
-			"...oooooooo..oyyo",
-			"..............oyo",
-			"...............o",
-		} },
-		P1 = { x = -19, y = 6, rows = {
-			".........oo",
-			"........ofeo",
-			".......offeo",
-			".....oogffeo",
-			"....oygffoo",
-			"...oygeoo",
-			"..oyggo",
-			".oyago",
-			"oygao",
-			"oyygo",
-			"oyyyo",
-			".oyyo",
-			"..oyyo",
-			"...oo",
-		} },
-		B = { x = -8, y = -9, rows = {
-			".......ddrrddd",
-			"......dddrrdddd",
-			"......dodrrddo",
-			".....dddrrrrddo",
-			".....rrrrrrrrrr",
-			".....rrrrrrrrrr",
-			".....rrrrrryrra",
-			".....rrrrrayyaa",
-			".....rrrrfayyaa",
-			".....rrrffaaaaa",
-			".....rrrfffaaag",
-			"....drrrffffaff",
-			"..dddrrrrfffffo",
-			".ddddrrrrffffo",
-			".dddrrrdddeeo",
-			"odddrrrddddo",
-			"oddddrrddddo",
-		} },
-		LO = { x = -25, y = -5, rows = {
-			"........o",
-			".......offf",
-			".....ooccddd",
-			"....ogcccfff",
-			"..oofccffffff",
-			"oocccffefffff",
-			"ocfffooggaaaaa",
-			"ooooooggaaaaaaa",
-			"...odgaaooaaoggg",
-			"...oaaoooyao.oo",
-			"....oo..ooo",
-		} },
-		LI = { x = -16, y = -10, rows = {
-			"......ooo",
-			"....oofffo",
-			"...offcccfo",
-			"..ofcccccco...o",
-			".ffcccddcccoooo",
-			".cccdddddcccccc",
-			"ccddccddddccccc",
-			".ddccdccddddccc",
-			".eeddccdccddddd",
-			"..eeeeedcdcdddd",
-			"..deeeeddcddddd",
-			"...faeeeeeeeddd",
-			"....dfeeeeedddd",
-			".....foffodddd",
-			".......ooodd",
-			".........o",
-		} },
-		H = { x = -8, y = -22, rows = {
-			"...oo...o",
-			"..opo..opo",
-			"..oypo.oyo",
-			"o..ogyooayo",
-			"opo.ogyyogyyo",
-			"oypooogyyhhaao",
-			".oayyyyyahhrrgo",
-			"..ogafgerhhrrrro",
-			"...ooofordoorrrfo",
-			".ogggforrrwwkrryo",
-			"..oeeodrrrwwkdeypo",
-			"...ooodrrrrrdyaaypo",
-			".....oddrrrroooooyo",
-			"......odrrdddbbboyo",
-			"......oorrdddooo.o",
-		} },
+		P3 = {
+			x = -4,
+			y = 6,
+			rows = {
+				".oo",
+				"oeeo",
+				"oeo",
+				"oeo",
+				"oeo",
+				"oeeo",
+				"oefo.....oooo",
+				"oeffo..ooyyyyoo",
+				"oeffooogyyyyyayo",
+				".oeggggggaoooyyyo",
+				"..ooggggoo...ooyo",
+				"....oooo.......o",
+			},
+		},
+		P2 = {
+			x = -12,
+			y = 6,
+			rows = {
+				"....ddddd",
+				"...ofedeeo",
+				"...ofeeeeo",
+				"..ofeeeeeo",
+				"..ofeedefo",
+				".ofeo.oefo",
+				".ofeo.oefo",
+				"ofeo..oego",
+				"ofeo..oego",
+				"ogeo..oggo",
+				"oggo..oggo",
+				"oggo..ogggoooo",
+				"ogggooooggyyyyo",
+				".oayggyyyyyyyyyo",
+				"..oyyyyyaaaooyyyo",
+				"...oooooooo..oyyo",
+				"..............oyo",
+				"...............o",
+			},
+		},
+		P1 = {
+			x = -19,
+			y = 6,
+			rows = {
+				".........oo",
+				"........ofeo",
+				".......offeo",
+				".....oogffeo",
+				"....oygffoo",
+				"...oygeoo",
+				"..oyggo",
+				".oyago",
+				"oygao",
+				"oyygo",
+				"oyyyo",
+				".oyyo",
+				"..oyyo",
+				"...oo",
+			},
+		},
+		B = {
+			x = -10,
+			y = -10,
+			rows = {
+				"oooo................",
+				"ffffo.....ddrrddd...",
+				"cccccfo..dddrrdddd..",
+				"cccccco..odrrrdddo.o",
+				"ddccccdddddrrrrdddcc",
+				"ddccccccrrrrrrrrdccc",
+				"ddcccccrrrrrrrrrrddd",
+				"dddcddrrrrrryrracddd",
+				"cdddddrrrrrayyaacddd",
+				"ceeddrrrrrfayyaacddd",
+				"eeeedrrrrffaaaaaddee",
+				"eeeeedrrrfffaaagdeee",
+				"effeedddrffffaffeeee",
+				"foeedddrrrfffffooooo",
+				"oooddddrrrrffffo....",
+				"...odddrrrdddeo.....",
+				"..odddrrrddddo......",
+				"..oddddrrddddo......",
+				"...odddeeedoo.......",
+				"....ooeeoo..........",
+			},
+		},
+		H = {
+			x = -8,
+			y = -22,
+			rows = {
+				"...oo...o",
+				"..opo..opo",
+				"..oypo.oyo",
+				"o..ogyooayo",
+				"opo.ogyyogyyo",
+				"oypooogyyhhaao",
+				".oayyyyyahhrrgo",
+				"..ogafgerhhrrrro",
+				"...ooofordoorrrfo",
+				".ogggforrrwwkrryo",
+				"..oeeodrrrwwkdeypo",
+				"...ooodrrrrrdyaaypo",
+				".....oddrrrroooooyo",
+				"......odrrdddbbboyo",
+				"......oorrdddooo.o",
+			},
+		},
 	},
 	pivots = {
 		H = Vector2.new(2, -8.5),
-		LI = Vector2.new(-4.5, -5.5),
-		LO = Vector2.new(-16, -3.5),
-		RI = Vector2.new(7, -5),
-		RO = Vector2.new(15.5, -4),
 		P1 = Vector2.new(-9, 7.5),
 		P2 = Vector2.new(-6, 8),
 		P3 = Vector2.new(-2.5, 7.5),
 	},
 	tips = {
-		LO = Vector2.new(-23.5, 1.5),
-		RO = Vector2.new(24.5, 1.5),
 		P1 = Vector2.new(-15.5, 18.5),
 		P2 = Vector2.new(3.5, 22.5),
 		P3 = Vector2.new(11.5, 16.5),
@@ -217,165 +168,111 @@ local IDLE: Pose = {
 }
 local CLIMB: Pose = {
 	parts = {
-		RO = { x = 14, y = -22, rows = {
-			".......oo",
-			".......oyo",
-			"......opgo",
-			"......oafo",
-			".....opaooo",
-			"....opadoyo",
-			"...oopaopfo",
-			"..ooygeggfo",
-			"gggdaegggo",
-			".ggdyyggooo",
-			"..gdyygaaao",
-			".....yga",
-		} },
-		RI = { x = 4, y = -15, rows = {
-			".........dd",
-			"........ddoo",
-			"........ddoccde",
-			"...dd....ccccdfffc",
-			"..dddd..occcddffda",
-			".dddo...ocddddeeee",
-			"ddddo..occdddeeeeo",
-			"ddddo.occddddeeee",
-			"cccdooccddddeeeee",
-			"ccccodcddddeeeeeo",
-			"cccccddddddeeeeo",
-			"cccccoddddeeeeg",
-			"cccaaddddeeeooo",
-			"aaaaaddeeeeefo",
-			"aaaafcceeeooo",
-			".aaafcceee",
-			"..aafcceee",
-		} },
-		P3 = { x = -19, y = 8, rows = {
-			"...........oo.oo",
-			"..........oeeoeeo",
-			"..........oeeoeeo",
-			"..........oeeoefo",
-			".........offocgo",
-			".........ogfofgo",
-			"........oggfofgo",
-			"........ogfoofgo",
-			".......ogagooggo",
-			"......ogygo.oggo",
-			"....ooyygo.oggo",
-			"..ooyyyyo.oggo",
-			".oyyyyyo...oo",
-			"oyyyooo",
-			".ooo",
-		} },
-		P2 = { x = -26, y = 8, rows = {
-			"...............oo",
-			"..............oeeo",
-			"..............ogeeo",
-			"............oogeeo",
-			"........ooooggego",
-			"......ooyyggggggo",
-			"....ooyyyygaggoo",
-			"...oyyyygaaaao",
-			"..oyyyyyaoooo",
-			".oyyyyooo",
-			".oyooo",
-			"oyo",
-			".o",
-		} },
-		P1 = { x = -22, y = 6, rows = {
-			"....oooo....oo",
-			"..ooyyyyooooffo",
-			".oyyyyyyyygfeeo",
-			"oyyyyggggggfeo",
-			"oyooooooooooo",
-			".o",
-		} },
-		B = { x = -10, y = -12, rows = {
-			".......ddddddrrdd",
-			"......dddddddrrddd",
-			".......ooooodrrdd",
-			"...........odrrd",
-			"..........oddrrr",
-			".......ddoodrrrr",
-			"........ddddrrrr",
-			".........rrrrrrr",
-			".........rrrrrar",
-			".........rrrraaa",
-			".........rrrraaa",
-			"........rrrrfaaa",
-			"........rrrrffaaaafreeoe",
-			"....dddrrrrffffafforoeoo",
-			"...ddddrrrrfffffffoo.o",
-			"....oddrrrrrfffffo",
-			"....oddrrrdrrfffo",
-			"...odddrrrddddoo",
-			"oooddddrrrddddo",
-			"feeddddddooddo",
-			"eeeeeeoeo.odo",
-			"oeeeeeeo...o",
-		} },
-		LO = { x = -25, y = -23, rows = {
-			"...oo",
-			"..oppo",
-			"..oappo",
-			"...oappo",
-			".oooeapoo",
-			"oapoofapoo",
-			"ofapoogappooo",
-			".ogaypoaappdfo",
-			"..ofaapdfaaddfo",
-			"..oofaaaafdcdccc",
-			".oyooogaaafcccc",
-			".oayapodffdddd",
-			"..ofaaaaefdccc",
-			"...offfaaafff",
-			"...dfffaaaff",
-			"...dfffaaaf",
-		} },
-		LI = { x = -22, y = -14, rows = {
-			"...........coo",
-			"..........dccfo",
-			".........dcddcco",
-			".........cccdcco",
-			"........dcccddcgo",
-			"ooooccceddcccddco",
-			"oaaafffeddccdddccoo",
-			".ogfffffeeddcdddcccoo",
-			"..ooooceeedccdddoccccc",
-			"...oaaaaffedddddddccccc",
-			"...oaaafeeeedddddddodcc",
-			"....ooooggeeeeddddddddc",
-			".....offggggeeedddddddc",
-			"......ooooggeffeeccddd",
-			".........oeeefeeeecddd",
-			"..........ooeeeeoodddc",
-			"............ooooooddcc",
-		} },
-		H = { x = -7, y = -19, rows = {
-			"....o",
-			"...opooooooooooo",
-			"...oyypppygghhrroooo",
-			"oo..oaaafyrooorrppyyo",
-			"oyoooooyarrwwkreyaaypo",
-			".oypppygdrrwwkdaooooy",
-			"..ogggoderrrrrdobbboy",
-			"...ooogeorrrrrrdooo.o",
-			"...oggeoddrrrrddo",
-		} },
+		P3 = {
+			x = -19,
+			y = 8,
+			rows = {
+				"...........eeeee",
+				"..........oeedeeo",
+				"..........oeedeeo",
+				"..........oeeoefo",
+				".........offocgo",
+				".........ogfofgo",
+				"........oggfofgo",
+				"........ogfoofgo",
+				".......ogagooggo",
+				"......ogygo.oggo",
+				"....ooyygo.oggo",
+				"..ooyyyyo.oggo",
+				".oyyyyyo...oo",
+				"oyyyooo",
+				".ooo",
+			},
+		},
+		P2 = {
+			x = -26,
+			y = 8,
+			rows = {
+				"...............oo",
+				"..............oeeo",
+				"..............ogeeo",
+				"............oogeeo",
+				"........ooooggego",
+				"......ooyyggggggo",
+				"....ooyyyygaggoo",
+				"...oyyyygaaaao",
+				"..oyyyyyaoooo",
+				".oyyyyooo",
+				".oyooo",
+				"oyo",
+				".o",
+			},
+		},
+		P1 = {
+			x = -22,
+			y = 6,
+			rows = {
+				"....oooo....oo",
+				"..ooyyyyooooffo",
+				".oyyyyyyyygfeeo",
+				"oyyyyggggggfeo",
+				"oyooooooooooo",
+				".o",
+			},
+		},
+		B = {
+			x = -10,
+			y = -14,
+			rows = {
+				"oo..................",
+				"ffo.................",
+				"ccco...ddddddrrdd...",
+				"dccc...ddddddrrddd..",
+				"dcdo...ooooodrrdd...",
+				"ddcco.....oddrrdd...",
+				"dddcco...odddrrrd...",
+				"ddcccccdddrrrrrdo..o",
+				"dddccccccddrrrrrdocc",
+				"ddddcccccrrrrrrrdccc",
+				"ddddddcccrrrarrccccc",
+				"dddddddcdrraaarrccdd",
+				"eedddddddrraaafadddd",
+				"eeeedddrrrfaaaafddde",
+				"eeeedddrrrffaaaafeee",
+				"feeedddrrrffffaffeee",
+				"ooooeddrrrfffffffooo",
+				"....oddrrrrrfffffo..",
+				"....oddrrrdrrfffo...",
+				"...odddrrrddddoo....",
+				"oooddddrrrddddo.....",
+				"feeddddddooddo......",
+				"eeeeeeedddodo.......",
+				"oeeeeeedooo.........",
+			},
+		},
+		H = {
+			x = -7,
+			y = -19,
+			rows = {
+				"....o",
+				"...opooooooooooo",
+				"...oyypppygghhrroooo",
+				"oo..oaaafyrooorrppyyo",
+				"oyoooooyarrwwkreyaaypo",
+				".oypppygdrrwwkdaooooy",
+				"..ogggoderrrrrdobbboy",
+				"...ooogeorrrrrrdooo.o",
+				"...oggeoddrrrrddo",
+			},
+		},
 	},
 	pivots = {
 		H = Vector2.new(3.5, -10.5),
-		LI = Vector2.new(-3, -6.5),
-		LO = Vector2.new(-14, -13),
-		RI = Vector2.new(7, -7),
-		RO = Vector2.new(17.5, -12.5),
 		P1 = Vector2.new(-9, 8.5),
 		P2 = Vector2.new(-9.5, 10),
 		P3 = Vector2.new(-6, 10),
 	},
 	tips = {
-		LO = Vector2.new(-21.5, -21.5),
-		RO = Vector2.new(22.5, -20.5),
 		P1 = Vector2.new(-20.5, 10.5),
 		P2 = Vector2.new(-24.5, 19.5),
 		P3 = Vector2.new(-17.5, 21.5),
@@ -383,28 +280,647 @@ local CLIMB: Pose = {
 	eye = Vector2.new(4, -15),
 }
 
--- Back to front: the far (right) wing and the plumes tuck behind the body; the near (left) wing and the head overlap
--- it. "B" draws straight into the model; every other part is a hinged joint.
-local ORDER = { "RO", "RI", "P3", "P2", "P1", "B", "LO", "LI", "H" }
--- Each outer wingtip hangs inside its inner wing, so it follows the shoulder and only adds its own lag.
-local HOST: { [string]: string } = { RO = "RI", LO = "LI" }
+-- Low to high. Elbows rise before the primary feathers fan out. Each
+-- drawing includes its own tip locations so sparks follow the painted tips.
+type Drawing = { left: Part, right: Part, leftTip: Vector2, rightTip: Vector2 }
+local HOVER: { Drawing } = {
+	{
+		left = {
+			x = -25,
+			y = -9,
+			rows = {
+				"..............o",
+				".............of",
+				"............ofc",
+				"...........ofcc",
+				"..........ofccd",
+				"..........occdd",
+				".........occccd",
+				".........ocddcc",
+				"........ocddddc",
+				"........oceeeee",
+				".......occeeeee",
+				".......ocffffee",
+				"......ocfffafff",
+				".....ocfegaaaoo",
+				"....offfgaaao",
+				"...ocfogaayo",
+				"..ocffogo.o",
+				"..ofoooyo",
+				"...o...o",
+			},
+		},
+		right = {
+			x = 10,
+			y = -7,
+			rows = {
+				"oo",
+				"ccoo",
+				"ccffo",
+				"dcccco",
+				"ddcccfo",
+				"dddddco",
+				"ddddddfo",
+				"dddcddco",
+				"eedccdcco",
+				"eeddeddcco",
+				"fedeeeecco",
+				"ooeeeeefcco",
+				".oeeeefdfcco",
+				"..ooofggofcco",
+				"....ofeggeffco",
+				".....oofooooo",
+				".......o",
+			},
+		},
+		leftTip = Vector2.new(-21.5, 7.5),
+		rightTip = Vector2.new(22.5, 7.5),
+	},
+	{
+		left = {
+			x = -25,
+			y = -9,
+			rows = {
+				"..............o",
+				".............of",
+				"............ofc",
+				"...........ofcc",
+				"..........ofccd",
+				".........occcdd",
+				".........occccd",
+				"........ocdddcc",
+				".......occedddc",
+				".......occeeeee",
+				"......ocfffeeee",
+				".....ocfeffffee",
+				"....offfggaafff",
+				"...ocfogaaaaaoo",
+				"..ocffogooyao",
+				"..ofoooyo.oo",
+				"...o...o",
+			},
+		},
+		right = {
+			x = 10,
+			y = -7,
+			rows = {
+				"oooo",
+				"ccffo",
+				"ccccco",
+				"dccccfo",
+				"dddddcfo",
+				"ddddddco",
+				"dddcddcco",
+				"dddccddcco",
+				"eeddedecco",
+				"eedeeeefcco",
+				"feeeeefdfcco",
+				"ooeeeeggofcco",
+				"..ooofeggeffco",
+				"....ofofooooo",
+				".....o.o",
+			},
+		},
+		leftTip = Vector2.new(-21.5, 5.5),
+		rightTip = Vector2.new(22.5, 5.5),
+	},
+	{
+		left = {
+			x = -25,
+			y = -9,
+			rows = {
+				".............oo",
+				"............off",
+				"...........ofcc",
+				"..........ofccc",
+				".........occcdd",
+				"........occcccd",
+				"......ooccdddcd",
+				".....ogcccedddc",
+				"....ofccffeeeec",
+				"..ooccffeffeeee",
+				".occffooggfffee",
+				".offoooggaaaffe",
+				"..ooodgyaoaaaof",
+				"....oaaaooyao.o",
+				".....ooo..oo",
+			},
+		},
+		right = {
+			x = 10,
+			y = -8,
+			rows = {
+				".ooo",
+				"ocffoo",
+				"cccccfo",
+				"ccccccfo",
+				"ddddddcco",
+				"ddddddccco",
+				"dddcdddccco",
+				"dddccdefccco",
+				"deddeeedffccoo",
+				"eedeeefgoeffcco",
+				"eeeeeegggooofo",
+				"foeeefefggo.o",
+				"o.ooofoooo",
+				".....o",
+			},
+		},
+		leftTip = Vector2.new(-22.5, 1.5),
+		rightTip = Vector2.new(23.5, 1.5),
+	},
+	{
+		left = {
+			x = -25,
+			y = -9,
+			rows = {
+				"............ooo",
+				"..........oofff",
+				".........ocfccc",
+				"........occcccc",
+				"......ooccdccdd",
+				".....ogccceddcd",
+				"....ofccffeddcd",
+				"..ooccffeffeedc",
+				".occffooggfeeec",
+				".offoooggaaffee",
+				"..ooodgyaoaafee",
+				"....oaaaooyaafe",
+				".....ooo..oaoof",
+				"...........o..o",
+			},
+		},
+		right = {
+			x = 10,
+			y = -9,
+			rows = {
+				"..oo",
+				".offoo",
+				"occccfo",
+				"ccccccfo",
+				"ccddddcco",
+				"ddddddccco",
+				"dddcdddccco",
+				"dddccdefcccooo",
+				"ddddeeedffcccco",
+				"dedeeefgoefffo",
+				"eeeeeegggoooo",
+				"eeeeefefggo",
+				"foooofoooo",
+				"o....o",
+			},
+		},
+		leftTip = Vector2.new(-22.5, -0.5),
+		rightTip = Vector2.new(23.5, -0.5),
+	},
+	{
+		left = {
+			x = -25,
+			y = -10,
+			rows = {
+				"...........oo",
+				".........ooffoo",
+				"........occccff",
+				"......ooccccccc",
+				".....ogcccddccc",
+				"....ofccffedddd",
+				"..ooccffefeedcd",
+				".occffooggfeecd",
+				".offoooggaffedc",
+				"..ooodgyaoaafec",
+				"....oaaaooaafee",
+				".....ooo.oyaaee",
+				"..........ooofe",
+				".............of",
+				"..............o",
+			},
+		},
+		right = {
+			x = 10,
+			y = -10,
+			rows = {
+				"...ooo",
+				"..ofcfo",
+				".ofcccfo",
+				"occcddcco",
+				"cccdddccco",
+				"ccdddddccco",
+				"dddccdefcccooo",
+				"dddceeedffcccco",
+				"ddddeefgoefffo",
+				"dddeeegggoooo",
+				"dedeefefggo",
+				"eeeeofoooo",
+				"eeeo.o",
+				"foo",
+				"o",
+			},
+		},
+		leftTip = Vector2.new(-22.5, -2.5),
+		rightTip = Vector2.new(23.5, -2.5),
+	},
+	{
+		left = {
+			x = -25,
+			y = -11,
+			rows = {
+				"..........ooo",
+				".........ocffo",
+				"......oooccccfo",
+				".....ogcccdcccf",
+				"..ooofccccedccc",
+				".occccffffedddc",
+				".offffooeffedcd",
+				"..ooooogggfeecd",
+				"....odgygaafedd",
+				"....oaaaaoaafec",
+				".....oooooyafec",
+				"..........oaaee",
+				"...........oofe",
+				".............oe",
+				".............of",
+				"..............o",
+			},
+		},
+		right = {
+			x = 10,
+			y = -11,
+			rows = {
+				"...ooo",
+				"..ofcfoo",
+				".ofcccfco",
+				".occddccco",
+				"occdddcccco",
+				"ccdddddfcccooo",
+				"ccdccdedffcccco",
+				"dddceeegoefffo",
+				"ddddeefggoooo",
+				"dddeeegfggo",
+				"dddeefeooo",
+				"deeeofo",
+				"eeeo.o",
+				"eeo",
+				"fo",
+				"o",
+			},
+		},
+		leftTip = Vector2.new(-22.5, -5.5),
+		rightTip = Vector2.new(23.5, -4.5),
+	},
+}
+
+local SOAR: { Drawing } = {
+	{
+		left = {
+			x = -25,
+			y = -14,
+			rows = {
+				".............oo",
+				"............off",
+				"...........ofcc",
+				"..........ogccc",
+				".........ogfccd",
+				"........oyacccc",
+				".......opafcdcc",
+				"......ofyfcdddc",
+				"...ooogcaccdddd",
+				"..oyyyfcfcddedd",
+				".opyggfccddeeed",
+				"..oogffceeeeeee",
+				"....oofeeeeffee",
+				"...oyyfggfffffe",
+				"..oppaaggffggff",
+				"...ooooyyaagoof",
+				"......oppaoo..o",
+				".......ooo",
+			},
+		},
+		right = {
+			x = 10,
+			y = -10,
+			rows = {
+				"..oooo",
+				".occcco",
+				"occcccgo",
+				"cccccccyo",
+				"cccccdcgcooooo",
+				"ddddddddcgypyfo",
+				"ddddddddccgyfo",
+				"dddddddddccfo",
+				"dddddedeedoo",
+				"eeedeeeeeeffo",
+				"eeeeeeeeefffo",
+				"oeeeeeeeffoo",
+				".ooeeeeeoo",
+				"...oooffo",
+				"......oo",
+			},
+		},
+		leftTip = Vector2.new(-22.5, -3.5),
+		rightTip = Vector2.new(23.5, -4.5),
+	},
+	{
+		left = {
+			x = -25,
+			y = -14,
+			rows = {
+				"............ooo",
+				".........ooofff",
+				"........oyggccc",
+				"......ooyaafccc",
+				"....ooyggffcccd",
+				"..ooyagfacccdcc",
+				".opyggfffccddcc",
+				"..ooffcecdddddc",
+				"...ooogfeeddedd",
+				"..opyyagffeeedd",
+				"...ooyyaggfeeed",
+				".....ooggafffee",
+				".....opyyaagffe",
+				"......oooyaggfe",
+				".........oaaaff",
+				"..........oooof",
+				"..............o",
+			},
+		},
+		right = {
+			x = 10,
+			y = -11,
+			rows = {
+				"...oooo",
+				"..occcgoo",
+				".occcccycooooo",
+				"occccccgcgypyfo",
+				"cccccdddccgyfo",
+				"cccddddddccfo",
+				"ddddddddedoo",
+				"dddddddeeeffo",
+				"dddddeeeefffo",
+				"ddddeeeeffoo",
+				"eeeeeeeeoo",
+				"eeeeeeeeo",
+				"oeeeeeffo",
+				".ooooooo",
+			},
+		},
+		leftTip = Vector2.new(-22.5, -7.5),
+		rightTip = Vector2.new(23.5, -7.5),
+	},
+	{
+		left = {
+			x = -25,
+			y = -15,
+			rows = {
+				"...ooooo...ooo",
+				"..oppyygooocffo",
+				"...oyyyaggcfccf",
+				"....ooaaaagcccc",
+				"...ooooofffcccc",
+				"..oppyaagfcddcd",
+				"...oyyagcccddcc",
+				"....oogfddddddc",
+				".....oofeedeedc",
+				"....opyagfeeedd",
+				".....oyyaaffeed",
+				"......oofgfffed",
+				"......oyyaggfee",
+				".......oyyaggfe",
+				"........ooooofe",
+				".............of",
+				".............of",
+				"..............o",
+			},
+		},
+		right = {
+			x = 10,
+			y = -14,
+			rows = {
+				"......o...oo",
+				".....ocooopyo",
+				"....ocgggpago",
+				"..ooccgypaao",
+				".occcccgaaooo",
+				".occcdcdgegyyo",
+				"occccdcdegfgfo",
+				"ccccddddfffffo",
+				"ccdddddeffdoo",
+				"dddddedeeeeo",
+				"dddddedeeeo",
+				"ddddeeeeeeo",
+				"ddedeeeeeo",
+				"eeeeeeefeo",
+				"eeeeeeeoo",
+				"oeeeoofo",
+				".ooo..o",
+			},
+		},
+		leftTip = Vector2.new(-21.5, -13.5),
+		rightTip = Vector2.new(22.5, -8.5),
+	},
+	{
+		left = {
+			x = -25,
+			y = -18,
+			rows = {
+				".....ooo",
+				"....oppyo",
+				"....oyypao.oo",
+				".....oayygoffo",
+				"...ooooayagfcfo",
+				"..opyyoogffcccf",
+				"...opyagfcccccc",
+				"....ooyafccddcc",
+				".....oogdddddcd",
+				"....oyogeedddcc",
+				"....opyafeeeedc",
+				".....oyaafeeedc",
+				"......ooagffedd",
+				"......opyagffed",
+				".......oyaagfed",
+				"........oooggee",
+				"...........oofe",
+				"............ofe",
+				".............of",
+				".............of",
+				"..............o",
+			},
+		},
+		right = {
+			x = 10,
+			y = -17,
+			rows = {
+				"..........oo",
+				".........opyo",
+				".........oago",
+				".....oooopao",
+				"....ocgypaooo",
+				"...occggaagyyo",
+				"..occccdgefgfo",
+				".occcdcdegfffo",
+				".occcdddffdoo",
+				"occcdddeffeo",
+				"cccddddeeeo",
+				"ccdddedeeeo",
+				"dddddeeeeeo",
+				"ddddeeeeeo",
+				"ddddeeefeo",
+				"ddeeeeeoo",
+				"eeeeeefo",
+				"eeeeooo",
+				"oeoo",
+				".o",
+			},
+		},
+		leftTip = Vector2.new(-21.5, -12.5),
+		rightTip = Vector2.new(22.5, -11.5),
+	},
+	{
+		left = {
+			x = -25,
+			y = -21,
+			rows = {
+				".....oo",
+				"....oppo",
+				"....oyyo",
+				".....oypoo",
+				"......oypyoo",
+				"....o..oypggo",
+				"...opoooyaaffo",
+				"...opyyaaffccfo",
+				"....oygafcccccf",
+				".....ofacccdccc",
+				".....oofdddddcc",
+				"....opyfeddddcd",
+				".....oyafeeedcc",
+				"......oyafeeedc",
+				"......oggaffedc",
+				"......oyaggfedd",
+				"......opyaafedd",
+				".......oyaggfed",
+				"........oooogee",
+				"............ofe",
+				"............ofe",
+				".............of",
+				".............of",
+				"..............o",
+			},
+		},
+		right = {
+			x = 10,
+			y = -20,
+			rows = {
+				"..........oo",
+				".........opyo",
+				"........opago",
+				".......opaao",
+				"......oyaaooo",
+				".....ogggegyyo",
+				".....ocdegfgfo",
+				"....occdfffffo",
+				"...occddffdoo",
+				"..occddeeeeo",
+				".occcddeeeo",
+				".occdddeeeo",
+				"occdddeeeo",
+				"cccddeeeeo",
+				"ccdddeefo",
+				"ddddeeefo",
+				"ddddeefo",
+				"dddeeeo",
+				"ddeeeo",
+				"eeeeo",
+				"eeeo",
+				"oeo",
+				".o",
+			},
+		},
+		leftTip = Vector2.new(-20.5, -14.5),
+		rightTip = Vector2.new(22.5, -14.5),
+	},
+	{
+		left = {
+			x = -25,
+			y = -23,
+			rows = {
+				".....oo",
+				"....oppo",
+				"....oyypoo",
+				".....oyppyo",
+				"....o.oaypgo",
+				"...opooogyao",
+				"...opyyaaffgo",
+				"....oyaffccffo",
+				".....ofaccccco",
+				"......offddccfo",
+				".....oofedddccf",
+				"....opygfeeddcc",
+				".....oyafeeddcc",
+				"......oyaffedcd",
+				"......ogaggeecc",
+				"......oyyaafedc",
+				".......oyaafedc",
+				"........ooggfdd",
+				"..........ogfed",
+				"...........oged",
+				"............oee",
+				"............ofe",
+				"............ofe",
+				".............of",
+				".............of",
+				"..............o",
+			},
+		},
+		right = {
+			x = 10,
+			y = -22,
+			rows = {
+				"..........oo",
+				".........opyo",
+				"........opago",
+				".......opaao",
+				"......oyaaooo",
+				".....ogggegyyo",
+				".....ocdegfgfo",
+				".....ocdfffffo",
+				".....oddffdoo",
+				"....oddeeeeo",
+				"...ocddeeeo",
+				"..occddeeeo",
+				".occddeeeo",
+				".occdeeeeo",
+				"occddeefo",
+				"cccddeefo",
+				"ccddeefo",
+				"ddddeeo",
+				"ddddeo",
+				"dddeeo",
+				"ddeeo",
+				"eeeeo",
+				"eeeo",
+				"oeo",
+				".o",
+			},
+		},
+		leftTip = Vector2.new(-20.5, -17.5),
+		rightTip = Vector2.new(22.5, -16.5),
+	},
+}
+
+local ORDER = { "P3", "P2", "P1", "B", "H" }
 local NAMES: { [string]: string } = {
-	RI = "RightWing",
-	RO = "RightWingtip",
 	P3 = "TailPlume3",
 	P2 = "TailPlume2",
 	P1 = "TailPlume1",
-	LI = "LeftWing",
-	LO = "LeftWingtip",
+	B = "Breast",
 	H = "Head",
+	L = "LeftWing",
+	R = "RightWing",
 }
--- Stacking among the model's children; the embers drift behind the whole bird. Inside a joint the strips draw at 2,
--- over a nested wingtip (1) and under the blink lid (3).
-local LAYER: { [string]: number } = { Embers = 1, RI = 2, P3 = 3, P2 = 4, P1 = 5, B = 6, LI = 7, H = 8 }
+local LAYER: { [string]: number } = { Embers = 1, P3 = 3, P2 = 4, P1 = 5, B = 6, L = 6, R = 6, H = 8 }
 
 type Strip = {
-	position: Vector2,
-	size: Vector2,
+	position: UDim2,
+	size: UDim2,
 	rotation: number,
 	color: ColorSequence,
 	alpha: NumberSequence,
@@ -483,7 +999,7 @@ local function gradient(cells: { string }, first: number, finish: number): (Colo
 end
 
 -- A part's strips, by row or by column (whichever needs fewer frames), placed relative to its joint's pivot.
-local function partStrips(part: Part, pivot: Vector2): { Strip }
+local function partStrips(part: Part, pivot: Vector2, vertical: boolean?): { Strip }
 	local height, width = #part.rows, 0
 	for _, row in part.rows do
 		width = math.max(width, #row)
@@ -504,14 +1020,17 @@ local function partStrips(part: Part, pivot: Vector2): { Strip }
 		end
 		return cells
 	end
-	local rows, columns = 0, 0
-	for r = 1, height do
-		rows += #spans(line(true, r))
+	local byRow = false
+	if not vertical then
+		local rows, columns = 0, 0
+		for r = 1, height do
+			rows += #spans(line(true, r))
+		end
+		for c = 1, width do
+			columns += #spans(line(false, c))
+		end
+		byRow = rows <= columns
 	end
-	for c = 1, width do
-		columns += #spans(line(false, c))
-	end
-	local byRow = rows <= columns
 	local out: { Strip } = {}
 	for index = 1, if byRow then height else width do
 		local cells = line(byRow, index)
@@ -522,9 +1041,11 @@ local function partStrips(part: Part, pivot: Vector2): { Strip }
 			local cell = if byRow
 				then Vector2.new(first - 1, index - 1)
 				else Vector2.new(index - 1, first - 1)
+			local offset = (Vector2.new(part.x, part.y) + cell - pivot) * CELL
+			local size = (if byRow then Vector2.new(length, 1) else Vector2.new(1, length)) * CELL
 			table.insert(out, {
-				position = (Vector2.new(part.x, part.y) + cell - pivot) * CELL,
-				size = (if byRow then Vector2.new(length, 1) else Vector2.new(1, length)) * CELL,
+				position = UDim2.fromOffset(offset.X, offset.Y),
+				size = UDim2.fromOffset(size.X, size.Y),
 				rotation = if byRow then 0 else 90,
 				color = color,
 				alpha = alpha,
@@ -537,25 +1058,31 @@ end
 local function poseStrips(pose: Pose): { [string]: { Strip } }
 	local out: { [string]: { Strip } } = {}
 	for _, name in ORDER do
-		out[name] = partStrips(pose.parts[name], if name == "B" then Vector2.zero else pose.pivots[name])
+		out[name] =
+			partStrips(pose.parts[name], if name == "B" then Vector2.zero else pose.pivots[name], name == "B")
 	end
 	return out
 end
 
--- Built once per client: both poses' strips, and how many frames each part keeps across a swap.
 local STRIPS = { idle = poseStrips(IDLE), climb = poseStrips(CLIMB) }
-local KEPT: { [string]: number } = {}
-local FLOATING = 0
-do
-	local idleExtra, climbExtra = 0, 0
-	for _, name in ORDER do
-		local idle, climb = #STRIPS.idle[name], #STRIPS.climb[name]
-		KEPT[name] = math.min(idle, climb)
-		idleExtra += idle - KEPT[name]
-		climbExtra += climb - KEPT[name]
-	end
-	FLOATING = math.max(idleExtra, climbExtra)
+local capacity: { [string]: number } = { L = 0, R = 0 }
+for _, name in ORDER do
+	capacity[name] = math.max(#STRIPS.idle[name], #STRIPS.climb[name])
 end
+
+type Beat = { left: { Strip }, right: { Strip }, leftTip: Vector2, rightTip: Vector2 }
+local function compile(drawings: { Drawing }): { Beat }
+	local beats: { Beat } = {}
+	for i, drawing in drawings do
+		local left = partStrips(drawing.left, Vector2.zero, true)
+		local right = partStrips(drawing.right, Vector2.zero, true)
+		capacity.L = math.max(capacity.L, #left)
+		capacity.R = math.max(capacity.R, #right)
+		beats[i] = { left = left, right = right, leftTip = drawing.leftTip, rightTip = drawing.rightTip }
+	end
+	return beats
+end
+local BEATS = { idle = compile(HOVER), climb = compile(SOAR) }
 
 local TAU = math.pi * 2
 local IDLE_HZ, CLIMB_HZ = 2.2, 2.7
@@ -563,12 +1090,6 @@ local BLINK = 0.11
 local EMBERS = 8
 local EMBER_GOLD, EMBER_ORANGE = Color3.fromHex("#FFD426"), Color3.fromHex("#FF6B1A")
 local SOURCES = { "LO", "RO", "P1", "P2", "P3" }
-
--- Wingtip lift in degrees over the drawn pose (+ raises the tips): idle -16..+14, climb -22..+28 (a high V).
-local function stroke(phase: number, climb: number): number
-	local s = math.sin(phase)
-	return (-1 + 15 * s) * (1 - climb) + (3 + 25 * s) * climb
-end
 
 -- The ascent kick: a snappy 0.09 s rise, then a quick settle.
 local function impulse(age: number): number
@@ -593,42 +1114,45 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	local model = Screen.frame(parent, { Name = "Phoenix", Size = UDim2.fromOffset(1, 1) })
 	Ui.make("UIScale", { Scale = SCALE, Parent = model })
 	local joints: { [string]: Frame } = {}
-	for _, name in { "RI", "RO", "P3", "P2", "P1", "LI", "LO", "H" } do
-		local host = HOST[name]
-		joints[name] = Screen.frame(if host then joints[host] else model, {
+	type Item = { frame: Frame, gradient: UIGradient }
+	local pool: { [string]: { Item } } = {}
+	for name, count in capacity do
+		local joint = Screen.frame(model, {
 			Name = NAMES[name],
+			Position = UDim2.fromOffset(0, 0),
+			Rotation = 0,
 			Size = UDim2.fromOffset(0, 0),
-			ZIndex = if host then 1 else LAYER[name],
+			ZIndex = LAYER[name],
 		})
+		joints[name] = joint
+		local items: { Item } = {}
+		for i = 1, count do
+			local frame = Instance.new("Frame")
+			frame.Name = "Strip"
+			frame.BorderSizePixel = 0
+			frame.BackgroundColor3 = Color3.new(1, 1, 1)
+			frame.Visible = false
+			frame.ZIndex = 2
+			local shading = Instance.new("UIGradient")
+			shading.Parent = frame
+			frame.Parent = joint
+			items[i] = { frame = frame, gradient = shading }
+		end
+		pool[name] = items
 	end
 
-	-- The strip pool: each part keeps KEPT[part] frames through a swap; the floating rest move between parts.
-	type Item = { frame: Frame, gradient: UIGradient }
-	local pool: { Item } = {}
-	local kept: { [string]: { number } } = {}
-	for _, name in ORDER do
-		local list = {}
-		for k = 1, KEPT[name] do
-			table.insert(pool, { frame = nil :: any, gradient = nil :: any })
-			list[k] = #pool
+	local function paint(name: string, strips: { Strip })
+		for i, item in pool[name] do
+			local spec = strips[i]
+			if spec then
+				item.frame.Position = spec.position
+				item.frame.Size = spec.size
+				item.gradient.Rotation = spec.rotation
+				item.gradient.Color = spec.color
+				item.gradient.Transparency = spec.alpha
+			end
+			item.frame.Visible = spec ~= nil
 		end
-		kept[name] = list
-	end
-	local floatFrom = #pool
-	for _ = 1, FLOATING do
-		table.insert(pool, { frame = nil :: any, gradient = nil :: any })
-	end
-	for _, item in pool do
-		local frame = Instance.new("Frame")
-		frame.Name = "Strip"
-		frame.BorderSizePixel = 0
-		frame.BackgroundColor3 = Color3.new(1, 1, 1)
-		frame.Size = UDim2.fromOffset(0, 0)
-		frame.Visible = false
-		local gradient = Instance.new("UIGradient")
-		gradient.Parent = frame
-		frame.Parent = model
-		item.frame, item.gradient = frame, gradient
 	end
 
 	-- The blink lid: head crimson over the eye with a 1-cell dark closed-lid line along its foot.
@@ -674,98 +1198,81 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 
 	local dressed: "idle" | "climb" | nil = nil
 	local pose = IDLE
+	local drawings = BEATS.idle
+	local current: Beat? = nil
+	local function showBeat(index: number)
+		local beat = drawings[index]
+		if current ~= beat then
+			-- No yielding or reparenting between sides. Both change on the same render.
+			paint("L", beat.left)
+			paint("R", beat.right)
+			current = beat
+		end
+	end
+
 	local function dress(key: "idle" | "climb")
 		if dressed == key then
 			return
 		end
 		dressed = key
 		pose = if key == "climb" then CLIMB else IDLE
-		local used = table.create(#pool, false)
-		local float = floatFrom
+		drawings = BEATS[key]
 		for _, name in ORDER do
-			local host: Instance = if name == "B" then model else joints[name]
-			local z = if name == "B" then LAYER.B else 2
-			for k, spec in STRIPS[key][name] do
-				local index = if k <= KEPT[name] then kept[name][k] else nil
-				if not index then
-					float += 1
-					index = float
-				end
-				local item = pool[index :: number]
-				used[index :: number] = true
-				local frame = item.frame
-				frame.Position = UDim2.fromOffset(spec.position.X, spec.position.Y)
-				frame.Size = UDim2.fromOffset(spec.size.X, spec.size.Y)
-				frame.ZIndex = z
-				item.gradient.Rotation = spec.rotation
-				item.gradient.Color = spec.color
-				item.gradient.Transparency = spec.alpha
-				if frame.Parent ~= host then
-					frame.Parent = host
-				end
-				frame.Visible = true
-			end
+			paint(name, STRIPS[key][name])
 		end
-		for index, item in pool do
-			if not used[index] then
-				item.frame.Visible = false
-			end
-		end
-		for name, joint in joints do
-			local host = HOST[name]
-			local base = if host then pose.pivots[host] else Vector2.zero
-			local at = (pose.pivots[name] - base) * CELL
-			joint.Position = UDim2.fromOffset(at.X, at.Y)
+		for name, pivot in pose.pivots do
+			joints[name].Position = UDim2.fromOffset(pivot.X * CELL, pivot.Y * CELL)
 		end
 		local eye = (pose.eye - pose.pivots.H) * CELL
 		lid.Position = UDim2.fromOffset(eye.X, eye.Y)
 	end
 	dress("idle")
+	showBeat(3)
 
-	-- Where a tip cell sits in model space with the joints as currently turned.
 	local function tipAt(name: string): Vector2
-		local tip, pivots = pose.tips[name], pose.pivots
-		local host = HOST[name]
-		if host then
-			local inHost = (pivots[name] - pivots[host]) * CELL
-				+ turn((tip - pivots[name]) * CELL, joints[name].Rotation)
-			return pivots[host] * CELL + turn(inHost, joints[host].Rotation)
+		if name == "LO" or name == "RO" then
+			local beat = current :: Beat
+			return (if name == "LO" then beat.leftTip else beat.rightTip) * CELL
 		end
-		return pivots[name] * CELL + turn((tip - pivots[name]) * CELL, joints[name].Rotation)
+		local pivot = pose.pivots[name]
+		return pivot * CELL + turn((pose.tips[name] - pivot) * CELL, joints[name].Rotation)
 	end
 
-	local rng = Random.new(20261216)
-	local lastClock: number? = nil
-	local flap, sway, climbBlend = 0, 0, 0
-	local head, glance, nextGlance = 0, 0, 0.8
-	local blinkAt, blinkTwice, nextBlink = -10, false, 2.5 + rng:NextNumber() * 2
-	local launchAt, ignited = -10, false
+	local emission = 0
+	local lastClock = 0
+	local flap, climbBlend = 0, 0
+	local launchAt = -10
 	local debt = 0
+	local elapsed = 0
 
 	local function rest()
-		for _, joint in joints do
-			joint.Rotation = 0
+		showBeat(if dressed == "climb" then 4 else 3)
+		for name in pose.pivots do
+			joints[name].Rotation = 0
 		end
 		model.Position, model.Rotation = UDim2.fromOffset(0, 0), 0
 		lid.Visible = false
 		clearEmbers()
-		flap, sway, head, glance, debt = 0, 0, 0, 0, 0
-		launchAt, ignited = -10, false
-		lastClock = nil
+		flap, debt, elapsed, emission = 0, 0, 0, 0
+		launchAt = -10
 	end
 
 	return model,
 		Pixel.motion(function(_t, energy, flinch, lift, brake, flight, clock)
-			if clock == 0 or clock == (lastClock or clock) then
-				-- A still pose (cards, the banner badge, Reduce Motion, the first frame after one): drawn exactly as
+			if clock == 0 or clock == lastClock then
+				-- A still pose (cards, the banner badge, Reduce Motion, frozen previews): drawn exactly as
 				-- the reference, joints square, lid open, embers recycled.
 				dress(if lift >= 0.5 then "climb" else "idle")
 				climbBlend = if dressed == "climb" then 1 else 0
 				rest()
-				lastClock = if clock == 0 then nil else clock
+				-- Pixel.motion sends a zero sentinel without advancing its internal clock.
+				if clock > 0 then
+					lastClock = clock
+				end
 				return
 			end
-			local dt = math.clamp(clock - (lastClock :: number), 0, 1 / 15)
+			local dt = math.max(0, clock - lastClock)
+			elapsed += dt
 			lastClock = clock
 
 			-- Swap art with a little hysteresis so a wavering lift never flickers between the poses.
@@ -773,63 +1280,45 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 			if (climbing and lift < 0.2) or (not climbing and lift > 0.35) then
 				dress(if climbing then "idle" else "climb")
 				if not climbing and not flight then
-					-- No flight driver: the swap itself is the launch. Start at the top so the first stroke is down.
-					launchAt, flap = clock, math.pi / 2
+					launchAt = clock
 				end
 			end
-			climbBlend += ((if dressed == "climb" then 1 else 0) - climbBlend) * (1 - math.exp(-dt * 10))
+			-- Integrate the changing beat rate analytically, including across a long frame.
+			local target = if dressed == "climb" then 1 else 0
+			local prior = climbBlend
+			climbBlend = target + (prior - target) * math.exp(-dt * 10)
+			local blendedTime = target * dt + (prior - climbBlend) / 10
 			local launch = if flight then flight.launch else nil
-			if launch and not ignited then
-				ignited, flap = true, math.pi / 2
-			elseif not launch and flight then
-				ignited = false
-			end
 			local kick = impulse(if launch then launch else clock - launchAt)
 
 			-- Wings: a brisk 2.2 Hz hover beat, a faster high-V climb stroke; the outer primaries trail the arm.
-			local hz = (IDLE_HZ + (CLIMB_HZ - IDLE_HZ) * climbBlend)
-				* (if energy > 2 then 1.25 elseif energy < 0.5 then 0.6 else 1)
-			flap += dt * hz * TAU
-			local lag = (0.08 - 0.03 * climbBlend) * hz * TAU
-			local lift0 = stroke(flap, climbBlend)
-			local outer = stroke(flap - lag, climbBlend) - lift0
+			local speed = if energy > 2 then 1.25 elseif energy < 0.5 then 0.6 else 1
+			flap += TAU * speed * (IDLE_HZ * dt + (CLIMB_HZ - IDLE_HZ) * blendedTime)
+			-- Play six cels with eased reversals. The fan trails the body.
+			-- Prep and braking select poses on this same grid.
+			local sweep = math.sin(flap - 0.14)
 			local prep = if flight then math.clamp(flight.prep, 0, 1) else 0
-			lift0 += (20 - lift0) * prep
-			lift0 += (-6 - lift0) * math.clamp(brake, 0, 1)
-			lift0 += 12 * flinch
-			joints.LI.Rotation, joints.RI.Rotation = lift0, -lift0
-			joints.LO.Rotation, joints.RO.Rotation = outer, -outer
+			sweep += (1 - sweep) * prep
+			sweep += (-0.25 - sweep) * math.clamp(brake, 0, 1)
+			showBeat(math.clamp(math.round(3.5 + sweep * 2.5 + flinch), 1, 6))
 
-			-- Head: quick seeded micro-tilts within 4 degrees, settling between glances.
-			if clock >= nextGlance then
-				glance = rng:NextNumber(-4, 4)
-				nextGlance = clock + 0.45 + rng:NextNumber() * 1.1
-			end
-			head += (glance - head) * (1 - math.exp(-dt * 16))
-			joints.H.Rotation = head - 3 * kick + 5 * flinch
-
-			-- Plumes: sinusoidal sway, phase-shifted plume to plume, wider and quicker in the climb.
-			sway += dt * TAU * (1.5 + 0.6 * climbBlend)
+			-- One two-beat cycle: neck counterbalances the torso, then the tail follows.
+			local sway = flap * 0.5
+			local head = 2.25 * math.sin(sway - 0.4) - 0.75 * math.sin(flap)
+			joints.H.Rotation = head - 2 * kick + 3 * flinch
 			local amplitude = 10 + 6 * climbBlend
 			for i, name in { "P1", "P2", "P3" } do
-				joints[name].Rotation = amplitude * math.sin(sway - (i - 1) * 0.95) + 8 * kick
+				joints[name].Rotation = amplitude * math.sin(sway - 0.7 - (i - 1) * 0.17) + 4 * kick
 			end
-
-			-- Blink every 2.5-4.5 s (one in five a double blink), the lid shut for 110 ms each time.
-			if clock >= nextBlink then
-				blinkAt, blinkTwice = clock, rng:NextNumber() < 0.2
-				nextBlink = clock + 2.5 + rng:NextNumber() * 2
-			end
-			local since = clock - blinkAt
-			lid.Visible = since < BLINK or (blinkTwice and since >= BLINK + 0.09 and since < 2 * BLINK + 0.09)
+			lid.Visible = elapsed % 3.6 >= 3.6 - BLINK
 
 			-- The body rides each downstroke; the launch kicks it up.
 			local bob = math.sin(flap) * (2.2 + 1.2 * climbBlend)
 			model.Position = UDim2.fromOffset(0, bob + 3 * flinch - 14 * kick)
-			model.Rotation = 0
+			model.Rotation = 1.3 * math.sin(flap - 0.6)
 
 			-- Embers drift off the wingtips and the plume tips, gold cooling to orange as they fade.
-			debt += dt * (4 + 6 * climbBlend)
+			debt += math.min(dt, 0.25) * (4 + 6 * climbBlend)
 			while debt >= 1 do
 				debt -= 1
 				local free: Ember? = nil
@@ -843,17 +1332,15 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 					debt = 0
 					break
 				end
-				local source = SOURCES[math.clamp(math.floor(rng:NextNumber() * #SOURCES) + 1, 1, #SOURCES)]
+				local source = SOURCES[emission % #SOURCES + 1]
+				emission += 1
 				local at = tipAt(source)
-				local outward = at
-					- pose.pivots[if source == "LO" then "LI" elseif source == "RO" then "RI" else source]
-						* CELL
+				local outward = at - (pose.pivots[source] or Vector2.zero) * CELL
 				outward = if outward.Magnitude > 0 then outward.Unit else Vector2.new(0, 1)
 				local ember = free :: Ember
-				ember.position = at + Vector2.new(rng:NextNumber(-2, 2), rng:NextNumber(-2, 2))
-				ember.velocity = outward * (5 + 3 * rng:NextNumber())
-					+ Vector2.new(rng:NextNumber(-2, 2), -8 + 18 * climbBlend)
-				ember.age, ember.life = 0, 0.45 + 0.25 * rng:NextNumber()
+				ember.position = at
+				ember.velocity = outward * 7 + Vector2.new(emission % 3 - 1, -8 + 18 * climbBlend)
+				ember.age, ember.life = 0, 0.55
 				ember.frame.BackgroundColor3 = EMBER_GOLD
 				ember.frame.BackgroundTransparency = 0
 				ember.frame.Visible = true

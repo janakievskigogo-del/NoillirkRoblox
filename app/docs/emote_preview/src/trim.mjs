@@ -1,0 +1,3 @@
+// node trim.mjs <pets_raw.json>  ->  pets.json: only the 8 seconds of idling, nothing of the climb
+import fs from 'node:fs';const P=JSON.parse(fs.readFileSync(process.argv[2]));for(const p of Object.values(P)){p.tracks=p.tracks.map(t=>t.filter(k=>k[0]<240));const keep=p.tracks.map(t=>t.length>0);if(keep.includes(false)){const map=[];let n=0;keep.forEach((k,i)=>map[i+1]=k?++n:0);p.tracks=p.tracks.filter((_,i)=>keep[i]).map(t=>t.map(([f,c])=>[f,c.map((v,i)=>i%2&&c[i-1]===1&&v?map[v]:v)]));if(Array.isArray(p.fx))p.fx=p.fx.map(i=>map[i]).filter(Boolean)}delete p.phases;p.frames=240}
+fs.writeFileSync(new URL('./pets.json',import.meta.url),JSON.stringify(P));console.log(fs.statSync(new URL('./pets.json',import.meta.url)).size);

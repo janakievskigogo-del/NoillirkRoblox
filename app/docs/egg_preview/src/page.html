@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Noillirk Cracked Egg preview</title>
+<style>/*FONTS*/
+html,body{height:100%;margin:0;background:#0b0f18;color:#f3eedf;font:700 15px Builder,sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column}
+#view{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 10px 4px}
+#cv{display:block;border-radius:6px;touch-action:manipulation}
+#bar{display:flex;flex-wrap:wrap;gap:8px 18px;padding:8px 14px 12px;align-items:center;justify-content:center}
+.g{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.g>span{color:#9aa4b8;font-size:13px;margin-right:4px}
+button{font:inherit;color:#f3eedf;background:#1d2534;border:1px solid #33405a;border-radius:6px;padding:9px 12px;min-height:40px;cursor:pointer}
+button:hover{background:#28334a}button[aria-pressed=true]{background:#f4c542;border-color:#f4c542;color:#1b1508}
+button:disabled{opacity:.38;cursor:default}button:focus-visible{outline:2px solid #5ce1e6;outline-offset:2px}
+#note{width:100%;text-align:center;color:#c3cbdb;font-size:14px;min-height:18px}
+</style></head><body>
+<div id="view"><canvas id="cv" role="img" aria-label="Noillirk lobby with the Cracked Egg starter pet"></canvas></div>
+<div id="bar"><div class="g" id="views"><span>View</span></div><div class="g" id="stages"><span>Jump to</span></div><div class="g"><button id="hatch">Play the hatch</button><button id="phone" aria-pressed="false">Phone size</button></div><div id="note" aria-live="polite"></div></div>
+<script>/*ART*/</script>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),cv=$('cv'),g=cv.getContext('2d'),q=new URLSearchParams(location.search),RES=2;
+/*KIT*/
+/*PET*/
+const T0=THEMES.forest,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S={view:q.get('view')||'lobby',stage:+(q.get('stage')||0),phone:q.get('phone')==='1',act:q.get('act')||'idle',t0:0,nudge:null,hover:null};
+const freeze=q.has('t')?+q.get('t'):null;
+const RECT={Sign:[4,4,600,280],Dock:[4,288,740,346],Daily:[4,828,189,89],Ranked:[210,828,202,89],Classic:[416,922,204,89],Begin:[4,640,596,88],Multi:[4,734,596,80],Balance:[616,4,224,93],Shop:[848,4,124,99],Rank:[612,112,84,102],Help:[708,112,84,102],Sound:[804,112,84,102],Settings:[900,112,84,102]};
+const sat=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=u=>1-(1-sat(u))**3,into=u=>sat(u)**2,seg=(t,a,b)=>sat((t-a)/(b-a));
+let home,bg;
+// ---- where the lobby puts things (the same rules as Screens/Home.luau)
+function lay(){return S.phone?{w:667,h:375,cell:44,step:46,gear:[617,10],wallet:[14,73,106,44],shop:[14,116,60,47],logo:[234,0,206,96],s:.88,cx:333.5,bottom:349,petTop:87,petLow:203,px:2,ps:.82}
+ :{w:W,h:H,cell:69,step:72,gear:[1380,66],wallet:[6,66,188,78],shop:[194,64,104,83],logo:[476,0,502,234],s:1.675,cx:727,bottom:714,petTop:205,petLow:452,px:3,ps:1.2}}
+// clean column, then where its paint covers the icon or word: x, width, top, height
+const BLANK={Shop:[17,20,86,42,46],Daily:[24,26,56,22,46],Ranked:[22,24,62,22,46],Multi:[84,90,68,18,44]};
+const spriteCache=new Map();
+function art(key,mode){const id=key+mode;if(spriteCache.has(id))return spriteCache.get(id);const r=RECT[key],a=document.createElement('canvas');a.width=r[2];a.height=r[3];const x=a.getContext('2d');
+ x.drawImage(home,r[0],r[1],r[2],r[3],0,0,r[2],r[3]);
+ if(mode==='open'){// the painted button with clean paint where its words were
+  x.drawImage(home,r[0]+72,r[1],8,r[3],72,0,452,r[3])}
+ if(mode==='shut'){const b=BLANK[key];if(b)x.drawImage(home,r[0]+b[0],r[1]+b[3],4,b[4],b[1],b[3],b[2],b[4]);x.globalCompositeOperation='saturation';x.fillStyle='hsl(0,0%,50%)';x.globalAlpha=.55;x.fillRect(0,0,999,999);x.globalAlpha=1;x.globalCompositeOperation='destination-in';x.drawImage(home,r[0],r[1],r[2],r[3],0,0,r[2],r[3]);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(12,16,26,.60)';x.fillRect(0,0,999,999)}
+ if(mode==='lit'){x.globalCompositeOperation='source-atop';x.fillStyle='#fff3c8';x.fillRect(0,0,999,999)}
+ spriteCache.set(id,a);return a}
+const LOCK=['..KKKKKKK..','.KttttttsK.','.KtTKKKTsK.','.KtTK.KTsK.','.KtTK.KTsK.','.KtTK.KTsK.','.KtTK.KTsK.'],BODY=['KK..KKK..KK','KhhhhhhhhyK','KyyyKKKyyoK','KyyyKKKyyoK','KyyyyKyyyoK','KyyyyKyyyoK','KoooooooooK','KKKKKKKKKKK'],LP={K:'#15131a',t:'#e6ecf6',T:'#c3ccdc',s:'#8c97ad',h:'#fff0a0',y:'#ffd24d',o:'#d48a1c'};
+function padlock(x,y,px,open=0){const w=11*px;spr('lk',LOCK,LP,x-w/2,y-6.5*px-Math.round(open*3)*px,px);spr('lb',BODY,LP,x-w/2,y-2.5*px,px)}
+// Locks, in the order they open. at: where the padlock sits, as a share of the button.
+const LOCKS={Shop:{on:5.15,at:[.5,.63],say:'THE SHOP'},Ranked:{on:5.45,at:[.25,.49],say:'RANKED'},Daily:{on:5.75,at:[.27,.49],say:'DAILY'},Multi:{on:6.05,at:[.21,.49],say:'MULTIPLAYER'},Rank:{on:6.35,at:[.5,.49],say:'RANKS'}};
+let hits=[];
+function tile(key,x,y,w,h,now,o={}){
+ const lock=LOCKS[key],hatchT=S.act==='hatch'?now:S.stage>3?99:-1,open=!lock||hatchT>=lock.on+.16,pop=lock&&hatchT>lock.on+.16?seg(hatchT,lock.on+.16,lock.on+.5):1;
+ let dx=0;const n=S.nudge;if(n&&n.key===key){const u=(clock-n.at);if(u<.35)dx=Math.round(Math.sin(u*55)*4*(1-u/.35))}
+ const z=1+(open&&pop<1?Math.sin(pop*Math.PI)*.07:0),X=x+w/2+dx,Y=y+h/2;
+ c.save();c.translate(X,Y);c.scale(z,z);c.imageSmoothingEnabled=true;c.drawImage(art(key,open?(o.mode||''):'shut'),-w/2,-h/2,w,h);
+ if(open&&(pop<1||S.hover===key)){c.globalAlpha=pop<1?(1-pop)*.35:.12;c.drawImage(art(key,'lit'),-w/2,-h/2,w,h);c.globalAlpha=1}
+ c.restore();
+ if(lock&&hatchT<lock.on+.7){const u=seg(hatchT,lock.on,lock.on+.16),f=seg(hatchT,lock.on+.2,lock.on+.7);const px=o.px;c.save();c.globalAlpha=1-into(f);padlock(x+dx+w*lock.at[0],y+h*lock.at[1]+into(f)*34,px,u);c.restore()}
+ hits.push({key,x,y,w,h,open})}
+function shield(x,y,p){spr('sh',['KKKKKKKKKKK','KaaaaaaaadK','KabbbbbbbdK','KabbbbbbbdK','KabwwwwwbdK','KabbbbbbbdK','KabbbbbbbdK','.KabbbbbdK.','..KabbbdK..','...KdddK...','....KKK....'],{K:'#15131a',a:'#7a86ab',b:'#4a5578',d:'#343d5b',w:'#aab4d2'},x-5.5*p,y-5.5*p,p)}
+
+const PIP=['..KKK..','.KwwsK.','KwwwwsK','KwwwwsK','KwwwssK','.KsssK.','..KKK..'];
+// The little sign on the lobby panel's top beam: how many games are left.
+function sign(L,now){if(S.stage>3||S.act==='hatch'&&now>1)return;
+ const px=L.px,done=S.act==='return'&&now<.62?S.stage-1:S.stage,nudge=S.nudge&&clock-S.nudge.at<1.9?S.nudge:null;
+ let text=done>=3?'READY TO HATCH':done===2?'1 GAME TO HATCH':`${3-done} GAMES TO HATCH`,pips=true,flip=1;
+ if(nudge){text='HATCH TO OPEN '+LOCKS[nudge.key].say;pips=false;flip=Math.min(1,Math.abs((clock-nudge.at)/.09-1))}
+ const size=S.phone?12:16,h=S.phone?28:48;c.font=size+'px Arcade';const tw=c.measureText(text).width,pw=pips?3*9*px-2*px+5*px:0,w=Math.max(S.phone?170:300,Math.ceil((tw+pw+(S.phone?28:54))/px)*px),top=L.bottom-128*L.s-h-1;
+ c.save();c.translate(L.cx,top+h/2);c.scale(1,Math.max(.04,flip));
+ P('forest',Math.round(-w/2/px)*px,-h/2,w,h,{deco:1,seed:3},px);let x=-(tw+pw)/2;
+ if(pips)for(let i=0;i<3;i++){const on=i<done,pop=S.act==='return'&&i===done-1?1+Math.sin(seg(now,.62,.95)*Math.PI)*.45:1;c.save();c.translate(x+3.5*px+i*9*px,0);c.scale(pop,pop);spr('pip'+on,PIP,on?{K:'#0a0f19',w:'#ffe9bd',s:'#d9b07a'}:{K:'#0a0f19',w:'#4a5a80',s:'#364466'},-3.5*px,-3.5*px,px);c.restore()}
+ txt(text,x+pw,1,size,{arc:1,al:'left',out:0,c:nudge?'#ffd24d':'#ffe9b8'});c.restore()}
+
+function chips(t,n,x,y,z,seedN=0){if(t<0||t>1.1)return;for(let i=0;i<n;i++){const a=(i*2.4+seedN)%6.28,v=60+((i*37+seedN*13)%50),X=x+Math.cos(a)*(8+v*t)*z,Y=y+(Math.sin(a)*14-70*t+260*t*t)*z,s=(i%3?3:4.5)*z;c.fillStyle='#0B0B12';c.fillRect(X-1,Y-1,s+2,s+2);c.fillStyle=['#f6e6c8','#e0c298','#fffaf0'][i%3];c.fillRect(X,Y,s,s)}}
+// The pet on its spot. x, foot: where its feet are. z: size.
+function petAt(x,foot,z,t,o={}){c.save();c.translate(x,foot);c.scale(z,z);c.translate(0,-FOOT);
+ const stage=S.stage,swing=(o.rot||0)*Math.PI/180,blink=(t%4.3)<.13||(t%4.3>.3&&t%4.3<.4),look=[0,1,1,0,-1,-1][Math.floor(t/1.25)%6];
+ // the strings stay tied to the pet when it rocks or squashes
+ if(o.balloons!==false){const r=(FOOT-(stage>3?0:EY+2))*(o.sy||1);balloonSet(t,FOOT-r*Math.cos(swing),o.lift||0,r*Math.sin(swing))}
+ c.translate(0,FOOT);c.rotate(swing);c.scale(o.sx||1,o.sy||1);c.translate(0,-FOOT);
+ if(stage>3)capybara(t);else egg(stage,{lid:blink?2:Math.floor(t/5)%3===2?1:0,look,grow:o.grow,hole:o.hole,eyes:o.eyes,glow:stage===3?.45+.35*Math.sin(t*4):0});
+ c.restore()}
+function pet(x,foot,s){petAt(x,foot+Math.sin(clock*1.9)*1.5,s*2,clock)}
+// Now and then the egg rocks: someone is in there. More often, and harder, as it cracks.
+function rock(t){const p=[7,4.6,3.4,1.7][S.stage]||99,u=t%p;return u<.7?Math.sin(u*26)*[2.5,4,5.5,7][S.stage]*(1-u/.7):0}
+
+// The hatch: the lobby slides away, the egg comes forward onto a board, breaks open, and the lobby returns.
+const HATCH={in:.55,burst:1.65,flip:3.1,back:4.45,home:5.05,end:7.4};
+const forward=t=>t<3?ease(seg(t,0,HATCH.in)):1-ease(seg(t,HATCH.back,HATCH.home));
+function hatchPet(L,t){const B=HATCH.burst,k=forward(t),mixv=(a,b)=>a+(b-a)*k,S_=S.phone?{z:1.9,top:250,w:216,h:76,px:2,a:16,b:11,j:.6}:{z:3.4,top:486,w:396,h:120,px:3,a:27,b:17,j:1},x=L.cx,z=mixv(L.ps,S_.z),foot=mixv(L.petLow-(S.phone?0:24),S_.top+S_.px);
+ c.fillStyle='rgba(8,12,22,'+.42*k+')';c.fillRect(0,0,L.w,L.h);
+ {const y=Math.round(S_.top+(1-k)*(L.h-S_.top+30)),cy=y+S_.h/2,f=Math.max(.04,Math.min(1,Math.abs((t-HATCH.flip)/.1))),out=t>HATCH.flip;
+  B_(x-S_.w/2,y,S_.w,S_.h,S_.px);c.save();c.translate(x,cy);c.scale(1,f);if(out){txt('YOU HATCHED',0,-S_.a*.78,S_.b,{out:0,w:700,c:'#d7deea'});txt('CAPYBARA',0,S_.a*.4,S_.a,{arc:1,out:0,c:'#ffd24d'})}else txt('CRACKED EGG',0,0,S_.a*.8,{arc:1,out:0,c:'#ffe9b8'});c.restore()}
+ c.save();c.translate(x,foot);c.scale(z,z);c.translate(0,-FOOT);
+ const lift=t<3?1-seg(t,0,.3):ease(seg(t,HATCH.back+.2,HATCH.home));if(lift>0){const ay=t<3?EY+1:0;c.save();c.translate(0,ay);c.scale(lift,lift);c.translate(0,-ay);balloonSet(t+S.hatchT,ay);c.restore()}
+ if(t<B){const u=seg(t,HATCH.in,B-.15),sq=seg(t,B-.15,B);c.translate(0,FOOT);c.rotate(Math.sin(t*44)*u*(1.5+u*5)*(1-sq)*Math.PI/180);c.scale(1+sq*.12,1-sq*.16);c.translate(0,-FOOT);egg(3,{lid:t>B-.25?2:0,look:Math.sin(t*9)>0?1:-1,glow:.4+.6*u});c.restore();return}
+ const j=seg(t,B,B+.85),up=74*S_.j*4*j*(1-j),land=seg(t,B+.85,B+1.1),fr=seg(t,B+.1,B+1.35),fruit=120*S_.j*4*fr*(1-fr),tap=seg(t,B+1.35,B+1.55),sy=1+(j<1?.1*Math.sin(j*Math.PI):-.14*Math.sin(land*Math.PI)-.08*Math.sin(tap*Math.PI)),split=seg(t,B+.35,B+1.05),l=seg(t,B,B+1.1);
+ const half=d=>{c.save();c.translate(d*split*88,-40*split+into(split)*((L.h-foot)/z+110));c.translate(0,8);c.rotate(d*split*1.5);c.translate(0,-8);cup(d);c.restore()};
+ if(split===0)cupBack();
+ if(l<1){c.save();c.translate(l*120,-190*l+((L.h-foot)/z+320)*l*l);c.rotate(l*3.2);lid();c.restore()}
+ c.save();if(j<.3){c.beginPath();c.rect(-90,-260,180,260+EY+13*2);c.clip()}
+ c.translate(0,FOOT-up);c.scale(2-sy,sy);c.translate(0,-FOOT);capybara(t+S.hatchT,Math.max(0,fruit-up),j<1?1:.4);c.restore();
+ if(split===0)cup(0);else if(split<1){half(-1);half(1)}
+ c.restore();chips(t-B,11,x,foot-26*z,z,1);
+ if(t<B+.26){const u=seg(t,B,B+.26);c.fillStyle='#fff3c8';for(let i=0;i<7;i++){const a=Math.PI*(1+i/6),r=(34+u*40)*z,n=(1-u)*12*z;c.save();c.translate(x+Math.cos(a)*r,foot-26*z+Math.sin(a)*r);c.rotate(a);c.fillRect(0,-1.5*z,n,3*z);c.restore()}}}
+const B_=(x,y,w,h,px)=>B('forest',x,y,w,h,{small:1,seed:5},px);
+const EGGI=['...KKK...','..KwwwK..','.KwwwwsK.','.KwwKwsK.','KwwKwwwsK','KwwwKwwsK','KwwKwwssK','KwwwwwssK','.KwwsssK.','..KKKKK..'];
+
+function lobby(now){const L=lay(),t=clock;hits=[];const away=S.act==='depart'?into(seg(now,.05,.7)):S.act==='return'?1-ease(seg(now,.0,.5)):S.act==='hatch'?forward(now):0,up=-away*L.h*.42,down=away*L.h*.62;
+ c.drawImage(bg,0,S.phone?40:0,W,S.phone?724:H,0,0,L.w,L.h);if(S.phone){const d=(x,w)=>{c.save();c.beginPath();c.roundRect(x,12,w,44,22);c.clip();c.drawImage(rawBg,x,12,w,44,x,12,w,44);c.restore()};d(16,44);d(68,140)}else{c.drawImage(rawBg,0,0,212,60,0,0,212,60)}
+ life(t,L);
+ // top row
+ c.save();c.translate(0,up);{const[x,y,w,h]=L.logo;c.imageSmoothingEnabled=true;c.drawImage(art('Sign',''),x,y,w,h)}
+ {const[x,y,w,h]=L.wallet;c.drawImage(art('Balance',''),x,y,w,h);txt(['0','212','468','731','731'][S.stage],x+w*.62,y+h*.47,S.phone?15:22,{out:0,c:CREAM})}
+ {const[x,y,w,h]=L.shop;tile('Shop',x,y,w,h,now,{px:S.phone?1.5:2.5})}
+ ['Settings','Sound','Help','Rank'].forEach((k,i)=>{const x=L.gear[0]-L.step*i,y=L.gear[1];tile(k,x,y-L.cell*.17,L.cell,L.cell*1.21,now,{px:S.phone?1.5:2.5});if(k==='Rank'&&(S.stage>3||S.act==='hatch'&&now>LOCKS.Rank.on+.16))shield(x+L.cell/2,y+L.cell*.44,S.phone?2:3)});c.restore();
+ // pet, behind the panel so falling shell drops out of sight behind it
+ const foot=L.petLow-(S.phone?0:24),z=L.ps,signTop=L.bottom-128*L.s-(S.phone?28:48);
+ if(S.act==='hatch')hatchPet(L,now);
+ else if(S.act==='depart'){const u=seg(now,.1,1.15),dip=Math.sin(seg(now,0,.28)*Math.PI)*8*z;petAt(L.cx,foot+dip-into(u)*L.h*1.15,z,t,{lift:ease(u),rot:0})}
+ else if(S.act==='return'){// falls in, bonks on the sign, cracks, floats back up
+  const f=into(seg(now,0,.6)),r=ease(seg(now,.72,1.5)),y=now<.6?-60+(signTop+60)*f:signTop+(foot-signTop)*r-Math.sin(seg(now,.72,1.5)*Math.PI)*10,hit=seg(now,.6,.74),shake=now>.74&&now<1.5?Math.sin(now*40)*6*(1-seg(now,.74,1.5)):0,gr=seg(now,.62,.98),two=S.stage===2;
+  petAt(L.cx,y,z,t,{sy:1-Math.sin(hit*Math.PI)*.16,sx:1+Math.sin(hit*Math.PI)*.12,rot:shake,grow:Math.max(.01,gr),hole:two?now>1.05:1,eyes:S.stage>2?1:now>1.75,lift:.3*(1-r)});
+  chips(now-.62,S.stage===3?9:5,L.cx,signTop-26*z,z,S.stage);if(two)chips(now-1.05,6,L.cx,foot-26*z,z,4)}
+ else petAt(L.cx,foot+(still?0:Math.sin(t*1.9)*4*z),z,t,{rot:still?0:S.stage<4?rock(t):0});
+ // panel
+ c.save();c.translate(0,down);const s=L.s,X=L.cx-149*s,Y=L.bottom-128*s;c.imageSmoothingEnabled=true;c.drawImage(art('Dock',''),X-49*s,Y-19*s,370*s,173*s);sign(L,now);
+ const pw=(298-24)/3,px=S.phone?1.5:2.5;['Daily','Ranked','Classic'].forEach((k,i)=>tile(k,X+(i*(pw+12)-5)*s,Y,(pw+10)*s,44*s,now,{px}));
+ const ready=S.stage===3&&!(S.act==='hatch'&&now>2)&&!(S.act==='return'&&now<.62);tile('Begin',X,Y+45*s,298*s,44*s,now,{mode:ready?'open':'',px});
+ if(ready){const size=S.phone?17:32,w=(c.font=`800 ${size}px Builder`,c.measureText('OPEN THE EGG').width);const p=S.phone?1.5:3;spr('oe',EGGI,{K:'#7d1734',w:'#fff3dc',s:'#f3c9a0'},Math.round(L.cx-w/2-10*p),Math.round(Y+66.5*s-5*p),p);txt('OPEN THE EGG',L.cx-w/2+3*p,Y+66*s,size,{al:'left',out:S.phone?2:3,line:'#7d1734',c:'#fff3dc'})}
+ tile('Multi',X,Y+89*s,298*s,44*s,now,{px});c.restore()}
+
+function closeup(){c.drawImage(bg,0,0,W,H);dim(.5);hits=[];const keep=S.stage;['NEW PLAYER','AFTER GAME 1','AFTER GAME 2','AFTER GAME 3','HATCHED'].forEach((n,i)=>{const x=150+i*288.5;S.stage=i;B('forest',Math.round(x-126),488,252,108,{small:1,seed:i+1});petAt(x,485,4,clock+i*.7,{balloons:false,rot:still||i>3?0:rock(clock+i*1.3)});txt(n,x,526,17,{arc:1,out:0,c:'#ffe9b8',max:200});txt(['One tiny crack','A bigger crack','Two eyes look out','Ready to open','Your capybara'][i],x,555,15,{out:0,w:700,c:'#d7deea',max:206})});S.stage=keep}
+function life(t,L){if(still)t=2;for(let i=0;i<22;i++){const x=(i*173.7)%L.w+Math.sin(t*.5+i)*20,y=(i*89.3)%(L.h*.6)+Math.cos(t*.4+i*2)*16;c.globalAlpha=.2+.5*Math.max(0,Math.sin(t*1.7+i*2.1));c.fillStyle=i%2?'#f6ff9a':'#c9f26a';const s=S.phone?2:3;c.fillRect(Math.round(x),Math.round(y),s,s)}c.globalAlpha=1}
+
+const LONG={depart:1.2,climb:2.6,return:2.3,hatch:HATCH.end};
+let clock=0,rawBg,shots=0;
+function go(act){S.act=act;S.t0=clock;S.nudge=null;if(act==='hatch')S.hatchT=clock;sync()}
+function next(){if(S.act==='depart')go('climb');else if(S.act==='climb'){if(S.stage<3)S.stage++;go(S.stage>3?'land':'return')}else if(S.act==='hatch'){S.stage=4;go('idle')}else go('idle')}
+function frame(ms){clock=freeze??ms/1000;const L=lay(),big=S.view!=='lobby'||S.act==='climb',w=big&&!S.phone||S.view==='close'||S.view==='climb'||S.act==='climb'?W:L.w,h=w===W?H:L.h;if(cv.width!==w*RES||cv.height!==h*RES){cv.width=w*RES;cv.height=h*RES;fit()}
+ let now=freeze??clock-S.t0;c=g;c.setTransform(RES,0,0,RES,0,0);
+ if(freeze===null&&LONG[S.act]&&now>=LONG[S.act]){next();now=clock-S.t0}
+ if(S.act==='land')go('idle');
+ if(S.view==='close')closeup();else if(S.view==='climb'||S.act==='climb'){c.drawImage(bg,0,0,W,H);hits=[];DRAW.round('forest',{...LOC.forest,name:'FERNHOLLOW'});if(S.act==='climb'){const a=Math.max(1-seg(now,0,.25),seg(now,2.35,2.6));if(a>0){c.fillStyle=`rgba(11,15,24,${a})`;c.fillRect(0,0,W,H)}}}
+ else{lobby(now);if(S.act==='return'&&now<.25){c.fillStyle=`rgba(11,15,24,${1-now/.25})`;c.fillRect(0,0,L.w,L.h)}}
+ if(freeze===null||++shots<3)requestAnimationFrame(frame)}
+function fit(){const v=$('view'),bare=q.get('bare'),w=cv.width/RES,h=cv.height/RES,k=Math.min((v.clientWidth-(bare?0:20))/w,(v.clientHeight-(bare?0:14))/h,w<W&&!bare?1.6:9);cv.style.width=w*k+'px';cv.style.height=h*k+'px'}
+const NOTES=['A new player starts with the Cracked Egg. Press BEGIN ASCENT to play a game, or try a locked button.','After one game: the crack runs across the shell.','After two games: a piece falls out and two eyes look around.','After three games: press OPEN THE EGG.','The capybara is out, and the shop, Ranked, Daily and multiplayer are open.'];
+function sync(){for(const b of $('views').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===S.view);for(const b of $('stages').querySelectorAll('button')){b.setAttribute('aria-pressed',+b.dataset.v===S.stage&&S.view!=='close');b.disabled=S.view==='close'}$('phone').setAttribute('aria-pressed',S.phone);$('phone').disabled=S.view!=='lobby';
+ $('note').textContent=S.view==='close'?'Every stage, up close.':S.act==='climb'?'Skipping ahead to the end of the game.':S.view==='climb'?'The egg stands on the question board like any other pet.':NOTES[S.stage]}
+const add=(id,label,v,f)=>{const b=document.createElement('button');b.textContent=label;b.dataset.v=v;b.onclick=f;$(id).append(b)};
+for(const[v,l]of[['lobby','Lobby'],['climb','In a game'],['close','Close-up']])add('views',l,v,()=>{S.view=v;if(v!=='lobby')S.phone=false;go('idle')});
+['New player','After game 1','After game 2','After game 3','Hatched'].forEach((l,i)=>add('stages',l,i,()=>{const crack=S.view==='lobby'&&i>0&&i<4;S.stage=i;go(crack?'return':'idle')}));
+$('hatch').onclick=()=>{S.view='lobby';S.stage=3;go('hatch')};$('phone').onclick=()=>{S.phone=!S.phone;S.view='lobby';go('idle')};
+const spot=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*cv.width/RES,y=(e.clientY-r.top)/r.height*cv.height/RES;return[hits.find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h),x,y]};
+cv.onpointermove=e=>{const[b]=spot(e);S.hover=b?b.key:null;const L=lay();cv.style.cursor=b?'pointer':'default'};
+cv.onclick=e=>{if(S.view!=='lobby'||S.act!=='idle')return;const[b,x,y]=spot(e),L=lay();if(b){if(!b.open)S.nudge={key:b.key,at:clock};else if(b.key==='Begin')go(S.stage===3?'hatch':'depart')}else if(S.stage===3&&Math.abs(x-L.cx)<50*L.ps&&Math.abs(y-(L.petLow-40*L.ps))<60*L.ps)go('hatch')};
+if(q.get('bare')){$('bar').style.display='none';$('view').style.padding=0}
+addEventListener('resize',fit);
+const load=s=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>no(Error('picture'));i.src=s});
+Promise.all([load('/*BG*/'),load('/*HOME*/'),document.fonts.load('20px Arcade'),document.fonts.load('800 20px Builder'),document.fonts.load('700 20px Builder')]).then(([b,h])=>{rawBg=b;home=h;
+ // the background is a game capture: paint out its old place sign and Roblox's own buttons
+ bg=document.createElement('canvas');bg.width=W;bg.height=H;const x=bg.getContext('2d');x.drawImage(b,0,0,W,H);x.drawImage(b,650,148,154,36,650,112,154,36);x.save();x.translate(212,0);x.scale(-1,1);x.drawImage(b,W-212,0,212,60,0,0,212,60);x.restore();
+ if(q.get('nudge'))S.nudge={key:q.get('nudge'),at:(freeze||0)-.5};if(S.act==='hatch')S.hatchT=0;
+ sync();requestAnimationFrame(frame);document.body.dataset.ready=1}).catch(e=>{$('note').textContent='Could not load the '+e.message});
+</script></body></html>

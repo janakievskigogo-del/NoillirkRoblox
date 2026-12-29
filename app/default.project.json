@@ -15,6 +15,9 @@
         "Topics": { "$path": "src/shared/Topics.luau" }
       }
     },
+    "ReplicatedFirst": {
+      "Loading": { "$path": "src/first/Loading.client.luau" }
+    },
     "ServerStorage": {
       "Prompts": { "$path": "src/shared/Prompts" }
     },

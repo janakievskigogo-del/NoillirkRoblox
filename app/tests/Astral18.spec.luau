@@ -34,7 +34,11 @@ local function load(module: any): any
 	return modules[path]
 end
 
-modules["src/client/Sounds"] = { play = function() end }
+modules["src/client/Sounds"] = setmetatable({}, {
+	__index = function()
+		return function() end
+	end,
+}) :: any
 local Pixel = load(node("src/client/Mascots/Pixel"))
 local Kit = load(node("src/client/Spectacles/Kit"))
 local Vector2 = roblox.Vector2

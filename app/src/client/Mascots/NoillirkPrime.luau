@@ -3,6 +3,7 @@
 -- During ascent the spine follows the head's trail from the perch into the sky.
 local Pixel = require(script.Parent.Pixel)
 local Plumage = require(script.Parent.Plumage)
+local PrimeFlight = require(script.Parent.PrimeFlight)
 local Screen = require(script.Parent.Parent.Screen)
 
 local CELL = 3
@@ -27,6 +28,14 @@ local SEGMENTS = SPANS * SLICES_PER_SPAN
 local SPINE_STEPS = 10
 -- Reserve the rest of the existing rig budget for the wings, face and joint markers.
 local BODY_STRIPS = 115
+local FLIGHT_STRIPS = 60 -- extra ones for the cloud climb, made on the first one
+-- One strip spans the whole idle coil. A row too busy for one gradient gets up to LAYERS overlays, standing on that row.
+local STRIP_CELLS, STRIP_LEFT = 40, 22
+local LAYERS = 2
+-- Paints a strip stays clear before an overlay may take it, so its last picture is gone from the screen.
+local REST = 4
+local BLANK = string.rep(".", STRIP_CELLS)
+local CLEAR = NumberSequence.new(1)
 local lightDirection = Vector3.new(-0.35, -0.75, 0.55)
 local LIGHT = lightDirection / lightDirection.Magnitude
 local INK = "o"
@@ -104,6 +113,7 @@ local TRAIL_BLEND = 32
 local BEND_NECK, BEND_TAIL = math.rad(14), math.rad(9)
 local ROTATION_NECK, ROTATION_TAIL = 0.03, 0.05
 local BANK_OMEGA = 75
+local CALM = 0.6
 local HEAD_TURN_SPEED = math.rad(1080)
 
 type Sample = { point: Vector2, normal: Vector2, along: number, travel: number }
@@ -116,6 +126,7 @@ type Slice = {
 	bottom: number,
 	at: Vector2,
 	angle: number,
+	hidden: boolean?, -- inside a cloud
 }
 type Raster = { [number]: { [number]: string } }
 type ArtPose = { points: { Vector2 }, at: Vector2, angle: number, zoom: number }
@@ -391,99 +402,143 @@ local function rasterSlice(slice: Slice, fills: Raster, min: Vector2, max: Vecto
 		Vector2.new(math.max(max.X, right), math.max(max.Y, bottom))
 end
 
-local function bodyPainter(model: Frame, slices: { Slice }): (() -> (), (Vector2) -> number)
+local function bodyPainter(model: Frame, slices: { Slice }): (() -> (), (Vector2) -> number, (number) -> ())
 	local layer = Screen.frame(model, { Name = "BodyArt", ZIndex = 2, Size = UDim2.fromOffset(1, 1) })
+	-- The engine may draw a strip's new colours a frame or more after its new size and place, which smeared old
+	-- patterns across the body. So a strip never moves or resizes while it shows anything: each one covers a fixed
+	-- run of STRIP_CELLS cells on the raster and only its colours change. A late one shows its last correct pixels.
 	type Strip = {
 		frame: Frame,
 		gradient: UIGradient,
 		pattern: string,
-		x: number,
-		y: number,
-		width: number,
-		shownX: number,
-		shownY: number,
-		shownWidth: number,
-		active: boolean,
+		key: number?,
+		used: number,
 	}
+	type Spot = { column: number, y: number, depth: number, pattern: string, lost: number }
 	local strips: { Strip } = {}
-	for i = 1, BODY_STRIPS do
-		local frame =
-			Screen.frame(layer, { Visible = false, BackgroundTransparency = 0, BackgroundColor3 = PALETTE.x })
+	local function addStrip()
+		local frame = Screen.frame(layer, {
+			Visible = false,
+			BackgroundTransparency = 0,
+			BackgroundColor3 = PALETTE.x,
+			Size = UDim2.fromOffset(STRIP_CELLS * CELL, CELL),
+		})
 		local gradient = Instance.new("UIGradient")
-		-- Clear until its first scanline lands, so a fresh strip never flashes as a white bar.
-		gradient.Transparency = NumberSequence.new(1)
+		gradient.Transparency = CLEAR
 		gradient.Parent = frame
-		strips[i] = {
-			frame = frame,
-			gradient = gradient,
-			pattern = "",
-			x = 0,
-			y = 0,
-			width = 0,
-			shownX = 0,
-			shownY = 0,
-			shownWidth = 0,
-			active = false,
-		}
+		table.insert(strips, { frame = frame, gradient = gradient, pattern = BLANK, key = nil, used = 0 })
+	end
+	for _ = 1, BODY_STRIPS do
+		addStrip()
+	end
+	-- A wide swim repaints most of the body every frame, so it needs spares to let each strip clear before it moves.
+	local function addSpares(count: number)
+		while #strips < BODY_STRIPS + count do
+			addStrip()
+		end
 	end
 	local fills: Raster = {}
 	local repairs: Raster = {}
 	local cells: { string } = {}
-	-- Each strip stays bound to one (row, segment) of the raster from paint to paint, so a recoloured
-	-- strip only ever moves to a newer version of its own row. Dealing strips out in scan order shifted
-	-- every later strip onto another row whenever one row gained or lost a segment (the mid-body tear).
-	local owner: { [number]: number } = {}
-	local nextOwner: { [number]: number } = {}
-	type Segment = { key: number, x: number, y: number, first: number, stop: number, pattern: string }
-	local segments: { Segment } = {}
-	local count = 0
+	local owner: { [number]: Strip? } = {}
+	local extents: { { y: number, first: number, last: number } } = {}
+	local rows, paints = 0, 0
 
-	local function show()
-		for _, strip in strips do
-			if strip.active then
-				if strip.width ~= strip.shownWidth then
-					strip.shownWidth = strip.width
-					strip.frame.Size = UDim2.fromOffset(strip.width * CELL, CELL)
+	-- A ColorSequence holds twenty keys, so ten runs. A busier row merges its shortest runs into a neighbour; overlays
+	-- then put the lost scales back. Each pass removes one run.
+	local function simplify(row: { string }): boolean
+		local touched = false
+		while true do
+			local starts: { number } = { 1 }
+			for i = 2, STRIP_CELLS do
+				if row[i] ~= row[i - 1] then
+					table.insert(starts, i)
 				end
-				if strip.x ~= strip.shownX or strip.y ~= strip.shownY then
-					strip.shownX, strip.shownY = strip.x, strip.y
-					strip.frame.Position = UDim2.fromOffset(strip.x * CELL, strip.y * CELL)
-				end
-				if not strip.frame.Visible then
-					strip.frame.Visible = true
-				end
-			elseif strip.frame.Visible then
-				strip.frame.Visible = false
 			end
+			local runs = #starts
+			if runs <= 10 then
+				return touched
+			end
+			local function solid(run: number): boolean
+				local glyph = if starts[run] then row[starts[run]] else "."
+				return glyph ~= "." and glyph ~= INK
+			end
+			local spare, into, shortest = runs, runs - 1, math.huge
+			for run = 1, runs do
+				local other = if solid(run - 1) then run - 1 elseif solid(run + 1) then run + 1 else 0
+				local length = (starts[run + 1] or STRIP_CELLS + 1) - starts[run]
+				if solid(run) and other > 0 and length < shortest then
+					spare, into, shortest = run, other, length
+				end
+			end
+			local glyph = row[starts[into]]
+			for i = starts[spare], (starts[spare + 1] or STRIP_CELLS + 1) - 1 do
+				row[i] = glyph
+			end
+			touched = true
 		end
 	end
 
-	local function recolor(strip: Strip, segment: Segment)
-		if strip.pattern == segment.pattern then
+	local function recolor(strip: Strip, pattern: string)
+		if strip.pattern == pattern then
 			return
 		end
-		strip.pattern = segment.pattern
-		local first, stop = segment.first, segment.stop
-		local width = stop - first
+		strip.pattern = pattern
+		if pattern == BLANK then
+			strip.gradient.Transparency = CLEAR
+			return
+		end
 		local colors: { ColorSequenceKeypoint } = {}
 		local opacity: { NumberSequenceKeypoint } = {}
 		local function key(time: number, glyph: string)
 			table.insert(colors, ColorSequenceKeypoint.new(time, PALETTE[glyph] or PALETTE.o))
 			table.insert(opacity, NumberSequenceKeypoint.new(time, if glyph == "." then 1 else 0))
 		end
-		local pattern = segment.pattern
 		key(0, pattern:sub(1, 1))
-		for i = 2, width do
+		for i = 2, STRIP_CELLS do
 			local glyph, previous = pattern:sub(i, i), pattern:sub(i - 1, i - 1)
 			if glyph ~= previous then
-				local time = (i - 1) / width
+				local time = (i - 1) / STRIP_CELLS
 				key(time - 0.001, previous)
 				key(time, glyph)
 			end
 		end
-		key(1, pattern:sub(width, width))
+		key(1, pattern:sub(STRIP_CELLS, STRIP_CELLS))
 		strip.gradient.Color = ColorSequence.new(colors)
 		strip.gradient.Transparency = NumberSequence.new(opacity)
+	end
+
+	-- Depth 0 is the row itself, 1 and up are its overlays.
+	local function spotKey(column: number, y: number, depth: number): number
+		return (y * 256 + column) * 8 + depth
+	end
+
+	-- The strip already standing on this spot, or else the one that has been clear the longest.
+	local function stripAt(column: number, y: number, depth: number): Strip?
+		local key = spotKey(column, y, depth)
+		local held = owner[key]
+		if held then
+			held.used = paints
+			return held
+		end
+		local free = strips[1]
+		for _, strip in strips do
+			if strip.used < free.used then
+				free = strip
+			end
+		end
+		if paints - free.used < (if depth > 0 then REST else 1) and free.key then
+			return nil
+		end
+		if free.key then
+			owner[free.key] = nil
+		end
+		free.key, free.used = key, paints
+		owner[key] = free
+		free.frame.ZIndex = if depth > 0 then 2 else 1
+		free.frame.Position = UDim2.fromOffset((column * STRIP_CELLS - STRIP_LEFT) * CELL, y * CELL)
+		free.frame.Visible = true
+		return free
 	end
 
 	local function paint()
@@ -492,7 +547,13 @@ local function bodyPainter(model: Frame, slices: { Slice }): (() -> (), (Vector2
 		end
 		local min, max = Vector2.new(math.huge, math.huge), Vector2.new(-math.huge, -math.huge)
 		for i = #slices, 1, -1 do
-			min, max = rasterSlice(slices[i], fills, min, max)
+			if not slices[i].hidden then
+				min, max = rasterSlice(slices[i], fills, min, max)
+			end
+		end
+		if max.X < min.X then
+			-- The whole dragon is inside a cloud.
+			min, max = Vector2.zero, -Vector2.one
 		end
 		-- Close one-cell concave cuts before outlining. Sample the original neighbours so the repair
 		-- stays one cell wide, including where the tapered tail rotates off the pixel grid.
@@ -524,107 +585,131 @@ local function bodyPainter(model: Frame, slices: { Slice }): (() -> (), (Vector2
 			end
 		end
 		-- Rasterise the fill union first, then draw its outline on the same pixel grid.
-		count = 0
+		rows = 0
+		paints += 1
+		local firstColumn = math.floor((min.X - 1 + STRIP_LEFT) / STRIP_CELLS)
+		local lastColumn = math.floor((max.X + 1 + STRIP_LEFT) / STRIP_CELLS)
+		local drawn: { Spot } = {}
+		local details: { Spot } = {}
 		for y = min.Y - 1, max.Y + 1 do
-			local index = 0
 			local above, row, below = fills[y - 1], fills[y], fills[y + 1]
-			local first, last = 0, 0
-			for x = min.X - 1, max.X + 1 do
-				local glyph = row and row[x]
-				if
-					not glyph
-					and (
-						(row and (row[x - 1] or row[x + 1]))
-						or (above and (above[x - 1] or above[x] or above[x + 1]))
-						or (below and (below[x - 1] or below[x] or below[x + 1]))
-					)
-				then
-					glyph = INK
+			local first, last = math.huge, -math.huge
+			for column = firstColumn, lastColumn do
+				local filled = false
+				for i = 1, STRIP_CELLS do
+					local x = column * STRIP_CELLS - STRIP_LEFT + i - 1
+					local glyph = row and row[x]
+					if
+						not glyph
+						and (
+							(row and (row[x - 1] or row[x + 1]))
+							or (above and (above[x - 1] or above[x] or above[x + 1]))
+							or (below and (below[x - 1] or below[x] or below[x + 1]))
+						)
+					then
+						glyph = INK
+					end
+					cells[i] = glyph or "."
+					if glyph then
+						filled = true
+						first, last = math.min(first, x), math.max(last, x)
+					end
 				end
-				local col = x - min.X + 2
-				cells[col] = glyph or "."
-				if glyph then
-					first = if first == 0 then col else first
-					last = col
-				end
-			end
-			while first > 0 and first <= last do
-				local stop, changes = first + 1, 0
-				while stop <= last do
-					if cells[stop] ~= cells[stop - 1] then
-						changes += 1
-						if changes == 10 then
-							break
+				if filled then
+					local exact = table.concat(cells)
+					if simplify(cells) then
+						-- Each overlay repaints lost cells until it holds ten runs itself; the next one takes the rest.
+						local reached = 0
+						for overlay = 1, LAYERS do
+							local pattern = table.create(STRIP_CELLS, ".")
+							local runs, lost = 1, 0
+							for i = reached + 1, STRIP_CELLS do
+								local glyph = exact:sub(i, i)
+								if cells[i] ~= glyph then
+									local before = if i > 1 then pattern[i - 1] else ""
+									-- One run for this colour and one for the gap after it, unless it carries on.
+									local more = if before == glyph then 0 elseif before == "." then 2 else 1
+									if runs + more > 10 then
+										break
+									end
+									runs += more
+									lost += 1
+									pattern[i] = glyph
+								end
+								reached = i
+							end
+							if lost == 0 then
+								break
+							end
+							table.insert(details, {
+								column = column,
+								y = y,
+								depth = overlay,
+								pattern = table.concat(pattern),
+								lost = lost,
+							})
 						end
 					end
-					stop += 1
-				end
-				count += 1
-				assert(count <= BODY_STRIPS, "Noillirk Prime body exceeds its scanline budget")
-				index += 1
-				local segment = segments[count]
-				if not segment then
-					segment = { key = 0, x = 0, y = 0, first = 0, stop = 0, pattern = "" }
-					segments[count] = segment
-				end
-				segment.key, segment.x, segment.y = y * 16 + index, first + min.X - 2, y
-				segment.first, segment.stop = 1, stop - first + 1
-				segment.pattern = table.concat(cells, "", first, stop - 1)
-				first = stop
-			end
-		end
-		-- Keep each row segment on the strip that drew it last paint; new segments take free strips.
-		table.clear(nextOwner)
-		for _, strip in strips do
-			strip.active = false
-		end
-		local unbound = 0
-		for i = 1, count do
-			local segment = segments[i]
-			local held = owner[segment.key]
-			if held and not strips[held].active then
-				strips[held].active = true
-				nextOwner[segment.key] = held
-			else
-				unbound += 1
-			end
-		end
-		if unbound > 0 then
-			local free = 1
-			for i = 1, count do
-				local segment = segments[i]
-				if not nextOwner[segment.key] then
-					while strips[free].active do
-						free += 1
+					table.insert(
+						drawn,
+						{ column = column, y = y, depth = 0, pattern = table.concat(cells), lost = 0 }
+					)
+					local held = owner[spotKey(column, y, 0)]
+					if held then
+						held.used = paints
 					end
-					strips[free].active = true
-					nextOwner[segment.key] = free
+				end
+			end
+			if last >= first then
+				rows += 1
+				local extent = extents[rows]
+				if extent then
+					extent.y, extent.first, extent.last = y, first, last
+				else
+					extents[rows] = { y = y, first = first, last = last }
 				end
 			end
 		end
-		for i = 1, count do
-			local segment = segments[i]
-			local strip = strips[nextOwner[segment.key]]
-			recolor(strip, segment)
-			strip.width, strip.x, strip.y = segment.stop - segment.first, segment.x, segment.y
+		for _, spot in drawn do
+			local strip =
+				assert(stripAt(spot.column, spot.y, 0), "Noillirk Prime body exceeds its scanline budget")
+			recolor(strip, spot.pattern)
 		end
-		owner, nextOwner = nextOwner, owner
-		show()
+		-- Overlays use whatever strips are left: first those already in place, then the rows that lost the most.
+		table.sort(details, function(a, b)
+			local heldA = owner[spotKey(a.column, a.y, a.depth)] ~= nil
+			local heldB = owner[spotKey(b.column, b.y, b.depth)] ~= nil
+			if heldA ~= heldB then
+				return heldA
+			end
+			return a.lost > b.lost
+		end)
+		for _, spot in details do
+			local strip = stripAt(spot.column, spot.y, spot.depth)
+			if not strip then
+				break
+			end
+			recolor(strip, spot.pattern)
+		end
+		-- Strips off the body stay where they are and clear, ready for the next free spot.
+		for _, strip in strips do
+			if strip.used < paints then
+				recolor(strip, BLANK)
+			end
+		end
 	end
 
 	local function topOn(axis: Vector2): number
 		local top = math.huge
-		for _, strip in strips do
-			if not strip.active then
-				continue
-			end
-			local x = strip.x + (if axis.X < 0 then strip.width else 0)
-			local y = strip.y + (if axis.Y < 0 then 1 else 0)
+		for i = 1, rows do
+			local extent = extents[i]
+			local x = if axis.X < 0 then extent.last + 1 else extent.first
+			local y = extent.y + (if axis.Y < 0 then 1 else 0)
 			top = math.min(top, (x * axis.X + y * axis.Y) * CELL)
 		end
 		return top
 	end
-	return paint, topOn
+	return paint, topOn, addSpares
 end
 
 local function artPose(rows: { string }, pivot: Vector2): ArtPose
@@ -754,7 +839,7 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 		})
 	end
 	local slices = bodySlices(samples, pivots)
-	local paintBody, bodyTop = bodyPainter(model, slices)
+	local paintBody, bodyTop, spareStrips = bodyPainter(model, slices)
 	local leftShoulder = marker(segments[1], "LeftShoulder", leftSocket - pivots[1])
 	local rightShoulder = marker(segments[1], "RightShoulder", rightSocket - pivots[1])
 	local wings = {
@@ -1098,6 +1183,71 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 		end
 	end
 
+	-- The cloud climb (PrimeFlight) places the joints itself: no trail and no lag, and whatever is in a cloud is hidden.
+	local function poseFlight(pose: PrimeFlight.Pose, wave: number, amplitude: number)
+		local wind = pose.wind or 0
+		if pose.wind then
+			poseCoil(wave, amplitude * (1 - wind))
+		end
+		local body = distance[#joints]
+		local neck, tilt = pivots[1], 0
+		for i = 1, #joints do
+			posedJoints[i] = if pose.joints
+				then pose.joints[i]
+				else idleJoints[i] + PrimeFlight.WIND_BACK * (wind * (1 - distance[i] / body))
+		end
+		for i, segment in segments do
+			local a, b = posedJoints[i] :: Vector2?, posedJoints[i + 1] :: Vector2?
+			local slice = slices[i]
+			slice.hidden = not (a and b)
+			if a and b then
+				local chord = b - a
+				local angle = if chord.Magnitude > 1e-4
+					then signedAngle(joints[i + 1] - joints[i], chord)
+					else segmentAngles[i] or 0
+				segmentAngles[i] = angle
+				local midpoint = (a + b) * 0.5 + rotate(pivots[i] - (joints[i] + joints[i + 1]) * 0.5, angle)
+				poseLayer(segment, midpoint, angle)
+				slice.at, slice.angle = midpoint, angle
+				if i == 1 then
+					neck, tilt = midpoint, angle
+				end
+			end
+		end
+		paintBody()
+
+		local headAt = posedJoints[1] :: Vector2?
+		local shown = pose.head ~= false and headAt ~= nil and not slices[1].hidden
+		head.Visible, leftWing.Visible, rightWing.Visible = shown, shown, shown
+		if not shown or not headAt then
+			return
+		end
+		local swim, beat, fold = pose.swim or 0, pose.beat or 0, pose.fold or 0
+		local idleAngle = tilt + math.rad(0.4 * amplitude * (1 - wind) * math.sin(wave))
+		local headAngle = idleAngle + wrap((pose.heading or 0) - idleAngle) * swim
+		visibleHeadAngle = headAngle
+		headPose.at, headPose.angle = headAt, headAngle
+		poseLayer(head, headAt, tilt)
+		headArt.Rotation = math.deg(wrap(headAngle - tilt))
+		local headBase = headAt + rotate(Vector2.new(0, -9), headAngle)
+		-- Wide slow strokes in the open, folded flat against the neck for a dive.
+		local stroke = (14 + 22 * beat) * (1 - fold) - 68 * fold
+		local sweep = math.rad(7 * math.sin(wave) * (1 - swim) + stroke * swim)
+		local zoom = (1 + 0.1 * beat * swim) * (1 - fold) + 0.68 * fold
+		for _, wing in wings do
+			local socket = headBase + rotate(Vector2.new(wing.side * 9, 0), headAngle)
+			local offset = wing.offset:Lerp(rotate(socket - neck, -tilt), swim)
+			wing.shoulder.Position = UDim2.fromOffset(offset.X + center.X, offset.Y + center.Y)
+			wing.reach.Scale = zoom
+			local at, angle = neck + rotate(offset, tilt), headAngle - wing.side * sweep
+			wing.art.at, wing.art.angle, wing.art.zoom = at, angle, zoom
+			poseLayer(wing.layer, at, angle, zoom)
+		end
+		for i, glint in glints do
+			glint.BackgroundTransparency = 1 - 0.65 * (0.55 + 0.45 * math.sin(wave + i * 1.7))
+		end
+	end
+
 	poseCoil(0, 0)
 	for i, joint in idleJoints do
 		posedJoints[i] = joint
@@ -1118,6 +1268,10 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 	local stage = parent.Parent
 	local timedRoot = if stage then stage.Parent else nil
 	local hudShift = 0
+	local driver: PrimeFlight.Rig = { joints = joints, distance = distance, pose = nil }
+	PrimeFlight.rigs[model] = driver
+	-- 0 as a cloud climb lands, then the coil breathes in over CALM seconds.
+	local calm, flown = 1, false
 	local function frameClimb(root: Vector2?, angle: number, scale: number, step: number)
 		local required = 0
 		if root and timedRoot and timedRoot:IsA("GuiObject") and timedRoot.Name == "Mascot" then
@@ -1172,6 +1326,37 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 		end
 		lastClock = clock
 		local step = math.min(dt, 1 / 15)
+		local pose = driver.pose
+		if pose then
+			idleWave += step * TAU * 0.5
+			if not flown then
+				flown = true
+				spareStrips(FLIGHT_STRIPS)
+				trailHead, trailCount, landing = 0, 0, false
+				extension, extensionVelocity, pathWeight, hudShift = 0, 0, 0, 0
+				bank, bankRate, easedBank = 0, 0, 0
+				model:SetAttribute("PrimeBank", 0)
+				-- The wake's own stardust rides with the rig; PrimeClouds leaves it behind in the sky instead.
+				model:SetAttribute("PrimeExtension", 0)
+			end
+			local lean = pose.wind
+			bob = if lean then math.round(math.sin(clock * 1.6) * 2.5 * (1 - lean)) else 0
+			flightBob = bob
+			model.Position = UDim2.fromOffset(0, bob)
+			poseFlight(pose, idleWave, if lean then 3.2 * smoothstep(calm) else 0)
+			if not lean then
+				calm = 0
+			end
+			return
+		elseif flown then
+			flown = false
+			head.Visible, leftWing.Visible, rightWing.Visible = true, true, true
+			for _, slice in slices do
+				slice.hidden = false
+			end
+		end
+		calm = math.min(1, calm + step / CALM)
+		local ease = smoothstep(calm)
 		local progress = model:GetAttribute("PrimeProgress")
 		local path = model:GetAttribute("PrimePathProgress")
 		local root = model:GetAttribute("PrimeRootPosition")
@@ -1229,9 +1414,9 @@ return function(parent: Instance): (Frame, Pixel.Animate)
 
 		local strength = math.clamp(if flight then flight.power else lift, 0, 1)
 		local idleStrength = if flight then 0 else strength
-		local amplitude = 3.2 + 3.8 * idleStrength
+		local amplitude = (3.2 + 3.8 * idleStrength) * ease
 		idleWave += step * TAU * (0.5 + 0.9 * idleStrength)
-		local idleBob = math.round(math.sin(clock * 1.6) * 2.5)
+		local idleBob = math.round(math.sin(clock * 1.6) * 2.5 * ease)
 		local rotation, screenScale = 0, 1
 		local ancestor: Instance? = model
 		while ancestor and ancestor:IsA("GuiObject") do

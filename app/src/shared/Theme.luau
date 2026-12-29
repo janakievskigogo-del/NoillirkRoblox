@@ -41,30 +41,6 @@ local Theme = {
 	Stroke = 3,
 	Shadow = 4,
 	MinTouch = 44,
-
-	-- Card themes: fill / panel / ink per theme id.
-	CardThemes = {
-		Parchment = {
-			card = Color3.fromHex("#FFFDF7"),
-			panel = Color3.fromHex("#F6F1E3"),
-			ink = Color3.fromHex("#231F20"),
-		},
-		["Night Sky"] = {
-			card = Color3.fromHex("#2B2747"),
-			panel = Color3.fromHex("#1E1B33"),
-			ink = Color3.fromHex("#F6F1E3"),
-		},
-		Meadow = {
-			card = Color3.fromHex("#F1F8EC"),
-			panel = Color3.fromHex("#DCEBD3"),
-			ink = Color3.fromHex("#1F3324"),
-		},
-		Candy = {
-			card = Color3.fromHex("#FFF2F7"),
-			panel = Color3.fromHex("#FBDDEA"),
-			ink = Color3.fromHex("#3A1F2C"),
-		},
-	} :: { [string]: { card: Color3, panel: Color3, ink: Color3 } },
 }
 
 return Theme

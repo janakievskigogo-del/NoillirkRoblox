@@ -3,7 +3,12 @@ local fs = require("@lune/fs")
 local luau = require("@lune/luau")
 local roblox = require("@lune/roblox")
 
-local modules: { [string]: any } = { Sounds = {} }
+local modules: { [string]: any } =
+	{ Sounds = setmetatable({}, {
+		__index = function()
+			return function() end
+		end,
+	}) :: any }
 local shared = { Theme = "Theme", AltitudeCurve = "AltitudeCurve" }
 local client = {
 	Ui = "Ui",

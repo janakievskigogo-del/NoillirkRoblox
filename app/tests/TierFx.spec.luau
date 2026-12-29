@@ -3,7 +3,12 @@ local fs = require("@lune/fs")
 local luau = require("@lune/luau")
 local roblox = require("@lune/roblox")
 
-local modules: { [string]: any } = { Sounds = {} }
+local modules: { [string]: any } =
+	{ Sounds = setmetatable({}, {
+		__index = function()
+			return function() end
+		end,
+	}) :: any }
 local paths = { Ui = "Ui", Screen = "Screen", Sounds = "Sounds" }
 local time = 0
 local frame: (() -> ())? = nil

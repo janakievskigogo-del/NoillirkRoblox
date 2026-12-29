@@ -24,7 +24,13 @@ local function moduleAt(path: string): any
 end
 
 local shared = moduleAt("src/shared")
-local modules: { [string]: any } = { ["src/client/Sounds"] = { play = function() end } }
+local modules: { [string]: any } = {
+	["src/client/Sounds"] = setmetatable({}, {
+		__index = function()
+			return function() end
+		end,
+	}) :: any,
+}
 local function load(module: any): any
 	local path: string = module.path
 	if not modules[path] then
@@ -108,7 +114,7 @@ local function stageFit(id: string, mode: string): (number, Vector2, number)
 		host.AbsolutePosition = Vector2.zero
 	end
 	local mascot = Mascot.create(host)
-	mascot.colors("Sunrise", id)
+	mascot.colors("Crew", id)
 	local bounds = mascot.showcaseBounds(climbing, home)
 	local scale, pivot = 0.9, Vector2.new(-45, 230)
 	if home then
@@ -159,7 +165,7 @@ print("Comet Gecko and Solar Koi share the Shop IDLE, Shop CLIMB, Home and round
 
 Screen.reduceMotion = false
 local mascot = Mascot.create(roblox.Instance.new("Frame"))
-mascot.colors("Sunrise", "SolarKoi")
+mascot.colors("Crew", "SolarKoi")
 mascot.perch(-45, 0, 230)
 mascot.update(0, 0, 1, 275)
 local perch = mascot.position()

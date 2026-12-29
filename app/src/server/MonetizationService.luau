@@ -21,17 +21,37 @@ for name, id in Config.Products do
 end
 
 local function processReceipt(
-	info: { PlayerId: number, ProductId: number, PurchaseId: string }
+	info: { PlayerId: number, ProductId: number, PurchaseId: string, CurrencySpent: number }
 ): Enum.ProductPurchaseDecision
 	local player = Players:GetPlayerByUserId(info.PlayerId)
 	local product = productNames[info.ProductId]
 	if not player or not product or not DataService.waitForSaveableProfile(player) then
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
-	if not DataService.receipt(player, info.PurchaseId, product) then
+	if not DataService.receipt(player, info.PurchaseId, product, info.CurrencySpent) then
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
 	return Enum.ProductPurchaseDecision.PurchaseGranted
+end
+
+-- What a pass cost goes on the ROBUX SPENT board, once. Owning it is asked of Roblox: the purchase event alone can be
+-- faked, and whoever made the passes owns them without paying.
+local function countPass(player: Player, name: string, id: number)
+	if player.UserId == game.CreatorId or not DataService.waitForSaveableProfile(player) then
+		return
+	end
+	local record = DataService.tops(player)
+	if not record or record.passes[name] then
+		return
+	end
+	local ok, info = pcall(function()
+		local owns = MarketplaceService:UserOwnsGamePassAsync(player.UserId, id)
+		return if owns then MarketplaceService:GetProductInfoAsync(id, Enum.InfoType.GamePass) else nil
+	end)
+	local price = if ok and type(info) == "table" then info.PriceInRobux else nil
+	if type(price) == "number" then
+		DataService.passSpent(player, name, price)
+	end
 end
 
 local function checkPasses(player: Player)
@@ -41,6 +61,7 @@ local function checkPasses(player: Player)
 				pcall(MarketplaceService.UserOwnsGamePassAsync, MarketplaceService, player.UserId, id)
 			if ok and owns then
 				DataService.setPass(player, name)
+				task.spawn(countPass, player, name, id)
 			end
 		end
 	end
@@ -148,6 +169,7 @@ function MonetizationService.start()
 		for name, id in Config.GamePasses do
 			if id == passId then
 				DataService.setPass(player, name)
+				task.spawn(countPass, player, name, id)
 			end
 		end
 	end)

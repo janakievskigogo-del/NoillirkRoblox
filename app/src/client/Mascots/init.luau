@@ -1,4 +1,5 @@
 --!strict
+local CrackedEgg = require(script.CrackedEgg)
 local Pixel = require(script.Pixel)
 local builders: { [string]: Pixel.Builder } = {
 	Capybara = require(script.Capybara),
@@ -40,6 +41,10 @@ local builders: { [string]: Pixel.Builder } = {
 	CometGecko = require(script.CometGecko),
 	StarAngler = require(script.StarAngler),
 	NoillirkPrime = require(script.NoillirkPrime),
+	CrackedEgg = CrackedEgg.builder(0),
+	CrackedEgg1 = CrackedEgg.builder(1),
+	CrackedEgg2 = CrackedEgg.builder(2),
+	CrackedEgg3 = CrackedEgg.builder(3),
 }
 return function(parent: Instance, id: string): (Frame, Pixel.Animate)
 	return (builders[id] or builders.Capybara)(parent)

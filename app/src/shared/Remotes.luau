@@ -1,10 +1,12 @@
 --!strict
 -- Noillirk remotes. The server creates them; clients wait for them.
---   Settings(key, enabled) goes to the server. Bounce(promptId, message) goes to the guessing player.
+--   Settings(key, value) goes to the server. Bounce(promptId, message) goes to the guessing player.
 --   Server -> client: State(phase, data), Altitude(room, list), Profile(profile), Notice(text), Hint(promptId, top5)
---   Client -> server: Join(kind, settings) with kind Solo | Daily | Party | Private, JoinCode(code), JoinRoom(roomId), Leave(), Sync(), Submit(promptId, text), Pass(promptId), Next(promptId), Finish(promptId), Report(promptId), Buy(kind, id), Equip(kind, id), Product(name), Emote(id), Ranked("queue" | "cancel" | "ack")
+--   Client -> server: Join(kind, settings) with kind Solo | Daily | Party | Private, JoinCode(code), JoinRoom(roomId), Leave(), Sync(), Submit(promptId, text), Pass(promptId), Next(promptId), Finish(promptId), Report(promptId), Buy(kind, id), Equip(kind, id), Product(name), Emote(id), Ranked("queue" | "cancel" | "ack"), Hatch()
+--   Trade(action, value), Rewards(action, value) and Tops(action, value) go both ways; TradeService, RewardService and
+--   TopService list the actions and the answers.
 --   Ranked("queue", { since }?) goes back to the queueing player
---   Emote(userId, emoteId) goes back to the player and their room. Equip("Emote", id) toggles a bar slot.
+--   Emote(userId, emoteId, score?, pet, balloons) goes back to the player and their room. Equip("Emote", id) toggles a bar slot.
 
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -32,6 +34,10 @@ local NAMES = {
 	"Emote",
 	"Product",
 	"Ranked",
+	"Hatch",
+	"Trade",
+	"Rewards",
+	"Tops",
 }
 
 local folder: Folder

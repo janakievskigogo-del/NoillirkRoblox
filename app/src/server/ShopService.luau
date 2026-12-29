@@ -9,7 +9,6 @@ type Item = { id: string, price: number, vip: boolean?, forSale: boolean? }
 local catalog: { [string]: { Item } } = {
 	Skin = Config.Skins :: any,
 	Mascot = Config.Mascots :: any,
-	Theme = Config.Themes :: any,
 	Emote = Config.Emotes :: any,
 }
 local ShopService = {}
@@ -34,13 +33,17 @@ local function owned(data: DataService.Data, kind: string): { string }
 	return if kind == "Skin"
 		then data.ownedSkins
 		elseif kind == "Mascot" then data.ownedMascots
-		elseif kind == "Emote" then data.ownedEmotes
-		else data.ownedThemes
+		else data.ownedEmotes
 end
 
 function ShopService.equip(player: Player, kind: any, id: any)
 	local data, item = DataService.get(player), find(kind, id)
-	if not data or not item or not table.find(owned(data, kind), item.id) then
+	if
+		not data
+		or not item
+		or not DataService.hatched(player)
+		or not table.find(owned(data, kind), item.id)
+	then
 		return
 	end
 	if kind == "Emote" then
@@ -58,10 +61,8 @@ function ShopService.equip(player: Player, kind: any, id: any)
 		end
 	elseif kind == "Skin" then
 		data.equippedSkin = item.id
-	elseif kind == "Mascot" then
-		data.equippedMascot = item.id
 	else
-		data.equippedTheme = item.id
+		data.equippedMascot = item.id
 	end
 	DataService.sendProfile(player)
 end
@@ -69,6 +70,14 @@ end
 function ShopService.buy(player: Player, kind: any, id: any)
 	local data, item = DataService.get(player), find(kind, id)
 	if not data or not item or item.vip then
+		return
+	end
+	if not DataService.hatched(player) then
+		Remotes.Notice:FireClient(player, "Hatch your egg to open the shop.")
+		return
+	end
+	if data.pendingTrade then
+		Remotes.Notice:FireClient(player, "Your trade is still being saved. Try again in a moment.")
 		return
 	end
 	if item.forSale == false then

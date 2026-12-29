@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Noillirk: new balloons</title>
+<style>/*FONTS*/
+*{box-sizing:border-box}body{margin:0;background:#0e1526;color:#fff3dc;font:500 15px Builder,"Segoe UI",sans-serif}
+main{max-width:1320px;margin:auto;padding:22px 18px 40px}h1{font:400 26px Arcade,monospace;color:#ffc93f;margin:0 0 16px}
+canvas{display:block;width:100%;image-rendering:pixelated}
+#top{display:grid;grid-template-columns:minmax(0,1fr) 300px;background:#141e32;border:4px solid #8f431d;outline:3px solid #0d0403;margin-bottom:22px}
+#big{height:540px}#side{padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+#side h2{font:400 21px/1.25 Arcade,monospace;color:#ffc93f;margin:0}#side p{margin:0;line-height:1.45;color:#d9def0;min-height:66px}
+.row{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:0}
+.act{flex:1;min-height:52px;font-weight:700;font-size:17px;background:#5ce3e6;color:#0e1428;box-shadow:inset 0 -5px #3aa5a9}.act.pop{background:#ff4f8b;color:#fff;box-shadow:inset 0 -5px #b62c63}.act:active{transform:translateY(2px)}
+.pet{min-height:44px;padding:0 11px;background:#24324f;box-shadow:inset 0 -3px #18233b;flex:1 0 40%}.pet[aria-pressed=true]{background:#ffc93f;color:#0e1428;box-shadow:inset 0 -3px #c98f1c}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px}
+.card{padding:0;text-align:left;background:#141e32;border:4px solid #5a2c14;outline:3px solid #0d0403;display:block;width:100%}.card:hover{border-color:#b8672f}.card[aria-pressed=true]{border-color:#ffc93f}
+.card canvas{height:290px}.card span{display:block;padding:12px 12px 13px;font:400 15px Arcade,monospace;color:#fff3dc}.card[aria-pressed=true] span{color:#ffc93f}.card.old span{color:#9aa6c4}
+button:focus-visible{outline:3px solid #5ce3e6}
+@media(max-width:820px){#top{grid-template-columns:1fr}#big{height:440px}#side p{min-height:0}}
+</style></head><body><main><h1>NEW BALLOONS</h1>
+<div id="top"><canvas id="big"></canvas><div id="side"><h2 id="name"></h2><p id="tag"></p><div class="row"><button class="act" id="climb">CLIMB</button><button class="act pop" id="pop">POP ONE</button></div><div class="row" id="pets"></div><button class="pet" id="old" style="flex:none;margin-top:auto">See today's balloons</button></div></div>
+<div id="grid"></div></main>
+<script>/*DATA*/</script><script>/*SPRITES*/</script><script>/*STAGE*/</script>
+<script>
+const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search);
+const NAMES={Capybara:'Capybara',Krill:'Krill',SkyFrog:'Pond Frog',Snail:'Snail',Squirrel:'Squirrel',MossTurtle:'Turtle',Axolotl:'Axolotl',CrackedEgg:'Egg'};
+const petIds=Object.keys(PETS),ALL=[{id:'now',name:'TODAY IN THE GAME',tag:'All six from the Shop, one after another. They share one shape.',draw:now,line:'#ebdbbd',old:true,gap:31},...SETS];
+const FOREST=new Image,scenes=[];FOREST.onload=start;
+const size=s=>{const r=s.canvas.getBoundingClientRect(),d=s.dpr=window.devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(s.canvas.width!==w||s.canvas.height!==h){s.canvas.width=w;s.canvas.height=h}};
+let big;
+function pick(set){big.set=set;big.lost=[];big.mode='idle';big.climb=0;big.wordAt=undefined;big.next=big.prev='SKY';$('name').textContent=set.name;$('tag').textContent=set.tag;for(const s of scenes)if(s.card)s.card.ariaPressed=s.set===set;$('old').ariaPressed=!!set.old}
+function start(){
+  big=new Scene($('big'),SETS[0],'Capybara',{k:3,cy:.74,zoom:1.6,bg:[727,470]});scenes.push(big);
+  petIds.forEach(id=>{const b=document.createElement('button');b.className='pet';b.textContent=NAMES[id]||id;b.ariaPressed=id==='Capybara';b.onclick=()=>{big.pet=id;for(const o of $('pets').children)o.ariaPressed=o===b};$('pets').append(b)});
+  const order=['Capybara','Krill','Squirrel','SkyFrog','MossTurtle','Snail','Axolotl','Capybara','Squirrel','SkyFrog','MossTurtle','Axolotl'];
+  SETS.forEach((set,n)=>{const b=document.createElement('button'),c=document.createElement('canvas'),s=document.createElement('span');b.className='card'+(set.old?' old':'');s.textContent=set.name;b.append(c,s);b.onclick=()=>{pick(set);scrollTo({top:0,behavior:'smooth'})};$('grid').append(b);
+    const sc=new Scene(c,set,order[n],{k:1.5,cy:.73,zoom:1,bg:[500+(n*97)%470,430]});sc.card=b;sc.wait=2+(n*1.7)%6;sc.auto=0;scenes.push(sc)});
+  $('old').onclick=()=>pick(ALL[0]);$('climb').onclick=()=>big.go('climb');$('pop').onclick=()=>big.go('pop');pick(ALL.find(s=>s.id===Q.get('set'))||SETS[0]);if(Q.has('z')){document.querySelector('#top').style.display='none';$('grid').style.gridTemplateColumns='repeat(4,1fr)';for(const s of scenes)if(s.card){s.k=3;s.cy=.98;s.canvas.style.height='420px'}};if(Q.get('pet'))big.pet=Q.get('pet');
+  if(Q.has('at')){ // still pictures for checking: ?set=boo&at=1.2&do=climb
+    scenes.forEach(size);const at=+Q.get('at');scenes.forEach(s=>{if(Q.get('do'))s.go(Q.get('do'));for(let t=0;t<at;t+=1/60)s.step(1/60);s.draw()});return}
+  let last=0;const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;for(const s of scenes){const r=s.canvas.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;size(s);if(s.card&&(s.wait-=dt)<0){s.wait=s.auto++%3===2?6.5:7.5;s.go(s.auto%3===0?'pop':'climb')}s.step(dt);s.draw()}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+}
+FOREST.src=BG;
+</script></body></html>

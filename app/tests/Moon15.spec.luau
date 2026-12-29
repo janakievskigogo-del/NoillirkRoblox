@@ -94,7 +94,11 @@ local function load(module: any): any
 	return modules[path]
 end
 
-modules["src/client/Sounds"] = { play = function() end }
+modules["src/client/Sounds"] = setmetatable({}, {
+	__index = function()
+		return function() end
+	end,
+}) :: any
 local Ui = load(node("src/client/Ui"))
 local make = Ui.make
 Ui.make = function(class, props)
@@ -140,7 +144,7 @@ local function update(at: number, climbing: boolean, dt: number?)
 	assert(mascot.activeEffects() <= Kit.mascotLimit)
 end
 
-mascot.colors("Sunrise", "MoonFisher")
+mascot.colors("Crew", "MoonFisher")
 assert(mascot.showcaseBounds(false) == mascot.showcaseBounds(true))
 update(0, false, 0)
 local model = assert(body:FindFirstChildWhichIsA("Frame"))
@@ -207,7 +211,7 @@ assert(
 assert(not squint.Visible and not frames(stage, "StarCatch")[1].Visible and moon.Visible)
 Screen.reduceMotion = false
 
-mascot.colors("Sunrise", "StarAngler")
+mascot.colors("Crew", "StarAngler")
 assert(model.Parent == nil and mascot.showcaseBounds(false) == mascot.showcaseBounds(true))
 update(35, false, 0)
 local idleLure = frames(body, "IdleLure")[1]

@@ -8,6 +8,7 @@ local Scoring = require(Shared.Scoring)
 local Theme = require(Shared.Theme)
 local Bands = require(script.Parent.Parent.World.Bands)
 local Screen = require(script.Parent.Parent.Screen)
+local Sounds = require(script.Parent.Parent.Sounds)
 local Ui = require(script.Parent.Parent.Ui)
 local RankedUi = require(script.Parent.RankedUi)
 local Toolbar = require(script.Parent.Toolbar)
@@ -19,6 +20,7 @@ local Results = {}
 local ANSWER_BATCH_SIZE = 30
 local CYAN = Theme.LobbyCyan
 local PINK = Theme.LobbyCoral
+local ACTIONS = 52
 -- True Noillirk's prism: high-luminance electric cyan, hot magenta, violet and sunlit gold, looping
 -- back to cyan so the rotating gradient never shows a seam. Sky High keeps Scoring's solid gold.
 local PRISM = ColorSequence.new({
@@ -234,6 +236,16 @@ local function answerRows(
 		row.BackgroundColor3 = Color3.fromHex("#10182B")
 		row.BackgroundTransparency = 0.54
 		Ui.corner(4).Parent = row
+		if Screen.skin then
+			row.Size = UDim2.new(1, 0, 0, 58)
+			Ui.make("UIPadding", {
+				PaddingLeft = UDim.new(0, 7),
+				PaddingRight = UDim.new(0, 7),
+				PaddingTop = UDim.new(0, 4),
+				Parent = row,
+			})
+			Screen.dress(row, "well")
+		end
 		Screen.label(row, `#{round.n}`, {
 			Position = UDim2.fromOffset(7, 2),
 			Size = UDim2.fromOffset(45, 23),
@@ -334,18 +346,22 @@ local function showShare(parent: Frame, content: Frame, text: string)
 	local panel = Screen.panel(shade, {
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
-		Size = UDim2.new(1, -12, 1, -12),
+		Size = UDim2.new(1, -76, 1, -76),
 		BackgroundColor3 = Theme.Slate,
 		Active = true,
+		Skin = "board",
 	})
 	Ui.make("UISizeConstraint", { Parent = panel, MaxSize = Vector2.new(440, 290) })
+	-- Off the board's posts.
+	local side = if Screen.skin then 24 else 12
 	Screen.label(panel, "SHARE CLIMB", {
-		Position = UDim2.fromOffset(12, 8),
+		Position = UDim2.fromOffset(side, 8),
 		Size = UDim2.new(1, -100, 0, 44),
 		TextXAlignment = Enum.TextXAlignment.Left,
 		Font = Theme.Title,
 		MaxTextSize = 20,
 	})
+	Sounds.instead("ui_share")
 	local close = Screen.button(panel, "CLOSE", function()
 		shade:Destroy()
 		content.Interactable = true
@@ -353,13 +369,14 @@ local function showShare(parent: Frame, content: Frame, text: string)
 			GuiService.SelectedObject = previousSelection
 		end
 	end, {
-		Position = UDim2.new(1, -84, 0, 8),
+		Cue = "ui_modal_close",
+		Position = UDim2.new(1, -72 - side, 0, 10),
 		Size = UDim2.fromOffset(72, 44),
 	})
 	if previousSelection then
 		GuiService.SelectedObject = close
 	end
-	local scroll = Screen.scroll(panel, UDim2.new(1, -24, 1, -70), UDim2.fromOffset(12, 60))
+	local scroll = Screen.scroll(panel, UDim2.new(1, -2 * side, 1, -76), UDim2.fromOffset(side, 62))
 	Ui.make("TextBox", {
 		Parent = scroll,
 		Size = UDim2.new(1, -8, 0, 28),
@@ -415,13 +432,18 @@ function Results.create(
 			NumberSequenceKeypoint.new(1, 0.35),
 		}),
 	})
-	local body = Screen.frame(root, { AnchorPoint = Vector2.new(0.5, 0.5) })
-	Ui.make("UISizeConstraint", { Parent = body, MaxSize = Vector2.new(620, 730) })
-	body.Position = UDim2.fromScale(0.5, 0.5)
-	body.Size = UDim2.new(1, -32, 1, -24)
+	-- One hanging board: the headline on its sign, everything inside, the buttons over the bottom beam.
+	local body = Screen.frame(root, {
+		Name = "Board",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundColor3 = Theme.Slate,
+		BackgroundTransparency = 0,
+	})
+	Screen.dress(body, "board", {})
+	Ui.make("UISizeConstraint", { Parent = body, MaxSize = Vector2.new(640, 640) })
 
 	local content = Screen.frame(body, { Size = UDim2.fromScale(1, 1) })
-	local summary = Screen.scroll(content, UDim2.new(1, 0, 1, -52))
+	local summary = Screen.scroll(content, UDim2.fromScale(1, 1))
 	local header =
 		Screen.frame(summary, { Size = UDim2.fromScale(1, 0), AutomaticSize = Enum.AutomaticSize.Y })
 	local stack = Screen.stack(header, nil, 4)
@@ -457,18 +479,15 @@ function Results.create(
 			then `{mode} • {score} OF {Screen.format(payload.maxScore)} POINTS`
 			else `{mode} • {score} POINTS`
 	end
-	local title = Screen.row(header, 27)
-	title.LayoutOrder = 1
-	Screen.label(title, headline, {
-		Size = UDim2.new(1, if payload.newBest then -84 else 0, 1, 0),
-		Font = Theme.Title,
-		MaxTextSize = 19,
-		TextStrokeTransparency = 0.45,
-	})
+	local sign = Screen.sign(content, headline, { Name = "Headline", MaxTextSize = 21, ZIndex = 4 })
+	Screen.hang(body, 56, 24)
 	if payload.newBest then
+		local title = Screen.row(header, 27)
+		title.LayoutOrder = 1
 		local tag = Screen.label(title, "NEW BEST", {
-			Position = UDim2.new(1, -78, 0, 2),
-			Size = UDim2.fromOffset(78, 23),
+			AnchorPoint = Vector2.new(0.5, 0),
+			Position = UDim2.new(0.5, 0, 0, 2),
+			Size = UDim2.fromOffset(96, 23),
 			TextColor3 = Theme.Ink,
 			BackgroundColor3 = Theme.Gold,
 			BackgroundTransparency = 0,
@@ -494,7 +513,7 @@ function Results.create(
 	})
 	Screen.singleLine(altitudeLabel)
 	local function layoutAltitude()
-		local height = math.clamp(math.floor(body.AbsoluteSize.Y * 0.15), 80, 96)
+		local height = math.clamp(math.floor(body.AbsoluteSize.Y * 0.14), 48, 84)
 		altitudeLabel.Size = UDim2.new(1, 0, 0, height)
 	end
 	body:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutAltitude)
@@ -553,40 +572,66 @@ function Results.create(
 		toggle = Screen.button(header, "▼ HIDE ANSWERS", function()
 			list.Visible = not list.Visible
 			toggle.Text = if list.Visible then "▼ HIDE ANSWERS" else "▶ SHOW ANSWERS"
-		end, { LayoutOrder = 7, Size = UDim2.fromOffset(170, 44), BackgroundTransparency = 0.24 })
+		end, { LayoutOrder = 7, Size = UDim2.fromOffset(200, 44) })
 		local function layoutAnswers()
 			local y = stack.AbsoluteContentSize.Y + 4
 			list.Position = UDim2.fromOffset(0, y)
-			list.Size = UDim2.new(1, 0, 0, math.max(152, body.AbsoluteSize.Y - y - 52))
+			list.Size = UDim2.new(1, 0, 0, math.max(152, summary.AbsoluteSize.Y - y))
 		end
 		stack:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(layoutAnswers)
-		body:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutAnswers)
+		summary:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutAnswers)
 		layoutAnswers()
 	end
 
-	local actions = Screen.frame(content, {
-		Position = UDim2.new(0, 0, 1, -44),
-		Size = UDim2.new(1, 0, 0, 44),
-		ZIndex = 2,
-	})
+	local actions =
+		Screen.frame(content, { Name = "Actions", AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 4 })
 	local buttons: { GuiObject } = {}
 	if again then
-		local climb = Screen.button(actions, "CLIMB AGAIN", again)
+		local climb = Screen.button(actions, "CLIMB AGAIN", again, { Cue = "ui_primary_btn" })
 		Screen.accent(climb, PINK)
+		climb.TextColor3 = Color3.new(1, 1, 1)
+		Toolbar.mark(climb, "again", 2)
 		table.insert(buttons, climb)
 	end
-	table.insert(
-		buttons,
-		Screen.button(actions, "SHARE", function()
-			showShare(
-				menus or body,
-				content,
-				shareText(mode, altitude, payload.percentile, rounds, payload.spoilerSafe == true)
-			)
-		end)
-	)
-	table.insert(buttons, Screen.button(actions, "MENU", home))
-	Screen.columns(actions, buttons, 8)
+	local share = Screen.button(actions, "SHARE", function()
+		showShare(
+			menus or body,
+			content,
+			shareText(mode, altitude, payload.percentile, rounds, payload.spoilerSafe == true)
+		)
+	end)
+	Toolbar.mark(share, "share", 2)
+	table.insert(buttons, share)
+	local menu = Screen.button(actions, "MENU", home, { Cue = "ui_back_close" })
+	Toolbar.mark(menu, "home", 2)
+	table.insert(buttons, menu)
+	Screen.columns(actions, buttons, 12)
+
+	local function place()
+		local size = root.AbsoluteSize
+		if size.X <= 0 or size.Y <= 0 then
+			return
+		end
+		local cell = math.max(2, Screen.cell())
+		local beam = 8 * cell
+		local signH = if cell == 3 then 46 else 32
+		local above = beam // 2 + signH // 2 + cell
+		local below = beam // 2 + ACTIONS // 2 + 2 * cell
+		body.Size = UDim2.new(1, -2 * beam - 20, 1, -above - below - 8)
+		body.Position = UDim2.new(0.5, 0, 0.5, (above - below) // 2)
+		local wide = math.min(640, size.X - 2 * beam - 20)
+		sign.Size =
+			UDim2.fromOffset(math.min(wide - 40, 60 + #headline * (if cell == 3 then 15 else 12)), signH)
+		sign.Position = UDim2.new(0.5, 0, 0, -beam // 2)
+		local head = signH // 2 - beam // 2 + cell + 2
+		local foot = ACTIONS // 2 - beam // 2 + 2 * cell
+		summary.Position = UDim2.fromOffset(5 * cell, head)
+		summary.Size = UDim2.new(1, -10 * cell, 1, -head - foot)
+		actions.Position = UDim2.new(0.5, 0, 1, beam // 2)
+		actions.Size = UDim2.new(1, -8 * cell, 0, ACTIONS)
+	end
+	root:GetPropertyChangedSignal("AbsoluteSize"):Connect(place)
+	place()
 	return root
 end
 

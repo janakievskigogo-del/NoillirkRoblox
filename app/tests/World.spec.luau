@@ -72,6 +72,8 @@ local services: { [string]: any } = {
 			return roblox.Vector2.new(0, 58), roblox.Vector2.new(0, 0)
 		end,
 	},
+	StarterGui = {},
+	TextService = {},
 	UserInputService = {},
 	RunService = {
 		RenderStepped = {
@@ -87,7 +89,12 @@ local services: { [string]: any } = {
 		},
 	},
 }
-local modules: { [string]: any } = { Sounds = {} }
+local modules: { [string]: any } =
+	{ Sounds = setmetatable({}, {
+		__index = function()
+			return function() end
+		end,
+	}) :: any }
 local function load(name: string, path: string, scriptNode: any)
 	local environment: { [string]: any } = table.clone(roblox)
 	environment.script = scriptNode
@@ -148,7 +155,8 @@ for _, name in { "Weather", "CloudStream", "AirRush" } do
 end
 assert(effectPools == 424, "Weather (snow only), cloud and rush keep fixed pools (no ribbons or arcs)")
 -- (The valley's living sky and water add ~120 pooled elements; the whole world stays under 950.)
-assert(total - effectPools < 500, "World budget beyond the existing effect pools")
+-- (Four more since the framing trunks run on up into their leaves.)
+assert(total - effectPools < 504, "World budget beyond the existing effect pools")
 assert(total < 950, "Every pooled world element stays under 950")
 print(`World GUI descendants: 9543 -> {total} ({effectPools} in existing effect pools)`)
 
@@ -194,7 +202,8 @@ local function planeCopies(): { ImageLabel }
 end
 local function isPlaneCopy(node: Instance): boolean
 	local parent = node.Parent
-	return parent == planesFolder or (parent ~= nil and table.find(WORLDS, parent.Name) ~= nil and parent.Parent == planesFolder)
+	return parent == planesFolder
+		or (parent ~= nil and table.find(WORLDS, parent.Name) ~= nil and parent.Parent == planesFolder)
 end
 local function visibleImages(): number
 	local count = 0
@@ -207,7 +216,11 @@ local function visibleImages(): number
 end
 local function shown(name: string): boolean
 	for _, node in planeCopies() do
-		if node.Name == name and (node :: ImageLabel).Visible and (node :: ImageLabel).ImageTransparency < 1 then
+		if
+			node.Name == name
+			and (node :: ImageLabel).Visible
+			and (node :: ImageLabel).ImageTransparency < 1
+		then
 			return true
 		end
 	end
@@ -276,33 +289,44 @@ assert(
 	"Ruler's 500 m Village is in the village"
 )
 local zones = {
-	{ altitude = 0, planes = { "pond", "deepWoods", "farTrunks", "midTrunks", "rootL", "boughL", "boughR", "mist", "sunbeamA", "sunbeamB" } },
-	{ altitude = 20, planes = { "deepWoods", "farTrunks", "midTrunks", "sideBoughL", "sideBoughR", "climbBeams" } },
+	{
+		altitude = 0,
+		planes = {
+			"pond",
+			"deepWoods",
+			"farTrunks",
+			"midTrunks",
+			"rootL",
+			"boughL",
+			"boughR",
+			"mist",
+			"sunbeamA",
+			"sunbeamB",
+		},
+	},
+	{
+		altitude = 20,
+		planes = { "deepWoods", "farTrunks", "midTrunks", "sideBoughL", "sideBoughR", "climbBeams" },
+	},
 	{ altitude = 100, planes = { "canopy", "canopyHemBottom", "deepWoods", "midTrunks" } },
-<<<<<<< HEAD
-	{ altitude = 220, planes = { "canopy", "vale", "valeFringe", "ledges" } },
-	{ altitude = 250, planes = { "canopy", "canopyCore", "vale", "ledges" } },
-	{ altitude = 450, planes = { "vale", "sideRidges", "ledges", "valeBeams", "cumulusBand", "valeHills" } },
-	{ altitude = 600, planes = { "vale", "sideRidges", "cumulusBand", "valeHills", "skyGlow" } },
-	{ altitude = 850, planes = { "vale", "sideRidges", "cumulusBand", "valeHills", "cloudDeck" } },
-	{ altitude = 1100, planes = { "summits", "horizonPeaks", "seaGlow", "seaPath", "seaFront", "mtBeams", "cloudDeck" } },
-	{ altitude = 2500, planes = { "summits", "horizonPeaks", "seaGlow", "seaPath", "seaFront", "mtBeams" } },
-	{ altitude = 5000, planes = { "summits", "horizonPeaks", "seaGlow", "seaPath" } },
-	{ altitude = 13000, planes = { "earth", "stars", "auroraA", "auroraB" } },
-=======
 	{ altitude = 220, planes = { "canopy", "valley", "valeFringe" } },
 	{ altitude = 250, planes = { "canopy", "canopyCore", "valley" } },
 	{ altitude = 450, planes = { "valley", "valleyBeams", "cumulusBand" } },
 	{ altitude = 600, planes = { "valley", "cumulusBand", "skyGlow" } },
-	{ altitude = 850, planes = { "valley", "cumulusBand", "wispA", "cumulusC", "cloudSea", "massif", "farRange" } },
+	{
+		altitude = 850,
+		planes = { "valley", "cumulusBand", "wispA", "cumulusC", "cloudSea", "massif", "farRange" },
+	},
 	{ altitude = 1000, planes = { "cloudSea", "cliffsFront", "massif", "farRange" } },
-	{ altitude = 1100, planes = { "farRange", "cloudFloor", "massif", "cloudSea", "cliffsBack", "cliffsFront" } },
+	{
+		altitude = 1100,
+		planes = { "farRange", "cloudFloor", "massif", "cloudSea", "cliffsBack", "cliffsFront" },
+	},
 	{ altitude = 2500, planes = { "farRange", "cloudFloor", "massif", "cloudSea" } },
 	{ altitude = 5000, planes = { "farRange", "cloudFloor", "massif", "cloudSea" } },
 	{ altitude = 7500, planes = { "farRange", "cloudFloor", "massif", "cloudSea" } },
 	-- UpperSky keeps the aurora ribbons to the 11.5 - 15 km window.
 	{ altitude = 13000, planes = { "auroraA", "auroraB", "stars" } },
->>>>>>> 331a5066451e20b31837fdea9228af8f5cf91ecf
 	{ altitude = 25000, planes = { "earth", "stars" } },
 }
 local sceneryTest = modules.Scenery.create(parent)
@@ -340,7 +364,20 @@ for _, zone in zones do
 	end
 	if zone.altitude >= 1100 then
 		-- No muddy hill strips, old banks or valley cumulus under the mountain zone's cloud sea.
-		for _, name in { "valley", "valleyBeams", "valeFringe", "cumulusBand", "skyGlow", "puffA", "puffB", "puffC", "balloonA", "balloonB" } do
+		for _, name in
+			{
+				"valley",
+				"valleyBeams",
+				"valeFringe",
+				"cumulusBand",
+				"skyGlow",
+				"puffA",
+				"puffB",
+				"puffC",
+				"balloonA",
+				"balloonB",
+			}
+		do
 			assert(not testShown(name), `The village's {name} has handed over by {zone.altitude} m`)
 		end
 		-- atlas5's older spiky peaks, puffball sea and beams stay packed but are never drawn.
@@ -348,16 +385,19 @@ for _, zone in zones do
 			assert(not testShown(name), `The retired {name} is not drawn at {zone.altitude} m`)
 		end
 	end
-<<<<<<< HEAD
 	if zone.altitude < 11300 or zone.altitude > 15300 then
-		assert(not testShown("auroraA") and not testShown("auroraB"), `Aurora stays in the 11.5 - 15 km window ({zone.altitude} m)`)
+		assert(
+			not testShown("auroraA") and not testShown("auroraB"),
+			`Aurora stays in the 11.5 - 15 km window ({zone.altitude} m)`
+		)
 	end
 	if zone.altitude >= 2500 then
 		assert(not testShown("cloudDeck"), `The cloud deck has sunk away by {zone.altitude} m`)
 	end
-=======
-	assert(not testShown("cloudDeck"), `The retired full-screen cloud deck is never drawn ({zone.altitude} m)`)
->>>>>>> 331a5066451e20b31837fdea9228af8f5cf91ecf
+	assert(
+		not testShown("cloudDeck"),
+		`The retired full-screen cloud deck is never drawn ({zone.altitude} m)`
+	)
 	local sunsetFrame = assert(testRoot:FindFirstChild("Sunset")) :: Frame
 	local glowing = sunsetFrame.Visible and sunsetFrame.BackgroundTransparency < 0.5
 	local inZone = zone.altitude >= 1000 and zone.altitude <= 7500
@@ -367,8 +407,14 @@ end
 sceneryTest.update(World.altitudeToPixels(2500), HEIGHT, 3, false, 300)
 local bigPeaks = assert(testShown("massif"))
 local horizon = assert(testShown("farRange"))
-assert(bigPeaks.Position.X.Offset <= 0 and bigPeaks.AnchorPoint.X == 0, "The Frostspire massif anchors on the left")
-assert(horizon.Position.X.Offset + horizon.Size.X.Offset >= WIDTH - 1, "The distant range sits on the far right")
+assert(
+	bigPeaks.Position.X.Offset <= 0 and bigPeaks.AnchorPoint.X == 0,
+	"The Frostspire massif anchors on the left"
+)
+assert(
+	horizon.Position.X.Offset + horizon.Size.X.Offset >= WIDTH - 1,
+	"The distant range sits on the far right"
+)
 -- Depth: each mountain-zone plane rises a distinct amount over a climb, far to near.
 local function lift(name: string, from: number, to: number): number
 	sceneryTest.update(World.altitudeToPixels(from), HEIGHT, 3, false, 300)
@@ -378,15 +424,24 @@ local function lift(name: string, from: number, to: number): number
 end
 local depthOrder = { "farRange", "cloudFloor", "massif", "cloudSea" }
 for i = 2, #depthOrder do
-	assert(lift(depthOrder[i], 2000, 4000) > lift(depthOrder[i - 1], 2000, 4000), `{depthOrder[i]} parallaxes faster than {depthOrder[i - 1]}`)
+	assert(
+		lift(depthOrder[i], 2000, 4000) > lift(depthOrder[i - 1], 2000, 4000),
+		`{depthOrder[i]} parallaxes faster than {depthOrder[i - 1]}`
+	)
 end
 -- The stepped cliffs rise out of the lower cloud sea, nearer than all of it, and are climbed past early.
 for _, pair in { { "cloudSea", "cliffsBack" }, { "cliffsBack", "cliffsFront" } } do
-	assert(lift(pair[2], 1120, 1500) > lift(pair[1], 1120, 1500), `{pair[2]} parallaxes faster than {pair[1]}`)
+	assert(
+		lift(pair[2], 1120, 1500) > lift(pair[1], 1120, 1500),
+		`{pair[2]} parallaxes faster than {pair[1]}`
+	)
 end
 for _, metres in { 3000, 5000 } do
 	sceneryTest.update(World.altitudeToPixels(metres), HEIGHT, 3, false, 300)
-	assert(not testShown("cliffsBack") and not testShown("cliffsFront"), `The cliffs are below the screen by {metres} m`)
+	assert(
+		not testShown("cliffsBack") and not testShown("cliffsFront"),
+		`The cliffs are below the screen by {metres} m`
+	)
 end
 -- The sunset cools from a peach-gold horizon toward twilight indigo higher up.
 local function horizonColor(metres: number): Color3
@@ -405,23 +460,59 @@ for _, name in { "pond", "rootL", "rootR", "shaftL", "boughL", "mist", "sunbeamA
 end
 -- The towering climb forest has its own atlas too (with the vale's horizon, treetop hem and sky life), and
 -- the forest backdrop is gone before the vale's skyline and the sky above it come into view (~c 548).
-local FOREST = { "deepWoods", "farTrunks", "midTrunks", "sideBoughL", "sideBoughR", "canopyHemTop", "canopyHemBottom", "climbBeams" }
-local VALE_SKY = { "valeFringe", "valeHills", "cumulusBand", "skyGlow", "puffA", "puffB", "puffC", "balloonA", "balloonB" }
+local FOREST = {
+	"deepWoods",
+	"farTrunks",
+	"midTrunks",
+	"sideBoughL",
+	"sideBoughR",
+	"canopyHemTop",
+	"canopyHemBottom",
+	"climbBeams",
+}
+local VALE_SKY =
+	{ "valeFringe", "valeHills", "cumulusBand", "skyGlow", "puffA", "puffB", "puffC", "balloonA", "balloonB" }
 for _, name in table.move(VALE_SKY, 1, #VALE_SKY, #FOREST + 1, table.clone(FOREST)) do
-	assert(SceneArt.sprites[name].atlas == 6, `{name} is Timber Hall / Leafcrown / Quilted Vale sky art (atlas6)`)
+	assert(
+		SceneArt.sprites[name].atlas == 6,
+		`{name} is Timber Hall / Leafcrown / Quilted Vale sky art (atlas6)`
+	)
 end
 for _, entry in SceneArt.layout do
-	if table.find({ "deepWoods", "farTrunks", "midTrunks", "sideBoughL", "sideBoughR", "climbBeams" }, entry.sprite) then
-		assert(entry.show and entry.show[4] <= 540, `{entry.sprite} has faded out before the vale's skyline opens`)
+	if
+		table.find(
+			{ "deepWoods", "farTrunks", "midTrunks", "sideBoughL", "sideBoughR", "climbBeams" },
+			entry.sprite
+		)
+	then
+		assert(
+			entry.show and entry.show[4] <= 540,
+			`{entry.sprite} has faded out before the vale's skyline opens`
+		)
 	end
 	-- The spiky haze ridge, dithered cloud banks, teal range and old cumulus no longer sit over the village.
-	assert(not table.find({ "hillsFar", "mountains", "bankBack", "bankFront", "cloudA", "cloudB", "cloudC" }, entry.sprite), `{entry.sprite} is retired from the village sky`)
+	assert(
+		not table.find(
+			{ "hillsFar", "mountains", "bankBack", "bankFront", "cloudA", "cloudB", "cloudC" },
+			entry.sprite
+		),
+		`{entry.sprite} is retired from the village sky`
+	)
 	-- The Quilted Vale village picture (cottages, bridges, side ridges, far hills) is retired: atlas4 stays
 	-- packed and unchanged, but none of it is laid out any more.
-	assert(not table.find({ "vale", "sideRidges", "ledges", "valeBeams", "valeHills", "blades", "train" }, entry.sprite), `{entry.sprite} is retired with the old village`)
+	assert(
+		not table.find(
+			{ "vale", "sideRidges", "ledges", "valeBeams", "valeHills", "blades", "train" },
+			entry.sprite
+		),
+		`{entry.sprite} is retired with the old village`
+	)
 	-- The valley never ghosts over the trunks: opaque from the moment it slides in.
 	if entry.sprite == "valley" then
-		assert(entry.show and entry.show[2] < 0, `{entry.sprite} is drawn opaque while the climber rises into it`)
+		assert(
+			entry.show and entry.show[2] < 0,
+			`{entry.sprite} is drawn opaque while the climber rises into it`
+		)
 	end
 end
 -- The treetop hem rides on the vale (same parallax), covering its bottom edge and the ridges' bottom edge.
@@ -434,11 +525,20 @@ local function layoutOf(name: string): any
 	error(name)
 end
 local valeEntry, fringeEntry = layoutOf("valley"), layoutOf("valeFringe")
-assert(fringeEntry.f == valeEntry.f and fringeEntry.z > valeEntry.z, "Leafcrown's treetop hem moves with the valley, in front of it")
-assert(fringeEntry.o < valeEntry.o and fringeEntry.o + SceneArt.sprites.valeFringe.h > valeEntry.o + 16, "The hem straddles the valley's bottom edge")
+assert(
+	fringeEntry.f == valeEntry.f and fringeEntry.z > valeEntry.z,
+	"Leafcrown's treetop hem moves with the valley, in front of it"
+)
+assert(
+	fringeEntry.o < valeEntry.o and fringeEntry.o + SceneArt.sprites.valeFringe.h > valeEntry.o + 16,
+	"The hem straddles the valley's bottom edge"
+)
 -- The valley is ONE ground plane: nothing else in it has its own parallax, and its bottom edge sits exactly
 -- where the old vale's did, so Leafcrown's canopy rows and hems stitch over it unchanged.
-assert(valeEntry.f == 0.7 and valeEntry.o == 332 and valeEntry.tile == nil, "The valley plane keeps the vale's seam with Leafcrown")
+assert(
+	valeEntry.f == 0.7 and valeEntry.o == 332 and valeEntry.tile == nil,
+	"The valley plane keeps the vale's seam with Leafcrown"
+)
 for _, name in { "valley", "valleySails", "valleyFalls", "valleyBeams" } do
 	assert(SceneArt.sprites[name].atlas == 8, `{name} is Windmill & Waterfall Valley art (atlas8)`)
 end
@@ -449,7 +549,10 @@ do
 	for _, loop in loops do
 		local strip = SceneArt.sprites[loop.sprite]
 		assert(strip.w % loop.frames == 0, `{loop.name} frames tile its strip exactly`)
-		assert(loop.x > 0 and loop.x < sprite.w and loop.y > 0 and loop.y < sprite.h, `{loop.name} is pinned inside the valley`)
+		assert(
+			loop.x > 0 and loop.x < sprite.w and loop.y > 0 and loop.y < sprite.h,
+			`{loop.name} is pinned inside the valley`
+		)
 		if loop.name == "WindmillSails" then
 			sails += 1
 		elseif loop.name == "Waterfall" then
@@ -460,22 +563,39 @@ do
 	assert(loops[1].x < 160 and loops[2].x > 240, "One windmill on the left ridge, one on the right")
 end
 -- The lobby boughs part at the centre (no leaf bar across the screen when the climb begins).
-assert(SceneArt.sprites.boughL.w <= 150 and SceneArt.sprites.crownTop == nil, "Side boughs stop well short of the centre")
+assert(
+	SceneArt.sprites.boughL.w <= 150 and SceneArt.sprites.crownTop == nil,
+	"Side boughs stop well short of the centre"
+)
 -- An atlas without an uploaded ID still renders: AtlasPixels embeds its pixels and SceneArt names
 -- the Studio-local copy; once an ID exists, neither fallback is shipped for it.
 local atlasPixels = luau.load(fs.readFile("src/client/World/AtlasPixels.luau"))()
 for index, id in SceneArt.atlases do
 	local embeddedPixels = atlasPixels[index]
 	if id == "" then
-		assert(embeddedPixels and embeddedPixels.bytes == embeddedPixels.w * embeddedPixels.h * 4, `atlas{index} pixels are embedded`)
-		assert(string.find(SceneArt.localAtlases[index], `^rbxasset://textures/noillirk/atlas{index}%-`), `atlas{index} has a Studio-local copy`)
+		assert(
+			embeddedPixels and embeddedPixels.bytes == embeddedPixels.w * embeddedPixels.h * 4,
+			`atlas{index} pixels are embedded`
+		)
+		assert(
+			string.find(SceneArt.localAtlases[index], `^rbxasset://textures/noillirk/atlas{index}%-`),
+			`atlas{index} has a Studio-local copy`
+		)
 	else
-		assert(embeddedPixels == nil and SceneArt.localAtlases[index] == "", `atlas{index} uses only its uploaded ID`)
+		assert(
+			embeddedPixels == nil and SceneArt.localAtlases[index] == "",
+			`atlas{index} uses only its uploaded ID`
+		)
 	end
 end
 -- The lobby's pond ripples stay inside the redrawn pond.
 local ripple = SceneArt.meta.pondRipple
-assert(ripple.x - ripple.rx > 130 and ripple.x + ripple.rx < 300 and ripple.y + ripple.ry < SceneArt.sprites.pond.h, "Pond ripples sit on the water")
+assert(
+	ripple.x - ripple.rx > 130
+		and ripple.x + ripple.rx < 300
+		and ripple.y + ripple.ry < SceneArt.sprites.pond.h,
+	"Pond ripples sit on the water"
+)
 -- The retired village art stays packed in atlas4 (uploaded, never changes).
 for _, name in { "vale", "sideRidges", "ledges", "valeBeams", "blades", "train" } do
 	assert(SceneArt.sprites[name].atlas == 4, `{name} is retired Quilted Vale village art (atlas4)`)
@@ -489,7 +609,10 @@ for _, name in SUNSET_ART do
 	assert(SceneArt.sprites[name].atlas == 7, `{name} is sunset mountain art (atlas7)`)
 end
 for _, entry in SceneArt.layout do
-	assert(not table.find({ "peaks", "farPeaks", "seaFar", "seaMid", "seaNear" }, entry.sprite), `{entry.sprite} is retired from the mountain zone`)
+	assert(
+		not table.find({ "peaks", "farPeaks", "seaFar", "seaMid", "seaNear" }, entry.sprite),
+		`{entry.sprite} is retired from the mountain zone`
+	)
 end
 -- Valley -> mountains: past 750 m the sunset cloud deck (the three-tone cloud sea and its cliffs) rolls up
 -- from the bottom of the screen and the valley sinks beneath it, while the far range, cloud floor and massif
@@ -499,31 +622,63 @@ local skyGradient = assert(testRoot:FindFirstChild("Sky"):FindFirstChildOfClass(
 assert(DECK and DECK.from == 743 and DECK.to == 886, "The deck rolls in over 750 - 1,150 m (c 743 - 886)")
 local FAR_WORLD = { "farRange", "cloudFloor", "massif" }
 local DECK_WORLD = { "cloudSea", "cliffsBack", "cliffsFront" }
-local VALLEY_WORLD = { "valley", "valleyBeams", "valeFringe", "cumulusBand", "skyGlow", "balloonA", "balloonB", "wispA", "wispB", "wispC", "cumulusA", "cumulusB", "cumulusC" }
+local VALLEY_WORLD = {
+	"valley",
+	"valleyBeams",
+	"valeFringe",
+	"cumulusBand",
+	"skyGlow",
+	"balloonA",
+	"balloonB",
+	"wispA",
+	"wispB",
+	"wispC",
+	"cumulusA",
+	"cumulusB",
+	"cumulusC",
+}
 local entries = {}
 for _, entry in SceneArt.layout do
 	assert(entry.sprite ~= "cloudDeck", "The old full-screen cloud deck is retired from the layout")
 	assert(entry.sprite ~= "cloudRibbon", "The thin cloud ribbon (and its seam) is retired from the layout")
 	if table.find(FAR_WORLD, entry.sprite) then
 		assert(entry.world == "mb" and entry.deck == nil, `{entry.sprite} is a far plane, behind the valley`)
-		assert(entry.show[2] == DECK.from, `{entry.sprite} comes out (under the veil) as the deck starts to rise`)
+		assert(
+			entry.show[2] == DECK.from,
+			`{entry.sprite} comes out (under the veil) as the deck starts to rise`
+		)
 	elseif table.find(DECK_WORLD, entry.sprite) then
-		assert(entry.world == "m" and type(entry.deck) == "number", `{entry.sprite} is a deck plane, in front of the valley`)
+		assert(
+			entry.world == "m" and type(entry.deck) == "number",
+			`{entry.sprite} is a deck plane, in front of the valley`
+		)
 		assert(entry.show[2] == DECK.from, `{entry.sprite} starts rising at the deck's start`)
 		entries[entry.sprite] = entry
 	elseif table.find(VALLEY_WORLD, entry.sprite) then
 		assert(entry.world == "v", `{entry.sprite} belongs to the valley world`)
-		assert(not entry.show or entry.show[4] <= DECK.to, `{entry.sprite} has gone (under the deck) by the end of the roll-in`)
+		assert(
+			not entry.show or entry.show[4] <= DECK.to,
+			`{entry.sprite} has gone (under the deck) by the end of the roll-in`
+		)
 	end
 end
 assert(SceneArt.sunset.show[1] == DECK.from, "The sunset sky starts to glow as the deck starts to rise")
 local worldFrames = {}
 for _, name in WORLDS do
 	local frame = assert(testPlanes:FindFirstChild(name), `The {name} world`) :: Frame
-	assert(not frame.ClipsDescendants and frame.Size.X.Scale == 1 and frame.Size.Y.Scale == 1 and frame.Position.Y.Offset == 0, `{name} is screen-aligned and unclipped (no seam)`)
+	assert(
+		not frame.ClipsDescendants
+			and frame.Size.X.Scale == 1
+			and frame.Size.Y.Scale == 1
+			and frame.Position.Y.Offset == 0,
+		`{name} is screen-aligned and unclipped (no seam)`
+	)
 	table.insert(worldFrames, frame)
 end
-assert(worldFrames[1].ZIndex < worldFrames[2].ZIndex and worldFrames[2].ZIndex < worldFrames[3].ZIndex, "Far mountains < valley < cloud deck")
+assert(
+	worldFrames[1].ZIndex < worldFrames[2].ZIndex and worldFrames[2].ZIndex < worldFrames[3].ZIndex,
+	"Far mountains < valley < cloud deck"
+)
 local veil = assert(worldFrames[1]:FindFirstChild("Veil"), "The far mountains have a veil") :: Frame
 local veilGradient = assert(veil:FindFirstChildOfClass("UIGradient"))
 local sunsetFrame = assert(testRoot:FindFirstChild("Sunset")) :: Frame
@@ -539,9 +694,19 @@ local function sequenceAt(points: { any }, u: number): number
 end
 -- cloudSea is solid (opaque across its whole width) from this art row down (tools/world_art/massif.js).
 local SEA_SOLID = 53
-for _, size in { { 1920, 1080 }, { 2560, 1080 }, { 1024, 768 }, { 1080, 720 }, { 1466, 764 }, { 390, 844 }, { 844, 390 } } do
-	local w, h = size[1], size[2]
-	;(testRoot :: any).AbsoluteSize = roblox.Vector2.new(w, h)
+for _, size in
+	{
+		{ 1920, 1080 },
+		{ 2560, 1080 },
+		{ 1024, 768 },
+		{ 1080, 720 },
+		{ 1466, 764 },
+		{ 390, 844 },
+		{ 844, 390 },
+	}
+do
+	local w, h = size[1], size[2];
+	(testRoot :: any).AbsoluteSize = roblox.Vector2.new(w, h)
 	local k = math.max(2, math.floor(h / 190 + 0.5), math.ceil(w / SceneArt.sprites.pond.w))
 	local lastTop: number? = nil
 	local lastVeil, lastGlow = -1, -1
@@ -558,7 +723,10 @@ for _, size in { { 1920, 1080 }, { 2560, 1080 }, { 1024, 768 }, { 1080, 720 }, {
 				top = math.min(top, copy.Position.Y.Offset - (sprite.h - entry.deck) * k)
 				if c >= DECK.to then
 					local anchor = h * 0.45 + SceneArt.GROUND * k
-					assert(copy.Position.Y.Offset == math.round(anchor + (c * entry.f - entry.o) * k), `{name} parallaxes plainly once the deck is in {where}`)
+					assert(
+						copy.Position.Y.Offset == math.round(anchor + (c * entry.f - entry.o) * k),
+						`{name} parallaxes plainly once the deck is in {where}`
+					)
 				end
 			end
 		end
@@ -574,7 +742,10 @@ for _, size in { { 1920, 1080 }, { 2560, 1080 }, { 1024, 768 }, { 1080, 720 }, {
 				assert(top >= h - 2 * k, `The deck enters from the screen's bottom edge, no pop-in {where}`)
 			end
 			if lastTop then
-				assert(math.abs(top - lastTop) <= 2 * k, `The deck moves smoothly {where} ({lastTop} -> {top})`)
+				assert(
+					math.abs(top - lastTop) <= 2 * k,
+					`The deck moves smoothly {where} ({lastTop} -> {top})`
+				)
 			end
 			lastTop = top
 			-- From 1,000 m the valley is wholly under the cloud sea's solid body (or gone).
@@ -582,7 +753,10 @@ for _, size in { { 1920, 1080 }, { 2560, 1080 }, { 1024, 768 }, { 1080, 720 }, {
 			local sea = testShown("cloudSea")
 			if c >= World.altitudeToPixels(1000) / trackPerArt and valley and sea then
 				local solid = sea.Position.Y.Offset - (SceneArt.sprites.cloudSea.h - SEA_SOLID) * k
-				assert(valley.Position.Y.Offset - valley.Size.Y.Offset >= solid, `The valley is under the cloud deck {where}`)
+				assert(
+					valley.Position.Y.Offset - valley.Size.Y.Offset >= solid,
+					`The valley is under the cloud deck {where}`
+				)
 			end
 			-- The sunset glows up and the veil lifts, both monotonically.
 			local glow = 1 - sunsetFrame.BackgroundTransparency
@@ -601,7 +775,11 @@ for _, size in { { 1920, 1080 }, { 2560, 1080 }, { 1024, 768 }, { 1080, 720 }, {
 					local base = skyPoints[1].Value:Lerp(skyPoints[#skyPoints].Value, u)
 					local expected = base:Lerp(sunsetPoints[i].Value, glow)
 					assert(math.abs(sunsetPoints[i].Time - u) < 1e-6, "The veil shares the sunset's stops")
-					local miss = math.max(math.abs(point.Value.R - expected.R), math.abs(point.Value.G - expected.G), math.abs(point.Value.B - expected.B))
+					local miss = math.max(
+						math.abs(point.Value.R - expected.R),
+						math.abs(point.Value.G - expected.G),
+						math.abs(point.Value.B - expected.B)
+					)
 					assert(miss < 1.5 / 255, `The veil matches the sky behind it {where} ({miss})`)
 				end
 			end
@@ -616,16 +794,28 @@ for _, name in FAR_WORLD do
 	assert(copy.ImageTransparency == 0, `{name} is opaque under the veil`)
 end
 -- Resting views skip the 960 - 1,120 m band (the deck's last rise); the readout altitude is untouched outside it.
-assert(World.restPixels(1020) >= World.altitudeToPixels(1110), "A climb ending at 1,020 m settles with the deck in")
-assert(World.restPixels(950) == World.altitudeToPixels(950) and World.restPixels(1350) == World.altitudeToPixels(1350), "Rest views match the track outside the band")
-;(testRoot :: any).AbsoluteSize = roblox.Vector2.new(WIDTH, HEIGHT)
+assert(
+	World.restPixels(1020) >= World.altitudeToPixels(1110),
+	"A climb ending at 1,020 m settles with the deck in"
+)
+assert(
+	World.restPixels(950) == World.altitudeToPixels(950)
+		and World.restPixels(1350) == World.altitudeToPixels(1350),
+	"Rest views match the track outside the band"
+);
+(testRoot :: any).AbsoluteSize = roblox.Vector2.new(WIDTH, HEIGHT)
 -- Gradual build-up: a couple of small wisps first, scattered cumulus later, open sky throughout.
 local CLOUDS = { "wispA", "wispB", "wispC", "cumulusA", "cumulusB", "cumulusC" }
 local function cloudsShown(metres: number): ({ string }, number)
 	sceneryTest.update(World.altitudeToPixels(metres), HEIGHT, 3, false, 300)
 	local names, area = {}, 0
 	for _, node in testPlanes:GetDescendants() do
-		if node:IsA("ImageLabel") and table.find(CLOUDS, node.Name) and testShown(node.Name) and node.Visible then
+		if
+			node:IsA("ImageLabel")
+			and table.find(CLOUDS, node.Name)
+			and testShown(node.Name)
+			and node.Visible
+		then
 			local top = math.max(0, node.Position.Y.Offset - node.Size.Y.Offset)
 			local bottom = math.min(HEIGHT, node.Position.Y.Offset)
 			if bottom > top then
@@ -637,12 +827,18 @@ local function cloudsShown(metres: number): ({ string }, number)
 	return names, area / (WIDTH * HEIGHT)
 end
 local early, earlyCover = cloudsShown(760)
-assert(#early >= 1 and #early <= 3 and earlyCover <= 0.06, `Only a few small wisps near 760 m ({#early}, {earlyCover})`)
+assert(
+	#early >= 1 and #early <= 3 and earlyCover <= 0.06,
+	`Only a few small wisps near 760 m ({#early}, {earlyCover})`
+)
 for _, name in early do
 	assert(string.sub(name, 1, 4) == "wisp", `Only wisps near 760 m (saw {name})`)
 end
 local mid, midCover = cloudsShown(900)
-assert(#mid >= #early + 2 and midCover <= 0.3, `More scattered cumulus by 900 m with open sky between ({#mid}, {midCover})`)
+assert(
+	#mid >= #early + 2 and midCover <= 0.3,
+	`More scattered cumulus by 900 m with open sky between ({#mid}, {midCover})`
+)
 
 -- The valley's living sky (~280 m - 1,050 m): striped balloons, a red biplane with a dotted trail, free-flying
 -- diamond kites with waving tails (no strings), bird flocks; and living water on the valley plane (river ripples,
@@ -656,9 +852,15 @@ do
 			table.insert(sails, loop)
 		end
 	end
-	assert(#sails == 2 and sails[2].y >= 90 and sails[2].y > sails[1].y + 40, "The right windmill sits low on its cliff edge")
+	assert(
+		#sails == 2 and sails[2].y >= 90 and sails[2].y > sails[1].y + 40,
+		"The right windmill sits low on its cliff edge"
+	)
 	local treeline = (SceneArt.meta :: any).treeline
-	assert(treeline and treeline.valley >= 40 and treeline.valley <= 60, "The valley exports its tree line for the sky-life clip")
+	assert(
+		treeline and treeline.valley >= 40 and treeline.valley <= 60,
+		"The valley exports its tree line for the sky-life clip"
+	)
 end
 -- White airliners with red tail fins and contrails cross high over the mountains (1,400 - 5,500 m): the
 -- full width in a lane 8-26% down the screen, below the topbar (GuiService:GetGuiInset(), mocked at 58 px),
@@ -678,7 +880,10 @@ do
 				if (node :: GuiObject).Visible then
 					up += 1
 					local y = (node :: GuiObject).Position.Y.Offset
-					assert(y >= HEIGHT * 0.08 and y <= HEIGHT * 0.26, `Airliners cruise high, 8-26% down the screen ({y / HEIGHT} at {metres} m)`)
+					assert(
+						y >= HEIGHT * 0.08 and y <= HEIGHT * 0.26,
+						`Airliners cruise high, 8-26% down the screen ({y / HEIGHT} at {metres} m)`
+					)
 					local zoom = ((node :: Instance):FindFirstChildOfClass("UIScale") :: UIScale).Scale
 					assert(y - 22 * zoom >= 58, "The whole airliner (its tail fin) stays below the topbar")
 				end
@@ -689,23 +894,42 @@ do
 		return seen
 	end
 	for _, metres in { 300, 486, 600, 800, 900, 950, 990, 1000, 1200, 1300 } do
-		assert(airliners(metres, 60) == 0, `No airliner over the village, the foothills or the deck at {metres} m`)
+		assert(
+			airliners(metres, 60) == 0,
+			`No airliner over the village, the foothills or the deck at {metres} m`
+		)
 	end
 	for _, metres in { 1500, 2500, 5000 } do
 		assert(airliners(metres, 60) >= 1, `Airliners cross the mountains at {metres} m`)
 	end
 	-- The World flies them in Scenery's Airliners layer, between the cloud sea and the cliffs.
-	local liveLayer = assert(world.layer:FindFirstChild("Airliners", true), "The World has an airliner layer") :: Frame
-	assert(liveLayer.Parent and liveLayer.Parent.Name == "MountainWorld", "Airliners fly in the mountain world")
+	local liveLayer =
+		assert(world.layer:FindFirstChild("Airliners", true), "The World has an airliner layer") :: Frame
+	assert(
+		liveLayer.Parent and liveLayer.Parent.Name == "MountainWorld",
+		"Airliners fly in the mountain world"
+	)
 	assert(#liveLayer:GetChildren() == 2, "Two pooled airliners")
 	local seaZ, cliffZ = math.round(entries.cloudSea.z * 10), math.round(entries.cliffsBack.z * 10)
-	assert(liveLayer.ZIndex > seaZ and liveLayer.ZIndex < cliffZ, "Airliners fly in front of the cloud sea, behind the cliffs")
+	assert(
+		liveLayer.ZIndex > seaZ and liveLayer.ZIndex < cliffZ,
+		"Airliners fly in front of the cloud sea, behind the cliffs"
+	)
 	airliners(600, 1)
 	for _, node in layer:GetChildren() do
 		assert(not (node :: GuiObject).Visible, "Dropping back to the village puts every airliner away")
 	end
 end
-local BALLOONS = { "balloonCoral", "balloonViolet", "balloonPastel", "balloonA", "balloonEmerald", "balloonCrimson", "balloonAmber", "balloonSunrise" }
+local BALLOONS = {
+	"balloonCoral",
+	"balloonViolet",
+	"balloonPastel",
+	"balloonA",
+	"balloonEmerald",
+	"balloonCrimson",
+	"balloonAmber",
+	"balloonSunrise",
+}
 local KITES = { "kiteCoral", "kiteCyan", "kiteGold" }
 local function pool(container: Instance, name: string): ({ GuiObject }, number)
 	local list, visible = {}, 0
@@ -724,7 +948,10 @@ local function lifeAt(metres: number, time: number, reduced: boolean): Frame
 	return assert(testPlanes:FindFirstChild("ValleyLife", true), "The valley has a living sky") :: Frame
 end
 local life = lifeAt(486, 3, false)
-assert(life.Visible and life.Parent and life.Parent.Name == "ValleyWorld", "Sky life lives in the valley world (under the deck)")
+assert(
+	life.Visible and life.Parent and life.Parent.Name == "ValleyWorld",
+	"Sky life lives in the valley world (under the deck)"
+)
 for _, name in BALLOONS do
 	assert(#pool(life, name) == 1, `{name} balloon is pooled`)
 end
@@ -732,18 +959,36 @@ for _, name in KITES do
 	assert(#pool(life, name) == 1, `{name} kite is pooled`)
 end
 assert(#pool(life, "KiteTail") >= 3 * 5, "Kites have multi-segment tails")
-assert(#pool(scenery, "KiteString") + #pool(testPlanes, "KiteString") == 0, "Kites fly free: no white strings hang below them")
+assert(
+	#pool(scenery, "KiteString") + #pool(testPlanes, "KiteString") == 0,
+	"Kites fly free: no white strings hang below them"
+)
 assert(#pool(life, "FlockBird") >= 30, "Seven V-formation flocks (4-6 birds each)")
 -- Balloons and flocks keep to the side sky lanes: nothing of theirs ever enters the central play corridor
 -- (32-68% of the width: the mascot, prompt card and reveal banner), across a minute of flight.
 for _, metres in { 500, 700, 900 } do
 	for time = 0, 60, 2.5 do
 		local shown = lifeAt(metres, time, false)
-		for _, name in { "balloonCoral", "balloonViolet", "balloonPastel", "balloonA", "balloonEmerald", "balloonCrimson", "balloonAmber", "balloonSunrise", "FlockBird" } do
+		for _, name in
+			{
+				"balloonCoral",
+				"balloonViolet",
+				"balloonPastel",
+				"balloonA",
+				"balloonEmerald",
+				"balloonCrimson",
+				"balloonAmber",
+				"balloonSunrise",
+				"FlockBird",
+			}
+		do
 			for _, node in pool(shown, name) do
 				if node.Visible then
 					local x, w = node.Position.X.Offset, node.Size.X.Offset
-					assert(x + w / 2 <= WIDTH * 0.32 + 1 or x - w / 2 >= WIDTH * 0.68 - 1, `{name} stays out of the central corridor ({x} at {metres} m, t {time})`)
+					assert(
+						x + w / 2 <= WIDTH * 0.32 + 1 or x - w / 2 >= WIDTH * 0.68 - 1,
+						`{name} stays out of the central corridor ({x} at {metres} m, t {time})`
+					)
 				end
 			end
 		end
@@ -759,20 +1004,32 @@ for _, node in testPlanes:GetChildren() do
 		assert(node.ZIndex < skyFront.ZIndex, `SkyFront is above {node.Name}`)
 	end
 end
-assert(#pool(life, "Biplane") == 0 and #pool(skyFront, "Biplane") == 1 and #pool(skyFront, "BiplaneTrail") >= 8, "One biplane with a dotted trail, in front of the clouds")
+assert(
+	#pool(life, "Biplane") == 0 and #pool(skyFront, "Biplane") == 1 and #pool(skyFront, "BiplaneTrail") >= 8,
+	"One biplane with a dotted trail, in front of the clouds"
+)
 local valleyCopy = assert(testShown("valley"), "The valley is shown at 486 m")
 assert(#pool(valleyCopy, "RiverRipple") >= 20, "20+ river ripples")
 assert(#pool(valleyCopy, "RiverSparkle") >= 25, "25+ river sparkles")
-assert(#pool(valleyCopy, "FallFoam") >= 4 and #pool(valleyCopy, "FallStreak") >= 3, "Waterfall foam and falling streaks")
+assert(
+	#pool(valleyCopy, "FallFoam") >= 4 and #pool(valleyCopy, "FallStreak") >= 3,
+	"Waterfall foam and falling streaks"
+)
 assert(select(2, pool(valleyCopy, "RiverRipple")) >= 20, "20+ ripples flow along the river at 486 m")
 assert(select(2, pool(valleyCopy, "RiverSparkle")) >= 25, "25+ sparkles glint on the river at 486 m")
 assert(skyFront.Visible and select(2, pool(skyFront, "Biplane")) == 1, "The biplane crosses the valley sky")
 for time = 0, 30, 1.5 do
 	lifeAt(486, time, false)
 	local plane = pool(skyFront, "Biplane")[1]
-	assert(plane.Position.Y.Offset - plane.Size.Y.Offset >= 58, "The whole biplane stays below the screen's top edge")
+	assert(
+		plane.Position.Y.Offset - plane.Size.Y.Offset >= 58,
+		"The whole biplane stays below the screen's top edge"
+	)
 	local centre = (plane.Position.Y.Offset - plane.Size.Y.Offset / 2) / HEIGHT
-	assert(centre >= 0.15 and centre <= 0.22, `The biplane flies high in the open sky (centre {centre} of the screen)`)
+	assert(
+		centre >= 0.15 and centre <= 0.22,
+		`The biplane flies high in the open sky (centre {centre} of the screen)`
+	)
 end
 -- It keeps to the village and foothills: still out at 950 m, gone from 1,000 m (before the ribbon and mountains).
 for _, metres in { 300, 600, 900, 950 } do
@@ -791,21 +1048,59 @@ for metres = 300, 950, 25 do
 	-- Count what is actually in view: visible and at least partly above the tree-line clip.
 	local clip = if shownLife.ClipsDescendants then shownLife.Size.Y.Offset else HEIGHT
 	local sky = 0
-	for _, name in { "balloonCoral", "balloonViolet", "balloonPastel", "balloonA", "balloonEmerald", "balloonCrimson", "balloonAmber", "balloonSunrise", "kiteCoral", "kiteCyan", "kiteGold", "FlockBird" } do
+	for _, name in
+		{
+			"balloonCoral",
+			"balloonViolet",
+			"balloonPastel",
+			"balloonA",
+			"balloonEmerald",
+			"balloonCrimson",
+			"balloonAmber",
+			"balloonSunrise",
+			"kiteCoral",
+			"kiteCyan",
+			"kiteGold",
+			"FlockBird",
+		}
+	do
 		for _, node in pool(shownLife, name) do
 			local top = node.Position.Y.Offset - node.Size.Y.Offset
-			if node.Visible and (node :: ImageLabel).ImageTransparency < 0.9 and top < clip and node.Position.Y.Offset > 0 then
+			if
+				node.Visible
+				and (node :: ImageLabel).ImageTransparency < 0.9
+				and top < clip
+				and node.Position.Y.Offset > 0
+			then
 				sky += 1
 			end
 		end
 	end
 	assert(shownLife.Visible and sky >= 2, `The valley sky is alive at {metres} m ({sky})`)
 end
-assert(not lifeAt(200, 3, false).Visible and not lifeAt(1200, 3, false).Visible, "Sky life stays inside the valley zone")
+assert(
+	not lifeAt(200, 3, false).Visible and not lifeAt(1200, 3, false).Visible,
+	"Sky life stays inside the valley zone"
+)
 for _, metres in { 980, 1000, 1500, 3000, 5500, 7900 } do
 	for _, time in { 3, 17.5, 41 } do
 		lifeAt(metres, time, false)
-		for _, name in { "balloonCoral", "balloonViolet", "balloonPastel", "balloonA", "balloonEmerald", "balloonCrimson", "balloonAmber", "balloonSunrise", "kiteCoral", "kiteCyan", "kiteGold", "Biplane" } do
+		for _, name in
+			{
+				"balloonCoral",
+				"balloonViolet",
+				"balloonPastel",
+				"balloonA",
+				"balloonEmerald",
+				"balloonCrimson",
+				"balloonAmber",
+				"balloonSunrise",
+				"kiteCoral",
+				"kiteCyan",
+				"kiteGold",
+				"Biplane",
+			}
+		do
 			assert(not testShown(name), `No {name} at {metres} m`)
 		end
 	end
@@ -814,7 +1109,8 @@ end
 do
 	local function mountainBirds(metres: number, time: number): number
 		sceneryTest.update(World.altitudeToPixels(metres), HEIGHT, time, false, 300)
-		local flocks = assert(testPlanes:FindFirstChild("MountainFlocks", true), "Mountain flocks are pooled") :: Frame
+		local flocks =
+			assert(testPlanes:FindFirstChild("MountainFlocks", true), "Mountain flocks are pooled") :: Frame
 		assert(flocks.Parent and flocks.Parent.Name == "MountainBack", "Mountain flocks fly in the far world")
 		if not flocks.Visible then
 			return 0
@@ -825,9 +1121,15 @@ do
 			if bird.Visible and bird.ImageTransparency < 1 then
 				count += 1
 				local x, w = bird.Position.X.Offset, bird.Size.X.Offset
-				assert(x + w / 2 <= WIDTH * 0.32 + 1 or x - w / 2 >= WIDTH * 0.68 - 1, `Mountain flocks stay out of the central corridor ({x} at {metres} m)`)
+				assert(
+					x + w / 2 <= WIDTH * 0.32 + 1 or x - w / 2 >= WIDTH * 0.68 - 1,
+					`Mountain flocks stay out of the central corridor ({x} at {metres} m)`
+				)
 				local y = bird.Position.Y.Offset
-				assert(y > 58 and y < HEIGHT * 0.62, `Mountain flocks fly in the sky over the valleys ({y} at {metres} m)`)
+				assert(
+					y > 58 and y < HEIGHT * 0.62,
+					`Mountain flocks fly in the sky over the valleys ({y} at {metres} m)`
+				)
 			end
 		end
 		return count
@@ -861,8 +1163,8 @@ local function snapshot(metres: number, time: number, reduced: boolean): string
 	return table.concat(parts, ";")
 end
 assert(snapshot(486, 3, false) ~= snapshot(486, 4.5, false), "The valley sky and water animate")
-assert(snapshot(486, 3, true) == snapshot(486, 9, true), "Reduce Motion holds the valley sky and water still")
-;(testRoot :: any).AbsoluteSize = roblox.Vector2.new(WIDTH, HEIGHT)
+assert(snapshot(486, 3, true) == snapshot(486, 9, true), "Reduce Motion holds the valley sky and water still");
+(testRoot :: any).AbsoluteSize = roblox.Vector2.new(WIDTH, HEIGHT)
 for _, name in { "canopy", "mountains", "earth", "stars" } do
 	assert(SceneArt.sprites[name].atlas <= 2, `{name} stays in the uploaded atlases`)
 end
@@ -912,7 +1214,8 @@ do
 			table.insert(sails, child)
 		end
 	end
-	local fall = assert(plane:FindFirstChild("Waterfall"), "The waterfall rides on the valley plane") :: ImageLabel
+	local fall =
+		assert(plane:FindFirstChild("Waterfall"), "The waterfall rides on the valley plane") :: ImageLabel
 	assert(#sails == 2, "Both windmills' sails ride on the valley plane")
 	local before = { (sails[1] :: ImageLabel).ImageRectOffset, fall.ImageRectOffset }
 	sceneryTest.update(valleyPixels, HEIGHT, 5.4, false, 300)
@@ -925,7 +1228,10 @@ do
 	-- Locked to the ground: between two altitudes the sails move by exactly the plane's own shift.
 	local p1 = plane.Position.Y.Offset
 	sceneryTest.update(World.altitudeToPixels(650), HEIGHT, 9, true, 300)
-	assert(plane.Position.Y.Offset ~= p1 and (sails[1] :: ImageLabel).Parent == plane, "The sails climb with their plane")
+	assert(
+		plane.Position.Y.Offset ~= p1 and (sails[1] :: ImageLabel).Parent == plane,
+		"The sails climb with their plane"
+	)
 end
 
 -- Reduce Motion holds a static pose; normal motion animates the fireflies.
@@ -1298,4 +1604,3 @@ assert(render == nil, "Destroy disconnects the render loop")
 print(
 	`World passed the connected parallax climb, {#marks} milestone crossings, gate pooling and fades, reset and dim easing`
 )
-

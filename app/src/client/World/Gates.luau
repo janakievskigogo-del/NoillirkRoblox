@@ -48,6 +48,7 @@ type Mark = { pixels: number, label: string, run: number, pulse: number, at: num
 type Gate = {
 	root: Frame,
 	label: TextLabel,
+	clear: boolean,
 	rim: { Frame },
 	glow: { UIStroke },
 	sparks: { Frame },
@@ -93,7 +94,16 @@ local function build(track: Frame): Gate
 		spark.Visible = false
 		sparks[i] = spark
 	end
-	return { root = root, label = label, rim = rim, glow = glow, sparks = sparks, mark = 0, progress = 1 }
+	return {
+		root = root,
+		label = label,
+		clear = true,
+		rim = rim,
+		glow = glow,
+		sparks = sparks,
+		mark = 0,
+		progress = 1,
+	}
 end
 
 local Gates = {}
@@ -134,8 +144,9 @@ function Gates.create(track: Frame, floorPadding: number)
 		for _, gate in pool do
 			gate.label.TextTransparency = fade
 			gate.label.BackgroundTransparency = LABEL_BACKGROUND + (1 - LABEL_BACKGROUND) * fade
-			if gate.label.Visible ~= (fade < 1) then
-				gate.label.Visible = fade < 1
+			local shown = fade < 1 and gate.clear
+			if gate.label.Visible ~= shown then
+				gate.label.Visible = shown
 			end
 		end
 	end
@@ -188,7 +199,8 @@ function Gates.create(track: Frame, floorPadding: number)
 			height: number,
 			time: number,
 			reduced: boolean,
-			crossing: boolean
+			crossing: boolean,
+			headroom: number?
 		)
 			lastTime = time
 			if labelFade ~= labelTarget then
@@ -231,6 +243,12 @@ function Gates.create(track: Frame, floorPadding: number)
 				gate.root.Visible = visible
 				if not visible or not mark then
 					continue
+				end
+				-- The number never peeks out from behind the top row of the HUD.
+				local clear = y - 23 >= (headroom or -math.huge)
+				if gate.clear ~= clear then
+					gate.clear = clear
+					gate.label.Visible = clear and labelFade < 1
 				end
 				if gate.mark ~= index then
 					gate.mark = index

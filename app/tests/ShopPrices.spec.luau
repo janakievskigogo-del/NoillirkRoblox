@@ -14,6 +14,9 @@ local modules: { [string]: any } = {
 		get = function()
 			return data
 		end,
+		hatched = function()
+			return true
+		end,
 		sendProfile = function()
 			profiles += 1
 		end,
@@ -60,7 +63,6 @@ local function fresh(feathers: number)
 		feathers = feathers,
 		ownedMascots = { "Capybara" },
 		ownedSkins = { "Sunrise" },
-		ownedThemes = { "Parchment" },
 		ownedEmotes = {},
 		emoteBar = {},
 		equippedMascot = "Capybara",

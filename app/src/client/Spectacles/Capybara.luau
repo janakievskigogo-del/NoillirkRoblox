@@ -3,6 +3,7 @@ local Kit = require(script.Parent.Kit)
 
 return function(kit: Kit.Tools, ctx: Kit.Context)
 	local yuzu = kit.soft(ctx.front, -1, -11, 14, 13, Color3.fromHex("#F6AB30"))
+	yuzu.Name = "Yuzu" -- put away under a crown (Mascot)
 	kit.soft(yuzu, 4, 4, 4, 2, Color3.fromHex("#FFEA9A"), 0.32)
 	kit.soft(yuzu, 8, -1, 8, 4, Color3.fromHex("#559344")).Rotation = -28
 	local ripple = kit.ring(ctx.back, 0, 36, 66, 11, Color3.fromHex("#A8E3EC"), 1.5, 0.38)

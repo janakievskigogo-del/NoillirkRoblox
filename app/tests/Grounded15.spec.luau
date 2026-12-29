@@ -5,7 +5,13 @@ local roblox = require("@lune/roblox")
 
 -- Load the real mascot controller and builders with virtual Roblox module paths.
 local nodes: { [string]: any } = {}
-local modules: { [string]: any } = { ["src/client/Sounds"] = { play = function() end } }
+local modules: { [string]: any } = {
+	["src/client/Sounds"] = setmetatable({}, {
+		__index = function()
+			return function() end
+		end,
+	}) :: any,
+}
 local function node(path: string): any
 	if not nodes[path] then
 		nodes[path] = setmetatable({ path = path }, {
@@ -59,7 +65,7 @@ local Screen = load(node("src/client/Screen"))
 local function mount(id: string)
 	local host = roblox.Instance.new("Frame")
 	local mascot = Mascot.create(host)
-	mascot.colors("Sunrise", id)
+	mascot.colors("Crew", id)
 	local root = assert(host:FindFirstChild("Mascot")) :: any
 	local stage = assert(root:FindFirstChildWhichIsA("Frame")) :: any
 	local body = assert(stage.StageBody:FindFirstChildWhichIsA("Frame")) :: any

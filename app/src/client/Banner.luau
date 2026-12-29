@@ -1093,6 +1093,7 @@ function Banner.create(parent: Instance, mascotId: string, name: string, props: 
 		values[key] = value
 	end
 	local tierColor = Catalog.color(def.rarity)
+	values.Skin = false
 	local plate = Screen.panel(parent, values, tierColor)
 	plate.ClipsDescendants = true
 	plate.BackgroundColor3 = Color3.new(1, 1, 1)

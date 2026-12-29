@@ -70,7 +70,11 @@ local function load(module: any): any
 	return modules[path]
 end
 
-modules["src/client/Sounds"] = { play = function() end }
+modules["src/client/Sounds"] = setmetatable({}, {
+	__index = function()
+		return function() end
+	end,
+}) :: any
 local Mascot = load(node("src/client/Mascot"))
 local MascotSpectacle = load(node("src/client/MascotSpectacle"))
 local SkyTakeover = load(node("src/client/SkyTakeover"))
@@ -140,6 +144,9 @@ local function visibleGui(root: any): number
 	if root:IsA("GuiObject") and not root.Visible then
 		return 0
 	end
+	if root.Name == "BalloonBundle" then
+		return 61 -- every set counts the same (COST in Balloons.luau)
+	end
 	local count = if root:IsA("GuiObject") then 1 else 0
 	for _, child in root:GetChildren() do
 		count += visibleGui(child)
@@ -161,7 +168,7 @@ end
 
 for index, def in Config.Mascots do
 	local start = (index - 1) * 2
-	mascot.colors("Polka", def.id)
+	mascot.colors("Crew", def.id)
 	mascot.update(0, 0, start, 260, nil, 0, 0)
 	assertBudget(def.id, "IDLE")
 	local wings = WING_SURFACES[def.id]
@@ -249,7 +256,7 @@ end
 
 local reference = roblox.Instance.new("Frame")
 for _, id in { "NoillirkPrime", "AstralSovereign" } do
-	mascot.colors("Sunrise", id)
+	mascot.colors("Crew", id)
 	mascot.cancelFlight()
 	local bounds = mascot.showcaseBounds(false, true)
 	local scale = math.min(1.2, 331 / bounds.Width, 245 / bounds.Height)
@@ -289,7 +296,7 @@ assert(not owl.Eyelids.Visible, "The static pose shows both pupils")
 owl:Destroy()
 
 -- A lower-rarity local flight shares a full Party frame with a separate takeover winner.
-mascot.colors("Sunrise", "Monarch")
+mascot.colors("Crew", "Monarch")
 local age = 0.74
 local now = #Config.Mascots * 2 + 1
 mascot.update(65, 1 / 60, now, 260, nil, age, 1)

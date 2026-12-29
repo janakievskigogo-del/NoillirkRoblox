@@ -962,6 +962,9 @@ function Window.open(parent: Instance, host: Host, close: () -> (), first: strin
 				end
 				shown += (feathers - shown) * math.min(1, dt * 9)
 				if math.abs(feathers - shown) < 4 or Screen.reduceMotion then
+					if shown < feathers and blips > 0 then
+						Sounds.play("tally_done")
+					end
 					shown = feathers
 				end
 				write(math.round(shown))

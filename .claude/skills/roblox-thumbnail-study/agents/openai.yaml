@@ -1,0 +1,4 @@
+interface:
+  display_name: "Roblox Thumbnail Study"
+  short_description: "Check tutorial claims and design Roblox Home thumbnails"
+  default_prompt: "Use $roblox-thumbnail-study to turn my gameplay references into original Roblox Home thumbnails and a test plan."

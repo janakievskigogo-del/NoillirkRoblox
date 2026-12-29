@@ -359,6 +359,9 @@ function World.create(parent: Instance, render: (number, number, number, number,
 			ringAge = if reduced or hushed then RING_END else 0
 			if not (reduced or hushed or mute) then
 				Sounds.play("launch_ring")
+				if level == 3 then
+					Sounds.play("bonus_rush")
+				end
 				streaksDue = level >= 2
 			end
 		end

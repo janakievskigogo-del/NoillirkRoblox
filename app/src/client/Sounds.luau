@@ -17,7 +17,7 @@ local OLD: { [string]: Old } = {
 	sting = { id = "rbxasset://sounds/electronicpingshort.wav", volume = 0.8, speed = 1.5 },
 	chime = { id = "rbxasset://sounds/electronicpingshort.wav", volume = 0.35, speed = 2.2 },
 }
-local LOCAL = "rbxasset://sounds/noillirk/"
+local LOCAL = "rbxasset://sounds/noillirk-picks-v1/"
 local BED_FADE = 2 -- s for one zone's background to give way to the next
 local OVERLAP = 1.5 -- s a big moment keeps smaller ones quiet
 -- Pets whose file is not simply their id.
@@ -34,7 +34,24 @@ folder.Parent = SoundService
 
 local Sounds = {}
 local level = 1
-local copies = false -- Studio has the local files
+-- In Studio resolve approved local audio per file. A missing local pack never
+-- changes the cloud fallback or forces a second warm-up during the first round.
+local installed: { [string]: boolean } = {}
+local buses: { [string]: SoundGroup } = {}
+local pitch = Random.new()
+local function bus(name: string): SoundGroup
+	local key = if name:match("^biome_") or name:match("^wind_") then "Ambience"
+		elseif name:match("^ui_") or name == "lock_open" or name == "trade_closed" or name == "bonus_spark" then "UI"
+		else "SFX"
+	if not buses[key] then
+		local group = Instance.new("SoundGroup")
+		group.Name = key
+		group.Volume = 1
+		group.Parent = SoundService
+		buses[key] = group
+	end
+	return buses[key]
+end
 type Voice = { sound: Sound, volume: number, speed: number, gain: number }
 local made: { [string]: Voice } = {}
 type Loop = { name: string, gain: number, goal: number, rate: number }
@@ -63,7 +80,10 @@ local function source(name: string): string?
 	if from.id and from.id ~= 0 then
 		return `rbxassetid://{from.id}`
 	end
-	return if copies then `{LOCAL}{file}.{if from.ogg then "ogg" else "mp3"}` else nil
+	if from.file and installed[file] then
+		return LOCAL .. from.file
+	end
+	return if from.fallbackId then `rbxassetid://{from.fallbackId}` else nil
 end
 
 local function create(name: string, id: string, volume: number, speed: number): Voice
@@ -72,6 +92,13 @@ local function create(name: string, id: string, volume: number, speed: number): 
 	sound.SoundId = id
 	sound.Volume = volume * level
 	sound.PlaybackSpeed = speed
+	sound.SoundGroup = bus(name)
+	local cue = List[name]
+	if cue and cue.highGain and (installed[name] or cue.id ~= 0) then
+		local eq = Instance.new("EqualizerSoundEffect")
+		eq.LowGain, eq.MidGain, eq.HighGain = 0, 0, cue.highGain
+		eq.Parent = sound
+	end
 	sound.Parent = folder
 	local voice = { sound = sound, volume = volume, speed = speed, gain = 1 }
 	made[name] = voice
@@ -84,7 +111,9 @@ local function get(name: string): Voice?
 	end
 	local cue, id = List[name], source(name)
 	if id then
-		return create(name, id, cue.volume, cue.speed or 1)
+		local fallback = cue.id == 0 and not installed[name]
+		local volume = if fallback then cue.fallbackVolume or cue.volume else cue.volume
+		return create(name, id, volume, cue.speed or 1)
 	end
 	local key = if cue then cue.old else name
 	local old = key and OLD[key]
@@ -103,25 +132,33 @@ local function warm()
 	end
 end
 
-if RunService:IsStudio() and List.ui_click.id == 0 then
-	task.spawn(function()
-		local probe = Instance.new("Sound")
-		probe.SoundId = LOCAL .. "ui_click.mp3"
-		ContentProvider:PreloadAsync({ probe }, function(_, status)
-			copies = status == Enum.AssetFetchStatus.Success
-		end)
-		probe:Destroy()
-		if copies then
-			for _, voice in made do
-				voice.sound:Destroy()
-			end
-			table.clear(made)
+if RunService:IsStudio() then
+	local ids: { Sound } = {}
+	local names: { [string]: string } = {}
+	for name, cue in List do
+		if cue.file and cue.id == 0 then
+			local uri = LOCAL .. cue.file
+			names[uri] = name
+			local probe = Instance.new("Sound")
+			probe.SoundId = uri
+			table.insert(ids, probe)
 		end
-		warm()
-	end)
-else
-	warm()
+	end
+	if #ids > 0 then
+		pcall(function()
+			ContentProvider:PreloadAsync(ids, function(uri: string, status: Enum.AssetFetchStatus)
+				local key = names[uri]
+				if key and status == Enum.AssetFetchStatus.Success then
+					installed[key] = true
+				end
+			end)
+		end)
+		for _, probe in ids do
+			probe:Destroy()
+		end
+	end
 end
+warm()
 
 -- Ends a loop. The long zone backgrounds give their memory back too.
 local function silence(name: string)
@@ -231,6 +268,10 @@ function Sounds.play(name: string, gain: number?)
 	if voice then
 		voice.gain = gain or 1
 		voice.sound.Volume = voice.volume * voice.gain * level
+		local jitter = if cue then cue.jitter else nil
+		if jitter then
+			voice.sound.PlaybackSpeed = voice.speed * (1 + pitch:NextNumber(-jitter, jitter))
+		end
 		voice.sound.TimePosition = if cue then cue.from or 0 else 0
 		voice.sound:Play()
 	end
@@ -255,6 +296,10 @@ function Sounds.instead(cue: string)
 end
 
 -- The voice of a pet; false when it has none.
+function Sounds.available(name: string): boolean
+	return source(name) ~= nil
+end
+
 function Sounds.voice(id: string): boolean
 	local name = (VOICES :: { [string]: string })[id] or `mascot_{snake(id)}`
 	if not List[name] or not source(name) then

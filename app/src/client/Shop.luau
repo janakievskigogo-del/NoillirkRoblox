@@ -1138,7 +1138,8 @@ function Shop.build(parent: Frame, onClose: () -> (), hide: ((boolean) -> ())?)
 			AutoButtonColor = false,
 			ClipsDescendants = not pet,
 			ZIndex = 4,
-			Cue = "ui_shop_select",
+			Cue = if pet and (item.rarity == "OVER THE MOON" or item.rarity == "TRUE NOILLIRK")
+				and Sounds.available("bonus_spark") then "bonus_spark" else "ui_shop_select",
 			Visible = false,
 			Skin = false,
 		})

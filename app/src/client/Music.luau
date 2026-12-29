@@ -6,8 +6,9 @@ local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
 
 local Music = {}
 
-local LEVEL = 0.45 -- of a track's own loudness, with the slider at 100%
+local LEVEL = 0.20 -- of a track's own loudness, with the slider at 100%
 local FADE = 1.2 -- s for the whole way from silence
+local INTRO = 3 -- s for each new track to settle into the background
 local DIP = 0.3 -- what is left of it while an emote sounds, so the emote is heard
 local DIP_IN, DIP_OUT = 0.12, 0.9 -- s to get there and back
 local WAIT = 12 -- s a track may take to load before the next one gets its turn
@@ -15,7 +16,7 @@ local WAIT = 12 -- s a track may take to load before the next one gets its turn
 local player: AudioPlayer? = nil
 local wanted, level = 0, 0
 local fading, started = false, false
-local gain = 1
+local gain = 0
 local dip, dipEnds, dipping = 1, 0, false
 
 local function apply()
@@ -69,7 +70,8 @@ local function run(track: AudioPlayer)
 			while wanted == 0 do
 				task.wait(0.5)
 			end
-			gain, last = song.gain, song
+			gain = 0
+			apply()
 			track.Asset = `rbxassetid://{song.id}`
 			track.TimePosition = 0
 			local since = os.clock()
@@ -77,13 +79,19 @@ local function run(track: AudioPlayer)
 				task.wait(0.25)
 			end
 			if track.IsReady then
-				played = true
-				apply()
+				played, last = true, song
 				track:Play()
+				local elapsed = 0
+				while track.IsPlaying and elapsed < INTRO do
+					elapsed += task.wait()
+					local t = math.min(elapsed / INTRO, 1)
+					gain = song.gain * t * t * (3 - 2 * t)
+					apply()
+				end
 				while track.IsPlaying do
 					task.wait(0.5)
 				end
-				task.wait(3)
+				task.wait(random:NextNumber(8, 14))
 			end
 		end
 		if not played then
